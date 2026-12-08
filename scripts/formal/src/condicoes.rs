@@ -88,6 +88,7 @@ pub struct Achado {
 }
 
 const MESES: &str = "janeiro|fevereiro|mar[çc]o|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro";
+const ANTES_DA_DATA: &str = r"(?:(?:[oa]s?|d[oa]s?|a[oa]s?)\s+)?(?:(?:dia|data\s+de)\s+)?";
 
 fn qty() -> String {
     // Ordem da escala: a mais longa primeiro. "milhões" não pode casar "mil",
@@ -100,14 +101,31 @@ fn qty() -> String {
 
 static RE_LIMITE: LazyLock<Regex> = LazyLock::new(|| {
     let q = qty();
+    let p = ANTES_DA_DATA;
+    let a = r"(?:a|aos?|às?)";
+    let de = r"(?:de|d[oa]s?)";
+    let sup = r"superior(?:es)?";
+    let inf = r"inferior(?:es)?";
     Regex::new(&format!(
-        r"(?i)(?:\bentre\s+(?:o\s+|a\s+|os\s+|as\s+|dia\s+)?(?P<e1>{q})\s+e\s+(?:o\s+|a\s+|dia\s+)?(?P<e2>{q})|\bde\s+(?P<r1>{q})\s+(?:a|até)\s+(?:o\s+|a\s+|dia\s+)?(?P<r2>{q})|\b(?P<op>igual\s+ou\s+superior\s+a|igual\s+ou\s+inferior\s+a|igual\s+ou\s+posterior\s+a|igual\s+ou\s+anterior\s+a|n[ãa]o\s+inferior\s+a|n[ãa]o\s+superior\s+a|n[ãa]o\s+excedente\s+(?:a|de)|superior\s+a|inferior\s+a|acima\s+de|abaixo\s+de|mais\s+de|menos\s+de|maior\s+(?:do\s+)?que|menor\s+(?:do\s+)?que|a\s+partir\s+de|posterior\s+a|anterior\s+a|ap[óo]s|antes\s+de|depois\s+de|at[ée]\s+o\s+limite\s+de|at[ée]\s+o\s+valor\s+de|at[ée]|no\s+m[íi]nimo|no\s+m[áa]ximo|m[íi]nimo\s+de|m[áa]ximo\s+de|limitad[oa]\s+a)\s+(?:o\s+|a\s+|os\s+|as\s+|dia\s+)?(?P<q>{q}))"
+        r"(?ix)
+            \bentre\s+{p}(?P<e1>{q})\s+e\s+{p}(?P<e2>{q})
+          | \b{de}\s+{p}(?P<r1>{q})\s+(?:{a}|at[ée])\s+{p}(?P<r2>{q})
+          | \b(?P<op>
+                igual\s+ou\s+(?:{sup}|{inf}|posterior|anterior)\s+{a}
+              | n[ãa]o\s+(?:{inf}|{sup})\s+{a}
+              | n[ãa]o\s+excedente\s+(?:{a}|{de})
+              | (?:{sup}|{inf}|posterior|anterior|limitad[oa])\s+{a}
+              | (?:acima|abaixo|mais|menos|antes|depois|a\s+partir)\s+{de}
+              | (?:maior|menor)\s+(?:do\s+)?que
+              | ap[óo]s|at[ée]\s+o\s+(?:limite|valor)\s+de|at[ée]
+              | no\s+m[íi]nimo|no\s+m[áa]ximo|m[íi]nimo\s+de|m[áa]ximo\s+de
+            )\s+{p}(?P<q>{q})"
     ))
     .unwrap()
 });
 static RE_VALOR: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(
-        r"(?i)^R\$\s*([\d.]+)(?:,(\d{1,2}))?(?:\s*\([^)]*\))?(?:\s*(trilh(?:[ãa]o|[õo]es)|milh(?:[ãa]o|[õo]es)|bilh(?:[ãa]o|[õo]es)|mil)\b)?",
+        r"(?i)^R\$\s*(\d+(?:\.\d{3})*)(?:,(\d{1,2}))?\.*(?:\s*\([^)]*\))?(?:\s*(trilh(?:[ãa]o|[õo]es)|milh(?:[ãa]o|[õo]es)|bilh(?:[ãa]o|[õo]es)|mil)\b)?$",
     )
     .unwrap()
 });
@@ -200,7 +218,7 @@ fn limites(s: &str) -> Vec<Limite> {
             || has("igual ou posterior") || has("a partir") || has("mínimo") || has("minimo")
         {
             (Some((v, true)), None)
-        } else if has("superior") || has("acima") || has("mais de") || has("maior") || has("posterior")
+        } else if has("superior") || has("acima") || has("mais ") || has("maior") || has("posterior")
             || has("após") || has("apos") || has("depois")
         {
             (Some((v, false)), None)
@@ -271,28 +289,14 @@ fn resolver(f: &Bool, x: &Int) -> Option<Option<i64>> {
     }
 }
 
-/// Quantos pontos (centavos/dias) satisfazem f, a partir da testemunha w:
-/// Z3 procura o menor e o maior ponto contíguo por busca exponencial + binária.
-fn medida(f: &Bool, x: &Int, w: i64) -> i64 {
-    let cabe = |a: i64, b: i64| -> bool {
-        // todos os pontos de [a, b] satisfazem f  <=>  não existe x em [a,b] com ¬f
-        let s = Solver::new();
-        s.assert(Bool::and(&[x.ge(Int::from_i64(a)), x.le(Int::from_i64(b)), f.not()]));
-        s.check() == SatResult::Unsat
-    };
-    let borda = |dir: i64| -> i64 {
-        let mut passo = 1i64;
-        while passo < (1i64 << 40) && cabe(w.min(w + dir * passo), w.max(w + dir * passo)) {
-            passo *= 2;
-        }
-        let (mut lo, mut hi) = (passo / 2, passo); // lo cabe, hi não
-        while hi - lo > 1 {
-            let mid = (lo + hi) / 2;
-            if cabe(w.min(w + dir * mid), w.max(w + dir * mid)) { lo = mid } else { hi = mid }
-        }
-        lo
-    };
-    borda(-1) + borda(1) + 1
+/// O solver certifica a existência de sobreposição. Os limites dão o seu tamanho.
+/// Só a primeira e a última faixa podem ter uma ponta aberta, em lados opostos.
+fn medida(a: &Intervalo, b: &Intervalo) -> Option<i64> {
+    let (lo, inclusivo_lo) = mais_restritivo(a.min, b.min, true)?;
+    let (hi, inclusivo_hi) = mais_restritivo(a.max, b.max, false)?;
+    let lo = lo.checked_add(i64::from(!inclusivo_lo))?;
+    let hi = hi.checked_sub(i64::from(!inclusivo_hi))?;
+    Some(hi.saturating_sub(lo).saturating_add(1))
 }
 
 /// Lacuna entre duas faixas já em ordem crescente: pontos (inclusive) sem faixa.
@@ -321,7 +325,8 @@ fn fronteira(g: Grandeza, pontos: i64) -> bool {
 fn tamanho(g: Grandeza, pontos: i64) -> String {
     match g {
         Grandeza::Valor => g.formatar(pontos),
-        Grandeza::Data => format!("{pontos} dia(s)"),
+        Grandeza::Data if pontos == 1 => "1 dia".into(),
+        Grandeza::Data => format!("{pontos} dias"),
     }
 }
 
@@ -344,10 +349,15 @@ pub fn analisar(n: &Norma) -> Vec<Achado> {
             continue;
         }
         let ivs = intervalos(s);
-        for iv in ivs.iter().filter(|iv| iv.n_limites >= 2 && iv.min.is_some() && iv.max.is_some()) {
-            if resolver(&restricao(&x, iv), &x).is_none() {
+        for iv in &ivs {
+            let (Some((min, _)), Some((max, _))) = (iv.min, iv.max) else { continue };
+            if iv.n_limites == 1 && min <= max {
+                continue;
+            }
+            let formula = restricao(&x, iv);
+            if resolver(&formula, &x).is_none() {
                 out.push(Achado {
-                    smt2: certificado(&restricao(&x, iv), &x, None, "unsat"),
+                    smt2: certificado(&formula, &x, None, "unsat"),
                     tipo: "condicao-impossivel",
                     linha: d.linha,
                     caminho: d.caminho.clone(),
@@ -438,7 +448,8 @@ pub fn analisar(n: &Norma) -> Vec<Achado> {
                 Bool::and(&nenhum),
             ]);
             let Some(w) = resolver(&lacuna, &x) else { continue };
-            let tam = hi - lo + 1;
+            let tam = hi.saturating_sub(lo).saturating_add(1);
+            let descoberto = if g.feminino() { "coberta" } else { "coberto" };
             out.push(Achado {
                 smt2: certificado(&lacuna, &x, w, "sat"),
                 tipo: if fronteira(g, tam) { "faixas-lacuna-fronteira" } else { "faixas-lacuna" },
@@ -447,7 +458,7 @@ pub fn analisar(n: &Norma) -> Vec<Achado> {
                 trecho: resumo.clone(),
                 grandeza: g.nome(),
                 testemunha: w.map(|w| g.formatar(w)),
-                detalhe: format!("{} dentro do intervalo coberto sem faixa; tamanho da lacuna ≈ {}", g.nome(), tamanho(g, tam)),
+                detalhe: format!("{} não {descoberto} por nenhuma faixa; tamanho da lacuna ≈ {}", g.nome(), tamanho(g, tam)),
             });
         }
         // sobreposição: valor em duas faixas
@@ -455,7 +466,7 @@ pub fn analisar(n: &Norma) -> Vec<Achado> {
             for j in i + 1..fs.len() {
                 let ambos = Bool::and(&[fs[i].clone(), fs[j].clone()]);
                 if let Some(w) = resolver(&ambos, &x) {
-                    let tam = w.map(|w| medida(&ambos, &x, w)).unwrap_or(0);
+                    let Some(tam) = medida(&v[i].2, &v[j].2) else { continue };
                     out.push(Achado {
                         smt2: certificado(&ambos, &x, w, "sat"),
                         tipo: if fronteira(g, tam) { "faixas-sobreposicao-fronteira" } else { "faixas-sobreposicao" },
@@ -464,7 +475,7 @@ pub fn analisar(n: &Norma) -> Vec<Achado> {
                         trecho: resumo.clone(),
                         grandeza: g.nome(),
                         testemunha: w.map(|w| g.formatar(w)),
-                        detalhe: format!("{} {} se enquadra em duas faixas; tamanho ≈ {}", g.pronome_mesmo(), g.nome(), tamanho(g, tam)),
+                        detalhe: format!("{} {} se enquadra em duas faixas; tamanho da sobreposição ≈ {}", g.pronome_mesmo(), g.nome(), tamanho(g, tam)),
                     });
                 }
             }
@@ -561,6 +572,48 @@ mod tests {
         assert!(a.iter().any(|x| x.tipo == "condicao-impossivel"), "{a:?}");
         let t = "Art. 1º Não superior a R$ 20,00 e não inferior a R$ 10,00.\n";
         assert!(analisar(&parse(t)).iter().all(|x| x.tipo != "condicao-impossivel"));
+    }
+
+    #[test]
+    fn limites_com_qualificadores_e_plurais() {
+        // municipais/5218805/br-municipal-5218805-norma-114170.md, art. 2º.
+        let ivs = intervalos("a vencer até o dia 31 de dezembro de 2030 deverão ser usufruídas até esta data");
+        assert_eq!(ivs[0].max, Some((dias(2030, 12, 31), true)));
+        // estaduais/PE/br-pe-norma-78802.md, art. 159, inciso II.
+        let ivs = intervalos("II - despesas de custeio não superiores a R$ 10.000,00 (dez mil reais)");
+        assert_eq!(ivs[0].min, None);
+        assert_eq!(ivs[0].max, Some((1_000_000, true)));
+        for t in [
+            "do dia 1º de janeiro de 2020 ao dia 10 de janeiro de 2020",
+            "entre a data de 1º de janeiro de 2020 e o dia 10 de janeiro de 2020",
+        ] {
+            let ivs = intervalos(t);
+            assert_eq!(ivs[0].min, Some((dias(2020, 1, 1), true)));
+            assert_eq!(ivs[0].max, Some((dias(2020, 1, 10), true)));
+        }
+    }
+
+    #[test]
+    fn certifica_intervalo_bilateral_invertido() {
+        // estaduais/MG/br-mg-lei-1980-06-13-7737.md, art. 2º, inciso V.
+        let n = parse("Art. 2º\nV – o tempo de exercício na função de Supervisor Pedagógico e de Orientador Educacional prestado no órgão central ou regional de ensino no período de 1º de janeiro de 1997 a 31 de dezembro de 1979, desde que relacionado como integrante em projeto pedagógico;");
+        let a = analisar(&n);
+        assert_eq!(a.len(), 1, "{a:?}");
+        assert_eq!(a[0].tipo, "condicao-impossivel");
+        assert!(a[0].smt2.contains("esperado: unsat"));
+        // estaduais/GO/br-go-norma-103663.md: o máximo tem um agrupamento decimal inválido.
+        let t = "Art. 1º Valores de patrocínio entre R$ 5.000.001,00 (cinco milhões e um real) e R$ 10.000.00,00 (dez milhões de reais).";
+        assert!(analisar(&parse(t)).is_empty());
+    }
+
+    #[test]
+    fn mede_sobreposicao_acima_do_limite_anterior() {
+        // Valores na escala dos orçamentos de federal/br-federal-lei-2024-01-22-14822.md.
+        let a = intervalos("de R$ 1 trilhão a R$ 3 trilhões");
+        let b = intervalos("superior a R$ 2 trilhões e inferior a R$ 4 trilhões");
+        assert_eq!(medida(&a[0], &b[0]), Some(100_000_000_000_000));
+        assert_eq!(tamanho(Grandeza::Data, 1), "1 dia");
+        assert_eq!(tamanho(Grandeza::Data, 2), "2 dias");
     }
 
     #[test]
