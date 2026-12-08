@@ -3,6 +3,11 @@
 //! provada correta pelo Kani (model checker de Rust): `cargo kani --no-default-features`.
 #![allow(dead_code)]
 
+/// Anos que o verificador considera: mínimo inclusivo, máximo exclusivo.
+/// Datas fora disso são ignoradas. As provas Kani usam o mesmo intervalo.
+pub const ANO_MIN: i64 = 1500;
+pub const ANO_MAX: i64 = 2200;
+
 /// Ano bissexto no calendário gregoriano.
 pub fn bissexto(a: u32) -> bool {
     (a % 4 == 0 && a % 100 != 0) || a % 400 == 0
@@ -149,10 +154,10 @@ pub fn formatar_reais(v: i64) -> String {
 mod provas {
     use super::*;
 
-    /// Ano dos dados: 1500..2200 (o verificador ignora datas fora disso).
+    /// Ano dos dados: ANO_MIN..ANO_MAX (o verificador ignora datas fora disso).
     fn ano() -> i64 {
         let a: i64 = kani::any();
-        kani::assume((1500..2200).contains(&a));
+        kani::assume((ANO_MIN..ANO_MAX).contains(&a));
         a
     }
 
@@ -173,7 +178,7 @@ mod provas {
     #[kani::solver(cadical)]
     fn dia_ida_e_volta() {
         let z: i64 = kani::any();
-        kani::assume((dias(1500, 1, 1)..dias(2200, 1, 1)).contains(&z));
+        kani::assume((dias(ANO_MIN, 1, 1)..dias(ANO_MAX, 1, 1)).contains(&z));
         let (a, m, d) = civil(z);
         assert!(data_valida(a as u32, m as u32, d as u32));
         assert_eq!(dias(a, m, d), z);
