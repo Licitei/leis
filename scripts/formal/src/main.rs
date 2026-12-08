@@ -620,6 +620,16 @@ fn transpoe_digitos(a: &str, b: &str) -> bool {
     }
 }
 
+fn numero_alternativo<'a>(citado: &str, proprio: Option<&'a str>, numeros: &[&'a str]) -> Option<&'a str> {
+    let vizinho = |numero| diverge_um_digito(numero, citado) || transpoe_digitos(numero, citado);
+    if let Some(numero) = proprio.filter(|n| vizinho(n)) {
+        return Some(numero);
+    }
+    let mut vizinhos = numeros.iter().copied().filter(|n| vizinho(n));
+    let primeiro = vizinhos.next()?;
+    vizinhos.all(|n| n == primeiro).then_some(primeiro)
+}
+
 fn confianca_citacao(c: &Citacao, proprio_cabecalho: bool, datas: &[&str], da_serie: &[&str], reedicao_inferida: bool) -> &'static str {
     let e = &c.ext;
     let Some(data) = c.data_para_comparar() else { return "media" };
@@ -941,13 +951,9 @@ fn main() {
                     &datas, &da_serie, cands[0].numero != e.numero);
                 // Uma data exata com número vizinho sugere erro no número.
                 // Preserva a confiança na divergência observada entre número e data.
-                let numero_proximo = federais_por_data.get(&(e.tipo.as_str(), d)).and_then(|numeros| {
-                    let mut vizinhos = numeros.iter().copied().filter(|num| {
-                        diverge_um_digito(num, &e.numero) || transpoe_digitos(num, &e.numero)
-                    });
-                    let primeiro = vizinhos.next()?;
-                    vizinhos.all(|num| num == primeiro).then_some(primeiro)
-                });
+                let numeros = federais_por_data.get(&(e.tipo.as_str(), d)).map_or(&[][..], Vec::as_slice);
+                let proprio = (numero_no_proprio_cabecalho && n.data == d).then_some(n.numero.as_str());
+                let numero_proximo = numero_alternativo(&e.numero, proprio, numeros);
                 let mut v = base("citacao-data", conf);
                 if let Some(numero) = numero_proximo {
                     v["erro_em"] = json!("numero");
@@ -1086,7 +1092,9 @@ mod tests {
             let real = norma_do_acervo(&format!("federal/br-federal-{citado}.md"));
             let c = n.cits.iter().find(|c| c.ext.numero == numero).unwrap();
             assert_eq!(c.data_para_comparar(), Some(real.data.as_str()));
-            assert!(diverge_um_digito(&c.ext.numero, &real.numero) || transpoe_digitos(&c.ext.numero, &real.numero));
+            let proprio = (citante == citado && c.no_inicio_da_linha).then_some(real.numero.as_str());
+            let numeros = [real.numero.as_str(), "54110"];
+            assert_eq!(numero_alternativo(&c.ext.numero, proprio, &numeros), Some(real.numero.as_str()));
         }
     }
 
