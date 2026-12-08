@@ -58,17 +58,32 @@ fn valor_romano(c: u8) -> Option<u32> {
         b'X' => Some(10),
         b'L' => Some(50),
         b'C' => Some(100),
+        b'D' => Some(500),
+        b'M' => Some(1000),
         _ => None,
     }
 }
 
-/// Algarismos romanos de 1 a 399 (incisos), em bytes, sem alocação.
-pub fn para_romano_buf(mut n: u32, buf: &mut [u8; 16]) -> usize {
-    const T: [(u32, &[u8]); 9] =
-        [(100, b"C"), (90, b"XC"), (50, b"L"), (40, b"XL"), (10, b"X"), (9, b"IX"), (5, b"V"), (4, b"IV"), (1, b"I")];
+const ROMANO_MAX: u32 = 3999;
+// MMMDCCCLXXXVIII é a representação mais longa no intervalo.
+const ROMANO_BUF: usize = 15;
+
+/// Algarismos romanos de 1 a 3999 (incisos), em bytes, sem alocação.
+pub fn para_romano_buf(mut n: u32, buf: &mut [u8; ROMANO_BUF]) -> usize {
+    if n > ROMANO_MAX {
+        return 0;
+    }
+    const T: [(u32, &[u8]); 13] = [
+        (1000, b"M"), (900, b"CM"), (500, b"D"), (400, b"CD"), (100, b"C"),
+        (90, b"XC"), (50, b"L"), (40, b"XL"), (10, b"X"), (9, b"IX"),
+        (5, b"V"), (4, b"IV"), (1, b"I"),
+    ];
     let mut k = 0;
     for (v, r) in T {
-        while n >= v && k + r.len() <= buf.len() {
+        for _ in 0..3 {
+            if n < v {
+                break;
+            }
             buf[k..k + r.len()].copy_from_slice(r);
             k += r.len();
             n -= v;
@@ -79,8 +94,7 @@ pub fn para_romano_buf(mut n: u32, buf: &mut [u8; 16]) -> usize {
 
 /// Valor de um romano; só aceita a forma canônica ("IIII", "CIVIL" -> None).
 pub fn romano_bytes(s: &[u8]) -> Option<u32> {
-    // o maior inciso possível (≤ 399) é CCCLXXXVIII: 11 caracteres
-    if s.is_empty() || s.len() > 11 {
+    if s.is_empty() || s.len() > ROMANO_BUF {
         return None;
     }
     let (mut total, mut prev) = (0i64, 0i64);
@@ -93,11 +107,11 @@ pub fn romano_bytes(s: &[u8]) -> Option<u32> {
             prev = v;
         }
     }
-    if total <= 0 || total > 399 {
+    if total <= 0 || total > i64::from(ROMANO_MAX) {
         return None;
     }
     let n = total as u32;
-    let mut buf = [0u8; 16];
+    let mut buf = [0; ROMANO_BUF];
     let k = para_romano_buf(n, &mut buf);
     (&buf[..k] == s).then_some(n)
 }
@@ -219,6 +233,40 @@ mod provas {
         let c = mais_restritivo(a, b, inferior);
         assert_eq!(satisfaz(x, c, inferior), satisfaz(x, a, inferior) && satisfaz(x, b, inferior));
     }
+
+    #[kani::proof]
+    #[kani::solver(cadical)]
+    #[kani::unwind(17)]
+    fn romano_ida_e_volta() {
+        let n: u32 = kani::any();
+        kani::assume((1..=ROMANO_MAX).contains(&n));
+        let mut buf = [0; ROMANO_BUF];
+        let k = para_romano_buf(n, &mut buf);
+        assert_eq!(romano_bytes(&buf[..k]), Some(n));
+    }
+
+    /// Centavos, sinal e separador de milhar para valores até R$ 9.999,99.
+    #[kani::proof]
+    #[kani::solver(cadical)]
+    #[kani::unwind(32)]
+    fn reais_ida_e_volta() {
+        let v: i64 = kani::any();
+        kani::assume((-999_999..=999_999).contains(&v));
+        let s = formatar_reais(v);
+        let prefixo = if v < 0 { "-R$ " } else { "R$ " };
+        assert!(s.starts_with(prefixo));
+        let digitos = &s.as_bytes()[prefixo.len()..];
+        assert_eq!(digitos[digitos.len() - 3], b',');
+        assert_eq!(digitos.contains(&b'.'), v.abs() >= 100_000);
+        let mut lido = 0;
+        for &c in digitos {
+            if !matches!(c, b'.' | b',') {
+                assert!(c.is_ascii_digit());
+                lido = lido * 10 + i64::from(c - b'0');
+            }
+        }
+        assert_eq!(lido, v.abs());
+    }
 }
 
 #[cfg(test)]
@@ -226,39 +274,41 @@ mod tests {
     use super::*;
 
     /// Domínio finito: verificação exaustiva (prova completa, não amostra).
-    /// Todo inciso de 1 a 399 é escrito e lido de volta igual.
+    /// Todo inciso de 1 a 3999 é escrito e lido de volta igual.
     #[test]
     fn romanos_ida_e_volta_exaustivo() {
-        for n in 1..=399 {
-            let mut buf = [0u8; 16];
+        for n in 1..=ROMANO_MAX {
+            let mut buf = [0; ROMANO_BUF];
             let k = para_romano_buf(n, &mut buf);
             assert_eq!(romano_bytes(&buf[..k]), Some(n), "{n}");
         }
     }
 
-    /// Toda cadeia de 1 a 8 letras I/V/X/L/C (488.280 cadeias) que o leitor
+    /// Toda cadeia de 1 a 6 letras I/V/X/L/C/D/M que o leitor
     /// aceita é a grafia canônica do número; nenhuma grafia alternativa passa.
     #[test]
     fn romanos_so_canonicos_exaustivo() {
-        const L: [u8; 5] = [b'I', b'V', b'X', b'L', b'C'];
+        const L: [u8; 7] = *b"IVXLCDM";
         let mut aceitas = 0;
-        for len in 1..=8u32 {
-            for mut code in 0..5u32.pow(len) {
-                let mut s = [0u8; 8];
+        let base = L.len() as u32;
+        for len in 1..=6u32 {
+            for mut code in 0..base.pow(len) {
+                let mut s = [0u8; 6];
                 for i in 0..len as usize {
-                    s[i] = L[(code % 5) as usize];
-                    code /= 5;
+                    s[i] = L[(code % base) as usize];
+                    code /= base;
                 }
                 if let Some(n) = romano_bytes(&s[..len as usize]) {
-                    let mut buf = [0u8; 16];
+                    let mut buf = [0; ROMANO_BUF];
                     let k = para_romano_buf(n, &mut buf);
                     assert_eq!(&buf[..k], &s[..len as usize]);
                     aceitas += 1;
                 }
             }
         }
-        // cada número de 1 a 399 cuja grafia tem até 8 letras é aceito uma única vez
-        let esperado = (1..=399u32).filter(|&n| { let mut b = [0u8; 16]; para_romano_buf(n, &mut b) <= 8 }).count();
+        let esperado = (1..=ROMANO_MAX)
+            .filter(|&n| para_romano_buf(n, &mut [0; ROMANO_BUF]) <= 6)
+            .count();
         assert_eq!(aceitas, esperado);
     }
 
@@ -267,6 +317,12 @@ mod tests {
         assert_eq!(romano("XIV"), Some(14));
         assert_eq!(romano("CIVIL"), None);
         assert_eq!(romano("IIII"), None);
+        assert_eq!(romano("CD"), Some(400));
+        assert_eq!(romano("CDLXXIX"), Some(479));
+        assert_eq!(romano("DI"), Some(501));
+        assert_eq!(romano("MMMDCCCLXXXVIII"), Some(3888));
+        assert_eq!(romano("MMMCMXCIX"), Some(3999));
+        assert_eq!(romano("MMMM"), None);
         assert!(!data_valida(1963, 2, 29) && data_valida(2000, 2, 29) && !data_valida(1900, 2, 29));
         assert_eq!(civil(dias(1982, 12, 31)), (1982, 12, 31));
         assert_eq!(formatar_reais(1_300_000_000), "R$ 13.000.000,00");

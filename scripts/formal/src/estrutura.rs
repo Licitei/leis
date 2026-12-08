@@ -9,7 +9,7 @@ use std::sync::LazyLock;
 
 pub use crate::nucleo::romano;
 
-pub const ORD: &str = r"\s*(?:º|°|ª|o\b)?";
+pub const ORD: &str = r"\s*(?:\.?[º°]|ª|o\b)?";
 /// "1.022" ou "1022". O ponto de milhar não é o ponto final de "Art. 1.".
 const NUM_ART: &str = r"\d{1,3}(?:\.\d{3})+|\d+";
 
@@ -35,7 +35,7 @@ static RE_PAR: LazyLock<Regex> =
 static RE_PAR_UNICO: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"(?i)^(?:par[áa]grafo\s+|§\s*)[úu]nico\b").unwrap());
 static RE_INC: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"^([IVXLCivxlc]+)(?:[-–]([A-Z]))?\s*(?:[-–—]\s*|\.\s+)(\S)").unwrap());
+    LazyLock::new(|| Regex::new(r"^([IVXLCDMivxlcdm]+)(?:[-–]([A-Z]))?\s*(?:[-–—]\s*|\.\s+)(\S)").unwrap());
 /// Frase que abre bloco de alteração de outra norma ("passa a vigorar com a seguinte redação:").
 /// "acrescido" exige elemento da estrutura (artigo, capítulo, inciso…) ou "o seguinte:".
 /// "será acrescido das seguintes parcelas:" não abre bloco.
@@ -59,6 +59,9 @@ static RE_ANEXO: LazyLock<Regex> = LazyLock::new(|| {
 });
 static RE_ADCT: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(r"(?i)^(?:ADCT|ATO DAS DISPOSI[ÇC][ÕO]ES CONSTITUCIONAIS TRANSIT[ÓO]RIAS)\s*$").unwrap()
+});
+static RE_REGULAMENTO: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"(?i)^regulamento(?:\s*$|\s+d[aeo]s?\s+)").unwrap()
 });
 static RE_ALI: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(r"^([a-zA-Z])(?:[-–]([A-Z]))?(?:[).]\s+|\s+[-–—]\s+)(\S)").unwrap()
@@ -86,6 +89,7 @@ pub enum RotuloSegmento {
     Corpo,
     Adct,
     Anexo,
+    Regulamento,
 }
 
 pub struct Dispositivo {
@@ -341,7 +345,7 @@ impl Cursor {
 
 /// OCR: "Ill - ", "lI - " (l minúsculo no lugar de I) no rótulo do inciso.
 fn corrigir_ocr_inciso(s: &mut String) {
-    let tok: String = s.chars().take_while(|c| "IVXLCl".contains(*c)).collect();
+    let tok: String = s.chars().take_while(|c| "IVXLCDMl".contains(*c)).collect();
     if tok.contains('l') && tok.len() > 1 && tok.len() < 8 {
         let resto = s[tok.len()..].trim_start();
         if resto.starts_with(['-', '–', '—']) {
@@ -434,6 +438,10 @@ pub fn parse(texto: &str) -> Norma {
                 proximo_rotulo = Some(RotuloSegmento::Anexo);
             } else if RE_ADCT.is_match(titulo) {
                 proximo_rotulo = Some(RotuloSegmento::Adct);
+            } else if !titulo.ends_with(['.', ';', ',']) && RE_REGULAMENTO.is_match(titulo)
+                && (texto.starts_with('#') || titulo == titulo.to_uppercase())
+            {
+                proximo_rotulo = Some(RotuloSegmento::Regulamento);
             }
         }
         let tinha_art = cur.art.is_some();

@@ -83,7 +83,7 @@ pub struct Achado {
     pub grandeza: &'static str,
     pub testemunha: Option<String>,
     pub detalhe: String,
-    /// consulta SMT-LIB 2 reproduzível (z3 / cvc5) com o resultado esperado
+    /// Certificado SMT-LIB 2 reproduzível (Z3 ou cvc5); em SAT, fixa a testemunha.
     pub smt2: String,
 }
 
@@ -95,7 +95,7 @@ fn qty() -> String {
     // e "milhão"/"bilhão" precisam da vogal final — ã/õ seguidos de o não são \b.
     let escala = r"trilh(?:[ãa]o|[õo]es)|milh(?:[ãa]o|[õo]es)|bilh(?:[ãa]o|[õo]es)|mil";
     format!(
-        r"(?:R\$\s*[\d.]+(?:,\d{{1,2}})?(?:\s*\([^)]{{0,120}}\))?(?:\s*(?:{escala})\b)?|\d{{1,2}}{ORD}\s+de\s+(?:{MESES})\s+de\s+\d{{4}}|\d{{1,2}}/\d{{1,2}}/\d{{4}})"
+        r"(?:R\$\s*[\d.]+(?:,\d+)?(?:\s*\([^)]{{0,120}}\))?(?:\s*(?:{escala})\b)?|\d{{1,2}}{ORD}\s+de\s+(?:{MESES})\s+de\s+\d{{4}}|\d{{1,2}}/\d{{1,2}}/\d{{4}})"
     )
 }
 
@@ -112,8 +112,10 @@ static RE_LIMITE: LazyLock<Regex> = LazyLock::new(|| {
           | \b{de}\s+{p}(?P<r1>{q})\s+(?:{a}|at[ée])\s+{p}(?P<r2>{q})
           | \b(?P<op>
                 igual\s+ou\s+(?:{sup}|{inf}|posterior|anterior)\s+{a}
+              | (?:{sup}|{inf}|posterior|anterior)\s+ou\s+igual\s+{a}
               | n[ãa]o\s+(?:{inf}|{sup})\s+{a}
               | n[ãa]o\s+excedente\s+(?:{a}|{de})
+              | n[ãa]o\s+(?:exced[ae]r?|ultrapass[ae]r?)(?:\s+{a})?
               | (?:{sup}|{inf}|posterior|anterior|limitad[oa])\s+{a}
               | (?:acima|abaixo|mais|menos|antes|depois|a\s+partir)\s+{de}
               | (?:maior|menor)\s+(?:do\s+)?que
@@ -125,7 +127,7 @@ static RE_LIMITE: LazyLock<Regex> = LazyLock::new(|| {
 });
 static RE_VALOR: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(
-        r"(?i)^R\$\s*(\d+(?:\.\d{3})*)(?:,(\d{1,2}))?\.*(?:\s*\([^)]*\))?(?:\s*(trilh(?:[ãa]o|[õo]es)|milh(?:[ãa]o|[õo]es)|bilh(?:[ãa]o|[õo]es)|mil)\b)?$",
+        r"(?i)^R\$\s*(\d+(?:\.\d{3})*)(?:,(?P<virgula>\d{1,2})|\.(?P<ponto>\d{2}))?\.*(?:\s*\([^)]*\))?(?:\s*(?P<escala>trilh(?:[ãa]o|[õo]es)|milh(?:[ãa]o|[õo]es)|bilh(?:[ãa]o|[õo]es)|mil)\b)?$",
     )
     .unwrap()
 });
@@ -135,8 +137,11 @@ static RE_DATA_EXT: LazyLock<Regex> = LazyLock::new(|| {
 static RE_DATA_NUM: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"^(\d{1,2})/(\d{1,2})/(\d{4})").unwrap());
 /// Texto entre dois limites que ainda os liga na mesma condição.
 static RE_ELO: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?i)^[\s,]*(?:e\s+)?[\s,]*$").unwrap());
-
-
+static RE_QUALIFICADOR: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"(?i)\b(?:quando|para\s+(?:[oa]s?|pessoas?)|no\s+caso\s+de|aos|às)\s+").unwrap()
+});
+static RE_QUALIFICADOR_ANTES: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"(?i)\b(?:quando|no\s+caso\s+de)\s+([^,;:.]+)").unwrap());
 
 fn mes(s: &str) -> Option<i64> {
     let s = s.to_lowercase().replace('ç', "c");
@@ -147,8 +152,12 @@ fn mes(s: &str) -> Option<i64> {
 fn quantidade(q: &str) -> Option<(Grandeza, i64)> {
     if let Some(c) = RE_VALOR.captures(q) {
         let inteiro: i64 = c[1].replace('.', "").parse().ok()?;
-        let cent: i64 = c.get(2).map(|m| format!("{:0<2}", m.as_str()).parse().unwrap_or(0)).unwrap_or(0);
-        let mult: i64 = match c.get(3).map(|m| m.as_str().to_lowercase()) {
+        let fracao = c.name("virgula").or_else(|| c.name("ponto"));
+        let cent: i64 = match fracao {
+            Some(m) => format!("{:0<2}", m.as_str()).parse().ok()?,
+            None => 0,
+        };
+        let mult: i64 = match c.name("escala").map(|m| m.as_str().to_lowercase()) {
             Some(m) if m == "mil" => 1_000,
             Some(m) if m.starts_with("milh") => 1_000_000,
             Some(m) if m.starts_with("bilh") => 1_000_000_000,
@@ -175,14 +184,17 @@ fn quantidade(q: &str) -> Option<(Grandeza, i64)> {
 }
 
 /// "CR$" / "NCr$" não é real: o R$ cola numa letra. O regex não tem lookbehind.
-fn moeda_colada(s: &str, m: &regex::Match) -> bool {
+fn moeda_ou_unidade_colada(s: &str, m: &regex::Match) -> bool {
     let texto = m.as_str();
     let desloc = texto.find(|c: char| !c.is_whitespace()).unwrap_or(0);
     let inicio = m.start() + desloc;
     let rest = s.get(inicio..).unwrap_or("");
     let b = rest.as_bytes();
     if b.len() >= 2 && b[0].eq_ignore_ascii_case(&b'r') && b[1] == b'$' {
-        return s[..inicio].chars().next_back().is_some_and(|c| c.is_alphabetic());
+        let depois = &s[m.end()..];
+        return s[..inicio].chars().next_back().is_some_and(|c| c.is_alphabetic())
+            || depois.chars().next().is_some_and(|c| c.is_alphanumeric())
+            || depois.trim_start().starts_with('/');
     }
     false
 }
@@ -191,7 +203,7 @@ fn limites(s: &str) -> Vec<Limite> {
     let mut out = Vec::new();
     for c in RE_LIMITE.captures_iter(s) {
         let m0 = c.get(0).unwrap();
-        if ["e1", "e2", "r1", "r2", "q"].iter().any(|g| c.name(g).is_some_and(|m| moeda_colada(s, &m))) {
+        if ["e1", "e2", "r1", "r2", "q"].iter().any(|g| c.name(g).is_some_and(|m| moeda_ou_unidade_colada(s, &m))) {
             continue;
         }
         let par = |a: &str, b: &str| -> Option<(Grandeza, i64, i64)> {
@@ -209,13 +221,13 @@ fn limites(s: &str) -> Vec<Limite> {
         let op = op.split_whitespace().collect::<Vec<_>>().join(" ");
         let has = |w: &str| op.contains(w);
         // Formas negadas e compostas antes das simples: "não superior" contém "superior".
-        let (min, max) = if has("não superior") || has("nao superior") || has("não excedente")
-            || has("nao excedente") || has("igual ou inferior") || has("igual ou anterior")
+        let (min, max) = if has("não superior") || has("nao superior") || has("exced") || has("ultrapass")
+            || has("igual ou inferior") || has("igual ou anterior") || has("inferior ou igual") || has("anterior ou igual")
             || has("até") || has("ate") || has("máximo") || has("maximo") || has("limitad")
         {
             (None, Some((v, true)))
-        } else if has("não inferior") || has("nao inferior") || has("igual ou superior")
-            || has("igual ou posterior") || has("a partir") || has("mínimo") || has("minimo")
+        } else if has("não inferior") || has("nao inferior") || has("igual ou superior") || has("superior ou igual")
+            || has("igual ou posterior") || has("posterior ou igual") || has("a partir") || has("mínimo") || has("minimo")
         {
             (Some((v, true)), None)
         } else if has("superior") || has("acima") || has("mais ") || has("maior") || has("posterior")
@@ -236,10 +248,9 @@ pub fn intervalos(s: &str) -> Vec<Intervalo> {
     for l in limites(s) {
         if let Some(u) = out.last_mut() {
             let elo = &s[u.fim.min(l.ini)..l.ini];
-            let oposto = (u.min.is_some() != u.max.is_some())
-                && (l.min.is_some() != l.max.is_some())
-                && (u.min.is_some() != l.min.is_some());
-            if u.g == l.g && u.n_limites == 1 && oposto && RE_ELO.is_match(elo) {
+            let unilaterais = (u.n_limites > 1 || u.min.is_some() != u.max.is_some())
+                && (l.min.is_some() != l.max.is_some());
+            if u.g == l.g && unilaterais && RE_ELO.is_match(elo) {
                 u.fim = l.fim;
                 u.n_limites += 1;
                 // conjunção: guarda o mais restritivo, mas preserva contradição
@@ -336,6 +347,22 @@ fn descrever(iv: &Intervalo) -> String {
     [lo, hi].into_iter().flatten().collect::<Vec<_>>().join(" e ")
 }
 
+/// Partes explicitamente condicionadas a sujeitos ou situações diferentes.
+fn qualificador(s: &str, iv: &Intervalo) -> Option<String> {
+    let antes = RE_QUALIFICADOR_ANTES.captures(&s[..iv.ini]).map(|c| c[1].to_lowercase());
+    let depois = &s[iv.fim..];
+    let depois = RE_QUALIFICADOR.find(depois).and_then(|m| {
+        depois[..m.start()].chars().all(|c| c.is_whitespace() || c == ',').then(|| {
+            depois[m.end()..].split([',', ';', '.']).next().unwrap_or_default().trim().to_lowercase()
+        })
+    });
+    match (antes, depois) {
+        (None, d) => d,
+        (a, None) => a,
+        (Some(a), Some(d)) => Some(format!("{a}; {d}")),
+    }
+}
+
 pub fn analisar(n: &Norma) -> Vec<Achado> {
     let mut out = Vec::new();
     let x = Int::new_const("x");
@@ -395,6 +422,11 @@ pub fn analisar(n: &Norma) -> Vec<Achado> {
         }
         let g = v[0].2.g;
         if v.iter().any(|(_, _, iv)| iv.g != g) {
+            continue;
+        }
+        let qualificador_de = |(_, linha, iv): &(&str, usize, Intervalo)| qualificador(&n.corpo[*linha - 1], iv);
+        let primeiro = qualificador_de(&v[0]);
+        if v[1..].iter().any(|faixa| qualificador_de(faixa) != primeiro) {
             continue;
         }
         // faixas de verdade: limites diferentes entre si e ao menos um irmão com os dois lados
@@ -629,6 +661,52 @@ mod tests {
         assert_eq!(quantidade("R$ 99999999999999999,00"), None);
         assert_eq!(quantidade("R$ 100000 trilhões"), None);
         assert_eq!(quantidade("R$ 2 trilhões"), Some((Grandeza::Valor, 200_000_000_000_000)));
+        let aberto = intervalos("superior a R$ 92.233.720.368.547.758,07");
+        let fechado = intervalos("até R$ 92.233.720.368.547.758,07");
+        assert_eq!(medida(&aberto[0], &fechado[0]), None);
+    }
+
+    #[test]
+    fn ponto_decimal_e_unidade_composta() {
+        assert_eq!(quantidade("R$ 2.103.840.00 (dois milhões, cento e três mil, oitocentos e quarenta reais)"), Some((Grandeza::Valor, 210_384_000)));
+        assert_eq!(quantidade("R$ 10.000.00,00"), None);
+        assert!(intervalos("até R$2.000/m²").is_empty());
+        assert!(intervalos("até R$2.000 / m²").is_empty());
+        assert!(intervalos("até R$2.000m²").is_empty());
+        assert!(intervalos("até R$ 12,345").is_empty());
+    }
+
+    #[test]
+    fn combina_todos_os_limites_unilaterais() {
+        for op in ["inferior ou igual a", "não exceda", "não exceda a", "não exceder", "não ultrapasse", "não ultrapassar"] {
+            let ivs = intervalos(&format!("superior ou igual a R$ 10 e {op} R$ 15 e superior a R$ 20 e inferior a R$ 30"));
+            assert_eq!(ivs.len(), 1, "{op}: {ivs:?}");
+            assert_eq!(ivs[0].min, Some((2000, false)));
+            assert_eq!(ivs[0].max, Some((1500, true)));
+            assert_eq!(ivs[0].n_limites, 4);
+        }
+        let ivs = intervalos("superior a R$ 10 e superior a R$ 20 e inferior a R$ 15");
+        assert_eq!(ivs[0].min, Some((2000, false)));
+        assert_eq!(ivs[0].max, Some((1500, false)));
+    }
+
+    #[test]
+    fn sujeitos_distintos_nao_formam_faixas_irmas() {
+        for texto in [
+            "Art. 1º A multa será:\nI - de R$ 1.000,00 a R$ 100.000,00, quando a infração for cometida por pessoa natural; ou\nII - de R$ 10.000,00 a R$ 10.000.000,00, quando a infração for cometida por pessoa jurídica.",
+            "Art. 1º A multa será:\nI – de R$ 3.000,00 a R$ 5.000,00 aos infringentes primários;\nII – de R$ 5.000,00 a R$ 10.000,00 aos infringentes reincidentes.",
+            "Art. 1º A multa será:\na) quando projeto de colonização, a multa simples variará de R$700,00 a R$1.400,00;\nb) quando projeto de loteamento, a multa simples variará de R$2.000,00 a R$4.000,00.",
+        ] {
+            assert!(analisar(&parse(texto)).is_empty(), "{texto}");
+        }
+    }
+
+    #[test]
+    fn niveis_da_mesma_escala_preservam_lacuna() {
+        // federal/br-federal-decreto-2020-12-18-10586.md, faixas da multa por gravidade.
+        let t = "Art. 1º Multas:\nI – de R$ 1.000,00 até R$ 4.000,00, para infração de natureza leve;\nII – de R$ 4.001,00 até R$ 12.000,00, para infração de natureza grave; e\nIII – de R$ 12.001,00 até R$ 36.000,00, para infração de natureza gravíssima.";
+        let a = analisar(&parse(t));
+        assert_eq!(a.iter().filter(|a| a.tipo == "faixas-lacuna-fronteira").count(), 2, "{a:?}");
     }
 
     #[test]
