@@ -2,6 +2,7 @@
 //! remissões e aponta erros lógicos.
 //!
 //! Uso: formal SAÍDA.jsonl [DIR ...]   (padrão: federal estaduais municipais)
+//!      formal lean SAÍDA-DIR NORMA.md [NORMA.md ...]
 //!
 //! Tipos de achado:
 //!   interna-inexistente              remissão interna a dispositivo que não existe
@@ -23,6 +24,7 @@
 mod condicoes;
 mod estrutura;
 mod extenso;
+mod lean;
 mod nucleo;
 mod remissoes;
 
@@ -33,6 +35,7 @@ use remissoes::{AnoCitado, Citacao, Escopo, Externa, Remissao};
 use serde_json::{json, Value};
 use std::collections::{BTreeMap, HashMap, HashSet};
 use std::fs::File;
+use std::hash::Hash;
 use std::io::{BufWriter, Write};
 use std::path::{Path, PathBuf};
 use std::sync::LazyLock;
@@ -79,20 +82,34 @@ enum EstadoDispositivo {
     Vivo,
 }
 
+impl From<&estrutura::Dispositivo> for EstadoDispositivo {
+    fn from(d: &estrutura::Dispositivo) -> Self {
+        if d.vetado {
+            Self::Vetado
+        } else if d.revogado {
+            Self::Revogado
+        } else {
+            Self::Vivo
+        }
+    }
+}
+
 impl Info {
     fn caminhos(&self) -> &HashSet<String> {
         self.caminhos_unificados.as_ref().unwrap_or(&self.segmentos[0].caminhos)
     }
 
-    fn segmento_de(&self, linha: usize) -> &Segmento {
-        let posicao = self.segmentos.partition_point(|s| s.inicio <= linha).saturating_sub(1);
-        &self.segmentos[posicao]
+    fn segmento_de(&self, linha: usize) -> usize {
+        self.segmentos.partition_point(|s| s.inicio <= linha).saturating_sub(1)
     }
 }
 
 fn processar(path: &Path) -> Option<Info> {
     let texto = std::fs::read_to_string(path).ok()?;
-    let n = estrutura::parse(&texto);
+    processar_norma(path, estrutura::parse(&texto))
+}
+
+fn processar_norma(path: &Path, n: estrutura::Norma) -> Option<Info> {
     let (rems, cits, datas) = remissoes::extrair(&n);
     #[cfg(feature = "solver")]
     let conds = condicoes::analisar(&n);
@@ -119,13 +136,7 @@ fn processar(path: &Path) -> Option<Info> {
             segmento.inicio = d.linha;
             segmento.rotulo = d.rotulo_segmento;
         }
-        let estado = if d.vetado {
-            EstadoDispositivo::Vetado
-        } else if d.revogado {
-            EstadoDispositivo::Revogado
-        } else {
-            EstadoDispositivo::Vivo
-        };
+        let estado = EstadoDispositivo::from(d);
         let registrado = segmento.estados.entry(d.caminho.clone()).or_insert(estado);
         *registrado = (*registrado).max(estado);
     }
@@ -373,6 +384,80 @@ fn qualificador_compativel(tipo: &str, q: &str) -> bool {
     }
 }
 
+enum QuebraInterna {
+    Ausente { prefixo: String, deslocada: Option<String>, renumerado: bool },
+    Revogada,
+    Vetada,
+}
+
+impl QuebraInterna {
+    fn tipo(&self) -> &'static str {
+        match self {
+            Self::Ausente { deslocada: Some(_), .. } => "interna-deslocada",
+            Self::Ausente { .. } => "interna-inexistente",
+            Self::Revogada => "interna-revogada",
+            Self::Vetada => "interna-vetada",
+        }
+    }
+}
+
+enum Interna {
+    QualificadorIncompativel,
+    Sombra,
+    Resolvida { segmento: usize },
+    Quebrada { segmento: usize, quebra: QuebraInterna, confianca: &'static str },
+}
+
+fn chave_remissao(r: &Remissao) -> impl Eq + Hash + '_ {
+    let externa = r.ext.as_ref().map(|e| (e.tipo.as_str(), e.numero.as_str(), e.ano));
+    (r.linha, r.alvo.as_str(), r.escopo, externa)
+}
+
+/// Classifica uma remissão própria ou relativa, tanto na varredura quanto na exportação.
+fn remissao_interna(n: &Info, r: &Remissao) -> Interna {
+    if r.qualificador.as_deref().is_some_and(|q| !qualificador_compativel(&n.tipo, q)) {
+        return Interna::QualificadorIncompativel;
+    }
+    let origem = n.segmento_de(r.linha);
+    let anexo_em_texto_simples = n.linha_anexo.is_some_and(|a| r.linha >= a);
+    let no_anexo = matches!(n.segmentos[origem].rotulo, Some(RotuloSegmento::Anexo | RotuloSegmento::Adct))
+        || anexo_em_texto_simples;
+    let art = r.alvo.split('/').next().unwrap_or_default();
+    let aponta_corpo = no_anexo && r.escopo == Escopo::Proprio && n.segmentos[0].caminhos.contains(art);
+    let segmento = if aponta_corpo { 0 } else { origem };
+    let caminhos = &n.segmentos[segmento].caminhos;
+
+    if let Some(prefixo) = falta(caminhos, &r.alvo) {
+        if n.sombra.contains(&r.alvo) {
+            return Interna::Sombra;
+        }
+        // Redações antigas e caminhos homônimos em outros segmentos são incertos.
+        let renumerado = (prefixo.ends_with("/par:unico") || r.riscada || r.redacao_anterior)
+            && paragrafo_renumerado(caminhos, &r.alvo, &prefixo);
+        let confianca = if anexo_em_texto_simples || (no_anexo && !aponta_corpo)
+            || renumerado || n.caminhos().contains(&r.alvo)
+        {
+            "baixa"
+        } else {
+            match confianca(n, caminhos, &r.alvo, &prefixo) {
+                "alta" if r.riscada || r.composta => "media",
+                c => c,
+            }
+        };
+        let deslocada = deslocamento(caminhos, &r.alvo);
+        let quebra = QuebraInterna::Ausente { prefixo, deslocada, renumerado };
+        return Interna::Quebrada { segmento, quebra, confianca };
+    }
+
+    let quebra = match n.segmentos[segmento].estados.get(&r.alvo) {
+        Some(EstadoDispositivo::Vetado) => QuebraInterna::Vetada,
+        Some(EstadoDispositivo::Revogado) => QuebraInterna::Revogada,
+        Some(EstadoDispositivo::Vivo) | None => return Interna::Resolvida { segmento },
+    };
+    let confianca = if no_anexo || r.riscada { "baixa" } else { "media" };
+    Interna::Quebrada { segmento, quebra, confianca }
+}
+
 /// Série de numeração em vigor na data. None = não comparável entre anos.
 fn serie_numeracao(tipo: &str, data: &str) -> Option<u8> {
     match tipo {
@@ -465,13 +550,16 @@ const TIPOS_NUMERADOS: [&str; 6] =
 #[derive(Debug)]
 enum Cli {
     Ajuda,
+    Lean { saida: PathBuf, normas: Vec<PathBuf> },
     Varrer { saida: PathBuf, dirs: Vec<String> },
 }
 
 fn uso() -> &'static str {
     "uso: formal SAÍDA.jsonl [DIR ...]\n\
      varre DIR (padrão: federal estaduais municipais, a partir do diretório atual)\n\
-     e grava os achados em SAÍDA.jsonl. O diretório pai da saída é criado se faltar."
+     e grava os achados em SAÍDA.jsonl. O diretório pai da saída é criado se faltar.\n\
+     uso: formal lean SAÍDA-DIR NORMA.md [NORMA.md ...]\n\
+     exporta as remissões internas como um projeto Lean em SAÍDA-DIR."
 }
 
 fn interpretar(args: &[String]) -> Result<Cli, (i32, String)> {
@@ -481,6 +569,15 @@ fn interpretar(args: &[String]) -> Result<Cli, (i32, String)> {
     let Some(saida) = args.first() else {
         return Err((2, uso().to_string()));
     };
+    if saida == "lean" {
+        let [_, diretorio, _, ..] = args else {
+            return Err((2, uso().to_string()));
+        };
+        return Ok(Cli::Lean {
+            saida: diretorio.into(),
+            normas: args[2..].iter().map(PathBuf::from).collect(),
+        });
+    }
     let dirs: Vec<String> = if args.len() > 1 {
         args[1..].to_vec()
     } else {
@@ -512,9 +609,19 @@ fn main() {
             std::process::exit(code);
         }
     };
-    let Cli::Varrer { saida, dirs } = cli else {
-        println!("{}", uso());
-        return;
+    let (saida, dirs) = match cli {
+        Cli::Ajuda => {
+            println!("{}", uso());
+            return;
+        }
+        Cli::Lean { saida, normas } => {
+            if let Err(e) = lean::exportar(&saida, &normas) {
+                eprintln!("{e}");
+                std::process::exit(1);
+            }
+            return;
+        }
+        Cli::Varrer { saida, dirs } => (saida, dirs),
     };
     // Abre a saída antes da varredura: diretório pai ausente é erro, não panic no fim.
     let f = match abrir_saida(&saida) {
@@ -592,78 +699,36 @@ fn main() {
             for r in &n.rems {
                 conta("remissoes".into());
                 conta(format!("remissoes_{}", r.escopo.nome()));
-                let ext_id = r.ext.as_ref().map(|e| (e.tipo.as_str(), e.numero.as_str(), e.ano));
-                if !vistos.insert((r.linha, r.alvo.as_str(), r.escopo, ext_id)) {
+                if !vistos.insert(chave_remissao(r)) {
                     continue;
                 }
                 match r.escopo {
-                    Escopo::Proprio | Escopo::Relativo => {
-                        if r.qualificador.as_deref().is_some_and(|q| !qualificador_compativel(&n.tipo, q)) {
-                            conta("self_qualificador_incompativel".into());
-                            continue;
-                        }
-                        let origem = n.segmento_de(r.linha);
-                        let anexo_em_texto_simples = n.linha_anexo.is_some_and(|a| r.linha >= a);
-                        let no_anexo = matches!(origem.rotulo, Some(RotuloSegmento::Anexo | RotuloSegmento::Adct))
-                            || anexo_em_texto_simples;
-                        let corpo = &n.segmentos[0];
-                        let art = r.alvo.split('/').next().unwrap_or_default();
-                        let aponta_corpo = no_anexo && r.escopo == Escopo::Proprio && corpo.caminhos.contains(art);
-                        let segmento = if aponta_corpo { corpo } else { origem };
-                        let caminhos = &segmento.caminhos;
-                        if let Some(q) = falta(caminhos, &r.alvo) {
-                            if n.sombra.contains(&r.alvo) {
-                                conta("resolvida_na_sombra".into());
-                                continue;
-                            }
-                            // No mesmo ato, chamar de § 1º o parágrafo único é
-                            // um desvio verificável. Redações antigas são incertas.
-                            let renumerado = (q.ends_with("/par:unico") || r.riscada || r.redacao_anterior)
-                                && paragrafo_renumerado(caminhos, &r.alvo, &q);
-                            if renumerado {
-                                conta("paragrafo_renumerado".into());
-                            }
-                            let conf = if anexo_em_texto_simples || (no_anexo && !aponta_corpo)
-                                || renumerado || n.caminhos().contains(&r.alvo)
-                            {
-                                "baixa" // anexo, renumeração ou caminho homônimo em outro segmento
-                            } else {
-                                match confianca(n, caminhos, &r.alvo, &q) {
-                                    "alta" if r.riscada || r.composta => "media",
-                                    c => c,
+                    Escopo::Proprio | Escopo::Relativo => match remissao_interna(n, r) {
+                        Interna::QualificadorIncompativel => conta("self_qualificador_incompativel".into()),
+                        Interna::Sombra => conta("resolvida_na_sombra".into()),
+                        Interna::Resolvida { .. } => {}
+                        Interna::Quebrada { segmento, quebra, confianca } => {
+                            let tipo = quebra.tipo();
+                            let mut v = base(tipo, confianca);
+                            v["linha"] = json!(r.linha);
+                            v["trecho"] = json!(r.trecho);
+                            v["origem"] = json!(r.origem);
+                            v["alvo"] = json!(r.alvo);
+                            if let QuebraInterna::Ausente { prefixo, deslocada, renumerado } = quebra {
+                                if renumerado {
+                                    conta("paragrafo_renumerado".into());
                                 }
-                            };
-                            let existentes = q.rsplit_once('/').map(|(pai, ult)| {
-                                filhos(caminhos, pai, ult.split(':').next().unwrap_or(""))
-                            });
-                            let deslocada = deslocamento(caminhos, &r.alvo);
-                            let tipo = if deslocada.is_some() { "interna-deslocada" } else { "interna-inexistente" };
-                            let mut v = base(tipo, conf);
-                            v["encontrado_em"] = json!(deslocada);
-                            v["linha"] = json!(r.linha);
-                            v["trecho"] = json!(r.trecho);
-                            v["origem"] = json!(r.origem);
-                            v["alvo"] = json!(r.alvo);
-                            v["quebra"] = json!(q);
-                            v["existentes"] = json!(existentes);
-                            conta(format!("{tipo}/{conf}"));
-                            out.push(v);
-                        } else if let Some(estado) = segmento.estados.get(&r.alvo) {
-                            let tipo = match estado {
-                                EstadoDispositivo::Vetado => "interna-vetada",
-                                EstadoDispositivo::Revogado => "interna-revogada",
-                                EstadoDispositivo::Vivo => continue,
-                            };
-                            let conf = if no_anexo || r.riscada { "baixa" } else { "media" };
-                            let mut v = base(tipo, conf);
-                            v["linha"] = json!(r.linha);
-                            v["trecho"] = json!(r.trecho);
-                            v["origem"] = json!(r.origem);
-                            v["alvo"] = json!(r.alvo);
-                            conta(format!("{tipo}/{conf}"));
+                                let existentes = prefixo.rsplit_once('/').map(|(pai, ult)| {
+                                    filhos(&n.segmentos[segmento].caminhos, pai, ult.split(':').next().unwrap_or(""))
+                                });
+                                v["encontrado_em"] = json!(deslocada);
+                                v["quebra"] = json!(prefixo);
+                                v["existentes"] = json!(existentes);
+                            }
+                            conta(format!("{tipo}/{confianca}"));
                             out.push(v);
                         }
-                    }
+                    },
                     Escopo::Externo => {
                         let Some(e) = &r.ext else { continue };
                         if n.esfera != "federal" && !e.federal {
@@ -949,13 +1014,13 @@ mod tests {
     fn lote2_remissao_usa_segmento_e_considera_renumeracao() {
         // federal/br-federal-decreto-1991-01-18-12.md, art. 2º do decreto e art. 2º do Anexo I.
         let n = norma_do_acervo("federal/br-federal-decreto-1991-01-18-12.md");
-        assert_eq!(n.segmento_de(15).rotulo, Some(RotuloSegmento::Corpo));
-        assert_eq!(falta(&n.segmento_de(15).caminhos, "art:2/inc:1").as_deref(), Some("art:2/inc:1"));
-        assert_eq!(n.segmento_de(43).rotulo, Some(RotuloSegmento::Anexo));
-        assert!(falta(&n.segmento_de(43).caminhos, "art:2/inc:1").is_none());
+        assert_eq!(n.segmentos[n.segmento_de(15)].rotulo, Some(RotuloSegmento::Corpo));
+        assert_eq!(falta(&n.segmentos[n.segmento_de(15)].caminhos, "art:2/inc:1").as_deref(), Some("art:2/inc:1"));
+        assert_eq!(n.segmentos[n.segmento_de(43)].rotulo, Some(RotuloSegmento::Anexo));
+        assert!(falta(&n.segmentos[n.segmento_de(43)].caminhos, "art:2/inc:1").is_none());
         // federal/br-federal-medida-provisoria-2000-06-29-2052.md, remissão histórica ao art. 16.
         let n = norma_do_acervo("federal/br-federal-medida-provisoria-2000-06-29-2052.md");
-        let c = &n.segmento_de(113).caminhos;
+        let c = &n.segmentos[n.segmento_de(113)].caminhos;
         assert!(paragrafo_renumerado(c, "art:16/par:unico", "art:16/par:unico"));
         assert!(!paragrafo_renumerado(c, "art:16/par:unico/inc:99", "art:16/par:unico"));
         assert!(paragrafo_renumerado(&HashSet::from(["art:16/par:unico".into()]), "art:16/par:1", "art:16/par:1"));
@@ -978,8 +1043,7 @@ mod tests {
         let mut b = a.clone();
         b.ext.as_mut().unwrap().tipo = "decreto".into();
         b.ext.as_mut().unwrap().ano = Some(AnoCitado::Completo(1991));
-        let chave = |r: &Remissao| r.ext.as_ref().map(|e| (e.tipo.clone(), e.numero.clone(), e.ano));
-        assert_ne!(chave(&a), chave(&b));
+        assert!(chave_remissao(&a) != chave_remissao(&b));
     }
 
     #[test]
@@ -987,6 +1051,11 @@ mod tests {
         assert!(matches!(interpretar(&["--help".into()]), Ok(Cli::Ajuda)));
         assert!(matches!(interpretar(&["-h".into()]), Ok(Cli::Ajuda)));
         assert!(interpretar(&[]).is_err());
+        assert!(interpretar(&["lean".into(), "saida".into()]).is_err());
+        assert!(matches!(
+            interpretar(&["lean".into(), "saida".into(), "norma.md".into()]),
+            Ok(Cli::Lean { saida, normas }) if saida == Path::new("saida") && normas == [Path::new("norma.md")]
+        ));
         let err = interpretar(&["saida.jsonl".into(), "/caminho/que/nao/existe-leis-formal".into()]).unwrap_err();
         assert!(err.1.contains("inexistente"), "{}", err.1);
 

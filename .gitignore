@@ -4,3 +4,5 @@ __pycache__/
 
 # Ferramenta formal (Rust)
 /scripts/formal/target/
+/scripts/formal/lean/.lake/
+/scripts/formal/lean/lake-manifest.json

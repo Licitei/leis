@@ -1,0 +1,44 @@
+name: Certificados Lean
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/formal-lean.yml'
+      - 'scripts/formal/**'
+      - 'federal/**'
+      - 'estaduais/**'
+      - 'municipais/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  piloto:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar Elan 4.2.4
+        run: |
+          elan_archive="$RUNNER_TEMP/elan.tar.gz"
+          curl --fail --silent --show-error --location \
+            https://github.com/leanprover/elan/releases/download/v4.2.4/elan-x86_64-unknown-linux-gnu.tar.gz \
+            --output "$elan_archive"
+          echo "42b94d4244e8353142c456ec0e4ca6528fd898a6c604d4059f494e706e431f63  $elan_archive" | sha256sum --check
+          tar -xzf "$elan_archive" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --default-toolchain none --no-modify-path
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Construir o exportador sem Z3
+        env:
+          CARGO_TARGET_DIR: ${{ runner.temp }}/formal-target
+        run: cargo build --locked --manifest-path scripts/formal/Cargo.toml --no-default-features
+      - name: Conferir o exemplo e auditar os axiomas
+        working-directory: scripts/formal/lean
+        run: lake build
+      - name: Exportar o piloto e comparar as quebras com a varredura Rust
+        run: python3 scripts/formal/piloto_lean.py "$RUNNER_TEMP/formal-target/debug/formal" "$RUNNER_TEMP/certificados-lean"
+      - name: Verificar as provas do piloto e auditar os axiomas
+        working-directory: ${{ runner.temp }}/certificados-lean
+        run: lake build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: certificados-lean
+          path: ${{ runner.temp }}/certificados-lean

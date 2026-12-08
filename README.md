@@ -103,3 +103,50 @@ Ao pessoal da **Supersonic Labs**, pela inspiração de tornar a legislação br
 Este é um acervo independente, mantido pelo [Minutei](https://minutei.legal), a partir de fontes oficiais.
 
 CTN e SUS: as edições do Planalto da [Lei 5.172/1966](federal/br-federal-lei-1966-10-25-5172.md) e da [Lei 8.080/1990](federal/br-federal-lei-1990-09-19-8080.md) têm [fontes e provas de cobertura integral](provas/nucleo-federal-ctn-sus/README.md), sem certificação de vigência.
+
+## Certificados Lean
+
+O [verificador formal](scripts/formal/) extrai do Markdown os dispositivos, seus
+estados e as remissões internas com a linha de origem. O subcomando `lean` exporta
+um projeto Lean 4 com um módulo por edição. Cada remissão interna classificada
+pela varredura tem um teorema `remissao_resolve` ou `remissao_quebrada`. A prova
+confere se o alvo existe e está marcado como vivo, se está ausente, ou se as
+ocorrências extraídas o deixam revogado ou vetado. Uma remissão deslocada
+também prova a existência do caminho alternativo no mesmo artigo e segmento.
+Corpo, ADCT e anexos são distinguidos pelo número do segmento. O núcleo expõe
+ainda `designacao_unica`, a propriedade de que os dispositivos vivos têm
+designações distintas em cada segmento.
+
+Os teoremas valem para o **modelo extraído**. A correspondência do modelo com o
+Markdown, a escolha do segmento alvo e a fidelidade da fonte dependem da
+extração Rust e da conferência editorial. O estado `vivo` é a marca do parser
+para a edição consultada. A varredura deixa de classificar remissões cujo
+qualificador aponta para outro tipo de ato ou cujo dispositivo aparece apenas
+em um bloco de alteração ou citação. Remissões externas e remissões
+explicitamente tratadas como `Escopo::Anexo` ficam fora desta exportação.
+
+Para gerar o piloto, execute os comandos abaixo na raiz do repositório com
+Rust, Python 3 e Elan disponíveis.
+
+```sh
+cargo build --locked --manifest-path scripts/formal/Cargo.toml --no-default-features
+saida="$HOME/.cache/ci-tmp/leis-formal/lean/piloto"
+python3 scripts/formal/piloto_lean.py scripts/formal/target/debug/formal "$saida"
+(cd "$saida" && lake build)
+```
+
+O piloto cobre a edição histórica e a consolidada da Lei 14.133/2021, a
+LC 123/2006 consolidada, a Constituição Federal de 1988 com o ADCT e sete normas
+com achados confirmados. A comparação reproduz os achados da varredura Rust
+para os arquivos selecionados e cruza os casos revisados com os nomes dos
+teoremas. Para conferir também os registros da revisão quando disponíveis,
+passe `--golden /caminho/verificados.jsonl` ao script do piloto.
+
+Para exportar outros arquivos, execute
+`scripts/formal/target/debug/formal lean "$saida" NORMA.md [OUTRA.md ...]`.
+Qualquer pessoa com o projeto exportado pode executar `lake build` no diretório
+de saída usando apenas a versão de Lean fixada em `lean-toolchain`. O kernel
+confere as provas produzidas por `decide +kernel`. A auditoria lista os axiomas realmente
+usados e reprova o build se algum teorema depender de `sorryAx` ou de um axioma
+fora da lista `propext`, `Quot.sound` e `Classical.choice`. O arquivo
+`certificados.jsonl` liga cada prova ao seu texto, linha, alvo e tipo.
