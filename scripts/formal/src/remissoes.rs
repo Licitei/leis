@@ -75,7 +75,7 @@ static RE_DATA: LazyLock<Regex> = LazyLock::new(|| {
 pub struct DataImpossivel {
     pub linha: usize,
     pub trecho: String,
-    /// "alta" para dia 1..=31 impossível; "media" para 32..=39 (pode ser número de ato).
+    /// Confiança do achado; hoje sempre "alta" (número de ato antes da data é descartado).
     pub confianca: &'static str,
 }
 
@@ -269,13 +269,9 @@ pub fn extrair(n: &Norma) -> (Vec<Remissao>, Vec<Citacao>, Vec<DataImpossivel>) 
             if prefixo_de_numero(s, start) {
                 continue;
             }
-            let confianca = if (1..=31).contains(&d) {
-                "alta"
-            } else if (32..=39).contains(&d) {
-                "media"
-            } else {
-                continue;
-            };
+            // Dia fora do calendário (0, 32, 44, 97...) é erro de publicação real com
+            // frequência; o número de ato antes da data já foi descartado acima.
+            let confianca = "alta";
             datas.push(DataImpossivel { linha: i, trecho: c[0].to_string(), confianca });
         }
         if s.is_empty() || n.linhas_citadas.contains(&i) {
@@ -414,10 +410,11 @@ mod tests {
         assert!(d[0].trecho.contains("31 de junho"));
         assert_eq!(d[0].confianca, "alta");
 
-        let n = parse("Art. 1º Em 32 de janeiro de 2020.\n");
+        // dia fora do calendário em publicação real (DL 3.700/1941: "44 de dezembro de 1937")
+        let n = parse("Art. 1º Em 32 de janeiro de 2020, revogado o Decreto-lei nº 65, de 44 de dezembro de 1937.\n");
         let (_, _, d) = extrair(&n);
-        assert_eq!(d.len(), 1);
-        assert_eq!(d[0].confianca, "media");
+        assert_eq!(d.len(), 2, "{d:?}");
+        assert!(d.iter().all(|x| x.confianca == "alta"));
     }
 
     #[test]

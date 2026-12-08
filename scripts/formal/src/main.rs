@@ -273,6 +273,18 @@ fn deslocamento(caminhos: &HashSet<String>, alvo: &str) -> Option<String> {
         })
         .collect();
     achados.sort();
+    // Citado num § e presente no caput e em outro §: o outro § é o deslocamento
+    // mais provável ("inciso I do § 1º" quando o inciso I é do § 2º).
+    if achados.len() > 1 && tem_par {
+        let em_par: Vec<&String> = achados
+            .iter()
+            .copied()
+            .filter(|c| c.split('/').any(|p| p.starts_with("par:")))
+            .collect();
+        if em_par.len() == 1 {
+            return Some(em_par[0].clone());
+        }
+    }
     (achados.len() == 1).then(|| achados[0].clone())
 }
 
@@ -594,7 +606,9 @@ fn main() {
                 if !mesmo && da_serie.is_empty() {
                     continue;
                 }
-                let conf = if mesmo || da_serie.len() == 1 { "alta" } else { "media" };
+                // Outra norma com o mesmo número fora da série (ou sem "federal" no texto citante)
+                // pode ser a citada de fato, p. ex. lei municipal num decreto federal de doação.
+                let conf = if mesmo || (da_serie.len() == 1 && datas.len() == 1) { "alta" } else { "media" };
                 let mut v = base("citacao-data", conf);
                 v["linha"] = json!(c.linha);
                 v["trecho"] = json!(c.trecho);
@@ -701,6 +715,11 @@ mod tests {
         c.insert("art:5/par:1/inc:10".into());
         assert_eq!(deslocamento(&c, "art:5/inc:1"), None);
         assert_eq!(deslocamento(&c, "art:5/inc:10").as_deref(), Some("art:5/par:1/inc:10"));
+        // ECA art. 190-A: inciso I no caput e no § 2º, citado como do § 1º → § 2º
+        c.clear();
+        c.insert("art:190-A/inc:1".into());
+        c.insert("art:190-A/par:2/inc:1".into());
+        assert_eq!(deslocamento(&c, "art:190-A/par:1/inc:1").as_deref(), Some("art:190-A/par:2/inc:1"));
     }
 
     #[test]
