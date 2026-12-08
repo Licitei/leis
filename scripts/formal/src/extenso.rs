@@ -1,18 +1,22 @@
 //! Valor em algarismos × valor por extenso: "R$ 13.000,00 (treze milhões de reais)".
 //! Também percentuais: "10% (dez por cento)".
 
+use crate::estrutura::Norma;
 use regex::Regex;
+use std::collections::HashSet;
 use std::sync::LazyLock;
 
 static RE_REAIS: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"R\$\s*([\d.]+)(?:,(\d{1,2}))?\s*\(([^()]{3,250})\)").unwrap());
 static RE_PCT: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"\b(\d{1,3})(?:,(\d{1,2}))?\s*%\s*\(([^()]{3,120})\)").unwrap());
+static RE_MEIA_FRACAO: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"(?i)(?:\b(\d{1,3})\s+(?:e\s+)?)?\b1\s*/\s*$").unwrap());
 
 fn palavra(w: &str) -> Option<i64> {
     Some(match w {
         "zero" => 0,
-        "um" | "uma" => 1,
+        "um" | "uma" | "hum" => 1,
         "dois" | "duas" => 2,
         "três" | "tres" => 3,
         "quatro" => 4,
@@ -123,7 +127,7 @@ fn tokens(s: &str) -> Vec<String> {
         .collect()
 }
 
-/// "um milhão e quinhentos mil reais e dez centavos" -> centavos
+/// "um milhão e quinhentos mil reais e dez centavos" -> 150.000.010 centavos.
 fn reais_extenso(s: &str) -> Option<i64> {
     let t = tokens(s);
     let t: Vec<&str> = t.iter().map(String::as_str).collect();
@@ -194,17 +198,24 @@ fn pct_extenso(s: &str) -> Option<i64> {
     // centésimos de ponto percentual: "dez vírgula cinco por cento" -> 1050
     let t = tokens(s);
     let t: Vec<&str> = t.iter().map(String::as_str).collect();
-    let p = t.windows(2).position(|w| w == ["por", "cento"])?;
-    if t[p + 2..].iter().any(|w| *w != ",") {
-        return None;
-    }
+    let (p, fim) = (0..t.len()).find_map(|p| match &t[p..] {
+        ["por", "cento", ..] => Some((p, p + 2)),
+        ["porcento", ..] => Some((p, p + 1)),
+        _ => None,
+    })?;
     let corpo = &t[..p];
-    if let Some(v) = corpo.iter().position(|w| *w == "vírgula" || *w == "virgula") {
-        let inteiro = numero(&corpo[..v])?;
-        let cent = centesimos(&corpo[v + 1..])?;
-        return inteiro.checked_mul(100)?.checked_add(cent);
-    }
-    numero(corpo)?.checked_mul(100)
+    let virgula = corpo.iter().position(|w| matches!(*w, "vírgula" | "virgula"));
+    let resto = &t[fim..];
+    let (inteiro, cent) = match (virgula, resto) {
+        (None, ["vírgula" | "virgula", dec @ ..]) if !dec.is_empty() => (numero(corpo)?, centesimos(dec)?),
+        (_, resto) if resto.iter().any(|w| *w != ",") => return None,
+        (Some(v), _) => (numero(&corpo[..v])?, centesimos(&corpo[v + 1..])?),
+        (None, _) => match corpo.strip_suffix(&["e", "meio"]) {
+            Some(inteiro) => (numero(inteiro)?, 50),
+            None => (numero(corpo)?, 0),
+        },
+    };
+    inteiro.checked_mul(100)?.checked_add(cent)
 }
 
 #[derive(Debug)]
@@ -214,17 +225,22 @@ pub struct Divergencia {
     pub algarismos: i64,
     pub extenso: i64,
     pub tipo: &'static str, // reais | percentual
+    pub redacao_historica: bool,
 }
 
-pub fn analisar(corpo: &[String]) -> Vec<Divergencia> {
+pub fn analisar(n: &Norma) -> Vec<Divergencia> {
+    let inativos: HashSet<_> = n.dispositivos.iter().filter(|d| d.revogado || d.vetado).map(|d| d.linha).collect();
     let mut out = Vec::new();
-    for (i0, s) in corpo.iter().enumerate() {
+    for (i0, s) in n.corpo.iter().enumerate() {
+        let linha = i0 + 1;
         if !s.contains('(') {
             continue;
         }
+        // Uma divergência textual pode ser confirmada mesmo em redação superada.
+        let redacao_historica = n.linhas_riscadas.contains(&linha) || inativos.contains(&linha);
         for c in RE_REAIS.captures_iter(s) {
             let m = c.get(0).unwrap();
-            // "CR$" / "NCr$": o R$ cola numa letra
+            // Em "CR$", o match de R$ começa depois de outra letra. "NCr$" não casa.
             if m.start() > 0 && s[..m.start()].chars().next_back().is_some_and(|ch| ch.is_alphabetic()) {
                 continue;
             }
@@ -241,7 +257,7 @@ pub fn analisar(corpo: &[String]) -> Vec<Divergencia> {
             let Some(num) = inteiro.checked_mul(100).and_then(|v| v.checked_add(cent)) else { continue };
             if let Some(ext) = reais_extenso(&c[3]) {
                 if ext != num {
-                    out.push(Divergencia { linha: i0 + 1, trecho: c[0].to_string(), algarismos: num, extenso: ext, tipo: "reais" });
+                    out.push(Divergencia { linha, trecho: c[0].to_string(), algarismos: num, extenso: ext, tipo: "reais", redacao_historica });
                 }
             }
         }
@@ -249,19 +265,32 @@ pub fn analisar(corpo: &[String]) -> Vec<Divergencia> {
             // "0,032%": o match começou no meio de um número
             let prefixo = &s[..c.get(0).unwrap().start()];
             let antes = prefixo.chars().last();
-            // "0,032%" ou "2 5 %": o match começou no meio de um número
-            let antes_sem_espaco = prefixo.trim_end().chars().last();
+            // "0,032%", "2 5 %" ou "1/2%": o match começou no meio de um número
+            let antes_sem_espaco = prefixo.trim_end();
+            let denominador = antes_sem_espaco.strip_suffix('/').is_some_and(|s| {
+                s.trim_end().chars().next_back().is_some_and(|ch| ch.is_ascii_digit())
+            });
             if antes.is_some_and(|ch| ch.is_ascii_digit() || ch == ',' || ch == '.')
-                || antes_sem_espaco.is_some_and(|ch| ch.is_ascii_digit())
+                || antes_sem_espaco.chars().next_back().is_some_and(|ch| ch.is_ascii_digit())
             {
                 continue;
             }
-            let Ok(inteiro) = c[1].parse::<i64>() else { continue };
-            let dec = c.get(2).map(|m| format!("{:0<2}", m.as_str()).parse::<i64>().unwrap_or(0)).unwrap_or(0);
-            let Some(num) = inteiro.checked_mul(100).and_then(|v| v.checked_add(dec)) else { continue };
+            let num = if denominador {
+                if &c[1] != "2" || c.get(2).is_some() {
+                    continue;
+                }
+                let Some(fracao) = RE_MEIA_FRACAO.captures(prefixo) else { continue };
+                let inteiro = fracao.get(1).and_then(|m| m.as_str().parse::<i64>().ok()).unwrap_or(0);
+                inteiro * 100 + 50
+            } else {
+                let Ok(inteiro) = c[1].parse::<i64>() else { continue };
+                let dec = c.get(2).map(|m| format!("{:0<2}", m.as_str()).parse::<i64>().unwrap_or(0)).unwrap_or(0);
+                inteiro * 100 + dec
+            };
             if let Some(ext) = pct_extenso(&c[3]) {
                 if ext != num {
-                    out.push(Divergencia { linha: i0 + 1, trecho: c[0].to_string(), algarismos: num, extenso: ext, tipo: "percentual" });
+                    // A parte já capturada da fração preserva a chave dos achados revisados.
+                    out.push(Divergencia { linha, trecho: c[0].to_string(), algarismos: num, extenso: ext, tipo: "percentual", redacao_historica });
                 }
             }
         }
@@ -272,6 +301,7 @@ pub fn analisar(corpo: &[String]) -> Vec<Divergencia> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::estrutura::parse;
 
     #[test]
     fn extenso() {
@@ -303,23 +333,51 @@ mod tests {
 
     #[test]
     fn acha_divergencia() {
-        let c = vec![
+        let c = [
             "superior a R$ 1.440.000,00 (um milhão, quatrocentos e quarenta mil reais) e igual ou inferior a R$ 13.000,00 (treze milhões de reais)".to_string(),
             "alíquota de 12% (doze por cento) e 5% (seis por cento)".to_string(),
             "taxa de 0,032% (zero vírgula zero trinta e dois por cento) e R$ 2.807.000.00 (dois milhões, oitocentos e sete mil reais)".to_string(),
         ];
-        let d = analisar(&c);
+        let d = analisar(&parse(&c.join("\n")));
         assert_eq!(d.len(), 2, "{d:?}");
     }
 
     #[test]
     fn centavos_e_casa_decimal() {
-        assert!(analisar(&vec!["R$ 1,50 (cento e cinquenta centavos)".into()]).is_empty());
-        assert!(analisar(&vec!["R$ 1.206,00 (cem reais e cinquenta centavos por mês)".into()]).is_empty());
-        let d = analisar(&vec!["R$ 1.234,5 (mil reais)".into()]);
+        assert!(analisar(&parse("R$ 1,50 (cento e cinquenta centavos)")).is_empty());
+        assert!(analisar(&parse("R$ 1.206,00 (cem reais e cinquenta centavos por mês)")).is_empty());
+        let d = analisar(&parse("R$ 1.234,5 (mil reais)"));
         assert_eq!(d.len(), 1, "{d:?}");
-        assert!(analisar(&vec!["NCr$ 1.000,00 (um real)".into()]).is_empty());
-        let enorme = "R$ 99999999999999999,00 (um real)".to_string();
-        assert!(analisar(&vec![enorme]).is_empty());
+        assert!(analisar(&parse("NCr$ 1.000,00 (um real)")).is_empty());
+        assert!(analisar(&parse("R$ 99999999999999999,00 (um real)")).is_empty());
+    }
+
+    #[test]
+    fn grafias_do_acervo() {
+        // estaduais/MG/br-mg-decreto-1995-10-25-37457.md
+        let d = analisar(&parse("R$ 425.738,00 (hum milhão cento e dez mil reais)"));
+        assert_eq!(d[0].extenso, 111_000_000);
+        // federal/br-federal-decreto-1958-03-26-43427.md
+        let d = analisar(&parse("12,5 % (dois e meio por cento)"));
+        assert_eq!(d[0].extenso, 250);
+        // federal/br-federal-decreto-lei-1946-01-04-8554.md
+        assert!(analisar(&parse("quando têm 1 1/2% ( um e meio por cento) sôbre os bens arrecadados")).is_empty());
+        // federal/br-federal-decreto-1950-07-24-28412.md, art. 1º, alíneas c e d.
+        assert!(analisar(&parse("c) para 6 1/2 % (seis e meio por cento)")).is_empty());
+        let d = analisar(&parse("d) para 6 1/2 % (seis por cento)"));
+        assert_eq!((d[0].trecho.as_str(), d[0].algarismos), ("2 % (seis por cento)", 650));
+        assert_eq!(pct_extenso("dois vírgula cinco e meio por cento"), None);
+        // federal/br-federal-decreto-1963-02-19-51726.md
+        assert_eq!(pct_extenso("doze porcento"), Some(1200));
+        // estaduais/PE/br-pe-norma-62450.md
+        assert_eq!(pct_extenso("cento e dez por cento vírgula zero seis"), Some(11_006));
+    }
+
+    #[test]
+    fn sinaliza_extenso_riscado_confirmado_no_acervo() {
+        // estaduais/GO/br-go-norma-108381.md
+        let linha = "II – FC Variável 2: frequência mensal maior ou igual a 85% (oitenta e seis por cento) e menor que 90% (noventa por cento); e";
+        assert!(!analisar(&parse(linha))[0].redacao_historica);
+        assert!(analisar(&parse(&format!("~~{linha}~~")))[0].redacao_historica);
     }
 }

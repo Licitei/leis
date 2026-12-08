@@ -69,7 +69,7 @@ fn processar(path: &Path) -> Option<Info> {
     let (rems, cits, datas) = remissoes::extrair(&n);
     #[cfg(feature = "solver")]
     let conds = condicoes::analisar(&n);
-    let extensos = extenso::analisar(&n.corpo);
+    let extensos = extenso::analisar(&n);
 
     let base = path.file_stem()?.to_string_lossy().to_string();
     let path_s = path.to_string_lossy().to_string();
@@ -642,6 +642,9 @@ fn main() {
                 v["linha"] = json!(d.linha);
                 v["trecho"] = json!(d.trecho);
                 v["grandeza"] = json!(d.tipo);
+                if d.redacao_historica {
+                    v["redacao_historica"] = json!(true);
+                }
                 let fmt = |x: i64| if d.tipo == "reais" {
                     nucleo::formatar_reais(x)
                 } else {
