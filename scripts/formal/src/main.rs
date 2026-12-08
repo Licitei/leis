@@ -19,6 +19,13 @@
 //!   faixas-sobreposicao              o mesmo valor cai em duas faixas irmãs
 //!   faixas-lacuna-fronteira          lacuna de menos de R$ 1,00 ou de até 1 dia
 //!   faixas-sobreposicao-fronteira    sobreposição nessa mesma fronteira
+//!   designacao-duplicada            artigo designado duas vezes (LC 95, art. 10, I)
+//!   numeracao-lacuna                artigo faltante em sequência da edição original
+//!   numero-reaproveitado            número reutilizado após revogação, veto ou decisão
+//!   remissao-anterior-seguinte      remissão sem designação expressa (LC 95, art. 11, II, g)
+//!   paragrafo-unico-com-irmaos      parágrafo único junto a parágrafo numerado
+//!   marcador-inconstitucional       anotação editorial de decisão ou referência a ADI/ADC
+//!   interna-inconstitucional        remissão interna a dispositivo com marcador integral
 
 #[cfg(feature = "solver")]
 mod condicoes;
@@ -27,6 +34,7 @@ mod extenso;
 mod lean;
 mod nucleo;
 mod remissoes;
+mod tecnica;
 
 use rayon::prelude::*;
 use regex::Regex;
@@ -66,6 +74,7 @@ struct Info {
     #[cfg(feature = "solver")]
     condicoes: Vec<condicoes::Achado>,
     extensos: Vec<extenso::Divergencia>,
+    tecnicos: Vec<tecnica::Achado>,
 }
 
 #[derive(Default)]
@@ -80,6 +89,7 @@ struct Segmento {
 enum EstadoDispositivo {
     Revogado,
     Vetado,
+    Inconstitucional,
     Vivo,
 }
 
@@ -141,6 +151,10 @@ fn processar_norma(path: &Path, n: estrutura::Norma) -> Option<Info> {
     });
 
     let contigua = n.contigua();
+    let get = |k: &str| m.get(k).cloned().unwrap_or_default();
+    let edicao = get("edicao_tipo");
+    let edicao_tecnica = if edicao.is_empty() && base.contains("-conleg-") { "consolidada" } else { &edicao };
+    let (tecnicos, inconstitucionais) = tecnica::analisar(&n, edicao_tecnica, &get("norma_data"));
     let mut segmentos: Vec<_> = n.caminhos.into_iter()
         .map(|caminhos| Segmento { caminhos, ..Default::default() }).collect();
     for d in &n.dispositivos {
@@ -149,7 +163,15 @@ fn processar_norma(path: &Path, n: estrutura::Norma) -> Option<Info> {
             segmento.inicio = d.linha;
             segmento.rotulo = d.rotulo_segmento;
         }
-        let estado = EstadoDispositivo::from(d);
+        let estado = if d.vetado {
+            EstadoDispositivo::Vetado
+        } else if inconstitucionais.contains(&d.linha) {
+            EstadoDispositivo::Inconstitucional
+        } else if d.revogado {
+            EstadoDispositivo::Revogado
+        } else {
+            EstadoDispositivo::Vivo
+        };
         let registrado = segmento.estados.entry(d.caminho.clone()).or_insert(estado);
         *registrado = (*registrado).max(estado);
     }
@@ -160,7 +182,6 @@ fn processar_norma(path: &Path, n: estrutura::Norma) -> Option<Info> {
     let caminhos_unificados = (segmentos.len() > 1).then(|| {
         segmentos.iter().flat_map(|s| s.caminhos.iter().cloned()).collect()
     });
-    let get = |k: &str| m.get(k).cloned().unwrap_or_default();
     let tipo = get("norma_tipo");
     let numero = remissoes::normalizar_numero(&get("norma_numero"));
     let data_cabecalho = cits.iter().find_map(|c| {
@@ -176,7 +197,7 @@ fn processar_norma(path: &Path, n: estrutura::Norma) -> Option<Info> {
         data: get("norma_data"),
         data_cabecalho,
         esfera: get("esfera"),
-        edicao: get("edicao_tipo"),
+        edicao,
         titulo,
         contigua,
         max_art: n.artigos_seq.iter().copied().max().unwrap_or(0),
@@ -191,6 +212,7 @@ fn processar_norma(path: &Path, n: estrutura::Norma) -> Option<Info> {
         #[cfg(feature = "solver")]
         condicoes: conds,
         extensos,
+        tecnicos,
     })
 }
 
@@ -479,7 +501,7 @@ fn remissao_interna(n: &Info, r: &Remissao) -> Interna {
     let quebra = match n.segmentos[segmento].estados.get(&r.alvo) {
         Some(EstadoDispositivo::Vetado) => QuebraInterna::Vetada,
         Some(EstadoDispositivo::Revogado) => QuebraInterna::Revogada,
-        Some(EstadoDispositivo::Vivo) | None => return Interna::Resolvida { segmento },
+        Some(EstadoDispositivo::Vivo | EstadoDispositivo::Inconstitucional) | None => return Interna::Resolvida { segmento },
     };
     let confianca = if no_anexo || r.riscada { "baixa" } else { "media" };
     Interna::Quebrada { segmento, quebra, confianca }
@@ -770,7 +792,17 @@ fn main() {
                     Escopo::Proprio | Escopo::Relativo | Escopo::Anexo => match remissao_interna(n, r) {
                         Interna::QualificadorIncompativel => conta("self_qualificador_incompativel".into()),
                         Interna::Sombra => conta("resolvida_na_sombra".into()),
-                        Interna::Resolvida { .. } => {}
+                        Interna::Resolvida { segmento } => {
+                            if !r.riscada && n.segmentos[segmento].estados.get(&r.alvo) == Some(&EstadoDispositivo::Inconstitucional) {
+                                let mut v = base("interna-inconstitucional", "baixa");
+                                v["linha"] = json!(r.linha);
+                                v["trecho"] = json!(r.trecho);
+                                v["origem"] = json!(r.origem);
+                                v["alvo"] = json!(r.alvo);
+                                conta("interna-inconstitucional/baixa".into());
+                                out.push(v);
+                            }
+                        }
                         Interna::Quebrada { segmento, quebra, confianca } => {
                             let tipo = quebra.tipo();
                             let mut v = base(tipo, confianca);
@@ -930,6 +962,16 @@ fn main() {
                 v["linha"] = json!(d.linha);
                 v["trecho"] = json!(d.trecho);
                 conta(format!("data-impossivel/{}", d.confianca));
+                out.push(v);
+            }
+            for a in &n.tecnicos {
+                let mut v = base(a.tipo, a.confianca);
+                v["fundamento"] = json!(a.fundamento);
+                v["linha"] = json!(a.linha);
+                v["caminho"] = json!(a.caminho);
+                v["trecho"] = json!(a.trecho);
+                v["detalhe"] = json!(a.detalhe);
+                conta(format!("{}/{}", a.tipo, a.confianca));
                 out.push(v);
             }
             (out, st)

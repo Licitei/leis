@@ -52,7 +52,7 @@ fn dispositivo_id(segmento: usize, texto: &str) -> String {
 impl EstadoDispositivo {
     fn construtor_lean(self) -> &'static str {
         match self {
-            Self::Vivo => ".vivo",
+            Self::Vivo | Self::Inconstitucional => ".vivo",
             Self::Revogado => ".revogado",
             Self::Vetado => ".vetado",
         }

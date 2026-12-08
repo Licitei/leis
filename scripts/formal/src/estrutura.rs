@@ -19,11 +19,15 @@ static ESCAPE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\\([-.*_()\[\]#+!
 static RE_RISCO_HTML: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(r"(?i)^[\s*_]*(?:<[^>]+>[\s*_]*)*<(?:del|s|strike|revogado)\b[^>]*>").unwrap()
 });
+static RE_TAG_VETO: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"(?i)<vetado\b[^>]*>").unwrap());
+static RE_ROTULO_LETRA: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"(?i)^(?:[ivxlcdm]+|[a-z]|\d+)(?:[).]|\s*[-–—])$").unwrap());
 static RE_PROVENIENCIA: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"(?i)\s*\((?:NR|AC)\)[\s.;]*$").unwrap());
 static RE_ART: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(&format!(
-        r"^(?:Art\.|ART\.|Artigo|ARTIGO)\s*({NUM_ART})(?:([A-Z]{{1,2}})(?:\s+[-–—]|\.(?:\s|$))|{ORD}(?:[-–]([A-Z]{{1,2}})\b)?)"
+        r"^(?:Art\.|ART\.|Artigo|ARTIGO)\s*({NUM_ART})(?:([A-Z]{{1,2}})(?:\s+[-–—]|\.(?:\s|$))|{ORD}(?:[-–]([A-Z]{{1,2}})\b|\s*[-–—]\s*([A-Z]{{1,2}})(?:\s*[-–—]|\.(?:\s|$)|\s*$))?)"
     )).unwrap()
 });
 static RE_ART_REFERENCIA: LazyLock<Regex> = LazyLock::new(|| {
@@ -33,7 +37,7 @@ static RE_ART_UNICO: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"^(?i:Artigo
 static RE_PAR: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(&format!(r"^§\s*(\d+){ORD}(?:[-–]([A-Z])\b)?")).unwrap());
 static RE_PAR_UNICO: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"(?i)^(?:par[áa]grafo\s+|§\s*)[úu]nico\b").unwrap());
+    LazyLock::new(|| Regex::new(r"^(?:P(?i:ar[áa]grafo\s+[úu]nico)\b|(?i:par[áa]grafo\s+[úu]nico)\s*[.\-–—:]|§\s*(?i:[úu]nico)\b)").unwrap());
 static RE_INC: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"^([IVXLCDMivxlcdm]+)(?:[-–]([A-Z]))?\s*(?:[-–—]\s*|\.\s+)(\S)").unwrap());
 /// Frase que abre bloco de alteração de outra norma ("passa a vigorar com a seguinte redação:").
@@ -54,6 +58,8 @@ static RE_ALTERACAO: LazyLock<Regex> = LazyLock::new(|| {
 static RE_ITEM_ALTERACAO: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(r#"(?i)^(?:[oa]s?|d[oa]s?)\s+(?:§|arts?\.|artigos?\b|incisos?\b|al[íi]neas?\b|["“]?caput\b)[^:]*:\s*$"#).unwrap()
 });
+static RE_ALTERACAO_MULTIPLA: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"(?i)\bseguintes\s+reda[çc][õo]es\s*:$").unwrap());
 static RE_ANEXO: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(r"^ANEXOS?\b|(?i:^anexos?(?:\s*$|\s+(?:[ivxlcdm]+|\d+|único)\b|\s*[-–—:]))").unwrap()
 });
@@ -161,13 +167,29 @@ fn tirar_nota(corpo: &str) -> String {
     }
 }
 
+fn risco_depois_do_rotulo(s: &str) -> bool {
+    let Some((antes, depois)) = s.split_once("~~") else { return false };
+    let rotulo = antes.trim_matches(|c: char| c.is_whitespace() || matches!(c, '*' | '_'));
+    let so_rotulo = [ &*RE_ART, &*RE_PAR, &*RE_PAR_UNICO ].iter().any(|re| {
+        re.find(rotulo).is_some_and(|m| {
+            rotulo[m.end()..].trim_matches(|c: char| c.is_whitespace() || matches!(c, '-' | '–' | '—' | '.' | ':')).is_empty()
+        })
+    }) || RE_ROTULO_LETRA.is_match(rotulo);
+    let todo_miolo = depois.split_once("~~").is_none_or(|(_, fim)| {
+        let fim = fim.trim_start_matches(|c: char| c.is_whitespace() || matches!(c, '*' | '_' | '~' | '.' | ';'));
+        fim.is_empty() || fim.starts_with(['(', '['])
+    });
+    so_rotulo && todo_miolo
+}
+
 fn limpar(ln: &str, em_riscado: &mut bool) -> (String, bool) {
     let s = HTML.replace_all(ln, "");
     let s = LINK.replace_all(&s, "$1");
     let s = ESCAPE.replace_all(&s, "$1");
     let s = s.trim();
     let inicio = s.trim_matches(['*', '_']);
-    let marcado = inicio.strip_prefix("~~").is_some_and(|resto| !resto.trim().is_empty());
+    let marcado = inicio.strip_prefix("~~").is_some_and(|resto| !resto.trim().is_empty())
+        || (inicio.contains("~~") && risco_depois_do_rotulo(inicio));
     let riscada = *em_riscado || marcado || RE_RISCO_HTML.is_match(ln);
     if (*em_riscado || marcado) && s.matches("~~").count() % 2 == 1 {
         *em_riscado = !*em_riscado;
@@ -247,7 +269,7 @@ fn artigo(s: &str) -> Option<(u32, Option<&str>, &str)> {
     {
         return None;
     }
-    Some((sem_milhar(&c[1]), c.get(2).or_else(|| c.get(3)).map(|m| m.as_str()), resto))
+    Some((sem_milhar(&c[1]), c.get(2).or_else(|| c.get(3)).or_else(|| c.get(4)).map(|m| m.as_str()), resto))
 }
 
 /// Estado de leitura: artigo/§/inciso/alínea correntes.
@@ -377,6 +399,7 @@ pub fn parse(texto: &str) -> Norma {
     let mut cur = Cursor::default();
     let mut alheio = Cursor::default(); // cursor dentro de blocos de alteração
     let mut em_citacao = false;
+    let mut citacao_multipla = false;
     let mut em_alteracao = false;
     let mut em_riscado = false;
     let mut ultimo_art = 0u32;
@@ -395,8 +418,15 @@ pub fn parse(texto: &str) -> Norma {
 
         let citada = em_citacao || abre_citacao(&s);
         if citada {
-            let texto = if em_citacao { &s } else { &s[s.chars().next().unwrap().len_utf8()..] };
-            em_citacao = !fecha_citacao(texto);
+            let texto = if em_citacao {
+                &s
+            } else {
+                citacao_multipla = s.starts_with('“') && n.corpo.iter().rev().find(|s| !s.is_empty())
+                    .is_some_and(|anterior| RE_ALTERACAO_MULTIPLA.is_match(anterior));
+                &s[s.chars().next().unwrap().len_utf8()..]
+            };
+            let fecha_apenas_trecho = citacao_multipla && sem_anotacoes_finais(texto).ends_with('"');
+            em_citacao = !fecha_citacao(texto) || fecha_apenas_trecho;
         }
         // Uma aspa fecha só a citação. A alteração pode continuar sem aspas
         // até o próximo artigo próprio, inclusive depois de um número pulado.
@@ -447,7 +477,7 @@ pub fn parse(texto: &str) -> Norma {
         let tinha_art = cur.art.is_some();
 
         if let Some((c, art_info, resto)) = cur.ler(&texto) {
-            let vetado = RE_VETADO.is_match(&texto) || RE_SO_VETADO.is_match(resto);
+            let vetado = RE_VETADO.is_match(&texto) || RE_SO_VETADO.is_match(resto) || RE_TAG_VETO.is_match(bruto);
             let revogado = riscada || RE_REVOG.is_match(&texto);
             if let Some((num, sufixo)) = art_info {
                 if num == 1 && !sufixo && ultimo_art >= 1 && tinha_art {
@@ -678,6 +708,45 @@ mod tests {
         ));
         assert_eq!(n.dispositivos.iter().map(|d| (d.seg, d.caminho.as_str())).collect::<Vec<_>>(),
             [(0, "art:1"), (0, "art:3"), (0, "art:3/par:unico"), (0, "art:204-A")]);
+    }
+
+    #[test]
+    fn revogacao_e_veto_em_tag_e_risco_depois_do_rotulo() {
+        let n = parse(concat!(
+            "**<Revogado> Art. 38-B** - Redação histórica.\n",
+            "**<VETADO> Art. 39** - Dispositivo vetado.\n",
+            "Art. 40 ~~Início da redação antiga.\n",
+            "Continuação antiga.~~ (Redação original)\n",
+            "Art. 41 Texto vigente com ~~expressão~~ parcial.\n",
+        ));
+        assert!(n.dispositivos[0].revogado);
+        assert!(n.dispositivos[1].vetado);
+        assert_eq!(n.linhas_riscadas, HashSet::from([1, 3, 4]));
+        assert!(n.dispositivos[2].revogado && !n.dispositivos[3].revogado);
+    }
+
+    #[test]
+    fn letra_l_isolada_e_paragrafo_em_continuacao() {
+        let n = parse(concat!(
+            "Art. 1º Texto.\nIV - medidas:\n",
+            "j) consignação no orçamento do Ministério Público;\n",
+            "l - desenvolvimento de uma política de adequação;\n",
+            "m) desenvolvimento de recursos humanos;\n",
+            "Art. 2º Observada a finalidade indicada no art. 1º e seu\n",
+            "parágrafo único, fica o Poder Executivo autorizado.\n",
+            "§ 1º A garantia é vinculada ao pagamento.\n",
+        ));
+        assert!(n.caminhos[0].contains("art:1/inc:4/ali:l"));
+        assert!(n.caminhos[0].contains("art:1/inc:4/ali:m"));
+        assert!(!n.caminhos[0].contains("art:2/par:unico"));
+    }
+
+    #[test]
+    fn aspas_internas_nao_fecham_bloco_de_varias_redacoes() {
+        let n = parse(include_str!("../../../estaduais/MG/br-mg-lei-delegada-2007-01-25-172.md"));
+        assert!(n.linhas_citadas.contains(&13) && n.linhas_citadas.contains(&39));
+        assert!(n.sombra.contains("art:2/par:5"));
+        assert_eq!(n.dispositivos.iter().filter(|d| d.caminho == "art:2").count(), 1);
     }
 
     #[test]
