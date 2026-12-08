@@ -19,11 +19,8 @@
   ],
   "criterio": "catraca: falha se um confirmado fora de `confirmados_fora_de_alta` sai de alta (ou do teto do tipo), se falsos positivos em alta crescem no total ou por tipo, ou se erros de captura em alta crescem; reduções são sempre aceitas",
   "erro_de_captura_em_alta": 33,
-  "falso_positivo_em_alta": 20,
+  "falso_positivo_em_alta": 16,
   "por_tipo": {
-    "faixas-lacuna": 1,
-    "faixas-sobreposicao": 1,
-    "faixas-sobreposicao-fronteira": 2,
     "interna-deslocada": 2,
     "interna-inexistente": 14
   },
