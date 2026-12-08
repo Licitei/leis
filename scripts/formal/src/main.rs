@@ -503,7 +503,7 @@ fn remissao_interna(n: &Info, r: &Remissao) -> Interna {
         Some(EstadoDispositivo::Revogado) => QuebraInterna::Revogada,
         Some(EstadoDispositivo::Vivo | EstadoDispositivo::Inconstitucional) | None => return Interna::Resolvida { segmento },
     };
-    let confianca = if no_anexo || r.riscada { "baixa" } else { "media" };
+    let confianca = if no_anexo || r.riscada || (r.redacao_anterior && matches!(quebra, QuebraInterna::Revogada)) { "baixa" } else { "media" };
     Interna::Quebrada { segmento, quebra, confianca }
 }
 
@@ -596,6 +596,28 @@ fn reedicao_mp<'a>(candidatos: &'a [&Info], e: &Externa) -> Option<&'a [&'a Info
     });
     let (i, primeiro) = compativeis.next()?;
     compativeis.all(|(_, n)| n.numero == primeiro.numero).then(|| &candidatos[i..=i])
+}
+
+fn decreto_de_outra_data(tipo: &str, data: &str, datas: &[&str]) -> bool {
+    tipo == "decreto" && !mesmo_ano(datas, data)
+        && !datas.iter().any(|d| d.get(5..) == data.get(5..))
+}
+
+fn diverge_um_digito(a: &str, b: &str) -> bool {
+    a.len() == b.len() && a.bytes().all(|c| c.is_ascii_digit())
+        && b.bytes().all(|c| c.is_ascii_digit())
+        && a.bytes().zip(b.bytes()).filter(|(x, y)| x != y).count() == 1
+}
+
+fn transpoe_digitos(a: &str, b: &str) -> bool {
+    if a.len() != b.len() || !a.bytes().chain(b.bytes()).all(|c| c.is_ascii_digit()) {
+        return false;
+    }
+    let mut diferentes = a.bytes().zip(b.bytes()).filter(|(x, y)| x != y);
+    match (diferentes.next(), diferentes.next(), diferentes.next()) {
+        (Some((x, y)), Some((u, v)), None) => x == v && y == u,
+        _ => false,
+    }
 }
 
 fn confianca_citacao(c: &Citacao, proprio_cabecalho: bool, datas: &[&str], da_serie: &[&str], reedicao_inferida: bool) -> &'static str {
@@ -721,10 +743,12 @@ fn main() {
     let normas: Vec<Info> = paths.par_iter().filter_map(|p| processar(p)).collect();
     eprintln!("{} normas lidas", normas.len());
 
+    let mut federais_por_data = HashMap::<(&str, &str), Vec<&str>>::new();
     // índice federal por tipo e número
     let mut federais: HashMap<&str, HashMap<&str, Vec<&Info>>> = HashMap::new();
     for n in &normas {
         if n.esfera == "federal" && !n.tipo.is_empty() && (!n.numero.is_empty() || n.tipo == "constituicao") {
+            federais_por_data.entry((&n.tipo, &n.data)).or_default().push(&n.numero);
             federais.entry(&n.tipo).or_default().entry(&n.numero).or_default().push(n);
         }
     }
@@ -901,7 +925,9 @@ fn main() {
                 // dentro da série da data citada.
                 let mesmo = mesmo_ano(&datas, d);
                 let da_serie = datas_da_serie(&e.tipo, d, &datas);
-                if (!mesmo && da_serie.is_empty()) || (!mesmo && c.data_calendario_invalida.is_some()) {
+                if (!mesmo && da_serie.is_empty()) || (!mesmo && c.data_calendario_invalida.is_some())
+                    || decreto_de_outra_data(&e.tipo, d, &datas)
+                {
                     continue;
                 }
                 // Outra norma com o mesmo número fora da série (ou sem "federal" no texto citante)
@@ -913,7 +939,20 @@ fn main() {
                 let bate_cabecalho_citado = cands.iter().any(|a| a.data_cabecalho.as_deref() == Some(d));
                 let conf = confianca_citacao(c, numero_no_proprio_cabecalho || (c.no_inicio_da_linha && bate_cabecalho_citado),
                     &datas, &da_serie, cands[0].numero != e.numero);
+                // Uma data exata com número vizinho sugere erro no número.
+                // Preserva a confiança na divergência observada entre número e data.
+                let numero_proximo = federais_por_data.get(&(e.tipo.as_str(), d)).and_then(|numeros| {
+                    let mut vizinhos = numeros.iter().copied().filter(|num| {
+                        diverge_um_digito(num, &e.numero) || transpoe_digitos(num, &e.numero)
+                    });
+                    let primeiro = vizinhos.next()?;
+                    vizinhos.all(|num| num == primeiro).then_some(primeiro)
+                });
                 let mut v = base("citacao-data", conf);
+                if let Some(numero) = numero_proximo {
+                    v["erro_em"] = json!("numero");
+                    v["numero_alternativo"] = json!(numero);
+                }
                 v["linha"] = json!(c.linha);
                 v["trecho"] = json!(c.trecho);
                 v["citada"] = json!(format!("{} {}", e.tipo, e.numero));
@@ -1005,6 +1044,50 @@ mod tests {
 
     fn norma_do_acervo(path: &str) -> Info {
         processar(&Path::new(env!("CARGO_MANIFEST_DIR")).join("../..").join(path)).unwrap()
+    }
+
+    #[test]
+    fn duplicata_revogada_do_artigo_1_nao_abre_segmento() {
+        let n = norma_do_acervo("municipais/5201405/br-municipal-5201405-norma-111780.md");
+        let remissao = n.rems.iter().find(|r| r.alvo == "art:1" && r.escopo == Escopo::Proprio && !r.riscada).unwrap();
+        assert!(matches!(remissao_interna(&n, remissao), Interna::Resolvida { segmento: 0 }));
+    }
+
+    #[test]
+    fn remissao_a_revogado_em_redacao_original_rebaixa_confianca() {
+        let mut n = norma_do_acervo("estaduais/BA/br-ba-norma-119405.md");
+        let r = n.rems.iter().find(|r| r.redacao_anterior && r.alvo == "art:253/inc:4").unwrap();
+        let segmento = n.segmento_de(r.linha);
+        n.segmentos[segmento].estados.insert(r.alvo.clone(), EstadoDispositivo::Revogado);
+        assert!(matches!(remissao_interna(&n, r), Interna::Quebrada {
+            quebra: QuebraInterna::Revogada, confianca: "baixa", ..
+        }));
+    }
+
+    #[test]
+    fn decreto_com_outra_data_na_serie_antiga() {
+        let n = norma_do_acervo("federal/br-federal-decreto-1946-12-10-22247.md");
+        let cod_aguas = n.cits.iter().find(|c| c.ext.tipo == "decreto" && c.ext.numero == "24643").unwrap();
+        let outro = norma_do_acervo("federal/br-federal-decreto-1948-03-09-24643.md");
+        let data = cod_aguas.data_para_comparar().unwrap();
+        assert!(decreto_de_outra_data("decreto", data, &[&outro.data]));
+        assert!(!decreto_de_outra_data("decreto", "1934-03-09", &[&outro.data]));
+        assert!(!decreto_de_outra_data("decreto-lei", data, &[&outro.data]));
+    }
+
+    #[test]
+    fn numeros_vizinhos_com_data_exata_no_acervo() {
+        for (citante, citado, numero) in [
+            ("decreto-1967-03-03-60294", "decreto-1960-08-13-48861", "48361"),
+            ("decreto-1964-08-20-54155", "decreto-1964-08-20-54155", "54115"),
+            ("decreto-1960-06-17-48293", "decreto-lei-1946-08-19-9605", "9065"),
+        ] {
+            let n = norma_do_acervo(&format!("federal/br-federal-{citante}.md"));
+            let real = norma_do_acervo(&format!("federal/br-federal-{citado}.md"));
+            let c = n.cits.iter().find(|c| c.ext.numero == numero).unwrap();
+            assert_eq!(c.data_para_comparar(), Some(real.data.as_str()));
+            assert!(diverge_um_digito(&c.ext.numero, &real.numero) || transpoe_digitos(&c.ext.numero, &real.numero));
+        }
     }
 
     #[test]

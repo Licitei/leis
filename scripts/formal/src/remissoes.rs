@@ -48,7 +48,7 @@ fn lista_incisos() -> String {
 }
 
 fn parte() -> String {
-    let par = format!(r"\d+{ORD}(?:[-–][A-Z]\b)?");
+    let par = format!(r"\d+{ORD}(?:[-–][A-Z]{{1,2}}\b)?");
     format!(
         r"(?:caput|§\s*(?P<par>{par})|(?:§§\s*|(?i:par[áa]grafos)\s+)(?P<pars>{par}(?:{SEPARADOR_LISTA}{par})+)|(?P<paru>(?i:(?:par[áa]grafo\s+|§\s*)[úu]nico)))(?:,\s*(?i:inciso)\s+(?P<inc_pos>{ROMANO_COM_SUFIXO}),?)?"
     )

@@ -50,7 +50,7 @@ static RE_NOTA: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(concat!(
         r"(?i)(?:reda[çc][ãa]o\s+dada|inclu[íi]d[oa]\s+pel|renumerad[oa]\s+pel|",
         r"acrescid[oa]\s+pel|restabelecid|transformad[oa]\s+em\s+(?:§|par[áa]grafo)|",
-        r"nova\s+reda[çc][ãa]o|reda[çc][ãa]o\s+de\s+acordo)"
+        r"nova\s+reda[çc][ãa]o|reda[çc][ãa]o\s+(?:de\s+acordo|anterior|original))"
     ))
     .unwrap()
 });
@@ -60,7 +60,7 @@ static RE_ARQUIVO_MORTO: LazyLock<Regex> = LazyLock::new(|| {
 static RE_ROTULO: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(concat!(
         r"(?i)^(?:art(?:igo|\.)\s*[\d.]+\s*(?:\.?[º°]|ª)?(?:[-–][A-Z]{1,2}|\s*[-–—]\s*[A-Z]{1,2}\s*[-–—])?",
-        r"|§\s*\d+\s*(?:\.?[º°]|ª)?(?:\s*[-–][A-Z])?",
+        r"|§\s*\d+\s*(?:\.?[º°]|ª)?(?:\s*[-–][A-Z]{1,2})?",
         r"|par[áa]grafo\s+[úu]nico",
         r"|[IVXLCDM]+\b(?:\s*[-–][A-Z]\b)?",
         r"|[a-z][).])\s*[-–—.]?\s*"
@@ -721,6 +721,24 @@ mod tests {
 
     fn tem(xs: &[Achado], tipo: &str) -> bool {
         xs.iter().any(|a| a.tipo == tipo)
+    }
+
+    #[test]
+    fn notas_editoriais_e_rotulos_quebrados_do_acervo() {
+        let ba = include_str!("../../../estaduais/BA/br-ba-norma-109895.md");
+        assert!(ba.lines().any(|s| s.starts_with("Redação original:") && tem_nota(s)));
+        let mt = include_str!("../../../estaduais/MT/br-mt-lei-complementar-1771a47fcb5373ad032567be006f019a.md");
+        assert!(mt.lines().any(|s| s.contains("Redação antrior") && arquivo_morto(s)));
+        let mt = include_str!("../../../estaduais/MT/br-mt-lei-complementar-0df53d6a94cfea4e04257409004a5aaa.md");
+        assert!(mt.lines().any(|s| s.contains("Redação origina.l") && arquivo_morto(s)));
+        let mg = include_str!("../../../estaduais/MG/br-mg-decreto-1998-11-24-40083.md");
+        assert!(mg.lines().any(|s| s.starts_with("Art. Este Decreto") && rotulo_quebrado(s, 3)));
+        let mg = include_str!("../../../estaduais/MG/br-mg-decreto-2006-06-14-44322.md");
+        assert!(mg.lines().any(|s| s.starts_with("(Parágrafo acrescentado") && rotulo_quebrado(s, 3)));
+        let federal = include_str!("../../../federal/br-federal-decreto-1965-05-24-56357.md");
+        let n = parse(federal);
+        assert!(n.corpo.iter().any(|s| s.starts_with("ONDE SE LÊ") && eh_retificacao(s)));
+        assert!(n.corpo.iter().any(|s| s.starts_with("LEIA-SE") && eh_retificacao(s)));
     }
 
     #[test]

@@ -35,9 +35,9 @@ static RE_ART_REFERENCIA: LazyLock<Regex> = LazyLock::new(|| {
 });
 static RE_ART_UNICO: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"^(?i:Artigo\s+único)").unwrap());
 static RE_PAR: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(&format!(r"^§\s*(\d+){ORD}(?:[-–]([A-Z])\b)?")).unwrap());
+    LazyLock::new(|| Regex::new(&format!(r"^§\s*(\d+){ORD}(?:[-–]([A-Z]{{1,2}})\b)?")).unwrap());
 static RE_PAR_UNICO: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"^(?:P(?i:ar[áa]grafo\s+[úu]nico)\b|(?i:par[áa]grafo\s+[úu]nico)\s*[.\-–—:]|§\s*(?i:[úu]nico)\b)").unwrap());
+    LazyLock::new(|| Regex::new(r"^(?:P(?i:ar[áa]grafo\s+[úu]nico)\b|§\s*(?i:[úu]nico)\b)").unwrap());
 static RE_INC: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"^([IVXLCDMivxlcdm]+)(?:[-–]([A-Z]))?\s*(?:[-–—]\s*|\.\s+)(\S)").unwrap());
 /// Frase que abre bloco de alteração de outra norma ("passa a vigorar com a seguinte redação:").
@@ -188,12 +188,13 @@ fn limpar(ln: &str, em_riscado: &mut bool) -> (String, bool) {
     let s = ESCAPE.replace_all(&s, "$1");
     let s = s.trim();
     let inicio = s.trim_matches(['*', '_']);
-    let marcado = inicio.strip_prefix("~~").is_some_and(|resto| !resto.trim().is_empty())
-        || (inicio.contains("~~") && risco_depois_do_rotulo(inicio));
-    let riscada = *em_riscado || marcado || RE_RISCO_HTML.is_match(ln);
-    if (*em_riscado || marcado) && s.matches("~~").count() % 2 == 1 {
+    let mut riscada = *em_riscado || RE_RISCO_HTML.is_match(ln);
+    let mut marcadores = inicio.match_indices("~~").peekable();
+    while let Some((posicao, _)) = marcadores.next() {
         *em_riscado = !*em_riscado;
+        riscada |= posicao == 0 || *em_riscado && marcadores.peek().is_none();
     }
+    riscada |= risco_depois_do_rotulo(inicio);
     let s: String = s
         .replace("~~", "")
         .chars()
@@ -234,7 +235,7 @@ fn abre_citacao(s: &str) -> bool {
 fn sem_anotacoes_finais(s: &str) -> &str {
     let aparar = |c: char| c.is_whitespace() || matches!(c, '.' | ';' | ',');
     let mut texto = s.trim_end_matches(aparar);
-    for _ in 0..2 {
+    loop {
         let Some(prefixo) = texto.strip_suffix(')') else { break };
         let mut nivel = 1;
         let Some((inicio, _)) = prefixo.char_indices().rev().find(|&(_, c)| {
@@ -246,8 +247,12 @@ fn sem_anotacoes_finais(s: &str) -> &str {
     texto
 }
 
-fn fecha_citacao(s: &str) -> bool {
-    sem_anotacoes_finais(s).ends_with(['”', '"', '“', '»', '\'', '’'])
+fn fecha_citacao(s: &str, abertura: char) -> bool {
+    let fim = sem_anotacoes_finais(s);
+    match abertura {
+        '\'' | '‘' => fim.ends_with(['\'', '’']),
+        _ => fim.ends_with(['”', '"', '“', '»']),
+    }
 }
 
 fn item_de_alteracao(s: &str) -> bool {
@@ -399,6 +404,7 @@ pub fn parse(texto: &str) -> Norma {
     let mut cur = Cursor::default();
     let mut alheio = Cursor::default(); // cursor dentro de blocos de alteração
     let mut em_citacao = false;
+    let mut abertura = '"';
     let mut citacao_multipla = false;
     let mut em_alteracao = false;
     let mut em_riscado = false;
@@ -421,18 +427,21 @@ pub fn parse(texto: &str) -> Norma {
             let texto = if em_citacao {
                 &s
             } else {
-                citacao_multipla = s.starts_with('“') && n.corpo.iter().rev().find(|s| !s.is_empty())
+                abertura = s.chars().next().unwrap();
+                citacao_multipla = abertura == '“' && n.corpo.iter().rev().find(|s| !s.is_empty())
                     .is_some_and(|anterior| RE_ALTERACAO_MULTIPLA.is_match(anterior));
                 &s[s.chars().next().unwrap().len_utf8()..]
             };
             let fecha_apenas_trecho = citacao_multipla && sem_anotacoes_finais(texto).ends_with('"');
-            em_citacao = !fecha_citacao(texto) || fecha_apenas_trecho;
+            em_citacao = !fecha_citacao(texto, abertura) || fecha_apenas_trecho;
         }
         // Uma aspa fecha só a citação. A alteração pode continuar sem aspas
         // até o próximo artigo próprio, inclusive depois de um número pulado.
         if em_alteracao && !citada {
             let proprio = artigo(&s).is_some_and(|(num, suf, _)| {
-                suf.is_none() && num > ultimo_art && num <= ultimo_art.saturating_add(2)
+                !riscada && !s.contains("...") && !s.contains('…')
+                    && !RE_PROVENIENCIA.is_match(&s)
+                    && suf.is_none() && num > ultimo_art && num <= ultimo_art.saturating_add(2)
             });
             if proprio {
                 em_alteracao = false;
@@ -480,12 +489,12 @@ pub fn parse(texto: &str) -> Norma {
             let vetado = RE_VETADO.is_match(&texto) || RE_SO_VETADO.is_match(resto) || RE_TAG_VETO.is_match(bruto);
             let revogado = riscada || RE_REVOG.is_match(&texto);
             if let Some((num, sufixo)) = art_info {
-                if num == 1 && !sufixo && ultimo_art >= 1 && tinha_art {
+                if num == 1 && !sufixo && !revogado && !vetado && ultimo_art >= 1 && tinha_art {
                     seg += 1;
                     n.caminhos.push(HashSet::new());
                     rotulo_segmento = proximo_rotulo.take();
                 }
-                if !sufixo {
+                if !sufixo && !(num == 1 && (revogado || vetado) && tinha_art) {
                     ultimo_art = num;
                     if seg == 0 {
                         n.artigos_seq.push(num);
@@ -512,6 +521,80 @@ pub fn parse(texto: &str) -> Norma {
 mod tests {
     use super::*;
 
+
+    fn acervo(path: &str) -> Norma {
+        let raiz = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+        parse(&std::fs::read_to_string(raiz.join(path)).unwrap())
+    }
+
+    #[test]
+    fn artigos_de_redacao_ficam_na_sombra() {
+        let n = acervo("federal/br-federal-decreto-2022-08-09-11165.md");
+        for alvo in ["art:2", "art:3-A", "art:16", "art:33-A"] {
+            assert!(n.sombra.contains(alvo), "{alvo}");
+        }
+        let proprio = n.dispositivos.iter().filter(|d| d.caminho == "art:2").collect::<Vec<_>>();
+        assert_eq!(proprio.len(), 1);
+        assert!(n.corpo[proprio[0].linha - 1].contains("processos disciplinares"));
+
+        for (arquivo, alvo) in [
+            ("decreto-2002-10-03-4405", "art:2"),
+            ("decreto-1953-11-09-34500", "art:3"),
+            ("decreto-2000-05-30-3495", "art:52"),
+            ("medida-provisoria-2001-08-23-2161-35", "art:2"),
+        ] {
+            let n = acervo(&format!("federal/br-federal-{arquivo}.md"));
+            assert!(n.sombra.contains(alvo), "{arquivo}: {alvo}");
+        }
+    }
+
+    #[test]
+    fn marcadores_isolados_nao_engolem_o_regulamento_do_parana() {
+        let n = acervo("estaduais/PR/br-pr-ato-259084.md");
+        for num in 728..=732 {
+            let alvo = format!("art:{num}");
+            assert!(n.dispositivos.iter().any(|d| d.caminho == alvo && !d.revogado), "{alvo}");
+        }
+        assert!(n.dispositivos.iter().any(|d| d.caminho == "art:17-A" && !d.revogado));
+    }
+
+    #[test]
+    fn redacoes_de_goias_e_sao_paulo_mantem_os_limites() {
+        let n = acervo("estaduais/GO/br-go-norma-104289.md");
+        assert!(n.dispositivos.iter().any(|d| d.caminho == "art:32/par:unico" && d.revogado));
+        let n = acervo("municipais/3550308/br-municipal-3550308-lei-2022-11-29-17853.md");
+        assert!(n.dispositivos.iter().any(|d| d.revogado));
+        assert!(n.dispositivos.iter().any(|d| !d.revogado && d.linha > 93));
+    }
+
+    #[test]
+    fn ocr_e_continuacao_respeitam_a_hierarquia_do_acervo() {
+        let n = acervo("estaduais/MG/br-mg-lei-1993-08-05-11175.md");
+        let l = n.dispositivos.iter().find(|d| n.corpo[d.linha - 1].starts_with("l - desenvolvimento")).unwrap();
+        let m = n.dispositivos.iter().find(|d| n.corpo[d.linha - 1].starts_with("m) desenvolvimento")).unwrap();
+        assert_eq!(l.caminho.strip_suffix("/ali:l"), m.caminho.strip_suffix("/ali:m"));
+        assert!(l.caminho.ends_with("/ali:l"));
+        let n = acervo("municipais/5201405/br-municipal-5201405-norma-117047.md");
+        assert!(!n.caminhos[0].contains("art:2/par:unico"));
+        assert!(n.caminhos[0].contains("art:2/par:1"));
+    }
+
+    #[test]
+    fn bloco_mineiro_preserva_a_redacao_do_artigo_8() {
+        let n = acervo("estaduais/MG/br-mg-lei-delegada-2007-01-25-172.md");
+        assert!(n.sombra.contains("art:8"));
+        assert!(!n.caminhos[0].contains("art:8"));
+        assert!(n.dispositivos.iter().any(|d| d.caminho == "art:2"
+            && n.corpo[d.linha - 1].contains("Revoga-se")));
+    }
+
+    #[test]
+    fn fechamento_depende_da_aspa_de_abertura_e_ignora_tres_notas() {
+        let linha = "” (Vide Decreto nº 10.468) (Vigência) (NR).";
+        assert!(fecha_citacao(linha, '“'));
+        assert!(!fecha_citacao("a palavra d’", '“'));
+        assert!(fecha_citacao("Art. 2º citado.’", '‘'));
+    }
 
     #[test]
     fn estrutura_basica() {
