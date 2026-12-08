@@ -44,6 +44,9 @@ static RE_ALTERACAO: LazyLock<Regex> = LazyLock::new(|| {
     .unwrap()
 });
 static RE_ANEXO: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"^ANEXO(?:\s+[IVXLC\d]+)?\b").unwrap());
+static RE_ADCT: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"(?i)^(?:ADCT|ATO DAS DISPOSI[ÇC][ÕO]ES CONSTITUCIONAIS TRANSIT[ÓO]RIAS)\s*$").unwrap()
+});
 static RE_ALI: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"^([a-z])(?:[-–]([A-Z]))?[).]\s").unwrap());
 static RE_REVOG: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?i)\(Revogad[oa]").unwrap());
 static RE_VETADO: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?i)\(VETADO").unwrap());
@@ -62,8 +65,18 @@ pub fn chave(num: impl std::fmt::Display, sufixo: Option<&str>) -> String {
     }
 }
 
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum RotuloSegmento {
+    Corpo,
+    Adct,
+    Anexo,
+}
+
 pub struct Dispositivo {
     pub caminho: String,
+    pub seg: usize,
+    /// Seção reconhecida pelo cabeçalho. Um reinício sem cabeçalho pode ser ambíguo.
+    pub rotulo_segmento: Option<RotuloSegmento>,
     pub linha: usize,
     pub revogado: bool,
     /// "(VETADO)" — distinto de revogado (LC 95/1998).
@@ -273,6 +286,8 @@ pub fn parse(texto: &str) -> Norma {
     };
 
     let mut seg = 0usize;
+    let mut rotulo_segmento = Some(RotuloSegmento::Corpo);
+    let mut proximo_rotulo = None;
     let mut cur = Cursor::default();
     let mut alheio = Cursor::default(); // cursor dentro de blocos de alteração
     let mut em_citacao = false;
@@ -338,6 +353,14 @@ pub fn parse(texto: &str) -> Norma {
         if n.linha_anexo.is_none() && cur.art.is_some() && RE_ANEXO.is_match(&s) {
             n.linha_anexo = Some(i);
         }
+        if cur.art.is_some() && !riscada {
+            let titulo = s.trim_start_matches('#').trim_start();
+            if RE_ANEXO.is_match(titulo) {
+                proximo_rotulo = Some(RotuloSegmento::Anexo);
+            } else if RE_ADCT.is_match(titulo) {
+                proximo_rotulo = Some(RotuloSegmento::Adct);
+            }
+        }
         let vetado = RE_VETADO.is_match(&s);
         let revogado = riscada || RE_REVOG.is_match(&s);
         let tinha_art = cur.art.is_some();
@@ -347,6 +370,7 @@ pub fn parse(texto: &str) -> Norma {
                 if num == 1 && !sufixo && ultimo_art >= 1 && tinha_art {
                     seg += 1;
                     n.caminhos.push(HashSet::new());
+                    rotulo_segmento = proximo_rotulo.take();
                 }
                 if !sufixo {
                     ultimo_art = num;
@@ -356,7 +380,7 @@ pub fn parse(texto: &str) -> Norma {
                 }
             }
             n.caminhos[seg].insert(c.clone());
-            n.dispositivos.push(Dispositivo { caminho: c, linha: i, revogado, vetado });
+            n.dispositivos.push(Dispositivo { caminho: c, seg, rotulo_segmento, linha: i, revogado, vetado });
         } else if s.starts_with(['-', '–', '—']) && s.len() > 3 {
             // item enumerado sem rótulo: a fonte perdeu os numerais
             if let Some(b) = cur.base() {
@@ -389,6 +413,21 @@ mod tests {
         }
         assert!(!c.contains("art:9"));
         assert!(n.contigua());
+    }
+
+    #[test]
+    fn preserva_o_caminho_quando_a_numeracao_reinicia() {
+        // estaduais/GO/br-go-norma-111000.md e federal/br-federal-constituicao-1988-10-05.md
+        let n = parse(concat!(
+            "Art. 1º Fica aprovado o Regulamento da Secretaria de Estado da Segurança Pública – SSP, constante do Anexo Único deste Decreto.\n",
+            "ANEXO ÚNICO\n",
+            "Art. 1º A Secretaria de Estado da Segurança Pública – SSP é um órgão da administração direta do Poder Executivo do Estado de Goiás.\n",
+            "# ATO DAS DISPOSIÇÕES CONSTITUCIONAIS TRANSITÓRIAS\n",
+            "Art. 1º O Presidente da República, o Presidente do Supremo Tribunal Federal e os membros do Congresso Nacional prestarão o compromisso de manter, defender e cumprir a Constituição, no ato e na data de sua promulgação.\n",
+        ));
+        use RotuloSegmento::*;
+        let chaves: Vec<_> = n.dispositivos.iter().map(|d| (d.seg, d.rotulo_segmento, d.caminho.as_str())).collect();
+        assert_eq!(chaves, [(0, Some(Corpo), "art:1"), (1, Some(Anexo), "art:1"), (2, Some(Adct), "art:1")]);
     }
 
     #[test]

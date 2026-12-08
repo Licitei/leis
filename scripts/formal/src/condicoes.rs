@@ -336,7 +336,7 @@ pub fn analisar(n: &Norma) -> Vec<Achado> {
     let x = Int::new_const("x");
 
     // 1. condição impossível dentro de um dispositivo
-    let mut por_disp: Vec<(&str, usize, Vec<Intervalo>)> = Vec::new();
+    let mut por_disp = Vec::new();
     for d in &n.dispositivos {
         let Some(s) = n.corpo.get(d.linha - 1) else { continue };
         // Revogado, vetado ou riscado é redação antiga: não entra em faixa nem em condição.
@@ -358,24 +358,25 @@ pub fn analisar(n: &Norma) -> Vec<Achado> {
                 });
             }
         }
-        por_disp.push((d.caminho.as_str(), d.linha, ivs));
+        por_disp.push((d, ivs));
     }
 
     // 2. faixas entre irmãos: cada irmão começa com um intervalo da mesma grandeza.
     // Mapa pela chave do pai: um inciso com alíneas não parte o grupo dos irmãos.
-    let mut grupos: BTreeMap<String, Vec<(&str, usize, Intervalo)>> = BTreeMap::new();
-    for (cam, linha, ivs) in &por_disp {
+    let mut grupos = BTreeMap::<_, Vec<(&str, usize, Intervalo)>>::new();
+    for (d, ivs) in &por_disp {
+        let (cam, linha) = (d.caminho.as_str(), d.linha);
         let Some((pai, ult)) = cam.rsplit_once('/') else { continue };
         let nivel = ult.split(':').next().unwrap_or("");
         if nivel != "inc" && nivel != "ali" {
             continue;
         }
-        let chave = format!("{pai}|{nivel}");
-        let s = &n.corpo[*linha - 1];
+        let chave = (d.seg, pai, nivel);
+        let s = &n.corpo[linha - 1];
         let inicio = s.char_indices().nth(90).map(|(i, _)| i).unwrap_or(s.len());
         let primeiro = ivs.iter().find(|iv| iv.ini < inicio).filter(|_| ivs.len() == 1).cloned();
         let iv = primeiro.unwrap_or(Intervalo { ini: 0, fim: 0, g: Grandeza::Valor, min: None, max: None, n_limites: 0 });
-        grupos.entry(chave).or_default().push((cam, *linha, iv));
+        grupos.entry(chave).or_default().push((cam, linha, iv));
     }
     for (_, v) in grupos {
         // todos os irmãos precisam ter faixa da mesma grandeza; pelo menos 2
@@ -513,6 +514,26 @@ mod tests {
         let t = "Art. 8º O valor será:\n\nI - até R$ 10.000,00: A;\n\nII - superior a R$ 10.000,00 e inferior a R$ 22.000,00: B;\n\nIII - superior a R$ 22.000,00 e inferior a R$ 60.000,00: C.\n";
         let a = analisar(&parse(t));
         assert!(a.iter().any(|x| x.tipo == "faixas-lacuna-fronteira" && x.testemunha.as_deref() == Some("R$ 22.000,00")), "{a:?}");
+    }
+
+    #[test]
+    fn incisos_do_anexo_nao_entram_na_faixa_do_corpo() {
+        // Faixas de federal/br-federal-decreto-2009-04-13-6819.md, art. 8º.
+        // Reinício e incisos de estaduais/GO/br-go-norma-111000.md, anexo único.
+        let t = concat!(
+            "Art. 8o Serão beneficiários do PNHR os agricultores e trabalhadores rurais assim qualificados:\n",
+            "I - Grupo 1: agricultores e trabalhadores rurais com renda bruta familiar anual de até R$ 10.000,00 (dez mil reais);\n",
+            "II - Grupo 2: agricultores e trabalhadores rurais com renda bruta familiar anual superior a R$ 10.000,00 (dez mil reais) e inferior a R$ 22.000,00 (vinte e dois mil reais); e\n",
+            "III - Grupo 3: agricultores e trabalhadores rurais com renda bruta familiar anual superior a R$ 22.000,00 (vinte e dois mil reais) e inferior a R$ 60.000,00 (sessenta mil reais).\n",
+            "ANEXO ÚNICO\n",
+            "Art. 1º A Secretaria de Estado da Segurança Pública – SSP é um órgão da administração direta do Poder Executivo do Estado de Goiás.\n",
+            "Art. 8º Compete ao Conselho Estadual de Proteção a Vítimas e Testemunhas Ameaçadas no Estado de Goiás – CONDEL/PROVITA-GO.\n",
+            "I – elaborar as diretrizes para a formulação, a implementação, a execução e a avaliação do Programa;\n",
+        );
+        let a = analisar(&parse(t));
+        assert_eq!(a.len(), 1, "{a:?}");
+        assert_eq!(a[0].tipo, "faixas-lacuna-fronteira");
+        assert_eq!(a[0].testemunha.as_deref(), Some("R$ 22.000,00"));
     }
 
     #[test]
