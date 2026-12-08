@@ -55,24 +55,45 @@ def registros(path):
 def chave(r):
     return tuple(
         r.get(c) for c in (
-            "path", "linha", "tipo", "origem", "alvo", "trecho", "quebra", "encontrado_em"
+            "path", "linha", "tipo", "origem", "alvo", "trecho", "quebra", "encontrado_em", "confianca"
         )
     )
 
 
 def conferir_teoremas(saida, certificados):
+    construtores = {
+        "resolvida": "",
+        "interna-inexistente": ".inexistente",
+        "interna-revogada": ".revogada",
+        "interna-vetada": ".vetada",
+    }
+
+    def construtor(r):
+        if r["tipo"] != "interna-deslocada":
+            return construtores[r["tipo"]]
+        artigo, *subordinados = r["encontrado_em"].split("/")
+        partes = ", ".join(
+            f".{tipo} {json.dumps(rotulo, ensure_ascii=False)}"
+            for tipo, rotulo in (parte.split(":", 1) for parte in subordinados)
+        )
+        return f'(.deslocada ⟨{r["segmento"]}, {json.dumps(artigo, ensure_ascii=False)}, [{partes}]⟩)'
+
     esperados = Counter(
-        (r["teorema"], "resolve" if r["tipo"] == "resolvida" else "quebrada")
+        (r["teorema"], "resolve" if r["tipo"] == "resolvida" else "quebrada",
+         r["bloco"], r["item"], construtor(r))
         for r in certificados
     )
-    declaracao = re.compile(r"^theorem (\w+) : remissao_(resolve|quebrada) ", re.MULTILINE)
+    declaracao = re.compile(
+        r"^theorem (\w+) : remissao_(resolve|quebrada) norma ⟨(\d+), (\d+)⟩"
+        r"(.*?) := by decide \+kernel$", re.MULTILINE
+    )
     raiz = (saida / "Formal.lean").read_text(encoding="utf-8")
     obtidos = Counter()
     for modulo in re.findall(r"^import (\S+)$", raiz, re.MULTILINE):
         fonte = saida.joinpath(*modulo.split(".")).with_suffix(".lean")
         obtidos.update(
-            (f"{modulo}.{nome}", forma)
-            for nome, forma in declaracao.findall(fonte.read_text(encoding="utf-8"))
+            (f"{modulo}.{nome}", forma, int(bloco), int(item), quebra.strip())
+            for nome, forma, bloco, item, quebra in declaracao.findall(fonte.read_text(encoding="utf-8"))
         )
     if obtidos != esperados:
         raise SystemExit("as declarações Lean divergem do catálogo de certificados")

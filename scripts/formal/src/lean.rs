@@ -32,21 +32,23 @@ fn literal(texto: &str) -> String {
 }
 
 /// Separa o artigo das designações subordinadas, preservando números e sufixos.
-fn caminho(texto: &str) -> (&str, String) {
+fn caminho(texto: &str) -> io::Result<(&str, String)> {
     let mut partes = texto.split('/');
     let artigo = partes.next().unwrap_or_default();
     let partes = partes
         .map(|parte| {
-            let (tipo, rotulo) = parte.split_once(':').expect("parte de caminho com rótulo");
-            format!(".{tipo} {}", literal(rotulo))
+            let Some((tipo @ ("par" | "inc" | "ali" | "item"), rotulo)) = parte.split_once(':') else {
+                return Err(io::Error::new(io::ErrorKind::InvalidData, format!("designação inválida: {parte}")));
+            };
+            Ok(format!(".{tipo} {}", literal(rotulo)))
         })
-        .collect::<Vec<_>>();
-    (artigo, format!("[{}]", partes.join(", ")))
+        .collect::<io::Result<Vec<_>>>()?;
+    Ok((artigo, format!("[{}]", partes.join(", "))))
 }
 
-fn dispositivo_id(segmento: usize, texto: &str) -> String {
-    let (artigo, partes) = caminho(texto);
-    format!("⟨{segmento}, {}, {partes}⟩", literal(artigo))
+fn dispositivo_id(segmento: usize, texto: &str) -> io::Result<String> {
+    let (artigo, partes) = caminho(texto)?;
+    Ok(format!("⟨{segmento}, {}, {partes}⟩", literal(artigo)))
 }
 
 impl EstadoDispositivo {
@@ -96,7 +98,7 @@ fn exportar_norma(arq: &Path, nome: &str, dir: &Path, catalogo: &mut impl Write)
         let rotulo = match artigos.values().next().and_then(|ds| ds[0].rotulo_segmento) {
             Some(RotuloSegmento::Corpo) => "some .corpo",
             Some(RotuloSegmento::Adct) => "some .adct",
-            Some(RotuloSegmento::Anexo) => "some .anexo",
+            Some(RotuloSegmento::Anexo | RotuloSegmento::Regulamento) => "some .anexo",
             None if i == 0 => "some .corpo",
             None => "none",
         };
@@ -104,7 +106,7 @@ fn exportar_norma(arq: &Path, nome: &str, dir: &Path, catalogo: &mut impl Write)
         for (artigo, dispositivos) in artigos {
             writeln!(fonte, "    ⟨{}, [", literal(artigo))?;
             for d in dispositivos {
-                let (_, partes) = caminho(&d.caminho);
+                let (_, partes) = caminho(&d.caminho)?;
                 let estado = EstadoDispositivo::from(*d).construtor_lean();
                 writeln!(fonte, "      ⟨{partes}, {estado}, {}⟩,", d.linha)?;
             }
@@ -132,16 +134,16 @@ fn exportar_norma(arq: &Path, nome: &str, dir: &Path, catalogo: &mut impl Write)
     let mut omitidas = BTreeMap::new();
     let mut indice = 0;
     for r in &info.rems {
-        if !matches!(r.escopo, Escopo::Proprio | Escopo::Relativo)
+        if !matches!(r.escopo, Escopo::Proprio | Escopo::Relativo | Escopo::Anexo)
             || !chaves.insert(chave_remissao(r))
         {
             continue;
         }
-        let (segmento, quebra) = match remissao_interna(&info, r) {
-            Interna::Resolvida { segmento } => (segmento, None),
+        let (segmento, quebra, confianca) = match remissao_interna(&info, r) {
+            Interna::Resolvida { segmento } => (segmento, None, None),
             Interna::Quebrada {
-                segmento, quebra, ..
-            } => (segmento, Some(quebra)),
+                segmento, quebra, confianca
+            } => (segmento, Some(quebra), Some(confianca)),
             Interna::Sombra => {
                 *omitidas.entry("sombra").or_insert(0) += 1;
                 continue;
@@ -151,10 +153,11 @@ fn exportar_norma(arq: &Path, nome: &str, dir: &Path, catalogo: &mut impl Write)
                 continue;
             }
         };
-        let origem = r.origem.as_ref().map_or("none".to_string(), |o| {
-            format!("some {}", dispositivo_id(info.segmento_de(r.linha), o))
-        });
-        let alvo = dispositivo_id(segmento, &r.alvo);
+        let origem = match &r.origem {
+            Some(o) => format!("some {}", dispositivo_id(info.segmento_de(r.linha), o)?),
+            None => "none".to_string(),
+        };
+        let alvo = dispositivo_id(segmento, &r.alvo)?;
         let bloco = indice / REMISSOES_POR_BLOCO;
         let item = indice % REMISSOES_POR_BLOCO;
         if item == 0 {
@@ -184,7 +187,7 @@ fn exportar_norma(arq: &Path, nome: &str, dir: &Path, catalogo: &mut impl Write)
                     prefixo = Some(q);
                     encontrado = deslocada;
                     match &encontrado {
-                        Some(outro) => format!("(.deslocada {})", dispositivo_id(segmento, outro)),
+                        Some(outro) => format!("(.deslocada {})", dispositivo_id(segmento, outro)?),
                         None => ".inexistente".to_string(),
                     }
                 }
@@ -205,7 +208,7 @@ fn exportar_norma(arq: &Path, nome: &str, dir: &Path, catalogo: &mut impl Write)
         let registro = json!({
             "path": info.path, "linha": r.linha, "trecho": r.trecho, "origem": r.origem,
             "alvo": r.alvo, "segmento": segmento, "tipo": tipo, "quebra": prefixo,
-            "encontrado_em": encontrado, "teorema": format!("Formal.Normas.{nome}.{teorema}"),
+            "encontrado_em": encontrado, "confianca": confianca, "bloco": bloco, "item": item, "teorema": format!("Formal.Normas.{nome}.{teorema}"),
         });
         writeln!(catalogo, "{registro}")?;
         indice += 1;
