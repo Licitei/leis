@@ -3,6 +3,7 @@ name = "formal"
 version = "0.1.0"
 edition = "2021"
 description = "Estrutura, remissões e checagens lógicas do acervo de leis"
+default-run = "formal"
 
 [dependencies]
 rayon = "1"

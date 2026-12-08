@@ -1,0 +1,12 @@
+{
+  "criterio": "número de entradas únicas do conjunto dourado com veredito falso-positivo, presentes no checkout e ainda encontradas com confianca alta",
+  "falso_positivo_em_alta": 30,
+  "por_tipo": {
+    "citacao-data": 7,
+    "faixas-lacuna": 1,
+    "faixas-sobreposicao": 1,
+    "interna-deslocada": 2,
+    "interna-inexistente": 19
+  },
+  "versao": 1
+}
