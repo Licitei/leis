@@ -27,7 +27,7 @@ mod remissoes;
 
 use rayon::prelude::*;
 use regex::Regex;
-use remissoes::{Citacao, Escopo, Remissao};
+use remissoes::{AnoCitado, Citacao, Escopo, Remissao};
 use serde_json::{json, Value};
 use std::collections::{BTreeMap, HashMap, HashSet};
 use std::fs::File;
@@ -51,6 +51,7 @@ struct Info {
     max_art: u32,
     linha_anexo: Option<usize>,
     caminhos: HashSet<String>,
+    caminhos_corpo_constituicao: Option<HashSet<String>>,
     sombra: HashSet<String>,
     incertos: HashSet<String>,
     so_revogados: HashSet<String>,
@@ -102,6 +103,12 @@ fn processar(path: &Path) -> Option<Info> {
         .cloned()
         .collect();
     let get = |k: &str| m.get(k).cloned().unwrap_or_default();
+    let caminhos_corpo_constituicao = (get("norma_tipo") == "constituicao").then(|| {
+        n.dispositivos.iter()
+            .filter(|d| d.rotulo_segmento == Some(estrutura::RotuloSegmento::Corpo))
+            .map(|d| d.caminho.clone())
+            .collect()
+    });
 
     Some(Info {
         id: m.get("id").cloned().unwrap_or(base),
@@ -116,6 +123,7 @@ fn processar(path: &Path) -> Option<Info> {
         max_art: n.artigos_seq.iter().copied().max().unwrap_or(0),
         linha_anexo: n.linha_anexo,
         caminhos: n.caminhos.into_iter().flatten().collect(),
+        caminhos_corpo_constituicao,
         sombra: n.sombra,
         incertos: n.incertos,
         so_revogados,
@@ -144,6 +152,10 @@ fn completar_meta(m: &mut HashMap<String, String>, base: &str, path_s: &str) {
         m.entry("norma_numero".into()).or_insert(numero);
         let ed = if path_s.contains("/edicoes/") { "consolidada" } else { "original" };
         m.entry("edicao_tipo".into()).or_insert(ed.into());
+    } else if base == "br-federal-constituicao-1988-10-05" {
+        m.entry("esfera".into()).or_insert("federal".into());
+        m.entry("norma_tipo".into()).or_insert("constituicao".into());
+        m.entry("norma_data".into()).or_insert("1988-10-05".into());
     }
     let esfera_dir = if path_s.starts_with("federal") || path_s.contains("/federal/") {
         "federal"
@@ -351,24 +363,26 @@ fn datas_da_serie<'a>(tipo: &str, citada: &str, reais: &[&'a str]) -> Vec<&'a st
     reais.iter().copied().filter(|d| serie_numeracao(tipo, d) == s).collect()
 }
 
-/// Sem ano, só há candidato quando todas as datas compartilham o mesmo ano
-/// (original e consolidada da mesma norma contam como um).
-fn indice_candidato(datas: &[&str], ano: Option<u32>) -> Option<usize> {
-    if let Some(a) = ano {
+/// Ano abreviado: compara os séculos 19xx e 20xx usando as datas do índice.
+/// Edições do mesmo ano contam como uma. Se os dois séculos casarem, há ambiguidade.
+fn indice_candidato(datas: &[&str], ano: Option<AnoCitado>) -> Option<usize> {
+    if let Some(AnoCitado::Completo(a)) = ano {
         let s = format!("{a:04}");
         return datas.iter().position(|d| d.get(..4) == Some(s.as_str()));
     }
-    let mut anos: Vec<&str> = Vec::new();
-    for d in datas {
-        if let Some(y) = d.get(..4) {
-            if !anos.contains(&y) {
-                anos.push(y);
+    let mut compativeis = datas.iter().enumerate().filter_map(|(i, d)| {
+        let y = d.get(..4)?;
+        if let Some(AnoCitado::Abreviado(a)) = ano {
+            let y = y.parse::<u32>().ok()?;
+            if y != 1900 + a && y != 2000 + a {
+                return None;
             }
         }
-    }
-    match anos.len() {
-        1 => datas.iter().position(|d| d.get(..4) == Some(anos[0])),
-        0 if datas.len() == 1 => Some(0),
+        Some((i, y))
+    });
+    match compativeis.next() {
+        Some((i, ano)) if compativeis.all(|(_, y)| y == ano) => Some(i),
+        None if ano.is_none() && datas.len() == 1 => Some(0),
         _ => None,
     }
 }
@@ -452,14 +466,14 @@ fn main() {
     // índice federal por (tipo, número)
     let mut federais: HashMap<(&str, &str), Vec<&Info>> = HashMap::new();
     for n in &normas {
-        if n.esfera == "federal" && !n.tipo.is_empty() && !n.numero.is_empty() {
+        if n.esfera == "federal" && !n.tipo.is_empty() && (!n.numero.is_empty() || n.tipo == "constituicao") {
             federais.entry((n.tipo.as_str(), n.numero.as_str())).or_default().push(n);
         }
     }
     for v in federais.values_mut() {
         v.sort_by_key(|c| (c.edicao != "consolidada", c.path.clone()));
     }
-    let alvo_ext = |tipo: &str, numero: &str, ano: Option<u32>| -> Option<&Info> {
+    let alvo_ext = |tipo: &str, numero: &str, ano: Option<AnoCitado>| -> Option<&Info> {
         let cands = federais.get(&(tipo, numero))?;
         let datas: Vec<&str> = cands.iter().map(|c| c.data.as_str()).collect();
         indice_candidato(&datas, ano).map(|i| cands[i])
@@ -501,7 +515,7 @@ fn main() {
                                 "baixa" // remissão dentro de anexo/tabela: "desta Lei" pode ser outra norma
                             } else {
                                 match confianca(n, &r.alvo, &q) {
-                                    "alta" if r.riscada => "media",
+                                    "alta" if r.riscada || r.composta => "media",
                                     c => c,
                                 }
                             };
@@ -553,12 +567,13 @@ fn main() {
                             conta("resolvida_na_sombra".into());
                             continue;
                         }
-                        let Some(q) = falta(&a.caminhos, &r.alvo) else { continue };
+                        let caminhos = a.caminhos_corpo_constituicao.as_ref().unwrap_or(&a.caminhos);
+                        let Some(q) = falta(caminhos, &r.alvo) else { continue };
                         let mut conf = confianca(a, &r.alvo, &q);
                         if a.edicao != "consolidada" && conf == "alta" {
                             conf = "media";
                         }
-                        if r.riscada && conf == "alta" {
+                        if (r.riscada || r.composta) && conf == "alta" {
                             conf = "media";
                         }
                         let mut v = base("externa-inexistente", conf);
@@ -608,7 +623,17 @@ fn main() {
                 }
                 // Outra norma com o mesmo número fora da série (ou sem "federal" no texto citante)
                 // pode ser a citada de fato, p. ex. lei municipal num decreto federal de doação.
-                let conf = if mesmo || (da_serie.len() == 1 && datas.len() == 1) { "alta" } else { "media" };
+                // Cabeçalho do mesmo tipo e data pode ser a própria norma com número
+                // transcrito incorretamente no arquivo. O índice não resolve a autoria do erro.
+                let numero_no_proprio_cabecalho = c.no_cabecalho && n.tipo == e.tipo && n.data == *d;
+                let ambigua_sem_virgula = c.data_sem_virgula && !mesmo && !e.federal;
+                let conf = if !numero_no_proprio_cabecalho && !ambigua_sem_virgula
+                    && (mesmo || (da_serie.len() == 1 && datas.len() == 1))
+                {
+                    "alta"
+                } else {
+                    "media"
+                };
                 let mut v = base("citacao-data", conf);
                 v["linha"] = json!(c.linha);
                 v["trecho"] = json!(c.trecho);
@@ -750,7 +775,12 @@ mod tests {
         assert!(mesmo_ano(&["1993-06-21"], "1993-01-01"));
         assert_eq!(indice_candidato(&["1990-01-01", "2020-01-01"], None), None);
         assert_eq!(indice_candidato(&["2020-01-01", "2020-06-01"], None), Some(0));
-        assert_eq!(indice_candidato(&["1990-01-01", "1993-04-01"], Some(1993)), Some(1));
+        assert_eq!(indice_candidato(&["1990-01-01", "1993-04-01"], Some(AnoCitado::Completo(1993))), Some(1));
+        // federal/br-federal-emenda-constitucional-2003-12-19-41.md, citada como EC nº 41/03.
+        let curto = Some(AnoCitado::Abreviado(3));
+        assert_eq!(indice_candidato(&["1988-10-05", "2003-12-19"], curto), Some(1));
+        assert_eq!(indice_candidato(&["1903-12-19", "2003-12-19"], curto), None);
+        assert_eq!(indice_candidato(&["1988-10-05"], curto), None);
     }
 
     #[test]
@@ -761,13 +791,14 @@ mod tests {
             origem: None,
             alvo: "art:5".into(),
             escopo: Escopo::Externo,
-            ext: Some(Externa { tipo: "lei".into(), numero: "100".into(), ano: Some(1990), ..Externa::default() }),
+            ext: Some(Externa { tipo: "lei".into(), numero: "100".into(), ano: Some(AnoCitado::Completo(1990)), ..Externa::default() }),
             qualificador: None,
             riscada: false,
+            composta: false,
         };
         let mut b = a.clone();
         b.ext.as_mut().unwrap().tipo = "decreto".into();
-        b.ext.as_mut().unwrap().ano = Some(1991);
+        b.ext.as_mut().unwrap().ano = Some(AnoCitado::Completo(1991));
         let chave = |r: &Remissao| r.ext.as_ref().map(|e| (e.tipo.clone(), e.numero.clone(), e.ano));
         assert_ne!(chave(&a), chave(&b));
     }
