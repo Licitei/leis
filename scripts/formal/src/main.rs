@@ -1,13 +1,22 @@
 //! formal — varre o acervo, monta a estrutura de cada norma, resolve
 //! remissões e aponta erros lógicos.
 //!
-//! Uso: formal SAIDA.jsonl [DIR ...]   (padrão: federal estaduais municipais)
+//! Uso: formal SAÍDA.jsonl [DIR ...]   (padrão: federal estaduais municipais)
 //!
 //! Tipos de achado:
-//!   interna-inexistente   remissão "desta Lei"/"deste artigo" a dispositivo que não existe
-//!   interna-revogada      remissão a dispositivo que só existe revogado/vetado
-//!   externa-inexistente   remissão a dispositivo inexistente de outra norma do acervo
-//!   citacao-data          norma citada com número que não bate com a data
+//!   interna-inexistente              remissão interna a dispositivo que não existe
+//!   interna-deslocada                a mesma cauda existe em outra parte do artigo
+//!   interna-revogada                 remissão a dispositivo que só existe revogado
+//!   interna-vetada                   remissão a dispositivo que só existe vetado
+//!   externa-inexistente              dispositivo inexistente em norma federal do acervo
+//!   citacao-data                     número da norma citada não bate com a data
+//!   data-impossivel                  data que não existe no calendário
+//!   extenso-divergente               algarismos divergem do valor por extenso
+//!   condicao-impossivel              limites da mesma frase sem valor ou data que os satisfaça
+//!   faixas-lacuna                    valor entre faixas irmãs mutuamente exclusivas
+//!   faixas-sobreposicao              o mesmo valor cai em duas faixas irmãs
+//!   faixas-lacuna-fronteira          lacuna de menos de R$ 1,00 ou de até 1 dia
+//!   faixas-sobreposicao-fronteira    sobreposição nessa mesma fronteira
 
 #[cfg(feature = "solver")]
 mod condicoes;
@@ -21,6 +30,7 @@ use regex::Regex;
 use remissoes::{Citacao, Escopo, Remissao};
 use serde_json::{json, Value};
 use std::collections::{BTreeMap, HashMap, HashSet};
+use std::fs::File;
 use std::io::{BufWriter, Write};
 use std::path::{Path, PathBuf};
 use std::sync::LazyLock;
@@ -44,6 +54,7 @@ struct Info {
     sombra: HashSet<String>,
     incertos: HashSet<String>,
     so_revogados: HashSet<String>,
+    so_vetados: HashSet<String>,
     rems: Vec<Remissao>,
     cits: Vec<Citacao>,
     datas: Vec<remissoes::DataImpossivel>,
@@ -63,28 +74,7 @@ fn processar(path: &Path) -> Option<Info> {
     let base = path.file_stem()?.to_string_lossy().to_string();
     let path_s = path.to_string_lossy().to_string();
     let mut m = n.meta.clone();
-    let esfera_dir = if path_s.starts_with("federal") || path_s.contains("/federal/") {
-        "federal"
-    } else if path_s.contains("municipais") {
-        "municipal"
-    } else {
-        "estadual"
-    };
-    m.entry("esfera".into()).or_insert(esfera_dir.into());
-    if let Some(c) = NOME.captures(&base) {
-        let esfera = match &c[1] {
-            "federal" => "federal",
-            e if e.starts_with("municipal") => "municipal",
-            _ => "estadual",
-        };
-        let numero = c[4].trim_end_matches("-consolidada").trim_end_matches("-planalto").to_string();
-        m.entry("esfera".into()).or_insert(esfera.into());
-        m.entry("norma_tipo".into()).or_insert(c[2].into());
-        m.entry("norma_data".into()).or_insert(c[3].into());
-        m.entry("norma_numero".into()).or_insert(numero);
-        let ed = if path_s.contains("/edicoes/") { "consolidada" } else { "original" };
-        m.entry("edicao_tipo".into()).or_insert(ed.into());
-    }
+    completar_meta(&mut m, &base, &path_s);
     let titulo = m.get("titulo").cloned().unwrap_or_else(|| {
         n.corpo
             .iter()
@@ -95,10 +85,22 @@ fn processar(path: &Path) -> Option<Info> {
 
     let mut vivos = HashSet::new();
     let mut revog = HashSet::new();
+    let mut vetados = HashSet::new();
     for d in &n.dispositivos {
-        if d.revogado { revog.insert(d.caminho.clone()) } else { vivos.insert(d.caminho.clone()) };
+        if d.vetado {
+            vetados.insert(d.caminho.clone());
+        } else if d.revogado {
+            revog.insert(d.caminho.clone());
+        } else {
+            vivos.insert(d.caminho.clone());
+        }
     }
-    let so_revogados = revog.difference(&vivos).cloned().collect();
+    let so_vetados: HashSet<String> = vetados.difference(&vivos).cloned().collect();
+    let so_revogados: HashSet<String> = revog
+        .difference(&vivos)
+        .filter(|c| !so_vetados.contains(*c))
+        .cloned()
+        .collect();
     let get = |k: &str| m.get(k).cloned().unwrap_or_default();
 
     Some(Info {
@@ -117,6 +119,7 @@ fn processar(path: &Path) -> Option<Info> {
         sombra: n.sombra,
         incertos: n.incertos,
         so_revogados,
+        so_vetados,
         rems,
         cits,
         datas,
@@ -124,6 +127,32 @@ fn processar(path: &Path) -> Option<Info> {
         condicoes: conds,
         extensos,
     })
+}
+
+/// A esfera do nome do arquivo vale; a do diretório só preenche o que ainda faltar.
+fn completar_meta(m: &mut HashMap<String, String>, base: &str, path_s: &str) {
+    if let Some(c) = NOME.captures(base) {
+        let esfera = match &c[1] {
+            "federal" => "federal",
+            e if e.starts_with("municipal") => "municipal",
+            _ => "estadual",
+        };
+        let numero = c[4].trim_end_matches("-consolidada").trim_end_matches("-planalto").to_string();
+        m.entry("esfera".into()).or_insert(esfera.into());
+        m.entry("norma_tipo".into()).or_insert(c[2].into());
+        m.entry("norma_data".into()).or_insert(c[3].into());
+        m.entry("norma_numero".into()).or_insert(numero);
+        let ed = if path_s.contains("/edicoes/") { "consolidada" } else { "original" };
+        m.entry("edicao_tipo".into()).or_insert(ed.into());
+    }
+    let esfera_dir = if path_s.starts_with("federal") || path_s.contains("/federal/") {
+        "federal"
+    } else if path_s.contains("municipais") {
+        "municipal"
+    } else {
+        "estadual"
+    };
+    m.entry("esfera".into()).or_insert(esfera_dir.into());
 }
 
 fn arquivos(dir: &Path, out: &mut Vec<PathBuf>) {
@@ -218,51 +247,184 @@ fn confianca(i: &Info, alvo: &str, quebra: &str) -> &'static str {
 fn deslocamento(caminhos: &HashSet<String>, alvo: &str) -> Option<String> {
     let mut partes = alvo.split('/');
     let art = partes.next()?;
-    let cauda: Vec<&str> = partes.filter(|p| !p.starts_with("par:")).collect();
+    let citados: Vec<&str> = partes.collect();
+    let tem_par = citados.iter().any(|p| p.starts_with("par:"));
+    let cauda: Vec<&str> = citados.into_iter().filter(|p| !p.starts_with("par:")).collect();
     if cauda.is_empty() {
         return None;
     }
-    let cauda = cauda.join("/");
     let mut achados: Vec<&String> = caminhos
         .iter()
         .filter(|c| {
-            c.strip_prefix(art)
-                .and_then(|r| r.strip_prefix('/'))
-                .is_some_and(|r| r.ends_with(&cauda) && r.len() > cauda.len() && r[..r.len() - cauda.len()].starts_with("par:"))
+            if c.as_str() == alvo {
+                return false;
+            }
+            let Some(rest) = c.strip_prefix(art).and_then(|r| r.strip_prefix('/')) else {
+                return false;
+            };
+            // Segmento inteiro, com '/' na fronteira: "inc:1" não casa "inc:10".
+            let segs: Vec<&str> = rest.split('/').filter(|p| !p.starts_with("par:")).collect();
+            if segs != cauda {
+                return false;
+            }
+            let achado_tem_par = rest.split('/').any(|p| p.starts_with("par:"));
+            // Citado no caput e achado no parágrafo, ou o contrário, ou em outro §.
+            achado_tem_par != tem_par || achado_tem_par
         })
         .collect();
     achados.sort();
     (achados.len() == 1).then(|| achados[0].clone())
 }
 
-/// "desta Lei" num decreto aponta para outra norma; só vale o qualificador compatível.
+fn sem_acento(s: &str) -> String {
+    s.chars()
+        .map(|c| match c {
+            'á' | 'à' | 'â' | 'ã' | 'ä' => 'a',
+            'é' | 'è' | 'ê' | 'ë' => 'e',
+            'í' | 'ì' | 'î' | 'ï' => 'i',
+            'ó' | 'ò' | 'ô' | 'õ' | 'ö' => 'o',
+            'ú' | 'ù' | 'û' | 'ü' => 'u',
+            'ç' => 'c',
+            c => c,
+        })
+        .collect()
+}
+
+/// "desta Lei" num decreto aponta para outra norma; só vale o qualificador do tipo.
+/// Código, estatuto e consolidação nomeiam lei ou decreto-lei, não um decreto comum.
 fn qualificador_compativel(tipo: &str, q: &str) -> bool {
     let q = q.split_whitespace().skip(1).collect::<Vec<_>>().join(" ");
-    let lei = q.starts_with("lei") || q.starts_with("código") || q.starts_with("codigo")
-        || q.starts_with("estatuto") || q.starts_with("consolida");
+    let q = sem_acento(&q);
+    let codigo = matches!(q.as_str(), "codigo" | "estatuto" | "consolidacao");
     match tipo {
-        "lei" | "lei-complementar" | "lei-delegada" | "lei-ordinaria" => lei,
-        "decreto" | "decreto-lei" => !q.starts_with("lei") && !q.starts_with("medida") && !q.starts_with("emenda"),
-        "medida-provisoria" => q.starts_with("medida") || q.starts_with("lei"),
-        "emenda-constitucional" => q.starts_with("emenda"),
-        "constituicao" => q.starts_with("constitui"),
+        "lei" | "lei-ordinaria" => q == "lei" || codigo,
+        "lei-complementar" => q == "lei complementar" || q == "lei" || codigo,
+        "lei-delegada" => q == "lei delegada" || q == "lei" || codigo,
+        "decreto" => q == "decreto",
+        "decreto-lei" => q == "decreto-lei" || q == "decreto lei" || codigo,
+        "decreto-legislativo" => q == "decreto legislativo",
+        "medida-provisoria" => q == "medida provisoria" || q == "lei",
+        "emenda-constitucional" => q == "emenda" || q == "emenda constitucional",
+        "constituicao" => q == "constituicao",
+        "resolucao" => q == "resolucao",
+        "portaria" => q == "portaria",
+        "instrucao-normativa" => q == "instrucao normativa",
         _ => true,
+    }
+}
+
+/// Série de numeração em vigor na data. None = não comparável entre anos.
+fn serie_numeracao(tipo: &str, data: &str) -> Option<u8> {
+    match tipo {
+        "lei" => (data >= "1946").then_some(1),
+        "lei-complementar" => (data >= "1967").then_some(1),
+        "emenda-constitucional" => (data >= "1992").then_some(1),
+        "medida-provisoria" => Some(if data < "2001-09-12" { 1 } else { 2 }),
+        _ => None,
+    }
+}
+
+fn mesmo_ano(datas: &[&str], d: &str) -> bool {
+    match d.get(..4) {
+        Some(ano) => datas.iter().any(|x| x.get(..4) == Some(ano)),
+        None => false,
+    }
+}
+
+fn datas_da_serie<'a>(tipo: &str, citada: &str, reais: &[&'a str]) -> Vec<&'a str> {
+    let s = serie_numeracao(tipo, citada);
+    if s.is_none() {
+        return Vec::new();
+    }
+    reais.iter().copied().filter(|d| serie_numeracao(tipo, d) == s).collect()
+}
+
+/// Sem ano, só há candidato quando todas as datas compartilham o mesmo ano
+/// (original e consolidada da mesma norma contam como um).
+fn indice_candidato(datas: &[&str], ano: Option<u32>) -> Option<usize> {
+    if let Some(a) = ano {
+        let s = format!("{a:04}");
+        return datas.iter().position(|d| d.get(..4) == Some(s.as_str()));
+    }
+    let mut anos: Vec<&str> = Vec::new();
+    for d in datas {
+        if let Some(y) = d.get(..4) {
+            if !anos.contains(&y) {
+                anos.push(y);
+            }
+        }
+    }
+    match anos.len() {
+        1 => datas.iter().position(|d| d.get(..4) == Some(anos[0])),
+        0 if datas.len() == 1 => Some(0),
+        _ => None,
     }
 }
 
 const TIPOS_NUMERADOS: [&str; 6] =
     ["lei", "lei-complementar", "decreto-lei", "medida-provisoria", "emenda-constitucional", "decreto"];
 
-fn main() {
-    let args: Vec<String> = std::env::args().skip(1).collect();
+#[derive(Debug)]
+enum Cli {
+    Ajuda,
+    Varrer { saida: PathBuf, dirs: Vec<String> },
+}
+
+fn uso() -> &'static str {
+    "uso: formal SAÍDA.jsonl [DIR ...]\n\
+     varre DIR (padrão: federal estaduais municipais, a partir do diretório atual)\n\
+     e grava os achados em SAÍDA.jsonl. O diretório pai da saída é criado se faltar."
+}
+
+fn interpretar(args: &[String]) -> Result<Cli, (i32, String)> {
+    if args.iter().any(|a| a == "-h" || a == "--help") {
+        return Ok(Cli::Ajuda);
+    }
     let Some(saida) = args.first() else {
-        eprintln!("uso: formal SAIDA.jsonl [DIR ...]");
-        std::process::exit(2);
+        return Err((2, uso().to_string()));
     };
     let dirs: Vec<String> = if args.len() > 1 {
         args[1..].to_vec()
     } else {
         ["federal", "estaduais", "municipais"].map(String::from).to_vec()
+    };
+    for d in &dirs {
+        if !Path::new(d).is_dir() {
+            return Err((1, format!("diretório inexistente: {d}")));
+        }
+    }
+    Ok(Cli::Varrer { saida: PathBuf::from(saida), dirs })
+}
+
+fn abrir_saida(path: &Path) -> std::io::Result<File> {
+    if let Some(pai) = path.parent() {
+        if !pai.as_os_str().is_empty() {
+            std::fs::create_dir_all(pai)?;
+        }
+    }
+    File::create(path)
+}
+
+fn main() {
+    let args: Vec<String> = std::env::args().skip(1).collect();
+    let cli = match interpretar(&args) {
+        Ok(c) => c,
+        Err((code, msg)) => {
+            eprintln!("{msg}");
+            std::process::exit(code);
+        }
+    };
+    let Cli::Varrer { saida, dirs } = cli else {
+        eprintln!("{}", uso());
+        std::process::exit(0);
+    };
+    // Abre a saída antes da varredura: diretório pai ausente é erro, não panic no fim.
+    let f = match abrir_saida(&saida) {
+        Ok(f) => f,
+        Err(e) => {
+            eprintln!("não foi possível criar {}: {e}", saida.display());
+            std::process::exit(1);
+        }
     };
 
     let mut paths = Vec::new();
@@ -287,7 +449,8 @@ fn main() {
     }
     let alvo_ext = |tipo: &str, numero: &str, ano: Option<u32>| -> Option<&Info> {
         let cands = federais.get(&(tipo, numero))?;
-        cands.iter().copied().find(|c| ano.is_none_or(|a| c.data.starts_with(&a.to_string())))
+        let datas: Vec<&str> = cands.iter().map(|c| c.data.as_str()).collect();
+        indice_candidato(&datas, ano).map(|i| cands[i])
     };
 
     let resultados: Vec<(Vec<Value>, BTreeMap<String, u64>)> = normas
@@ -307,8 +470,8 @@ fn main() {
             for r in &n.rems {
                 conta("remissoes".into());
                 conta(format!("remissoes_{}", r.escopo.nome()));
-                let xn = r.ext.as_ref().map(|e| e.numero.as_str()).unwrap_or("");
-                if !vistos.insert((r.linha, r.alvo.as_str(), r.escopo, xn)) {
+                let ext_id = r.ext.as_ref().map(|e| (e.tipo.as_str(), e.numero.as_str(), e.ano));
+                if !vistos.insert((r.linha, r.alvo.as_str(), r.escopo, ext_id)) {
                     continue;
                 }
                 match r.escopo {
@@ -345,6 +508,14 @@ fn main() {
                             v["existentes"] = json!(existentes);
                             conta(format!("{tipo}/{conf}"));
                             out.push(v);
+                        } else if n.so_vetados.contains(&r.alvo) {
+                            let mut v = base("interna-vetada", "media");
+                            v["linha"] = json!(r.linha);
+                            v["trecho"] = json!(r.trecho);
+                            v["origem"] = json!(r.origem);
+                            v["alvo"] = json!(r.alvo);
+                            conta("interna-vetada/media".into());
+                            out.push(v);
                         } else if n.so_revogados.contains(&r.alvo) {
                             let mut v = base("interna-revogada", "media");
                             v["linha"] = json!(r.linha);
@@ -366,20 +537,18 @@ fn main() {
                             continue;
                         };
                         conta("ext_resolvidas".into());
+                        if a.sombra.contains(&r.alvo) {
+                            conta("resolvida_na_sombra".into());
+                            continue;
+                        }
                         let Some(q) = falta(&a.caminhos, &r.alvo) else { continue };
-                        let (art, num, sufixo) = art_num(&r.alvo);
-                        let conf = if q == art {
-                            let certo = a.contigua && !sufixo && num.is_some_and(|k| k > a.max_art);
-                            match (certo, a.edicao == "consolidada") {
-                                (true, true) => "alta",
-                                (true, false) => "media",
-                                _ => "baixa",
-                            }
-                        } else if a.contigua && a.edicao == "consolidada" {
-                            "alta"
-                        } else {
-                            "media"
-                        };
+                        let mut conf = confianca(a, &r.alvo, &q);
+                        if a.edicao != "consolidada" && conf == "alta" {
+                            conf = "media";
+                        }
+                        if r.riscada && conf == "alta" {
+                            conf = "media";
+                        }
                         let mut v = base("externa-inexistente", conf);
                         v["linha"] = json!(r.linha);
                         v["trecho"] = json!(r.trecho);
@@ -417,24 +586,15 @@ fn main() {
                 if n.esfera == "federal" && n.tipo == e.tipo && n.numero == e.numero {
                     continue;
                 }
-                let mesmo_ano = datas.iter().any(|x| x[..4] == d[..4]);
-                // numeração reiniciou várias vezes (leis em 1946, decretos-lei em 1965,
-                // decretos em 1991, ECs em 1992): ano diferente só conta dentro da série atual
-                // série de numeração em vigor na data (None = não comparável entre anos)
-                let serie = |data: &str| -> Option<u8> {
-                    match e.tipo.as_str() {
-                        "lei" => (data >= "1946").then_some(1),
-                        "lei-complementar" => (data >= "1967").then_some(1),
-                        "emenda-constitucional" => (data >= "1992").then_some(1),
-                        "medida-provisoria" => Some(if data < "2001-09-12" { 1 } else { 2 }),
-                        _ => None, // decreto, decreto-lei: só com mesmo ano
-                    }
-                };
-                let comparavel = serie(d).is_some() && datas.iter().all(|x| serie(x) == serie(d));
-                if !mesmo_ano && !comparavel {
+                // Numeração reiniciou (leis em 1946, ECs em 1992, MPs em 2001).
+                // Uma norma da série antiga com o mesmo número não impede a comparação
+                // dentro da série da data citada.
+                let mesmo = mesmo_ano(&datas, d);
+                let da_serie = datas_da_serie(&e.tipo, d, &datas);
+                if !mesmo && da_serie.is_empty() {
                     continue;
                 }
-                let conf = if mesmo_ano || datas.len() == 1 { "alta" } else { "media" };
+                let conf = if mesmo || da_serie.len() == 1 { "alta" } else { "media" };
                 let mut v = base("citacao-data", conf);
                 v["linha"] = json!(c.linha);
                 v["trecho"] = json!(c.trecho);
@@ -446,10 +606,11 @@ fn main() {
             }
             #[cfg(feature = "solver")]
             for c in &n.condicoes {
-                // faixas: média até revisão (irmãos nem sempre são faixas excludentes)
+                // Condição impossível e faixas fora da fronteira: alta.
+                // Fronteira (menos de R$ 1,00, ou até 1 dia): média. Ver `fronteira` em condicoes.
                 let conf = match c.tipo {
                     "condicao-impossivel" | "faixas-lacuna" | "faixas-sobreposicao" => "alta",
-                    _ => "media", // fronteira: diferença de 1 centavo/1 dia
+                    _ => "media",
                 };
                 let mut v = base(c.tipo, conf);
                 v["linha"] = json!(c.linha);
@@ -478,10 +639,10 @@ fn main() {
                 out.push(v);
             }
             for d in &n.datas {
-                let mut v = base("data-impossivel", "alta");
+                let mut v = base("data-impossivel", d.confianca);
                 v["linha"] = json!(d.linha);
                 v["trecho"] = json!(d.trecho);
-                conta("data-impossivel/alta".into());
+                conta(format!("data-impossivel/{}", d.confianca));
                 out.push(v);
             }
             (out, st)
@@ -489,16 +650,120 @@ fn main() {
         .collect();
 
     let mut stats: BTreeMap<String, u64> = BTreeMap::new();
-    let f = std::fs::File::create(saida).expect("criar saída");
     let mut w = BufWriter::new(f);
     for (achados, st) in resultados {
         for a in achados {
-            writeln!(w, "{a}").unwrap();
+            if let Err(e) = writeln!(w, "{a}") {
+                eprintln!("erro ao escrever {}: {e}", saida.display());
+                std::process::exit(1);
+            }
         }
         for (k, v) in st {
             *stats.entry(k).or_default() += v;
         }
     }
-    w.flush().unwrap();
+    if let Err(e) = w.flush() {
+        eprintln!("erro ao escrever {}: {e}", saida.display());
+        std::process::exit(1);
+    }
     println!("{}", serde_json::to_string_pretty(&stats).unwrap());
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use remissoes::{Escopo, Externa, Remissao};
+
+    #[test]
+    fn esfera_do_nome_vence_a_do_diretorio() {
+        let mut m = HashMap::new();
+        completar_meta(&mut m, "br-federal-lei-1990-06-21-8078", "estaduais/sp/br-federal-lei-1990-06-21-8078.md");
+        assert_eq!(m.get("esfera").map(String::as_str), Some("federal"));
+        assert_eq!(m.get("norma_numero").map(String::as_str), Some("8078"));
+        let mut m = HashMap::new();
+        m.insert("esfera".into(), "municipal".into());
+        completar_meta(&mut m, "br-federal-lei-1990-06-21-8078", "federal/x.md");
+        assert_eq!(m.get("esfera").map(String::as_str), Some("municipal"));
+        let mut m = HashMap::new();
+        completar_meta(&mut m, "sem-padrao", "municipais/3550308/ato.md");
+        assert_eq!(m.get("esfera").map(String::as_str), Some("municipal"));
+    }
+
+    #[test]
+    fn deslocamento_caput_e_paragrafo() {
+        let mut c = HashSet::new();
+        c.insert("art:5/inc:1".into());
+        assert_eq!(deslocamento(&c, "art:5/par:1/inc:1").as_deref(), Some("art:5/inc:1"));
+        c.clear();
+        c.insert("art:5/par:1/inc:1".into());
+        assert_eq!(deslocamento(&c, "art:5/inc:1").as_deref(), Some("art:5/par:1/inc:1"));
+        c.clear();
+        c.insert("art:5/par:1/inc:10".into());
+        assert_eq!(deslocamento(&c, "art:5/inc:1"), None);
+        assert_eq!(deslocamento(&c, "art:5/inc:10").as_deref(), Some("art:5/par:1/inc:10"));
+    }
+
+    #[test]
+    fn qualificador_e_lista_branca() {
+        assert!(qualificador_compativel("lei", "desta lei"));
+        assert!(!qualificador_compativel("lei", "desta lei complementar"));
+        assert!(qualificador_compativel("lei-complementar", "desta lei complementar"));
+        assert!(qualificador_compativel("lei", "deste código"));
+        assert!(!qualificador_compativel("decreto", "desta constituição"));
+        assert!(!qualificador_compativel("decreto", "deste código"));
+        assert!(!qualificador_compativel("decreto", "desta resolução"));
+        assert!(!qualificador_compativel("decreto", "deste decreto-lei"));
+        assert!(qualificador_compativel("decreto", "deste decreto"));
+        assert!(qualificador_compativel("decreto-lei", "deste decreto-lei"));
+        assert!(qualificador_compativel("decreto-lei", "deste código"));
+    }
+
+    #[test]
+    fn serie_e_candidato_sem_ano() {
+        let datas = ["1988-10-05", "1998-03-01"];
+        let da = datas_da_serie("emenda-constitucional", "1999-01-01", &datas);
+        assert_eq!(da, vec!["1998-03-01"]);
+        assert!(!mesmo_ano(&datas, "1999-01-01"));
+        assert!(!mesmo_ano(&["93"], "1993-01-01"));
+        assert!(mesmo_ano(&["1993-06-21"], "1993-01-01"));
+        assert_eq!(indice_candidato(&["1990-01-01", "2020-01-01"], None), None);
+        assert_eq!(indice_candidato(&["2020-01-01", "2020-06-01"], None), Some(0));
+        assert_eq!(indice_candidato(&["1990-01-01", "1993-04-01"], Some(1993)), Some(1));
+    }
+
+    #[test]
+    fn visto_externo_distingue_tipo_e_ano() {
+        let a = Remissao {
+            linha: 1,
+            trecho: String::new(),
+            origem: None,
+            alvo: "art:5".into(),
+            escopo: Escopo::Externo,
+            ext: Some(Externa { tipo: "lei".into(), numero: "100".into(), ano: Some(1990), ..Externa::default() }),
+            qualificador: None,
+            riscada: false,
+        };
+        let mut b = a.clone();
+        b.ext.as_mut().unwrap().tipo = "decreto".into();
+        b.ext.as_mut().unwrap().ano = Some(1991);
+        let chave = |r: &Remissao| r.ext.as_ref().map(|e| (e.tipo.clone(), e.numero.clone(), e.ano));
+        assert_ne!(chave(&a), chave(&b));
+    }
+
+    #[test]
+    fn cli_ajuda_diretorio_e_saida() {
+        assert!(matches!(interpretar(&["--help".into()]), Ok(Cli::Ajuda)));
+        assert!(matches!(interpretar(&["-h".into()]), Ok(Cli::Ajuda)));
+        assert!(interpretar(&[]).is_err());
+        let err = interpretar(&["saida.jsonl".into(), "/caminho/que/nao/existe-leis-formal".into()]).unwrap_err();
+        assert!(err.1.contains("inexistente"), "{}", err.1);
+
+        let home = std::env::var("HOME").unwrap_or_else(|_| ".".into());
+        let dir = PathBuf::from(home).join(".cache/ci-tmp/leis-formal/teste-saida").join(std::process::id().to_string());
+        let arq = dir.join("sub").join("achados.jsonl");
+        let f = abrir_saida(&arq).unwrap();
+        drop(f);
+        assert!(arq.is_file());
+        let _ = std::fs::remove_dir_all(&dir);
+    }
 }
