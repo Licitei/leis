@@ -14,13 +14,13 @@ use regex::{Captures, Regex};
 use std::sync::LazyLock;
 
 const ASPA: &str = r#"["“”'‘’]?"#;
-const TIPOS: &str = r"(?i:Lei\s+Complementar|Lei\s+Delegada|Decret[or]{1,2}\s*[-–]\s*Lei|Decreto\s+Lei|Lei|Decreto\s+Legislativo|Decreto|Medida\s+Provis[óo]ria|Emenda\s+Constitucional|EC)";
+const TIPOS: &str = r"(?i:Lei\s+Complementar|Lei\s+Delegada|Decret[or]{1,2}\s*[-–]\s*Lei|Decreto\s+Lei|Lei|Decreto\s+Legislativo|Decreto|Medida\s+Provis[óo]ria|MP|Emenda\s+Constitucional|EC)";
 const CONSTITUICAO: &str = r"(?i:Constitui[çc][ãa]o)";
 const MARCA_NUMERO: &str = r"(?i:n)(?:\s*[º°o.]){0,2}\s*";
-const NUMERO_NORMA: &str = r"\d+(?:\.\d{3})*(?:-\d{1,2}\b)?";
+const NUMERO_NORMA: &str = r"\d+(?:\.\d{3})*(?:[-–](?:\d{1,2}|[A-Za-z]))?\b";
 const SEPARADOR_LISTA: &str = r"\s*(?:,|(?i:e)\b)\s*";
 const ROMANO_COM_SUFIXO: &str = r"[IVXLC]+(?:[-–][A-Z])?";
-const SELF: &str = r"(?i:dest[ae]\s+(?:Lei(?:\s+Complementar)?|Medida\s+Provis[óo]ria|Decreto(?:-Lei)?|C[óo]digo|Constitui[çc][ãa]o|Estatuto|Consolida[çc][ãa]o|Resolu[çc][ãa]o|Portaria|Instru[çc][ãa]o\s+Normativa|Emenda(?:\s+Constitucional)?))\b";
+const SELF: &str = r"(?i:dest[ae]\s+(?:Lei(?:\s+(?:Complementar|Delegada))?|Medida\s+Provis[óo]ria|Decreto(?:-Lei|\s+Legislativo)?|C[óo]digo|Constitui[çc][ãa]o|Estatuto|Consolida[çc][ãa]o|Resolu[çc][ãa]o|Portaria|Instru[çc][ãa]o\s+Normativa|Emenda(?:\s+Constitucional)?))\b";
 const ANEXO: &str = r"(?i:dest[ae]\s+(?:Regulamento|Anexo|Ato))\b";
 
 fn data_re() -> String {
@@ -50,7 +50,7 @@ fn lista_incisos() -> String {
 fn parte() -> String {
     let par = format!(r"\d+{ORD}(?:[-–][A-Z]\b)?");
     format!(
-        r"(?:caput|§\s*(?P<par>{par})|(?:§§\s*|(?i:par[áa]grafos)\s+)(?P<pars>{par}(?:{SEPARADOR_LISTA}{par})+)|(?P<paru>(?i:par[áa]grafo\s+[úu]nico)))(?:,\s*(?i:inciso)\s+(?P<inc_pos>{ROMANO_COM_SUFIXO}),?)?"
+        r"(?:caput|§\s*(?P<par>{par})|(?:§§\s*|(?i:par[áa]grafos)\s+)(?P<pars>{par}(?:{SEPARADOR_LISTA}{par})+)|(?P<paru>(?i:(?:par[áa]grafo\s+|§\s*)[úu]nico)))(?:,\s*(?i:inciso)\s+(?P<inc_pos>{ROMANO_COM_SUFIXO}),?)?"
     )
 }
 
@@ -82,7 +82,17 @@ static RE_CIT: LazyLock<Regex> = LazyLock::new(|| {
 static RE_DATA: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(&format!(r"\b(\d{{1,2}}){ORD}\s+de\s+(\p{{L}}+)\s+de\s+(\d{{4}})\b")).unwrap()
 });
-
+static RE_NUMERO_TRUNCADO: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"^(?:[.,]\s*\d|[-–]\w)").unwrap());
+static RE_ESFERA_LOCAL: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(concat!(
+        r"(?i)^,?\s*(?:(?:decretad[ao] e )?promulgad[ao] pela assembl[ée]ia legislativa\s+|",
+        r"d[oa] gov[êe]rno\s+)?d[oa]\s+(?:estado|munic[íi]pio|distrito\s+federal)\b"
+    )).unwrap()
+});
+static RE_REDACAO_HISTORICA: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"(?i)^reda[çc][ãa]o\s+(?:original|anterior)\s*:").unwrap()
+});
 
 /// Data por extenso que não existe no calendário ("29 de fevereiro de 1963").
 #[derive(Debug)]
@@ -144,8 +154,10 @@ pub struct Remissao {
     pub ext: Option<Externa>,
     /// texto do qualificador próprio ("desta Lei", "deste Decreto")
     pub qualificador: Option<String>,
-    /// linha inteira riscada na fonte (redação superada)
+    /// linha inteira riscada na fonte
     pub riscada: bool,
+    /// redação superada identificada pela nota editorial
+    pub redacao_anterior: bool,
     /// Listas de subdispositivos e ordem invertida exigem mais contexto estrutural.
     pub composta: bool,
 }
@@ -157,6 +169,7 @@ pub struct Citacao {
     pub ext: Externa,
     pub no_cabecalho: bool,
     pub data_sem_virgula: bool,
+    pub esfera_local: bool,
 }
 
 pub fn tipo_slug(t: &str) -> String {
@@ -166,7 +179,7 @@ pub fn tipo_slug(t: &str) -> String {
         "lei complementar" => "lei-complementar",
         "lei delegada" => "lei-delegada",
         "decreto legislativo" => "decreto-legislativo",
-        "medida provisória" | "medida provisoria" => "medida-provisoria",
+        "medida provisória" | "medida provisoria" | "mp" => "medida-provisoria",
         "emenda constitucional" | "ec" => "emenda-constitucional",
         "constituição" | "constituicao" => "constituicao",
         other => return other.to_string(),
@@ -180,7 +193,20 @@ fn mes(s: &str) -> Option<u32> {
         "janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro",
         "novembro", "dezembro",
     ];
-    v.iter().position(|m| *m == s).map(|p| p as u32 + 1).or((s == "marco").then_some(3))
+    let nome = match s.as_str() {
+        "agôsto" => "agosto",
+        "marco" => "março",
+        _ => &s,
+    };
+    v.iter().position(|m| *m == nome).map(|p| p as u32 + 1)
+}
+
+pub fn normalizar_numero(s: &str) -> String {
+    s.replace('.', "").replace('–', "-").to_ascii_lowercase()
+}
+
+fn numero_truncado(c: &Captures, linha: &str) -> bool {
+    c.name("xn").is_some_and(|m| RE_NUMERO_TRUNCADO.is_match(&linha[m.end()..]))
 }
 
 /// Anos abreviados preservam os dois dígitos para resolução pelo índice.
@@ -224,7 +250,7 @@ fn externa(c: &Captures) -> Externa {
     Externa {
         federal: g("fed").is_some() || g("cf_fed").is_some(),
         tipo: tipo_slug(g("xt").or_else(|| g("cf")).unwrap_or("")),
-        numero: g("xn").unwrap_or("").replace('.', ""),
+        numero: normalizar_numero(g("xn").unwrap_or("")),
         ano,
         data,
     }
@@ -311,9 +337,13 @@ pub fn extrair(n: &Norma) -> (Vec<Remissao>, Vec<Citacao>, Vec<DataImpossivel>) 
         let tem_art = lower.contains("art");
         let origem = por_linha[i];
         let riscada = n.linhas_riscadas.contains(&i);
+        let redacao_anterior = RE_REDACAO_HISTORICA.is_match(s);
 
         if tem_art {
             for c in RE_ABS.captures_iter(s) {
+                if numero_truncado(&c, s) {
+                    continue;
+                }
                 let art = chave(sem_milhar(&c["art"]), c.name("arts").map(|m| m.as_str()));
                 let Some(subs) = sub_caminhos(&c) else { continue };
                 let (escopo, ext) = alvo(&c);
@@ -329,11 +359,15 @@ pub fn extrair(n: &Norma) -> (Vec<Remissao>, Vec<Citacao>, Vec<DataImpossivel>) 
                         ext: ext.clone(),
                         qualificador: qualificador.clone(),
                         riscada,
+                        redacao_anterior,
                         composta,
                     });
                 }
             }
             for c in RE_ARTS.captures_iter(s) {
+                if numero_truncado(&c, s) {
+                    continue;
+                }
                 let lista = &c["lista"];
                 let nums: Vec<(u32, Option<String>)> = RE_ITEM
                     .captures_iter(lista)
@@ -358,6 +392,7 @@ pub fn extrair(n: &Norma) -> (Vec<Remissao>, Vec<Citacao>, Vec<DataImpossivel>) 
                         ext: ext.clone(),
                         qualificador: qualificador.clone(),
                         riscada,
+                        redacao_anterior,
                         composta: false,
                     });
                 }
@@ -377,6 +412,7 @@ pub fn extrair(n: &Norma) -> (Vec<Remissao>, Vec<Citacao>, Vec<DataImpossivel>) 
                             ext: None,
                             qualificador: None,
                             riscada,
+                            redacao_anterior,
                             composta,
                         });
                     }
@@ -386,8 +422,14 @@ pub fn extrair(n: &Norma) -> (Vec<Remissao>, Vec<Citacao>, Vec<DataImpossivel>) 
 
         for c in RE_CIT.captures_iter(s) {
             let prefixo = s[..c.get(0).unwrap().start()].trim_end();
-            // "Decreto-Lei" partido, ou projeto/minuta: não é norma vigente.
-            if prefixo.ends_with(['-', '–', '—']) {
+            // "Portaria MP nº" e "Portaria GM/MP nº": MP é a sigla do órgão.
+            let mp_orgao = c["xt"].eq_ignore_ascii_case("MP") && (prefixo.ends_with('/')
+                || prefixo.split_whitespace().next_back().is_some_and(|p| p.eq_ignore_ascii_case("portaria")));
+            // "Decreto-Lei" partido, número truncado ou sigla de órgão.
+            if prefixo.ends_with(['-', '–', '—'])
+                || mp_orgao
+                || numero_truncado(&c, s)
+            {
                 continue;
             }
             let pl = prefixo.to_lowercase();
@@ -401,7 +443,8 @@ pub fn extrair(n: &Norma) -> (Vec<Remissao>, Vec<Citacao>, Vec<DataImpossivel>) 
             }
             let no_cabecalho = origem.is_none() && prefixo.trim_matches(|c: char| c == '#' || c == '>' || c.is_whitespace()).is_empty();
             let data_sem_virgula = c.name("aa").is_some() && c.name("virgula").is_none();
-            cits.push(Citacao { linha: i, trecho: c[0].to_string(), ext: externa(&c), no_cabecalho, data_sem_virgula });
+            let esfera_local = RE_ESFERA_LOCAL.is_match(&s[c.get(0).unwrap().end()..]);
+            cits.push(Citacao { linha: i, trecho: c[0].to_string(), ext: externa(&c), no_cabecalho, data_sem_virgula, esfera_local });
         }
     }
     (rems, cits, datas)
@@ -411,6 +454,49 @@ pub fn extrair(n: &Norma) -> (Vec<Remissao>, Vec<Citacao>, Vec<DataImpossivel>) 
 mod tests {
     use super::*;
     use crate::estrutura::parse;
+
+    #[test]
+    fn lote2_numero_inteiro_e_sufixo_literal() {
+        // federal/br-federal-decreto-1976-03-29-77345.md e federal/br-federal-decreto-1967-11-13-61662.md.
+        // federal/br-federal-lei-1950-03-15-1069.md, Decreto nº 19.533-A.
+        let n = parse(concat!(
+            "artigo 47 da Lei nº 5. 540, de 28 de novembro de 1968\n",
+            "artigo 16 da Lei nº 5,189\n",
+            "art. 1º do Decreto nº 19.533-A, de 1945\n",
+        ));
+        let (rems, cits, _) = extrair(&n);
+        assert_eq!(rems.len(), 1);
+        assert_eq!(rems[0].ext.as_ref().unwrap().numero, "19533-a");
+        assert_eq!(cits[0].ext.numero, "19533-a");
+    }
+
+    #[test]
+    fn lote2_grafia_de_mes_e_qualificadores() {
+        // federal/br-federal-decreto-1946-12-31-22403.md, Decreto-lei nº 9.605.
+        let (_, cits, _) = extrair(&parse("Decreto-lei nº 9.605, de 19 de Agôsto de 1946"));
+        assert_eq!(cits[0].ext.data.as_deref(), Some("1946-08-19"));
+        assert_eq!(mes("Fevereiro"), Some(2));
+        // estaduais/MG/br-mg-lei-delegada-2003-01-29-102.md, art. 10.
+        // estaduais/SP/br-sp-norma-201461.md, art. 1º.
+        let (rems, _, _) = extrair(&parse("artigo 3º desta Lei Delegada\nartigo 1º deste Decreto Legislativo"));
+        assert_eq!(rems[0].qualificador.as_deref(), Some("desta lei delegada"));
+        assert_eq!(rems[1].qualificador.as_deref(), Some("deste decreto legislativo"));
+        // federal/br-federal-decreto-2023-01-19-11382.md, Portaria MP nº 530.
+        let (_, cits, _) = extrair(&parse(concat!(
+            "III – na Portaria MP nº 530, de 12 de dezembro de 2002\n",
+            "MP nº 2.053, de 25 de janeiro de 2001\n",
+        )));
+        assert_eq!(cits.len(), 1);
+        assert_eq!(cits[0].ext.numero, "2053");
+    }
+
+    #[test]
+    fn lote2_redacao_original_e_historica() {
+        // estaduais/BA/br-ba-norma-112482.md, redação original do art. 74.
+        let n = parse(include_str!("../../../estaduais/BA/br-ba-norma-112482.md"));
+        let (rems, _, _) = extrair(&n);
+        assert!(rems.iter().any(|r| r.alvo == "art:67/par:1" && r.redacao_anterior && !r.riscada));
+    }
 
     #[test]
     fn extrai_formas() {

@@ -1,6 +1,6 @@
 //! Núcleo puro do verificador: calendário, algarismos romanos, interseção de
 //! limites e formatação. Sem dependências externas, para que cada função seja
-//! provada correta pelo Kani (model checker de Rust): `cargo kani --no-default-features`.
+//! provada por Kani (`cargo kani --no-default-features`) ou verificada exaustivamente por teste.
 #![allow(dead_code)]
 
 /// Anos que o verificador considera: mínimo inclusivo, máximo exclusivo.
