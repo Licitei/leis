@@ -10,13 +10,17 @@ use std::sync::LazyLock;
 pub use crate::nucleo::romano;
 
 pub const ORD: &str = r"\s*(?:º|°|ª|o\b)?";
+/// "1.022" ou "1022". O ponto de milhar não é o ponto final de "Art. 1.".
+const NUM_ART: &str = r"\d{1,3}(?:\.\d{3})+|\d+";
 
 static LINK: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\[([^\]]*)\]\([^)]*\)").unwrap());
 static HTML: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"</?[a-zA-Z][^>]*>").unwrap());
 static ESCAPE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\\([-.*_()\[\]#+!>|`])").unwrap());
-static FECHA_NR:LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\((?:NR|AC)\)\s*$").unwrap());
+static RE_FECHA_SUFIXO: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"(?i)\s*(?:\((?:NR|AC)\)|\(reda[çc][ãa]o\s+dada[^)]*\))\s*[.;]?\s*$").unwrap()
+});
 static RE_ART: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(&format!(r"^(?:Art\.|Artigo)\s*(\d+){ORD}(?:[-–]([A-Z]{{1,2}})\b)?")).unwrap()
+    Regex::new(&format!(r"^(?:Art\.|Artigo)\s*({NUM_ART}){ORD}(?:[-–]([A-Z]{{1,2}})\b)?")).unwrap()
 });
 static RE_ART_UNICO: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"^(?i:Artigo\s+único)").unwrap());
 static RE_PAR: LazyLock<Regex> =
@@ -25,15 +29,31 @@ static RE_PAR_UNICO: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"^(?i:par[áa]grafo\s+[úu]nico)").unwrap());
 static RE_INC: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"^([IVXLC]+)(?:[-–]([A-Z]))?\s*(?:[-–—]\s*|\.\s+)\S").unwrap());
-/// Frase que abre bloco de alteração de outra norma ("passa a vigorar com a seguinte redação:")
+/// Frase que abre bloco de alteração de outra norma ("passa a vigorar com a seguinte redação:").
+/// "acrescido" só conta se o objeto for dispositivo (artigo, parágrafo, inciso…);
+/// "será acrescido das seguintes parcelas:" não abre bloco.
 static RE_ALTERACAO: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"(?i)(?:vigorar|acrescid[oa]s?|acrescentad[oa]s?|inclu[íi]d[oa]s?|altera[çc][õo]es|modifica[çc][õo]es|reda[çc][ãa]o|seguintes?\s+(?:artigos?|par[áa]grafos?|incisos?|al[íi]neas?|itens|item|dispositivos?))[^:]*:\s*$").unwrap()
+    Regex::new(concat!(
+        r"(?i)(?:vigorar|altera[çc][õo]es|modifica[çc][õo]es|reda[çc][ãa]o|",
+        r"(?:acrescid[oa]s?|acrescentad[oa]s?|inclu[íi]d[oa]s?)\s+",
+        r"(?:(?:d[eoa]|pel[oa])s?\s+|[oa]s?\s+)?(?:seguintes?\s+)?",
+        r"(?:§§|§|artigos?|arts?\.|par[áa]grafos?|incisos?|al[íi]neas?|itens|item|dispositivos?|",
+        r"cap[íi]tulos?|t[íi]tulos?|se[çc](?:[ãa]o|[õo]es))|",
+        r"seguintes?\s+(?:artigos?|par[áa]grafos?|incisos?|al[íi]neas?|itens|item|dispositivos?))[^:]*:\s*$"
+    ))
+    .unwrap()
 });
 static RE_ANEXO: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"^ANEXO(?:\s+[IVXLC\d]+)?\b").unwrap());
 static RE_ALI: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"^([a-z])(?:[-–]([A-Z]))?[).]\s").unwrap());
-static RE_REVOG: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?i)\((?:Revogad[oa]|VETADO)").unwrap());
+static RE_REVOG: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?i)\(Revogad[oa]").unwrap());
+static RE_VETADO: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?i)\(VETADO").unwrap());
 
 
+
+/// "1.022" → 1022. "Art. 1." não entra aqui: o ponto final não faz parte do número.
+pub fn sem_milhar(s: &str) -> u32 {
+    s.chars().filter(|c| c.is_ascii_digit()).collect::<String>().parse().unwrap_or(0)
+}
 
 pub fn chave(num: impl std::fmt::Display, sufixo: Option<&str>) -> String {
     match sufixo {
@@ -46,6 +66,8 @@ pub struct Dispositivo {
     pub caminho: String,
     pub linha: usize,
     pub revogado: bool,
+    /// "(VETADO)" — distinto de revogado (LC 95/1998).
+    pub vetado: bool,
 }
 
 pub struct Norma {
@@ -74,8 +96,9 @@ impl Norma {
     }
 }
 
-fn separar_front(texto: &str) -> (HashMap<String, String>, &str) {
+fn separar_front(texto: &str) -> (HashMap<String, String>, String) {
     let mut meta = HashMap::new();
+    let texto = texto.replace("\r\n", "\n");
     if let Some(rest) = texto.strip_prefix("---\n") {
         if let Some(fim) = rest.find("\n---\n") {
             for ln in rest[..fim].lines() {
@@ -83,7 +106,11 @@ fn separar_front(texto: &str) -> (HashMap<String, String>, &str) {
                     meta.insert(k.trim().to_string(), v.trim().trim_matches('"').to_string());
                 }
             }
-            return (meta, &rest[fim + 5..]);
+            // O preâmbulo YAML sai, mas as linhas ficam em branco: `linha` continua a do arquivo.
+            let prefixo = "---\n".len() + fim + "\n---\n".len();
+            let nl = texto[..prefixo].matches('\n').count();
+            let corpo = format!("{}{}", "\n".repeat(nl), &texto[prefixo..]);
+            return (meta, corpo);
         }
     }
     (meta, texto)
@@ -121,12 +148,26 @@ fn limpar(ln: &str) -> (String, bool) {
 }
 
 fn abre_citacao(s: &str) -> bool {
-    s.starts_with(['“', '"', '„', '«'])
+    let mut chars = s.chars();
+    let Some(abre) = chars.next() else { return false };
+    if !matches!(abre, '“' | '"' | '„' | '«') {
+        return false;
+    }
+    // Definição: "Empresa": … ou "Empresa" — …  A aspa fecha na mesma linha, cedo.
+    let resto = chars.as_str();
+    if let Some(rel) = resto.find(['”', '"', '»']) {
+        let fim = rel + resto[rel..].chars().next().map(|c| c.len_utf8()).unwrap_or(1);
+        let depois = resto[fim..].trim_start();
+        if rel <= 80 && depois.starts_with([':', '-', '–', '—']) {
+            return false;
+        }
+    }
+    true
 }
 
 fn fecha_citacao(s: &str) -> bool {
-    let t = FECHA_NR.replace(s, "");
-    let t = t.trim_end_matches([' ', '.', ';']);
+    let t = RE_FECHA_SUFIXO.replace(s.trim_end(), "");
+    let t = t.trim_end_matches([' ', '.', ';', ',']);
     t.ends_with(['”', '"', '“', '»'])
 }
 
@@ -155,7 +196,7 @@ impl Cursor {
         let m_art = RE_ART.captures(s);
         if m_art.is_some() || RE_ART_UNICO.is_match(s) {
             let (num, suf) = match &m_art {
-                Some(c) => (c[1].parse::<u32>().unwrap_or(0), c.get(2).map(|m| m.as_str().to_string())),
+                Some(c) => (sem_milhar(&c[1]), c.get(2).map(|m| m.as_str().to_string())),
                 None => (1, None),
             };
             let a = chave(num, suf.as_deref());
@@ -217,7 +258,7 @@ fn corrigir_ocr_inciso(s: &mut String) {
 
 pub fn parse(texto: &str) -> Norma {
     let (meta, corpo) = separar_front(texto);
-    let corpo = tirar_nota(corpo);
+    let corpo = tirar_nota(&corpo);
     let mut n = Norma {
         meta,
         dispositivos: Vec::new(),
@@ -255,11 +296,17 @@ pub fn parse(texto: &str) -> Norma {
             em_citacao = !fecha_citacao(&s);
         }
         // Bloco de alteração sem aspas: dura até o próximo artigo próprio
-        // (número seguinte ao último artigo desta norma).
+        // (até dois números à frente, para um artigo vetado no meio) ou até "(NR)"/"(AC)".
         if em_alteracao && !citada {
-            let proprio = RE_ART
-                .captures(&s)
-                .is_some_and(|c| c.get(2).is_none() && c[1].parse::<u32>().ok() == Some(ultimo_art + 1));
+            // O artigo seguinte desta norma. Janela de +2 cobre um número pulado
+            // (artigo vetado); artigo muito à frente continua sendo o da norma alterada.
+            let proprio = RE_ART.captures(&s).is_some_and(|c| {
+                c.get(2).is_none()
+                    && {
+                        let n = sem_milhar(&c[1]);
+                        n > ultimo_art && n <= ultimo_art.saturating_add(2)
+                    }
+            });
             if proprio {
                 em_alteracao = false;
             }
@@ -280,6 +327,9 @@ pub fn parse(texto: &str) -> Norma {
             if let Some((c, _)) = alheio.ler(&t) {
                 n.sombra.insert(c);
             }
+            if em_alteracao && (s.contains("(NR)") || s.contains("(AC)")) {
+                em_alteracao = false;
+            }
             n.corpo.push(s);
             continue;
         }
@@ -288,6 +338,7 @@ pub fn parse(texto: &str) -> Norma {
         if n.linha_anexo.is_none() && cur.art.is_some() && RE_ANEXO.is_match(&s) {
             n.linha_anexo = Some(i);
         }
+        let vetado = RE_VETADO.is_match(&s);
         let revogado = riscada || RE_REVOG.is_match(&s);
         let tinha_art = cur.art.is_some();
 
@@ -305,7 +356,7 @@ pub fn parse(texto: &str) -> Norma {
                 }
             }
             n.caminhos[seg].insert(c.clone());
-            n.dispositivos.push(Dispositivo { caminho: c, linha: i, revogado });
+            n.dispositivos.push(Dispositivo { caminho: c, linha: i, revogado, vetado });
         } else if s.starts_with(['-', '–', '—']) && s.len() > 3 {
             // item enumerado sem rótulo: a fonte perdeu os numerais
             if let Some(b) = cur.base() {
@@ -314,6 +365,9 @@ pub fn parse(texto: &str) -> Norma {
         }
         if cur.art.is_some() && RE_ALTERACAO.is_match(&s) {
             em_alteracao = true;
+        }
+        if em_alteracao && (s.contains("(NR)") || s.contains("(AC)")) {
+            em_alteracao = false;
         }
         n.corpo.push(s);
     }
@@ -366,5 +420,60 @@ mod tests {
         assert!(!c.contains("art:7") && !c.contains("art:7/par:9"));
         assert!(n.contigua());
         assert_eq!(n.linha_anexo, Some(13));
+    }
+
+    #[test]
+    fn artigo_com_ponto_de_milhar() {
+        let t = "Art. 1. Texto curto.\n\nArt. 1.000. O contrato.\n\nArt. 1.022. Outro.\n";
+        let n = parse(t);
+        let c = &n.caminhos[0];
+        assert!(c.contains("art:1") && c.contains("art:1000") && c.contains("art:1022"), "{c:?}");
+        assert!(!c.contains("art:1000-0"));
+        assert_eq!(n.artigos_seq, vec![1, 1000, 1022]);
+    }
+
+    #[test]
+    fn frontmatter_preserva_linha_e_crlf() {
+        let t = "---\r\nid: abc\r\n---\r\nArt. 1º Texto.\r\n";
+        let n = parse(t);
+        assert_eq!(n.meta.get("id").map(String::as_str), Some("abc"));
+        assert_eq!(n.dispositivos[0].linha, 4);
+        let t = "---\nid: xyz\n---\n\nArt. 2º Texto.\n";
+        let n = parse(t);
+        assert_eq!(n.dispositivos[0].caminho, "art:2");
+        assert_eq!(n.dispositivos[0].linha, 5);
+    }
+
+    #[test]
+    fn parcelas_nao_abrem_alteracao_e_citacao_fecha() {
+        let t = "Art. 1º O lucro será acrescido das seguintes parcelas:\n\nArt. 8º Desta lei.\n";
+        let n = parse(t);
+        assert!(n.caminhos[0].contains("art:8"), "{:?}", n.caminhos[0]);
+
+        let t = "Art. 1º Manda:\n\n“Art. 9º Citado.” (NR).\n\nArt. 2º Próprio.\n";
+        let n = parse(t);
+        assert!(n.caminhos[0].contains("art:2") && !n.caminhos[0].contains("art:9"), "{:?}", n.caminhos[0]);
+
+        let t = "Art. 1º Manda:\n\n“Art. 9º Citado.” (Redação dada pela Lei nº 1, de 2020).\n\nArt. 2º Próprio.\n";
+        let n = parse(t);
+        assert!(n.caminhos[0].contains("art:2") && !n.caminhos[0].contains("art:9"), "{:?}", n.caminhos[0]);
+
+        let t = "Art. 1º Para os fins desta Lei:\n\n“Empresa”: a sociedade empresária.\n\nArt. 2º Segue.\n";
+        let n = parse(t);
+        assert!(n.caminhos[0].contains("art:1") && n.caminhos[0].contains("art:2"), "{:?}", n.caminhos[0]);
+    }
+
+    #[test]
+    fn nr_encerra_bloco_e_vetado_nao_e_revogado() {
+        let t = "Art. 1º Texto.\n\nArt. 2º A Lei passa a vigorar com a seguinte redação:\n\nArt. 9º Alheio. (NR)\n\nArt. 5º Próprio.\n";
+        let n = parse(t);
+        let c = &n.caminhos[0];
+        assert!(c.contains("art:5") && !c.contains("art:9"), "{c:?}");
+
+        let t = "Art. 1º (VETADO)\n\nArt. 2º (Revogado)\n\n~~Art. 3º antigo.~~\n";
+        let n = parse(t);
+        assert!(n.dispositivos[0].vetado && !n.dispositivos[0].revogado);
+        assert!(n.dispositivos[1].revogado && !n.dispositivos[1].vetado);
+        assert!(n.dispositivos[2].revogado && !n.dispositivos[2].vetado);
     }
 }

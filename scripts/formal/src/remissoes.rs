@@ -7,8 +7,9 @@
 //!
 //! Linhas de texto citado (blocos de alteração de outra norma) são ignoradas.
 
-use crate::estrutura::{chave, romano, Norma, ORD};
+use crate::estrutura::{chave, romano, sem_milhar, Norma, ORD};
 pub use crate::nucleo::data_valida;
+use crate::nucleo::{ANO_MAX, ANO_MIN};
 use regex::{Captures, Regex};
 use std::sync::LazyLock;
 
@@ -19,7 +20,7 @@ const ANEXO: &str = r"(?i:dest[ae]\s+(?:Regulamento|Anexo|Ato))\b";
 
 fn data_re() -> String {
     format!(
-        r"(?:,\s*de\s+(?P<dd>\d{{1,2}}){ORD}\s+de\s+(?P<mm>\p{{L}}+)\s+de\s+(?P<aa>\d{{4}})|,\s*de\s+(?P<a2>\d{{4}})|/(?P<a3>\d{{2,4}})\b)"
+        r"(?:,\s*de\s+(?P<dd>\d{{1,2}}){ORD}\s+de\s+(?P<mm>\p{{L}}+)\s+de\s+(?P<aa>\d{{4}})|,\s*de\s+(?P<a2>\d{{4}})|/(?P<a3>\d{{4}}|\d{{2}})\b)"
     )
 }
 
@@ -44,7 +45,7 @@ fn parte() -> String {
 
 static RE_ABS: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(&format!(
-        r"{}(?:{}\s+d[oa]\s+)?\b(?i:art(?:igo|\.))\s*(?P<art>\d+){ORD}(?:[-–](?P<arts>[A-Z]{{1,2}})\b)?{}",
+        r"{}(?:{}\s+d[oa]\s+)?\b(?i:art(?:igo|\.))\s*(?P<art>\d{{1,3}}(?:\.\d{{3}})+|\d+){ORD}(?:[-–](?P<arts>[A-Z]{{1,2}})\b)?{}",
         ali_inc(),
         parte(),
         alvo_re()
@@ -53,7 +54,7 @@ static RE_ABS: LazyLock<Regex> = LazyLock::new(|| {
 });
 static RE_ARTS: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(&format!(
-        r"\b(?i:arts\.)\s*(?P<lista>(?:\d+{ORD}(?:-[A-Z]{{1,2}})?\s*(?:,|e|a|até)\s*)+\d+{ORD}(?:-[A-Z]{{1,2}})?){}",
+        r"\b(?i:arts\.)\s*(?P<lista>(?:(?:\d{{1,3}}(?:\.\d{{3}})+|\d+){ORD}(?:-[A-Z]{{1,2}})?\s*(?:,|e|a|até)\s*)+(?:\d{{1,3}}(?:\.\d{{3}})+|\d+){ORD}(?:-[A-Z]{{1,2}})?){}",
         alvo_re()
     ))
     .unwrap()
@@ -74,10 +75,12 @@ static RE_DATA: LazyLock<Regex> = LazyLock::new(|| {
 pub struct DataImpossivel {
     pub linha: usize,
     pub trecho: String,
+    /// "alta" para dia 1..=31 impossível; "media" para 32..=39 (pode ser número de ato).
+    pub confianca: &'static str,
 }
 
 static RE_ITEM: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(&format!(r"(\d+){ORD}(?:-([A-Z]{{1,2}}))?")).unwrap());
+    LazyLock::new(|| Regex::new(&format!(r"(\d{{1,3}}(?:\.\d{{3}})+|\d+){ORD}(?:-([A-Z]{{1,2}}))?")).unwrap());
 static RE_INTERVALO: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\b(?:a|até)\b").unwrap());
 
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
@@ -109,7 +112,7 @@ pub struct Externa {
     pub data: Option<String>,
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug)]
 pub struct Remissao {
     pub linha: usize,
     pub trecho: String,
@@ -153,6 +156,41 @@ fn mes(s: &str) -> Option<u32> {
     v.iter().position(|m| *m == s).map(|p| p as u32 + 1).or((s == "marco").then_some(3))
 }
 
+fn ano_atual() -> u32 {
+    use std::time::{SystemTime, UNIX_EPOCH};
+    let secs = SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0);
+    crate::nucleo::civil((secs / 86_400) as i64).0 as u32
+}
+
+/// Ano de sufixo "/93" ou "/1993". Três dígitos não chegam aqui.
+/// Dois dígitos de 00 até o ano corrente (mod 100) são ambíguos (19xx ou 20xx) e ficam sem ano.
+/// Acima disso só cabe o século 20: "/30" em 2026 é 1930, não 2030.
+fn ano_curto(a: &str) -> Option<u32> {
+    let v: u32 = a.parse().ok()?;
+    match a.len() {
+        4 => Some(v),
+        2 => {
+            let yy = ano_atual() % 100;
+            if v <= yy { None } else { Some(1900 + v) }
+        }
+        _ => None,
+    }
+}
+
+/// O número imediatamente antes da data é de ato ("nº 45", "2.186-35"), não dia do mês.
+fn prefixo_de_numero(s: &str, start: usize) -> bool {
+    let pre = s[..start].trim_end();
+    if pre.is_empty() {
+        return false;
+    }
+    let last = pre.chars().next_back().unwrap();
+    if last.is_ascii_digit() || matches!(last, '-' | '–' | '—' | '/' | '.') {
+        return true;
+    }
+    let l = pre.to_lowercase();
+    l.ends_with("nº") || l.ends_with("n°") || l.ends_with("n.") || l.ends_with("n.º") || l.ends_with("n.°")
+}
+
 fn externa(c: &Captures) -> Externa {
     let g = |k: &str| c.name(k).map(|m| m.as_str());
     let (mut ano, mut data) = (None, None);
@@ -165,11 +203,7 @@ fn externa(c: &Captures) -> Externa {
     } else if let Some(a) = g("a2") {
         ano = a.parse().ok();
     } else if let Some(a) = g("a3") {
-        let mut v: u32 = a.parse().unwrap_or(0);
-        if a.len() == 2 {
-            v += if v > 30 { 1900 } else { 2000 };
-        }
-        ano = Some(v);
+        ano = ano_curto(a);
     }
     Externa {
         federal: g("fed").is_some(),
@@ -228,9 +262,21 @@ pub fn extrair(n: &Norma) -> (Vec<Remissao>, Vec<Citacao>, Vec<DataImpossivel>) 
         // datas: em todo o texto, inclusive blocos citados (é texto oficial desta norma)
         for c in RE_DATA.captures_iter(s) {
             let (Ok(d), Some(m), Ok(a)) = (c[1].parse::<u32>(), mes(&c[2]), c[3].parse::<u32>()) else { continue };
-            if (1500..2100).contains(&a) && !data_valida(a, m, d) {
-                datas.push(DataImpossivel { linha: i, trecho: c[0].to_string() });
+            if !(ANO_MIN as u32..ANO_MAX as u32).contains(&a) || data_valida(a, m, d) {
+                continue;
             }
+            let start = c.get(0).unwrap().start();
+            if prefixo_de_numero(s, start) {
+                continue;
+            }
+            let confianca = if (1..=31).contains(&d) {
+                "alta"
+            } else if (32..=39).contains(&d) {
+                "media"
+            } else {
+                continue;
+            };
+            datas.push(DataImpossivel { linha: i, trecho: c[0].to_string(), confianca });
         }
         if s.is_empty() || n.linhas_citadas.contains(&i) {
             continue;
@@ -242,7 +288,7 @@ pub fn extrair(n: &Norma) -> (Vec<Remissao>, Vec<Citacao>, Vec<DataImpossivel>) 
 
         if tem_art {
             for c in RE_ABS.captures_iter(s) {
-                let art = chave(c["art"].parse::<u32>().unwrap_or(0), c.name("arts").map(|m| m.as_str()));
+                let art = chave(sem_milhar(&c["art"]), c.name("arts").map(|m| m.as_str()));
                 let Some(sub) = sub_caminho(&c) else { continue };
                 let (escopo, ext) = alvo(&c);
                 rems.push(Remissao {
@@ -260,7 +306,7 @@ pub fn extrair(n: &Norma) -> (Vec<Remissao>, Vec<Citacao>, Vec<DataImpossivel>) 
                 let lista = &c["lista"];
                 let nums: Vec<(u32, Option<String>)> = RE_ITEM
                     .captures_iter(lista)
-                    .map(|m| (m[1].parse().unwrap_or(0), m.get(2).map(|x| x.as_str().to_string())))
+                    .map(|m| (sem_milhar(&m[1]), m.get(2).map(|x| x.as_str().to_string())))
                     .collect();
                 let mut itens: Vec<String> = nums.iter().map(|(k, s)| chave(k, s.as_deref())).collect();
                 if RE_INTERVALO.is_match(lista) && nums.len() == 2 && nums.iter().all(|(_, s)| s.is_none()) {
@@ -306,8 +352,13 @@ pub fn extrair(n: &Norma) -> (Vec<Remissao>, Vec<Citacao>, Vec<DataImpossivel>) 
         }
 
         for c in RE_CIT.captures_iter(s) {
-            // "Decreto- Lei nº" com espaço/erro: "Lei" logo após hífen não é o tipo
-            if s[..c.get(0).unwrap().start()].trim_end().ends_with(['-', '–']) {
+            let prefixo = s[..c.get(0).unwrap().start()].trim_end();
+            // "Decreto-Lei" partido, ou projeto/minuta: não é norma vigente.
+            if prefixo.ends_with(['-', '–', '—']) {
+                continue;
+            }
+            let pl = prefixo.to_lowercase();
+            if ["projeto de", "anteprojeto de", "proposta de", "minuta de"].iter().any(|x| pl.ends_with(x)) {
                 continue;
             }
             cits.push(Citacao { linha: i, trecho: c[0].to_string(), ext: externa(&c) });
@@ -343,6 +394,47 @@ mod tests {
         let n = parse("Art. 1º Conforme Decreto nº 51.726, de 29 de fevereiro de 1963, e MP nº 2.186-16, de 23 de agosto de 2001.\n");
         let (_, c, d) = extrair(&n);
         assert_eq!(d.len(), 1);
+        assert_eq!(d[0].confianca, "alta");
         assert!(c.iter().all(|x| x.ext.numero != "2186") );
+    }
+
+    #[test]
+    fn artigo_milhar_e_data_que_e_numero_de_ato() {
+        let t = "Art. 1.000. Ver o art. 1.022 desta Lei e arts. 1.000 a 1.002 deste Código.\n";
+        let n = parse(t);
+        assert!(n.caminhos[0].contains("art:1000"), "{:?}", n.caminhos[0]);
+        let (r, _, _) = extrair(&n);
+        let alvos: Vec<_> = r.iter().map(|x| x.alvo.as_str()).collect();
+        assert!(alvos.contains(&"art:1022"), "{alvos:?}");
+        assert!(alvos.contains(&"art:1001"), "{alvos:?}");
+
+        let n = parse("Art. 1º Portaria nº 45 de abril de 2020 e MP nº 2.186-35 de agosto de 2001 e prazo até 31 de junho de 2020.\n");
+        let (_, _, d) = extrair(&n);
+        assert_eq!(d.len(), 1, "{d:?}");
+        assert!(d[0].trecho.contains("31 de junho"));
+        assert_eq!(d[0].confianca, "alta");
+
+        let n = parse("Art. 1º Em 32 de janeiro de 2020.\n");
+        let (_, _, d) = extrair(&n);
+        assert_eq!(d.len(), 1);
+        assert_eq!(d[0].confianca, "media");
+    }
+
+    #[test]
+    fn ano_curto_e_projeto_nao_sao_citacao() {
+        let yy = ano_atual() % 100;
+        assert_eq!(ano_curto(&format!("{yy:02}")), None);
+        assert_eq!(ano_curto("00"), None);
+        assert_eq!(ano_curto("93"), Some(1993));
+        if yy < 99 {
+            assert_eq!(ano_curto(&format!("{:02}", yy + 1)), Some(1900 + yy + 1));
+        }
+        assert_eq!(ano_curto("1993"), Some(1993));
+        assert_eq!(ano_curto("999"), None);
+
+        let n = parse("Art. 1º Conforme o Projeto de Lei nº 1.234, de 1º de janeiro de 2020, a Proposta de Emenda Constitucional nº 6, de 1999, a Minuta de Decreto nº 9, de 2020, e a Lei nº 8.666, de 21 de junho de 1993.\n");
+        let (_, c, _) = extrair(&n);
+        assert!(c.iter().any(|x| x.ext.numero == "8666"));
+        assert!(c.iter().all(|x| x.ext.numero != "1234" && x.ext.numero != "6" && x.ext.numero != "9"), "{c:?}");
     }
 }
