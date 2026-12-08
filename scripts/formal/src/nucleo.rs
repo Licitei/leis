@@ -150,14 +150,40 @@ pub fn satisfaz(x: i64, l: Lado, inferior: bool) -> bool {
 
 /// "R$ 1.234,56"
 pub fn formatar_reais(v: i64) -> String {
-    let (r, c) = (v / 100, (v % 100).abs());
-    let mut s = r.abs().to_string();
-    let mut i = s.len() as isize - 3;
-    while i > 0 {
-        s.insert(i as usize, '.');
-        i -= 3;
+    let mut digitos = [0; 29];
+    let inicio = reais_bytes(v, &mut digitos);
+    String::from_utf8(digitos[inicio..].to_vec()).expect("valor formatado em ASCII")
+}
+
+fn reais_bytes(v: i64, saida: &mut [u8; 29]) -> usize {
+    let mut valor = v.unsigned_abs();
+    let mut inicio = saida.len() - 3;
+    saida[inicio + 2] = b'0' + (valor % 10) as u8;
+    valor /= 10;
+    saida[inicio + 1] = b'0' + (valor % 10) as u8;
+    valor /= 10;
+    saida[inicio] = b',';
+    for grupo in 0..6 {
+        if grupo != 0 {
+            inicio -= 1;
+            saida[inicio] = b'.';
+        }
+        for _ in 0..3 {
+            inicio -= 1;
+            saida[inicio] = b'0' + (valor % 10) as u8;
+            valor /= 10;
+            if valor == 0 {
+                break;
+            }
+        }
+        if valor == 0 {
+            break;
+        }
     }
-    format!("{}R$ {s},{c:02}", if v < 0 { "-" } else { "" })
+    let prefixo: &[u8] = if v < 0 { b"-R$ " } else { b"R$ " };
+    inicio -= prefixo.len();
+    saida[inicio..inicio + prefixo.len()].copy_from_slice(prefixo);
+    inicio
 }
 
 // ---------------------------------------------------------------------------
@@ -245,27 +271,40 @@ mod provas {
         assert_eq!(romano_bytes(&buf[..k]), Some(n));
     }
 
-    /// Centavos, sinal e separador de milhar para valores até R$ 9.999,99.
-    #[kani::proof]
-    #[kani::solver(cadical)]
-    #[kani::unwind(32)]
-    fn reais_ida_e_volta() {
-        let v: i64 = kani::any();
-        kani::assume((-999_999..=999_999).contains(&v));
-        let s = formatar_reais(v);
+    fn verificar_reais(v: i64, milhar: bool) {
+        let mut saida = [0; 29];
+        let inicio = reais_bytes(v, &mut saida);
         let prefixo = if v < 0 { "-R$ " } else { "R$ " };
-        assert!(s.starts_with(prefixo));
-        let digitos = &s.as_bytes()[prefixo.len()..];
+        assert!(saida[inicio..].starts_with(prefixo.as_bytes()));
+        let digitos = &saida[inicio + prefixo.len()..];
         assert_eq!(digitos[digitos.len() - 3], b',');
-        assert_eq!(digitos.contains(&b'.'), v.abs() >= 100_000);
+        assert_eq!(digitos.contains(&b'.'), milhar);
         let mut lido = 0;
         for &c in digitos {
             if !matches!(c, b'.' | b',') {
                 assert!(c.is_ascii_digit());
-                lido = lido * 10 + i64::from(c - b'0');
+                lido = lido * 10 + u64::from(c - b'0');
             }
         }
-        assert_eq!(lido, v.abs());
+        assert_eq!(lido, v.unsigned_abs());
+    }
+
+    #[kani::proof]
+    #[kani::solver(cadical)]
+    #[kani::unwind(10)]
+    fn reais_sem_milhar() {
+        let v: i32 = kani::any();
+        kani::assume((-99_999..=99_999).contains(&v));
+        verificar_reais(i64::from(v), false);
+    }
+
+    #[kani::proof]
+    #[kani::solver(cadical)]
+    #[kani::unwind(10)]
+    fn reais_com_milhar() {
+        let v: i32 = kani::any();
+        kani::assume((100_000..=999_999).contains(&v.unsigned_abs()));
+        verificar_reais(i64::from(v), true);
     }
 }
 
@@ -326,5 +365,8 @@ mod tests {
         assert!(!data_valida(1963, 2, 29) && data_valida(2000, 2, 29) && !data_valida(1900, 2, 29));
         assert_eq!(civil(dias(1982, 12, 31)), (1982, 12, 31));
         assert_eq!(formatar_reais(1_300_000_000), "R$ 13.000.000,00");
+        assert_eq!(formatar_reais(i64::MIN), "-R$ 92.233.720.368.547.758,08");
+        assert_eq!(formatar_reais(i64::MAX), "R$ 92.233.720.368.547.758,07");
+        assert_eq!(formatar_reais(-1), "-R$ 0,01");
     }
 }
