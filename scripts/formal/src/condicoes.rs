@@ -1,0 +1,481 @@
+//! Condições numéricas e temporais checadas com Z3.
+//!
+//! Extrai limites ("superior a R$ X", "posterior a 31 de dezembro de 1982",
+//! "de X a Y", "entre X e Y") de cada dispositivo e verifica com o solver:
+//!
+//! - `condicao-impossivel`: limites encadeados na mesma frase sem nenhum valor
+//!   que satisfaça todos ("posterior a 1982 e anterior a 1963").
+//! - `faixas-lacuna`: incisos/alíneas irmãos que definem faixas (cada um começa
+//!   por um intervalo da mesma grandeza) deixam um valor sem faixa; o Z3 devolve
+//!   o valor-testemunha.
+//! - `faixas-sobreposicao`: um mesmo valor cai em duas faixas irmãs.
+
+use crate::estrutura::{Norma, ORD};
+use crate::nucleo::{civil, dias, formatar_reais, mais_restritivo};
+use regex::Regex;
+use std::sync::LazyLock;
+use z3::ast::{Bool, Int};
+use z3::{SatResult, Solver};
+
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum Grandeza {
+    Valor, // centavos
+    Data,  // dias desde 1970-01-01
+}
+
+impl Grandeza {
+    fn nome(self) -> &'static str {
+        match self {
+            Grandeza::Valor => "valor",
+            Grandeza::Data => "data",
+        }
+    }
+    pub fn formatar(self, v: i64) -> String {
+        match self {
+            Grandeza::Valor => formatar_reais(v),
+            Grandeza::Data => {
+                let (a, m, d) = civil(v);
+                format!("{d:02}/{m:02}/{a:04}")
+            }
+        }
+    }
+}
+
+/// Um limite: x (op) valor.
+#[derive(Clone, Debug)]
+struct Limite {
+    ini: usize,
+    fim: usize,
+    g: Grandeza,
+    min: Option<(i64, bool)>, // (valor, inclusivo)
+    max: Option<(i64, bool)>,
+}
+
+/// Intervalo resultante de limites encadeados numa frase.
+#[derive(Clone, Debug)]
+pub struct Intervalo {
+    pub ini: usize,
+    pub fim: usize,
+    pub g: Grandeza,
+    pub min: Option<(i64, bool)>,
+    pub max: Option<(i64, bool)>,
+    pub n_limites: usize,
+}
+
+#[derive(Debug)]
+pub struct Achado {
+    pub tipo: &'static str,
+    pub linha: usize,
+    pub caminho: String,
+    pub trecho: String,
+    pub grandeza: &'static str,
+    pub testemunha: Option<String>,
+    pub detalhe: String,
+    /// consulta SMT-LIB 2 reproduzível (z3 / cvc5) com o resultado esperado
+    pub smt2: String,
+}
+
+const MESES: &str = "janeiro|fevereiro|mar[çc]o|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro";
+
+fn qty() -> String {
+    format!(
+        r"(?:R\$\s*[\d.]+(?:,\d{{1,2}})?(?:\s*\([^)]{{0,120}}\))?(?:\s*(?:mil|milh[ãõo](?:es)?|bilh[ãõo](?:es)?)\b)?|\d{{1,2}}{ORD}\s+de\s+(?:{MESES})\s+de\s+\d{{4}}|\d{{1,2}}/\d{{1,2}}/\d{{4}})"
+    )
+}
+
+static RE_LIMITE: LazyLock<Regex> = LazyLock::new(|| {
+    let q = qty();
+    Regex::new(&format!(
+        r"(?i)(?:\bentre\s+(?:o\s+|a\s+|os\s+|as\s+|dia\s+)?(?P<e1>{q})\s+e\s+(?:o\s+|a\s+|dia\s+)?(?P<e2>{q})|\bde\s+(?P<r1>{q})\s+(?:a|até)\s+(?:o\s+|a\s+|dia\s+)?(?P<r2>{q})|(?P<op>igual\s+ou\s+superior\s+a|igual\s+ou\s+inferior\s+a|igual\s+ou\s+posterior\s+a|igual\s+ou\s+anterior\s+a|n[ãa]o\s+inferior\s+a|n[ãa]o\s+superior\s+a|n[ãa]o\s+excedente\s+(?:a|de)|superior\s+a|inferior\s+a|acima\s+de|abaixo\s+de|mais\s+de|menos\s+de|maior\s+(?:do\s+)?que|menor\s+(?:do\s+)?que|a\s+partir\s+de|posterior\s+a|anterior\s+a|ap[óo]s|antes\s+de|depois\s+de|at[ée]\s+o\s+limite\s+de|at[ée]\s+o\s+valor\s+de|at[ée]|no\s+m[íi]nimo|no\s+m[áa]ximo|m[íi]nimo\s+de|m[áa]ximo\s+de|limitad[oa]\s+a)\s+(?:o\s+|a\s+|os\s+|as\s+|dia\s+)?(?P<q>{q}))"
+    ))
+    .unwrap()
+});
+static RE_VALOR: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"(?i)^R\$\s*([\d.]+)(?:,(\d{1,2}))?(?:\s*\([^)]*\))?(?:\s*(mil|milh|bilh))?").unwrap()
+});
+static RE_DATA_EXT: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(&format!(r"(?i)^(\d{{1,2}}){ORD}\s+de\s+({MESES})\s+de\s+(\d{{4}})")).unwrap()
+});
+static RE_DATA_NUM: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"^(\d{1,2})/(\d{1,2})/(\d{4})").unwrap());
+/// Texto entre dois limites que ainda os liga na mesma condição.
+static RE_ELO: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?i)^[\s,]*(?:e\s+)?[\s,]*$").unwrap());
+
+
+
+fn mes(s: &str) -> Option<i64> {
+    let s = s.to_lowercase().replace('ç', "c");
+    let v = ["janeiro", "fevereiro", "marco", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
+    v.iter().position(|m| *m == s).map(|p| p as i64 + 1)
+}
+
+fn quantidade(q: &str) -> Option<(Grandeza, i64)> {
+    if let Some(c) = RE_VALOR.captures(q) {
+        let inteiro: i64 = c[1].replace('.', "").parse().ok()?;
+        let cent: i64 = c.get(2).map(|m| format!("{:0<2}", m.as_str()).parse().unwrap_or(0)).unwrap_or(0);
+        let mult: i64 = match c.get(3).map(|m| m.as_str().to_lowercase()) {
+            Some(m) if m == "mil" => 1_000,
+            Some(m) if m == "milh" => 1_000_000,
+            Some(m) if m == "bilh" => 1_000_000_000,
+            _ => 1,
+        };
+        // "R$ 1,5 milhão": a vírgula é decimal do multiplicador
+        let v = if mult > 1 { (inteiro * 100 + cent) * mult } else { inteiro * 100 + cent };
+        return Some((Grandeza::Valor, v));
+    }
+    let (d, m, a) = if let Some(c) = RE_DATA_EXT.captures(q) {
+        (c[1].parse::<i64>().ok()?, mes(&c[2])?, c[3].parse::<i64>().ok()?)
+    } else if let Some(c) = RE_DATA_NUM.captures(q) {
+        (c[1].parse().ok()?, c[2].parse().ok()?, c[3].parse().ok()?)
+    } else {
+        return None;
+    };
+    if !crate::remissoes::data_valida(a as u32, m as u32, d as u32) || !(1500..2200).contains(&a) {
+        return None;
+    }
+    Some((Grandeza::Data, dias(a, m, d)))
+}
+
+fn limites(s: &str) -> Vec<Limite> {
+    let mut out = Vec::new();
+    for c in RE_LIMITE.captures_iter(s) {
+        let m0 = c.get(0).unwrap();
+        let par = |a: &str, b: &str| -> Option<(Grandeza, i64, i64)> {
+            let (g1, v1) = quantidade(c.name(a)?.as_str())?;
+            let (g2, v2) = quantidade(c.name(b)?.as_str())?;
+            (g1 == g2).then_some((g1, v1, v2))
+        };
+        if let Some((g, a, b)) = par("e1", "e2").or_else(|| par("r1", "r2")) {
+            out.push(Limite { ini: m0.start(), fim: m0.end(), g, min: Some((a, true)), max: Some((b, true)) });
+            continue;
+        }
+        let (Some(op), Some(q)) = (c.name("op"), c.name("q")) else { continue };
+        let Some((g, v)) = quantidade(q.as_str()) else { continue };
+        let op = op.as_str().to_lowercase();
+        let op = op.split_whitespace().collect::<Vec<_>>().join(" ");
+        let has = |w: &str| op.contains(w);
+        let (min, max) = if has("igual ou superior") || has("igual ou posterior") || has("não inferior")
+            || has("nao inferior") || has("a partir") || has("no mínimo") || has("no minimo")
+            || has("mínimo de") || has("minimo de")
+        {
+            (Some((v, true)), None)
+        } else if has("superior") || has("acima") || has("mais de") || has("maior") || has("posterior")
+            || has("após") || has("apos") || has("depois")
+        {
+            (Some((v, false)), None)
+        } else if has("igual ou inferior") || has("igual ou anterior") || has("não superior")
+            || has("nao superior") || has("excedente") || has("at") || has("máximo") || has("maximo")
+            || has("limitad")
+        {
+            (None, Some((v, true)))
+        } else {
+            (None, Some((v, false))) // inferior, abaixo, menos, menor, anterior, antes
+        };
+        out.push(Limite { ini: m0.start(), fim: m0.end(), g, min, max });
+    }
+    out
+}
+
+/// Agrupa limites encadeados ("superior a X e inferior a Y") em intervalos.
+pub fn intervalos(s: &str) -> Vec<Intervalo> {
+    let mut out: Vec<Intervalo> = Vec::new();
+    for l in limites(s) {
+        if let Some(u) = out.last_mut() {
+            let elo = &s[u.fim.min(l.ini)..l.ini];
+            let oposto = (u.min.is_some() != u.max.is_some())
+                && (l.min.is_some() != l.max.is_some())
+                && (u.min.is_some() != l.min.is_some());
+            if u.g == l.g && u.n_limites == 1 && oposto && RE_ELO.is_match(elo) {
+                u.fim = l.fim;
+                u.n_limites += 1;
+                // conjunção: guarda o mais restritivo, mas preserva contradição
+                u.min = mais_restritivo(u.min, l.min, true);
+                u.max = mais_restritivo(u.max, l.max, false);
+                continue;
+            }
+        }
+        out.push(Intervalo { ini: l.ini, fim: l.fim, g: l.g, min: l.min, max: l.max, n_limites: 1 });
+    }
+    out
+}
+
+
+fn restricao(x: &Int, iv: &Intervalo) -> Bool {
+    let mut cs = Vec::new();
+    if let Some((v, inc)) = iv.min {
+        cs.push(if inc { x.ge(Int::from_i64(v)) } else { x.gt(Int::from_i64(v)) });
+    }
+    if let Some((v, inc)) = iv.max {
+        cs.push(if inc { x.le(Int::from_i64(v)) } else { x.lt(Int::from_i64(v)) });
+    }
+    if cs.is_empty() {
+        Bool::from_bool(true)
+    } else {
+        Bool::and(&cs)
+    }
+}
+
+/// Certificado: a fórmula em SMT-LIB 2, mais a testemunha (se houver), e o
+/// resultado que qualquer solver deve devolver.
+fn certificado(f: &Bool, x: &Int, testemunha: Option<i64>, esperado: &str) -> String {
+    let s = Solver::new();
+    s.assert(f);
+    if let Some(w) = testemunha {
+        s.assert(x.eq(Int::from_i64(w)));
+    }
+    format!("(set-logic QF_LIA)\n{s}(check-sat)\n; esperado: {esperado}\n")
+}
+
+fn resolver(f: &Bool, x: &Int) -> Option<Option<i64>> {
+    let s = Solver::new();
+    s.assert(f);
+    match s.check() {
+        SatResult::Sat => Some(s.get_model().and_then(|m| m.eval(x, true)).and_then(|v| v.as_i64())),
+        _ => None,
+    }
+}
+
+/// Quantos pontos (centavos/dias) satisfazem f, a partir da testemunha w:
+/// Z3 procura o menor e o maior ponto contíguo por busca exponencial + binária.
+fn medida(f: &Bool, x: &Int, w: i64) -> i64 {
+    let cabe = |a: i64, b: i64| -> bool {
+        // todos os pontos de [a, b] satisfazem f  <=>  não existe x em [a,b] com ¬f
+        let s = Solver::new();
+        s.assert(Bool::and(&[x.ge(Int::from_i64(a)), x.le(Int::from_i64(b)), f.not()]));
+        s.check() == SatResult::Unsat
+    };
+    let borda = |dir: i64| -> i64 {
+        let mut passo = 1i64;
+        while passo < (1i64 << 40) && cabe(w.min(w + dir * passo), w.max(w + dir * passo)) {
+            passo *= 2;
+        }
+        let (mut lo, mut hi) = (passo / 2, passo); // lo cabe, hi não
+        while hi - lo > 1 {
+            let mid = (lo + hi) / 2;
+            if cabe(w.min(w + dir * mid), w.max(w + dir * mid)) { lo = mid } else { hi = mid }
+        }
+        lo
+    };
+    borda(-1) + borda(1) + 1
+}
+
+/// Diferença só de redação na fronteira: menos de R$ 1,00 ou 1 dia.
+fn fronteira(g: Grandeza, pontos: i64) -> bool {
+    match g {
+        Grandeza::Valor => pontos < 100,
+        Grandeza::Data => pontos <= 1,
+    }
+}
+
+fn tamanho(g: Grandeza, pontos: i64) -> String {
+    match g {
+        Grandeza::Valor => g.formatar(pontos),
+        Grandeza::Data => format!("{pontos} dia(s)"),
+    }
+}
+
+fn descrever(iv: &Intervalo) -> String {
+    let lo = iv.min.map(|(v, i)| format!("{}{}", if i { "≥ " } else { "> " }, iv.g.formatar(v)));
+    let hi = iv.max.map(|(v, i)| format!("{}{}", if i { "≤ " } else { "< " }, iv.g.formatar(v)));
+    [lo, hi].into_iter().flatten().collect::<Vec<_>>().join(" e ")
+}
+
+pub fn analisar(n: &Norma) -> Vec<Achado> {
+    let mut out = Vec::new();
+    let x = Int::new_const("x");
+
+    // 1. condição impossível dentro de um dispositivo
+    let mut por_disp: Vec<(&str, usize, Vec<Intervalo>)> = Vec::new();
+    for d in &n.dispositivos {
+        let Some(s) = n.corpo.get(d.linha - 1) else { continue };
+        if n.linhas_citadas.contains(&d.linha) {
+            continue;
+        }
+        let ivs = intervalos(s);
+        for iv in ivs.iter().filter(|iv| iv.n_limites >= 2 && iv.min.is_some() && iv.max.is_some()) {
+            if resolver(&restricao(&x, iv), &x).is_none() {
+                out.push(Achado {
+                    smt2: certificado(&restricao(&x, iv), &x, None, "unsat"),
+                    tipo: "condicao-impossivel",
+                    linha: d.linha,
+                    caminho: d.caminho.clone(),
+                    trecho: s[iv.ini..iv.fim].to_string(),
+                    grandeza: iv.g.nome(),
+                    testemunha: None,
+                    detalhe: format!("nenhum {} satisfaz {}", iv.g.nome(), descrever(iv)),
+                });
+            }
+        }
+        por_disp.push((d.caminho.as_str(), d.linha, ivs));
+    }
+
+    // 2. faixas entre irmãos: cada irmão começa com um intervalo da mesma grandeza
+    let mut grupos: Vec<(String, Vec<(&str, usize, Intervalo)>)> = Vec::new();
+    for (cam, linha, ivs) in &por_disp {
+        let Some((pai, ult)) = cam.rsplit_once('/') else { continue };
+        let nivel = ult.split(':').next().unwrap_or("");
+        if nivel != "inc" && nivel != "ali" {
+            continue;
+        }
+        let chave = format!("{pai}|{nivel}");
+        let s = &n.corpo[*linha - 1];
+        let inicio = s.char_indices().nth(90).map(|(i, _)| i).unwrap_or(s.len());
+        let primeiro = ivs.iter().find(|iv| iv.ini < inicio).filter(|_| ivs.len() == 1).cloned();
+        match grupos.last_mut() {
+            Some((k, v)) if *k == chave => {
+                if let Some(iv) = primeiro {
+                    v.push((cam, *linha, iv));
+                } else {
+                    v.push((cam, *linha, Intervalo { ini: 0, fim: 0, g: Grandeza::Valor, min: None, max: None, n_limites: 0 }));
+                }
+            }
+            _ => grupos.push((
+                chave,
+                vec![(
+                    cam,
+                    *linha,
+                    primeiro.unwrap_or(Intervalo { ini: 0, fim: 0, g: Grandeza::Valor, min: None, max: None, n_limites: 0 }),
+                )],
+            )),
+        }
+    }
+    for (_, v) in grupos {
+        // todos os irmãos precisam ter faixa da mesma grandeza; pelo menos 2
+        if v.len() < 2 || v.iter().any(|(_, _, iv)| iv.n_limites == 0) {
+            continue;
+        }
+        let g = v[0].2.g;
+        if v.iter().any(|(_, _, iv)| iv.g != g) {
+            continue;
+        }
+        // faixas de verdade: limites diferentes entre si e ao menos um irmão com os dois lados
+        let consts: Vec<i64> = v.iter().flat_map(|(_, _, iv)| [iv.min.map(|m| m.0), iv.max.map(|m| m.0)]).flatten().collect();
+        let (Some(&cmin), Some(&cmax)) = (consts.iter().min(), consts.iter().max()) else { continue };
+        if cmin == cmax {
+            continue;
+        }
+        // formato de partição: há faixa com os dois lados, e faixas abertas só nas pontas
+        let bilaterais = v.iter().filter(|(_, _, iv)| iv.min.is_some() && iv.max.is_some()).count();
+        let pontas_ok = v.iter().all(|(_, _, iv)| match (iv.min, iv.max) {
+            (Some(_), Some(_)) => true,
+            (Some((m, _)), None) => m == cmax,
+            (None, Some((m, _))) => m == cmin,
+            (None, None) => false,
+        });
+        // faixas crescentes na ordem do texto (mínimos e máximos estritamente crescentes)
+        let crescente = v.windows(2).all(|p| {
+            let (a, b) = (&p[0].2, &p[1].2);
+            let min_ok = match (a.min, b.min) {
+                (Some(x), Some(y)) => x.0 < y.0,
+                (None, Some(_)) => true,
+                _ => false,
+            };
+            let max_ok = match (a.max, b.max) {
+                (Some(x), Some(y)) => x.0 < y.0,
+                (Some(_), None) => true,
+                _ => false,
+            };
+            min_ok && max_ok
+        });
+        if bilaterais == 0 || !pontas_ok || !crescente {
+            continue;
+        }
+        let fs: Vec<Bool> = v.iter().map(|(_, _, iv)| restricao(&x, iv)).collect();
+        let linha = v[0].1;
+        let pai = v[0].0.rsplit_once('/').map(|p| p.0).unwrap_or("").to_string();
+        let resumo = v
+            .iter()
+            .map(|(c, _, iv)| format!("{}: {}", c.rsplit('/').next().unwrap_or(c), descrever(iv)))
+            .collect::<Vec<_>>()
+            .join("; ");
+
+        // lacuna: valor entre o menor e o maior limite citados que não cai em faixa nenhuma
+        let nenhum: Vec<Bool> = fs.iter().map(|f| f.not()).collect();
+        let lacuna = Bool::and(&[
+            x.ge(Int::from_i64(cmin)),
+            x.le(Int::from_i64(cmax)),
+            Bool::and(&nenhum),
+        ]);
+        if let Some(w) = resolver(&lacuna, &x) {
+            let tam = w.map(|w| medida(&lacuna, &x, w)).unwrap_or(0);
+            out.push(Achado {
+                smt2: certificado(&lacuna, &x, w, "sat"),
+                tipo: if fronteira(g, tam) { "faixas-lacuna-fronteira" } else { "faixas-lacuna" },
+                linha,
+                caminho: pai.clone(),
+                trecho: resumo.clone(),
+                grandeza: g.nome(),
+                testemunha: w.map(|w| g.formatar(w)),
+                detalhe: format!("{} dentro do intervalo coberto sem faixa; tamanho da lacuna ≈ {}", g.nome(), tamanho(g, tam)),
+            });
+        }
+        // sobreposição: valor em duas faixas
+        for i in 0..fs.len() {
+            for j in i + 1..fs.len() {
+                let ambos = Bool::and(&[fs[i].clone(), fs[j].clone()]);
+                if let Some(w) = resolver(&ambos, &x) {
+                    let tam = w.map(|w| medida(&ambos, &x, w)).unwrap_or(0);
+                    out.push(Achado {
+                        smt2: certificado(&ambos, &x, w, "sat"),
+                        tipo: if fronteira(g, tam) { "faixas-sobreposicao-fronteira" } else { "faixas-sobreposicao" },
+                        linha: v[i].1,
+                        caminho: format!("{} × {}", v[i].0, v[j].0),
+                        trecho: resumo.clone(),
+                        grandeza: g.nome(),
+                        testemunha: w.map(|w| g.formatar(w)),
+                        detalhe: format!("o mesmo {} se enquadra em duas faixas; tamanho ≈ {}", g.nome(), tamanho(g, tam)),
+                    });
+                }
+            }
+        }
+    }
+    out
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::estrutura::parse;
+
+    #[test]
+    fn datas_civis() {
+        assert_eq!(civil(dias(1982, 12, 31)), (1982, 12, 31));
+        assert_eq!(dias(1970, 1, 1), 0);
+    }
+
+    #[test]
+    fn condicao_impossivel_como_no_print() {
+        let t = "Art. 1º Aplica-se o Formulário X se o exercício terminar em data posterior a 31 de dezembro de 1982 e anterior a 31 de dezembro de 1963.\n";
+        let a = analisar(&parse(t));
+        assert_eq!(a.len(), 1, "{a:?}");
+        assert_eq!(a[0].tipo, "condicao-impossivel");
+        assert!(a[0].smt2.contains("(check-sat)") && a[0].smt2.contains("esperado: unsat"), "{}", a[0].smt2);
+    }
+
+    #[test]
+    fn faixas() {
+        let t = "Art. 1º A alíquota será:\n\nI - de 1% para receita até R$ 100.000,00;\n\nII - de 2% para receita superior a R$ 120.000,00 e até R$ 200.000,00;\n\nIII - de 3% para receita a partir de R$ 200.000,00.\n";
+        let a = analisar(&parse(t));
+        let tipos: Vec<_> = a.iter().map(|x| (x.tipo, x.testemunha.clone())).collect();
+        assert!(tipos.iter().any(|(t, _)| *t == "faixas-lacuna"), "{tipos:?}");
+        assert!(tipos.iter().any(|(t, w)| *t == "faixas-sobreposicao-fronteira" && w.as_deref() == Some("R$ 200.000,00")), "{tipos:?}");
+    }
+
+    #[test]
+    fn lista_de_periodos_nao_e_contradicao() {
+        let t = "Art. 1º Nos períodos de 12 de setembro de 2017 a 25 de outubro de 2017 e de 13 de novembro de 2017 a 15 de dezembro de 2017.\n";
+        assert!(analisar(&parse(t)).is_empty());
+    }
+
+    #[test]
+    fn lacuna_do_decreto_6819() {
+        let t = "Art. 8º O valor será:\n\nI - até R$ 10.000,00: A;\n\nII - superior a R$ 10.000,00 e inferior a R$ 22.000,00: B;\n\nIII - superior a R$ 22.000,00 e inferior a R$ 60.000,00: C.\n";
+        let a = analisar(&parse(t));
+        assert!(a.iter().any(|x| x.tipo == "faixas-lacuna-fronteira" && x.testemunha.as_deref() == Some("R$ 22.000,00")), "{a:?}");
+    }
+
+    #[test]
+    fn faixas_corretas_nao_acusam() {
+        let t = "Art. 1º A alíquota será:\n\nI - até R$ 100.000,00: 1%;\n\nII - acima de R$ 100.000,00 até R$ 200.000,00: 2%;\n\nIII - acima de R$ 200.000,00: 3%.\n";
+        assert!(analisar(&parse(t)).is_empty());
+    }
+}

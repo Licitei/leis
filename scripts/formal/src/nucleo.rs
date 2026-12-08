@@ -1,0 +1,269 @@
+//! Núcleo puro do verificador: calendário, algarismos romanos, interseção de
+//! limites e formatação. Sem dependências externas, para que cada função seja
+//! provada correta pelo Kani (model checker de Rust): `cargo kani --no-default-features`.
+#![allow(dead_code)]
+
+/// Ano bissexto no calendário gregoriano.
+pub fn bissexto(a: u32) -> bool {
+    (a % 4 == 0 && a % 100 != 0) || a % 400 == 0
+}
+
+pub fn dias_no_mes(a: u32, m: u32) -> u32 {
+    match m {
+        1 | 3 | 5 | 7 | 8 | 10 | 12 => 31,
+        4 | 6 | 9 | 11 => 30,
+        2 if bissexto(a) => 29,
+        2 => 28,
+        _ => 0,
+    }
+}
+
+pub fn data_valida(a: u32, m: u32, d: u32) -> bool {
+    d >= 1 && d <= dias_no_mes(a, m)
+}
+
+/// Dias desde 1970-01-01 (days_from_civil, Howard Hinnant).
+pub fn dias(a: i64, m: i64, d: i64) -> i64 {
+    let a = if m <= 2 { a - 1 } else { a };
+    let era = a.div_euclid(400);
+    let yoe = a - era * 400;
+    let mp = (m + 9) % 12;
+    let doy = (153 * mp + 2) / 5 + d - 1;
+    let doe = yoe * 365 + yoe / 4 - yoe / 100 + doy;
+    era * 146097 + doe - 719468
+}
+
+/// Inversa de `dias`.
+pub fn civil(z: i64) -> (i64, i64, i64) {
+    let z = z + 719468;
+    let era = z.div_euclid(146097);
+    let doe = z - era * 146097;
+    let yoe = (doe - doe / 1460 + doe / 36524 - doe / 146096) / 365;
+    let doy = doe - (365 * yoe + yoe / 4 - yoe / 100);
+    let mp = (5 * doy + 2) / 153;
+    let d = doy - (153 * mp + 2) / 5 + 1;
+    let m = if mp < 10 { mp + 3 } else { mp - 9 };
+    (if m <= 2 { yoe + era * 400 + 1 } else { yoe + era * 400 }, m, d)
+}
+
+fn valor_romano(c: u8) -> Option<u32> {
+    match c {
+        b'I' => Some(1),
+        b'V' => Some(5),
+        b'X' => Some(10),
+        b'L' => Some(50),
+        b'C' => Some(100),
+        _ => None,
+    }
+}
+
+/// Algarismos romanos de 1 a 399 (incisos), em bytes, sem alocação.
+pub fn para_romano_buf(mut n: u32, buf: &mut [u8; 16]) -> usize {
+    const T: [(u32, &[u8]); 9] =
+        [(100, b"C"), (90, b"XC"), (50, b"L"), (40, b"XL"), (10, b"X"), (9, b"IX"), (5, b"V"), (4, b"IV"), (1, b"I")];
+    let mut k = 0;
+    for (v, r) in T {
+        while n >= v && k + r.len() <= buf.len() {
+            buf[k..k + r.len()].copy_from_slice(r);
+            k += r.len();
+            n -= v;
+        }
+    }
+    k
+}
+
+/// Valor de um romano; só aceita a forma canônica ("IIII", "CIVIL" -> None).
+pub fn romano_bytes(s: &[u8]) -> Option<u32> {
+    // o maior inciso possível (≤ 399) é CCCLXXXVIII: 11 caracteres
+    if s.is_empty() || s.len() > 11 {
+        return None;
+    }
+    let (mut total, mut prev) = (0i64, 0i64);
+    let mut i = s.len();
+    while i > 0 {
+        i -= 1;
+        let v = valor_romano(s[i])? as i64;
+        if v < prev { total -= v } else { total += v }
+        if v > prev {
+            prev = v;
+        }
+    }
+    if total <= 0 || total > 399 {
+        return None;
+    }
+    let n = total as u32;
+    let mut buf = [0u8; 16];
+    let k = para_romano_buf(n, &mut buf);
+    (&buf[..k] == s).then_some(n)
+}
+
+pub fn romano(s: &str) -> Option<u32> {
+    romano_bytes(s.as_bytes())
+}
+
+/// Limite de um lado de um intervalo: (valor, inclusivo).
+pub type Lado = Option<(i64, bool)>;
+
+/// Conjunção de dois limites do mesmo lado: fica o mais restritivo.
+/// `inferior` = limites de mínimo (x ≥/> v); senão, de máximo (x ≤/< v).
+pub fn mais_restritivo(a: Lado, b: Lado, inferior: bool) -> Lado {
+    match (a, b) {
+        (None, x) | (x, None) => x,
+        (Some(x), Some(y)) => {
+            let x_ganha = if inferior {
+                x.0 > y.0 || (x.0 == y.0 && !x.1)
+            } else {
+                x.0 < y.0 || (x.0 == y.0 && !x.1)
+            };
+            Some(if x_ganha { x } else { y })
+        }
+    }
+}
+
+/// x satisfaz o limite?
+pub fn satisfaz(x: i64, l: Lado, inferior: bool) -> bool {
+    match l {
+        None => true,
+        Some((v, true)) => if inferior { x >= v } else { x <= v },
+        Some((v, false)) => if inferior { x > v } else { x < v },
+    }
+}
+
+/// "R$ 1.234,56"
+pub fn formatar_reais(v: i64) -> String {
+    let (r, c) = (v / 100, (v % 100).abs());
+    let mut s = r.abs().to_string();
+    let mut i = s.len() as isize - 3;
+    while i > 0 {
+        s.insert(i as usize, '.');
+        i -= 3;
+    }
+    format!("{}R$ {s},{c:02}", if v < 0 { "-" } else { "" })
+}
+
+// ---------------------------------------------------------------------------
+// Provas formais (Kani). Cada `#[kani::proof]` vale para TODOS os valores no
+// domínio declarado, não para uma amostra.
+// ---------------------------------------------------------------------------
+#[cfg(kani)]
+mod provas {
+    use super::*;
+
+    /// Ano dos dados: 1500..2200 (o verificador ignora datas fora disso).
+    fn ano() -> i64 {
+        let a: i64 = kani::any();
+        kani::assume((1500..2200).contains(&a));
+        a
+    }
+
+    /// Toda data válida vira um dia e volta à mesma data.
+    #[kani::proof]
+    #[kani::solver(cadical)]
+    fn data_ida_e_volta() {
+        let a = ano();
+        let m: i64 = kani::any();
+        let d: i64 = kani::any();
+        kani::assume((1..=12).contains(&m) && (1..=31).contains(&d));
+        kani::assume(data_valida(a as u32, m as u32, d as u32));
+        assert_eq!(civil(dias(a, m, d)), (a, m, d));
+    }
+
+    /// Todo dia do intervalo vira uma data válida e volta ao mesmo dia.
+    #[kani::proof]
+    #[kani::solver(cadical)]
+    fn dia_ida_e_volta() {
+        let z: i64 = kani::any();
+        kani::assume((dias(1500, 1, 1)..dias(2200, 1, 1)).contains(&z));
+        let (a, m, d) = civil(z);
+        assert!(data_valida(a as u32, m as u32, d as u32));
+        assert_eq!(dias(a, m, d), z);
+    }
+
+    /// Dias consecutivos: o dia seguinte ao último do mês é o 1º do mês seguinte.
+    #[kani::proof]
+    #[kani::solver(cadical)]
+    fn ordem_do_calendario() {
+        let a = ano();
+        let m: i64 = kani::any();
+        kani::assume((1..=12).contains(&m));
+        let ultimo = dias_no_mes(a as u32, m as u32) as i64;
+        let (pa, pm) = if m == 12 { (a + 1, 1) } else { (a, m + 1) };
+        assert_eq!(dias(a, m, ultimo) + 1, dias(pa, pm, 1));
+    }
+
+    /// 29 de fevereiro só existe em ano bissexto; 31 nunca existe em abr/jun/set/nov.
+    #[kani::proof]
+    #[kani::solver(cadical)]
+    fn datas_impossiveis() {
+        let a = ano() as u32;
+        assert_eq!(data_valida(a, 2, 29), bissexto(a));
+        let m: u32 = kani::any();
+        kani::assume(m == 4 || m == 6 || m == 9 || m == 11);
+        assert!(!data_valida(a, m, 31));
+    }
+
+    /// Encadear "superior a X e superior a Y" é exatamente a conjunção dos dois:
+    /// um valor satisfaz o limite combinado se e só se satisfaz ambos.
+    #[kani::proof]
+    #[kani::solver(cadical)]
+    fn intersecao_de_limites() {
+        let inferior: bool = kani::any();
+        let a: Lado = kani::any();
+        let b: Lado = kani::any();
+        let x: i64 = kani::any();
+        let c = mais_restritivo(a, b, inferior);
+        assert_eq!(satisfaz(x, c, inferior), satisfaz(x, a, inferior) && satisfaz(x, b, inferior));
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// Domínio finito: verificação exaustiva (prova completa, não amostra).
+    /// Todo inciso de 1 a 399 é escrito e lido de volta igual.
+    #[test]
+    fn romanos_ida_e_volta_exaustivo() {
+        for n in 1..=399 {
+            let mut buf = [0u8; 16];
+            let k = para_romano_buf(n, &mut buf);
+            assert_eq!(romano_bytes(&buf[..k]), Some(n), "{n}");
+        }
+    }
+
+    /// Toda cadeia de 1 a 8 letras I/V/X/L/C (488.280 cadeias) que o leitor
+    /// aceita é a grafia canônica do número; nenhuma grafia alternativa passa.
+    #[test]
+    fn romanos_so_canonicos_exaustivo() {
+        const L: [u8; 5] = [b'I', b'V', b'X', b'L', b'C'];
+        let mut aceitas = 0;
+        for len in 1..=8u32 {
+            for mut code in 0..5u32.pow(len) {
+                let mut s = [0u8; 8];
+                for i in 0..len as usize {
+                    s[i] = L[(code % 5) as usize];
+                    code /= 5;
+                }
+                if let Some(n) = romano_bytes(&s[..len as usize]) {
+                    let mut buf = [0u8; 16];
+                    let k = para_romano_buf(n, &mut buf);
+                    assert_eq!(&buf[..k], &s[..len as usize]);
+                    aceitas += 1;
+                }
+            }
+        }
+        // cada número de 1 a 399 cuja grafia tem até 8 letras é aceito uma única vez
+        let esperado = (1..=399u32).filter(|&n| { let mut b = [0u8; 16]; para_romano_buf(n, &mut b) <= 8 }).count();
+        assert_eq!(aceitas, esperado);
+    }
+
+    #[test]
+    fn basico() {
+        assert_eq!(romano("XIV"), Some(14));
+        assert_eq!(romano("CIVIL"), None);
+        assert_eq!(romano("IIII"), None);
+        assert!(!data_valida(1963, 2, 29) && data_valida(2000, 2, 29) && !data_valida(1900, 2, 29));
+        assert_eq!(civil(dias(1982, 12, 31)), (1982, 12, 31));
+        assert_eq!(formatar_reais(1_300_000_000), "R$ 13.000.000,00");
+    }
+}

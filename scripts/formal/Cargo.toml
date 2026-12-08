@@ -1,0 +1,24 @@
+[package]
+name = "formal"
+version = "0.1.0"
+edition = "2021"
+description = "Estrutura, remissões e checagens lógicas do acervo de leis"
+
+[dependencies]
+rayon = "1"
+regex = "1"
+serde_json = "1"
+z3 = { version = "0.25", features = ["gh-release"], optional = true }
+
+[features]
+default = ["solver"]
+# Z3 (SMT) para condições, faixas e certificados. Sem ela compila só o núcleo puro
+# (é assim que o Kani verifica: cargo kani --no-default-features).
+solver = ["dep:z3"]
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
+
+[profile.release]
+opt-level = 3
+debug = false
