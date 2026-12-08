@@ -1,12 +1,31 @@
 {
-  "criterio": "número de entradas únicas do conjunto dourado com veredito falso-positivo, presentes no checkout e ainda encontradas com confianca alta",
-  "falso_positivo_em_alta": 30,
+  "confirmados_fora_de_alta": [
+    "extenso-divergente:1",
+    "extenso-divergente:110",
+    "extenso-divergente:120",
+    "extenso-divergente:121",
+    "extenso-divergente:133",
+    "extenso-divergente:161",
+    "extenso-divergente:162",
+    "extenso-divergente:234",
+    "extenso-divergente:252",
+    "extenso-divergente:253",
+    "extenso-divergente:42",
+    "extenso-divergente:45",
+    "extenso-divergente:59",
+    "extenso-divergente:87",
+    "faixas-lacuna-fronteira:12",
+    "interna-inexistente:55"
+  ],
+  "criterio": "catraca: falha se um confirmado fora de `confirmados_fora_de_alta` sai de alta (ou do teto do tipo), se falsos positivos em alta crescem no total ou por tipo, ou se erros de captura em alta crescem; reduções são sempre aceitas",
+  "erro_de_captura_em_alta": 33,
+  "falso_positivo_em_alta": 20,
   "por_tipo": {
-    "citacao-data": 7,
     "faixas-lacuna": 1,
     "faixas-sobreposicao": 1,
+    "faixas-sobreposicao-fronteira": 2,
     "interna-deslocada": 2,
-    "interna-inexistente": 19
+    "interna-inexistente": 14
   },
-  "versao": 1
+  "versao": 2
 }

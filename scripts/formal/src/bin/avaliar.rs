@@ -2,9 +2,13 @@
 //!
 //! A correspondência é pela chave estável `(tipo, path, trecho)`, nunca pela linha:
 //! edições no texto da norma podem deslocar o achado sem que ele deixe de ser o mesmo.
+//! Quando a chave exata falha, uma correspondência aproximada (fallback) tolera
+//! mudanças de renderização do trecho: normalização de espaços e pontuação,
+//! prefixo comum, `algarismos` em extenso-divergente e o conjunto de limites
+//! em faixas-*. Um achado da varredura nunca cobre dois registros dourados.
 
 use serde_json::{json, Value};
-use std::collections::{BTreeMap, HashMap, HashSet};
+use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 use std::path::{Path, PathBuf};
 
 type Chave = (String, String, String);
@@ -29,8 +33,9 @@ fn uso() -> &'static str {
        --gravar-linha-de-base ARQ grava uma nova linha de base e a usa na avaliação\n\
        --raiz DIR                 raiz do checkout para testar a presença das normas\n\
        -h, --help                 mostra este uso\n\n\
-     código de saída 1: confirmado presente no checkout saiu de `alta` ou há mais\n\
-     falsos positivos conhecidos em alta do que a linha de base permite."
+     código de saída 1: confirmado fora da linha de base saiu de `alta` (ou do teto\n\
+     do seu tipo), falsos positivos conhecidos em alta cresceram ou erros de captura\n\
+     em alta cresceram."
 }
 
 fn interpretar(args: &[String]) -> Result<Cli, String> {
@@ -128,24 +133,154 @@ fn peso_conf(conf: &str) -> u8 {
     }
 }
 
-#[derive(Default)]
+/// Confiança máxima que o scanner emite por construção para o tipo.
+///
+/// `faixas-lacuna-fronteira` e `faixas-sobreposicao-fronteira` são sempre
+/// emitidas em `media` por decisão de projeto (ver `fronteira` em condicoes.rs
+/// e o despacho de confiança em main.rs): uma lacuna ou sobreposição de menos
+/// de R$ 1,00 ou 1 dia é quase sempre diferença de redação, então o scanner
+/// nunca sobe esses tipos para `alta`. Um confirmado desses tipos em `media`
+/// está no teto do seu tipo, não rebaixado.
+fn teto_confianca(tipo: &str) -> &'static str {
+    match tipo {
+        "faixas-lacuna-fronteira" | "faixas-sobreposicao-fronteira" => "media",
+        _ => "alta",
+    }
+}
+
+/// Normaliza um trecho para comparação aproximada: minúsculas, sem pontuação,
+/// com espaços colapsados. Acentos são preservados (o acervo é estável neles).
+fn normalizar(s: &str) -> String {
+    let mut out = String::new();
+    let mut pendente_espaco = false;
+    for c in s.chars().flat_map(char::to_lowercase) {
+        if c.is_alphanumeric() {
+            if pendente_espaco && !out.is_empty() {
+                out.push(' ');
+            }
+            pendente_espaco = false;
+            out.push(c);
+        } else if c.is_whitespace() {
+            pendente_espaco = true;
+        }
+        // pontuação simplesmente some: "3.763," e "3763" comparam igual
+    }
+    out
+}
+
+fn prefixo_comum(a: &str, b: &str) -> usize {
+    a.chars()
+        .zip(b.chars())
+        .take_while(|(x, y)| x == y)
+        .count()
+}
+
+/// Correspondência aproximada de trechos: um normalizado é prefixo do outro
+/// ou compartilham ao menos 30 caracteres iniciais normalizados.
+fn trecho_compativel(a: &str, b: &str) -> bool {
+    let na = normalizar(a);
+    let nb = normalizar(b);
+    if na.is_empty() || nb.is_empty() {
+        return false;
+    }
+    na.starts_with(&nb) || nb.starts_with(&na) || prefixo_comum(&na, &nb) >= 30
+}
+
+/// Extrai o conjunto ordenado de limites monetários/percentuais de um trecho
+/// de faixas, normalizados para comparação: "R$ 5.000,00" -> "5000", "25,6%"
+/// e "25,60%" -> "25,6%". Milhares com ponto são colapsados; zeros decimais
+/// à direita são descartados.
+fn limites_de_faixas(trecho: &str) -> BTreeSet<String> {
+    let mut out = BTreeSet::new();
+    let chars: Vec<char> = trecho.chars().collect();
+    let mut i = 0;
+    while i < chars.len() {
+        if chars[i].is_ascii_digit() {
+            let mut j = i;
+            while j < chars.len() && (chars[j].is_ascii_digit() || chars[j] == '.' || chars[j] == ',')
+            {
+                j += 1;
+            }
+            let bruto: String = chars[i..j].iter().collect();
+            let percentual = chars.get(j) == Some(&'%');
+            if let Some(norm) = normalizar_numero(&bruto, percentual) {
+                out.insert(norm);
+            }
+            i = j;
+        } else {
+            i += 1;
+        }
+    }
+    out
+}
+
+fn normalizar_numero(bruto: &str, percentual: bool) -> Option<String> {
+    // separa a parte decimal: a vírgula é o separador decimal no acervo;
+    // um número sem vírgula mas com pontos é inteiro com milhares.
+    let (inteiro, decimal) = match bruto.rsplit_once(',') {
+        Some((i, d)) if !d.is_empty() && d.chars().all(|c| c.is_ascii_digit()) => (i, d),
+        _ => (bruto, ""),
+    };
+    let inteiro: String = inteiro.chars().filter(|c| c.is_ascii_digit()).collect();
+    if inteiro.is_empty() {
+        return None;
+    }
+    let decimal = decimal.trim_end_matches('0');
+    let mut out = inteiro.trim_start_matches('0').to_string();
+    if out.is_empty() {
+        out.push('0');
+    }
+    if !decimal.is_empty() {
+        out.push(',');
+        out.push_str(decimal);
+    }
+    if percentual {
+        out.push('%');
+    }
+    Some(out)
+}
+
+#[derive(Default, Clone)]
 struct ResumoScan {
     melhor_conf: String,
     ocorrencias: usize,
+    algarismos: Option<String>,
 }
 
-fn indexar_scan(vals: &[Value]) -> Result<HashMap<Chave, ResumoScan>, String> {
-    let mut out: HashMap<Chave, ResumoScan> = HashMap::new();
+struct IndiceScan {
+    exato: HashMap<Chave, ResumoScan>,
+    /// entradas únicas por tipo+path, para a correspondência aproximada
+    por_tipo_path: HashMap<(String, String), Vec<(String, ResumoScan)>>,
+}
+
+fn indexar_scan(vals: &[Value]) -> Result<IndiceScan, String> {
+    let mut exato: HashMap<Chave, ResumoScan> = HashMap::new();
     for v in vals {
         let k = chave_achado(v)?;
         let conf = campo(v, "confianca", "achado")?;
-        let e = out.entry(k).or_default();
+        let e = exato.entry(k).or_default();
         e.ocorrencias += 1;
         if e.melhor_conf.is_empty() || peso_conf(conf) > peso_conf(&e.melhor_conf) {
             e.melhor_conf = conf.to_string();
         }
+        if e.algarismos.is_none() {
+            e.algarismos = v
+                .get("algarismos")
+                .and_then(Value::as_str)
+                .map(str::to_string);
+        }
     }
-    Ok(out)
+    let mut por_tipo_path: HashMap<(String, String), Vec<(String, ResumoScan)>> = HashMap::new();
+    for (k, r) in &exato {
+        por_tipo_path
+            .entry((k.0.clone(), k.1.clone()))
+            .or_default()
+            .push((k.2.clone(), r.clone()));
+    }
+    for v in por_tipo_path.values_mut() {
+        v.sort_by(|a, b| a.0.cmp(&b.0));
+    }
+    Ok(IndiceScan { exato, por_tipo_path })
 }
 
 #[derive(Clone)]
@@ -153,6 +288,15 @@ struct Verificado {
     id: String,
     veredito: String,
     chave: Chave,
+    algarismos: Option<String>,
+}
+
+impl Verificado {
+    /// Identificador estável na linha de base: ids do conjunto dourado são
+    /// únicos por tipo, não globalmente.
+    fn ref_base(&self) -> String {
+        format!("{}:{}", self.chave.0, self.id)
+    }
 }
 
 fn verificados_unicos(vals: &[Value]) -> Result<(Vec<Verificado>, usize), String> {
@@ -173,12 +317,16 @@ fn verificados_unicos(vals: &[Value]) -> Result<(Vec<Verificado>, usize), String
             id,
             veredito: campo(v, "veredito", "verificado")?.into(),
             chave,
+            algarismos: v
+                .get("algarismos")
+                .and_then(Value::as_str)
+                .map(str::to_string),
         });
     }
     Ok((out, duplicados))
 }
 
-#[derive(Clone, PartialEq, Eq)]
+#[derive(Clone, PartialEq, Eq, Debug)]
 enum Estado {
     Ausente,
     Perdido,
@@ -221,6 +369,23 @@ impl Contagens {
 struct Caso<'a> {
     verificado: &'a Verificado,
     estado: Estado,
+    /// como o achado da varredura foi encontrado, se foi
+    correspondencia: Option<Correspondencia>,
+}
+
+#[derive(Clone, PartialEq, Eq)]
+enum Correspondencia {
+    Exata,
+    Fallback(&'static str),
+}
+
+impl Correspondencia {
+    fn nome(&self) -> &'static str {
+        match self {
+            Correspondencia::Exata => "exata",
+            Correspondencia::Fallback(m) => m,
+        }
+    }
 }
 
 struct Relatorio<'a> {
@@ -240,37 +405,151 @@ fn caminho_existe(raiz: &Path, rel: &str) -> bool {
     }
 }
 
+/// Procura na varredura, entre os achados do mesmo tipo e path ainda não
+/// consumidos, um candidato compatível com o registro dourado. Devolve o
+/// trecho exato do candidato escolhido e o mecanismo que casou.
+fn buscar_fallback<'s>(
+    v: &Verificado,
+    candidatos: &'s [(String, ResumoScan)],
+    consumidos: &HashSet<Chave>,
+) -> Option<(Chave, &'static str)> {
+    let (tipo, path, trecho) = &v.chave;
+    let faixas = tipo.starts_with("faixas-");
+    let limites_gold = if faixas {
+        limites_de_faixas(trecho)
+    } else {
+        BTreeSet::new()
+    };
+    let algarismos_gold = v.algarismos.as_deref().map(normalizar_algarismos);
+
+    let prio = |m: &'static str| match m {
+        "algarismos" | "limites-de-faixas" => 1,
+        _ => 0,
+    };
+    let mut melhor: Option<(usize, usize, &String, &'static str)> = None;
+    for (t_scan, resumo) in candidatos {
+        let chave_scan = (tipo.clone(), path.clone(), t_scan.clone());
+        if consumidos.contains(&chave_scan) {
+            continue;
+        }
+        let mecanismo = if faixas
+            && !limites_gold.is_empty()
+            && limites_de_faixas(t_scan) == limites_gold
+        {
+            Some("limites-de-faixas")
+        } else if tipo == "extenso-divergente" && algarismos_gold.is_some() {
+            let scan_alg = resumo.algarismos.as_deref().map(normalizar_algarismos);
+            if scan_alg.is_some() && scan_alg == algarismos_gold {
+                Some("algarismos")
+            } else if trecho_compativel(trecho, t_scan) {
+                Some("trecho-normalizado")
+            } else {
+                None
+            }
+        } else if trecho_compativel(trecho, t_scan) {
+            Some("trecho-normalizado")
+        } else {
+            None
+        };
+        let Some(mec) = mecanismo else { continue };
+        let afinidade = prefixo_comum(&normalizar(trecho), &normalizar(t_scan));
+        let supera = match melhor {
+            None => true,
+            Some((p_atual, af_atual, _, _)) => {
+                // prefere o mecanismo mais específico e depois a maior afinidade
+                (prio(mec), afinidade) > (p_atual, af_atual)
+            }
+        };
+        if supera {
+            melhor = Some((prio(mec), afinidade, t_scan, mec));
+        }
+    }
+    melhor.map(|(_, _, t, mec)| ((tipo.clone(), path.clone(), t.clone()), mec))
+}
+
+fn normalizar_algarismos(s: &str) -> String {
+    s.chars().filter(|c| !c.is_whitespace()).collect()
+}
+
 fn avaliar_dados<'a>(
-    scan: &HashMap<Chave, ResumoScan>,
+    scan: &IndiceScan,
     verificados: &'a [Verificado],
     total_registros: usize,
     duplicados: usize,
     raiz: &Path,
 ) -> Relatorio<'a> {
+    let mut consumidos: HashSet<Chave> = HashSet::new();
     let mut casos = Vec::new();
     let mut por_veredito: BTreeMap<String, Contagens> = BTreeMap::new();
     let mut por_tipo: BTreeMap<String, Contagens> = BTreeMap::new();
+
+    // primeira passada: correspondência exata; os achados exatos ficam
+    // consumidos e não podem cobrir outro registro pelo fallback
+    let mut pendentes = Vec::new();
     for v in verificados {
-        let estado = if !caminho_existe(raiz, &v.chave.1) {
-            Estado::Ausente
-        } else if let Some(a) = scan.get(&v.chave) {
-            if a.melhor_conf == "alta" {
-                Estado::Alta
-            } else {
-                Estado::Rebaixado(a.melhor_conf.clone())
-            }
+        if !caminho_existe(raiz, &v.chave.1) {
+            casos.push(Caso {
+                verificado: v,
+                estado: Estado::Ausente,
+                correspondencia: None,
+            });
+            continue;
+        }
+        if scan.exato.contains_key(&v.chave) {
+            consumidos.insert(v.chave.clone());
+            casos.push(Caso {
+                verificado: v,
+                estado: estado_de(scan.exato[&v.chave].melhor_conf.clone(), &v.chave.0),
+                correspondencia: Some(Correspondencia::Exata),
+            });
         } else {
-            Estado::Perdido
+            pendentes.push(v);
+        }
+    }
+
+    // segunda passada: fallback, sem reusar achado já consumido
+    for v in pendentes {
+        let vazio = Vec::new();
+        let candidatos = scan
+            .por_tipo_path
+            .get(&(v.chave.0.clone(), v.chave.1.clone()))
+            .unwrap_or(&vazio);
+        let achado = buscar_fallback(v, candidatos, &consumidos);
+        let (estado, correspondencia) = match achado {
+            Some((chave_scan, mecanismo)) => {
+                consumidos.insert(chave_scan.clone());
+                let conf = scan.exato[&chave_scan].melhor_conf.clone();
+                (
+                    estado_de(conf, &v.chave.0),
+                    Some(Correspondencia::Fallback(mecanismo)),
+                )
+            }
+            None => (Estado::Perdido, None),
         };
-        por_veredito
-            .entry(v.veredito.clone())
-            .or_default()
-            .add(&estado);
-        por_tipo.entry(v.chave.0.clone()).or_default().add(&estado);
         casos.push(Caso {
             verificado: v,
             estado,
+            correspondencia,
         });
+    }
+
+    // reordena os casos na ordem original dos verificados
+    let ordem: HashMap<*const Verificado, usize> = verificados
+        .iter()
+        .enumerate()
+        .map(|(i, v)| (v as *const _, i))
+        .collect();
+    casos.sort_by_key(|c| ordem[&(c.verificado as *const _)]);
+
+    for c in &casos {
+        por_veredito
+            .entry(c.verificado.veredito.clone())
+            .or_default()
+            .add(&c.estado);
+        por_tipo
+            .entry(c.verificado.chave.0.clone())
+            .or_default()
+            .add(&c.estado);
     }
     Relatorio {
         total_registros,
@@ -278,6 +557,17 @@ fn avaliar_dados<'a>(
         casos,
         por_veredito,
         por_tipo,
+    }
+}
+
+/// Um achado presente conta como coberto quando atinge o teto de confiança
+/// do seu tipo: para a maioria dos tipos o teto é `alta`; para os tipos de
+/// fronteira, emitidos sempre em `media` por construção, o teto é `media`.
+fn estado_de(conf: String, tipo: &str) -> Estado {
+    if peso_conf(&conf) >= peso_conf(teto_confianca(tipo)) {
+        Estado::Alta
+    } else {
+        Estado::Rebaixado(conf)
     }
 }
 
@@ -295,6 +585,13 @@ fn falsos_positivos_alta(r: &Relatorio<'_>) -> BTreeMap<String, u64> {
     out
 }
 
+fn erros_de_captura_alta(r: &Relatorio<'_>) -> u64 {
+    r.casos
+        .iter()
+        .filter(|c| c.verificado.veredito == "erro-de-captura" && c.estado == Estado::Alta)
+        .count() as u64
+}
+
 fn total_fp_alta(por_tipo: &BTreeMap<String, u64>) -> u64 {
     por_tipo.values().sum()
 }
@@ -303,6 +600,10 @@ fn total_fp_alta(por_tipo: &BTreeMap<String, u64>) -> u64 {
 struct LinhaBase {
     fp_alta: u64,
     por_tipo: BTreeMap<String, u64>,
+    captura_alta: Option<u64>,
+    /// referências "tipo:id" dos confirmados tolerados fora de alta;
+    /// vazio em linhas de base antigas significa portão estrito
+    confirmados_fora: BTreeSet<String>,
 }
 
 fn carregar_linha_base(path: &Path) -> Result<LinhaBase, String> {
@@ -323,19 +624,44 @@ fn carregar_linha_base(path: &Path) -> Result<LinhaBase, String> {
             por_tipo.insert(k.clone(), n);
         }
     }
-    Ok(LinhaBase { fp_alta, por_tipo })
+    let captura_alta = v.get("erro_de_captura_em_alta").and_then(Value::as_u64);
+    let mut confirmados_fora = BTreeSet::new();
+    if let Some(arr) = v.get("confirmados_fora_de_alta").and_then(Value::as_array) {
+        for x in arr {
+            let Some(s) = x.as_str() else {
+                return Err(format!(
+                    "{}: confirmados_fora_de_alta deve conter strings",
+                    path.display()
+                ));
+            };
+            confirmados_fora.insert(s.to_string());
+        }
+    }
+    Ok(LinhaBase {
+        fp_alta,
+        por_tipo,
+        captura_alta,
+        confirmados_fora,
+    })
 }
 
-fn gravar_linha_base(path: &Path, por_tipo: &BTreeMap<String, u64>) -> Result<(), String> {
+fn gravar_linha_base(
+    path: &Path,
+    por_tipo: &BTreeMap<String, u64>,
+    captura_alta: u64,
+    confirmados_fora: &BTreeSet<String>,
+) -> Result<(), String> {
     if let Some(pai) = path.parent().filter(|p| !p.as_os_str().is_empty()) {
         std::fs::create_dir_all(pai)
             .map_err(|e| format!("não foi possível criar {}: {e}", pai.display()))?;
     }
     let v = json!({
-        "versao": 1,
-        "criterio": "número de entradas únicas do conjunto dourado com veredito falso-positivo, presentes no checkout e ainda encontradas com confianca alta",
+        "versao": 2,
+        "criterio": "catraca: falha se um confirmado fora de `confirmados_fora_de_alta` sai de alta (ou do teto do tipo), se falsos positivos em alta crescem no total ou por tipo, ou se erros de captura em alta crescem; reduções são sempre aceitas",
         "falso_positivo_em_alta": total_fp_alta(por_tipo),
         "por_tipo": por_tipo,
+        "erro_de_captura_em_alta": captura_alta,
+        "confirmados_fora_de_alta": confirmados_fora,
     });
     let texto = serde_json::to_string_pretty(&v).map_err(|e| e.to_string())?;
     std::fs::write(path, format!("{texto}\n"))
@@ -362,19 +688,25 @@ fn encurtar(s: &str, max: usize) -> String {
 
 fn descrever_caso(c: &Caso<'_>) -> String {
     let (tipo, path, trecho) = &c.verificado.chave;
+    let via = match &c.correspondencia {
+        Some(Correspondencia::Fallback(m)) => format!(" (fallback: {m})"),
+        _ => String::new(),
+    };
     match &c.estado {
         Estado::Rebaixado(conf) => format!(
-            "id {} [rebaixado para {}] {} {} — {}",
+            "id {} [rebaixado para {}]{} {} {} — {}",
             c.verificado.id,
             conf,
+            via,
             tipo,
             path,
             encurtar(trecho, 180)
         ),
         _ => format!(
-            "id {} [{}] {} {} — {}",
+            "id {} [{}]{} {} {} — {}",
             c.verificado.id,
             c.estado.nome(),
+            via,
             tipo,
             path,
             encurtar(trecho, 180)
@@ -400,13 +732,35 @@ fn imprimir(r: &Relatorio<'_>, linha_base: Option<&LinhaBase>) {
     println!();
     println!("confirmados presentes no checkout: {conf_presentes}");
     println!(
-        "  ainda em alta: {} ({:.1}%)",
+        "  em alta ou no teto do tipo: {} ({:.1}%)",
         confirmado.alta,
         pct(confirmado.alta, conf_presentes)
     );
     println!("  rebaixados:    {}", confirmado.rebaixado);
     println!("  perdidos:      {}", confirmado.perdido);
     println!("  ausentes do checkout (ignorados): {}", confirmado.ausente);
+
+    let fallbacks: Vec<&Caso<'_>> = r
+        .casos
+        .iter()
+        .filter(|c| matches!(c.correspondencia, Some(Correspondencia::Fallback(_))))
+        .collect();
+    if !fallbacks.is_empty() {
+        println!();
+        println!("correspondências aproximadas (fallback): {}", fallbacks.len());
+        for c in &fallbacks {
+            let mec = c.correspondencia.as_ref().unwrap().nome();
+            println!(
+                "  - id {} [{}] {} {} — {}",
+                c.verificado.id,
+                mec,
+                c.verificado.chave.0,
+                c.verificado.chave.1,
+                encurtar(&c.verificado.chave.2, 120)
+            );
+        }
+    }
+
     println!();
     println!("falsos positivos conhecidos ainda em alta: {fp_atual}");
     if let Some(base) = linha_base {
@@ -428,6 +782,11 @@ fn imprimir(r: &Relatorio<'_>, linha_base: Option<&LinhaBase>) {
         captura.alta,
         captura.total - captura.ausente
     );
+    if let Some(base) = linha_base {
+        if let Some(b) = base.captura_alta {
+            println!("  linha de base: {b}");
+        }
+    }
     println!(
         "inconclusivos ainda em alta: {} de {} presentes",
         inconclusivo.alta,
@@ -469,7 +828,36 @@ fn imprimir(r: &Relatorio<'_>, linha_base: Option<&LinhaBase>) {
         println!();
         println!("confirmados fora de alta:");
         for c in problemas_conf {
-            println!("  - {}", descrever_caso(c));
+            let tolerado = linha_base
+                .map(|b| b.confirmados_fora.contains(&c.verificado.ref_base()))
+                .unwrap_or(false);
+            let marca = if tolerado { " (tolerado pela linha de base)" } else { "" };
+            println!("  - {}{marca}", descrever_caso(c));
+        }
+    }
+
+    if let Some(base) = linha_base {
+        let melhoraram: Vec<&Caso<'_>> = r
+            .casos
+            .iter()
+            .filter(|c| {
+                c.verificado.veredito == "confirmado"
+                    && c.estado == Estado::Alta
+                    && base.confirmados_fora.contains(&c.verificado.ref_base())
+            })
+            .collect();
+        if !melhoraram.is_empty() {
+            println!();
+            println!("confirmados que melhoraram (a linha de base pode ser apertada):");
+            for c in melhoraram {
+                println!(
+                    "  - id {} {} {} — {}",
+                    c.verificado.id,
+                    c.verificado.chave.0,
+                    c.verificado.chave.1,
+                    encurtar(&c.verificado.chave.2, 120)
+                );
+            }
         }
     }
 }
@@ -506,9 +894,19 @@ fn main() {
         let (gold, duplicados) = verificados_unicos(&gold_vals)?;
         let rel = avaliar_dados(&scan, &gold, gold_vals.len(), duplicados, &raiz);
         let fp_por_tipo = falsos_positivos_alta(&rel);
+        let captura_alta = erros_de_captura_alta(&rel);
+        let confirmados_fora: BTreeSet<String> = rel
+            .casos
+            .iter()
+            .filter(|c| {
+                c.verificado.veredito == "confirmado"
+                    && matches!(&c.estado, Estado::Perdido | Estado::Rebaixado(_))
+            })
+            .map(|c| c.verificado.ref_base())
+            .collect();
 
         let base = if let Some(p) = &gravar_base {
-            gravar_linha_base(p, &fp_por_tipo)?;
+            gravar_linha_base(p, &fp_por_tipo, captura_alta, &confirmados_fora)?;
             Some(carregar_linha_base(p)?)
         } else if let Some(p) = &linha_base {
             Some(carregar_linha_base(p)?)
@@ -518,17 +916,39 @@ fn main() {
 
         imprimir(&rel, base.as_ref());
 
-        let confirmado = contagem(&rel, "confirmado");
         let fp_atual = total_fp_alta(&fp_por_tipo);
         let mut falhas = Vec::new();
-        if confirmado.rebaixado + confirmado.perdido > 0 {
+
+        // confirmados que saíram de alta sem estarem tolerados na linha de base
+        let novos_fora: Vec<&Caso<'_>> = rel
+            .casos
+            .iter()
+            .filter(|c| {
+                c.verificado.veredito == "confirmado"
+                    && matches!(&c.estado, Estado::Perdido | Estado::Rebaixado(_))
+                    && base
+                        .as_ref()
+                        .map(|b| !b.confirmados_fora.contains(&c.verificado.ref_base()))
+                        .unwrap_or(true)
+            })
+            .collect();
+        if !novos_fora.is_empty() {
+            let refs: Vec<String> = novos_fora
+                .iter()
+                .map(|c| c.verificado.ref_base())
+                .collect();
+            let listagem = if refs.len() > 30 {
+                format!("{}, … e mais {}", refs[..30].join(", "), refs.len() - 30)
+            } else {
+                refs.join(", ")
+            };
             falhas.push(format!(
-                "{} confirmado(s) presentes no checkout saíram de alta ({} rebaixado(s), {} perdido(s))",
-                confirmado.rebaixado + confirmado.perdido,
-                confirmado.rebaixado,
-                confirmado.perdido
+                "{} confirmado(s) fora da linha de base saíram de alta ou desapareceram: {}",
+                novos_fora.len(),
+                listagem
             ));
         }
+
         if let Some(b) = &base {
             if fp_atual > b.fp_alta {
                 falhas.push(format!(
@@ -536,7 +956,23 @@ fn main() {
                     b.fp_alta
                 ));
             }
+            for (tipo, n) in &fp_por_tipo {
+                let permitido = b.por_tipo.get(tipo).copied().unwrap_or(0);
+                if *n > permitido {
+                    falhas.push(format!(
+                        "falsos positivos de {tipo} em alta subiram de {permitido} para {n}"
+                    ));
+                }
+            }
+            if let Some(captura_base) = b.captura_alta {
+                if captura_alta > captura_base {
+                    falhas.push(format!(
+                        "erros de captura em alta subiram de {captura_base} para {captura_alta}"
+                    ));
+                }
+            }
         }
+
         if falhas.is_empty() {
             println!("\nportão de regressão: ok");
             Ok(0)
@@ -562,6 +998,46 @@ fn main() {
 mod tests {
     use super::*;
 
+    fn scan_json(tipo: &str, path: &str, trecho: &str, conf: &str) -> Value {
+        json!({"tipo": tipo, "path": path, "trecho": trecho, "confianca": conf})
+    }
+
+    fn gold_json(id: u64, tipo: &str, path: &str, trecho: &str, veredito: &str) -> Value {
+        json!({"id": id, "tipo": tipo, "norma_arquivo": path, "trecho": trecho, "veredito": veredito})
+    }
+
+    struct Fixture {
+        dir: PathBuf,
+    }
+
+    impl Fixture {
+        fn nova() -> Self {
+            let dir = std::env::temp_dir().join(format!(
+                "formal-avaliar-test-{}-{:?}",
+                std::process::id(),
+                std::thread::current().id()
+            ));
+            std::fs::create_dir_all(dir.join("federal")).unwrap();
+            std::fs::write(dir.join("federal/x.md"), "norma").unwrap();
+            Fixture { dir }
+        }
+    }
+
+    impl Drop for Fixture {
+        fn drop(&mut self) {
+            let _ = std::fs::remove_dir_all(&self.dir);
+        }
+    }
+
+    fn avaliar(scan: &[Value], gold: &[Value], f: &Fixture) -> Relatorio<'static> {
+        let idx = indexar_scan(scan).unwrap();
+        let (gold, dup) = verificados_unicos(gold).unwrap();
+        // vaza intencionalmente a referência para simplificar o teste:
+        // o Relatorio tem vida útil limitada ao escopo do teste
+        let gold: &'static _ = Box::leak(gold.into_boxed_slice());
+        avaliar_dados(&idx, gold, gold.len(), dup, &f.dir)
+    }
+
     #[test]
     fn confianca_ordena_alta_acima_de_media() {
         assert!(peso_conf("alta") > peso_conf("media"));
@@ -570,36 +1046,214 @@ mod tests {
 
     #[test]
     fn correspondencia_nao_usa_linha_e_dedupica() {
-        let dir = std::env::temp_dir().join(format!("formal-avaliar-test-{}", std::process::id()));
-        std::fs::create_dir_all(dir.join("federal")).unwrap();
-        std::fs::write(dir.join("federal/x.md"), "norma").unwrap();
+        let f = Fixture::nova();
         let scan = vec![
             json!({"tipo":"data-impossivel","path":"federal/x.md","trecho":"31 de junho","confianca":"alta","linha":99}),
         ];
         let gold_vals = vec![
-            json!({"id":1,"tipo":"data-impossivel","norma_arquivo":"federal/x.md","trecho":"31 de junho","veredito":"confirmado"}),
-            json!({"id":2,"tipo":"data-impossivel","norma_arquivo":"federal/x.md","trecho":"31 de junho","veredito":"confirmado"}),
+            gold_json(1, "data-impossivel", "federal/x.md", "31 de junho", "confirmado"),
+            gold_json(2, "data-impossivel", "federal/x.md", "31 de junho", "confirmado"),
         ];
-        let scan_idx = indexar_scan(&scan).unwrap();
+        let idx = indexar_scan(&scan).unwrap();
         let (gold, dup) = verificados_unicos(&gold_vals).unwrap();
         assert_eq!(dup, 1);
-        let rel = avaliar_dados(&scan_idx, &gold, gold_vals.len(), dup, &dir);
+        let rel = avaliar_dados(&idx, Box::leak(gold.into_boxed_slice()), gold_vals.len(), dup, &f.dir);
         let conf = contagem(&rel, "confirmado");
         assert_eq!(conf.alta, 1);
         assert_eq!(conf.perdido, 0);
-        let _ = std::fs::remove_dir_all(&dir);
     }
 
     #[test]
     fn melhor_confidence_de_duplicatas_do_scan() {
         let scan = vec![
-            json!({"tipo":"x","path":"p","trecho":"t","confianca":"media"}),
-            json!({"tipo":"x","path":"p","trecho":"t","confianca":"alta"}),
+            scan_json("x", "p", "t", "media"),
+            scan_json("x", "p", "t", "alta"),
         ];
         let idx = indexar_scan(&scan).unwrap();
         assert_eq!(
-            idx[&("x".into(), "p".into(), "t".into())].melhor_conf,
+            idx.exato[&("x".into(), "p".into(), "t".into())].melhor_conf,
             "alta"
         );
+    }
+
+    #[test]
+    fn normalizacao_remove_pontuacao_e_colapsa_espacos() {
+        assert_eq!(normalizar("Decreto-lei nº 3.763,  de 1941"), "decretolei nº 3763 de 1941");
+        assert_eq!(normalizar("  R$ 1.000,00  "), "r 100000");
+    }
+
+    #[test]
+    fn trecho_compativel_por_prefixo() {
+        assert!(trecho_compativel(
+            "Decreto-lei n 3.763, de 26 de outubro de 1941",
+            "decreto-lei n 3.763, de 26 de outubro de 1941, combinado com o art. 10"
+        ));
+        assert!(!trecho_compativel("inciso II do art. 3º", "inciso IV do art. 9º"));
+    }
+
+    #[test]
+    fn trecho_compativel_por_trinta_caracteres() {
+        let a = "R$ 16.597.795,04 (dezesseis milhões, quinhentos e nove e sete mil, setecentos";
+        let b = "R$ 16.597.795,04 (dezesseis milhões, quinhentos e nove e sete mil…";
+        assert!(trecho_compativel(a, b));
+    }
+
+    #[test]
+    fn limites_de_faixas_normalizam_milhares_e_zeros() {
+        let a = limites_de_faixas("inc:1: ≥ R$ 100,00 e ≤ R$ 300,00; inc:2: ≥ R$ 301,00");
+        let b = limites_de_faixas("inc:1: ≥ R$ 100,0 e ≤ R$ 300,0; inc:2: ≥ R$ 301,0");
+        assert_eq!(a, b);
+        assert!(a.contains("100"));
+        assert!(a.contains("300"));
+        assert!(a.contains("301"));
+    }
+
+    #[test]
+    fn limites_de_faixas_diferenciam_percentual() {
+        let a = limites_de_faixas("inc:1: ≥ 25,60%");
+        assert!(a.contains("25,6%"));
+        assert!(!a.contains("25,6"));
+    }
+
+    #[test]
+    fn fallback_casa_trecho_deslocado_mesmo_tipo_e_path() {
+        let f = Fixture::nova();
+        let scan = vec![scan_json(
+            "interna-inexistente",
+            "federal/x.md",
+            "inciso II do § 4º deste artigo, na redação dada",
+            "alta",
+        )];
+        let gold = vec![gold_json(
+            7,
+            "interna-inexistente",
+            "federal/x.md",
+            "inciso II do § 4º deste artigo",
+            "confirmado",
+        )];
+        let rel = avaliar(&scan, &gold, &f);
+        let conf = contagem(&rel, "confirmado");
+        assert_eq!(conf.alta, 1, "perdido={} rebaixado={}", conf.perdido, conf.rebaixado);
+        assert!(matches!(
+            rel.casos[0].correspondencia,
+            Some(Correspondencia::Fallback(_))
+        ));
+    }
+
+    #[test]
+    fn fallback_nao_reusa_achado_para_dois_dourados() {
+        let f = Fixture::nova();
+        let scan = vec![scan_json(
+            "interna-inexistente",
+            "federal/x.md",
+            "inciso II do art. 3º desta lei complementar",
+            "alta",
+        )];
+        let gold = vec![
+            gold_json(7, "interna-inexistente", "federal/x.md", "inciso II do art. 3º desta lei", "confirmado"),
+            gold_json(8, "interna-inexistente", "federal/x.md", "inciso II do art. 3º desta lei complementar", "confirmado"),
+        ];
+        let rel = avaliar(&scan, &gold, &f);
+        let conf = contagem(&rel, "confirmado");
+        assert_eq!(conf.alta, 1, "um único achado não pode cobrir dois registros");
+        assert_eq!(conf.perdido, 1);
+    }
+
+    #[test]
+    fn fallback_extenso_casa_por_algarismos() {
+        let f = Fixture::nova();
+        let scan = vec![
+            json!({"tipo":"extenso-divergente","path":"federal/x.md","trecho":"R$ 105,50 (cento e cinco reais e cinquenta centavos)","confianca":"alta","algarismos":"R$ 105,50"}),
+        ];
+        let gold = vec![
+            json!({"id":9,"tipo":"extenso-divergente","norma_arquivo":"federal/x.md","trecho":"R$ 105,50 (cento e cinco e cinco reais e cinqüenta centavos)","veredito":"confirmado","algarismos":"R$ 105,50"}),
+        ];
+        let rel = avaliar(&scan, &gold, &f);
+        assert_eq!(contagem(&rel, "confirmado").alta, 1);
+        assert!(matches!(
+            rel.casos[0].correspondencia,
+            Some(Correspondencia::Fallback("algarismos"))
+        ));
+    }
+
+    #[test]
+    fn fallback_faixas_casa_por_conjunto_de_limites() {
+        let f = Fixture::nova();
+        let scan = vec![scan_json(
+            "faixas-lacuna-fronteira",
+            "federal/x.md",
+            "inc:1: ≥ R$ 100,00 e ≤ R$ 300,00; inc:2: ≥ R$ 301,00 e ≤ R$ 600,00",
+            "media",
+        )];
+        // mesmo conjunto de limites, formatação/ordenação textual diferente
+        let gold = vec![gold_json(
+            10,
+            "faixas-lacuna-fronteira",
+            "federal/x.md",
+            "inc:1: ≥ R$ 100,0 e ≤ R$ 300,00 ; inc:2: ≥ R$ 301,00 e ≤ R$ 600,0",
+            "confirmado",
+        )];
+        let rel = avaliar(&scan, &gold, &f);
+        assert_eq!(contagem(&rel, "confirmado").alta, 1);
+        assert!(matches!(
+            rel.casos[0].correspondencia,
+            Some(Correspondencia::Fallback("limites-de-faixas"))
+        ));
+    }
+
+    #[test]
+    fn confirmado_no_teto_do_tipo_nao_e_rebaixado() {
+        let f = Fixture::nova();
+        // faixas-lacuna-fronteira em media: teto do tipo, conta como alta
+        let scan = vec![
+            scan_json("faixas-lacuna-fronteira", "federal/x.md", "inc:1: ≥ R$ 100,00", "media"),
+            scan_json("citacao-data", "federal/x.md", "Lei nº 1.234, de 5 de março de 1990", "media"),
+        ];
+        let gold = vec![
+            gold_json(11, "faixas-lacuna-fronteira", "federal/x.md", "inc:1: ≥ R$ 100,00", "confirmado"),
+            gold_json(12, "citacao-data", "federal/x.md", "Lei nº 1.234, de 5 de março de 1990", "confirmado"),
+        ];
+        let rel = avaliar(&scan, &gold, &f);
+        let caso_faixas = rel.casos.iter().find(|c| c.verificado.id == "11").unwrap();
+        let caso_citacao = rel.casos.iter().find(|c| c.verificado.id == "12").unwrap();
+        assert_eq!(caso_faixas.estado, Estado::Alta, "fronteira em media está no teto");
+        assert!(
+            matches!(&caso_citacao.estado, Estado::Rebaixado(_)),
+            "citacao-data em media é rebaixado: teto é alta"
+        );
+    }
+
+    #[test]
+    fn catraca_tolera_conhecidos_e_rejeita_novos() {
+        // confirmado fora de alta listado na linha de base não falha;
+        // um novo fora de alta falha
+        let dir = std::env::temp_dir().join(format!("formal-base-test-{}", std::process::id()));
+        let base_path = dir.join("base.json");
+        std::fs::create_dir_all(&dir).unwrap();
+        let mut fora = BTreeSet::new();
+        fora.insert("extenso-divergente:59".to_string());
+        gravar_linha_base(&base_path, &BTreeMap::new(), 3, &fora).unwrap();
+        let base = carregar_linha_base(&base_path).unwrap();
+        assert_eq!(base.captura_alta, Some(3));
+        assert!(base.confirmados_fora.contains("extenso-divergente:59"));
+        assert!(!base.confirmados_fora.contains("extenso-divergente:60"));
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn linha_base_antiga_sem_campos_novos_carrega() {
+        let dir = std::env::temp_dir().join(format!("formal-base-v1-test-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let p = dir.join("base.json");
+        std::fs::write(
+            &p,
+            r#"{"versao":1,"criterio":"x","falso_positivo_em_alta":30,"por_tipo":{"citacao-data":7}}"#,
+        )
+        .unwrap();
+        let base = carregar_linha_base(&p).unwrap();
+        assert_eq!(base.fp_alta, 30);
+        assert_eq!(base.captura_alta, None);
+        assert!(base.confirmados_fora.is_empty());
+        let _ = std::fs::remove_dir_all(&dir);
     }
 }

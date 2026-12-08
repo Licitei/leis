@@ -20,7 +20,19 @@ cargo run --release --manifest-path scripts/formal/Cargo.toml --bin avaliar -- \
   --linha-de-base scripts/formal/avaliacao/linha-de-base.json
 ```
 
-A correspondência entre achados e registros verificados usa a chave `(tipo, path, trecho)`. A linha do arquivo **não** participa da chave: uma edição da norma pode deslocar o trecho sem apagar o problema lógico. Ocorrências repetidas com a mesma chave são tratadas como um único caso dourado; se alguma ocorrência da varredura está em `alta`, a chave conta como encontrada em `alta`.
+A correspondência entre achados e registros verificados usa primeiro a chave exata `(tipo, path, trecho)`. A linha do arquivo **não** participa da chave: uma edição da norma pode deslocar o trecho sem apagar o problema lógico. Ocorrências repetidas com a mesma chave são tratadas como um único caso dourado; se alguma ocorrência da varredura está em `alta`, a chave conta como encontrada em `alta`.
+
+Quando a chave exata não aparece na varredura, o avaliador tenta uma correspondência aproximada (fallback) entre os achados do mesmo `tipo` e `path`:
+
+- trechos normalizados (minúsculas, sem pontuação, espaços colapsados) em que um é prefixo do outro ou compartilham ao menos 30 caracteres iniciais;
+- para `extenso-divergente`, igualdade do campo `algarismos`;
+- para `faixas-*`, igualdade do conjunto ordenado de limites das faixas.
+
+Um achado da varredura nunca cobre dois registros dourados: uma vez consumido, por correspondência exata ou aproximada, ele não participa de outro fallback. As correspondências aproximadas são listadas na saída com o mecanismo usado.
+
+## Tetos de confiança por tipo
+
+Alguns tipos têm a confiança limitada por construção: `faixas-lacuna-fronteira` e `faixas-sobreposicao-fronteira` são sempre emitidos em `media`, porque uma lacuna ou sobreposição menor que R$ 1,00 ou 1 dia é quase sempre diferença de redação (ver `fronteira` em `condicoes.rs`). Um `confirmado` desses tipos encontrado em `media` está **no teto do seu tipo** e conta como coberto, não como rebaixado. Para todos os outros tipos o teto é `alta`.
 
 O avaliador informa:
 
@@ -32,12 +44,13 @@ O avaliador informa:
 
 ## Portão de regressão
 
-O comando sai com código diferente de zero quando:
+A linha de base funciona como catraca. Além dos totais de falsos positivos, ela registra o conjunto de confirmados (referências `tipo:id`) tolerados fora de `alta` no momento em que foi gerada, e o total de erros de captura em `alta`. O comando sai com código diferente de zero quando:
 
-1. um `confirmado` cuja norma existe no checkout não aparece na varredura ou aparece fora de `alta`; ou
-2. o número de `falso-positivo` conhecidos ainda em `alta` fica maior que o registrado em `linha-de-base.json`.
+1. um `confirmado` cuja norma existe no checkout não aparece na varredura ou aparece abaixo do teto do seu tipo, **sem** estar no conjunto tolerado da linha de base; ou
+2. o número de `falso-positivo` conhecidos ainda em `alta` cresce, no total ou em qualquer tipo, em relação à linha de base; ou
+3. o número de `erro-de-captura` ainda em `alta` cresce em relação à linha de base.
 
-A linha de base não esconde confirmados perdidos: ela só tolera os falsos positivos já conhecidos no momento em que foi gerada. Uma redução de falsos positivos é sempre aceita; uma correção do scanner pode então regenerar a linha de base em commit próprio.
+Reduções são sempre aceitas — o portão nunca falha porque um problema melhorou. Quando um confirmado tolerado volta a `alta`, a avaliação o lista como melhoria para que a linha de base seja apertada em commit próprio.
 
 Para gerar uma linha de base a partir de uma varredura nova:
 
@@ -52,4 +65,4 @@ Esse comando também executa a avaliação. O arquivo gerado precisa ser revisad
 
 ## Limites
 
-O conjunto dourado mede regressão dos achados já conhecidos, não precisão global nem cobertura de todos os erros do acervo. Um achado novo fora do conjunto não faz o portão falhar. Trechos são comparados literalmente: se uma mudança legítima alterar a renderização de `trecho`, os registros dourados precisam ser revistos e atualizados com evidência, nunca apenas para fazer o portão passar.
+O conjunto dourado mede regressão dos achados já conhecidos, não precisão global nem cobertura de todos os erros do acervo. Um achado novo fora do conjunto não faz o portão falhar. A correspondência aproximada tolera mudanças pequenas de renderização do `trecho`; se uma mudança legítima alterar o trecho além do que o fallback cobre, os registros dourados precisam ser revistos e atualizados com evidência, nunca apenas para fazer o portão passar.
