@@ -1,5 +1,3 @@
-"""Gera o piloto Lean e confere a correspondência com a varredura Rust."""
-
 import argparse
 from collections import Counter
 import json
@@ -16,7 +14,6 @@ EDICOES = [
     "federal/edicoes/br-federal-lei-complementar-2006-12-14-123-planalto.md",
     "federal/br-federal-constituicao-1988-10-05.md",
 ]
-# ID no golden set, linha no Markdown, alvo e eventual caminho deslocado.
 CONFIRMADOS = {
     "estaduais/AC/br-ac-norma-4167.md": [
         (0, 23, "art:10", None),
@@ -130,7 +127,7 @@ def conferir_confirmados(certificados, golden):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description="Gera o piloto Lean e confere a correspondência com a varredura Rust.")
     parser.add_argument("formal", type=Path)
     parser.add_argument("saida", type=Path)
     parser.add_argument("--golden", type=Path)
@@ -143,8 +140,6 @@ def main():
     with (saida / "resumo.jsonl").open("w", encoding="utf-8") as resumo:
         subprocess.run([formal, "lean", saida, *normas], cwd=REPO, stdout=resumo, check=True)
 
-    # A varredura normal recebe diretórios. Os links mantêm a edição e o
-    # caminho relativo sem copiar nem varrer o restante do acervo.
     achados = saida / "achados-rust.jsonl"
     with TemporaryDirectory(prefix="acervo-piloto-", dir=saida.parent) as temp:
         for norma in normas:

@@ -978,10 +978,6 @@ fn construir_versoes(
             })
             .max_by_key(|x| x.vigencia_inicio.dia.unwrap_or(i64::MIN));
         if imediato.is_none_or(|x| x.ato_origem.norma_id != v.ato_origem.norma_id) {
-            // O dispositivo já havia sido substituído por ato posterior antes da
-            // caducidade (ex.: a LC 198/2023 substituiu o texto da MP 1.167). O
-            // marco de caducidade não pode apagar essa vigência posterior: ele só
-            // encerra versões cujo ato de origem é a própria MP.
             reabrir.push((v.norma_id.clone(), v.caminho.clone(), z));
             remover.push(i);
             continue;
@@ -1149,7 +1145,7 @@ fn coletar_revogacoes_diferidas(
                     .take(45)
                     .collect::<String>()
                     .to_lowercase()
-                    .contains("stra"); // evita "arts. 1º a 47-A da Lei"
+                    .contains("stra");
                 if !finalmente_integral {
                     continue;
                 }
@@ -1263,12 +1259,6 @@ fn aplicar_revogacoes_diferidas(versoes: &mut Vec<VersaoDispositivo>) {
                 v.ato_termino = Some(termo);
             }
         }
-        // A cláusula de revogação diferida adia também o início do estado de
-        // revogado: sem isso a versão de anotação ("Revogado pela Lei nº 14.133",
-        // cuja data de início é a vigência da lei revogadora) cobriria o período
-        // de vigência diferida e venceria a consulta. E como o encadeamento de
-        // versões truncou a versão vigente no início original dessa revogação, o
-        // deslocamento precisa reabrir esse trecho até a data diferida.
         let mut deslocamentos = Vec::new();
         for (idx, v) in versoes.iter().enumerate() {
             if !instrucoes::alvo_casa_norma_id(&v.norma_id, &alvo) {

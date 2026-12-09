@@ -1,12 +1,4 @@
 #!/usr/bin/env python3
-"""Revalida os certificados SMT-LIB 2 emitidos pelo scanner formal.
-
-Cada achado com campo `smt2` traz a fórmula e um comentário `; esperado: sat`
-ou `; esperado: unsat`. Este script alimenta cada certificado a um solver
-independente (por padrão, cvc5) e exige que o resultado coincida. Para achados
-de lacuna/sobreposição, a fórmula já inclui a testemunha (`x = ...`), portanto
-`sat` confirma que ela satisfaz a condição declarada.
-"""
 
 from __future__ import annotations
 
@@ -125,8 +117,6 @@ def main() -> int:
     for e in erros:
         print(f"erro de leitura: {e}", file=sys.stderr)
 
-    # Certificados idênticos são resolvidos uma vez; as ocorrências continuam
-    # contadas no total, porque cada uma é uma afirmação independente do scan.
     unicos: dict[tuple[str, str], dict[str, Any]] = {}
     repetidos = 0
     invalidos: list[tuple[dict[str, Any], str]] = []

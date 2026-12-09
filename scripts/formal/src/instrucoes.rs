@@ -297,8 +297,6 @@ static RE_NORMA_ID: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(r"^br-federal-(.+)-(\d{4})-(\d{2})-(\d{2})-(\d+(?:-\d+)?)$").unwrap()
 });
 
-/// Compara o alvo nominal de uma instrução com o identificador de corpus. O ano
-/// é suficiente quando a data completa não aparece no comando (ex.: "de 2021").
 pub fn alvo_casa_norma_id(norma_id: &str, alvo: &NormaAlvo) -> bool {
     let Some(c) = RE_NORMA_ID.captures(norma_id) else {
         return alvo.norma_id.as_deref() == Some(norma_id);
@@ -424,8 +422,6 @@ pub fn extrair(texto: &str) -> Vec<Instrucao> {
                 bloco.push(b);
                 j += 1;
                 if fecha {
-                    // Um mesmo artigo da lei alteradora frequentemente traz vários
-                    // blocos independentes, cada um fechado por aspas e "(NR)".
                     if j < linhas.len() && RE_NOVO_BLOCO_ART.is_match(&linhas[j]) {
                         continue;
                     }
@@ -497,7 +493,6 @@ mod tests {
 
     #[test]
     fn pl_4315_acrescimo_art_102_a() {
-        // /home/yorizel/.cache/ci-tmp/leis-formal/pl/pl-4315-2025/inteiro-teor.txt, art. 1º.
         let t = "Art. 1º A Lei nº 14.133, de 1º de abril de 2021, passa a vigorar\nacrescida do art. 102-A:\n\"Art. 102-A. Nas contratações de obras:\nI – a transferência;\n§1º O valor da garantia.\n§ 2º Alternativamente.\n§4º O custo estimado vencedor.” (NR)\nArt. 2º Esta Lei entra em vigor na data de sua publicação.";
         let ins = extrair(t);
         assert_eq!(ins.len(), 1, "{ins:?}");
@@ -534,7 +529,6 @@ mod tests {
 
     #[test]
     fn comando_com_hierarquia_antes_da_lei() {
-        // federal/br-federal-lei-2025-09-16-15210.md, art. 1º.
         let t = "Art. 1º A Subseção I da Seção IV do Capítulo II do Título II da [Lei nº 14.133, de 1º de abril de 2021](https://normas.leg.br/x) (Lei de Licitações), passa a vigorar acrescida do seguinte art. 44-A:\n\n“Art. 44-A. Texto.\n\n§ 5º (VETADO).”";
         let ins = extrair(t);
         assert_eq!(ins.len(), 1, "{ins:?}");
@@ -554,7 +548,6 @@ mod tests {
 
     #[test]
     fn reticencias_atualizam_contexto_sem_texto() {
-        // federal/br-federal-lei-2025-11-21-15266.md, art. 1º: bloco com "......" e (NR).
         let b = vec![
             "“Art. 79. ........".into(),
             "§ 1º ..............".into(),

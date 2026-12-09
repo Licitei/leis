@@ -306,8 +306,6 @@ pub fn mapa_linhas(texto: &str, n: &Norma) -> BTreeMap<String, Vec<LinhaAnotada>
         let prefixo = match d.rotulo_segmento {
             Some(RotuloSegmento::Corpo) | None => String::new(),
             Some(RotuloSegmento::Adct) => "adct/".to_string(),
-            // estrutura::parse reinicia a numeração em cada anexo; d.seg é o
-            // identificador estável disponível no modelo estrutural.
             Some(RotuloSegmento::Anexo | RotuloSegmento::Regulamento) => format!("anexo:{}/", d.seg),
         };
         let caminho = format!("{}{}", prefixo, d.caminho);
@@ -331,7 +329,6 @@ mod tests {
 
     #[test]
     fn planalto_incluido_e_riscado() {
-        // federal/edicoes/br-federal-lei-2021-04-01-14133-consolidada.md, linhas 1072 e 1832-1834.
         let bruto = "Art. 44-A. O processo licitatório. [(Incluído pela Lei nº 15.210, de 2025)](https://www.planalto.gov.br/x.htm#art1) [Vigência](https://www.planalto.gov.br/x.htm#art2)";
         let (texto, notas, riscado, vetado) = separar_linha(bruto);
         assert_eq!(texto, "Art. 44-A. O processo licitatório.");
@@ -357,7 +354,6 @@ mod tests {
 
     #[test]
     fn camara_cadeia_e_dou() {
-        // federal/br-federal-constituicao-1988-10-05.md, linhas 721 e 765.
         let bruto = "§ 1º Texto. [_(Parágrafo com redação dada pela Emenda Constitucional nº 102, de 2019, publicada no DOU de 27/9/2019, produzindo efeitos a partir da execução orçamentária do exercício financeiro subsequente)_](https://x)";
         let (texto, notas, _, _) = separar_linha(bruto);
         assert_eq!(texto, "§ 1º Texto.");

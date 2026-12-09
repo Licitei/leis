@@ -53,7 +53,9 @@ A base de computação confiável é deliberadamente pequena, mas não é zero. 
 
 ### Provado com Kani
 
-O núcleo puro em `src/nucleo.rs` não depende de regex nem de Z3 e é verificado com:
+O núcleo puro em `src/nucleo.rs` não depende de regex nem de Z3. A feature
+`solver` habilita as verificações de condições e faixas e a emissão dos
+certificados SMT. As provas do núcleo rodam com:
 
 ```sh
 cargo kani --no-default-features
@@ -66,7 +68,7 @@ As provas cobrem, para todo valor do domínio declarado:
 - continuidade do calendário na virada de mês e de ano;
 - conjunção de limites de intervalo (`mais_restritivo` / `satisfaz`).
 
-Os domínios são os mesmos usados pelo verificador: anos de 1500 inclusive a 2200 exclusive e os tipos inteiros concretos do código. Os testes exaustivos complementam a parte finita dos algarismos romanos de 1 a 399. Kani não prova os parsers de texto nem a interpretação jurídica das frases.
+Os domínios são os mesmos usados pelo verificador: anos de 1500 inclusive a 2200 exclusive e os tipos inteiros concretos do código. A conversão civil usa o algoritmo de Howard Hinnant. Os testes exaustivos verificam a conversão de romanos de 1 a 3999 e a rejeição de grafias alternativas em sequências de até seis letras romanas. Kani não prova os parsers de texto nem a interpretação jurídica das frases.
 
 ### Certificado e revalidado por solver
 
@@ -92,7 +94,7 @@ Essas camadas podem tanto perder erros reais quanto produzir falsos positivos.
 
 Permanecem na base confiável:
 
-- o Z3, para construir os modelos e o conjunto inicial de certificados;
+- o Z3, para decidir a satisfatibilidade e serializar as fórmulas iniciais;
 - o cvc5, ao declarar `sat`/`unsat` na revalidação independente;
 - o Kani e sua toolchain;
 - a captura do corpus em Markdown e seus metadados;
@@ -110,3 +112,145 @@ Os módulos exportados por `formal lean` certificam a resolução ou a quebra de
 remissão incluída no catálogo. A confiança integra o catálogo como metadado.
 A exportação preserva designações duplicadas do acervo e não inclui teoremas
 de `designacao_unica`.
+
+O modelo Lean distingue anexos e reinícios sem cabeçalho pelo identificador
+do segmento. Cada linha pertence ao artigo e ao segmento que a armazenam.
+A consulta percorre todos os grupos com a chave pedida, inclusive chaves
+repetidas. Blocos pequenos limitam o percurso de cada prova. Os dados
+exportados são reduzidos pelo kernel durante a prova.
+
+Na CI, `lake build` compila tanto o exemplo em `lean/` quanto o projeto
+gerado por `piloto_lean.py`. O piloto usa links para manter a edição e o
+caminho relativo sem copiar o acervo. O script confere as quebras contra
+a varredura Rust e registra ID do caso dourado, linha, alvo e eventual
+deslocamento. A auditoria inclui teoremas privados e segue dependências
+transitivas.
+
+## Extração e limites
+
+- **Estrutura.** O parser mantém a linha original, inclusive após remover
+  o preâmbulo YAML ou dividir uma linha HTML com vários dispositivos.
+  Artigos, parágrafos, incisos e alíneas têm caminhos estáveis dentro de
+  cada segmento. Anexos e ADCT podem reiniciar a numeração. Itens sem
+  rótulo tornam a estrutura incerta. Uma lista do caput pode continuar
+  após um parágrafo sem lista própria. A continuidade de alíneas pode
+  desambiguar uma letra que também é algarismo romano.
+- **Redações citadas.** Dispositivos de outra norma ficam separados da
+  estrutura própria e tornam incerta uma acusação de remissão quebrada.
+  A aspa encerra a citação. A alteração pode se estender até o próximo
+  artigo próprio, inclusive sem aspas. Em uma consolidação, `(NR)` e
+  `(AC)` registram proveniência. Histórico, veto e revogação são tratados
+  separadamente.
+- **Remissões.** O scanner distingue alvo inexistente, revogado, vetado,
+  deslocado e com marcador integral de inconstitucionalidade. O alvo
+  deslocado conserva a designação subordinada em outra parte do mesmo
+  artigo. Homônimos em outros segmentos, redações antigas, saltos na
+  sequência e itens sem rótulo reduzem a confiança. Remissões externas
+  buscam atos federais do acervo e exigem indicação federal explícita
+  quando a origem é estadual ou municipal. Uma edição sem consolidação
+  pode anteceder a remissão e limita a confiança a média. Listas
+  ambíguas de subdispositivos exigem contexto adicional.
+- **Citações e datas.** A comparação observa as séries históricas de leis
+  (1946), decretos-leis (1965), leis complementares (1967), decretos
+  (1991), emendas constitucionais (1992) e medidas provisórias (2001).
+  Ano abreviado é resolvido pelo índice entre 19xx e 20xx. Uma MP sem
+  sufixo exige reedição única na data ou ano indicado. A esfera no nome
+  do arquivo prevalece sobre a do diretório. Em casos de reutilização de
+  número ou possível citação local, o índice pode não identificar o ato
+  pretendido. Uma data exata com número vizinho sugere troca do número,
+  mas o índice não distingue erro do texto de erro do metadado.
+  Datas impossíveis são checadas também nos blocos citados. Número de
+  ato imediatamente antes da data não é dia do mês.
+- **Condições e faixas.** Limites encadeados na mesma frase são
+  intersectados, mantendo contradições. O domínio usa centavos ou dias
+  desde 1970-01-01 e rejeita conversões que excedem o tipo inteiro.
+  Dispositivos revogados, vetados e riscados ficam fora. Uma partição
+  candidata exige ao menos dois irmãos do mesmo nível e segmento,
+  cada qual iniciando com uma faixa da mesma grandeza e qualificador.
+  Pelo menos uma faixa tem dois limites, pontas sem limite só ficam
+  nos extremos e os limites crescem na ordem do texto. Cada par
+  adjacente pode produzir uma lacuna independente. Cada par de
+  irmãos pode produzir sobreposição. A testemunha é o menor ponto
+  inteiro da lacuna ou interseção, com limites estritos ajustados
+  em um ponto para dentro do intervalo. Z3 confirma esse ponto antes da
+  emissão. Menos de R$ 1,00 ou até um dia recebe confiança média.
+- **Extenso.** Grupos de até 999 e escalas usam ordem decrescente.
+  Zero vale isoladamente e 10 a 19 encerram o grupo. A leitura aceita
+  escalas compostas históricas e reconhece o ponto decimal em
+  agrupamentos válidos. Valores em cruzeiros ficam fora da leitura
+  de reais. Glosas, frações capturadas parcialmente e percentuais
+  junto a remissões exigem cautela. Em achados já revisados, a chave
+  mantém o trecho capturado.
+- **Avaliação.** O primeiro passe reserva todas as correspondências
+  exatas. A busca aproximada usa candidatos disponíveis do mesmo tipo
+  e caminho. Ela tolera espaços, pontuação, prefixo comum de pelo
+  menos 30 caracteres, algarismos equivalentes ou o mesmo conjunto
+  de limites normalizados. Cada achado cobre no máximo um caso
+  dourado. IDs da linha de base são únicos por tipo. Linhas de base
+  antigas sem a lista de confirmados tolerados aplicam a regra estrita.
+
+## Técnica legislativa
+
+Os achados mecânicos da LC 95/1998 citam o dispositivo em `fundamento`.
+
+- `designacao-duplicada` aponta dois artigos vigentes com a mesma
+  designação e sem nota de redação (art. 10, I). O parser não trata
+  reinícios de parágrafos, incisos ou alíneas sob rubricas como duplicatas.
+- `numeracao-lacuna` aponta um artigo faltante na edição original.
+  Veto e revogação mantêm a designação ocupada. Acréscimos usam
+  sufixos (art. 12, III, b e c). Retificações, rótulos danificados,
+  inversões de ordem e listas subordinadas ficam fora da regra.
+  Lacunas e duplicatas têm confiança média pela ambiguidade editorial.
+- `numero-reaproveitado` aponta comando novo com designação antes
+  ocupada por marcador integral de veto, revogação, inconstitucionalidade
+  ou suspensão, sem nota de acréscimo ou nova redação. Redações
+  arquivadas são excluídas. A confiança é baixa.
+- `paragrafo-unico-com-irmaos` aponta parágrafo único vigente ao lado
+  de parágrafo numerado vigente no mesmo artigo (art. 10, III), com
+  confiança baixa.
+- `remissao-anterior-seguinte` aponta referências sem designação expressa
+  (art. 11, II, g) em atos posteriores à LC 107/2001, de 26 de abril.
+  É um achado de estilo com confiança baixa.
+- `marcador-inconstitucional` registra anotação de inconstitucionalidade,
+  suspensão pelo Senado ou referência editorial a ADI/ADC (art. 12, III,
+  c). Um marcador integral também pode resultar em
+  `interna-inconstitucional` quando citado.
+
+A verificação de técnica legislativa deixa de fora a escolha entre
+ordinal e cardinal, a grafia dos itens, o agrupamento em capítulos e
+títulos e as regras de clareza e ordem lógica dependentes de interpretação.
+
+## Vigência, grafo e projetos de lei
+
+- A data comprovada de publicação usa a nota editorial de DOU, com
+  preferência pelo rodapé editorial. A data de sanção serve de estimativa
+  quando falta comprovação e continua identificada como tal. A cláusula
+  de vigência computável mais ao fim prevalece. Efeitos podem ter data
+  distinta. Na vacatio em dias, exclui-se o dia da publicação, inclui-se o
+  do vencimento e a vigência começa no dia seguinte (LC 95/1998, art. 8º,
+  § 1º). Em meses, o prazo termina no dia de igual número do mês final
+  ou no primeiro dia do mês seguinte se aquele dia não existir
+  (Lei 810/1949, arts. 2º e 3º). A entrada em vigor no dia após o
+  vencimento aplica a LC 95 por analogia.
+- Os intervalos de vigência incluem o início e excluem o fim. Revogação
+  diferida estende a versão vigente até a data diferida. Caducidade de
+  MP encerra as versões originadas nela, preservando substituições
+  posteriores, como a da LC 198/2023 sobre a MP 1.167/2023.
+- Instruções de alteração podem conter vários blocos independentes no
+  mesmo artigo. O ano identifica o ato quando o comando omite a data
+  completa. No `lint-pl`, um bloco que substitui o caput substitui o
+  artigo inteiro e remove os subdispositivos omitidos. Renumeração
+  implícita auxilia a instrução original e não duplica o diagnóstico.
+  `testes/pl/conferir.py <binário-formal> <cache-do-grafo> [diretório-de-saída]`
+  compara os fixtures com o grafo previamente materializado na
+  data-base de 1º de dezembro de 2025.
+- `medir_precisao.py` reconstrói o caput da Lei 14.133/2021 a partir
+  da edição original e dos blocos que expressamente a alteram. A
+  consolidada é o gabarito independente. Veto e caput grafado apenas
+  com reticências preservam o texto anterior. Subdispositivos só
+  entram na reconstrução quando o bloco substitui o artigo inteiro.
+  A comparação estrita mede em conjunto o extrator e o grafo.
+
+A varredura semanal de segunda-feira às 04h17 UTC detecta mudanças no
+acervo. A revalidação resolve certificados SMT2 idênticos uma única vez
+e conta todas as ocorrências dos achados.

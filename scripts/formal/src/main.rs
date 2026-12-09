@@ -1,31 +1,3 @@
-//! formal — varre o acervo, monta a estrutura de cada norma, resolve
-//! remissões e aponta erros lógicos.
-//!
-//! Uso: formal SAÍDA.jsonl [DIR ...]   (padrão: federal estaduais municipais)
-//!      formal lean SAÍDA-DIR NORMA.md [NORMA.md ...]
-//!
-//! Tipos de achado:
-//!   interna-inexistente              remissão interna a dispositivo que não existe
-//!   interna-deslocada                a mesma cauda existe em outra parte do artigo
-//!   interna-revogada                 remissão a dispositivo que só existe revogado
-//!   interna-vetada                   remissão a dispositivo que só existe vetado
-//!   externa-inexistente              dispositivo inexistente em norma federal do acervo
-//!                                    (edição não consolidada limita a confiança a média)
-//!   citacao-data                     número da norma citada não bate com a data
-//!   data-impossivel                  data que não existe no calendário
-//!   extenso-divergente               algarismos divergem do valor por extenso
-//!   condicao-impossivel              limites da mesma frase sem valor ou data que os satisfaça
-//!   faixas-lacuna                    valor entre faixas irmãs mutuamente exclusivas
-//!   faixas-sobreposicao              o mesmo valor cai em duas faixas irmãs
-//!   faixas-lacuna-fronteira          lacuna de menos de R$ 1,00 ou de até 1 dia
-//!   faixas-sobreposicao-fronteira    sobreposição nessa mesma fronteira
-//!   designacao-duplicada            artigo designado duas vezes (LC 95, art. 10, I)
-//!   numeracao-lacuna                artigo faltante em sequência da edição original
-//!   numero-reaproveitado            número reutilizado após revogação, veto ou decisão
-//!   remissao-anterior-seguinte      remissão sem designação expressa (LC 95, art. 11, II, g)
-//!   paragrafo-unico-com-irmaos      parágrafo único junto a parágrafo numerado
-//!   marcador-inconstitucional       anotação editorial de decisão ou referência a ADI/ADC
-//!   interna-inconstitucional        remissão interna a dispositivo com marcador integral
 
 mod anotacoes;
 #[cfg(feature = "solver")]
@@ -224,7 +196,6 @@ fn processar_norma(path: &Path, n: estrutura::Norma) -> Option<Info> {
     })
 }
 
-/// A esfera do nome do arquivo vale; a do diretório só preenche o que ainda faltar.
 fn completar_meta(m: &mut HashMap<String, String>, base: &str, path_s: &str) {
     if let Some(c) = NOME.captures(base) {
         let esfera = match &c[1] {
@@ -271,7 +242,6 @@ fn arquivos(dir: &Path, out: &mut Vec<PathBuf>) {
     }
 }
 
-/// Prefixo mais curto do alvo que não existe (onde a remissão quebra).
 fn falta(caminhos: &HashSet<String>, alvo: &str) -> Option<String> {
     let mut acc = String::new();
     for p in alvo.split('/') {
@@ -315,7 +285,6 @@ fn art_num(alvo: &str) -> (String, Option<u32>, bool) {
     (art.clone(), k.parse().ok(), k.contains('-'))
 }
 
-/// alta: estrutura lida sem buracos e erro inequívoco.
 fn confianca(i: &Info, caminhos: &HashSet<String>, alvo: &str, quebra: &str) -> &'static str {
     if !i.contigua {
         return "baixa";
@@ -329,9 +298,8 @@ fn confianca(i: &Info, caminhos: &HashSet<String>, alvo: &str, quebra: &str) -> 
     }
     let Some((pai, ult)) = quebra.rsplit_once('/') else { return "media" };
     if quebra.match_indices('/').any(|(fim, _)| i.incertos.contains(&quebra[..fim])) {
-        return "baixa"; // itens sem rótulo na fonte
+        return "baixa";
     }
-    // buraco na sequência de irmãos (tem II e IV, falta III) = parse duvidoso
     let (nivel, rotulo) = ult.split_once(':').unwrap_or((ult, ""));
     let irmaos = filhos(caminhos, pai, nivel);
     let ordem = |r: &str| -> Option<u32> {
@@ -351,8 +319,6 @@ fn confianca(i: &Info, caminhos: &HashSet<String>, alvo: &str, quebra: &str) -> 
     }
 }
 
-/// O alvo não existe onde foi apontado, mas a mesma cauda (inciso/alínea) existe
-/// sob outra parte do mesmo artigo: "inciso I do caput" quando o inciso está no § 1º.
 fn deslocamento(caminhos: &HashSet<String>, alvo: &str) -> Option<String> {
     let mut partes = alvo.split('/');
     let art = partes.next()?;
@@ -371,19 +337,15 @@ fn deslocamento(caminhos: &HashSet<String>, alvo: &str) -> Option<String> {
             let Some(rest) = c.strip_prefix(art).and_then(|r| r.strip_prefix('/')) else {
                 return false;
             };
-            // Segmento inteiro, com '/' na fronteira: "inc:1" não casa "inc:10".
             let segs: Vec<&str> = rest.split('/').filter(|p| !p.starts_with("par:")).collect();
             if segs != cauda {
                 return false;
             }
             let achado_tem_par = rest.split('/').any(|p| p.starts_with("par:"));
-            // Citado no caput e achado no parágrafo, ou o contrário, ou em outro §.
             achado_tem_par != tem_par || achado_tem_par
         })
         .collect();
     achados.sort();
-    // Citado num § e presente no caput e em outro §: o outro § é o deslocamento
-    // mais provável ("inciso I do § 1º" quando o inciso I é do § 2º).
     if achados.len() > 1 && tem_par {
         let em_par: Vec<&String> = achados
             .iter()
@@ -411,8 +373,6 @@ fn sem_acento(s: &str) -> String {
         .collect()
 }
 
-/// Nomes genéricos como Código e Estatuto são sinais suficientes para leis e
-/// decretos-leis. Um decreto também pode instituí-los, mas exigiria identificar o texto instituído.
 fn qualificador_compativel(tipo: &str, q: &str) -> bool {
     let q = q.split_whitespace().skip(1).collect::<Vec<_>>().join(" ");
     let q = sem_acento(&q);
@@ -463,7 +423,6 @@ fn chave_remissao(r: &Remissao) -> impl Eq + Hash + '_ {
     (r.linha, r.alvo.as_str(), r.escopo, externa)
 }
 
-/// Classifica uma remissão própria ou relativa, tanto na varredura quanto na exportação.
 fn remissao_interna(n: &Info, r: &Remissao) -> Interna {
     if r.escopo == Escopo::Proprio && r.qualificador.as_deref().is_some_and(|q| !qualificador_compativel(&n.tipo, q)) {
         return Interna::QualificadorIncompativel;
@@ -486,7 +445,6 @@ fn remissao_interna(n: &Info, r: &Remissao) -> Interna {
         if n.sombra.contains(&r.alvo) {
             return Interna::Sombra;
         }
-        // Redações antigas e caminhos homônimos em outros segmentos são incertos.
         let renumerado = (prefixo.ends_with("/par:unico") || r.riscada || r.redacao_anterior)
             && paragrafo_renumerado(caminhos, &r.alvo, &prefixo);
         let confianca = if anexo_em_texto_simples || (no_anexo && !aponta_corpo)
@@ -515,14 +473,12 @@ fn remissao_interna(n: &Info, r: &Remissao) -> Interna {
     Interna::Quebrada { segmento, quebra, confianca }
 }
 
-/// Série de numeração em vigor na data. None = não comparável entre anos.
 fn serie_numeracao(tipo: &str, data: &str) -> Option<u8> {
     match tipo {
         "lei" => (data >= "1946").then_some(1),
         "lei-complementar" => (data >= "1967").then_some(1),
         "emenda-constitucional" => (data >= "1992").then_some(1),
         "decreto-lei" => Some(if data < "1965-11-13" { 1 } else { 2 }),
-        // O acervo registra nº 100.000 e a nova série na mesma data.
         "decreto" => Some(if data < "1991-01-11" { 1 } else { 2 }),
         "lei-delegada" => Some(1),
         "medida-provisoria" => Some(if data < "2001-09-12" { 1 } else { 2 }),
@@ -545,8 +501,6 @@ fn datas_da_serie<'a>(tipo: &str, citada: &str, reais: &[&'a str]) -> Vec<&'a st
     reais.iter().copied().filter(|d| serie_numeracao(tipo, d) == s).collect()
 }
 
-/// Ano abreviado: compara os séculos 19xx e 20xx usando as datas do índice.
-/// Edições do mesmo ano contam como uma. Se os dois séculos casarem, há ambiguidade.
 fn indice_candidato(datas: &[&str], ano: Option<AnoCitado>) -> Option<usize> {
     if let Some(AnoCitado::Completo(a)) = ano {
         let s = format!("{a:04}");
@@ -593,7 +547,6 @@ fn rebaixar_riscada(conf: &'static str, riscada: bool) -> &'static str {
     }
 }
 
-/// Sem sufixo, só usa uma reedição se a data ou o ano deixarem um número único.
 fn reedicao_mp<'a>(candidatos: &'a [&Info], e: &Externa) -> Option<&'a [&'a Info]> {
     let data_exata = e.data.as_deref().filter(|d| candidatos.iter().any(|n| n.data == *d));
     let mut compativeis = candidatos.iter().enumerate().filter(|(_, n)| {
@@ -644,13 +597,9 @@ fn confianca_citacao(c: &Citacao, proprio_cabecalho: bool, datas: &[&str], da_se
     let mesmo = mesmo_ano(datas, data);
     let serie_unica = da_serie.len() == 1 && datas.len() == 1;
     let ambigua_sem_virgula = c.data_sem_virgula && !mesmo && !e.federal;
-    // A série de decretos anteriores a 1991 cobre reutilizações históricas
-    // (p. ex. o Código de Águas de 1934 e o Decreto nº 24.643 de 1948).
     let decreto_entre_anos = e.tipo == "decreto" && !mesmo;
     let decreto_lei_entre_anos = e.tipo == "decreto-lei" && !mesmo
         && !da_serie.iter().any(|d| d.get(5..) == data.get(5..));
-    // Com "número" escrito por extenso, a amostra encontrou tanto erros de data
-    // quanto números trocados que identificam atos sobre assuntos diferentes.
     let marcador_extenso = c.trecho.split_whitespace().any(|p| matches!(p.to_lowercase().as_str(), "número" | "numero"));
     if !proprio_cabecalho && !ambigua_sem_virgula && !c.data_sem_de && !reedicao_inferida
         && !decreto_entre_anos && !decreto_lei_entre_anos && !marcador_extenso
@@ -1059,7 +1008,6 @@ fn main() {
             return;
         }
     };
-    // Abre a saída antes da varredura: diretório pai ausente é erro, não panic no fim.
     let f = match abrir_saida(&saida) {
         Ok(f) => f,
         Err(e) => {
@@ -1079,7 +1027,6 @@ fn main() {
     eprintln!("{} normas lidas", normas.len());
 
     let mut federais_por_data = HashMap::<(&str, &str), Vec<&str>>::new();
-    // índice federal por tipo e número
     let mut federais: HashMap<&str, HashMap<&str, Vec<&Info>>> = HashMap::new();
     for n in &normas {
         if n.esfera == "federal" && !n.tipo.is_empty() && (!n.numero.is_empty() || n.tipo == "constituicao") {
@@ -1188,7 +1135,7 @@ fn main() {
                     Escopo::Externo => {
                         let Some(e) = &r.ext else { continue };
                         if n.esfera != "federal" && !e.federal {
-                            conta("ext_ambigua_local".into()); // pode ser norma estadual/municipal
+                            conta("ext_ambigua_local".into());
                             continue;
                         }
                         let Some(a) = alvo_ext(e, n, r) else {
@@ -1211,7 +1158,6 @@ fn main() {
                             conta("paragrafo_renumerado".into());
                             conf = "baixa";
                         }
-                        // Sem consolidação, a edição consultada pode anteceder a remissão.
                         if a.edicao != "consolidada" && conf == "alta" {
                             conf = "media";
                         }
@@ -1251,14 +1197,9 @@ fn main() {
                 if datas.is_empty() || datas.contains(&d) {
                     continue;
                 }
-                // a própria norma citando a si mesma: divergência é do metadado, não da lei
                 if n.esfera == "federal" && n.tipo == e.tipo && n.numero == e.numero {
                     continue;
                 }
-                // Séries: leis (1946), decretos-leis (1965), LCs (1967),
-                // decretos (1991), ECs (1992) e MPs (2001).
-                // Uma norma da série antiga com o mesmo número não impede a comparação
-                // dentro da série da data citada.
                 let mesmo = mesmo_ano(&datas, d);
                 let da_serie = datas_da_serie(&e.tipo, d, &datas);
                 if (!mesmo && da_serie.is_empty()) || (!mesmo && c.data_calendario_invalida.is_some())
@@ -1266,17 +1207,11 @@ fn main() {
                 {
                     continue;
                 }
-                // Outra norma com o mesmo número fora da série (ou sem "federal" no texto citante)
-                // pode ser a citada de fato, p. ex. lei municipal num decreto federal de doação.
-                // Cabeçalho do mesmo tipo e data pode ser a própria norma com número
-                // transcrito incorretamente no arquivo. O índice não resolve a autoria do erro.
                 let numero_no_proprio_cabecalho = c.no_inicio_da_linha && n.tipo == e.tipo
                     && (n.data == *d || n.data_cabecalho.as_deref() == Some(d));
                 let bate_cabecalho_citado = cands.iter().any(|a| a.data_cabecalho.as_deref() == Some(d));
                 let conf = confianca_citacao(c, numero_no_proprio_cabecalho || (c.no_inicio_da_linha && bate_cabecalho_citado),
                     &datas, &da_serie, cands[0].numero != e.numero);
-                // Uma data exata com número vizinho sugere erro no número.
-                // Preserva a confiança na divergência observada entre número e data.
                 let numeros = federais_por_data.get(&(e.tipo.as_str(), d)).map_or(&[][..], Vec::as_slice);
                 let proprio = (numero_no_proprio_cabecalho && n.data == d).then_some(n.numero.as_str());
                 let numero_proximo = numero_alternativo(&e.numero, proprio, numeros);
@@ -1298,8 +1233,6 @@ fn main() {
             }
             #[cfg(feature = "solver")]
             for c in &n.condicoes {
-                // Condição impossível e faixas fora da fronteira: alta.
-                // Fronteira (menos de R$ 1,00, ou até 1 dia): média. Ver `fronteira` em condicoes.
                 let conf = match c.tipo {
                     "condicao-impossivel" | "faixas-lacuna" | "faixas-sobreposicao" => "alta",
                     _ => "media",
@@ -1469,7 +1402,6 @@ mod tests {
         c.insert("art:5/par:1/inc:10".into());
         assert_eq!(deslocamento(&c, "art:5/inc:1"), None);
         assert_eq!(deslocamento(&c, "art:5/inc:10").as_deref(), Some("art:5/par:1/inc:10"));
-        // ECA art. 190-A: inciso I no caput e no § 2º, citado como do § 1º → § 2º
         c.clear();
         c.insert("art:190-A/inc:1".into());
         c.insert("art:190-A/par:2/inc:1".into());
@@ -1490,7 +1422,6 @@ mod tests {
         assert!(qualificador_compativel("decreto", "deste decreto"));
         assert!(qualificador_compativel("decreto-lei", "deste decreto-lei"));
         assert!(qualificador_compativel("decreto-lei", "deste código"));
-        // federal/br-federal-medida-provisoria-2001-07-26-2161-34.md, alteração da Lei nº 9.491.
         assert!(!qualificador_compativel("medida-provisoria", "desta lei"));
         assert!(qualificador_compativel("medida-provisoria", "desta medida provisória"));
     }
@@ -1506,12 +1437,10 @@ mod tests {
         assert_eq!(indice_candidato(&["1990-01-01", "2020-01-01"], None), None);
         assert_eq!(indice_candidato(&["2020-01-01", "2020-06-01"], None), Some(0));
         assert_eq!(indice_candidato(&["1990-01-01", "1993-04-01"], Some(AnoCitado::Completo(1993))), Some(1));
-        // federal/br-federal-emenda-constitucional-2003-12-19-41.md, citada como EC nº 41/03.
         let curto = Some(AnoCitado::Abreviado(3));
         assert_eq!(indice_candidato(&["1988-10-05", "2003-12-19"], curto), Some(1));
         assert_eq!(indice_candidato(&["1903-12-19", "2003-12-19"], curto), None);
         assert_eq!(indice_candidato(&["1988-10-05"], curto), None);
-        // /25 não equivale à ausência de ano nem adota um século por padrão.
         let curto = Some(AnoCitado::Abreviado(25));
         assert_eq!(indice_candidato(&["1925-12-31", "2025-01-01"], curto), None);
         assert_eq!(indice_candidato(&["2024-12-31"], curto), None);
@@ -1520,24 +1449,19 @@ mod tests {
 
     #[test]
     fn lote2_series_e_confianca_das_citacoes() {
-        // federal/br-federal-decreto-1946-04-15-20985.md, Decreto-lei nº 466.
         let n = norma_do_acervo("federal/br-federal-decreto-1946-04-15-20985.md");
         let c = n.cits.iter().find(|c| c.ext.numero == "466").unwrap();
         let datas = ["1938-06-04", "1969-02-13"];
         let da_serie = datas_da_serie(&c.ext.tipo, c.ext.data.as_deref().unwrap(), &datas);
         assert_eq!(da_serie, ["1969-02-13"]);
         assert_eq!(confianca_citacao(c, false, &datas, &da_serie, false), "media");
-        // federal/br-federal-decreto-1991-01-18-12.md, série posterior a 1990.
         assert_eq!(datas_da_serie("decreto", "1991-01-18", &["1852-03-06", "1992-01-18"]), ["1992-01-18"]);
-        // federal/br-federal-decreto-1982-11-23-87862.md, lei estadual citada em decreto federal.
         let n = norma_do_acervo("federal/br-federal-decreto-1982-11-23-87862.md");
         let c = n.cits.iter().find(|c| c.ext.numero == "174").unwrap();
         assert_eq!(confianca_citacao(c, false, &["1947-12-16"], &["1947-12-16"], false), "media");
-        // federal/br-federal-decreto-1983-12-07-89133.md, Decreto nº 60.897 (confirmado no golden set).
         let n = norma_do_acervo("federal/br-federal-decreto-1983-12-07-89133.md");
         let c = n.cits.iter().find(|c| c.ext.numero == "60897" && c.ext.data.as_deref() == Some("1967-07-11")).unwrap();
         assert_eq!(confianca_citacao(c, false, &["1967-06-23"], &["1967-06-23"], false), "alta");
-        // federal/br-federal-decreto-1984-06-14-89799.md, Código de Águas de 1934.
         let n = norma_do_acervo("federal/br-federal-decreto-1984-06-14-89799.md");
         let c = n.cits.iter().find(|c| c.ext.numero == "24643").unwrap();
         assert_eq!(confianca_citacao(c, false, &["1948-03-09"], &["1948-03-09"], false), "media");
@@ -1576,7 +1500,6 @@ mod tests {
 
     #[test]
     fn lote2_reedicao_de_mp_exige_candidato_unico() {
-        // federal/br-federal-medida-provisoria-2001-01-25-2053-35.md e reedições de 2000.
         let jan = norma_do_acervo("federal/br-federal-medida-provisoria-2001-01-25-2053-35.md");
         let dez = norma_do_acervo("federal/br-federal-medida-provisoria-2000-12-27-2053-34.md");
         let nov = norma_do_acervo("federal/br-federal-medida-provisoria-2000-11-30-2053-33.md");
@@ -1591,13 +1514,11 @@ mod tests {
 
     #[test]
     fn lote2_remissao_usa_segmento_e_considera_renumeracao() {
-        // federal/br-federal-decreto-1991-01-18-12.md, art. 2º do decreto e art. 2º do Anexo I.
         let n = norma_do_acervo("federal/br-federal-decreto-1991-01-18-12.md");
         assert_eq!(n.segmentos[n.segmento_de(15)].rotulo, Some(RotuloSegmento::Corpo));
         assert_eq!(falta(&n.segmentos[n.segmento_de(15)].caminhos, "art:2/inc:1").as_deref(), Some("art:2/inc:1"));
         assert_eq!(n.segmentos[n.segmento_de(43)].rotulo, Some(RotuloSegmento::Anexo));
         assert!(falta(&n.segmentos[n.segmento_de(43)].caminhos, "art:2/inc:1").is_none());
-        // federal/br-federal-medida-provisoria-2000-06-29-2052.md, remissão histórica ao art. 16.
         let n = norma_do_acervo("federal/br-federal-medida-provisoria-2000-06-29-2052.md");
         let c = &n.segmentos[n.segmento_de(113)].caminhos;
         assert!(paragrafo_renumerado(c, "art:16/par:unico", "art:16/par:unico"));

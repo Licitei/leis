@@ -1,10 +1,4 @@
 #!/usr/bin/env python3
-"""Confere os fixtures ponta a ponta de lint-pl.
-
-Uso: conferir.py <binário-formal> <cache-do-grafo> [diretório-de-saída]
-O grafo precisa ter sido materializado previamente; os JSONL esperados foram
-produzidos na data-base 2025-12-01.
-"""
 import subprocess
 import sys
 from pathlib import Path

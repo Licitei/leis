@@ -13,7 +13,6 @@ inductive Parte where
   | item (rotulo : String)
   deriving DecidableEq
 
-/-- O número do segmento distingue inclusive dois anexos e reinícios sem cabeçalho. -/
 structure DispositivoId where
   segmento : Nat
   artigo : String
@@ -51,15 +50,12 @@ structure Norma where
   id : String
   arquivo : String
   segmentos : Array Segmento
-  /-- Blocos pequenos limitam o percurso de cada prova nas remissões da norma. -/
   remissoes : List (List Remissao)
 
 def Norma.remissao? (n : Norma) (p : PosicaoRemissao) : Option Remissao := do
   let bloco ← n.remissoes[p.bloco]?
   bloco[p.item]?
 
-/-- Cada linha do modelo pertence ao segmento e ao artigo em que está armazenada.
-    A consulta percorre todos os grupos com a chave pedida, inclusive se repetida. -/
 def temEstado (n : Norma) (id : DispositivoId) (aceita : Estado → Bool) : Bool :=
   match n.segmentos[id.segmento]? with
   | none => false

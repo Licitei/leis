@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+      - uses: actions/checkout@ea165f8d65b6e75b540449e92b4886f43607fa02
       - name: Instalar Elan 4.2.4
         run: |
           elan_archive="$RUNNER_TEMP/elan.tar.gz"
@@ -45,7 +45,7 @@ jobs:
       - name: Verificar as provas do piloto e auditar os axiomas
         working-directory: ${{ runner.temp }}/certificados-lean
         run: lake build
-      - uses: actions/upload-artifact@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/upload-artifact@11d5960a326750d5838078e36cf38b85af677262
         with:
           name: certificados-lean
           path: ${{ runner.temp }}/certificados-lean

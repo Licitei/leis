@@ -1,11 +1,3 @@
-//! Extrai remissões explícitas e de alta precisão:
-//!
-//! - internas absolutas: "... do art. 6º desta Lei" (deste Decreto, deste Código...)
-//! - internas relativas: "inciso II do caput deste artigo", "§ 2º deste artigo"
-//! - externas: "... do art. 75 da Lei nº 14.133, de 1º de abril de 2021"
-//! - citações de norma com data: "Lei nº 8.666, de 21 de junho de 1993"
-//!
-//! Linhas de texto citado (blocos de alteração de outra norma) são ignoradas.
 
 use crate::estrutura::{chave, romano, sem_milhar, Norma, ORD};
 pub use crate::nucleo::data_valida;
@@ -109,12 +101,10 @@ static RE_REDACAO_POSTERIOR: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(r"(?i)\(\s*(?:reda[çc][ãa]o dada|inclu[íi]d[oa]|acrescentad[oa]|inserid[oa])\s+pel[oa]\b").unwrap()
 });
 
-/// Data por extenso que não existe no calendário ("29 de fevereiro de 1963").
 #[derive(Debug)]
 pub struct DataImpossivel {
     pub linha: usize,
     pub trecho: String,
-    /// Confiança do achado; hoje sempre "alta" (número de ato antes da data é descartado).
     pub confianca: &'static str,
 }
 
@@ -144,7 +134,6 @@ impl Escopo {
 
 #[derive(Clone, Debug, Default)]
 pub struct Externa {
-    /// texto diz "Lei Federal nº ..." (necessário para resolver a partir de norma não federal)
     pub federal: bool,
     pub tipo: String,
     pub numero: String,
@@ -166,14 +155,10 @@ pub struct Remissao {
     pub alvo: String,
     pub escopo: Escopo,
     pub ext: Option<Externa>,
-    /// texto do qualificador próprio ("desta Lei", "deste Decreto")
     pub qualificador: Option<String>,
-    /// linha inteira riscada na fonte
     pub riscada: bool,
-    /// redação superada identificada pela nota editorial
     pub redacao_anterior: bool,
     pub redacao_posterior: bool,
-    /// Listas de subdispositivos e ordem invertida exigem mais contexto estrutural.
     pub composta: bool,
 }
 
@@ -182,8 +167,6 @@ pub struct Citacao {
     pub linha: usize,
     pub trecho: String,
     pub ext: Externa,
-    /// Dia entre 1 e 31 incompatível com o mês. Útil para comparar com a data
-    /// do ato identificado, sem usar a data inexistente para resolver a remissão.
     pub data_calendario_invalida: Option<String>,
     pub no_cabecalho: bool,
     pub no_inicio_da_linha: bool,
@@ -236,7 +219,6 @@ fn numero_truncado(c: &Captures, linha: &str) -> bool {
     c.name("xn").is_some_and(|m| RE_NUMERO_TRUNCADO.is_match(&linha[m.end()..]))
 }
 
-/// Anos abreviados preservam os dois dígitos para resolução pelo índice.
 fn ano_citado(a: &str) -> Option<AnoCitado> {
     let v: u32 = a.parse().ok()?;
     match a.len() {
@@ -246,7 +228,6 @@ fn ano_citado(a: &str) -> Option<AnoCitado> {
     }
 }
 
-/// O número imediatamente antes da data é de ato ("nº 45", "2.186-35"), não dia do mês.
 fn prefixo_de_numero(s: &str, start: usize) -> bool {
     let pre = s[..start].trim_end();
     if pre.is_empty() {
@@ -325,7 +306,6 @@ fn alvo(c: &Captures, linha: &str, permite_implicito: bool) -> Option<(Escopo, O
     })
 }
 
-// No RIPI, a norma antecede o dispositivo dentro da mesma referência.
 fn norma_antes_do_artigo(prefixo: &str) -> Option<Externa> {
     let (_, prefixo) = prefixo.rsplit_once('(')?;
     let c = RE_CIT.captures(prefixo)?;
@@ -334,7 +314,6 @@ fn norma_antes_do_artigo(prefixo: &str) -> Option<Externa> {
         .then(|| externa(&c))
 }
 
-/// Monta um sufixo "/par:../inc:../ali:.." por item explicitamente citado.
 fn sub_caminhos(c: &Captures) -> Option<Vec<String>> {
     let g = |k: &str| c.name(k).map(|m| m.as_str());
     let pars = if let Some(ps) = g("pars").or_else(|| g("par")) {
@@ -354,7 +333,7 @@ fn sub_caminhos(c: &Captures) -> Option<Vec<String>> {
         vec![String::new()]
     };
     if pars.len() > 1 && incs.len() > 1 {
-        return None; // a relação entre as duas listas é ambígua
+        return None;
     }
     let ali = g("ali").map(|a| format!("/ali:{}", a.to_lowercase())).unwrap_or_default();
     let mut caminhos = Vec::new();
@@ -367,7 +346,6 @@ fn sub_caminhos(c: &Captures) -> Option<Vec<String>> {
 }
 
 pub fn extrair(n: &Norma) -> (Vec<Remissao>, Vec<Citacao>, Vec<DataImpossivel>) {
-    // dispositivo corrente por linha
     let mut por_linha: Vec<Option<&str>> = vec![None; n.corpo.len() + 2];
     let mut disp: Vec<_> = n.dispositivos.iter().collect();
     disp.sort_by_key(|d| d.linha);
@@ -383,7 +361,6 @@ pub fn extrair(n: &Norma) -> (Vec<Remissao>, Vec<Citacao>, Vec<DataImpossivel>) 
     let (mut rems, mut cits, mut datas) = (Vec::new(), Vec::new(), Vec::new());
     for (i0, s) in n.corpo.iter().enumerate() {
         let i = i0 + 1;
-        // datas: em todo o texto, inclusive blocos citados (é texto oficial desta norma)
         for c in RE_DATA.captures_iter(s) {
             let (Ok(d), Some(m), Ok(a)) = (c[1].parse::<u32>(), mes(&c[2]), c[3].parse::<u32>()) else { continue };
             if !(ANO_MIN as u32..ANO_MAX as u32).contains(&a) || data_valida(a, m, d) {
@@ -393,8 +370,6 @@ pub fn extrair(n: &Norma) -> (Vec<Remissao>, Vec<Citacao>, Vec<DataImpossivel>) 
             if prefixo_de_numero(s, start) {
                 continue;
             }
-            // Dia fora do calendário (0, 32, 44, 97...) é erro de publicação real com
-            // frequência; o número de ato antes da data já foi descartado acima.
             let confianca = "alta";
             datas.push(DataImpossivel { linha: i, trecho: c[0].to_string(), confianca });
         }
@@ -498,10 +473,8 @@ pub fn extrair(n: &Norma) -> (Vec<Remissao>, Vec<Citacao>, Vec<DataImpossivel>) 
 
         for c in RE_CIT.captures_iter(s) {
             let prefixo = s[..c.get(0).unwrap().start()].trim_end();
-            // "Portaria MP nº" e "Portaria GM/MP nº": MP é a sigla do órgão.
             let mp_orgao = c["xt"].eq_ignore_ascii_case("MP") && (prefixo.ends_with('/')
                 || prefixo.split_whitespace().next_back().is_some_and(|p| p.eq_ignore_ascii_case("portaria")));
-            // "Decreto-Lei" partido, número truncado ou sigla de órgão.
             if prefixo.ends_with(['-', '–', '—'])
                 || mp_orgao
                 || numero_truncado(&c, s)
@@ -569,8 +542,6 @@ mod tests {
 
     #[test]
     fn lote2_numero_inteiro_e_sufixo_literal() {
-        // federal/br-federal-decreto-1976-03-29-77345.md e federal/br-federal-decreto-1967-11-13-61662.md.
-        // federal/br-federal-lei-1950-03-15-1069.md, Decreto nº 19.533-A.
         let n = parse(concat!(
             "artigo 47 da Lei nº 5. 540, de 28 de novembro de 1968\n",
             "artigo 16 da Lei nº 5,189\n",
@@ -584,16 +555,12 @@ mod tests {
 
     #[test]
     fn lote2_grafia_de_mes_e_qualificadores() {
-        // federal/br-federal-decreto-1946-12-31-22403.md, Decreto-lei nº 9.605.
         let (_, cits, _) = extrair(&parse("Decreto-lei nº 9.605, de 19 de Agôsto de 1946"));
         assert_eq!(cits[0].ext.data.as_deref(), Some("1946-08-19"));
         assert_eq!(mes("Fevereiro"), Some(2));
-        // estaduais/MG/br-mg-lei-delegada-2003-01-29-102.md, art. 10.
-        // estaduais/SP/br-sp-norma-201461.md, art. 1º.
         let (rems, _, _) = extrair(&parse("artigo 3º desta Lei Delegada\nartigo 1º deste Decreto Legislativo"));
         assert_eq!(rems[0].qualificador.as_deref(), Some("desta lei delegada"));
         assert_eq!(rems[1].qualificador.as_deref(), Some("deste decreto legislativo"));
-        // federal/br-federal-decreto-2023-01-19-11382.md, Portaria MP nº 530.
         let (_, cits, _) = extrair(&parse(concat!(
             "III – na Portaria MP nº 530, de 12 de dezembro de 2002\n",
             "MP nº 2.053, de 25 de janeiro de 2001\n",
@@ -604,7 +571,6 @@ mod tests {
 
     #[test]
     fn lote2_redacao_original_e_historica() {
-        // estaduais/BA/br-ba-norma-112482.md, redação original do art. 74.
         let n = parse(include_str!("../../../estaduais/BA/br-ba-norma-112482.md"));
         let (rems, _, _) = extrair(&n);
         assert!(rems.iter().any(|r| r.alvo == "art:67/par:1" && r.redacao_anterior && !r.riscada));
@@ -652,7 +618,6 @@ mod tests {
         assert!(d[0].trecho.contains("31 de junho"));
         assert_eq!(d[0].confianca, "alta");
 
-        // dia fora do calendário em publicação real (DL 3.700/1941: "44 de dezembro de 1937")
         let n = parse("Art. 1º Em 32 de janeiro de 2020, revogado o Decreto-lei nº 65, de 44 de dezembro de 1937.\n");
         let (_, _, d) = extrair(&n);
         assert_eq!(d.len(), 2, "{d:?}");
@@ -675,15 +640,10 @@ mod tests {
     #[test]
     fn extrai_variantes_de_citacao_do_acervo() {
         let n = parse(concat!(
-            // municipais/5201405/br-municipal-5201405-norma-112034.md
             "às normas introduzidas pela Emenda Constitucional nº 41/03 e dá outras providências.\n",
-            // municipais/5201405/br-municipal-5201405-norma-112354.md
             "de acordo com o que estabelece a Constituição Federal e a Lei n.° 4.320/64, como captador\n",
-            // estaduais/TO/br-to-norma-1552.md
             "LEI Nº 5.043 DE 12 DE JUNHO DE 2026 Publicado no Diário Oficial nº 7.078, de 12/06/2026.\n",
-            // municipais/5218805/br-municipal-5218805-norma-114145.md
             "Lei nº 7.790............................15/12/2025\n",
-            // estaduais/SP/br-sp-norma-9824.md
             "## (Projeto da lei n. 764/95, do deputado Fernando Cunha - PSDB)\n",
         ));
         let (_, c, _) = extrair(&n);
@@ -701,13 +661,9 @@ mod tests {
     #[test]
     fn extrai_um_alvo_por_item_e_constituicao_federal() {
         let n = parse(concat!(
-            // federal/br-federal-decreto-1986-09-03-93216.md
             "Art. 5º\nI - ao Ministro de Estado competente, aqueles a que se referem os incisos I e II deste artigo;\n",
-            // federal/br-federal-decreto-lei-1941-10-03-3689.md
             "§§ 1º e 2º do art. 222 deste Código\n",
-            // federal/br-federal-medida-provisoria-2001-03-23-2141.md
             "salvo na hipótese prevista no § 3, inciso II, do art. 29 desta Lei.\n",
-            // estaduais/SP/br-sp-norma-194540.md
             "art. 5º da Constituição Federal\n",
         ));
         let (r, _, _) = extrair(&n);

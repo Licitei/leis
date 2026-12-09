@@ -3,7 +3,6 @@ import Lean.Util.CollectAxioms
 
 open Lean Elab Command
 
-/-- Audita também teoremas privados do módulo e segue as dependências transitivas. -/
 elab "#auditar_axiomas" : command => do
   let env ← getEnv
   let teoremas := env.checked.get.constants.foldStage2 (fun nomes nome info =>

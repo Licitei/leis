@@ -1,5 +1,3 @@
-//! Valor em algarismos × valor por extenso: "R$ 13.000,00 (treze milhões de reais)".
-//! Também percentuais: "10% (dez por cento)".
 
 use crate::estrutura::Norma;
 use regex::Regex;
@@ -76,13 +74,9 @@ fn tem_escala(toks: &[&str]) -> bool {
     toks.iter().any(|w| escala_de(w).is_some())
 }
 
-/// Número por extenso -> inteiro. None se houver palavra desconhecida.
-/// Dentro de um grupo (até 999) as palavras vêm em ordem decrescente:
-/// "cento e vinte e cinco". "quarenta e sessenta" é lista de dois números -> None.
-/// "doze e cinco" também: 10..=19 já fecham o grupo. "zero" só vale sozinho.
 fn numero(tokens: &[&str]) -> Option<i64> {
     let (mut total, mut atual, mut viu) = (0i64, 0i64, false);
-    let mut ultima = i64::MAX; // valor da última palavra do grupo
+    let mut ultima = i64::MAX;
     let mut ultima_escala = i64::MAX;
     let mut viu_zero = false;
     let mut tokens = tokens.iter().copied().peekable();
@@ -91,7 +85,6 @@ fn numero(tokens: &[&str]) -> Option<i64> {
             continue;
         }
         if let Some(mut escala) = escala_de(t) {
-            // "mil milhões" é uma escala composta, também com coeficiente explícito.
             if t == "mil" && matches!(tokens.peek().copied(), Some("milhões" | "milhoes")) {
                 tokens.next();
                 escala = 1_000_000_000;
@@ -102,7 +95,7 @@ fn numero(tokens: &[&str]) -> Option<i64> {
                 return None;
             }
             if escala >= ultima_escala {
-                return None; // "mil ... mil": escalas também decrescem
+                return None;
             }
             let parcela = atual.max(1).checked_mul(escala)?;
             total = total.checked_add(parcela)?;
@@ -119,9 +112,8 @@ fn numero(tokens: &[&str]) -> Option<i64> {
             }
             viu_zero = true;
         } else if viu_zero || (10..20).contains(&ultima) {
-            return None; // nada depois de "zero" nem de 10..=19 na mesma classe
+            return None;
         }
-        // dezena depois de unidade, centena depois de dezena etc.: não é um número só
         let ordem = |x: i64| if x >= 100 { 3 } else if x >= 10 { 2 } else { 1 };
         if ultima != i64::MAX && ordem(v) >= ordem(ultima) {
             return None;
@@ -202,7 +194,6 @@ fn fracao_extenso(t: &[&str]) -> Option<(i64, u32)> {
     Some((numero(n)?, escala + escala_extra))
 }
 
-/// Valor preferido e leitura alternativa quando o texto omite a unidade dos reais.
 fn reais_extenso(s: &str) -> Option<(Decimal, Option<Decimal>, bool)> {
     let t = tokens(s);
     let t: Vec<&str> = t.iter().map(String::as_str).collect();
@@ -226,9 +217,6 @@ fn reais_extenso(s: &str) -> Option<(Decimal, Option<Decimal>, bool)> {
             }
         }
         (_, Some(pc)) if matches!(&t[pc + 1..], [] | ["de", "real"]) => {
-            // "setecentos e vinte mil e um centavo": reais sem a palavra "reais".
-            // Só separa se o lado dos reais tem escala (mil/milhão/bilhão/trilhão).
-            // "cento e cinquenta centavos" é 150 centavos, não 100 reais e 50.
             let antes = &t[..pc];
             let corte = (0..antes.len()).rev().filter(|&k| antes[k] == "e").find_map(|k| {
                 let esquerda = &antes[..k];
@@ -252,7 +240,6 @@ fn aparar_pontuacao<'a, 's>(t: &'a [&'s str]) -> &'a [&'s str] {
     &t[..fim]
 }
 
-/// Parte depois de "vírgula": "cinco" (5, 1), "zero cinco" (5, 2).
 fn casas_decimais(dec: &[&str]) -> Option<(i64, u32)> {
     let mut i = 0;
     let mut zeros = 0;
@@ -314,8 +301,6 @@ fn pct_extenso(s: &str, unidade_fora: bool) -> Option<Decimal> {
     Decimal::novo(inteiro, fracao, escala)
 }
 
-// Um parêntese só é candidato a extenso malformado se contiver exclusivamente
-// vocabulário numérico e a unidade esperada. Notas e enumerações ficam de fora.
 fn extenso_numerico(s: &str, unidades: &[&str]) -> bool {
     let t = tokens(s);
     t.iter().enumerate().any(|(i, w)| {
@@ -327,8 +312,6 @@ fn extenso_numerico(s: &str, unidades: &[&str]) -> bool {
         })
 }
 
-// Se um segundo "mil" precede a unidade e sua remoção reproduz os
-// algarismos, a captura pode carregar a repetição tipográfica da fonte.
 fn mil_repetido(s: &str, algarismos: Decimal) -> bool {
     let mut t = tokens(s);
     let Some(i) = t.iter().rposition(|w| w == "mil") else { return false };
@@ -348,7 +331,7 @@ pub struct Divergencia {
     pub algarismos: Decimal,
     pub extenso: Option<Decimal>,
     pub motivo: Option<&'static str>,
-    pub tipo: &'static str, // reais | percentual
+    pub tipo: &'static str,
     pub redacao_historica: bool,
 }
 
@@ -360,15 +343,12 @@ pub fn analisar(n: &Norma) -> Vec<Divergencia> {
         if !s.contains('(') {
             continue;
         }
-        // Uma divergência textual pode ser confirmada mesmo em redação superada.
         let redacao_historica = n.linhas_riscadas.contains(&linha) || inativos.contains(&linha);
         for c in RE_REAIS.captures_iter(s) {
             let m = c.get(0).unwrap();
-            // Em "CR$", o match de R$ começa depois de outra letra. "NCr$" não casa.
             if m.start() > 0 && s[..m.start()].chars().next_back().is_some_and(|ch| ch.is_alphabetic()) {
                 continue;
             }
-            // "R$ 2.807.000.00": ponto usado como vírgula decimal
             let bruto = c[1].trim_end_matches('.');
             let (bruto, cent_ponto) = match (c.get(2), bruto.rsplit_once('.')) {
                 (None, Some((a, b))) if b.len() == 2 => (a, Some(b)),
@@ -393,7 +373,6 @@ pub fn analisar(n: &Norma) -> Vec<Divergencia> {
         for c in RE_PCT.captures_iter(s) {
             let prefixo = &s[..c.get(0).unwrap().start()];
             let antes = prefixo.chars().last();
-            // "0,032%", "2 5 %" ou "1/2%": o match começou no meio de um número
             let antes_sem_espaco = prefixo.trim_end();
             let denominador = antes_sem_espaco.strip_suffix('/').is_some_and(|s| {
                 s.trim_end().chars().next_back().is_some_and(|ch| ch.is_ascii_digit())
@@ -421,12 +400,10 @@ pub fn analisar(n: &Norma) -> Vec<Divergencia> {
             let ext_interno = pct_extenso(&c[3], false);
             let extenso = ext_interno.or_else(|| c.name("unidade").and_then(|_| pct_extenso(&c[3], true)));
             if let Some(ext) = extenso {
-                // "188, 37%" pode ser um decimal ou o fim de uma remissão seguido de 37%.
                 let bate_decimal_espacado = c.get(2).is_none() && prefixo.trim_end().ends_with(',')
                     && RE_VIRGULA_ESPACADA.captures(prefixo)
                         .and_then(|p| Decimal::ler(p[1].parse().ok()?, &c[1])) == Some(ext);
                 if ext != num && !bate_decimal_espacado {
-                    // A parte já capturada da fração preserva a chave dos achados revisados.
                     let trecho = if ext_interno.is_some() {
                         &s[c.get(0).unwrap().start()..c.get(3).unwrap().end() + 1]
                     } else {
@@ -509,23 +486,17 @@ mod tests {
 
     #[test]
     fn grafias_do_acervo() {
-        // estaduais/MG/br-mg-decreto-1995-10-25-37457.md
         let d = analisar(&parse("R$ 425.738,00 (hum milhão cento e dez mil reais)"));
         assert_eq!(d[0].extenso.unwrap().em_centesimos(), Some(111_000_000));
-        // federal/br-federal-decreto-1958-03-26-43427.md
         let d = analisar(&parse("12,5 % (dois e meio por cento)"));
         assert_eq!(d[0].extenso.unwrap().em_centesimos(), Some(250));
-        // federal/br-federal-decreto-lei-1946-01-04-8554.md
         assert!(analisar(&parse("quando têm 1 1/2% ( um e meio por cento) sôbre os bens arrecadados")).is_empty());
-        // federal/br-federal-decreto-1950-07-24-28412.md, art. 1º, alíneas c e d.
         assert!(analisar(&parse("c) para 6 1/2 % (seis e meio por cento)")).is_empty());
         let d = analisar(&parse("d) para 6 1/2 % (seis por cento)"));
         assert_eq!((d[0].trecho.as_str(), d[0].algarismos.em_centesimos()), ("2 % (seis por cento)", Some(650)));
         assert_eq!(pct_extenso("dois vírgula cinco e meio por cento"), None);
-        // federal/br-federal-decreto-1963-02-19-51726.md
         assert_eq!(pct_extenso("doze porcento"), Some(1200));
         assert_eq!(pct_extenso("dois e meios por cento"), Some(250));
-        // estaduais/PE/br-pe-norma-62450.md
         assert_eq!(pct_extenso("cento e dez por cento vírgula zero seis"), Some(11_006));
     }
 
@@ -618,7 +589,6 @@ mod tests {
 
     #[test]
     fn sinaliza_extenso_riscado_confirmado_no_acervo() {
-        // estaduais/GO/br-go-norma-108381.md
         let linha = "II – FC Variável 2: frequência mensal maior ou igual a 85% (oitenta e seis por cento) e menor que 90% (noventa por cento); e";
         assert!(!analisar(&parse(linha))[0].redacao_historica);
         assert!(analisar(&parse(&format!("~~{linha}~~")))[0].redacao_historica);

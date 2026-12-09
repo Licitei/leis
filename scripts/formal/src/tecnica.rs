@@ -1,39 +1,3 @@
-//! Achados mecânicos da técnica legislativa da LC 95/1998, com a redação
-//! da LC 107/2001. Cada achado cita o dispositivo no campo `fundamento`.
-//!
-//! Lacunas e duplicatas têm confiança média por ambiguidade editorial.
-//! Parágrafos incompatíveis têm confiança baixa.
-//!
-//! - `designacao-duplicada` — o mesmo artigo vigente duas vezes, sem nota
-//!   de redação (LC 95/1998, art. 10, I). Parágrafo, inciso e alínea ficam
-//!   de fora: a lista recomeça sob cada rubrica e o parser não separa isso.
-//! - `numeracao-lacuna` — um só artigo faltante na edição original, fora
-//!   de veto, revogação e sufixo `-A` (art. 10, I; o sufixo é o art. 12,
-//!   III, b, e o número vetado ou revogado continua ocupado pelo art. 12,
-//!   III, c). Inciso e alínea não entram: a letra k é omitida de propósito,
-//!   e lista que começa no II não é buraco. Inversão de ordem também não:
-//!   na varredura, "art. 3 antes do art. 2" é o fecho da lei depois de
-//!   artigos citados no bloco de alteração.
-//! - `numero-reaproveitado` — o texto vigente do número é só o marcador
-//!   "revogado", "vetado", "declarado inconstitucional" ou "execução
-//!   suspensa", e o número volta com comando novo sem nota de inclusão ou
-//!   de nova redação (art. 12, III, c). Redação anterior arquivada na
-//!   compilação não conta. Confiança baixa: na amostra, metade era lista
-//!   recomeçada ou "redação antrior" com erro de grafia.
-//! - `remissao-anterior-seguinte` — "artigo anterior", "parágrafo seguinte"
-//!   e equivalentes, só em norma posterior à LC 107/2001 (art. 11, II, g).
-//!   Confiança baixa: é vício de estilo, não erro de remissão.
-//! - `paragrafo-unico-com-irmaos` — "parágrafo único" e § numerado vivos
-//!   no mesmo artigo (art. 10, III).
-//! - `marcador-inconstitucional` — anotação informativa de declaração de
-//!   inconstitucionalidade, execução suspensa pelo Senado ou nota de
-//!   ADI/ADC (art. 12, III, c). Não é erro. Remissão interna a dispositivo
-//!   com marcador integral sai como `interna-inconstitucional`.
-//!
-//! Fora deste módulo, por não serem checáveis com precisão: ordinal contra
-//! cardinal (art. 10, I e III), articulação de itens em algarismos,
-//! agrupamento em capítulos e títulos (art. 10, V a VIII) e as regras de
-//! clareza e de ordem lógica que não são estruturais (art. 11, I e III).
 
 use crate::estrutura::Norma;
 use regex::Regex;
@@ -126,7 +90,6 @@ pub fn analisar(n: &Norma, edicao: &str, data: &str) -> (Vec<Achado>, HashSet<us
         numeracao(n, &mut out);
         paragrafo_unico(n, &mut out);
     }
-    // LC 107/2001 é de 26/4/2001; a alínea g não vale para norma anterior.
     if data > "2001-04-26" {
         remissao_vaga(n, &mut out);
     }
@@ -161,7 +124,6 @@ fn tem_nota(s: &str) -> bool {
     RE_NOTA.is_match(&fold(s))
 }
 
-/// Nota de alteração na própria linha ou nas linhas seguintes, até o próximo dispositivo.
 fn nota_no_bloco(n: &Norma, linha_ini: usize, linha_fim: usize) -> bool {
     let fim = linha_fim.max(linha_ini).min(n.corpo.len() + 1);
     (linha_ini..fim).any(|i| tem_nota(linha(n, i)))
@@ -185,8 +147,6 @@ fn no_anexo(n: &Norma, linha: usize) -> bool {
     n.linha_anexo.is_some_and(|a| linha >= a)
 }
 
-/// Rótulo seguido só do parêntese de status, sem comando normativo antes.
-/// "Art. 2º inciso II da Lei nº ..." é comentário, não dispositivo desta norma.
 fn parece_remissao_solta(s: &str) -> bool {
     let depois = RE_ROTULO.replace_all(s, "");
     let f = fold(depois.trim());
@@ -283,7 +243,6 @@ fn primeiro_numero(s: &str) -> Option<u32> {
     digits.parse().ok()
 }
 
-/// "Art.. 3º" ou "2º Ficam" — o número está no texto, o rótulo é que quebrou.
 fn rotulo_quebrado(s: &str, n: u32) -> bool {
     let t = s.trim();
     static PREFIXO_NOTA: LazyLock<Regex> =
@@ -371,7 +330,6 @@ fn duplicidade(n: &Norma, out: &mut Vec<Achado>) {
             })
             .collect();
 
-        // "(Revogado)" vigente na lei entra; o mesmo marcador riscado é arquivo.
         let marcador = marcadores.iter().find(|m| !m.riscada && !m.nota).copied();
         let vivo = marcador.and_then(|m| {
             vivos
@@ -398,8 +356,6 @@ fn duplicidade(n: &Norma, out: &mut Vec<Achado>) {
             continue;
         }
 
-        // Só o artigo. Rubrica que recomeça e compilação com as duas notas
-        // de redação (riscado perdido) não são duplicata vigente.
         if nivel != "art" {
             continue;
         }
@@ -414,8 +370,6 @@ fn duplicidade(n: &Norma, out: &mut Vec<Achado>) {
         if notas != 0 {
             continue;
         }
-        // "passa a vigorar com a seguinte redação" e, em seguida, o artigo
-        // da norma alterada com o mesmo número do fecho desta lei.
         let inicio = a.linha.saturating_sub(12);
         if (inicio..b.linha).any(|i| {
             let f = fold(linha(n, i));
@@ -512,8 +466,6 @@ fn numeracao(n: &Norma, out: &mut Vec<Achado>) {
 static RE_ART_EMBUTIDO: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"(?i)[.!;]\s*art(?:igo|\.)\s*\d").unwrap());
 
-/// Cláusula, capítulo ou artigo grudado na mesma linha: o § e o parágrafo
-/// único não são do mesmo artigo.
 fn divisor_entre(n: &Norma, a: usize, b: usize) -> bool {
     let (lo, hi) = if a < b { (a, b) } else { (b, a) };
     (lo..=hi).any(|i| {
@@ -769,7 +721,6 @@ mod tests {
 
     #[test]
     fn designacao_duplicada_no_decreto_50293() {
-        // federal/br-federal-decreto-1961-02-23-50293.md:57 e :59 — dois Art. 5º vigentes.
         let t = "\
 Art. 5º As entidades culturais privadas do País, que o requeiram, poderão ser admitidas como instituições complementares do Conselho.
 
@@ -789,7 +740,6 @@ Art. 6º As Comissões são constituídas de cinco membros.
 
     #[test]
     fn regulamento_aprovado_reabre_segmento() {
-        // federal/br-federal-decreto-1961-01-28-50223.md:11 e :27 — o regulamento recomeça no art. 1º.
         let t = "\
 Art. 1º Fica aprovado o Regulamento do Serviço de Assistência, que com este baixa.
 
@@ -805,7 +755,6 @@ Art. 2º O Serviço concederá os seguintes benefícios assistenciais aos econom
 
     #[test]
     fn redacao_dada_e_riscado_nao_sao_duplicata() {
-        // federal/br-federal-lei-1991-07-24-8213.md:1978 — redação velha riscada e a nova com nota.
         let t = "\
 Art. 86. O auxílio-acidente será concedido ao segurado quando após a consolidação das lesões resultar sequela.
 
@@ -822,7 +771,6 @@ Art. 86. O auxílio-acidente será concedido ao segurado quando após a consolid
 
     #[test]
     fn lacuna_de_artigo_no_decreto_59976() {
-        // federal/br-federal-decreto-1967-01-10-59976.md — falta o art. 4º entre o 3º e o 5º.
         let t = "\
 Art. 1º Fica autorizada a lavra de caolim na área delimitada neste decreto.
 
@@ -848,7 +796,6 @@ Art. 7º Revogam-se as disposições em contrário.
 
     #[test]
     fn art_com_ponto_duplo_nao_e_lacuna() {
-        // federal/br-federal-decreto-1986-08-18-93121.md:17 — "Art.. 3º", rótulo quebrado.
         let t = "\
 Art. 1º - Fica declarada de utilidade pública a área de terra descrita neste decreto.
 
@@ -866,7 +813,6 @@ Art. 5º - Revogam-se as disposições em contrário.
 
     #[test]
     fn artigo_sem_rotulo_nao_e_lacuna() {
-        // federal/br-federal-decreto-lei-1941-12-08-3909.md:13 — "2º" sem "Art.".
         let t = "\
 Art. 1º Ficam incorporadas aos vencimentos dos cargos de censor as quotas de censura.
 
@@ -884,7 +830,6 @@ Art. 5º O presente decreto-lei entrará em vigor na data de sua publicação.
 
     #[test]
     fn retificacao_nao_e_fora_de_ordem() {
-        // federal/br-federal-decreto-1960-08-12-48813.md:19 e :39 — o art. 3º veio na retificação.
         let t = "\
 Art. 1º Fica autorizada a modificação de frequência das instalações de energia elétrica.
 
@@ -902,8 +847,6 @@ Art. 3º O presente Decreto entra em vigor na data de sua publicação.
 ";
         let xs = achar(t, "original", "1960-08-12");
         assert!(!tem(&xs, "numeracao-fora-de-ordem"), "{xs:?}");
-        // Sem a palavra "Retificação" a série também não é reportada: na
-        // varredura esse desenho é o fecho da lei depois de artigo citado.
         let sem = t.replace("Retificação\n\n", "");
         let xs = achar(&sem, "original", "1960-08-12");
         assert!(!tem(&xs, "numeracao-fora-de-ordem"), "{xs:?}");
@@ -911,7 +854,6 @@ Art. 3º O presente Decreto entra em vigor na data de sua publicação.
 
     #[test]
     fn veto_e_sufixo_nao_reaproveitam_o_numero() {
-        // federal/br-federal-lei-2009-11-27-12101.md:345 — art. 23 vetado e art. 23-A acrescido.
         let t = "\
 Art. 22. A entidade requererá a certificação no Ministério da área preponderante.
 
@@ -931,7 +873,6 @@ Art. 24. Esta Lei entra em vigor na data de sua publicação.
 
     #[test]
     fn inciso_revogado_do_paragrafo_seguinte_nao_e_reaproveitamento() {
-        // federal/br-federal-decreto-lei-1940-12-07-2848.md:2172 e :2196 — inciso I do § 2º e do § 2º-A.
         let t = "\
 Art. 157. Subtrair coisa móvel alheia, para si ou para outrem, mediante grave ameaça ou violência a pessoa.
 
@@ -966,7 +907,6 @@ II - se há destruição ou rompimento de obstáculo mediante o emprego de explo
 
     #[test]
     fn numero_reaproveitado_sem_nota() {
-        // O corpus do CP mantém o inciso vivo no § 2º-A; aqui os dois ficam no mesmo § 2º.
         let t = "\
 Art. 157. Subtrair coisa móvel alheia mediante grave ameaça ou violência a pessoa.
 
@@ -992,7 +932,6 @@ III - se a vítima está em serviço de transporte de valores.
 
     #[test]
     fn paragrafo_unico_com_paragrafos_no_decreto_22535() {
-        // federal/br-federal-decreto-1947-02-01-22535.md:83 a :89.
         let t = "\
 Art. 9º Para a manutenção da integridade do patrimônio será criada uma reserva de renovação.
 
@@ -1015,7 +954,6 @@ Parágrafo único. A constituição dessa reserva será realizada por cotas espe
 
     #[test]
     fn remissao_vaga_so_depois_da_lc_107() {
-        // municipais/3550308/br-municipal-3550308-lei-2013-12-19-15928.md:369
         let t = "\
 Art. 22. O empreendedor estará sujeito ao recolhimento do valor, nas seguintes hipóteses:
 
@@ -1032,7 +970,6 @@ b) não recolhimento aos cofres públicos das multas previstas no artigo anterio
         assert_eq!(d.fundamento, FUND_VAGO);
         assert!(d.trecho.to_lowercase().contains("artigo anterior"));
 
-        // Código Civil, art. 27, é de 2002 e entra; lei anterior à LC 107 não entra.
         let antes = achar(t, "original", "1991-07-24");
         assert!(!tem(&antes, "remissao-anterior-seguinte"));
         let no_dia = achar(t, "original", "2001-04-26");
@@ -1041,7 +978,6 @@ b) não recolhimento aos cofres públicos das multas previstas no artigo anterio
 
     #[test]
     fn marcador_de_execucao_suspensa_e_adi() {
-        // federal/br-federal-decreto-lei-1986-11-21-2295.md:17 — artigo com execução suspensa.
         let t = "\
 Art. 1º Fica restabelecida a quota de contribuição sobre o café exportado, nos termos deste decreto-lei.
 
@@ -1072,7 +1008,6 @@ Art. 3º O contribuinte observará o prazo do art. 2º deste Decreto-lei e o que
             "{bloqueados:?}"
         );
         assert_eq!(arts.iter().next().unwrap().fundamento, FUND_REAPROV);
-        // Menção a ADI fora de parêntese não vira anotação nem bloqueio.
         assert!(
             !bloqueados.contains(&linha_do_artigo("art:3")),
             "{bloqueados:?}"
@@ -1081,7 +1016,6 @@ Art. 3º O contribuinte observará o prazo do art. 2º deste Decreto-lei e o que
 
     #[test]
     fn expressao_suspensa_nao_bloqueia_o_dispositivo() {
-        // federal/br-federal-decreto-lei-1984-08-30-2159.md:19 — só uma cláusula.
         let t = "\
 Art. 1º São transformados em cargos de provimento efetivo os atuais cargos em comissão de Subprocurador-Geral. (Cláusula com aproveitamento de seus ocupantes com execução suspensa pelo Senado Federal, na forma do art. 52, X, da Constituição Federal)
 ";

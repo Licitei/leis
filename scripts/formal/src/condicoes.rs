@@ -1,14 +1,3 @@
-//! Condições numéricas e temporais checadas com Z3.
-//!
-//! Extrai limites ("superior a R$ X", "posterior a 31 de dezembro de 1982",
-//! "de X a Y", "entre X e Y") de cada dispositivo e verifica com o solver:
-//!
-//! - `condicao-impossivel`: limites encadeados na mesma frase sem nenhum valor
-//!   ou nenhuma data que satisfaça todos ("posterior a 1982 e anterior a 1963").
-//! - `faixas-lacuna`: incisos/alíneas irmãos que definem faixas (cada um começa
-//!   por um intervalo da mesma grandeza) deixam um valor sem faixa; o Z3 devolve
-//!   o valor-testemunha. A lacuna é medida em cada par de faixas adjacentes.
-//! - `faixas-sobreposicao`: o mesmo valor cai em duas faixas irmãs.
 
 use crate::estrutura::{Norma, ORD};
 use crate::nucleo::{civil, dias, formatar_reais, mais_restritivo, ANO_MAX, ANO_MIN};
@@ -20,8 +9,8 @@ use z3::{SatResult, Solver};
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Grandeza {
-    Valor, // centavos
-    Data,  // dias desde 1970-01-01
+    Valor,
+    Data,
 }
 
 impl Grandeza {
@@ -31,14 +20,12 @@ impl Grandeza {
             Grandeza::Data => "data",
         }
     }
-    /// Data é feminino ("nenhuma data"); valor é masculino ("nenhum valor").
     fn feminino(self) -> bool {
         matches!(self, Grandeza::Data)
     }
     fn artigo_indefinido(self) -> &'static str {
         if self.feminino() { "nenhuma" } else { "nenhum" }
     }
-    /// "o mesmo valor" / "a mesma data".
     fn pronome_mesmo(self) -> &'static str {
         if self.feminino() { "a mesma" } else { "o mesmo" }
     }
@@ -53,17 +40,15 @@ impl Grandeza {
     }
 }
 
-/// Um limite: x (op) valor.
 #[derive(Clone, Debug)]
 struct Limite {
     ini: usize,
     fim: usize,
     g: Grandeza,
-    min: Option<(i64, bool)>, // (valor, inclusivo)
+    min: Option<(i64, bool)>,
     max: Option<(i64, bool)>,
 }
 
-/// Intervalo resultante de limites encadeados numa frase.
 #[derive(Clone, Debug)]
 pub struct Intervalo {
     pub ini: usize,
@@ -83,7 +68,6 @@ pub struct Achado {
     pub grandeza: &'static str,
     pub testemunha: Option<String>,
     pub detalhe: String,
-    /// Certificado SMT-LIB 2 reproduzível (Z3 ou cvc5); em SAT, fixa a testemunha.
     pub smt2: String,
 }
 
@@ -91,8 +75,6 @@ const MESES: &str = "janeiro|fevereiro|mar[çc]o|abril|maio|junho|julho|agosto|s
 const ANTES_DA_DATA: &str = r"(?:(?:[oa]s?|d[oa]s?|a[oa]s?)\s+)?(?:(?:dia|data\s+de)\s+)?";
 
 fn qty() -> String {
-    // Ordem da escala: a mais longa primeiro. "milhões" não pode casar "mil",
-    // e "milhão"/"bilhão" precisam da vogal final — ã/õ seguidos de o não são \b.
     let escala = r"trilh(?:[ãa]o|[õo]es)|milh(?:[ãa]o|[õo]es)|bilh(?:[ãa]o|[õo]es)|mil";
     format!(
         r"(?:R\$\s*[\d.]+(?:,\d+)?(?:\s*\([^)]{{0,120}}\))?(?:\s*(?:{escala})\b)?|\d{{1,2}}{ORD}\s+de\s+(?:{MESES})\s+de\s+\d{{4}}|\d{{1,2}}/\d{{1,2}}/\d{{4}})"
@@ -135,7 +117,6 @@ static RE_DATA_EXT: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(&format!(r"(?i)^(\d{{1,2}}){ORD}\s+de\s+({MESES})\s+de\s+(\d{{4}})")).unwrap()
 });
 static RE_DATA_NUM: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"^(\d{1,2})/(\d{1,2})/(\d{4})").unwrap());
-/// Texto entre dois limites que ainda os liga na mesma condição.
 static RE_ELO: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?i)^[\s,]*(?:e\s+)?[\s,]*$").unwrap());
 static RE_QUALIFICADOR: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(r"(?i)\b(?:quando|para\s+(?:[oa]s?|pessoas?)|no\s+caso\s+de|aos|às)\s+").unwrap()
@@ -164,8 +145,6 @@ fn quantidade(q: &str) -> Option<(Grandeza, i64)> {
             Some(m) if m.starts_with("trilh") => 1_000_000_000_000,
             _ => 1,
         };
-        // "R$ 1,5 milhão": a vírgula é decimal do multiplicador.
-        // checked_*: estoura i64 em vez de dar panic em debug.
         let base = inteiro.checked_mul(100)?.checked_add(cent)?;
         let v = if mult > 1 { base.checked_mul(mult)? } else { base };
         return Some((Grandeza::Valor, v));
@@ -183,7 +162,6 @@ fn quantidade(q: &str) -> Option<(Grandeza, i64)> {
     Some((Grandeza::Data, dias(a, m, d)))
 }
 
-/// "CR$" / "NCr$" não é real: o R$ cola numa letra. O regex não tem lookbehind.
 fn moeda_ou_unidade_colada(s: &str, m: &regex::Match) -> bool {
     let texto = m.as_str();
     let desloc = texto.find(|c: char| !c.is_whitespace()).unwrap_or(0);
@@ -220,7 +198,6 @@ fn limites(s: &str) -> Vec<Limite> {
         let op = op.as_str().to_lowercase();
         let op = op.split_whitespace().collect::<Vec<_>>().join(" ");
         let has = |w: &str| op.contains(w);
-        // Formas negadas e compostas antes das simples: "não superior" contém "superior".
         let (min, max) = if has("não superior") || has("nao superior") || has("exced") || has("ultrapass")
             || has("igual ou inferior") || has("igual ou anterior") || has("inferior ou igual") || has("anterior ou igual")
             || has("até") || has("ate") || has("máximo") || has("maximo") || has("limitad")
@@ -235,14 +212,13 @@ fn limites(s: &str) -> Vec<Limite> {
         {
             (Some((v, false)), None)
         } else {
-            (None, Some((v, false))) // inferior, abaixo, menos, menor, anterior, antes
+            (None, Some((v, false)))
         };
         out.push(Limite { ini: m0.start(), fim: m0.end(), g, min, max });
     }
     out
 }
 
-/// Agrupa limites encadeados ("superior a X e inferior a Y") em intervalos.
 pub fn intervalos(s: &str) -> Vec<Intervalo> {
     let mut out: Vec<Intervalo> = Vec::new();
     for l in limites(s) {
@@ -253,7 +229,6 @@ pub fn intervalos(s: &str) -> Vec<Intervalo> {
             if u.g == l.g && unilaterais && RE_ELO.is_match(elo) {
                 u.fim = l.fim;
                 u.n_limites += 1;
-                // conjunção: guarda o mais restritivo, mas preserva contradição
                 u.min = mais_restritivo(u.min, l.min, true);
                 u.max = mais_restritivo(u.max, l.max, false);
                 continue;
@@ -280,8 +255,6 @@ fn restricao(x: &Int, iv: &Intervalo) -> Bool {
     }
 }
 
-/// Certificado: a fórmula em SMT-LIB 2, mais a testemunha (se houver), e o
-/// resultado que qualquer solver deve devolver.
 fn certificado(f: &Bool, x: &Int, testemunha: Option<i64>, esperado: &str) -> String {
     let s = Solver::new();
     s.assert(f);
@@ -291,26 +264,23 @@ fn certificado(f: &Bool, x: &Int, testemunha: Option<i64>, esperado: &str) -> St
     format!("(set-logic QF_LIA)\n{s}(check-sat)\n; esperado: {esperado}\n")
 }
 
-fn resolver(f: &Bool, x: &Int) -> Option<Option<i64>> {
+fn satisfativel(f: &Bool, x: &Int, testemunha: Option<i64>) -> bool {
     let s = Solver::new();
     s.assert(f);
-    match s.check() {
-        SatResult::Sat => Some(s.get_model().and_then(|m| m.eval(x, true)).and_then(|v| v.as_i64())),
-        _ => None,
+    if let Some(w) = testemunha {
+        s.assert(x.eq(Int::from_i64(w)));
     }
+    s.check() == SatResult::Sat
 }
 
-/// O solver certifica a existência de sobreposição. Os limites dão o seu tamanho.
-/// Só a primeira e a última faixa podem ter uma ponta aberta, em lados opostos.
-fn medida(a: &Intervalo, b: &Intervalo) -> Option<i64> {
+fn intersecao(a: &Intervalo, b: &Intervalo) -> Option<(i64, i64)> {
     let (lo, inclusivo_lo) = mais_restritivo(a.min, b.min, true)?;
     let (hi, inclusivo_hi) = mais_restritivo(a.max, b.max, false)?;
     let lo = lo.checked_add(i64::from(!inclusivo_lo))?;
     let hi = hi.checked_sub(i64::from(!inclusivo_hi))?;
-    Some(hi.saturating_sub(lo).saturating_add(1))
+    (lo <= hi).then_some((lo, hi))
 }
 
-/// Lacuna entre duas faixas já em ordem crescente: pontos (inclusive) sem faixa.
 fn buraco(a: &Intervalo, b: &Intervalo) -> Option<(i64, i64)> {
     let lo = match a.max {
         Some((v, true)) => v.checked_add(1)?,
@@ -325,7 +295,6 @@ fn buraco(a: &Intervalo, b: &Intervalo) -> Option<(i64, i64)> {
     (lo <= hi).then_some((lo, hi))
 }
 
-/// Diferença só de redação na fronteira: menos de R$ 1,00 (100 centavos) ou 1 dia.
 fn fronteira(g: Grandeza, pontos: i64) -> bool {
     match g {
         Grandeza::Valor => pontos < 100,
@@ -347,7 +316,6 @@ fn descrever(iv: &Intervalo) -> String {
     [lo, hi].into_iter().flatten().collect::<Vec<_>>().join(" e ")
 }
 
-/// Partes explicitamente condicionadas a sujeitos ou situações diferentes.
 fn qualificador(s: &str, iv: &Intervalo) -> Option<String> {
     let antes = RE_QUALIFICADOR_ANTES.captures(&s[..iv.ini]).map(|c| c[1].to_lowercase());
     let depois = &s[iv.fim..];
@@ -367,11 +335,9 @@ pub fn analisar(n: &Norma) -> Vec<Achado> {
     let mut out = Vec::new();
     let x = Int::new_const("x");
 
-    // 1. condição impossível dentro de um dispositivo
     let mut por_disp = Vec::new();
     for d in &n.dispositivos {
         let Some(s) = n.corpo.get(d.linha - 1) else { continue };
-        // Revogado, vetado ou riscado é redação antiga: não entra em faixa nem em condição.
         if d.revogado || d.vetado || n.linhas_riscadas.contains(&d.linha) || n.linhas_citadas.contains(&d.linha) {
             continue;
         }
@@ -382,7 +348,7 @@ pub fn analisar(n: &Norma) -> Vec<Achado> {
                 continue;
             }
             let formula = restricao(&x, iv);
-            if resolver(&formula, &x).is_none() {
+            if !satisfativel(&formula, &x, None) {
                 out.push(Achado {
                     smt2: certificado(&formula, &x, None, "unsat"),
                     tipo: "condicao-impossivel",
@@ -398,8 +364,6 @@ pub fn analisar(n: &Norma) -> Vec<Achado> {
         por_disp.push((d, ivs));
     }
 
-    // 2. faixas entre irmãos: cada irmão começa com um intervalo da mesma grandeza.
-    // Mapa pela chave do pai: um inciso com alíneas não parte o grupo dos irmãos.
     let mut grupos = BTreeMap::<_, Vec<(&str, usize, Intervalo)>>::new();
     for (d, ivs) in &por_disp {
         let (cam, linha) = (d.caminho.as_str(), d.linha);
@@ -416,7 +380,6 @@ pub fn analisar(n: &Norma) -> Vec<Achado> {
         grupos.entry(chave).or_default().push((cam, linha, iv));
     }
     for (_, v) in grupos {
-        // todos os irmãos precisam ter faixa da mesma grandeza; pelo menos 2
         if v.len() < 2 || v.iter().any(|(_, _, iv)| iv.n_limites == 0) {
             continue;
         }
@@ -429,13 +392,11 @@ pub fn analisar(n: &Norma) -> Vec<Achado> {
         if v[1..].iter().any(|faixa| qualificador_de(faixa) != primeiro) {
             continue;
         }
-        // faixas de verdade: limites diferentes entre si e ao menos um irmão com os dois lados
         let consts: Vec<i64> = v.iter().flat_map(|(_, _, iv)| [iv.min.map(|m| m.0), iv.max.map(|m| m.0)]).flatten().collect();
         let (Some(&cmin), Some(&cmax)) = (consts.iter().min(), consts.iter().max()) else { continue };
         if cmin == cmax {
             continue;
         }
-        // formato de partição: há faixa com os dois lados, e faixas abertas só nas pontas
         let bilaterais = v.iter().filter(|(_, _, iv)| iv.min.is_some() && iv.max.is_some()).count();
         let pontas_ok = v.iter().all(|(_, _, iv)| match (iv.min, iv.max) {
             (Some(_), Some(_)) => true,
@@ -443,7 +404,6 @@ pub fn analisar(n: &Norma) -> Vec<Achado> {
             (None, Some((m, _))) => m == cmin,
             (None, None) => false,
         });
-        // faixas crescentes na ordem do texto (mínimos e máximos estritamente crescentes)
         let crescente = v.windows(2).all(|p| {
             let (a, b) = (&p[0].2, &p[1].2);
             let min_ok = match (a.min, b.min) {
@@ -470,7 +430,6 @@ pub fn analisar(n: &Norma) -> Vec<Achado> {
             .collect::<Vec<_>>()
             .join("; ");
 
-        // Lacuna por par adjacente. Um testemunho de 1 centavo não esconde outro buraco do grupo.
         let nenhum: Vec<Bool> = fs.iter().map(|f| f.not()).collect();
         for par in v.windows(2) {
             let Some((lo, hi)) = buraco(&par[0].2, &par[1].2) else { continue };
@@ -479,7 +438,10 @@ pub fn analisar(n: &Norma) -> Vec<Achado> {
                 x.le(Int::from_i64(hi)),
                 Bool::and(&nenhum),
             ]);
-            let Some(w) = resolver(&lacuna, &x) else { continue };
+            let w = Some(lo);
+            if !satisfativel(&lacuna, &x, w) {
+                continue;
+            }
             let tam = hi.saturating_sub(lo).saturating_add(1);
             let descoberto = if g.feminino() { "coberta" } else { "coberto" };
             out.push(Achado {
@@ -493,12 +455,13 @@ pub fn analisar(n: &Norma) -> Vec<Achado> {
                 detalhe: format!("{} não {descoberto} por nenhuma faixa; tamanho da lacuna ≈ {}", g.nome(), tamanho(g, tam)),
             });
         }
-        // sobreposição: valor em duas faixas
         for i in 0..fs.len() {
             for j in i + 1..fs.len() {
                 let ambos = Bool::and(&[fs[i].clone(), fs[j].clone()]);
-                if let Some(w) = resolver(&ambos, &x) {
-                    let Some(tam) = medida(&v[i].2, &v[j].2) else { continue };
+                let Some((lo, hi)) = intersecao(&v[i].2, &v[j].2) else { continue };
+                let w = Some(lo);
+                if satisfativel(&ambos, &x, w) {
+                    let tam = hi.saturating_sub(lo).saturating_add(1);
                     out.push(Achado {
                         smt2: certificado(&ambos, &x, w, "sat"),
                         tipo: if fronteira(g, tam) { "faixas-sobreposicao-fronteira" } else { "faixas-sobreposicao" },
@@ -520,6 +483,20 @@ pub fn analisar(n: &Norma) -> Vec<Achado> {
 mod tests {
     use super::*;
     use crate::estrutura::parse;
+
+    #[test]
+    fn faixas_certificam_a_menor_testemunha() {
+        let norma = parse("Art. 1º Faixas de multa.\nI - de R$ 1,00 a R$ 10,00;\nII - superior a R$ 5,00 e até R$ 20,00;\nIII - de R$ 30,00 a R$ 40,00.");
+        let achados = analisar(&norma);
+        for (tipo, valor, centavos) in [
+            ("faixas-lacuna", "R$ 20,01", 2001),
+            ("faixas-sobreposicao", "R$ 5,01", 501),
+        ] {
+            let achado = achados.iter().find(|a| a.tipo == tipo).unwrap();
+            assert_eq!(achado.testemunha.as_deref(), Some(valor));
+            assert!(achado.smt2.contains(&format!("(assert (= x {centavos}))")));
+        }
+    }
 
     #[test]
     fn faixas_em_html_denso_no_decreto_goiano() {
@@ -572,8 +549,6 @@ mod tests {
 
     #[test]
     fn incisos_do_anexo_nao_entram_na_faixa_do_corpo() {
-        // Faixas de federal/br-federal-decreto-2009-04-13-6819.md, art. 8º.
-        // Reinício e incisos de estaduais/GO/br-go-norma-111000.md, anexo único.
         let t = concat!(
             "Art. 8o Serão beneficiários do PNHR os agricultores e trabalhadores rurais assim qualificados:\n",
             "I - Grupo 1: agricultores e trabalhadores rurais com renda bruta familiar anual de até R$ 10.000,00 (dez mil reais);\n",
@@ -619,10 +594,8 @@ mod tests {
 
     #[test]
     fn limites_com_qualificadores_e_plurais() {
-        // municipais/5218805/br-municipal-5218805-norma-114170.md, art. 2º.
         let ivs = intervalos("a vencer até o dia 31 de dezembro de 2030 deverão ser usufruídas até esta data");
         assert_eq!(ivs[0].max, Some((dias(2030, 12, 31), true)));
-        // estaduais/PE/br-pe-norma-78802.md, art. 159, inciso II.
         let ivs = intervalos("II - despesas de custeio não superiores a R$ 10.000,00 (dez mil reais)");
         assert_eq!(ivs[0].min, None);
         assert_eq!(ivs[0].max, Some((1_000_000, true)));
@@ -638,23 +611,20 @@ mod tests {
 
     #[test]
     fn certifica_intervalo_bilateral_invertido() {
-        // estaduais/MG/br-mg-lei-1980-06-13-7737.md, art. 2º, inciso V.
         let n = parse("Art. 2º\nV – o tempo de exercício na função de Supervisor Pedagógico e de Orientador Educacional prestado no órgão central ou regional de ensino no período de 1º de janeiro de 1997 a 31 de dezembro de 1979, desde que relacionado como integrante em projeto pedagógico;");
         let a = analisar(&n);
         assert_eq!(a.len(), 1, "{a:?}");
         assert_eq!(a[0].tipo, "condicao-impossivel");
         assert!(a[0].smt2.contains("esperado: unsat"));
-        // estaduais/GO/br-go-norma-103663.md: o máximo tem um agrupamento decimal inválido.
         let t = "Art. 1º Valores de patrocínio entre R$ 5.000.001,00 (cinco milhões e um real) e R$ 10.000.00,00 (dez milhões de reais).";
         assert!(analisar(&parse(t)).is_empty());
     }
 
     #[test]
     fn mede_sobreposicao_acima_do_limite_anterior() {
-        // Valores na escala dos orçamentos de federal/br-federal-lei-2024-01-22-14822.md.
         let a = intervalos("de R$ 1 trilhão a R$ 3 trilhões");
         let b = intervalos("superior a R$ 2 trilhões e inferior a R$ 4 trilhões");
-        assert_eq!(medida(&a[0], &b[0]), Some(100_000_000_000_000));
+        assert_eq!(intersecao(&a[0], &b[0]), Some((200_000_000_000_001, 300_000_000_000_000)));
         assert_eq!(tamanho(Grandeza::Data, 1), "1 dia");
         assert_eq!(tamanho(Grandeza::Data, 2), "2 dias");
     }
@@ -674,7 +644,7 @@ mod tests {
         assert_eq!(quantidade("R$ 2 trilhões"), Some((Grandeza::Valor, 200_000_000_000_000)));
         let aberto = intervalos("superior a R$ 92.233.720.368.547.758,07");
         let fechado = intervalos("até R$ 92.233.720.368.547.758,07");
-        assert_eq!(medida(&aberto[0], &fechado[0]), None);
+        assert_eq!(intersecao(&aberto[0], &fechado[0]), None);
     }
 
     #[test]
@@ -714,7 +684,6 @@ mod tests {
 
     #[test]
     fn niveis_da_mesma_escala_preservam_lacuna() {
-        // federal/br-federal-decreto-2020-12-18-10586.md, faixas da multa por gravidade.
         let t = "Art. 1º Multas:\nI – de R$ 1.000,00 até R$ 4.000,00, para infração de natureza leve;\nII – de R$ 4.001,00 até R$ 12.000,00, para infração de natureza grave; e\nIII – de R$ 12.001,00 até R$ 36.000,00, para infração de natureza gravíssima.";
         let a = analisar(&parse(t));
         assert_eq!(a.iter().filter(|a| a.tipo == "faixas-lacuna-fronteira").count(), 2, "{a:?}");

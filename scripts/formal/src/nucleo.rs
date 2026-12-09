@@ -1,14 +1,8 @@
-//! Núcleo puro do verificador: calendário, algarismos romanos, interseção de
-//! limites e formatação. Sem dependências externas, para que cada função seja
-//! provada por Kani (`cargo kani --no-default-features`) ou verificada exaustivamente por teste.
 #![allow(dead_code)]
 
-/// Anos que o verificador considera: mínimo inclusivo, máximo exclusivo.
-/// Datas fora disso são ignoradas. As provas Kani usam o mesmo intervalo.
 pub const ANO_MIN: i64 = 1500;
 pub const ANO_MAX: i64 = 2200;
 
-/// Ano bissexto no calendário gregoriano.
 pub fn bissexto(a: u32) -> bool {
     (a % 4 == 0 && a % 100 != 0) || a % 400 == 0
 }
@@ -27,7 +21,6 @@ pub fn data_valida(a: u32, m: u32, d: u32) -> bool {
     d >= 1 && d <= dias_no_mes(a, m)
 }
 
-/// Dias desde 1970-01-01 (days_from_civil, Howard Hinnant).
 pub fn dias(a: i64, m: i64, d: i64) -> i64 {
     let a = if m <= 2 { a - 1 } else { a };
     let era = a.div_euclid(400);
@@ -38,7 +31,6 @@ pub fn dias(a: i64, m: i64, d: i64) -> i64 {
     era * 146097 + doe - 719468
 }
 
-/// Inversa de `dias`.
 pub fn civil(z: i64) -> (i64, i64, i64) {
     let z = z + 719468;
     let era = z.div_euclid(146097);
@@ -65,10 +57,8 @@ fn valor_romano(c: u8) -> Option<u32> {
 }
 
 const ROMANO_MAX: u32 = 3999;
-// MMMDCCCLXXXVIII é a representação mais longa no intervalo.
 const ROMANO_BUF: usize = 15;
 
-/// Algarismos romanos de 1 a 3999 (incisos), em bytes, sem alocação.
 pub fn para_romano_buf(mut n: u32, buf: &mut [u8; ROMANO_BUF]) -> usize {
     if n > ROMANO_MAX {
         return 0;
@@ -92,7 +82,6 @@ pub fn para_romano_buf(mut n: u32, buf: &mut [u8; ROMANO_BUF]) -> usize {
     k
 }
 
-/// Valor de um romano; só aceita a forma canônica ("IIII", "CIVIL" -> None).
 pub fn romano_bytes(s: &[u8]) -> Option<u32> {
     if s.is_empty() || s.len() > ROMANO_BUF {
         return None;
@@ -120,11 +109,8 @@ pub fn romano(s: &str) -> Option<u32> {
     romano_bytes(s.as_bytes())
 }
 
-/// Limite de um lado de um intervalo: (valor, inclusivo).
 pub type Lado = Option<(i64, bool)>;
 
-/// Conjunção de dois limites do mesmo lado: fica o mais restritivo.
-/// `inferior` = limites de mínimo (x ≥/> v); senão, de máximo (x ≤/< v).
 pub fn mais_restritivo(a: Lado, b: Lado, inferior: bool) -> Lado {
     match (a, b) {
         (None, x) | (x, None) => x,
@@ -139,7 +125,6 @@ pub fn mais_restritivo(a: Lado, b: Lado, inferior: bool) -> Lado {
     }
 }
 
-/// x satisfaz o limite?
 pub fn satisfaz(x: i64, l: Lado, inferior: bool) -> bool {
     match l {
         None => true,
@@ -148,7 +133,6 @@ pub fn satisfaz(x: i64, l: Lado, inferior: bool) -> bool {
     }
 }
 
-/// "R$ 1.234,56"
 pub fn formatar_reais(v: i64) -> String {
     let mut digitos = [0; 29];
     let inicio = reais_bytes(v, &mut digitos);
@@ -190,9 +174,6 @@ pub fn vacatio_dias(publicacao: i64, prazo_dias: i64) -> i64 {
     publicacao + prazo_dias
 }
 
-/// Fim de um prazo em meses: dia de igual número no mês final (Lei 810/1949,
-/// art. 2º). Se esse dia não existe, o termo final é o primeiro dia do mês
-/// seguinte (art. 3º da mesma lei); não há retrocesso para o último dia do mês.
 pub fn somar_meses(a: i64, m: i64, d: i64, meses: i64) -> (i64, i64, i64) {
     let total = (a * 12 + (m - 1)) + meses;
     let na = total.div_euclid(12);
@@ -220,9 +201,6 @@ pub fn somar_anos_dia(z: i64, anos: i64) -> i64 {
     somar_meses_dia(z, anos * 12)
 }
 
-/// Entrada em vigor após prazo em meses: o termo final é `somar_meses_dia` e a
-/// vigência começa no dia subsequente à consumação do prazo (LC 95/1998,
-/// art. 8º, § 1º, aplicado por analogia).
 pub fn inicio_apos_meses_dia(z: i64, meses: i64) -> i64 {
     somar_meses_dia(z, meses) + 1
 }
@@ -231,7 +209,6 @@ pub fn inicio_apos_anos_dia(z: i64, anos: i64) -> i64 {
     inicio_apos_meses_dia(z, anos * 12)
 }
 
-/// Pertence a um intervalo half-open [inicio, fim). `None` no fim é aberto.
 pub fn em_intervalo_half_open(inicio: i64, fim: Option<i64>, dia: i64) -> bool {
     dia >= inicio && fim.is_none_or(|f| dia < f)
 }
@@ -241,22 +218,16 @@ pub fn iso(z: i64) -> String {
     format!("{a:04}-{m:02}-{d:02}")
 }
 
-// ---------------------------------------------------------------------------
-// Provas formais (Kani). Cada `#[kani::proof]` vale para TODOS os valores no
-// domínio declarado, não para uma amostra.
-// ---------------------------------------------------------------------------
 #[cfg(kani)]
 mod provas {
     use super::*;
 
-    /// Ano dos dados: ANO_MIN..ANO_MAX (o verificador ignora datas fora disso).
     fn ano() -> i64 {
         let a: i64 = kani::any();
         kani::assume((ANO_MIN..ANO_MAX).contains(&a));
         a
     }
 
-    /// Toda data válida vira um dia e volta à mesma data.
     #[kani::proof]
     #[kani::solver(cadical)]
     fn data_ida_e_volta() {
@@ -268,7 +239,6 @@ mod provas {
         assert_eq!(civil(dias(a, m, d)), (a, m, d));
     }
 
-    /// Todo dia do intervalo vira uma data válida e volta ao mesmo dia.
     #[kani::proof]
     #[kani::solver(cadical)]
     fn dia_ida_e_volta() {
@@ -279,7 +249,6 @@ mod provas {
         assert_eq!(dias(a, m, d), z);
     }
 
-    /// Dias consecutivos: o dia seguinte ao último do mês é o 1º do mês seguinte.
     #[kani::proof]
     #[kani::solver(cadical)]
     fn ordem_do_calendario() {
@@ -291,7 +260,6 @@ mod provas {
         assert_eq!(dias(a, m, ultimo) + 1, dias(pa, pm, 1));
     }
 
-    /// 29 de fevereiro só existe em ano bissexto; 31 nunca existe em abr/jun/set/nov.
     #[kani::proof]
     #[kani::solver(cadical)]
     fn datas_impossiveis() {
@@ -302,8 +270,6 @@ mod provas {
         assert!(!data_valida(a, m, 31));
     }
 
-    /// Encadear "superior a X e superior a Y" é exatamente a conjunção dos dois:
-    /// um valor satisfaz o limite combinado se e só se satisfaz ambos.
     #[kani::proof]
     #[kani::solver(cadical)]
     fn intersecao_de_limites() {
@@ -423,9 +389,6 @@ mod provas {
         kani::assume((-100..=100).contains(&a1));
         kani::assume((-100..=100).contains(&b0));
         kani::assume((-100..=100).contains(&b1));
-        // Dois intervalos adjacentes produzidos por fronteiras ordenadas,
-        // [a0,a1) e [a1,b1), não podem conter o mesmo dia. O caso crucial é
-        // z == a1: pertence ao segundo, mas já está fora do primeiro.
         kani::assume(a0 < a1 && b0 == a1 && b0 < b1);
         assert!(!(em_intervalo_half_open(a0, Some(a1), z) && em_intervalo_half_open(b0, Some(b1), z)));
     }
@@ -452,8 +415,6 @@ mod provas {
 mod tests {
     use super::*;
 
-    /// Domínio finito: verificação exaustiva (prova completa, não amostra).
-    /// Todo inciso de 1 a 3999 é escrito e lido de volta igual.
     #[test]
     fn romanos_ida_e_volta_exaustivo() {
         for n in 1..=ROMANO_MAX {
@@ -463,8 +424,6 @@ mod tests {
         }
     }
 
-    /// Toda cadeia de 1 a 6 letras I/V/X/L/C/D/M que o leitor
-    /// aceita é a grafia canônica do número; nenhuma grafia alternativa passa.
     #[test]
     fn romanos_so_canonicos_exaustivo() {
         const L: [u8; 7] = *b"IVXLCDM";

@@ -9,7 +9,6 @@ on:
       - '.github/workflows/formal.yml'
       - 'scripts/formal/**'
   schedule:
-    # Segundas-feiras, 04:17 UTC: detecta deriva do corpus mesmo sem mudança no scanner.
     - cron: '17 4 * * 1'
   workflow_dispatch:
 

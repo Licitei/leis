@@ -1,16 +1,4 @@
 #!/usr/bin/env python3
-"""Medição não circular do piloto temporal.
-
-(a) reconstrói uma aproximação do texto da Lei 14.133 usando a edição original e
-    blocos de alteração das leis modificadoras, sem ler a consolidada; a
-    consolidada é mantida fora do processo e usada só como gabarito;
-(b) compara datas do grafo materializado com datas calculadas a partir da
-    publicação no DOU comprovada nos metadados e da regra de prazos adotada.
-
-A métrica textual é propositalmente estrita: compara o caput normalizado dos
-artigos tocados. Ela mede o extrator independente deste script e o grafo temporal
-em conjunto; números baixos não devem ser maquiados.
-"""
 import json
 import re
 import sys
@@ -45,25 +33,16 @@ def artigos(texto):
             atual = m.group(1)
             partes = [t]
         elif atual and (re.match(r"^[“\"]?(?:§|Parágrafo|[IVXLC]+\s*[-–]|[a-z][).])", t) or t.startswith("Art.")):
-            # para a métrica de caput, o primeiro parágrafo basta; subdispositivos
-            # entram apenas quando a alteração substitui o artigo inteiro
             pass
         elif atual and t and not t.startswith("~~"):
             partes.append(t)
     fecha()
-    # A métrica declarada é de caput: partes[0] preserva só a primeira linha
-    # física do artigo, sem incisos/parágrafos nem títulos de seção seguintes.
     return out
 
 def texto_sem_markdown(s):
     return re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", s)
 
 def blocos_nr(texto, apenas_lei_14133=False):
-    # Blocos citados independentes, inclusive vários no mesmo artigo modificador.
-    # Quando apenas_lei_14133 é verdadeiro, o bloco precisa estar em um artigo
-    # modificador cujo comando remete expressamente à Lei 14.133/2021; sem esse
-    # filtro, um texto como o art. 5º-A da LC 91 contaminaria o gabarito apenas
-    # por estar na mesma LC 198/2023.
     pad = re.compile(r"“\s*(Art\..*?)(?:”\s*(?:\(NR\)|\(AC\))?)", re.S)
     externos = list(re.finditer(r"(?m)^Art\.\s*\d+º", texto))
     for m in pad.finditer(texto):
@@ -105,18 +84,10 @@ def construir_sem_consolidada():
             miolo = re.sub(r"^Art\.\s*\d+(?:-[A-Z])?\.?", "", caput).replace("\\", "").strip().lstrip(".").strip()
             tocados.add(art)
             if re.fullmatch(r"\(?\s*VETADO\s*\)?\.?", miolo, re.I):
-                # Veto presidencial não introduz texto novo nem revoga o caput anterior.
                 continue
-            # “Art. 105.........” preserva o caput anterior e altera apenas
-            # dispositivos posteriores. Como esta métrica é de caput, manter a
-            # redação base é a reconstrução correta; substituí-la pelas reticências
-            # produziria divergência espúria.
             if not re.fullmatch(r"[.…\s]*", miolo):
                 texto[art] = caput
                 origem_caput[art] = "mp1167" if fonte_mp_caduca else rel
-    # A MP 1.167/2023 caducou sem conversão (ADC 51); para o texto atual, seus
-    # caputs são restabelecidos salvo se ato posterior já os substituiu. O loop
-    # acima é cronológico e registra essa substituição em origem_caput.
     for art, origem in list(origem_caput.items()):
         if origem == "mp1167" and art in original:
             texto[art] = original[art]
@@ -150,7 +121,6 @@ def dias(d):
     return date.fromisoformat(d)
 
 def add_dias_publicacao(pub, n):
-    # LC 95/1998, art. 8º: exclui-se o dia da publicação e inclui-se o do vencimento.
     return dias(pub) + timedelta(days=n)
 
 def add_meses_publicacao(pub, meses):

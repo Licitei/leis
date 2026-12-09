@@ -1,4 +1,3 @@
-//! Exporta dados da extração e provas avaliadas pelo kernel Lean.
 
 use crate::estrutura::{self, Dispositivo, RotuloSegmento};
 use crate::remissoes::Escopo;
@@ -31,7 +30,6 @@ fn literal(texto: &str) -> String {
     s
 }
 
-/// Separa o artigo das designações subordinadas, preservando números e sufixos.
 fn caminho(texto: &str) -> io::Result<(&str, String)> {
     let mut partes = texto.split('/');
     let artigo = partes.next().unwrap_or_default();
@@ -89,7 +87,6 @@ fn exportar_norma(arq: &Path, nome: &str, dir: &Path, catalogo: &mut impl Write)
         fonte,
         "set_option maxRecDepth 4096\nset_option maxHeartbeats 2000000\n"
     )?;
-    // Os dados só são reduzidos em provas. Não é necessário gerar código executável.
     writeln!(
         fonte,
         "private noncomputable def segmentos : Array Segmento := #["

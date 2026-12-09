@@ -383,9 +383,6 @@ fn aplicar_instrucao(
                     ));
                 } else {
                     if !d.caminho.contains('/') {
-                        // Nova redação do caput de um artigo substitui o artigo
-                        // inteiro: dispositivos antigos não reproduzidos no bloco
-                        // não sobrevivem no overlay.
                         let prefixo = format!("{}/", d.caminho);
                         let antigos: Vec<String> = vigentes
                             .keys()
@@ -606,9 +603,6 @@ pub fn lint(texto_pl: &str, grafo: &Grafo, z: i64, arquivo: &str) -> RelatorioLi
         let mut achados =
             aplicar_instrucao(instr, &mut base.0, &base.1, &mut novos, &mut repetidos);
         let ausentes_agora = if matches!(instr.operacao, OperacaoInstrucao::RenumeracaoImplicita) {
-            // A renumeração implícita é um mecanismo auxiliar da instrução
-            // substantiva que a originou; não deve repetir o mesmo diagnóstico
-            // de remissão como se fosse um segundo artigo do PL.
             base.2.clone()
         } else {
             remissoes_ausentes(&base.0)

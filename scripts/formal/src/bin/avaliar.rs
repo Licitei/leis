@@ -1,11 +1,3 @@
-//! Avalia uma varredura do `formal` contra o conjunto dourado verificado manualmente.
-//!
-//! A correspondência é pela chave estável `(tipo, path, trecho)`, nunca pela linha:
-//! edições no texto da norma podem deslocar o achado sem que ele deixe de ser o mesmo.
-//! Quando a chave exata falha, uma correspondência aproximada (fallback) tolera
-//! mudanças de renderização do trecho: normalização de espaços e pontuação,
-//! prefixo comum, `algarismos` em extenso-divergente e o conjunto de limites
-//! em faixas-*. Um achado da varredura nunca cobre dois registros dourados.
 
 use serde_json::{json, Value};
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
@@ -133,14 +125,6 @@ fn peso_conf(conf: &str) -> u8 {
     }
 }
 
-/// Confiança máxima que o scanner emite por construção para o tipo.
-///
-/// `faixas-lacuna-fronteira` e `faixas-sobreposicao-fronteira` são sempre
-/// emitidas em `media` por decisão de projeto (ver `fronteira` em condicoes.rs
-/// e o despacho de confiança em main.rs): uma lacuna ou sobreposição de menos
-/// de R$ 1,00 ou 1 dia é quase sempre diferença de redação, então o scanner
-/// nunca sobe esses tipos para `alta`. Um confirmado desses tipos em `media`
-/// está no teto do seu tipo, não rebaixado.
 fn teto_confianca(tipo: &str) -> &'static str {
     match tipo {
         "faixas-lacuna-fronteira" | "faixas-sobreposicao-fronteira" => "media",
@@ -148,8 +132,6 @@ fn teto_confianca(tipo: &str) -> &'static str {
     }
 }
 
-/// Normaliza um trecho para comparação aproximada: minúsculas, sem pontuação,
-/// com espaços colapsados. Acentos são preservados (o acervo é estável neles).
 fn normalizar(s: &str) -> String {
     let mut out = String::new();
     let mut pendente_espaco = false;
@@ -163,7 +145,6 @@ fn normalizar(s: &str) -> String {
         } else if c.is_whitespace() {
             pendente_espaco = true;
         }
-        // pontuação simplesmente some: "3.763," e "3763" comparam igual
     }
     out
 }
@@ -175,8 +156,6 @@ fn prefixo_comum(a: &str, b: &str) -> usize {
         .count()
 }
 
-/// Correspondência aproximada de trechos: um normalizado é prefixo do outro
-/// ou compartilham ao menos 30 caracteres iniciais normalizados.
 fn trecho_compativel(a: &str, b: &str) -> bool {
     let na = normalizar(a);
     let nb = normalizar(b);
@@ -186,10 +165,6 @@ fn trecho_compativel(a: &str, b: &str) -> bool {
     na.starts_with(&nb) || nb.starts_with(&na) || prefixo_comum(&na, &nb) >= 30
 }
 
-/// Extrai o conjunto ordenado de limites monetários/percentuais de um trecho
-/// de faixas, normalizados para comparação: "R$ 5.000,00" -> "5000", "25,6%"
-/// e "25,60%" -> "25,6%". Milhares com ponto são colapsados; zeros decimais
-/// à direita são descartados.
 fn limites_de_faixas(trecho: &str) -> BTreeSet<String> {
     let mut out = BTreeSet::new();
     let chars: Vec<char> = trecho.chars().collect();
@@ -215,8 +190,6 @@ fn limites_de_faixas(trecho: &str) -> BTreeSet<String> {
 }
 
 fn normalizar_numero(bruto: &str, percentual: bool) -> Option<String> {
-    // separa a parte decimal: a vírgula é o separador decimal no acervo;
-    // um número sem vírgula mas com pontos é inteiro com milhares.
     let (inteiro, decimal) = match bruto.rsplit_once(',') {
         Some((i, d)) if !d.is_empty() && d.chars().all(|c| c.is_ascii_digit()) => (i, d),
         _ => (bruto, ""),
@@ -249,7 +222,6 @@ struct ResumoScan {
 
 struct IndiceScan {
     exato: HashMap<Chave, ResumoScan>,
-    /// entradas únicas por tipo+path, para a correspondência aproximada
     por_tipo_path: HashMap<(String, String), Vec<(String, ResumoScan)>>,
 }
 
@@ -293,8 +265,6 @@ struct Verificado {
 }
 
 impl Verificado {
-    /// Identificador estável na linha de base: ids do conjunto dourado são
-    /// únicos por tipo, não globalmente.
     fn ref_base(&self) -> String {
         format!("{}:{}", self.chave.0, self.id)
     }
@@ -377,7 +347,6 @@ impl Contagens {
 struct Caso<'a> {
     verificado: &'a Verificado,
     estado: Estado,
-    /// como o achado da varredura foi encontrado, se foi
     correspondencia: Option<Correspondencia>,
 }
 
@@ -413,9 +382,6 @@ fn caminho_existe(raiz: &Path, rel: &str) -> bool {
     }
 }
 
-/// Procura na varredura, entre os achados do mesmo tipo e path ainda não
-/// consumidos, um candidato compatível com o registro dourado. Devolve o
-/// trecho exato do candidato escolhido e o mecanismo que casou.
 fn buscar_fallback<'s>(
     v: &Verificado,
     candidatos: &'s [(String, ResumoScan)],
@@ -464,7 +430,6 @@ fn buscar_fallback<'s>(
         let supera = match melhor {
             None => true,
             Some((p_atual, af_atual, _, _)) => {
-                // prefere o mecanismo mais específico e depois a maior afinidade
                 (prio(mec), afinidade) > (p_atual, af_atual)
             }
         };
@@ -491,8 +456,6 @@ fn avaliar_dados<'a>(
     let mut por_veredito: BTreeMap<String, Contagens> = BTreeMap::new();
     let mut por_tipo: BTreeMap<String, Contagens> = BTreeMap::new();
 
-    // primeira passada: correspondência exata; os achados exatos ficam
-    // consumidos e não podem cobrir outro registro pelo fallback
     let mut pendentes = Vec::new();
     for v in verificados {
         if !caminho_existe(raiz, &v.chave.1) {
@@ -515,7 +478,6 @@ fn avaliar_dados<'a>(
         }
     }
 
-    // segunda passada: fallback, sem reusar achado já consumido
     for v in pendentes {
         let vazio = Vec::new();
         let candidatos = scan
@@ -541,7 +503,6 @@ fn avaliar_dados<'a>(
         });
     }
 
-    // reordena os casos na ordem original dos verificados
     let ordem: HashMap<*const Verificado, usize> = verificados
         .iter()
         .enumerate()
@@ -568,9 +529,6 @@ fn avaliar_dados<'a>(
     }
 }
 
-/// Um achado presente conta como coberto quando atinge o teto de confiança
-/// do seu tipo: para a maioria dos tipos o teto é `alta`; para os tipos de
-/// fronteira e para confirmações com mínimo explícito, o teto é `media`.
 fn estado_de(conf: String, minima: &str) -> Estado {
     if peso_conf(&conf) >= peso_conf(minima) {
         Estado::Alta
@@ -609,8 +567,6 @@ struct LinhaBase {
     fp_alta: u64,
     por_tipo: BTreeMap<String, u64>,
     captura_alta: Option<u64>,
-    /// referências "tipo:id" dos confirmados tolerados fora de alta;
-    /// vazio em linhas de base antigas significa portão estrito
     confirmados_fora: BTreeSet<String>,
 }
 
@@ -927,7 +883,6 @@ fn main() {
         let fp_atual = total_fp_alta(&fp_por_tipo);
         let mut falhas = Vec::new();
 
-        // confirmados que saíram de alta sem estarem tolerados na linha de base
         let novos_fora: Vec<&Caso<'_>> = rel
             .casos
             .iter()
@@ -1040,8 +995,6 @@ mod tests {
     fn avaliar(scan: &[Value], gold: &[Value], f: &Fixture) -> Relatorio<'static> {
         let idx = indexar_scan(scan).unwrap();
         let (gold, dup) = verificados_unicos(gold).unwrap();
-        // vaza intencionalmente a referência para simplificar o teste:
-        // o Relatorio tem vida útil limitada ao escopo do teste
         let gold: &'static _ = Box::leak(gold.into_boxed_slice());
         avaliar_dados(&idx, gold, gold.len(), dup, &f.dir)
     }
@@ -1193,7 +1146,6 @@ mod tests {
             "inc:1: ≥ R$ 100,00 e ≤ R$ 300,00; inc:2: ≥ R$ 301,00 e ≤ R$ 600,00",
             "media",
         )];
-        // mesmo conjunto de limites, formatação/ordenação textual diferente
         let gold = vec![gold_json(
             10,
             "faixas-lacuna-fronteira",
@@ -1225,7 +1177,6 @@ mod tests {
     #[test]
     fn confirmado_no_teto_do_tipo_nao_e_rebaixado() {
         let f = Fixture::nova();
-        // faixas-lacuna-fronteira em media: teto do tipo, conta como alta
         let scan = vec![
             scan_json("faixas-lacuna-fronteira", "federal/x.md", "inc:1: ≥ R$ 100,00", "media"),
             scan_json("citacao-data", "federal/x.md", "Lei nº 1.234, de 5 de março de 1990", "media"),
@@ -1246,8 +1197,6 @@ mod tests {
 
     #[test]
     fn catraca_tolera_conhecidos_e_rejeita_novos() {
-        // confirmado fora de alta listado na linha de base não falha;
-        // um novo fora de alta falha
         let dir = std::env::temp_dir().join(format!("formal-base-test-{}", std::process::id()));
         let base_path = dir.join("base.json");
         std::fs::create_dir_all(&dir).unwrap();

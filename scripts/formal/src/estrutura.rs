@@ -1,7 +1,3 @@
-//! Parser estrutural: quebra o corpo de uma norma em dispositivos
-//! (art., §, inciso, alínea), cada um com um caminho estável
-//! ("art:6/inc:13/ali:a"), e marca linhas que são texto citado de outra
-//! norma (blocos de alteração entre aspas).
 
 use regex::Regex;
 use std::collections::{HashMap, HashSet};
@@ -10,7 +6,6 @@ use std::sync::LazyLock;
 pub use crate::nucleo::romano;
 
 pub const ORD: &str = r"\s*(?:\.?[º°]|ª|o\b)?";
-/// "1.022" ou "1022". O ponto de milhar não é o ponto final de "Art. 1.".
 const NUM_ART: &str = r"\d{1,3}(?:\.\d{3})+|\d+";
 
 static LINK: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\[([^\]]*)\]\([^)]*\)").unwrap());
@@ -46,9 +41,6 @@ static RE_PAR_UNICO: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"^(?:P(?i:ar[áa]grafo\s+[úu]nico)\b|§\s*(?i:[úu]nico)\b)").unwrap());
 static RE_INC: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"^([IVXLCDMivxlcdm]+)(?:[-–]([A-Z]))?\s*(?:[-–—]\s*|\.\s+)(\S)").unwrap());
-/// Frase que abre bloco de alteração de outra norma ("passa a vigorar com a seguinte redação:").
-/// "acrescido" exige elemento da estrutura (artigo, capítulo, inciso…) ou "o seguinte:".
-/// "será acrescido das seguintes parcelas:" não abre bloco.
 static RE_ALTERACAO: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(concat!(
         r"(?i)(?:(?:acrescentad[oa]|acrescid[oa]|inclu[íi]d[oa])\s+[oa]\s+seguinte\s*|",
@@ -84,7 +76,6 @@ static RE_VETADO: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?i)\(VETADO")
 static RE_SO_VETADO: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(r"(?i)^[\s.º°ª–—-]*vetad[oa][\s.:;]*$").unwrap()
 });
-/// "1.022" → 1022. "Art. 1." não entra aqui: o ponto final não faz parte do número.
 pub fn sem_milhar(s: &str) -> u32 {
     s.chars().filter(|c| c.is_ascii_digit()).collect::<String>().parse().unwrap_or(0)
 }
@@ -107,31 +98,23 @@ pub enum RotuloSegmento {
 pub struct Dispositivo {
     pub caminho: String,
     pub seg: usize,
-    /// Seção reconhecida pelo cabeçalho. Um reinício sem cabeçalho pode ser ambíguo.
     pub rotulo_segmento: Option<RotuloSegmento>,
     pub linha: usize,
     pub revogado: bool,
-    /// "(VETADO)" — distinto de revogado (LC 95/1998).
     pub vetado: bool,
 }
 
 pub struct Norma {
     pub meta: HashMap<String, String>,
     pub dispositivos: Vec<Dispositivo>,
-    /// segmento (numeração de artigos reinicia em anexos, ADCT) -> caminhos
     pub caminhos: Vec<HashSet<String>>,
-    /// dispositivos lidos dentro de blocos de alteração/citação: não contam como
-    /// estrutura própria, mas impedem acusar remissão quebrada por ambiguidade
     pub sombra: HashSet<String>,
-    /// artigos/§ com itens sem rótulo (fonte perdeu os numerais): estrutura incerta
     pub incertos: HashSet<String>,
     pub linhas_citadas: HashSet<usize>,
     pub linhas_riscadas: HashSet<usize>,
     pub corpo: Vec<String>,
-    /// Presente somente quando uma linha HTML foi dividida em blocos.
     pub linhas_fonte: Vec<usize>,
     pub artigos_seq: Vec<u32>,
-    /// primeiro cabeçalho de anexo em texto simples depois do texto articulado
     pub linha_anexo: Option<usize>,
 }
 
@@ -153,7 +136,6 @@ fn separar_front(texto: &str) -> (HashMap<String, String>, String) {
                     meta.insert(k.trim().to_string(), v.trim().trim_matches('"').to_string());
                 }
             }
-            // O preâmbulo YAML sai, mas as linhas ficam em branco: `linha` continua a do arquivo.
             let prefixo = "---\n".len() + fim + "\n---\n".len();
             let nl = texto[..prefixo].matches('\n').count();
             let corpo = format!("{}{}", "\n".repeat(nl), &texto[prefixo..]);
@@ -227,7 +209,6 @@ fn abre_citacao(s: &str) -> bool {
     if !matches!(abre, '“' | '"' | '„' | '«' | '”') {
         return false;
     }
-    // Definição: "Empresa": … ou "Empresa" — …  A aspa fecha na mesma linha, cedo.
     if let Some(rel) = resto.find(['”', '"', '»']) {
         let fim = rel + resto[rel..].chars().next().map(|c| c.len_utf8()).unwrap_or(1);
         let depois = resto[fim..].trim_start();
@@ -276,7 +257,6 @@ fn artigo(s: &str) -> Option<(u32, Option<&str>, &str)> {
     let c = RE_ART.captures(s)?;
     let rotulo = c.get(0)?.as_str();
     let resto = &s[rotulo.len()..];
-    // Um sufixo colado sem delimitador pode ser uma nota editorial, não um artigo.
     if rotulo.ends_with(|c: char| c.is_ascii_digit()) && resto.starts_with(char::is_alphanumeric)
         || RE_ART_REFERENCIA.is_match(resto.trim_start())
     {
@@ -285,14 +265,12 @@ fn artigo(s: &str) -> Option<(u32, Option<&str>, &str)> {
     Some((sem_milhar(&c[1]), c.get(2).or_else(|| c.get(3)).or_else(|| c.get(4)).map(|m| m.as_str()), resto))
 }
 
-/// Estado de leitura: artigo/§/inciso/alínea correntes.
 #[derive(Default, Clone)]
 struct Cursor {
     art: Option<String>,
     par: Option<String>,
     inc: Option<String>,
     ali: Option<String>,
-    /// último inciso do caput (compilações inserem § no meio da lista do caput)
     ult_inc_caput: u32,
 }
 
@@ -305,8 +283,6 @@ impl Cursor {
         })
     }
 
-    /// Lê a linha; se for dispositivo, avança o cursor e devolve o caminho.
-    /// Para artigo devolve também (número, tem_sufixo).
     fn ler<'a>(&mut self, s: &'a str) -> Option<(String, Option<(u32, bool)>, &'a str)> {
         let m_art = artigo(s).or_else(|| RE_ART_UNICO.find(s).map(|m| (1, None, &s[m.end()..])));
         if let Some((num, suf, resto)) = m_art {
@@ -330,8 +306,6 @@ impl Cursor {
         let inciso = RE_INC.captures(s).and_then(|c| {
             let rotulo = &c[1];
             let r = romano(&rotulo.to_ascii_uppercase())?;
-            // Uma letra minúscula também pode ser alínea. Exige continuidade
-            // da numeração romana e dá precedência à sequência de alíneas.
             if rotulo.len() == 1 && rotulo.as_bytes()[0].is_ascii_lowercase() {
                 let anterior = self.inc.as_deref().and_then(|i| i.split('-').next());
                 let proximo = anterior.and_then(|i| i.parse::<u32>().ok()).unwrap_or(0) + 1;
@@ -343,8 +317,6 @@ impl Cursor {
             Some((c, r))
         });
         if let Some((c, r)) = inciso {
-            // § sem incisos próprios seguido de "IV" quando o caput parou no III:
-            // é a lista do caput continuando, não inciso do parágrafo
             if self.par.is_some() && self.inc.is_none() && r > 1 && r == self.ult_inc_caput + 1 {
                 self.par = None;
             }
@@ -358,7 +330,6 @@ impl Cursor {
             return Some((cam, None, &s[c.get(3)?.start()..]));
         }
         if let Some(c) = RE_ALI.captures(s) {
-            // alínea sob inciso, ou direto sob artigo/§ (comum em normas antigas)
             let al = chave(&c[1], c.get(2).map(|m| m.as_str())).to_lowercase();
             self.ali = Some(al);
             return Some((self.caminho_alinea()?, None, &s[c.get(3)?.start()..]));
@@ -378,7 +349,6 @@ impl Cursor {
     }
 }
 
-/// OCR: "Ill - ", "lI - " (l minúsculo no lugar de I) no rótulo do inciso.
 fn corrigir_ocr_inciso(s: &mut String) {
     let tok: String = s.chars().take_while(|c| "IVXLCDMl".contains(*c)).collect();
     if tok.contains('l') && tok.len() > 1 && tok.len() < 8 {
@@ -390,7 +360,6 @@ fn corrigir_ocr_inciso(s: &mut String) {
     }
 }
 
-// O HTML exportado pode reunir uma sequência inteira de dispositivos numa linha.
 fn separar_blocos_html(corpo: &str) -> (std::borrow::Cow<'_, str>, Vec<usize>) {
     if !corpo.lines().any(linha_html_densa) {
         return (std::borrow::Cow::Borrowed(corpo), Vec::new());
@@ -417,7 +386,6 @@ fn separar_blocos_html(corpo: &str) -> (std::borrow::Cow<'_, str>, Vec<usize>) {
 fn linha_html_densa(linha: &str) -> bool {
     linha.len() > 4000
         && RE_FIM_BLOCO_HTML.find_iter(linha).nth(3).is_some()
-        // A segmentação não deve destacar trechos de um bloco histórico ou vetado.
         && !RE_RISCO_EM_BLOCO_HTML.is_match(linha)
         && RE_INCISOS_EM_LINHA.find_iter(&HTML.replace_all(linha, "")).nth(2).is_some()
 }
@@ -444,7 +412,7 @@ pub fn parse(texto: &str) -> Norma {
     let mut rotulo_segmento = Some(RotuloSegmento::Corpo);
     let mut proximo_rotulo = None;
     let mut cur = Cursor::default();
-    let mut alheio = Cursor::default(); // cursor dentro de blocos de alteração
+    let mut alheio = Cursor::default();
     let mut em_citacao = false;
     let mut abertura = '"';
     let mut citacao_multipla = false;
@@ -477,8 +445,6 @@ pub fn parse(texto: &str) -> Norma {
             let fecha_apenas_trecho = citacao_multipla && sem_anotacoes_finais(texto).ends_with('"');
             em_citacao = !fecha_citacao(texto, abertura) || fecha_apenas_trecho;
         }
-        // Uma aspa fecha só a citação. A alteração pode continuar sem aspas
-        // até o próximo artigo próprio, inclusive depois de um número pulado.
         if em_alteracao && !citada {
             let proprio = artigo(&s).is_some_and(|(num, suf, _)| {
                 !riscada && !s.contains("...") && !s.contains('…')
@@ -495,7 +461,6 @@ pub fn parse(texto: &str) -> Norma {
             || s.len() > 4000;
         if fora {
             n.linhas_citadas.insert(i);
-            // dispositivos alheios: ficam na sombra (com e sem as aspas iniciais)
             let t = s.trim_start_matches(['“', '"', '„', '«', '”', '\'', '‘']).trim_start();
             if alheio.art.is_none() {
                 alheio = cur.clone();
@@ -508,7 +473,6 @@ pub fn parse(texto: &str) -> Norma {
         }
         alheio = Cursor::default();
 
-        // Em redação consolidada, (NR)/(AC) só registra a proveniência.
         let texto = RE_PROVENIENCIA.replace(&s, "");
         if cur.art.is_some() && !riscada {
             let titulo = texto.trim_start_matches('#').trim_start();
@@ -546,7 +510,6 @@ pub fn parse(texto: &str) -> Norma {
             n.caminhos[seg].insert(c.clone());
             n.dispositivos.push(Dispositivo { caminho: c, seg, rotulo_segmento, linha: i, revogado, vetado });
         } else if s.starts_with(['-', '–', '—']) && s.len() > 3 {
-            // item enumerado sem rótulo: a fonte perdeu os numerais
             if let Some(b) = cur.base() {
                 n.incertos.insert(b);
             }
@@ -652,7 +615,6 @@ mod tests {
 
     #[test]
     fn preserva_o_caminho_quando_a_numeracao_reinicia() {
-        // estaduais/GO/br-go-norma-111000.md e federal/br-federal-constituicao-1988-10-05.md
         let n = parse(concat!(
             "Art. 1º Fica aprovado o Regulamento da Secretaria de Estado da Segurança Pública – SSP, constante do Anexo Único deste Decreto.\n",
             "ANEXO ÚNICO\n",
@@ -739,7 +701,6 @@ mod tests {
 
     #[test]
     fn lote2_marcadores_nr_ac_em_alteracao_e_consolidacao() {
-        // federal/br-federal-decreto-2000-05-30-3495.md, arts. 34 e 52 citados pelo art. 1º.
         let t = include_str!("../../../federal/br-federal-decreto-2000-05-30-3495.md");
         let n = parse(t);
         let c = &n.caminhos[0];
@@ -749,12 +710,10 @@ mod tests {
         let n = parse(&sem_aspas);
         assert!(n.caminhos[0].contains("art:2") && n.sombra.contains("art:52/par:8"));
 
-        // estaduais/PE/br-pe-norma-83530.md, arts. 15 e 16 de outra lei, citados pelo art. 9º.
         let n = parse(include_str!("../../../estaduais/PE/br-pe-norma-83530.md"));
         for c in ["art:15", "art:16/inc:1", "art:16/inc:3"] {
             assert!(!n.caminhos[0].contains(c) && n.sombra.contains(c), "{c}");
         }
-        // As mesmas redações dos arts. 15 e 16 isoladas, como em um texto consolidado.
         let n = parse(concat!(
             "Art. 15. A progressão horizontal ou vertical por avaliação de desempenho ocorrerá, após o cumprimento do estágio probatório, para o servidor que for considerado apto ao final do processo anual de avaliação do desempenho. (NR)\n",
             "Art. 16. A progressão anual, horizontal ou vertical, motivada, exclusivamente, por critérios de avaliação do desempenho, observará, ainda, os seguintes requisitos em relação ao servidor: (NR)\n",
@@ -767,43 +726,32 @@ mod tests {
 
     #[test]
     fn lote2_limites_de_citacao() {
-        // municipais/3550308/br-municipal-3550308-lei-2015-01-15-16122.md, arts. 108-A e 109.
         let n = parse(include_str!("../../../municipais/3550308/br-municipal-3550308-lei-2015-01-15-16122.md"));
         assert!(n.sombra.contains("art:108-A"));
         assert!(n.caminhos[0].contains("art:109"));
         assert!(n.caminhos[0].contains("art:126"));
-        // estaduais/SP/br-sp-norma-178360.md, fórmula de apuração.
         assert!(!abre_citacao("“C = (B x Af) - (P x As)”, onde:"));
-        // federal/br-federal-decreto-2020-08-18-10468.md, aspa isolada antes do art. 10.
         let n = parse("“\n\nArt. 10.....................................................................\n” (Vide Decreto nº 10.468) (Vigência)\nArt. 2º Vigente.");
         assert!(n.sombra.contains("art:10") && n.caminhos[0].contains("art:2"));
-        // federal/br-federal-decreto-1961-10-27-51339.md, art. 2º.
         assert!(RE_ALTERACAO.is_match("Art. 2º Ao artigo 3º do Decreto nº 47.491, de 24-12-59, é acrescentado o seguinte:"));
-        // estaduais/SP/br-sp-norma-178582.md, incisos próprios introduzem redações alheias.
         let n = parse(include_str!("../../../estaduais/SP/br-sp-norma-178582.md"));
         assert!(n.caminhos[0].contains("art:2/inc:2"));
         assert!(n.linhas_citadas.contains(&19));
-        // federal/br-federal-lei-2012-11-30-12734.md, anotação depois dos dois pontos.
         let n = parse(include_str!("../../../federal/br-federal-lei-2012-11-30-12734.md"));
         assert!(n.sombra.contains("art:48/inc:2") && !n.caminhos[0].contains("art:48"));
     }
 
     #[test]
     fn lote2_dispositivos_revogados_e_vetados() {
-        // municipais/5201405/br-municipal-5201405-norma-111898.md, arts. 200 e 201.
         let n = parse("~~Art. 200 A estrutura, as paredes e os pavimentos da edificação deverão ser de material resistente a 4 (quatro) horas de fogo, no mínimo.<br>\nArt. 201 As aberturas para iluminação e ventilação dos compartimentos de trabalho ou atividade terão área correspondente a pelo menos 1/6 (um sexto) da área total.~~\nArt. 202 Vigente.");
         assert_eq!(n.linhas_riscadas, HashSet::from([1, 2]));
         assert_eq!(n.dispositivos.iter().map(|d| d.revogado).collect::<Vec<_>>(), [true, true, false]);
-        // municipais/3550308/br-municipal-3550308-lei-1993-09-13-11410.md, til solto após alínea.
         let n = parse("a) ~~Atendente de Enfermagem;~~(Revogada pela Lei nº 11.511/1994)~~<br>\n~~\nArt. 32 – A Jornada de 24 (vinte e quatro) horas semanais.");
         assert!(!n.dispositivos[0].revogado);
-        // estaduais/MS/br-ms-conleg-govato-fee15f28c468b1ab04256e450002eb3e.md, redações do art. 3º.
         let n = parse(include_str!("../../../estaduais/MS/br-ms-conleg-govato-fee15f28c468b1ab04256e450002eb3e.md"));
         assert_eq!(n.dispositivos.iter().filter(|d| d.caminho == "art:3").map(|d| d.revogado).collect::<Vec<_>>(), [true, false]);
-        // estaduais/BA/br-ba-norma-119405.md, marcação HTML do § 1º.
         let n = parse("Art. 1º Processo disciplinar.\n**<REVOGADO>§ 1º** - Concluindo a comissão sindicante pela existência de fato sujeito à pena de advertência.");
         assert!(n.dispositivos[1].revogado);
-        // estaduais/SP/br-sp-norma-1164.md, incisos e artigos vetados por inteiro.
         let n = parse(include_str!("../../../estaduais/SP/br-sp-norma-1164.md"));
         for c in ["art:2/inc:2", "art:3", "art:4", "art:4/par:unico"] {
             assert!(n.dispositivos.iter().any(|d| d.caminho == c && d.vetado && !d.revogado), "{c}");
@@ -817,11 +765,6 @@ mod tests {
 
     #[test]
     fn lote2_rotulos_e_falsos_artigos() {
-        // municipais/5201405/br-municipal-5201405-norma-113831.md, art. 3º.
-        // estaduais/BA/br-ba-norma-130734.md, remissão inicial ao Decreto nº 21.716.
-        // estaduais/BA/br-ba-norma-125812.md, remissão inicial à Lei nº 12.818.
-        // estaduais/BA/br-ba-norma-119405.md, art. 204A e nota editorial.
-        // federal/br-federal-decreto-1960-12-13-49524.md, § único do art. 5º.
         let n = parse(concat!(
             "Art. 1º Texto.\n",
             "Art. 1º do Decreto nº 21.716 de 08 de novembro de 2022: texto citado.\n",
@@ -887,19 +830,14 @@ mod tests {
 
     #[test]
     fn lote2_alineas_itens_incisos_e_anexos() {
-        // estaduais/MG/br-mg-decreto-1987-01-30-26539.md, alínea d.
         let n = parse(include_str!("../../../estaduais/MG/br-mg-decreto-1987-01-30-26539.md"));
         assert!(n.caminhos[0].contains("art:3/inc:1/ali:d"));
-        // estaduais/MT/br-mt-lei-complementar-bbdc289175a1561104256e15004bbc16.md, alínea b, item 1.
         let n = parse(include_str!("../../../estaduais/MT/br-mt-lei-complementar-bbdc289175a1561104256e15004bbc16.md"));
         assert!(n.caminhos[0].contains("art:2/inc:4/ali:b/item:1"));
-        // estaduais/SP/br-sp-norma-12277.md, alínea A; federal/br-federal-decreto-1980-01-28-84438.md, alínea i.
         let n = parse("Art. 1º Texto.\nA) gleba, com 49,92 ha.\nh - a expressão dos funcionários.\ni - a expressão Sede do Fundo.\n");
         assert!(n.caminhos[0].contains("art:1/ali:a") && n.caminhos[0].contains("art:1/ali:i"));
-        // federal/br-federal-medida-provisoria-1999-11-23-1850-11.md, inciso i.
         let n = parse("Art. 1º Texto.\ni - recomendar, para aprovação do Presidente da República.\nii - segundo inciso.\n");
         assert!(n.caminhos[0].contains("art:1/inc:1") && n.caminhos[0].contains("art:1/inc:2"));
-        // federal/br-federal-decreto-2012-04-03-7716.md, cabeçalho ANEXOS.
         assert!(RE_ANEXO.is_match("ANEXOS") && RE_ANEXO.is_match("Anexo I - Quadro"));
     }
 }

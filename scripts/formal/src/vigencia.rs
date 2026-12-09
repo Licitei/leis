@@ -8,8 +8,6 @@ use std::sync::LazyLock;
 #[serde(rename_all = "kebab-case")]
 pub enum PrecisaoData {
     Exata,
-    /// Dia calculado a partir da data de sanção porque a publicação no DOU não
-    /// está comprovada no texto. O dia existe, mas não é uma data oficial exata.
     Estimada,
     Ano,
     Desconhecido,
@@ -187,10 +185,6 @@ fn texto_sem_links(texto: &str) -> String {
     RE_LINK_MD.replace_all(texto, "$1").replace("\r\n", "\n")
 }
 
-/// Publicação oficial do ato. O primeiro "DOU de" do arquivo costuma pertencer
-/// a uma nota de veto ou alteração; só vale a linha editorial de publicação,
-/// preferindo o rodapé "este texto não substitui o publicado no DOU". Sem essa
-/// prova, a data da sanção é uma estimativa e nunca é rotulada como DOU.
 pub fn data_publicacao(texto: &str, meta: &HashMap<String, String>) -> DataJuridica {
     let limpo = texto_sem_links(texto);
     let mut linhas: Vec<&str> = limpo.lines().collect();
@@ -287,10 +281,6 @@ fn numerais_por_extenso(s: &str) -> String {
         ("dois", "2"),
         ("um", "1"),
     ] {
-        // Quando o numeral já vem em algarismos seguido de parênteses —
-        // "1 (um) mês" — preservar o extenso evita duplicar o número antes do
-        // regex. A conversão serve à forma inteiramente por extenso, como
-        // "vinte e quatro meses".
         out = out.replace(&format!(" {extenso} "), &format!(" {n} "));
     }
     out
@@ -467,9 +457,6 @@ pub fn vigencia_padrao(
     let mut clausula = None;
     let mut inicio = DataJuridica::desconhecida("condicao-nao-computavel");
     let mut efeitos = None;
-    // Todas as ocorrências são candidatas. Escolhe-se a primeira computável de
-    // trás para frente (a cláusula final da própria norma), sem descartar as
-    // anteriores nem exigir espaço depois de "em vigor" — incisos vêm após ':'.
     for c in candidatas.iter().rev() {
         let (x, e) = calcular_inicio(&publicacao, c, fundamento.clone());
         if clausula.is_none() {
@@ -515,8 +502,6 @@ pub fn vigencia_padrao(
     }
 }
 
-/// Recalcula uma regra cuja publicação foi comprovada por nota da consolidação
-/// (por exemplo, "publicada no DOU de 17/9/2025"), mantendo a cláusula original.
 pub fn recalcular_com_publicacao(regra: &RegraVigencia, publicacao: DataJuridica) -> RegraVigencia {
     let mut nova = regra.clone();
     nova.publicacao = publicacao;
@@ -627,7 +612,6 @@ mod tests {
 
     #[test]
     fn mes_sem_dia_igual_termina_no_primeiro_do_mes_seguinte_e_vigor_depois() {
-        // Lei 810/1949, arts. 2º e 3º; LC 95/1998, art. 8º, §1º por analogia.
         let texto = "Art. 3º Esta Lei entra em vigor após decorridos 1 (um) mês da data de sua publicação oficial.";
         let r = vigencia_padrao(texto, &meta("2021-01-31"), None);
         assert_eq!(r.inicio.data.as_deref(), Some("2021-03-02"));

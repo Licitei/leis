@@ -14,8 +14,6 @@ z3 = { version = "0.25", features = ["gh-release"], optional = true }
 
 [features]
 default = ["solver"]
-# Z3 (SMT) para condições, faixas e certificados. Sem ela compila só o núcleo puro
-# (é assim que o Kani verifica: cargo kani --no-default-features).
 solver = ["dep:z3"]
 
 [lints.rust]
