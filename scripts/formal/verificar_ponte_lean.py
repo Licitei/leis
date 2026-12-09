@@ -31,7 +31,14 @@ def checar_fontes_em_modulos() -> int:
     padrao_direto = re.compile(r'⟨"(federal/[^"]+)",\s*"([^"]+)",\s*(\d+),\s*(\d+)⟩')
     padrao_14133 = re.compile(r'clausulaRegraArt55\s+"([^"]+)"\s+"([^"]+)"\s+(\d+)\s+(\d+)\s+\.\w+\s+(\d+)')
     total = 0
-    for nome in ("Parametros14133.lean", "Licitacoes.lean", "DispensaMEEPP.lean", "ReformaTributaria.lean", "Lindb.lean"):
+    for nome in (
+        "Parametros14133.lean",
+        "Licitacoes.lean",
+        "DispensaMEEPP.lean",
+        "ReformaTributaria.lean",
+        "Lindb.lean",
+        "CenariosReforma.lean",
+    ):
         texto = (LEAN_DIR / nome).read_text(encoding="utf-8")
         for m in padrao_direto.finditer(texto):
             rel, disp, ini, fim = m.group(1), m.group(2), int(m.group(3)), int(m.group(4))
@@ -241,15 +248,74 @@ def checar_lindb() -> int:
     return len(esperados)
 
 
+def checar_cenarios_reforma() -> int:
+    texto = (LEAN_DIR / "CenariosReforma.lean").read_text(encoding="utf-8")
+    padrao_fonte = re.compile(
+        r'def\s+(fonte\w+)\s*:\s*Fonte\s*:=\s*\n\s*⟨"(federal/[^"]+)",\s*"([^"]+)",\s*(\d+),\s*(\d+)⟩'
+    )
+    fontes = {
+        m.group(1): (m.group(2), m.group(3), int(m.group(4)), int(m.group(5)))
+        for m in padrao_fonte.finditer(texto)
+    }
+    ancoras: dict[str, tuple[str, tuple[str, ...]]] = {
+        "fonteADCT125Par1e2": (EC132, ("§ 1º", "compensado", "§ 2º", "60 (sessenta) dias")),
+        "fonteADCT125Par4": (EC132, ("§ 4º", "obrigações acessórias", "dispensados do seu recolhimento")),
+        "fonteADCT126IncI": (EC132, ("Art. 126.", "A partir de 2027:", "art. 195, V")),
+        "fonteADCT126IncII": (EC132, ("II -", "serão extintas", "art. 195, I", "art. 239")),
+        "fonteADCT126IncIIIa": (EC132, ("art. 153, IV", "alíquotas reduzidas a zero", "Zona Franca de Manaus")),
+        "fonteADCT130IncI": (EC132, ("Art. 130.", "Resolução do Senado Federal fixará", "alíquotas de referência", "2027 a 2033")),
+        "fonteLC214Art348IncIeII": (LC214, ("Art. 348", "compensado", "60 (sessenta) dias")),
+        "fonteLC214Art348IncIIIb": (LC214, ("exceto em relação aos combustíveis e biocombustíveis", "arts. 172 a 180")),
+        "fonteLC214Art348IncIIIc": (LC214, ("Simples Nacional", "não serão aplicadas")),
+        "fonteLC214Art348Par1e2": (LC214, ("§ 1º", "dispensado o recolhimento", "§ 2º", "pagamento integral")),
+        "fonteLC214Art349IncI": (LC214, ("Art. 349", "resolução do Senado Federal fixará", "2027 a 2033", "alíquota de referência da CBS")),
+        "fonteLC214Art454": (
+            LC214,
+            (
+                "Art. 454",
+                "1º de janeiro de 2027",
+                "alíquotas do IPI ficam reduzidas a zero",
+                "inferior a 6,5%",
+                "Tipi vigente em 31 de dezembro de 2023",
+                "industrializados na Zona Franca de Manaus no ano de 2024",
+                "projeto técnico-econômico aprovado",
+                "tecnologia da informação e comunicação",
+                "O Poder Executivo da União divulgará a lista",
+            ),
+        ),
+        "fonteLC214Art542": (LC214, ("Art. 542", "1º de janeiro de 2027", "Lei Complementar nº 7", "Lei Complementar nº 70")),
+        "fonteLC214Art544IncIII": (LC214, ("Art. 544", "1º de janeiro de 2027", "542")),
+    }
+    if set(fontes) != set(ancoras):
+        raise SystemExit(
+            f"CenariosReforma.lean: conjunto de fontes ({sorted(fontes)}) difere das âncoras ({sorted(ancoras)})"
+        )
+    n = 0
+    for nome, (rel_esperado, trechos) in ancoras.items():
+        rel, disp, ini, fim = fontes[nome]
+        if rel != rel_esperado:
+            raise SystemExit(f"CenariosReforma.lean: {nome} aponta para {rel}, esperado {rel_esperado}")
+        span = trecho_span(rel, ini, fim)
+        for trecho in trechos:
+            if trecho not in span:
+                raise SystemExit(
+                    f"CenariosReforma.lean: {nome} ({disp}) espera {trecho!r} em {rel}:{ini}-{fim}"
+                )
+        n += 1
+    return n
+
+
 def main() -> None:
     fontes = checar_fontes_em_modulos()
     valores = checar_valores_art182()
     ancoras = checar_constantes_lc123_lc238()
     reforma = checar_reforma_tributaria()
     lindb = checar_lindb()
+    cenarios = checar_cenarios_reforma()
     print(
         f"ponte texto -> Lean ok: {fontes} fontes, {valores} valores art. 182, {ancoras} âncoras LC 123/LC 238, "
-        f"{reforma} âncoras da reforma tributária e {lindb} âncoras LINDB/LC 95 conferidos contra o acervo"
+        f"{reforma} âncoras da reforma tributária, {lindb} âncoras LINDB/LC 95 e "
+        f"{cenarios} âncoras de cenários da reforma conferidos contra o acervo"
     )
 
 

@@ -1,0 +1,1333 @@
+{
+  "gerador": "lake exe cenarios (Formal.CenariosReforma)",
+  "unidade_aliquota": "bps (centesimos de ponto percentual; 100 = 1,00%)",
+  "unidade_valor": "centavos",
+  "escopo": "Modelo experimental em Lean sobre EC 132/2023 e LC 214/2025 para empresa no regime regular; exclui ICMS e ISS (reducao so a partir de 2029, ADCT art. 128), produtos com industrializacao incentivada na ZFM (ADCT art. 126, III, a; LC 214, art. 454), combustiveis em regime especifico e o regime proprio do Simples Nacional em 2027. Dados da empresa e parametros nao fixados em lei sao exemplos ilustrativos.",
+  "cenarios": [
+    {
+      "id": "empresa-nova-servicos-r-menor-que-pis-cofins",
+      "descricao": "Empresa nova (servicos, regime regular, obrigacoes acessorias em dia em 2026) com parametro de exemplo r_CBS = 8,00% abaixo de PIS/Cofins de exemplo 9,25%",
+      "dados_empresa": {
+        "exemplo": true,
+        "setor": "servicos (exemplo)",
+        "receita_anual_centavos": 100000000,
+        "optante_simples": false,
+        "cumpre_obrigacoes_acessorias_2026": true,
+        "combustivel_regime_especifico": false,
+        "produto_com_industrializacao_incentivada_zfm": false
+      },
+      "parametros_exemplo": {
+        "origem": "parametro_exemplo_nao_fixado_na_ec132_lc214",
+        "aliquota_referencia_cbs_bps": 800,
+        "aliquota_pis_cofins_2026_bps": 925,
+        "aliquota_ipi_2026_bps": 0
+      },
+      "ano_2026": {
+        "ano": 2026,
+        "aliquota_ibs_estadual_bps": 10,
+        "aliquota_ibs_municipal_bps": 0,
+        "aliquota_cbs_bps": 90,
+        "aliquota_ibs_cbs_nominal_bps": 100,
+        "aliquota_ibs_cbs_recolhida_bps": 0,
+        "aliquota_compensada_pis_cofins_bps": 0,
+        "aliquota_excedente_art348_ii_bps": 0,
+        "aliquota_pis_cofins_bruta_bps": 925,
+        "aliquota_pis_cofins_liquida_bps": 925,
+        "aliquota_ipi_bps": 0,
+        "aliquota_total_efetiva_bps": 925,
+        "valor_ibs_cbs_nominal_centavos": 1000000,
+        "valor_ibs_cbs_recolhido_centavos": 0,
+        "valor_compensado_pis_cofins_centavos": 0,
+        "valor_excedente_art348_ii_centavos": 0,
+        "valor_pis_cofins_liquido_centavos": 9250000,
+        "valor_ipi_centavos": 0,
+        "valor_total_efetivo_centavos": 9250000,
+        "dispensado_ibs_cbs": true,
+        "fontes": [
+          {
+            "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+            "dispositivo": "art. 343, caput",
+            "linha_inicio": 5409,
+            "linha_fim": 5409
+          },
+          {
+            "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+            "dispositivo": "art. 2º (ADCT, art. 125, caput)",
+            "linha_inicio": 599,
+            "linha_fim": 599
+          },
+          {
+            "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+            "dispositivo": "art. 346",
+            "linha_inicio": 5437,
+            "linha_fim": 5437
+          },
+          {
+            "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+            "dispositivo": "art. 2º (ADCT, art. 125, § 4º)",
+            "linha_inicio": 611,
+            "linha_fim": 611
+          },
+          {
+            "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+            "dispositivo": "art. 348, §§ 1º e 2º",
+            "linha_inicio": 5471,
+            "linha_fim": 5473
+          }
+        ]
+      },
+      "ano_2027": {
+        "ano": 2027,
+        "aliquota_ibs_estadual_bps": 5,
+        "aliquota_ibs_municipal_bps": 5,
+        "aliquota_cbs_bps": 790,
+        "aliquota_ibs_cbs_nominal_bps": 800,
+        "aliquota_ibs_cbs_recolhida_bps": 800,
+        "aliquota_compensada_pis_cofins_bps": 0,
+        "aliquota_excedente_art348_ii_bps": 0,
+        "aliquota_pis_cofins_bruta_bps": 0,
+        "aliquota_pis_cofins_liquida_bps": 0,
+        "aliquota_ipi_bps": 0,
+        "aliquota_total_efetiva_bps": 800,
+        "valor_ibs_cbs_nominal_centavos": 8000000,
+        "valor_ibs_cbs_recolhido_centavos": 8000000,
+        "valor_compensado_pis_cofins_centavos": 0,
+        "valor_excedente_art348_ii_centavos": 0,
+        "valor_pis_cofins_liquido_centavos": 0,
+        "valor_ipi_centavos": 0,
+        "valor_total_efetivo_centavos": 8000000,
+        "dispensado_ibs_cbs": false,
+        "fontes": [
+          {
+            "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+            "dispositivo": "art. 2º (ADCT, art. 127, caput)",
+            "linha_inicio": 629,
+            "linha_fim": 629
+          },
+          {
+            "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+            "dispositivo": "art. 344, caput",
+            "linha_inicio": 5417,
+            "linha_fim": 5417
+          },
+          {
+            "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+            "dispositivo": "art. 2º (ADCT, art. 127, caput e parágrafo único)",
+            "linha_inicio": 629,
+            "linha_fim": 631
+          },
+          {
+            "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+            "dispositivo": "art. 347, caput",
+            "linha_inicio": 5439,
+            "linha_fim": 5439
+          },
+          {
+            "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+            "dispositivo": "art. 2º (ADCT, art. 126, I, a)",
+            "linha_inicio": 613,
+            "linha_fim": 617
+          },
+          {
+            "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+            "dispositivo": "art. 2º (ADCT, art. 126, II)",
+            "linha_inicio": 621,
+            "linha_fim": 621
+          },
+          {
+            "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+            "dispositivo": "art. 2º (ADCT, art. 126, III, a)",
+            "linha_inicio": 623,
+            "linha_fim": 625
+          },
+          {
+            "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+            "dispositivo": "art. 2º (ADCT, art. 130, caput e I)",
+            "linha_inicio": 651,
+            "linha_fim": 655
+          },
+          {
+            "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+            "dispositivo": "art. 349, I",
+            "linha_inicio": 5483,
+            "linha_fim": 5485
+          },
+          {
+            "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+            "dispositivo": "art. 542, caput, I e III",
+            "linha_inicio": 8871,
+            "linha_fim": 8881
+          },
+          {
+            "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+            "dispositivo": "art. 544, caput e III",
+            "linha_inicio": 9367,
+            "linha_fim": 9373
+          }
+        ]
+      },
+      "diferenca_ibs_cbs_nominal_centavos": 7000000,
+      "direcao_ibs_cbs_nominal": "mais",
+      "diferenca_total_efetivo_centavos": -1250000,
+      "direcao_total_efetivo": "menos",
+      "fontes": [
+        {
+          "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+          "dispositivo": "art. 343, caput",
+          "linha_inicio": 5409,
+          "linha_fim": 5409
+        },
+        {
+          "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+          "dispositivo": "art. 2º (ADCT, art. 125, caput)",
+          "linha_inicio": 599,
+          "linha_fim": 599
+        },
+        {
+          "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+          "dispositivo": "art. 346",
+          "linha_inicio": 5437,
+          "linha_fim": 5437
+        },
+        {
+          "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+          "dispositivo": "art. 2º (ADCT, art. 125, § 4º)",
+          "linha_inicio": 611,
+          "linha_fim": 611
+        },
+        {
+          "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+          "dispositivo": "art. 348, §§ 1º e 2º",
+          "linha_inicio": 5471,
+          "linha_fim": 5473
+        },
+        {
+          "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+          "dispositivo": "art. 2º (ADCT, art. 127, caput)",
+          "linha_inicio": 629,
+          "linha_fim": 629
+        },
+        {
+          "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+          "dispositivo": "art. 344, caput",
+          "linha_inicio": 5417,
+          "linha_fim": 5417
+        },
+        {
+          "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+          "dispositivo": "art. 2º (ADCT, art. 127, caput e parágrafo único)",
+          "linha_inicio": 629,
+          "linha_fim": 631
+        },
+        {
+          "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+          "dispositivo": "art. 347, caput",
+          "linha_inicio": 5439,
+          "linha_fim": 5439
+        },
+        {
+          "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+          "dispositivo": "art. 2º (ADCT, art. 126, I, a)",
+          "linha_inicio": 613,
+          "linha_fim": 617
+        },
+        {
+          "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+          "dispositivo": "art. 2º (ADCT, art. 126, II)",
+          "linha_inicio": 621,
+          "linha_fim": 621
+        },
+        {
+          "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+          "dispositivo": "art. 2º (ADCT, art. 126, III, a)",
+          "linha_inicio": 623,
+          "linha_fim": 625
+        },
+        {
+          "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+          "dispositivo": "art. 2º (ADCT, art. 130, caput e I)",
+          "linha_inicio": 651,
+          "linha_fim": 655
+        },
+        {
+          "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+          "dispositivo": "art. 349, I",
+          "linha_inicio": 5483,
+          "linha_fim": 5485
+        },
+        {
+          "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+          "dispositivo": "art. 542, caput, I e III",
+          "linha_inicio": 8871,
+          "linha_fim": 8881
+        },
+        {
+          "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+          "dispositivo": "art. 544, caput e III",
+          "linha_inicio": 9367,
+          "linha_fim": 9373
+        }
+      ]
+    },
+    {
+      "id": "empresa-nova-servicos-r-igual-a-pis-cofins",
+      "descricao": "Empresa nova (servicos, regime regular, obrigacoes acessorias em dia em 2026) no ponto de equilibrio de exemplo r_CBS = PIS/Cofins = 9,25%",
+      "dados_empresa": {
+        "exemplo": true,
+        "setor": "servicos (exemplo)",
+        "receita_anual_centavos": 100000000,
+        "optante_simples": false,
+        "cumpre_obrigacoes_acessorias_2026": true,
+        "combustivel_regime_especifico": false,
+        "produto_com_industrializacao_incentivada_zfm": false
+      },
+      "parametros_exemplo": {
+        "origem": "parametro_exemplo_nao_fixado_na_ec132_lc214",
+        "aliquota_referencia_cbs_bps": 925,
+        "aliquota_pis_cofins_2026_bps": 925,
+        "aliquota_ipi_2026_bps": 0
+      },
+      "ano_2026": {
+        "ano": 2026,
+        "aliquota_ibs_estadual_bps": 10,
+        "aliquota_ibs_municipal_bps": 0,
+        "aliquota_cbs_bps": 90,
+        "aliquota_ibs_cbs_nominal_bps": 100,
+        "aliquota_ibs_cbs_recolhida_bps": 0,
+        "aliquota_compensada_pis_cofins_bps": 0,
+        "aliquota_excedente_art348_ii_bps": 0,
+        "aliquota_pis_cofins_bruta_bps": 925,
+        "aliquota_pis_cofins_liquida_bps": 925,
+        "aliquota_ipi_bps": 0,
+        "aliquota_total_efetiva_bps": 925,
+        "valor_ibs_cbs_nominal_centavos": 1000000,
+        "valor_ibs_cbs_recolhido_centavos": 0,
+        "valor_compensado_pis_cofins_centavos": 0,
+        "valor_excedente_art348_ii_centavos": 0,
+        "valor_pis_cofins_liquido_centavos": 9250000,
+        "valor_ipi_centavos": 0,
+        "valor_total_efetivo_centavos": 9250000,
+        "dispensado_ibs_cbs": true,
+        "fontes": [
+          {
+            "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+            "dispositivo": "art. 343, caput",
+            "linha_inicio": 5409,
+            "linha_fim": 5409
+          },
+          {
+            "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+            "dispositivo": "art. 2º (ADCT, art. 125, caput)",
+            "linha_inicio": 599,
+            "linha_fim": 599
+          },
+          {
+            "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+            "dispositivo": "art. 346",
+            "linha_inicio": 5437,
+            "linha_fim": 5437
+          },
+          {
+            "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+            "dispositivo": "art. 2º (ADCT, art. 125, § 4º)",
+            "linha_inicio": 611,
+            "linha_fim": 611
+          },
+          {
+            "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+            "dispositivo": "art. 348, §§ 1º e 2º",
+            "linha_inicio": 5471,
+            "linha_fim": 5473
+          }
+        ]
+      },
+      "ano_2027": {
+        "ano": 2027,
+        "aliquota_ibs_estadual_bps": 5,
+        "aliquota_ibs_municipal_bps": 5,
+        "aliquota_cbs_bps": 915,
+        "aliquota_ibs_cbs_nominal_bps": 925,
+        "aliquota_ibs_cbs_recolhida_bps": 925,
+        "aliquota_compensada_pis_cofins_bps": 0,
+        "aliquota_excedente_art348_ii_bps": 0,
+        "aliquota_pis_cofins_bruta_bps": 0,
+        "aliquota_pis_cofins_liquida_bps": 0,
+        "aliquota_ipi_bps": 0,
+        "aliquota_total_efetiva_bps": 925,
+        "valor_ibs_cbs_nominal_centavos": 9250000,
+        "valor_ibs_cbs_recolhido_centavos": 9250000,
+        "valor_compensado_pis_cofins_centavos": 0,
+        "valor_excedente_art348_ii_centavos": 0,
+        "valor_pis_cofins_liquido_centavos": 0,
+        "valor_ipi_centavos": 0,
+        "valor_total_efetivo_centavos": 9250000,
+        "dispensado_ibs_cbs": false,
+        "fontes": [
+          {
+            "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+            "dispositivo": "art. 2º (ADCT, art. 127, caput)",
+            "linha_inicio": 629,
+            "linha_fim": 629
+          },
+          {
+            "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+            "dispositivo": "art. 344, caput",
+            "linha_inicio": 5417,
+            "linha_fim": 5417
+          },
+          {
+            "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+            "dispositivo": "art. 2º (ADCT, art. 127, caput e parágrafo único)",
+            "linha_inicio": 629,
+            "linha_fim": 631
+          },
+          {
+            "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+            "dispositivo": "art. 347, caput",
+            "linha_inicio": 5439,
+            "linha_fim": 5439
+          },
+          {
+            "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+            "dispositivo": "art. 2º (ADCT, art. 126, I, a)",
+            "linha_inicio": 613,
+            "linha_fim": 617
+          },
+          {
+            "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+            "dispositivo": "art. 2º (ADCT, art. 126, II)",
+            "linha_inicio": 621,
+            "linha_fim": 621
+          },
+          {
+            "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+            "dispositivo": "art. 2º (ADCT, art. 126, III, a)",
+            "linha_inicio": 623,
+            "linha_fim": 625
+          },
+          {
+            "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+            "dispositivo": "art. 2º (ADCT, art. 130, caput e I)",
+            "linha_inicio": 651,
+            "linha_fim": 655
+          },
+          {
+            "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+            "dispositivo": "art. 349, I",
+            "linha_inicio": 5483,
+            "linha_fim": 5485
+          },
+          {
+            "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+            "dispositivo": "art. 542, caput, I e III",
+            "linha_inicio": 8871,
+            "linha_fim": 8881
+          },
+          {
+            "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+            "dispositivo": "art. 544, caput e III",
+            "linha_inicio": 9367,
+            "linha_fim": 9373
+          }
+        ]
+      },
+      "diferenca_ibs_cbs_nominal_centavos": 8250000,
+      "direcao_ibs_cbs_nominal": "mais",
+      "diferenca_total_efetivo_centavos": 0,
+      "direcao_total_efetivo": "igual",
+      "fontes": [
+        {
+          "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+          "dispositivo": "art. 343, caput",
+          "linha_inicio": 5409,
+          "linha_fim": 5409
+        },
+        {
+          "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+          "dispositivo": "art. 2º (ADCT, art. 125, caput)",
+          "linha_inicio": 599,
+          "linha_fim": 599
+        },
+        {
+          "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+          "dispositivo": "art. 346",
+          "linha_inicio": 5437,
+          "linha_fim": 5437
+        },
+        {
+          "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+          "dispositivo": "art. 2º (ADCT, art. 125, § 4º)",
+          "linha_inicio": 611,
+          "linha_fim": 611
+        },
+        {
+          "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+          "dispositivo": "art. 348, §§ 1º e 2º",
+          "linha_inicio": 5471,
+          "linha_fim": 5473
+        },
+        {
+          "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+          "dispositivo": "art. 2º (ADCT, art. 127, caput)",
+          "linha_inicio": 629,
+          "linha_fim": 629
+        },
+        {
+          "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+          "dispositivo": "art. 344, caput",
+          "linha_inicio": 5417,
+          "linha_fim": 5417
+        },
+        {
+          "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+          "dispositivo": "art. 2º (ADCT, art. 127, caput e parágrafo único)",
+          "linha_inicio": 629,
+          "linha_fim": 631
+        },
+        {
+          "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+          "dispositivo": "art. 347, caput",
+          "linha_inicio": 5439,
+          "linha_fim": 5439
+        },
+        {
+          "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+          "dispositivo": "art. 2º (ADCT, art. 126, I, a)",
+          "linha_inicio": 613,
+          "linha_fim": 617
+        },
+        {
+          "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+          "dispositivo": "art. 2º (ADCT, art. 126, II)",
+          "linha_inicio": 621,
+          "linha_fim": 621
+        },
+        {
+          "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+          "dispositivo": "art. 2º (ADCT, art. 126, III, a)",
+          "linha_inicio": 623,
+          "linha_fim": 625
+        },
+        {
+          "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+          "dispositivo": "art. 2º (ADCT, art. 130, caput e I)",
+          "linha_inicio": 651,
+          "linha_fim": 655
+        },
+        {
+          "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+          "dispositivo": "art. 349, I",
+          "linha_inicio": 5483,
+          "linha_fim": 5485
+        },
+        {
+          "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+          "dispositivo": "art. 542, caput, I e III",
+          "linha_inicio": 8871,
+          "linha_fim": 8881
+        },
+        {
+          "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+          "dispositivo": "art. 544, caput e III",
+          "linha_inicio": 9367,
+          "linha_fim": 9373
+        }
+      ]
+    },
+    {
+      "id": "empresa-nova-servicos-r-maior-que-pis-cofins",
+      "descricao": "Empresa nova (servicos, regime regular, obrigacoes acessorias em dia em 2026) com parametro de exemplo r_CBS = 10,00% acima de PIS/Cofins de exemplo 3,65%",
+      "dados_empresa": {
+        "exemplo": true,
+        "setor": "servicos (exemplo)",
+        "receita_anual_centavos": 100000000,
+        "optante_simples": false,
+        "cumpre_obrigacoes_acessorias_2026": true,
+        "combustivel_regime_especifico": false,
+        "produto_com_industrializacao_incentivada_zfm": false
+      },
+      "parametros_exemplo": {
+        "origem": "parametro_exemplo_nao_fixado_na_ec132_lc214",
+        "aliquota_referencia_cbs_bps": 1000,
+        "aliquota_pis_cofins_2026_bps": 365,
+        "aliquota_ipi_2026_bps": 0
+      },
+      "ano_2026": {
+        "ano": 2026,
+        "aliquota_ibs_estadual_bps": 10,
+        "aliquota_ibs_municipal_bps": 0,
+        "aliquota_cbs_bps": 90,
+        "aliquota_ibs_cbs_nominal_bps": 100,
+        "aliquota_ibs_cbs_recolhida_bps": 0,
+        "aliquota_compensada_pis_cofins_bps": 0,
+        "aliquota_excedente_art348_ii_bps": 0,
+        "aliquota_pis_cofins_bruta_bps": 365,
+        "aliquota_pis_cofins_liquida_bps": 365,
+        "aliquota_ipi_bps": 0,
+        "aliquota_total_efetiva_bps": 365,
+        "valor_ibs_cbs_nominal_centavos": 1000000,
+        "valor_ibs_cbs_recolhido_centavos": 0,
+        "valor_compensado_pis_cofins_centavos": 0,
+        "valor_excedente_art348_ii_centavos": 0,
+        "valor_pis_cofins_liquido_centavos": 3650000,
+        "valor_ipi_centavos": 0,
+        "valor_total_efetivo_centavos": 3650000,
+        "dispensado_ibs_cbs": true,
+        "fontes": [
+          {
+            "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+            "dispositivo": "art. 343, caput",
+            "linha_inicio": 5409,
+            "linha_fim": 5409
+          },
+          {
+            "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+            "dispositivo": "art. 2º (ADCT, art. 125, caput)",
+            "linha_inicio": 599,
+            "linha_fim": 599
+          },
+          {
+            "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+            "dispositivo": "art. 346",
+            "linha_inicio": 5437,
+            "linha_fim": 5437
+          },
+          {
+            "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+            "dispositivo": "art. 2º (ADCT, art. 125, § 4º)",
+            "linha_inicio": 611,
+            "linha_fim": 611
+          },
+          {
+            "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+            "dispositivo": "art. 348, §§ 1º e 2º",
+            "linha_inicio": 5471,
+            "linha_fim": 5473
+          }
+        ]
+      },
+      "ano_2027": {
+        "ano": 2027,
+        "aliquota_ibs_estadual_bps": 5,
+        "aliquota_ibs_municipal_bps": 5,
+        "aliquota_cbs_bps": 990,
+        "aliquota_ibs_cbs_nominal_bps": 1000,
+        "aliquota_ibs_cbs_recolhida_bps": 1000,
+        "aliquota_compensada_pis_cofins_bps": 0,
+        "aliquota_excedente_art348_ii_bps": 0,
+        "aliquota_pis_cofins_bruta_bps": 0,
+        "aliquota_pis_cofins_liquida_bps": 0,
+        "aliquota_ipi_bps": 0,
+        "aliquota_total_efetiva_bps": 1000,
+        "valor_ibs_cbs_nominal_centavos": 10000000,
+        "valor_ibs_cbs_recolhido_centavos": 10000000,
+        "valor_compensado_pis_cofins_centavos": 0,
+        "valor_excedente_art348_ii_centavos": 0,
+        "valor_pis_cofins_liquido_centavos": 0,
+        "valor_ipi_centavos": 0,
+        "valor_total_efetivo_centavos": 10000000,
+        "dispensado_ibs_cbs": false,
+        "fontes": [
+          {
+            "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+            "dispositivo": "art. 2º (ADCT, art. 127, caput)",
+            "linha_inicio": 629,
+            "linha_fim": 629
+          },
+          {
+            "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+            "dispositivo": "art. 344, caput",
+            "linha_inicio": 5417,
+            "linha_fim": 5417
+          },
+          {
+            "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+            "dispositivo": "art. 2º (ADCT, art. 127, caput e parágrafo único)",
+            "linha_inicio": 629,
+            "linha_fim": 631
+          },
+          {
+            "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+            "dispositivo": "art. 347, caput",
+            "linha_inicio": 5439,
+            "linha_fim": 5439
+          },
+          {
+            "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+            "dispositivo": "art. 2º (ADCT, art. 126, I, a)",
+            "linha_inicio": 613,
+            "linha_fim": 617
+          },
+          {
+            "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+            "dispositivo": "art. 2º (ADCT, art. 126, II)",
+            "linha_inicio": 621,
+            "linha_fim": 621
+          },
+          {
+            "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+            "dispositivo": "art. 2º (ADCT, art. 126, III, a)",
+            "linha_inicio": 623,
+            "linha_fim": 625
+          },
+          {
+            "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+            "dispositivo": "art. 2º (ADCT, art. 130, caput e I)",
+            "linha_inicio": 651,
+            "linha_fim": 655
+          },
+          {
+            "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+            "dispositivo": "art. 349, I",
+            "linha_inicio": 5483,
+            "linha_fim": 5485
+          },
+          {
+            "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+            "dispositivo": "art. 542, caput, I e III",
+            "linha_inicio": 8871,
+            "linha_fim": 8881
+          },
+          {
+            "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+            "dispositivo": "art. 544, caput e III",
+            "linha_inicio": 9367,
+            "linha_fim": 9373
+          }
+        ]
+      },
+      "diferenca_ibs_cbs_nominal_centavos": 9000000,
+      "direcao_ibs_cbs_nominal": "mais",
+      "diferenca_total_efetivo_centavos": 6350000,
+      "direcao_total_efetivo": "mais",
+      "fontes": [
+        {
+          "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+          "dispositivo": "art. 343, caput",
+          "linha_inicio": 5409,
+          "linha_fim": 5409
+        },
+        {
+          "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+          "dispositivo": "art. 2º (ADCT, art. 125, caput)",
+          "linha_inicio": 599,
+          "linha_fim": 599
+        },
+        {
+          "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+          "dispositivo": "art. 346",
+          "linha_inicio": 5437,
+          "linha_fim": 5437
+        },
+        {
+          "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+          "dispositivo": "art. 2º (ADCT, art. 125, § 4º)",
+          "linha_inicio": 611,
+          "linha_fim": 611
+        },
+        {
+          "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+          "dispositivo": "art. 348, §§ 1º e 2º",
+          "linha_inicio": 5471,
+          "linha_fim": 5473
+        },
+        {
+          "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+          "dispositivo": "art. 2º (ADCT, art. 127, caput)",
+          "linha_inicio": 629,
+          "linha_fim": 629
+        },
+        {
+          "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+          "dispositivo": "art. 344, caput",
+          "linha_inicio": 5417,
+          "linha_fim": 5417
+        },
+        {
+          "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+          "dispositivo": "art. 2º (ADCT, art. 127, caput e parágrafo único)",
+          "linha_inicio": 629,
+          "linha_fim": 631
+        },
+        {
+          "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+          "dispositivo": "art. 347, caput",
+          "linha_inicio": 5439,
+          "linha_fim": 5439
+        },
+        {
+          "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+          "dispositivo": "art. 2º (ADCT, art. 126, I, a)",
+          "linha_inicio": 613,
+          "linha_fim": 617
+        },
+        {
+          "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+          "dispositivo": "art. 2º (ADCT, art. 126, II)",
+          "linha_inicio": 621,
+          "linha_fim": 621
+        },
+        {
+          "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+          "dispositivo": "art. 2º (ADCT, art. 126, III, a)",
+          "linha_inicio": 623,
+          "linha_fim": 625
+        },
+        {
+          "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+          "dispositivo": "art. 2º (ADCT, art. 130, caput e I)",
+          "linha_inicio": 651,
+          "linha_fim": 655
+        },
+        {
+          "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+          "dispositivo": "art. 349, I",
+          "linha_inicio": 5483,
+          "linha_fim": 5485
+        },
+        {
+          "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+          "dispositivo": "art. 542, caput, I e III",
+          "linha_inicio": 8871,
+          "linha_fim": 8881
+        },
+        {
+          "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+          "dispositivo": "art. 544, caput e III",
+          "linha_inicio": 9367,
+          "linha_fim": 9373
+        }
+      ]
+    },
+    {
+      "id": "empresa-nova-industria-produto-sem-zfm-ipi-zerado-2027",
+      "descricao": "Empresa nova industrial com produto sem industrializacao incentivada na ZFM (regime regular, obrigacoes acessorias em dia em 2026) com parametros de exemplo r_CBS = 9,00%, PIS/Cofins = 9,25% e IPI = 5,00% zerado em 2027",
+      "dados_empresa": {
+        "exemplo": true,
+        "setor": "industria - produto sem industrializacao incentivada na ZFM (exemplo)",
+        "receita_anual_centavos": 100000000,
+        "optante_simples": false,
+        "cumpre_obrigacoes_acessorias_2026": true,
+        "combustivel_regime_especifico": false,
+        "produto_com_industrializacao_incentivada_zfm": false
+      },
+      "parametros_exemplo": {
+        "origem": "parametro_exemplo_nao_fixado_na_ec132_lc214",
+        "aliquota_referencia_cbs_bps": 900,
+        "aliquota_pis_cofins_2026_bps": 925,
+        "aliquota_ipi_2026_bps": 500
+      },
+      "ano_2026": {
+        "ano": 2026,
+        "aliquota_ibs_estadual_bps": 10,
+        "aliquota_ibs_municipal_bps": 0,
+        "aliquota_cbs_bps": 90,
+        "aliquota_ibs_cbs_nominal_bps": 100,
+        "aliquota_ibs_cbs_recolhida_bps": 0,
+        "aliquota_compensada_pis_cofins_bps": 0,
+        "aliquota_excedente_art348_ii_bps": 0,
+        "aliquota_pis_cofins_bruta_bps": 925,
+        "aliquota_pis_cofins_liquida_bps": 925,
+        "aliquota_ipi_bps": 500,
+        "aliquota_total_efetiva_bps": 1425,
+        "valor_ibs_cbs_nominal_centavos": 1000000,
+        "valor_ibs_cbs_recolhido_centavos": 0,
+        "valor_compensado_pis_cofins_centavos": 0,
+        "valor_excedente_art348_ii_centavos": 0,
+        "valor_pis_cofins_liquido_centavos": 9250000,
+        "valor_ipi_centavos": 5000000,
+        "valor_total_efetivo_centavos": 14250000,
+        "dispensado_ibs_cbs": true,
+        "fontes": [
+          {
+            "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+            "dispositivo": "art. 343, caput",
+            "linha_inicio": 5409,
+            "linha_fim": 5409
+          },
+          {
+            "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+            "dispositivo": "art. 2º (ADCT, art. 125, caput)",
+            "linha_inicio": 599,
+            "linha_fim": 599
+          },
+          {
+            "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+            "dispositivo": "art. 346",
+            "linha_inicio": 5437,
+            "linha_fim": 5437
+          },
+          {
+            "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+            "dispositivo": "art. 2º (ADCT, art. 125, § 4º)",
+            "linha_inicio": 611,
+            "linha_fim": 611
+          },
+          {
+            "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+            "dispositivo": "art. 348, §§ 1º e 2º",
+            "linha_inicio": 5471,
+            "linha_fim": 5473
+          }
+        ]
+      },
+      "ano_2027": {
+        "ano": 2027,
+        "aliquota_ibs_estadual_bps": 5,
+        "aliquota_ibs_municipal_bps": 5,
+        "aliquota_cbs_bps": 890,
+        "aliquota_ibs_cbs_nominal_bps": 900,
+        "aliquota_ibs_cbs_recolhida_bps": 900,
+        "aliquota_compensada_pis_cofins_bps": 0,
+        "aliquota_excedente_art348_ii_bps": 0,
+        "aliquota_pis_cofins_bruta_bps": 0,
+        "aliquota_pis_cofins_liquida_bps": 0,
+        "aliquota_ipi_bps": 0,
+        "aliquota_total_efetiva_bps": 900,
+        "valor_ibs_cbs_nominal_centavos": 9000000,
+        "valor_ibs_cbs_recolhido_centavos": 9000000,
+        "valor_compensado_pis_cofins_centavos": 0,
+        "valor_excedente_art348_ii_centavos": 0,
+        "valor_pis_cofins_liquido_centavos": 0,
+        "valor_ipi_centavos": 0,
+        "valor_total_efetivo_centavos": 9000000,
+        "dispensado_ibs_cbs": false,
+        "fontes": [
+          {
+            "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+            "dispositivo": "art. 2º (ADCT, art. 127, caput)",
+            "linha_inicio": 629,
+            "linha_fim": 629
+          },
+          {
+            "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+            "dispositivo": "art. 344, caput",
+            "linha_inicio": 5417,
+            "linha_fim": 5417
+          },
+          {
+            "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+            "dispositivo": "art. 2º (ADCT, art. 127, caput e parágrafo único)",
+            "linha_inicio": 629,
+            "linha_fim": 631
+          },
+          {
+            "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+            "dispositivo": "art. 347, caput",
+            "linha_inicio": 5439,
+            "linha_fim": 5439
+          },
+          {
+            "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+            "dispositivo": "art. 2º (ADCT, art. 126, I, a)",
+            "linha_inicio": 613,
+            "linha_fim": 617
+          },
+          {
+            "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+            "dispositivo": "art. 2º (ADCT, art. 126, II)",
+            "linha_inicio": 621,
+            "linha_fim": 621
+          },
+          {
+            "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+            "dispositivo": "art. 2º (ADCT, art. 126, III, a)",
+            "linha_inicio": 623,
+            "linha_fim": 625
+          },
+          {
+            "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+            "dispositivo": "art. 2º (ADCT, art. 130, caput e I)",
+            "linha_inicio": 651,
+            "linha_fim": 655
+          },
+          {
+            "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+            "dispositivo": "art. 349, I",
+            "linha_inicio": 5483,
+            "linha_fim": 5485
+          },
+          {
+            "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+            "dispositivo": "art. 542, caput, I e III",
+            "linha_inicio": 8871,
+            "linha_fim": 8881
+          },
+          {
+            "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+            "dispositivo": "art. 544, caput e III",
+            "linha_inicio": 9367,
+            "linha_fim": 9373
+          }
+        ]
+      },
+      "diferenca_ibs_cbs_nominal_centavos": 8000000,
+      "direcao_ibs_cbs_nominal": "mais",
+      "diferenca_total_efetivo_centavos": -5250000,
+      "direcao_total_efetivo": "menos",
+      "fontes": [
+        {
+          "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+          "dispositivo": "art. 343, caput",
+          "linha_inicio": 5409,
+          "linha_fim": 5409
+        },
+        {
+          "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+          "dispositivo": "art. 2º (ADCT, art. 125, caput)",
+          "linha_inicio": 599,
+          "linha_fim": 599
+        },
+        {
+          "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+          "dispositivo": "art. 346",
+          "linha_inicio": 5437,
+          "linha_fim": 5437
+        },
+        {
+          "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+          "dispositivo": "art. 2º (ADCT, art. 125, § 4º)",
+          "linha_inicio": 611,
+          "linha_fim": 611
+        },
+        {
+          "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+          "dispositivo": "art. 348, §§ 1º e 2º",
+          "linha_inicio": 5471,
+          "linha_fim": 5473
+        },
+        {
+          "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+          "dispositivo": "art. 2º (ADCT, art. 127, caput)",
+          "linha_inicio": 629,
+          "linha_fim": 629
+        },
+        {
+          "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+          "dispositivo": "art. 344, caput",
+          "linha_inicio": 5417,
+          "linha_fim": 5417
+        },
+        {
+          "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+          "dispositivo": "art. 2º (ADCT, art. 127, caput e parágrafo único)",
+          "linha_inicio": 629,
+          "linha_fim": 631
+        },
+        {
+          "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+          "dispositivo": "art. 347, caput",
+          "linha_inicio": 5439,
+          "linha_fim": 5439
+        },
+        {
+          "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+          "dispositivo": "art. 2º (ADCT, art. 126, I, a)",
+          "linha_inicio": 613,
+          "linha_fim": 617
+        },
+        {
+          "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+          "dispositivo": "art. 2º (ADCT, art. 126, II)",
+          "linha_inicio": 621,
+          "linha_fim": 621
+        },
+        {
+          "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+          "dispositivo": "art. 2º (ADCT, art. 126, III, a)",
+          "linha_inicio": 623,
+          "linha_fim": 625
+        },
+        {
+          "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+          "dispositivo": "art. 2º (ADCT, art. 130, caput e I)",
+          "linha_inicio": 651,
+          "linha_fim": 655
+        },
+        {
+          "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+          "dispositivo": "art. 349, I",
+          "linha_inicio": 5483,
+          "linha_fim": 5485
+        },
+        {
+          "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+          "dispositivo": "art. 542, caput, I e III",
+          "linha_inicio": 8871,
+          "linha_fim": 8881
+        },
+        {
+          "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+          "dispositivo": "art. 544, caput e III",
+          "linha_inicio": 9367,
+          "linha_fim": 9373
+        }
+      ]
+    },
+    {
+      "id": "empresa-nova-sem-dispensa-com-compensacao-2026",
+      "descricao": "Empresa nova (regime regular, sem dispensa em 2026: recolhe 1,00% de IBS+CBS e compensa com PIS/Cofins de exemplo 9,25% no mesmo periodo, contra r_CBS de exemplo 8,50% em 2027)",
+      "dados_empresa": {
+        "exemplo": true,
+        "setor": "comercio (exemplo)",
+        "receita_anual_centavos": 100000000,
+        "optante_simples": false,
+        "cumpre_obrigacoes_acessorias_2026": false,
+        "combustivel_regime_especifico": false,
+        "produto_com_industrializacao_incentivada_zfm": false
+      },
+      "parametros_exemplo": {
+        "origem": "parametro_exemplo_nao_fixado_na_ec132_lc214",
+        "aliquota_referencia_cbs_bps": 850,
+        "aliquota_pis_cofins_2026_bps": 925,
+        "aliquota_ipi_2026_bps": 0
+      },
+      "ano_2026": {
+        "ano": 2026,
+        "aliquota_ibs_estadual_bps": 10,
+        "aliquota_ibs_municipal_bps": 0,
+        "aliquota_cbs_bps": 90,
+        "aliquota_ibs_cbs_nominal_bps": 100,
+        "aliquota_ibs_cbs_recolhida_bps": 100,
+        "aliquota_compensada_pis_cofins_bps": 100,
+        "aliquota_excedente_art348_ii_bps": 0,
+        "aliquota_pis_cofins_bruta_bps": 925,
+        "aliquota_pis_cofins_liquida_bps": 825,
+        "aliquota_ipi_bps": 0,
+        "aliquota_total_efetiva_bps": 925,
+        "valor_ibs_cbs_nominal_centavos": 1000000,
+        "valor_ibs_cbs_recolhido_centavos": 1000000,
+        "valor_compensado_pis_cofins_centavos": 1000000,
+        "valor_excedente_art348_ii_centavos": 0,
+        "valor_pis_cofins_liquido_centavos": 8250000,
+        "valor_ipi_centavos": 0,
+        "valor_total_efetivo_centavos": 9250000,
+        "dispensado_ibs_cbs": false,
+        "fontes": [
+          {
+            "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+            "dispositivo": "art. 343, caput",
+            "linha_inicio": 5409,
+            "linha_fim": 5409
+          },
+          {
+            "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+            "dispositivo": "art. 2º (ADCT, art. 125, caput)",
+            "linha_inicio": 599,
+            "linha_fim": 599
+          },
+          {
+            "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+            "dispositivo": "art. 346",
+            "linha_inicio": 5437,
+            "linha_fim": 5437
+          },
+          {
+            "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+            "dispositivo": "art. 2º (ADCT, art. 125, §§ 1º e 2º)",
+            "linha_inicio": 601,
+            "linha_fim": 603
+          },
+          {
+            "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+            "dispositivo": "art. 348, I e II",
+            "linha_inicio": 5453,
+            "linha_fim": 5461
+          }
+        ]
+      },
+      "ano_2027": {
+        "ano": 2027,
+        "aliquota_ibs_estadual_bps": 5,
+        "aliquota_ibs_municipal_bps": 5,
+        "aliquota_cbs_bps": 840,
+        "aliquota_ibs_cbs_nominal_bps": 850,
+        "aliquota_ibs_cbs_recolhida_bps": 850,
+        "aliquota_compensada_pis_cofins_bps": 0,
+        "aliquota_excedente_art348_ii_bps": 0,
+        "aliquota_pis_cofins_bruta_bps": 0,
+        "aliquota_pis_cofins_liquida_bps": 0,
+        "aliquota_ipi_bps": 0,
+        "aliquota_total_efetiva_bps": 850,
+        "valor_ibs_cbs_nominal_centavos": 8500000,
+        "valor_ibs_cbs_recolhido_centavos": 8500000,
+        "valor_compensado_pis_cofins_centavos": 0,
+        "valor_excedente_art348_ii_centavos": 0,
+        "valor_pis_cofins_liquido_centavos": 0,
+        "valor_ipi_centavos": 0,
+        "valor_total_efetivo_centavos": 8500000,
+        "dispensado_ibs_cbs": false,
+        "fontes": [
+          {
+            "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+            "dispositivo": "art. 2º (ADCT, art. 127, caput)",
+            "linha_inicio": 629,
+            "linha_fim": 629
+          },
+          {
+            "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+            "dispositivo": "art. 344, caput",
+            "linha_inicio": 5417,
+            "linha_fim": 5417
+          },
+          {
+            "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+            "dispositivo": "art. 2º (ADCT, art. 127, caput e parágrafo único)",
+            "linha_inicio": 629,
+            "linha_fim": 631
+          },
+          {
+            "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+            "dispositivo": "art. 347, caput",
+            "linha_inicio": 5439,
+            "linha_fim": 5439
+          },
+          {
+            "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+            "dispositivo": "art. 2º (ADCT, art. 126, I, a)",
+            "linha_inicio": 613,
+            "linha_fim": 617
+          },
+          {
+            "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+            "dispositivo": "art. 2º (ADCT, art. 126, II)",
+            "linha_inicio": 621,
+            "linha_fim": 621
+          },
+          {
+            "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+            "dispositivo": "art. 2º (ADCT, art. 126, III, a)",
+            "linha_inicio": 623,
+            "linha_fim": 625
+          },
+          {
+            "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+            "dispositivo": "art. 2º (ADCT, art. 130, caput e I)",
+            "linha_inicio": 651,
+            "linha_fim": 655
+          },
+          {
+            "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+            "dispositivo": "art. 349, I",
+            "linha_inicio": 5483,
+            "linha_fim": 5485
+          },
+          {
+            "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+            "dispositivo": "art. 542, caput, I e III",
+            "linha_inicio": 8871,
+            "linha_fim": 8881
+          },
+          {
+            "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+            "dispositivo": "art. 544, caput e III",
+            "linha_inicio": 9367,
+            "linha_fim": 9373
+          }
+        ]
+      },
+      "diferenca_ibs_cbs_nominal_centavos": 7500000,
+      "direcao_ibs_cbs_nominal": "mais",
+      "diferenca_total_efetivo_centavos": -750000,
+      "direcao_total_efetivo": "menos",
+      "fontes": [
+        {
+          "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+          "dispositivo": "art. 343, caput",
+          "linha_inicio": 5409,
+          "linha_fim": 5409
+        },
+        {
+          "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+          "dispositivo": "art. 2º (ADCT, art. 125, caput)",
+          "linha_inicio": 599,
+          "linha_fim": 599
+        },
+        {
+          "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+          "dispositivo": "art. 346",
+          "linha_inicio": 5437,
+          "linha_fim": 5437
+        },
+        {
+          "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+          "dispositivo": "art. 2º (ADCT, art. 125, §§ 1º e 2º)",
+          "linha_inicio": 601,
+          "linha_fim": 603
+        },
+        {
+          "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+          "dispositivo": "art. 348, I e II",
+          "linha_inicio": 5453,
+          "linha_fim": 5461
+        },
+        {
+          "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+          "dispositivo": "art. 2º (ADCT, art. 127, caput)",
+          "linha_inicio": 629,
+          "linha_fim": 629
+        },
+        {
+          "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+          "dispositivo": "art. 344, caput",
+          "linha_inicio": 5417,
+          "linha_fim": 5417
+        },
+        {
+          "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+          "dispositivo": "art. 2º (ADCT, art. 127, caput e parágrafo único)",
+          "linha_inicio": 629,
+          "linha_fim": 631
+        },
+        {
+          "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+          "dispositivo": "art. 347, caput",
+          "linha_inicio": 5439,
+          "linha_fim": 5439
+        },
+        {
+          "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+          "dispositivo": "art. 2º (ADCT, art. 126, I, a)",
+          "linha_inicio": 613,
+          "linha_fim": 617
+        },
+        {
+          "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+          "dispositivo": "art. 2º (ADCT, art. 126, II)",
+          "linha_inicio": 621,
+          "linha_fim": 621
+        },
+        {
+          "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+          "dispositivo": "art. 2º (ADCT, art. 126, III, a)",
+          "linha_inicio": 623,
+          "linha_fim": 625
+        },
+        {
+          "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+          "dispositivo": "art. 2º (ADCT, art. 130, caput e I)",
+          "linha_inicio": 651,
+          "linha_fim": 655
+        },
+        {
+          "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+          "dispositivo": "art. 349, I",
+          "linha_inicio": 5483,
+          "linha_fim": 5485
+        },
+        {
+          "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+          "dispositivo": "art. 542, caput, I e III",
+          "linha_inicio": 8871,
+          "linha_fim": 8881
+        },
+        {
+          "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+          "dispositivo": "art. 544, caput e III",
+          "linha_inicio": 9367,
+          "linha_fim": 9373
+        }
+      ]
+    }
+  ]
+}

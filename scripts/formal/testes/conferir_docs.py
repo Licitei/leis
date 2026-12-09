@@ -28,6 +28,7 @@ TERMOS_DE_PILOTO = [
     "DispensaMEEPP",
     "Parametros14133",
     "ReformaTributaria",
+    "CenariosReforma",
     "PatchPL",
     "Auditoria de substância",
 ]
