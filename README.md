@@ -40,7 +40,7 @@ O [verificador](scripts/formal/) organiza-se em quatro camadas sem sobreposiçã
 - **Rust (`scripts/formal/src/`):** varre o acervo por regex/parser e emite fórmulas SMT-LIB 2 (`QF_LIA`) para `condicao-impossivel` e `faixas-*`; os demais tipos (remissões, citações, datas, extenso, conflito constitucional e técnica legislativa) não têm certificado e são sustentados por testes e conferência manual na fonte oficial.
 - **`cvc5` (`revalidar_smt2.py`):** único solver SMT; certifica apenas `unsat`/`sat` na fórmula `QF_LIA` emitida para `condicao-impossivel` e `faixas-*` (não prova a extração do texto).
 - **Kani (`src/nucleo.rs`):** prova apenas a aritmética pura de datas, romanos, reais e intervalos; não prova regexes nem parsers.
-- **Lean 4 (`scripts/formal/lean/`, experimental em [EXPERIMENTOS.md](scripts/formal/EXPERIMENTOS.md)):** fora da varredura; prova apenas consequências semânticas de modelos escritos à mão (Lei 14.133, art. 182, LC 123/LC 238 e EC 132/LC 214), com trava de ponte para coordenadas e valores contra `federal/`.
+- **Lean 4 (`scripts/formal/lean/`, experimental em [EXPERIMENTOS.md](scripts/formal/EXPERIMENTOS.md)):** fora da varredura; prova apenas consequências semânticas de modelos escritos à mão (Lei 14.133, art. 182, LC 123/LC 238, EC 132/LC 214 e LINDB/LC 95), com trava de ponte para coordenadas e valores contra `federal/`.
 
 ## Checagem de texto
 

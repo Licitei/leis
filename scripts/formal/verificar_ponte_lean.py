@@ -31,7 +31,7 @@ def checar_fontes_em_modulos() -> int:
     padrao_direto = re.compile(r'⟨"(federal/[^"]+)",\s*"([^"]+)",\s*(\d+),\s*(\d+)⟩')
     padrao_14133 = re.compile(r'clausulaRegraArt55\s+"([^"]+)"\s+"([^"]+)"\s+(\d+)\s+(\d+)\s+\.\w+\s+(\d+)')
     total = 0
-    for nome in ("Parametros14133.lean", "Licitacoes.lean", "DispensaMEEPP.lean", "ReformaTributaria.lean"):
+    for nome in ("Parametros14133.lean", "Licitacoes.lean", "DispensaMEEPP.lean", "ReformaTributaria.lean", "Lindb.lean"):
         texto = (LEAN_DIR / nome).read_text(encoding="utf-8")
         for m in padrao_direto.finditer(texto):
             rel, disp, ini, fim = m.group(1), m.group(2), int(m.group(3)), int(m.group(4))
@@ -171,9 +171,10 @@ def checar_reforma_tributaria() -> int:
         if not any(p in span for p in palavra[trib]):
             raise SystemExit(f"ReformaTributaria.lean: {m.group(1)} não menciona {palavra[trib]} em {rel}:{ini}-{fim}")
         n += 1
+    exigir(LC214, 5425, 5425, "em relação aos combustíveis sujeitos ao regime específico", "arts. 172 a 180", "no momento da incidência da CBS")
     exigir(LC214, 5439, 5439, "exceto em relação aos combustíveis sujeitos ao regime específico", "arts. 172 a 180")
     exigir(LC214, 5447, 5447, "§ 2º", "deduzido do montante da CBS")
-    n += 2
+    n += 3
 
     def tabela(nome: str) -> list[tuple[int, int, int]]:
         m = re.search(rf"def {nome} : List \(Int × Nat × Nat\) :=\s*\[(.*?)\]", texto, re.S)
@@ -195,14 +196,57 @@ def checar_reforma_tributaria() -> int:
     return n
 
 
+def checar_lindb() -> int:
+    texto = (LEAN_DIR / "Lindb.lean").read_text(encoding="utf-8")
+    m_prazo = re.search(r"def prazoPadraoLindb : Int := (\d+)", texto)
+    if not m_prazo or int(m_prazo.group(1)) != 45:
+        raise SystemExit("Lindb.lean: prazoPadraoLindb deve ser 45 (LINDB art. 1º, caput)")
+    m_ex = re.search(r"inicioVigenciaVacatio \(diasNucleo (\d+) (\d+) (\d+)\) (\d+)", texto)
+    if not m_ex or (int(m_ex.group(1)), int(m_ex.group(2)), int(m_ex.group(3)), int(m_ex.group(4))) != (2019, 12, 24, 30):
+        raise SystemExit("Lindb.lean: exemplo_vacatio_lei13964 deve usar publicação 24/12/2019 e vacatio de 30 dias")
+
+    fontes = {
+        m.group(1): (m.group(2), int(m.group(3)), int(m.group(4)))
+        for m in re.finditer(
+            r'def (fonte\w+) : Fonte :=\s*⟨"(federal/[^"]+)",\s*"[^"]+",\s*(\d+),\s*(\d+)⟩',
+            texto,
+        )
+    }
+    esperados: dict[str, tuple[str, ...]] = {
+        "fonteLC95Art8Par1": (
+            "inclusão da data da publicação e do último dia do prazo",
+            "dia subseqüente à sua consumação integral",
+        ),
+        "fonteLindbArt1Caput": ("quarenta e cinco dias depois de oficialmente publicada",),
+        "fonteLindbArt1Par3": ("nova publicação de seu texto, destinada a correção", "começará a correr da nova publicação"),
+        "fonteLindbArt2Caput": ("Não se destinando à vigência temporária", "modifique ou revogue"),
+        "fonteLindbArt2Par1": ("A lei posterior revoga a anterior",),
+        "fonteLindbArt2Par2": ("disposições gerais ou especiais a par das já existentes, não revoga nem modifica a lei anterior",),
+        "fonteLindbArt2Par3": ("Salvo disposição em contrário, a lei revogada não se restaura por ter a lei revogadora perdido a vigência",),
+        "fonteLei13964Epigrafe": ("LEI Nº 13.964, DE 24 DE DEZEMBRO DE 2019",),
+        "fonteLei13964Art20": ("após decorridos 30 (trinta) dias de sua publicação oficial",),
+        "fonteLei13964DOU": ("Lei nº 13.964, de 24/12/2019, publicada na Edição Extra do DOU de 24/12/2019, em vigor 30 dias após a publicação",),
+    }
+    for nome, trechos in esperados.items():
+        if nome not in fontes:
+            raise SystemExit(f"Lindb.lean: fonte ausente {nome}")
+        rel, ini, fim = fontes[nome]
+        span = trecho_span(rel, ini, fim)
+        for trecho in trechos:
+            if trecho not in span:
+                raise SystemExit(f"Lindb.lean: {nome} espera '{trecho}' em {rel}:{ini}-{fim}")
+    return len(esperados)
+
+
 def main() -> None:
     fontes = checar_fontes_em_modulos()
     valores = checar_valores_art182()
     ancoras = checar_constantes_lc123_lc238()
     reforma = checar_reforma_tributaria()
+    lindb = checar_lindb()
     print(
-        f"ponte texto -> Lean ok: {fontes} fontes, {valores} valores art. 182, {ancoras} âncoras LC 123/LC 238 "
-        f"e {reforma} âncoras da reforma tributária conferidos contra o acervo"
+        f"ponte texto -> Lean ok: {fontes} fontes, {valores} valores art. 182, {ancoras} âncoras LC 123/LC 238, "
+        f"{reforma} âncoras da reforma tributária e {lindb} âncoras LINDB/LC 95 conferidos contra o acervo"
     )
 
 

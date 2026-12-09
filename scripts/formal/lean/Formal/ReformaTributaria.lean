@@ -103,6 +103,56 @@ theorem transicao_vazia_fora_2026_2028 (x : FatoTransicao) (h : x.ano < 2026 ∨
   rcases hr with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
     simp only [regraTransicao, Bool.and_eq_false_iff, decide_eq_false_iff_not] <;> omega
 
+def fonteLC214Art344PUIII : Fonte :=
+  ⟨"federal/br-federal-lei-complementar-2025-01-16-214.md", "art. 344, parágrafo único, III", 5425, 5425⟩
+
+def avaliarAliquota (ref : Nat) : Aliquota → Nat
+  | .fixa c => c
+  | .referenciaMenos c => ref - c
+
+def valorJuizo (ref : Nat) : Juizo Aliquota → Nat
+  | .unico v _ _ => avaliarAliquota ref v
+  | .confluencia v _ => avaliarAliquota ref v
+  | .vazio => 0
+  | .conflito _ => 0
+
+def somaTransicao (ref : Nat) (ano : Int) (combustivel : Bool) : Nat :=
+  valorJuizo ref (aplicar regrasTransicao ⟨.ibsEstadual, ano, combustivel⟩) +
+  valorJuizo ref (aplicar regrasTransicao ⟨.ibsMunicipal, ano, combustivel⟩) +
+  valorJuizo ref (aplicar regrasTransicao ⟨.cbs, ano, combustivel⟩)
+
+def regrasLC214Transicao : List (Regra FatoTransicao Aliquota) :=
+  regrasTransicao.filter (fun r => r.fonte.norma == "federal/br-federal-lei-complementar-2025-01-16-214.md")
+
+/-- Soma das alíquotas no modelo literal da LC 214 para combustíveis em regime específico:
+o art. 347 exclui tais combustíveis da redução de 0,1 ponto percentual da CBS (mantendo `ref`),
+enquanto o art. 344, parágrafo único, III mantém a aplicação do IBS (0,05% + 0,05%).
+Consequência da leitura dos dispositivos no modelo, sem prejuízo da dedução do art. 347, § 2º
+e sem afirmação de inconstitucionalidade. -/
+def somaCombustivelLC214 (ref : Nat) (ano : Int) : Nat :=
+  let ibsEst := valorJuizo ref (aplicar regrasLC214Transicao ⟨.ibsEstadual, ano, true⟩)
+  let ibsMun := valorJuizo ref (aplicar regrasLC214Transicao ⟨.ibsMunicipal, ano, true⟩)
+  let cbs := match aplicar regrasLC214Transicao ⟨.cbs, ano, true⟩ with
+    | .vazio => ref
+    | j => valorJuizo ref j
+  ibsEst + ibsMun + cbs
+
+theorem soma_ibs_cbs_2026_um_por_cento (ref : Nat) :
+    somaTransicao ref 2026 false = 100 := by
+  rfl
+
+theorem soma_ibs_cbs_2027_2028_neutra (ref : Nat) (href : ref ≥ 10)
+    (ano : Int) (hano : ano = 2027 ∨ ano = 2028) :
+    somaTransicao ref ano false = ref := by
+  rcases hano with rfl | rfl <;>
+    (change 5 + 5 + (ref - 10) = ref; omega)
+
+theorem soma_combustivel_2027_2028_excede_referencia (ref : Nat)
+    (ano : Int) (hano : ano = 2027 ∨ ano = 2028) :
+    somaCombustivelLC214 ref ano = ref + 10 := by
+  rcases hano with rfl | rfl <;>
+    (change 5 + 5 + ref = ref + 10; omega)
+
 inductive ImpostoSubstituido where
   | icms
   | iss
