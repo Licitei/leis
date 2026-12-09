@@ -1,0 +1,130 @@
+name: Verificação formal
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/formal.yml'
+      - 'scripts/formal/**'
+  push:
+    paths:
+      - '.github/workflows/formal.yml'
+      - 'scripts/formal/**'
+  schedule:
+    - cron: '17 4 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  testes:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - name: Cache do Cargo
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            ~/.cargo/git/db
+            scripts/formal/target
+          key: ${{ runner.os }}-formal-cargo-${{ hashFiles('scripts/formal/Cargo.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-formal-cargo-
+      - name: Testes unitários
+        run: cargo test --locked --manifest-path scripts/formal/Cargo.toml
+      - name: Testes do núcleo sem Z3
+        run: cargo test --locked --no-default-features --manifest-path scripts/formal/Cargo.toml
+      - name: Fixtures de lint de PL
+        run: |
+          cargo build --locked --manifest-path scripts/formal/Cargo.toml
+          python3 scripts/formal/testes/pl/conferir.py scripts/formal/target/debug/formal "$RUNNER_TEMP/grafo" "$RUNNER_TEMP/fixtures-pl"
+      - name: Clippy (não bloqueante)
+        continue-on-error: true
+        run: cargo clippy --locked --manifest-path scripts/formal/Cargo.toml --all-targets -- -D warnings
+
+  kani:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - name: Kani no núcleo puro
+        uses: model-checking/kani-github-action@f838096619a707b0f6b2118cf435eaccfa33e51f
+        with:
+          kani-version: '0.68.0'
+          command: cargo-kani
+          working-directory: ./scripts/formal
+          args: --no-default-features
+
+  varredura-e-avaliacao:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - name: Cache do Cargo
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            ~/.cargo/git/db
+            scripts/formal/target
+          key: ${{ runner.os }}-formal-cargo-${{ hashFiles('scripts/formal/Cargo.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-formal-cargo-
+      - name: Varredura completa do acervo
+        run: |
+          mkdir -p formal-saida
+          cargo run --locked --release --manifest-path scripts/formal/Cargo.toml -- formal-saida/achados.jsonl > formal-saida/resumo.json
+      - name: Avaliação contra o conjunto dourado
+        run: |
+          cargo run --locked --release --manifest-path scripts/formal/Cargo.toml --bin avaliar -- \
+            formal-saida/achados.jsonl \
+            scripts/formal/avaliacao/verificados.jsonl \
+            --linha-de-base scripts/formal/avaliacao/linha-de-base.json | tee formal-saida/avaliacao.txt
+      - name: Publicar achados e resumos
+        if: always()
+        uses: actions/upload-artifact@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          name: formal-achados
+          path: |
+            formal-saida/achados.jsonl
+            formal-saida/resumo.json
+            formal-saida/avaliacao.txt
+          if-no-files-found: error
+
+  revalidacao-smt:
+    runs-on: ubuntu-24.04
+    needs: varredura-e-avaliacao
+    if: always() && needs.varredura-e-avaliacao.result != 'cancelled'
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - name: Baixar achados da varredura
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: formal-achados
+          path: formal-saida
+      - name: Instalar cvc5 1.4.2
+        run: |
+          mkdir -p "$RUNNER_TEMP/cvc5"
+          curl -fL --retry 3 \
+            -o "$RUNNER_TEMP/cvc5.zip" \
+            https://github.com/cvc5/cvc5/releases/download/cvc5-1.4.2/cvc5-Linux-x86_64-static.zip
+          echo '7eb18f8c814c36a46c5a7d003983e9cfbc4b0a9828d6dd596239291bd4cc61d8  '"$RUNNER_TEMP/cvc5.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/cvc5.zip" -d "$RUNNER_TEMP/cvc5"
+          chmod +x "$RUNNER_TEMP/cvc5/cvc5-Linux-x86_64-static/bin/cvc5"
+      - name: Revalidar certificados SMT-LIB com cvc5
+        run: |
+          "$RUNNER_TEMP/cvc5/cvc5-Linux-x86_64-static/bin/cvc5" --version
+          python3 scripts/formal/revalidar_smt2.py \
+            formal-saida/achados.jsonl \
+            --solver "$RUNNER_TEMP/cvc5/cvc5-Linux-x86_64-static/bin/cvc5" | tee formal-saida/revalidacao-smt2.txt
+      - name: Publicar revalidação SMT
+        if: always()
+        uses: actions/upload-artifact@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          name: formal-revalidacao-smt
+          path: formal-saida/revalidacao-smt2.txt
+          if-no-files-found: error

@@ -1,0 +1,1125 @@
+use crate::estrutura::{chave, romano, sem_milhar, Norma, ORD};
+pub use crate::nucleo::data_valida;
+use crate::nucleo::{ANO_MAX, ANO_MIN};
+use regex::{Captures, Regex};
+use std::sync::LazyLock;
+
+const ASPA: &str = r#"["“”'‘’]?"#;
+const TIPOS: &str = r"(?i:Lei\s+Complementar|Lei\s+Delegada|Decret[or]{1,2}\s*[-–]\s*Lei|Decreto\s+Lei|Lei|Decreto\s+Legislativo|Decreto|Medida\s+Provis[óo]ria|MP|Emenda\s+Constitucional|EC)";
+const CONSTITUICAO: &str = r"(?i:Constitui[çc][ãa]o)";
+const MARCA_NUMERO: &str = r"(?i:(?:n[úu]mero\b|n(?:\s*[º°o.]){0,2}))\s*";
+const NUMERO_NORMA: &str = r"\d+(?:\.\d{3})*(?:[-–](?:\d{1,2}|[A-Za-z]))?\b";
+const SEPARADOR_LISTA: &str = r"\s*(?:,|(?i:e)\b)\s*";
+const ROMANO_COM_SUFIXO: &str = r"[IVXLCDM]+(?:[-–][A-Z])?";
+const SELF: &str = r"(?i:d[eê]st[ae]\s+(?:Lei(?:\s+(?:Complementar|Delegada))?|Medida\s+Provis[óo]ria|Decreto(?:-Lei|\s+Legislativo)?|C[óo]digo|Constitui[çc][ãa]o|Estatuto|Consolida[çc][ãa]o|Resolu[çc][ãa]o|Portaria|Instru[çc][ãa]o\s+Normativa|Emenda(?:\s+Constitucional)?))\b";
+const ANEXO: &str = r"(?i:d[eê]st[ae]\s+(?:Regulamento|Anexo|Ato(?:\s+das\s+Disposi[çc][õo]es\s+Constitucionais\s+Transit[óo]rias)?))\b";
+
+fn data_re() -> String {
+    format!(
+        r"(?i:(?P<virgula>,|\s+[-–—])?\s*de\s+(?P<dd>\d{{1,2}})(?-i:{ORD})\s+(?:(?P<de>de)\s+)?(?P<mm>\p{{L}}+)\s+de\s+(?P<aa>\d{{4}})\b|,?\s*de\s+(?P<a2>\d{{4}})\b|/(?P<a3>\d{{4}}|\d{{2}})\b)"
+    )
+}
+
+fn alvo_re() -> String {
+    format!(
+        r"(?:,?\s*(?P<self>{SELF})|,?\s*(?P<anexo>{ANEXO})|,?\s*(?i:d[oa])\s+(?:(?P<xt>{TIPOS})(?P<fed>\s+(?i:federal))?\s+{MARCA_NUMERO}(?P<xn>{NUMERO_NORMA}){}?|(?P<cf>{CONSTITUICAO})(?P<cf_fed>\s+(?i:federal))?\b(?:\s+(?i:de)\s+(?P<cf_ano>\d{{4}})\b)?))",
+        data_re()
+    )
+}
+
+fn ali_inc() -> String {
+    let lista = lista_incisos();
+    format!(
+        r"(?:(?i:al[íi]nea)\s+{ASPA}(?P<ali>[a-z]){ASPA}\s+d[oa]\s+)?(?:(?:(?i:inciso)\s+(?P<inc>{ROMANO_COM_SUFIXO})|{lista})\s+d[oa]s?\s+)?"
+    )
+}
+
+fn lista_incisos() -> String {
+    format!(
+        r"(?i:incisos)\s+(?P<incs>{ROMANO_COM_SUFIXO}(?:{SEPARADOR_LISTA}{ROMANO_COM_SUFIXO})+)"
+    )
+}
+
+fn parte() -> String {
+    let par = format!(r"\d+{ORD}(?:[-–][A-Z]{{1,2}}\b)?");
+    format!(
+        r"(?:caput|§\s*(?P<par>{par})|(?:§§\s*|(?i:par[áa]grafos)\s+)(?P<pars>{par}(?:{SEPARADOR_LISTA}{par})+)|(?P<paru>(?i:(?:par[áa]grafo\s+|§\s*)[úu]nico)))(?:,\s*(?i:inciso)\s+(?P<inc_pos>{ROMANO_COM_SUFIXO}),?)?"
+    )
+}
+
+static RE_ABS: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(&format!(
+        r"{}(?:{}\s+d[oa]\s+)?\b(?i:art(?:igo|\.))\s*(?P<art>\d{{1,3}}(?:\.\d{{3}})+|\d+){ORD}(?:[-–](?P<arts>[A-Z]{{1,2}})\b)?{}",
+        ali_inc(),
+        parte(),
+        alvo_re()
+    ))
+    .unwrap()
+});
+static RE_POS: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(&format!(
+        r"\b(?i:art(?:igo|\.))\s*(?P<art>\d{{1,3}}(?:\.\d{{3}})+|\d+){ORD}(?:[-–](?P<arts>[A-Z]{{1,2}})\b)?\s*,\s*(?:{}|(?i:inciso)\s+(?P<inc>{ROMANO_COM_SUFIXO})){}?",
+        parte(),
+        alvo_re()
+    )).unwrap()
+});
+static RE_ARTS: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(&format!(
+        r"\b(?i:arts\.)\s*(?P<lista>(?:(?:\d{{1,3}}(?:\.\d{{3}})+|\d+){ORD}(?:-[A-Z]{{1,2}})?\s*(?:,|e|a|até)\s*)+(?:\d{{1,3}}(?:\.\d{{3}})+|\d+){ORD}(?:-[A-Z]{{1,2}})?){}",
+        alvo_re()
+    ))
+    .unwrap()
+});
+static RE_REL: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(&format!(
+        r"{}{}\s+(?i:d[eê]ste\s+artigo)\b",
+        ali_inc(),
+        parte()
+    ))
+    .unwrap()
+});
+static RE_INC_REL: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(&format!(
+        r"\b{}\s+(?i:d[eê]ste\s+artigo)\b",
+        lista_incisos()
+    ))
+    .unwrap()
+});
+static RE_RUBRICA_ORCAMENTARIA: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"^(?:ANULAÇÃO|SUPLEMENTAÇÃO|CANCELAMENTO)\b.*\bDOTAÇ(?:ÃO|ÕES) ORÇAMENTÁRIA")
+        .unwrap()
+});
+static RE_CIT: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(&format!(
+        r"\b(?P<xt>{TIPOS})(?P<fed>\s+(?i:federal))?\s+{MARCA_NUMERO}(?P<xn>{NUMERO_NORMA}){}",
+        data_re()
+    ))
+    .unwrap()
+});
+static RE_DATA: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(&format!(
+        r"\b(\d{{1,2}}){ORD}\s+de\s+(\p{{L}}+)\s+de\s+(\d{{4}})\b"
+    ))
+    .unwrap()
+});
+static RE_NUMERO_TRUNCADO: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"^(?:[.,]\s*\d|[-–]\w)").unwrap());
+static RE_ESFERA_LOCAL: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(concat!(
+        r"(?i)^,?\s*(?:(?:decretad[ao] e )?promulgad[ao] pela assembl[ée]ia legislativa\s+|",
+        r"d[oa] gov[êe]rno\s+|amb[oa]s\s+)?d[aeo]\s+(?:estado|munic[íi]pio|municipalidade|distrito\s+federal)\b"
+    )).unwrap()
+});
+static RE_CONSTITUICAO_LOCAL: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"(?i)^\s+(?:estadual\b|d[eo]\s+estado\b)").unwrap());
+static RE_ITEM_ENUMERADO: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"(?i)^\s*(?:[ivxlcdm]+|\d+|[a-z])(?:\s*[-–—]|[.)])\s+").unwrap());
+static RE_INICIO_ESTRUTURAL: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"(?i)^\s*(?:art(?:igo)?\s*\.?|§|par[áa]grafo)").unwrap());
+static RE_REVOGACAO: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?i)revog").unwrap());
+static RE_REDACAO_HISTORICA: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"(?i)^reda[çc][ãa]o\s+(?:original|anterior)\s*:").unwrap());
+static RE_REDACAO_POSTERIOR: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(
+        r"(?i)\(\s*(?:reda[çc][ãa]o dada|inclu[íi]d[oa]|acrescentad[oa]|inserid[oa])\s+pel[oa]\b",
+    )
+    .unwrap()
+});
+
+#[derive(Debug)]
+pub struct DataImpossivel {
+    pub linha: usize,
+    pub trecho: String,
+    pub confianca: &'static str,
+}
+
+static RE_ITEM: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(&format!(
+        r"(\d{{1,3}}(?:\.\d{{3}})+|\d+){ORD}(?:[-–]([A-Z]{{1,2}}))?"
+    ))
+    .unwrap()
+});
+static RE_ITEM_INC: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"([IVXLCDM]+)(?:[-–]([A-Z]))?").unwrap());
+
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum Escopo {
+    Proprio,
+    Anexo,
+    Externo,
+    Relativo,
+}
+
+impl Escopo {
+    pub fn nome(self) -> &'static str {
+        match self {
+            Escopo::Proprio => "self",
+            Escopo::Anexo => "anexo",
+            Escopo::Externo => "ext",
+            Escopo::Relativo => "rel",
+        }
+    }
+}
+
+#[derive(Clone, Debug, Default)]
+pub struct Externa {
+    pub federal: bool,
+    pub tipo: String,
+    pub numero: String,
+    pub ano: Option<AnoCitado>,
+    pub data: Option<String>,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub enum AnoCitado {
+    Completo(u32),
+    Abreviado(u32),
+}
+
+#[derive(Clone, Debug)]
+pub struct Remissao {
+    pub linha: usize,
+    pub trecho: String,
+    pub origem: Option<String>,
+    pub alvo: String,
+    pub escopo: Escopo,
+    pub ext: Option<Externa>,
+    pub qualificador: Option<String>,
+    pub riscada: bool,
+    pub redacao_anterior: bool,
+    pub redacao_posterior: bool,
+    pub composta: bool,
+    pub faixa: bool,
+    pub transicao_historica: bool,
+    pub em_revogacao: bool,
+}
+
+#[derive(Debug)]
+pub struct Citacao {
+    pub linha: usize,
+    pub trecho: String,
+    pub ext: Externa,
+    pub data_calendario_invalida: Option<String>,
+    pub no_cabecalho: bool,
+    pub no_inicio_da_linha: bool,
+    pub ano_no_numero: bool,
+    pub data_sem_virgula: bool,
+    pub data_sem_de: bool,
+    pub esfera_local: bool,
+}
+
+impl Citacao {
+    pub fn data_para_comparar(&self) -> Option<&str> {
+        self.ext
+            .data
+            .as_deref()
+            .or(self.data_calendario_invalida.as_deref())
+    }
+}
+
+pub fn tipo_slug(t: &str) -> String {
+    let t = t
+        .replace('–', "-")
+        .split_whitespace()
+        .collect::<Vec<_>>()
+        .join(" ")
+        .to_lowercase();
+    let t = if t.starts_with("decret") && t.ends_with("lei") {
+        "decreto-lei".to_string()
+    } else {
+        t
+    };
+    match t.as_str() {
+        "lei complementar" => "lei-complementar",
+        "lei delegada" => "lei-delegada",
+        "decreto legislativo" => "decreto-legislativo",
+        "medida provisória" | "medida provisoria" | "mp" => "medida-provisoria",
+        "emenda constitucional" | "ec" => "emenda-constitucional",
+        "constituição" | "constituicao" => "constituicao",
+        other => return other.to_string(),
+    }
+    .to_string()
+}
+
+fn mes(s: &str) -> Option<u32> {
+    let s = s.to_lowercase();
+    let v = [
+        "janeiro",
+        "fevereiro",
+        "março",
+        "abril",
+        "maio",
+        "junho",
+        "julho",
+        "agosto",
+        "setembro",
+        "outubro",
+        "novembro",
+        "dezembro",
+    ];
+    let nome = match s.as_str() {
+        "agôsto" => "agosto",
+        "marco" => "março",
+        _ => &s,
+    };
+    v.iter().position(|m| *m == nome).map(|p| p as u32 + 1)
+}
+
+pub fn normalizar_numero(s: &str) -> String {
+    s.replace('.', "").replace('–', "-").to_ascii_lowercase()
+}
+
+fn numero_truncado(c: &Captures, linha: &str) -> bool {
+    c.name("xn")
+        .is_some_and(|m| RE_NUMERO_TRUNCADO.is_match(&linha[m.end()..]))
+}
+
+fn ano_citado(a: &str) -> Option<AnoCitado> {
+    let v: u32 = a.parse().ok()?;
+    match a.len() {
+        4 => Some(AnoCitado::Completo(v)),
+        2 => Some(AnoCitado::Abreviado(v)),
+        _ => None,
+    }
+}
+
+fn prefixo_de_numero(s: &str, start: usize) -> bool {
+    let pre = s[..start].trim_end();
+    if pre.is_empty() {
+        return false;
+    }
+    let last = pre.chars().next_back().unwrap();
+    if last.is_ascii_digit() || matches!(last, '-' | '–' | '—' | '/' | '.') {
+        return true;
+    }
+    let l = pre.to_lowercase();
+    l.ends_with("nº")
+        || l.ends_with("n°")
+        || l.ends_with("n.")
+        || l.ends_with("n.º")
+        || l.ends_with("n.°")
+        || matches!(l.split_whitespace().next_back(), Some("número" | "numero"))
+}
+
+fn data_completa(c: &Captures) -> Option<(u32, u32, u32)> {
+    let a = c.name("aa")?.as_str().parse().ok()?;
+    let m = mes(c.name("mm")?.as_str())?;
+    let d = c.name("dd")?.as_str().parse().ok()?;
+    Some((a, m, d))
+}
+
+fn externa(c: &Captures) -> Externa {
+    let g = |k: &str| c.name(k).map(|m| m.as_str());
+    let (mut ano, mut data) = (None, None);
+    if let Some(a) = g("aa") {
+        let a: u32 = a.parse().unwrap_or(0);
+        ano = Some(AnoCitado::Completo(a));
+        if let Some((a, m, d)) = data_completa(c) {
+            if data_valida(a, m, d) {
+                data = Some(format!("{a:04}-{m:02}-{d:02}"));
+            }
+        }
+    } else if let Some(a) = g("a2") {
+        ano = ano_citado(a);
+    } else if let Some(a) = g("a3") {
+        ano = ano_citado(a);
+    } else if let Some(a) = g("cf_ano") {
+        ano = ano_citado(a);
+    }
+    let tipo = tipo_slug(g("xt").or_else(|| g("cf")).unwrap_or(""));
+    let mut numero = normalizar_numero(g("xn").unwrap_or(""));
+    if tipo != "medida-provisoria" {
+        if let Some((base, suf)) = numero.rsplit_once('-') {
+            if let Some(abreviado @ AnoCitado::Abreviado(_)) = ano_citado(suf) {
+                ano = ano.or(Some(abreviado));
+                numero = base.to_string();
+            }
+        }
+    }
+    Externa {
+        federal: g("fed").is_some() || g("cf_fed").is_some() || g("cf_ano") == Some("1988"),
+        tipo,
+        numero,
+        ano,
+        data,
+    }
+}
+
+fn alvo(c: &Captures, linha: &str, permite_implicito: bool) -> Option<(Escopo, Option<Externa>)> {
+    let resto = &linha[c.get(0)?.end()..];
+    if c.name("cf").is_some() && RE_CONSTITUICAO_LOCAL.is_match(resto) {
+        return None;
+    }
+    Some(if c.name("self").is_some() {
+        (Escopo::Proprio, None)
+    } else if c.name("anexo").is_some() {
+        (Escopo::Anexo, None)
+    } else if c.name("xt").is_some() || c.name("cf").is_some() {
+        (Escopo::Externo, Some(externa(c)))
+    } else if permite_implicito
+        && c.name("par").is_some()
+        && c.name("inc_pos").is_some()
+        && (resto.trim().is_empty() || resto.trim_start().starts_with(['.', ';', ')', ':']))
+    {
+        (Escopo::Proprio, None)
+    } else {
+        return None;
+    })
+}
+
+fn norma_antes_do_artigo(prefixo: &str) -> Option<Externa> {
+    let (_, prefixo) = prefixo.rsplit_once('(')?;
+    let c = RE_CIT.captures(prefixo)?;
+    let m = c.get(0)?;
+    (prefixo[..m.start()].trim().is_empty() && prefixo[m.end()..].trim() == ",")
+        .then(|| externa(&c))
+}
+
+fn sub_caminhos(c: &Captures) -> Option<Vec<String>> {
+    let g = |k: &str| c.name(k).map(|m| m.as_str());
+    let pars = if let Some(ps) = g("pars").or_else(|| g("par")) {
+        RE_ITEM
+            .captures_iter(ps)
+            .map(|m| {
+                format!(
+                    "/par:{}",
+                    chave(sem_milhar(&m[1]), m.get(2).map(|x| x.as_str()))
+                )
+            })
+            .collect::<Vec<_>>()
+    } else if g("paru").is_some() {
+        vec!["/par:unico".into()]
+    } else {
+        vec![String::new()]
+    };
+    let incs = if let Some(is) = g("incs").or_else(|| g("inc")).or_else(|| g("inc_pos")) {
+        RE_ITEM_INC
+            .captures_iter(is)
+            .map(|m| {
+                Some(format!(
+                    "/inc:{}",
+                    chave(romano(&m[1])?, m.get(2).map(|x| x.as_str()))
+                ))
+            })
+            .collect::<Option<Vec<_>>>()?
+    } else {
+        vec![String::new()]
+    };
+    if pars.len() > 1 && incs.len() > 1 {
+        return None;
+    }
+    let ali = g("ali")
+        .map(|a| format!("/ali:{}", a.to_lowercase()))
+        .unwrap_or_default();
+    let mut caminhos = Vec::new();
+    for p in &pars {
+        for i in &incs {
+            caminhos.push(format!("{p}{i}{ali}"));
+        }
+    }
+    Some(caminhos)
+}
+
+fn contexto_revogacao(n: &Norma, i: usize, s: &str) -> bool {
+    if RE_REVOGACAO.is_match(s) {
+        return true;
+    }
+    if !RE_ITEM_ENUMERADO.is_match(s) {
+        return false;
+    }
+    for j in (1..i).rev().take(200) {
+        let t = n.corpo[j - 1].trim();
+        if t.is_empty() {
+            continue;
+        }
+        if RE_INICIO_ESTRUTURAL.is_match(t) {
+            return RE_REVOGACAO.is_match(t);
+        }
+        if RE_REVOGACAO.is_match(t) && t.ends_with(':') {
+            return true;
+        }
+    }
+    false
+}
+
+fn alternativa_normativa_transitoria(s: &str) -> bool {
+    let lower = s.to_lowercase();
+    if !(lower.contains("licit") || lower.contains("contrat") || lower.contains("edital")) {
+        return false;
+    }
+    if !(lower.contains(" ou ") || lower.contains("optar") || lower.contains("escolh")) {
+        return false;
+    }
+    let mut normas = Vec::new();
+    for c in RE_CIT.captures_iter(s) {
+        let e = externa(&c);
+        let id = (e.tipo, e.numero);
+        if !id.1.is_empty() && !normas.contains(&id) {
+            normas.push(id);
+        }
+    }
+    normas.len() > 1
+}
+
+fn contexto_transicao_regime(n: &Norma, i: usize, s: &str) -> bool {
+    if alternativa_normativa_transitoria(s) {
+        return true;
+    }
+    let mut partes = vec![s.trim().to_lowercase()];
+    let mut lidas = 0usize;
+    for j in (1..i).rev() {
+        let t = n.corpo[j - 1].trim();
+        if t.is_empty() {
+            continue;
+        }
+        let lower = t.to_lowercase();
+        partes.push(lower.clone());
+        lidas += 1;
+        if lower.starts_with("art.") || lower.starts_with("artigo") || lidas >= 10 {
+            break;
+        }
+    }
+    let contexto = partes.join(" ");
+    [
+        "regime de transição",
+        "regime de transicao",
+        "regime transitório",
+        "regime transitorio",
+        "regra de transição",
+        "regra de transicao",
+        "regras de transição",
+        "regras de transicao",
+        "disposições transitórias",
+        "disposições transitorias",
+        "contratos celebrados",
+        "contrato celebrado",
+        "contratos em execução",
+        "contratos em execucao",
+        "contratos em curso",
+        "contratos vigentes",
+        "instrumento tenha sido assinado antes",
+        "assinado antes da entrada em vigor",
+        "continuarão regidos",
+        "continuarao regidos",
+        "continuarão a ser regidos",
+        "continuam regidos",
+        "continuará a ser regido",
+        "continuará regido",
+        "continua regido",
+        "permanecem regidos",
+        "permanecerão regidos",
+        "permanece regido",
+        "será regido pelas regras",
+        "serao regidos pelas regras",
+        "serão regidos pelas regras",
+        "na vigência da lei",
+        "na vigencia da lei",
+        "na vigência da legislação",
+        "na vigencia da legislacao",
+        "sob a lei",
+        "sob o regime",
+        "legislação revogada",
+        "legislacao revogada",
+        "leis revogadas",
+        "lei revogada",
+        "regime anterior",
+        "legislação anterior",
+        "legislacao anterior",
+        "até o decurso do prazo",
+        "ate o decurso do prazo",
+        "optar por licitar",
+        "aplicação combinada",
+        "aplicacao combinada",
+    ]
+    .iter()
+    .any(|x| contexto.contains(x))
+}
+
+pub fn extrair(n: &Norma) -> (Vec<Remissao>, Vec<Citacao>, Vec<DataImpossivel>) {
+    let mut por_linha: Vec<Option<&str>> = vec![None; n.corpo.len() + 2];
+    let mut disp: Vec<_> = n.dispositivos.iter().collect();
+    disp.sort_by_key(|d| d.linha);
+    let (mut atual, mut idx) = (None, 0);
+    for i in 1..=n.corpo.len() {
+        while idx < disp.len() && disp[idx].linha == i {
+            atual = Some(disp[idx].caminho.as_str());
+            idx += 1;
+        }
+        por_linha[i] = atual;
+    }
+
+    let (mut rems, mut cits, mut datas) = (Vec::new(), Vec::new(), Vec::new());
+    for (i0, s) in n.corpo.iter().enumerate() {
+        let i = i0 + 1;
+        for c in RE_DATA.captures_iter(s) {
+            let (Ok(d), Some(m), Ok(a)) = (c[1].parse::<u32>(), mes(&c[2]), c[3].parse::<u32>())
+            else {
+                continue;
+            };
+            if !(ANO_MIN as u32..ANO_MAX as u32).contains(&a) || data_valida(a, m, d) {
+                continue;
+            }
+            let start = c.get(0).unwrap().start();
+            if prefixo_de_numero(s, start) {
+                continue;
+            }
+            let confianca = "alta";
+            datas.push(DataImpossivel {
+                linha: i,
+                trecho: c[0].to_string(),
+                confianca,
+            });
+        }
+        if s.is_empty() || n.linhas_citadas.contains(&i) {
+            continue;
+        }
+        let lower = s.to_lowercase();
+        let tem_art = lower.contains("art");
+        let origem = por_linha[i];
+        let riscada = n.linhas_riscadas.contains(&i);
+        let redacao_anterior = RE_REDACAO_HISTORICA.is_match(s);
+        let redacao_posterior = RE_REDACAO_POSTERIOR.is_match(s);
+        let transicao_historica = [
+            "revogad",
+            "redacao anterior",
+            "redação anterior",
+            "ate a data",
+            "até a data",
+            "transicao",
+            "transição",
+            "celebrados sob",
+        ]
+        .iter()
+        .any(|x| lower.contains(x))
+            || contexto_transicao_regime(n, i, s);
+        let em_revogacao = contexto_revogacao(n, i, s);
+
+        if tem_art {
+            for (c, posposta) in RE_ABS
+                .captures_iter(s)
+                .map(|c| (c, false))
+                .chain(RE_POS.captures_iter(s).map(|c| (c, true)))
+            {
+                if numero_truncado(&c, s) {
+                    continue;
+                }
+                let art = chave(sem_milhar(&c["art"]), c.name("arts").map(|m| m.as_str()));
+                let Some(subs) = sub_caminhos(&c) else {
+                    continue;
+                };
+                let prefixo = &s[..c.get(0).unwrap().start()];
+                let externa_anteposta = posposta.then(|| norma_antes_do_artigo(prefixo)).flatten();
+                let (escopo, ext) = if let Some(ext) = externa_anteposta {
+                    (Escopo::Externo, Some(ext))
+                } else {
+                    let Some(alvo) = alvo(&c, s, posposta && origem.is_some()) else {
+                        continue;
+                    };
+                    alvo
+                };
+                if escopo == Escopo::Proprio
+                    && posposta
+                    && c.name("inc").is_some()
+                    && n.linha_anexo.is_some_and(|anexo| i > anexo)
+                    && RE_RUBRICA_ORCAMENTARIA.is_match(s)
+                {
+                    continue;
+                }
+                let qualificador = c
+                    .name("self")
+                    .or_else(|| c.name("anexo"))
+                    .map(|m| m.as_str().to_lowercase());
+                let composta = posposta || subs.len() > 1 || c.name("inc_pos").is_some();
+                for sub in subs {
+                    rems.push(Remissao {
+                        linha: i,
+                        trecho: c[0].to_string(),
+                        origem: origem.map(String::from),
+                        alvo: format!("art:{art}{sub}"),
+                        escopo,
+                        ext: ext.clone(),
+                        qualificador: qualificador.clone(),
+                        riscada,
+                        redacao_anterior,
+                        redacao_posterior,
+                        composta,
+                        faixa: false,
+                        transicao_historica,
+                        em_revogacao,
+                    });
+                }
+            }
+            for c in RE_ARTS.captures_iter(s) {
+                if numero_truncado(&c, s) {
+                    continue;
+                }
+                let lista = &c["lista"];
+                let Some((escopo, ext)) = alvo(&c, s, false) else { continue };
+                let qualificador = c.name("self").or_else(|| c.name("anexo")).map(|m| m.as_str().to_lowercase());
+                for (it, composta, faixa) in artigos_da_lista(lista) {
+                    rems.push(Remissao {
+                        linha: i,
+                        trecho: c[0].to_string(),
+                        origem: origem.map(String::from),
+                        alvo: format!("art:{it}"),
+                        escopo,
+                        ext: ext.clone(),
+                        qualificador: qualificador.clone(),
+                        riscada,
+                        redacao_anterior,
+                        redacao_posterior,
+                        composta,
+                        faixa,
+                        transicao_historica,
+                        em_revogacao,
+                    });
+                }
+            }
+            if let Some(o) = origem {
+                let art = o.split('/').next().unwrap_or(o);
+                for c in RE_REL.captures_iter(s).chain(RE_INC_REL.captures_iter(s)) {
+                    let Some(subs) = sub_caminhos(&c) else {
+                        continue;
+                    };
+                    let composta = subs.len() > 1 || c.name("inc_pos").is_some();
+                    for sub in subs.into_iter().filter(|sub| !sub.is_empty()) {
+                        rems.push(Remissao {
+                            linha: i,
+                            trecho: c[0].to_string(),
+                            origem: Some(o.to_string()),
+                            alvo: format!("{art}{sub}"),
+                            escopo: Escopo::Relativo,
+                            ext: None,
+                            qualificador: None,
+                            riscada,
+                            redacao_anterior,
+                            redacao_posterior,
+                            composta,
+                            faixa: false,
+                            transicao_historica,
+                            em_revogacao,
+                        });
+                    }
+                }
+            }
+        }
+
+        for c in RE_CIT.captures_iter(s) {
+            let prefixo = s[..c.get(0).unwrap().start()].trim_end();
+            let mp_orgao = c["xt"].eq_ignore_ascii_case("MP")
+                && (prefixo.ends_with('/')
+                    || prefixo
+                        .split_whitespace()
+                        .next_back()
+                        .is_some_and(|p| p.eq_ignore_ascii_case("portaria")));
+            if prefixo.ends_with(['-', '–', '—']) || mp_orgao || numero_truncado(&c, s) {
+                continue;
+            }
+            let pl = prefixo.to_lowercase();
+            let mut palavras = pl.split_whitespace().rev();
+            if matches!(palavras.next(), Some("de" | "da" | "do"))
+                && palavras.next().is_some_and(|p| {
+                    matches!(
+                        p.trim_start_matches(|c: char| !c.is_alphabetic()),
+                        "projeto" | "anteprojeto" | "proposta" | "minuta"
+                    )
+                })
+            {
+                continue;
+            }
+            let no_inicio_da_linha = prefixo
+                .trim_matches(|c: char| matches!(c, '#' | '>' | '.' | '…') || c.is_whitespace())
+                .is_empty();
+            let no_cabecalho = origem.is_none() && no_inicio_da_linha;
+            let data_sem_virgula = c.name("aa").is_some() && c.name("virgula").is_none();
+            let esfera_local = RE_ESFERA_LOCAL.is_match(&s[c.get(0).unwrap().end()..]);
+            let data_sem_de = c.name("aa").is_some() && c.name("de").is_none();
+            let ext = externa(&c);
+            let ano_no_numero = ext.numero != normalizar_numero(&c["xn"]);
+            let data_calendario_invalida = if ext.data.is_none() {
+                data_completa(&c)
+                    .filter(|&(_, _, d)| (1..=31).contains(&d))
+                    .map(|(a, m, d)| format!("{a:04}-{m:02}-{d:02}"))
+            } else {
+                None
+            };
+            cits.push(Citacao {
+                linha: i,
+                trecho: c[0].to_string(),
+                ext,
+                data_calendario_invalida,
+                no_cabecalho,
+                no_inicio_da_linha,
+                ano_no_numero,
+                data_sem_virgula,
+                data_sem_de,
+                esfera_local,
+            });
+        }
+    }
+    (rems, cits, datas)
+}
+
+fn artigos_da_lista(lista: &str) -> Vec<(String, bool, bool)> {
+    let mut itens: Vec<(String, bool, bool)> = Vec::new();
+    let mut anterior = None;
+    for m in RE_ITEM.captures_iter(lista) {
+        let n = sem_milhar(&m[1]);
+        let faixa = m.get(0).unwrap().range();
+        let sufixo = m.get(2).map(|m| m.as_str());
+        let mut composta = false;
+        let mut em_faixa = false;
+        if let Some((p, fim, None)) = anterior {
+            if sufixo.is_none() && matches!(lista[fim..faixa.start].trim(), "a" | "até") && n > p {
+                em_faixa = true;
+                if let Some(item) = itens.last_mut() {
+                    item.2 = true;
+                }
+                if n - p > 50 {
+                    if let Some((_, inicio_composto, _)) = itens.last_mut() {
+                        *inicio_composto = true;
+                    }
+                    composta = true;
+                } else {
+                    itens.extend((p + 1..n).map(|k: u32| (k.to_string(), false, true)));
+                }
+            }
+        }
+        anterior = Some((n, faixa.end, sufixo));
+        itens.push((chave(n, sufixo), composta, em_faixa));
+    }
+    itens
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::estrutura::parse;
+
+    #[test]
+    fn lote2_numero_inteiro_e_sufixo_literal() {
+        let n = parse(concat!(
+            "artigo 47 da Lei nº 5. 540, de 28 de novembro de 1968\n",
+            "artigo 16 da Lei nº 5,189\n",
+            "art. 1º do Decreto nº 19.533-A, de 1945\n",
+        ));
+        let (rems, cits, _) = extrair(&n);
+        assert_eq!(rems.len(), 1);
+        assert_eq!(rems[0].ext.as_ref().unwrap().numero, "19533-a");
+        assert_eq!(cits[0].ext.numero, "19533-a");
+    }
+
+    #[test]
+    fn lote2_grafia_de_mes_e_qualificadores() {
+        let (_, cits, _) = extrair(&parse("Decreto-lei nº 9.605, de 19 de Agôsto de 1946"));
+        assert_eq!(cits[0].ext.data.as_deref(), Some("1946-08-19"));
+        assert_eq!(mes("Fevereiro"), Some(2));
+        let (rems, _, _) = extrair(&parse(
+            "artigo 3º desta Lei Delegada\nartigo 1º deste Decreto Legislativo",
+        ));
+        assert_eq!(rems[0].qualificador.as_deref(), Some("desta lei delegada"));
+        assert_eq!(
+            rems[1].qualificador.as_deref(),
+            Some("deste decreto legislativo")
+        );
+        let (_, cits, _) = extrair(&parse(concat!(
+            "III – na Portaria MP nº 530, de 12 de dezembro de 2002\n",
+            "MP nº 2.053, de 25 de janeiro de 2001\n",
+        )));
+        assert_eq!(cits.len(), 1);
+        assert_eq!(cits[0].ext.numero, "2053");
+    }
+
+    #[test]
+    fn lote2_redacao_original_e_historica() {
+        let n = parse(include_str!("../../../estaduais/BA/br-ba-norma-112482.md"));
+        let (rems, _, _) = extrair(&n);
+        assert!(rems
+            .iter()
+            .any(|r| r.alvo == "art:67/par:1" && r.redacao_anterior && !r.riscada));
+    }
+
+    #[test]
+    fn extrai_formas() {
+        let t = "Art. 1º Ver inciso II do caput do art. 3º desta Lei e alínea “a” do inciso I do art. 75 da Lei nº 14.133, de 1º de abril de 2021.\n\n§ 1º Conforme o inciso IV do caput deste artigo e arts. 5º a 7º desta Lei, e Lei nº 8.666/93.\n";
+        let n = parse(t);
+        let (r, c, _) = extrair(&n);
+        let alvos: Vec<_> = r.iter().map(|x| (x.alvo.as_str(), x.escopo)).collect();
+        assert!(
+            alvos.contains(&("art:3/inc:2", Escopo::Proprio)),
+            "{alvos:?}"
+        );
+        assert!(
+            alvos.contains(&("art:75/inc:1/ali:a", Escopo::Externo)),
+            "{alvos:?}"
+        );
+        assert!(
+            alvos.contains(&("art:1/inc:4", Escopo::Relativo)),
+            "{alvos:?}"
+        );
+        assert!(alvos.contains(&("art:6", Escopo::Proprio)), "{alvos:?}");
+        let e = r
+            .iter()
+            .find(|x| x.escopo == Escopo::Externo)
+            .unwrap()
+            .ext
+            .as_ref()
+            .unwrap();
+        assert_eq!(
+            (e.tipo.as_str(), e.numero.as_str(), e.data.as_deref()),
+            ("lei", "14133", Some("2021-04-01"))
+        );
+        assert!(c
+            .iter()
+            .any(|x| x.ext.numero == "8666" && x.ext.ano == Some(AnoCitado::Abreviado(93))));
+    }
+
+    #[test]
+    fn datas() {
+        assert!(!data_valida(1963, 2, 29) && data_valida(1964, 2, 29) && !data_valida(1900, 2, 29));
+        assert!(!data_valida(2020, 4, 31) && data_valida(2000, 2, 29));
+        let n = parse("Art. 1º Conforme Decreto nº 51.726, de 29 de fevereiro de 1963, e MP nº 2.186-16, de 23 de agosto de 2001.\n");
+        let (_, c, d) = extrair(&n);
+        assert_eq!(d.len(), 1);
+        assert_eq!(d[0].confianca, "alta");
+        assert!(c.iter().all(|x| x.ext.numero != "2186"));
+    }
+
+    #[test]
+    fn artigo_milhar_e_data_que_e_numero_de_ato() {
+        let t = "Art. 1.000. Ver o art. 1.022 desta Lei e arts. 1.000 a 1.002 deste Código.\n";
+        let n = parse(t);
+        assert!(n.caminhos[0].contains("art:1000"), "{:?}", n.caminhos[0]);
+        let (r, _, _) = extrair(&n);
+        let alvos: Vec<_> = r.iter().map(|x| x.alvo.as_str()).collect();
+        assert!(alvos.contains(&"art:1022"), "{alvos:?}");
+        assert!(alvos.contains(&"art:1001"), "{alvos:?}");
+
+        let n = parse("Art. 1º Portaria nº 45 de abril de 2020 e MP nº 2.186-35 de agosto de 2001 e prazo até 31 de junho de 2020.\n");
+        let (_, _, d) = extrair(&n);
+        assert_eq!(d.len(), 1, "{d:?}");
+        assert!(d[0].trecho.contains("31 de junho"));
+        assert_eq!(d[0].confianca, "alta");
+
+        let n = parse("Art. 1º Em 32 de janeiro de 2020, revogado o Decreto-lei nº 65, de 44 de dezembro de 1937.\n");
+        let (_, _, d) = extrair(&n);
+        assert_eq!(d.len(), 2, "{d:?}");
+        assert!(d.iter().all(|x| x.confianca == "alta"));
+    }
+
+    #[test]
+    fn ano_curto_e_projeto_nao_sao_citacao() {
+        assert_eq!(ano_citado("00"), Some(AnoCitado::Abreviado(0)));
+        assert_eq!(ano_citado("93"), Some(AnoCitado::Abreviado(93)));
+        assert_eq!(ano_citado("1993"), Some(AnoCitado::Completo(1993)));
+        assert_eq!(ano_citado("999"), None);
+
+        let n = parse("Art. 1º Conforme o Projeto de Lei nº 1.234, de 1º de janeiro de 2020, a Proposta de Emenda Constitucional nº 6, de 1999, a Minuta de Decreto nº 9, de 2020, e a Lei nº 8.666, de 21 de junho de 1993.\n");
+        let (_, c, _) = extrair(&n);
+        assert!(c.iter().any(|x| x.ext.numero == "8666"));
+        assert!(
+            c.iter()
+                .all(|x| x.ext.numero != "1234" && x.ext.numero != "6" && x.ext.numero != "9"),
+            "{c:?}"
+        );
+    }
+
+    #[test]
+    fn extrai_variantes_de_citacao_do_acervo() {
+        let n = parse(concat!(
+            "às normas introduzidas pela Emenda Constitucional nº 41/03 e dá outras providências.\n",
+            "de acordo com o que estabelece a Constituição Federal e a Lei n.° 4.320/64, como captador\n",
+            "LEI Nº 5.043 DE 12 DE JUNHO DE 2026 Publicado no Diário Oficial nº 7.078, de 12/06/2026.\n",
+            "Lei nº 7.790............................15/12/2025\n",
+            "## (Projeto da lei n. 764/95, do deputado Fernando Cunha - PSDB)\n",
+        ));
+        let (_, c, _) = extrair(&n);
+        assert_eq!(c.len(), 3, "{c:?}");
+        assert_eq!(c[0].ext.ano, Some(AnoCitado::Abreviado(3)));
+        assert_eq!(c[1].ext.numero, "4320");
+        assert_eq!(c[2].ext.data.as_deref(), Some("2026-06-12"));
+        assert!(c[2].no_cabecalho);
+        assert!(c[2].data_sem_virgula);
+        let (_, c, _) = extrair(&parse("EC nº 41/03 e Lei nº. 4.320/64"));
+        assert_eq!(c[0].ext.tipo, "emenda-constitucional");
+        assert_eq!(c[1].ext.numero, "4320");
+    }
+
+    #[test]
+    fn extrai_um_alvo_por_item_e_constituicao_federal() {
+        let n = parse(concat!(
+            "Art. 5º\nI - ao Ministro de Estado competente, aqueles a que se referem os incisos I e II deste artigo;\n",
+            "§§ 1º e 2º do art. 222 deste Código\n",
+            "salvo na hipótese prevista no § 3, inciso II, do art. 29 desta Lei.\n",
+            "art. 5º da Constituição Federal\n",
+        ));
+        let (r, _, _) = extrair(&n);
+        let alvos: Vec<_> = r.iter().map(|x| x.alvo.as_str()).collect();
+        assert_eq!(
+            alvos,
+            [
+                "art:5/inc:1",
+                "art:5/inc:2",
+                "art:222/par:1",
+                "art:222/par:2",
+                "art:29/par:3/inc:2",
+                "art:5"
+            ]
+        );
+        let cf = r.last().unwrap().ext.as_ref().unwrap();
+        assert!(cf.federal);
+        assert_eq!(cf.tipo, "constituicao");
+        let (r, _, _) = extrair(&parse("art. 5º da Constituição"));
+        assert!(!r[0].ext.as_ref().unwrap().federal);
+    }
+
+    #[test]
+    fn graficos_historicos_e_ordem_posposta() {
+        let (rems, cits, _) = extrair(&parse(concat!(
+            "Parágrafo único. Ver artigo 12 do Decreto nº 62.665-68 e Decreto-lei número 5.661, de 12 de julho de 1943.\n",
+            "artigo 6.º da Lei Federal n.º 14.133, de 1.º de abril de 2021\n",
+            "art. 2º dêste Decreto e art. 3º dêsta Lei\n",
+            "art. 75, inciso VIII, da Lei nº 14.133/21\n",
+            "art. 5º, § 2º, inciso CD desta Lei\n",
+            "MP nº 2.186-16, de 23 de agosto de 2001 e Decreto numero 314-68, de 1º de abril de 1968\n",
+        )));
+        let alvos: Vec<_> = rems.iter().map(|r| r.alvo.as_str()).collect();
+        assert_eq!(
+            alvos,
+            [
+                "art:12",
+                "art:6",
+                "art:2",
+                "art:3",
+                "art:75/inc:8",
+                "art:5/par:2/inc:400"
+            ]
+        );
+        assert_eq!(
+            rems[0].ext.as_ref().unwrap().ano,
+            Some(AnoCitado::Abreviado(68))
+        );
+        assert_eq!(rems[0].ext.as_ref().unwrap().numero, "62665");
+        assert_eq!(cits[0].ext.numero, "5661");
+        assert_eq!(cits[1].ext.data.as_deref(), Some("2021-04-01"));
+        assert_eq!(cits[3].ext.numero, "2186-16");
+        assert_eq!(cits[4].ext.numero, "314");
+    }
+
+    #[test]
+    fn expande_os_intervalos_no_meio_da_lista() {
+        let (rems, _, _) = extrair(&parse("arts. 68 a 71 e 100, 101 e 104 desta Lei"));
+        let alvos: Vec<_> = rems.iter().map(|r| r.alvo.as_str()).collect();
+        assert_eq!(alvos, ["art:68", "art:69", "art:70", "art:71", "art:100", "art:101", "art:104"]);
+        assert_eq!(artigos_da_lista("1 até 60"), [("1".into(), true, true), ("60".into(), true, true)]);
+        assert_eq!(artigos_da_lista("1-A a 4"), [("1-A".into(), false, false), ("4".into(), false, false)]);
+    }
+
+    #[test]
+    fn inciso_posposto_respeita_a_norma_citada_no_ripi() {
+        let texto = include_str!("../../../federal/br-federal-decreto-2010-06-15-7212.md");
+        let (rems, _, _) = extrair(&parse(texto));
+        let r = rems
+            .iter()
+            .filter(|r| r.trecho == "art. 33, § 2º, inciso III")
+            .collect::<Vec<_>>();
+        assert!(!r.is_empty());
+        assert!(r.iter().all(|r| r.escopo == Escopo::Externo
+            && r.ext.as_ref().is_some_and(|ext| ext.numero == "9430")));
+    }
+
+    #[test]
+    fn rubrica_do_anexo_orcamentario_nao_exige_inciso() {
+        let texto = include_str!("../../../estaduais/MG/br-mg-decreto-2001-05-03-41655.md");
+        let (rems, _, _) = extrair(&parse(texto));
+        assert!(rems
+            .iter()
+            .all(|r| !r.trecho.contains("ART. 2º, INCISO I, DESTE DECRETO")));
+    }
+
+    #[test]
+    fn intervalo_largo_da_mp_627_so_consulta_extremos() {
+        let texto = include_str!("../../../federal/br-federal-medida-provisoria-2013-11-11-627.md");
+        let (rems, _, _) = extrair(&parse(texto));
+        let alvos = rems
+            .iter()
+            .filter(|r| r.trecho.contains("arts. 1º a 66 desta Medida Provisória"))
+            .map(|r| (r.alvo.as_str(), r.composta))
+            .collect::<Vec<_>>();
+        assert_eq!(alvos, [("art:1", true), ("art:66", true)]);
+    }
+
+    #[test]
+    fn ordem_posposta_sem_qualificador_no_corpo() {
+        let (r, _, _) = extrair(&parse(concat!(
+            "Art. 1º Aplica-se o art. 5º, § 2º, inciso I.\n",
+            "Aplica-se também o art. 3º, inciso II da Portaria nº 20.\n",
+        )));
+        assert_eq!(r.len(), 1, "{r:?}");
+        assert_eq!(r[0].alvo, "art:5/par:2/inc:1");
+        assert_eq!(r[0].escopo, Escopo::Proprio);
+        assert!(r[0].composta);
+    }
+
+    #[test]
+    fn marcador_de_transicao_usa_a_linha_completa() {
+        let (r, _, _) = extrair(&parse(
+            "Art. 1º Os contratos celebrados sob a Lei nº 8.666 continuam regidos pelo art. 5º da Lei nº 8.666, de 21 de junho de 1993.",
+        ));
+        assert!(r.iter().any(|x| x.transicao_historica), "{r:?}");
+        let (r, _, _) = extrair(&parse(
+            "Art. 1º Aplica-se o art. 5º da Lei nº 8.666, de 21 de junho de 1993.",
+        ));
+        assert!(r.iter().all(|x| !x.transicao_historica), "{r:?}");
+    }
+
+    #[test]
+    fn contratos_em_execucao_no_regime_da_mp_1221_sao_transitorios() {
+        let (r, _, _) = extrair(&parse(concat!(
+            "Art. 16. Os contratos em execução na data de publicação do ato autorizativo específico de que trata o inciso II do § 1º do art. 1º desta Medida Provisória poderão ser alterados para enfrentamento das situações de calamidade de que trata o art. 1º:\n",
+            "I - mediante justificativa;\n",
+            "II - desde que haja a concordância do contratado;\n",
+            "III - em percentual superior aos limites previstos no § 1º do art. 65 da Lei nº 8.666, de 1993, e no art. 125 da Lei nº 14.133, de 2021, limitado o acréscimo a cem por cento do valor inicialmente pactuado; e\n",
+            "IV - desde que não transfigure o objeto da contratação.\n",
+        )));
+        let remissao = r
+            .iter()
+            .find(|x| x.alvo == "art:65/par:1")
+            .unwrap_or_else(|| panic!("{r:?}"));
+        assert!(remissao.transicao_historica, "{r:?}");
+    }
+
+    #[test]
+    fn alternativa_entre_regimes_de_licitacao_e_transitoria() {
+        let (r, _, _) = extrair(&parse(
+            "Art. 10 § 3º A aprovação de programação orçamentária não constitui requisito para abertura de processo licitatório ou de contratação direta, observado o disposto no art. 14 da Lei Federal nº 8.666, de 21 de junho de 1993, ou no caput do art. 18 da Lei Federal nº 14.133, de 1º de abril de 2021.",
+        ));
+        let remissao = r
+            .iter()
+            .find(|x| x.alvo == "art:14")
+            .unwrap_or_else(|| panic!("{r:?}"));
+        assert!(remissao.transicao_historica, "{r:?}");
+    }
+
+    #[test]
+    fn itens_de_clausula_revogatoria_sao_marcados() {
+        let mut texto = String::from(
+            "Art. 1º Revogam-se:\nI - o art. 5º da Lei nº 8.666, de 21 de junho de 1993;\n",
+        );
+        for k in 0..40 {
+            texto.push_str(&format!("item de continuação {k}\n"));
+        }
+        texto.push_str("II - o art. 6º da Lei nº 8.666, de 21 de junho de 1993.\nArt. 2º Aplica-se o art. 7º da Lei nº 8.666, de 21 de junho de 1993.\n");
+        let (r, _, _) = extrair(&parse(&texto));
+        assert!(
+            r.iter()
+                .filter(|x| x.alvo != "art:7")
+                .all(|x| x.em_revogacao),
+            "{r:?}"
+        );
+        assert!(
+            r.iter().any(|x| x.alvo == "art:7" && !x.em_revogacao),
+            "{r:?}"
+        );
+    }
+}

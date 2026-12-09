@@ -1,0 +1,68 @@
+# Conjunto dourado de avaliação
+
+`verificados.jsonl` é um conjunto dourado com 717 achados conferidos manualmente contra fontes oficiais. Cada registro guarda, entre outros campos:
+
+- `tipo`: o tipo de achado emitido pelo scanner;
+- `norma_arquivo`: o caminho da norma no repositório;
+- `trecho`: o trecho exato que identifica o achado;
+- `veredito`: `confirmado`, `falso-positivo`, `erro-de-captura` ou `inconclusivo`.
+
+`confirmado` significa que o erro existe na fonte oficial. `falso-positivo` significa que a interpretação do scanner estava errada. `erro-de-captura` significa que o problema está na cópia local da norma, não necessariamente no texto oficial. `inconclusivo` permanece apenas como informação.
+
+## Como avaliar uma varredura
+
+Na raiz do repositório:
+
+```sh
+cargo run --release --manifest-path scripts/formal/Cargo.toml --bin avaliar -- \
+  achados.jsonl \
+  scripts/formal/avaliacao/verificados.jsonl \
+  --linha-de-base scripts/formal/avaliacao/linha-de-base.json
+```
+
+A correspondência entre achados e registros verificados usa primeiro a chave exata `(tipo, path, trecho)`. A linha do arquivo **não** participa da chave: uma edição da norma pode deslocar o trecho sem apagar o problema lógico. Ocorrências repetidas com a mesma chave são tratadas como um único caso dourado; se alguma ocorrência da varredura está em `alta`, a chave conta como encontrada em `alta`.
+
+Quando a chave exata não aparece na varredura, o avaliador tenta uma correspondência aproximada (fallback) entre os achados do mesmo `tipo` e `path`:
+
+- trechos normalizados (minúsculas, sem pontuação, espaços colapsados) em que um é prefixo do outro ou compartilham ao menos 30 caracteres iniciais;
+- para `extenso-divergente`, igualdade do campo `algarismos`;
+- para `faixas-*`, igualdade do conjunto ordenado de limites das faixas.
+
+Um achado da varredura nunca cobre dois registros dourados: uma vez consumido, por correspondência exata ou aproximada, ele não participa de outro fallback. As correspondências aproximadas são listadas na saída com o mecanismo usado.
+
+## Tetos de confiança por tipo
+
+Alguns tipos têm a confiança limitada por construção: `faixas-lacuna-fronteira` e `faixas-sobreposicao-fronteira` são sempre emitidos em `media`, porque uma lacuna ou sobreposição menor que R$ 1,00 ou 1 dia é quase sempre diferença de redação (ver `fronteira` em `condicoes.rs`). `remissao-nao-vigente` é sempre emitido em `baixa`: a vigência da redação citante frequentemente depende de fallback e cláusulas de transição podem preservar expressamente o regime revogado. Um `confirmado` desses tipos encontrado no respectivo teto conta como coberto, não como rebaixado. Para todos os outros tipos o teto é `alta`.
+
+O avaliador informa:
+
+- quantos `confirmado` continuam em `alta` (recall do conjunto);
+- quantos `confirmado` foram rebaixados ou desapareceram;
+- quantos `falso-positivo` conhecidos continuam em `alta`;
+- os mesmos totais por tipo de achado;
+- registros cuja norma não existe no checkout, marcados como `ausente` e ignorados pelo portão.
+
+## Portão de regressão
+
+A linha de base funciona como catraca. Além dos totais de falsos positivos, ela registra o conjunto de confirmados (referências `tipo:id`) tolerados fora de `alta` no momento em que foi gerada, e o total de erros de captura em `alta`. O comando sai com código diferente de zero quando:
+
+1. um `confirmado` cuja norma existe no checkout não aparece na varredura ou aparece abaixo do teto do seu tipo, **sem** estar no conjunto tolerado da linha de base; ou
+2. o número de `falso-positivo` conhecidos ainda em `alta` cresce, no total ou em qualquer tipo, em relação à linha de base; ou
+3. o número de `erro-de-captura` ainda em `alta` cresce em relação à linha de base.
+
+Reduções são sempre aceitas — o portão nunca falha porque um problema melhorou. Quando um confirmado tolerado volta a `alta`, a avaliação o lista como melhoria para que a linha de base seja apertada em commit próprio.
+
+Para gerar uma linha de base a partir de uma varredura nova:
+
+```sh
+cargo run --release --manifest-path scripts/formal/Cargo.toml --bin avaliar -- \
+  achados.jsonl \
+  scripts/formal/avaliacao/verificados.jsonl \
+  --gravar-linha-de-base scripts/formal/avaliacao/linha-de-base.json
+```
+
+Esse comando também executa a avaliação. O arquivo gerado precisa ser revisado e commitado junto com a mudança do scanner que o justifica.
+
+## Limites
+
+O conjunto dourado mede regressão dos achados já conhecidos, não precisão global nem cobertura de todos os erros do acervo. Um achado novo fora do conjunto não faz o portão falhar. A correspondência aproximada tolera mudanças pequenas de renderização do `trecho`; se uma mudança legítima alterar o trecho além do que o fallback cobre, os registros dourados precisam ser revistos e atualizados com evidência, nunca apenas para fazer o portão passar.
