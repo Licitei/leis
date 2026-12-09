@@ -1,0 +1,998 @@
+{
+  "ambiguas": [
+    {
+      "candidatos": [
+        "federal/br-federal-medida-provisoria-1999-06-29-1863-50.md",
+        "federal/br-federal-medida-provisoria-1999-07-27-1863-51.md",
+        "federal/br-federal-medida-provisoria-1999-08-26-1863-52.md",
+        "federal/br-federal-medida-provisoria-1999-09-24-1863-53.md",
+        "federal/br-federal-medida-provisoria-1999-10-22-1863-54.md",
+        "federal/br-federal-medida-provisoria-1999-11-23-1863-55.md"
+      ],
+      "classe": "ADI",
+      "motivo": "ambígua",
+      "norma": {
+        "ano": "1999",
+        "esfera": "federal",
+        "numero": "1863",
+        "tipo": "medida-provisoria"
+      },
+      "numero": "1454",
+      "precedente_fonte_url": "https://bnp.pdpj.jus.br/pesquisa?orgao=stf&tipo=ADI&nr=1454",
+      "precedente_path": "tribunais/STF/adi/stf-adi-1454.md",
+      "resultado": "improcedente"
+    },
+    {
+      "candidatos": [
+        "federal/br-federal-medida-provisoria-2000-01-11-1973-57.md",
+        "federal/br-federal-medida-provisoria-2000-02-10-1973-58.md",
+        "federal/br-federal-medida-provisoria-2000-03-09-1973-59.md",
+        "federal/br-federal-medida-provisoria-2000-04-06-1973-60.md",
+        "federal/br-federal-medida-provisoria-2000-05-04-1973-61.md",
+        "federal/br-federal-medida-provisoria-2000-06-01-1973-62.md",
+        "federal/br-federal-medida-provisoria-2000-06-29-1973-63.md",
+        "federal/br-federal-medida-provisoria-2000-07-28-1973-64.md",
+        "federal/br-federal-medida-provisoria-2000-08-28-1973-65.md",
+        "federal/br-federal-medida-provisoria-2000-09-27-1973-66.md",
+        "federal/br-federal-medida-provisoria-2000-10-26-1973-67.md",
+        "federal/br-federal-medida-provisoria-2000-11-23-1973-68.md",
+        "federal/br-federal-medida-provisoria-2000-12-21-1973-69.md"
+      ],
+      "classe": "ADI",
+      "motivo": "ambígua",
+      "norma": {
+        "ano": "2000",
+        "esfera": "federal",
+        "numero": "1973",
+        "tipo": "medida-provisoria"
+      },
+      "numero": "1454",
+      "precedente_fonte_url": "https://bnp.pdpj.jus.br/pesquisa?orgao=stf&tipo=ADI&nr=1454",
+      "precedente_path": "tribunais/STF/adi/stf-adi-1454.md",
+      "resultado": "improcedente"
+    },
+    {
+      "candidatos": [
+        "federal/br-federal-medida-provisoria-2001-06-28-2183-54.md",
+        "federal/br-federal-medida-provisoria-2001-07-27-2183-55.md",
+        "federal/br-federal-medida-provisoria-2001-08-24-2183-56.md"
+      ],
+      "classe": "ADI",
+      "motivo": "ambígua",
+      "norma": {
+        "ano": "2001",
+        "esfera": "federal",
+        "numero": "2183",
+        "tipo": "medida-provisoria"
+      },
+      "numero": "1633",
+      "precedente_fonte_url": "https://bnp.pdpj.jus.br/pesquisa?orgao=stf&tipo=ADI&nr=1633",
+      "precedente_path": "tribunais/STF/adi/stf-adi-1633.md",
+      "resultado": null
+    },
+    {
+      "candidatos": [
+        "federal/br-federal-medida-provisoria-1998-08-25-1614-22.md",
+        "federal/br-federal-medida-provisoria-1998-09-24-1614-23.md",
+        "federal/br-federal-medida-provisoria-1998-10-22-1614-24.md",
+        "federal/br-federal-medida-provisoria-1998-11-19-1614-25.md"
+      ],
+      "classe": "ADI",
+      "motivo": "ambígua",
+      "norma": {
+        "ano": "1998",
+        "esfera": "federal",
+        "numero": "1614",
+        "tipo": "medida-provisoria"
+      },
+      "numero": "1799",
+      "precedente_fonte_url": "https://bnp.pdpj.jus.br/pesquisa?orgao=stf&tipo=ADI&nr=1799",
+      "precedente_path": "tribunais/STF/adi/stf-adi-1799.md",
+      "resultado": "prejudicada"
+    },
+    {
+      "candidatos": [
+        "federal/br-federal-medida-provisoria-1998-06-30-1704.md",
+        "federal/br-federal-medida-provisoria-1998-08-28-1704-2.md",
+        "federal/br-federal-medida-provisoria-1998-09-28-1704-3.md",
+        "federal/br-federal-medida-provisoria-1998-10-27-1704-4.md",
+        "federal/br-federal-medida-provisoria-1998-11-27-1704-5.md"
+      ],
+      "classe": "ADI",
+      "motivo": "ambígua",
+      "norma": {
+        "ano": "1998",
+        "esfera": "federal",
+        "numero": "1704",
+        "tipo": "medida-provisoria"
+      },
+      "numero": "1882",
+      "precedente_fonte_url": "https://bnp.pdpj.jus.br/pesquisa?orgao=stf&tipo=ADI&nr=1882",
+      "precedente_path": "tribunais/STF/adi/stf-adi-1882.md",
+      "resultado": "prejudicada"
+    },
+    {
+      "candidatos": [
+        "federal/br-federal-medida-provisoria-1998-08-26-1663-13.md",
+        "federal/br-federal-medida-provisoria-1998-09-24-1663-14.md"
+      ],
+      "classe": "ADI",
+      "motivo": "ambígua",
+      "norma": {
+        "ano": "1998",
+        "esfera": "federal",
+        "numero": "1663",
+        "tipo": "medida-provisoria"
+      },
+      "numero": "1891",
+      "precedente_fonte_url": "https://bnp.pdpj.jus.br/pesquisa?orgao=stf&tipo=ADI&nr=1891",
+      "precedente_path": "tribunais/STF/adi/stf-adi-1891.md",
+      "resultado": "prejudicada"
+    },
+    {
+      "candidatos": [
+        "federal/br-federal-medida-provisoria-1998-09-28-1703-17.md",
+        "federal/br-federal-medida-provisoria-1998-10-27-1703-18.md",
+        "federal/br-federal-medida-provisoria-1998-11-27-1703-19.md"
+      ],
+      "classe": "ADI",
+      "motivo": "ambígua",
+      "norma": {
+        "ano": "1998",
+        "esfera": "federal",
+        "numero": "1703",
+        "tipo": "medida-provisoria"
+      },
+      "numero": "1910",
+      "precedente_fonte_url": "https://bnp.pdpj.jus.br/pesquisa?orgao=stf&tipo=ADI&nr=1910",
+      "precedente_path": "tribunais/STF/adi/stf-adi-1910.md",
+      "resultado": "cautelar deferida"
+    },
+    {
+      "candidatos": [
+        "federal/br-federal-medida-provisoria-1999-01-13-1798.md",
+        "federal/br-federal-medida-provisoria-1999-02-11-1798-1.md",
+        "federal/br-federal-medida-provisoria-1999-04-08-1798-3.md",
+        "federal/br-federal-medida-provisoria-1999-05-06-1798-4.md",
+        "federal/br-federal-medida-provisoria-1999-06-02-1798-5.md"
+      ],
+      "classe": "ADI",
+      "motivo": "ambígua",
+      "norma": {
+        "ano": "1999",
+        "esfera": "federal",
+        "numero": "1798",
+        "tipo": "medida-provisoria"
+      },
+      "numero": "1910",
+      "precedente_fonte_url": "https://bnp.pdpj.jus.br/pesquisa?orgao=stf&tipo=ADI&nr=1910",
+      "precedente_path": "tribunais/STF/adi/stf-adi-1910.md",
+      "resultado": "cautelar deferida"
+    },
+    {
+      "candidatos": [
+        "federal/br-federal-medida-provisoria-1998-09-28-1699-40.md",
+        "federal/br-federal-medida-provisoria-1998-10-27-1699-41.md",
+        "federal/br-federal-medida-provisoria-1998-11-27-1699-42.md"
+      ],
+      "classe": "ADI",
+      "motivo": "ambígua",
+      "norma": {
+        "ano": "1998",
+        "esfera": "federal",
+        "numero": "1699",
+        "tipo": "medida-provisoria"
+      },
+      "numero": "1922",
+      "precedente_fonte_url": "https://bnp.pdpj.jus.br/pesquisa?orgao=stf&tipo=ADI&nr=1922",
+      "precedente_path": "tribunais/STF/adi/stf-adi-1922.md",
+      "resultado": "prejudicada"
+    },
+    {
+      "candidatos": [
+        "federal/br-federal-medida-provisoria-1998-09-03-1715.md",
+        "federal/br-federal-medida-provisoria-1998-10-01-1715-1.md",
+        "federal/br-federal-medida-provisoria-1998-10-29-1715-2.md",
+        "federal/br-federal-medida-provisoria-1998-11-27-1715-3.md"
+      ],
+      "classe": "ADI",
+      "motivo": "ambígua",
+      "norma": {
+        "ano": "1998",
+        "esfera": "federal",
+        "numero": "1715",
+        "tipo": "medida-provisoria"
+      },
+      "numero": "1924",
+      "precedente_fonte_url": "https://bnp.pdpj.jus.br/pesquisa?orgao=stf&tipo=ADI&nr=1924",
+      "precedente_path": "tribunais/STF/adi/stf-adi-1924.md",
+      "resultado": null
+    },
+    {
+      "candidatos": [
+        "federal/br-federal-medida-provisoria-2001-06-28-2168-38.md",
+        "federal/br-federal-medida-provisoria-2001-07-27-2168-39.md",
+        "federal/br-federal-medida-provisoria-2001-08-24-2168-40.md"
+      ],
+      "classe": "ADI",
+      "motivo": "ambígua",
+      "norma": {
+        "ano": "2001",
+        "esfera": "federal",
+        "numero": "2168",
+        "tipo": "medida-provisoria"
+      },
+      "numero": "1924",
+      "precedente_fonte_url": "https://bnp.pdpj.jus.br/pesquisa?orgao=stf&tipo=ADI&nr=1924",
+      "precedente_path": "tribunais/STF/adi/stf-adi-1924.md",
+      "resultado": null
+    },
+    {
+      "candidatos": [
+        "federal/br-federal-medida-provisoria-1999-06-29-1908-15.md",
+        "federal/br-federal-medida-provisoria-1999-08-27-1908-17.md",
+        "federal/br-federal-medida-provisoria-1999-09-24-1908-18.md",
+        "federal/br-federal-medida-provisoria-1999-10-26-1908-19.md",
+        "federal/br-federal-medida-provisoria-1999-11-25-1908-20.md"
+      ],
+      "classe": "ADI",
+      "motivo": "ambígua",
+      "norma": {
+        "ano": "1999",
+        "esfera": "federal",
+        "numero": "1908",
+        "tipo": "medida-provisoria"
+      },
+      "numero": "1931",
+      "precedente_fonte_url": "https://bnp.pdpj.jus.br/pesquisa?orgao=stf&tipo=ADI&nr=1931",
+      "precedente_path": "tribunais/STF/adi/stf-adi-1931.md",
+      "resultado": "não conhecida"
+    },
+    {
+      "candidatos": [
+        "federal/br-federal-medida-provisoria-1999-06-29-1908-15.md",
+        "federal/br-federal-medida-provisoria-1999-08-27-1908-17.md",
+        "federal/br-federal-medida-provisoria-1999-09-24-1908-18.md",
+        "federal/br-federal-medida-provisoria-1999-10-26-1908-19.md",
+        "federal/br-federal-medida-provisoria-1999-11-25-1908-20.md"
+      ],
+      "classe": "ADI",
+      "motivo": "ambígua",
+      "norma": {
+        "ano": "1999",
+        "esfera": "federal",
+        "numero": "1908",
+        "tipo": "medida-provisoria"
+      },
+      "numero": "1931",
+      "precedente_fonte_url": "https://bnp.pdpj.jus.br/pesquisa?orgao=stf&tipo=ADI&nr=1931",
+      "precedente_path": "tribunais/STF/adi/stf-adi-1931.md",
+      "resultado": "não conhecida"
+    },
+    {
+      "candidatos": [
+        "federal/br-federal-medida-provisoria-1999-06-29-1908-15.md",
+        "federal/br-federal-medida-provisoria-1999-08-27-1908-17.md",
+        "federal/br-federal-medida-provisoria-1999-09-24-1908-18.md",
+        "federal/br-federal-medida-provisoria-1999-10-26-1908-19.md",
+        "federal/br-federal-medida-provisoria-1999-11-25-1908-20.md"
+      ],
+      "classe": "ADI",
+      "motivo": "ambígua",
+      "norma": {
+        "ano": "1999",
+        "esfera": "federal",
+        "numero": "1908",
+        "tipo": "medida-provisoria"
+      },
+      "numero": "1931",
+      "precedente_fonte_url": "https://bnp.pdpj.jus.br/pesquisa?orgao=stf&tipo=ADI&nr=1931",
+      "precedente_path": "tribunais/STF/adi/stf-adi-1931.md",
+      "resultado": "não conhecida"
+    },
+    {
+      "candidatos": [
+        "federal/br-federal-medida-provisoria-2001-06-28-2177-42.md",
+        "federal/br-federal-medida-provisoria-2001-07-27-2177-43.md",
+        "federal/br-federal-medida-provisoria-2001-08-24-2177-44.md"
+      ],
+      "classe": "ADI",
+      "motivo": "ambígua",
+      "norma": {
+        "ano": "2001",
+        "esfera": "federal",
+        "numero": "2177",
+        "tipo": "medida-provisoria"
+      },
+      "numero": "1931",
+      "precedente_fonte_url": "https://bnp.pdpj.jus.br/pesquisa?orgao=stf&tipo=ADI&nr=1931",
+      "precedente_path": "tribunais/STF/adi/stf-adi-1931.md",
+      "resultado": "não conhecida"
+    },
+    {
+      "candidatos": [
+        "federal/br-federal-medida-provisoria-2000-01-06-1956-45.md",
+        "federal/br-federal-medida-provisoria-2000-02-03-1956-46.md",
+        "federal/br-federal-medida-provisoria-2000-03-02-1956-47.md",
+        "federal/br-federal-medida-provisoria-2000-03-30-1956-48.md",
+        "federal/br-federal-medida-provisoria-2000-04-27-1956-49.md",
+        "federal/br-federal-medida-provisoria-2000-05-26-1956-50.md",
+        "federal/br-federal-medida-provisoria-2000-06-26-1956-51.md",
+        "federal/br-federal-medida-provisoria-2000-07-26-1956-52.md",
+        "federal/br-federal-medida-provisoria-2000-08-23-1956-53.md",
+        "federal/br-federal-medida-provisoria-2000-11-16-1956-56.md",
+        "federal/br-federal-medida-provisoria-2000-12-14-1956-57.md"
+      ],
+      "classe": "ADI",
+      "motivo": "ambígua",
+      "norma": {
+        "ano": "2000",
+        "esfera": "federal",
+        "numero": "1956",
+        "tipo": "medida-provisoria"
+      },
+      "numero": "1952",
+      "precedente_fonte_url": "https://bnp.pdpj.jus.br/pesquisa?orgao=stf&tipo=ADI&nr=1952",
+      "precedente_path": "tribunais/STF/adi/stf-adi-1952.md",
+      "resultado": null
+    },
+    {
+      "candidatos": [
+        "federal/br-federal-medida-provisoria-2001-06-28-2166-65.md",
+        "federal/br-federal-medida-provisoria-2001-07-26-2166-66.md",
+        "federal/br-federal-medida-provisoria-2001-08-24-2166-67.md"
+      ],
+      "classe": "ADI",
+      "motivo": "ambígua",
+      "norma": {
+        "ano": "2001",
+        "esfera": "federal",
+        "numero": "2166",
+        "tipo": "medida-provisoria"
+      },
+      "numero": "1952",
+      "precedente_fonte_url": "https://bnp.pdpj.jus.br/pesquisa?orgao=stf&tipo=ADI&nr=1952",
+      "precedente_path": "tribunais/STF/adi/stf-adi-1952.md",
+      "resultado": null
+    },
+    {
+      "candidatos": [
+        "federal/br-federal-medida-provisoria-1999-03-05-1815.md",
+        "federal/br-federal-medida-provisoria-1999-04-06-1815-1.md",
+        "federal/br-federal-medida-provisoria-1999-05-06-1815-2.md",
+        "federal/br-federal-medida-provisoria-1999-06-02-1815-3.md"
+      ],
+      "classe": "ADI",
+      "motivo": "ambígua",
+      "norma": {
+        "ano": "1999",
+        "esfera": "federal",
+        "numero": "1815",
+        "tipo": "medida-provisoria"
+      },
+      "numero": "1975",
+      "precedente_fonte_url": "https://bnp.pdpj.jus.br/pesquisa?orgao=stf&tipo=ADI&nr=1975",
+      "precedente_path": "tribunais/STF/adi/stf-adi-1975.md",
+      "resultado": null
+    },
+    {
+      "candidatos": [
+        "federal/br-federal-medida-provisoria-1998-09-28-1699-40.md",
+        "federal/br-federal-medida-provisoria-1998-10-27-1699-41.md",
+        "federal/br-federal-medida-provisoria-1998-11-27-1699-42.md"
+      ],
+      "classe": "ADI",
+      "motivo": "ambígua",
+      "norma": {
+        "ano": "1998",
+        "esfera": "federal",
+        "numero": "1699",
+        "tipo": "medida-provisoria"
+      },
+      "numero": "1976",
+      "precedente_fonte_url": "https://bnp.pdpj.jus.br/pesquisa?orgao=stf&tipo=ADI&nr=1976",
+      "precedente_path": "tribunais/STF/adi/stf-adi-1976.md",
+      "resultado": null
+    },
+    {
+      "candidatos": [
+        "federal/br-federal-medida-provisoria-1999-06-29-1863-50.md",
+        "federal/br-federal-medida-provisoria-1999-07-27-1863-51.md",
+        "federal/br-federal-medida-provisoria-1999-08-26-1863-52.md",
+        "federal/br-federal-medida-provisoria-1999-09-24-1863-53.md",
+        "federal/br-federal-medida-provisoria-1999-10-22-1863-54.md",
+        "federal/br-federal-medida-provisoria-1999-11-23-1863-55.md"
+      ],
+      "classe": "ADI",
+      "motivo": "ambígua",
+      "norma": {
+        "ano": "1999",
+        "esfera": "federal",
+        "numero": "1863",
+        "tipo": "medida-provisoria"
+      },
+      "numero": "1976",
+      "precedente_fonte_url": "https://bnp.pdpj.jus.br/pesquisa?orgao=stf&tipo=ADI&nr=1976",
+      "precedente_path": "tribunais/STF/adi/stf-adi-1976.md",
+      "resultado": null
+    },
+    {
+      "candidatos": [
+        "federal/br-federal-medida-provisoria-1999-03-31-1819.md",
+        "federal/br-federal-medida-provisoria-1999-04-30-1819-1.md"
+      ],
+      "classe": "ADI",
+      "motivo": "ambígua",
+      "norma": {
+        "ano": "1999",
+        "esfera": "federal",
+        "numero": "1819",
+        "tipo": "medida-provisoria"
+      },
+      "numero": "1998",
+      "precedente_fonte_url": "https://bnp.pdpj.jus.br/pesquisa?orgao=stf&tipo=ADI&nr=1998",
+      "precedente_path": "tribunais/STF/adi/stf-adi-1998.md",
+      "resultado": "não conhecida"
+    },
+    {
+      "candidatos": [
+        "federal/br-federal-medida-provisoria-1999-01-28-1806-3.md",
+        "federal/br-federal-medida-provisoria-1999-02-25-1806-4.md",
+        "federal/br-federal-medida-provisoria-1999-03-25-1806-5.md",
+        "federal/br-federal-medida-provisoria-1999-04-22-1806-6.md",
+        "federal/br-federal-medida-provisoria-1999-05-20-1806-7.md",
+        "federal/br-federal-medida-provisoria-1999-06-17-1806-8.md"
+      ],
+      "classe": "ADI",
+      "motivo": "ambígua",
+      "norma": {
+        "ano": "1999",
+        "esfera": "federal",
+        "numero": "1806",
+        "tipo": "medida-provisoria"
+      },
+      "numero": "2003",
+      "precedente_fonte_url": "https://bnp.pdpj.jus.br/pesquisa?orgao=stf&tipo=ADI&nr=2003",
+      "precedente_path": "tribunais/STF/adi/stf-adi-2003.md",
+      "resultado": "não conhecida"
+    },
+    {
+      "candidatos": [
+        "federal/br-federal-medida-provisoria-1999-03-31-1819.md",
+        "federal/br-federal-medida-provisoria-1999-04-30-1819-1.md"
+      ],
+      "classe": "ADI",
+      "motivo": "ambígua",
+      "norma": {
+        "ano": "1999",
+        "esfera": "federal",
+        "numero": "1819",
+        "tipo": "medida-provisoria"
+      },
+      "numero": "2005",
+      "precedente_fonte_url": "https://bnp.pdpj.jus.br/pesquisa?orgao=stf&tipo=ADI&nr=2005",
+      "precedente_path": "tribunais/STF/adi/stf-adi-2005.md",
+      "resultado": "não conhecida"
+    },
+    {
+      "candidatos": [
+        "federal/br-federal-medida-provisoria-1999-03-31-1819.md",
+        "federal/br-federal-medida-provisoria-1999-04-30-1819-1.md"
+      ],
+      "classe": "ADI",
+      "motivo": "ambígua",
+      "norma": {
+        "ano": "1999",
+        "esfera": "federal",
+        "numero": "1819",
+        "tipo": "medida-provisoria"
+      },
+      "numero": "2005",
+      "precedente_fonte_url": "https://bnp.pdpj.jus.br/pesquisa?orgao=stf&tipo=ADI&nr=2005",
+      "precedente_path": "tribunais/STF/adi/stf-adi-2005.md",
+      "resultado": "não conhecida"
+    },
+    {
+      "candidatos": [
+        "federal/br-federal-medida-provisoria-1999-06-29-1874-12.md",
+        "federal/br-federal-medida-provisoria-1999-07-28-1874-13.md",
+        "federal/br-federal-medida-provisoria-1999-08-26-1874-14.md",
+        "federal/br-federal-medida-provisoria-1999-09-24-1874-15.md",
+        "federal/br-federal-medida-provisoria-1999-10-22-1874-16.md",
+        "federal/br-federal-medida-provisoria-1999-11-23-1874-17.md"
+      ],
+      "classe": "ADI",
+      "motivo": "ambígua",
+      "norma": {
+        "ano": "1999",
+        "esfera": "federal",
+        "numero": "1874",
+        "tipo": "medida-provisoria"
+      },
+      "numero": "2083",
+      "precedente_fonte_url": "https://bnp.pdpj.jus.br/pesquisa?orgao=stf&tipo=ADI&nr=2083",
+      "precedente_path": "tribunais/STF/adi/stf-adi-2083.md",
+      "resultado": "parcialmente procedente"
+    },
+    {
+      "candidatos": [
+        "federal/br-federal-medida-provisoria-2001-06-28-2163-39.md",
+        "federal/br-federal-medida-provisoria-2001-07-26-2163-40.md",
+        "federal/br-federal-medida-provisoria-2001-08-23-2163-41.md"
+      ],
+      "classe": "ADI",
+      "motivo": "ambígua",
+      "norma": {
+        "ano": "2001",
+        "esfera": "federal",
+        "numero": "2163",
+        "tipo": "medida-provisoria"
+      },
+      "numero": "2083",
+      "precedente_fonte_url": "https://bnp.pdpj.jus.br/pesquisa?orgao=stf&tipo=ADI&nr=2083",
+      "precedente_path": "tribunais/STF/adi/stf-adi-2083.md",
+      "resultado": "parcialmente procedente"
+    },
+    {
+      "candidatos": [
+        "federal/br-federal-medida-provisoria-2000-01-06-1925-3.md",
+        "federal/br-federal-medida-provisoria-2000-02-03-1925-4.md",
+        "federal/br-federal-medida-provisoria-2000-03-02-1925-5.md",
+        "federal/br-federal-medida-provisoria-2000-03-30-1925-6.md",
+        "federal/br-federal-medida-provisoria-2000-04-27-1925-7.md",
+        "federal/br-federal-medida-provisoria-2000-05-26-1925-8.md",
+        "federal/br-federal-medida-provisoria-2000-06-26-1925-9.md",
+        "federal/br-federal-medida-provisoria-2000-07-26-1925-10.md",
+        "federal/br-federal-medida-provisoria-2000-08-23-1925-11.md",
+        "federal/br-federal-medida-provisoria-2000-09-21-1925-12.md",
+        "federal/br-federal-medida-provisoria-2000-10-19-1925-13.md",
+        "federal/br-federal-medida-provisoria-2000-11-16-1925-14.md",
+        "federal/br-federal-medida-provisoria-2000-12-14-1925-15.md"
+      ],
+      "classe": "ADI",
+      "motivo": "ambígua",
+      "norma": {
+        "ano": "2000",
+        "esfera": "federal",
+        "numero": "1925",
+        "tipo": "medida-provisoria"
+      },
+      "numero": "2150",
+      "precedente_fonte_url": "https://bnp.pdpj.jus.br/pesquisa?orgao=stf&tipo=ADI&nr=2150",
+      "precedente_path": "tribunais/STF/adi/stf-adi-2150.md",
+      "resultado": "cautelar deferida"
+    },
+    {
+      "candidatos": [
+        "federal/br-federal-medida-provisoria-2000-01-06-1950-59.md",
+        "federal/br-federal-medida-provisoria-2000-02-03-1950-60.md",
+        "federal/br-federal-medida-provisoria-2000-03-02-1950-61.md",
+        "federal/br-federal-medida-provisoria-2000-03-30-1950-62.md",
+        "federal/br-federal-medida-provisoria-2000-04-27-1950-63.md",
+        "federal/br-federal-medida-provisoria-2000-05-26-1950-64.md",
+        "federal/br-federal-medida-provisoria-2000-06-26-1950-65.md",
+        "federal/br-federal-medida-provisoria-2000-07-26-1950-66.md",
+        "federal/br-federal-medida-provisoria-2000-08-23-1950-67.md",
+        "federal/br-federal-medida-provisoria-2000-09-21-1950-68.md",
+        "federal/br-federal-medida-provisoria-2000-10-19-1950-69.md",
+        "federal/br-federal-medida-provisoria-2000-11-16-1950-70.md",
+        "federal/br-federal-medida-provisoria-2000-12-14-1950-71.md"
+      ],
+      "classe": "ADI",
+      "motivo": "ambígua",
+      "norma": {
+        "ano": "2000",
+        "esfera": "federal",
+        "numero": "1950",
+        "tipo": "medida-provisoria"
+      },
+      "numero": "2200",
+      "precedente_fonte_url": "https://bnp.pdpj.jus.br/pesquisa?orgao=stf&tipo=ADI&nr=2200",
+      "precedente_path": "tribunais/STF/adi/stf-adi-2200.md",
+      "resultado": "misto: improcedente; procedente"
+    },
+    {
+      "candidatos": [
+        "federal/br-federal-medida-provisoria-2000-05-04-2027-38.md",
+        "federal/br-federal-medida-provisoria-2000-06-01-2027-39.md",
+        "federal/br-federal-medida-provisoria-2000-06-29-2027-40.md",
+        "federal/br-federal-medida-provisoria-2000-07-28-2027-41.md",
+        "federal/br-federal-medida-provisoria-2000-08-28-2027-42.md",
+        "federal/br-federal-medida-provisoria-2000-09-27-2027-43.md",
+        "federal/br-federal-medida-provisoria-2000-10-26-2027-44.md",
+        "federal/br-federal-medida-provisoria-2000-11-23-2027-45.md",
+        "federal/br-federal-medida-provisoria-2000-12-21-2027-46.md"
+      ],
+      "classe": "ADI",
+      "motivo": "ambígua",
+      "norma": {
+        "ano": "2000",
+        "esfera": "federal",
+        "numero": "2027",
+        "tipo": "medida-provisoria"
+      },
+      "numero": "2213",
+      "precedente_fonte_url": "https://bnp.pdpj.jus.br/pesquisa?orgao=stf&tipo=ADI&nr=2213",
+      "precedente_path": "tribunais/STF/adi/stf-adi-2213.md",
+      "resultado": "não conhecida"
+    },
+    {
+      "candidatos": [
+        "federal/br-federal-medida-provisoria-2001-06-28-2183-54.md",
+        "federal/br-federal-medida-provisoria-2001-07-27-2183-55.md",
+        "federal/br-federal-medida-provisoria-2001-08-24-2183-56.md"
+      ],
+      "classe": "ADI",
+      "motivo": "ambígua",
+      "norma": {
+        "ano": "2001",
+        "esfera": "federal",
+        "numero": "2183",
+        "tipo": "medida-provisoria"
+      },
+      "numero": "2213",
+      "precedente_fonte_url": "https://bnp.pdpj.jus.br/pesquisa?orgao=stf&tipo=ADI&nr=2213",
+      "precedente_path": "tribunais/STF/adi/stf-adi-2213.md",
+      "resultado": "não conhecida"
+    },
+    {
+      "candidatos": [
+        "federal/br-federal-medida-provisoria-2001-06-28-2183-54.md",
+        "federal/br-federal-medida-provisoria-2001-07-27-2183-55.md",
+        "federal/br-federal-medida-provisoria-2001-08-24-2183-56.md"
+      ],
+      "classe": "ADI",
+      "motivo": "ambígua",
+      "norma": {
+        "ano": "2001",
+        "esfera": "federal",
+        "numero": "2183",
+        "tipo": "medida-provisoria"
+      },
+      "numero": "2213",
+      "precedente_fonte_url": "https://bnp.pdpj.jus.br/pesquisa?orgao=stf&tipo=ADI&nr=2213",
+      "precedente_path": "tribunais/STF/adi/stf-adi-2213.md",
+      "resultado": "não conhecida"
+    },
+    {
+      "candidatos": [
+        "federal/br-federal-medida-provisoria-2000-01-11-1980-14.md",
+        "federal/br-federal-medida-provisoria-2000-02-10-1980-15.md",
+        "federal/br-federal-medida-provisoria-2000-03-09-1980-16.md",
+        "federal/br-federal-medida-provisoria-2000-04-06-1980-17.md",
+        "federal/br-federal-medida-provisoria-2000-05-04-1980-18.md",
+        "federal/br-federal-medida-provisoria-2000-06-01-1980-19.md",
+        "federal/br-federal-medida-provisoria-2000-06-29-1980-20.md",
+        "federal/br-federal-medida-provisoria-2000-07-28-1980-21.md",
+        "federal/br-federal-medida-provisoria-2000-08-28-1980-22.md",
+        "federal/br-federal-medida-provisoria-2000-09-27-1980-23.md",
+        "federal/br-federal-medida-provisoria-2000-10-26-1980-24.md",
+        "federal/br-federal-medida-provisoria-2000-11-23-1980-25.md",
+        "federal/br-federal-medida-provisoria-2000-12-21-1980-26.md"
+      ],
+      "classe": "ADI",
+      "motivo": "ambígua",
+      "norma": {
+        "ano": "2000",
+        "esfera": "federal",
+        "numero": "1980",
+        "tipo": "medida-provisoria"
+      },
+      "numero": "2238",
+      "precedente_fonte_url": "https://bnp.pdpj.jus.br/pesquisa?orgao=stf&tipo=ADI&nr=2238",
+      "precedente_path": "tribunais/STF/adi/stf-adi-2238.md",
+      "resultado": "não conhecida"
+    },
+    {
+      "candidatos": [
+        "federal/br-federal-medida-provisoria-2000-05-04-2027-38.md",
+        "federal/br-federal-medida-provisoria-2000-06-01-2027-39.md",
+        "federal/br-federal-medida-provisoria-2000-06-29-2027-40.md",
+        "federal/br-federal-medida-provisoria-2000-07-28-2027-41.md",
+        "federal/br-federal-medida-provisoria-2000-08-28-2027-42.md",
+        "federal/br-federal-medida-provisoria-2000-09-27-2027-43.md",
+        "federal/br-federal-medida-provisoria-2000-10-26-2027-44.md",
+        "federal/br-federal-medida-provisoria-2000-11-23-2027-45.md",
+        "federal/br-federal-medida-provisoria-2000-12-21-2027-46.md"
+      ],
+      "classe": "ADI",
+      "motivo": "ambígua",
+      "norma": {
+        "ano": "2000",
+        "esfera": "federal",
+        "numero": "2027",
+        "tipo": "medida-provisoria"
+      },
+      "numero": "2260",
+      "precedente_fonte_url": "https://bnp.pdpj.jus.br/pesquisa?orgao=stf&tipo=ADI&nr=2260",
+      "precedente_path": "tribunais/STF/adi/stf-adi-2260.md",
+      "resultado": null
+    },
+    {
+      "candidatos": [
+        "federal/br-federal-medida-provisoria-2000-01-06-1950-59.md",
+        "federal/br-federal-medida-provisoria-2000-02-03-1950-60.md",
+        "federal/br-federal-medida-provisoria-2000-03-02-1950-61.md",
+        "federal/br-federal-medida-provisoria-2000-03-30-1950-62.md",
+        "federal/br-federal-medida-provisoria-2000-04-27-1950-63.md",
+        "federal/br-federal-medida-provisoria-2000-05-26-1950-64.md",
+        "federal/br-federal-medida-provisoria-2000-06-26-1950-65.md",
+        "federal/br-federal-medida-provisoria-2000-07-26-1950-66.md",
+        "federal/br-federal-medida-provisoria-2000-08-23-1950-67.md",
+        "federal/br-federal-medida-provisoria-2000-09-21-1950-68.md",
+        "federal/br-federal-medida-provisoria-2000-10-19-1950-69.md",
+        "federal/br-federal-medida-provisoria-2000-11-16-1950-70.md",
+        "federal/br-federal-medida-provisoria-2000-12-14-1950-71.md"
+      ],
+      "classe": "ADI",
+      "motivo": "ambígua",
+      "norma": {
+        "ano": "2000",
+        "esfera": "federal",
+        "numero": "1950",
+        "tipo": "medida-provisoria"
+      },
+      "numero": "2288",
+      "precedente_fonte_url": "https://bnp.pdpj.jus.br/pesquisa?orgao=stf&tipo=ADI&nr=2288",
+      "precedente_path": "tribunais/STF/adi/stf-adi-2288.md",
+      "resultado": "misto: improcedente; procedente"
+    },
+    {
+      "candidatos": [
+        "federal/br-federal-medida-provisoria-2000-06-28-2037-19.md",
+        "federal/br-federal-medida-provisoria-2000-07-28-2037-20.md",
+        "federal/br-federal-medida-provisoria-2000-08-25-2037-21.md",
+        "federal/br-federal-medida-provisoria-2000-09-26-2037-22.md",
+        "federal/br-federal-medida-provisoria-2000-10-26-2037-23.md",
+        "federal/br-federal-medida-provisoria-2000-11-23-2037-24.md",
+        "federal/br-federal-medida-provisoria-2000-12-21-2037-25.md"
+      ],
+      "classe": "ADI",
+      "motivo": "ambígua",
+      "norma": {
+        "ano": "2000",
+        "esfera": "federal",
+        "numero": "2037",
+        "tipo": "medida-provisoria"
+      },
+      "numero": "2348",
+      "precedente_fonte_url": "https://bnp.pdpj.jus.br/pesquisa?orgao=stf&tipo=ADI&nr=2348",
+      "precedente_path": "tribunais/STF/adi/stf-adi-2348.md",
+      "resultado": "não conhecida"
+    },
+    {
+      "candidatos": [
+        "federal/br-federal-medida-provisoria-2000-06-28-2037-19.md",
+        "federal/br-federal-medida-provisoria-2000-07-28-2037-20.md",
+        "federal/br-federal-medida-provisoria-2000-08-25-2037-21.md",
+        "federal/br-federal-medida-provisoria-2000-09-26-2037-22.md",
+        "federal/br-federal-medida-provisoria-2000-10-26-2037-23.md",
+        "federal/br-federal-medida-provisoria-2000-11-23-2037-24.md",
+        "federal/br-federal-medida-provisoria-2000-12-21-2037-25.md"
+      ],
+      "classe": "ADI",
+      "motivo": "ambígua",
+      "norma": {
+        "ano": "2000",
+        "esfera": "federal",
+        "numero": "2037",
+        "tipo": "medida-provisoria"
+      },
+      "numero": "2348",
+      "precedente_fonte_url": "https://bnp.pdpj.jus.br/pesquisa?orgao=stf&tipo=ADI&nr=2348",
+      "precedente_path": "tribunais/STF/adi/stf-adi-2348.md",
+      "resultado": "não conhecida"
+    },
+    {
+      "candidatos": [
+        "federal/br-federal-medida-provisoria-2001-03-23-2141.md",
+        "federal/br-federal-medida-provisoria-2001-04-20-2141-1.md",
+        "federal/br-federal-medida-provisoria-2001-05-22-2141-2.md",
+        "federal/br-federal-medida-provisoria-2001-06-21-2141-3.md"
+      ],
+      "classe": "ADI",
+      "motivo": "ambígua",
+      "norma": {
+        "ano": "2001",
+        "esfera": "federal",
+        "numero": "2141",
+        "tipo": "medida-provisoria"
+      },
+      "numero": "2470",
+      "precedente_fonte_url": "https://bnp.pdpj.jus.br/pesquisa?orgao=stf&tipo=ADI&nr=2470",
+      "precedente_path": "tribunais/STF/adi/stf-adi-2470.md",
+      "resultado": "prejudicada"
+    },
+    {
+      "candidatos": [
+        "federal/br-federal-medida-provisoria-2001-06-28-2190-32.md",
+        "federal/br-federal-medida-provisoria-2001-07-26-2190-33.md",
+        "federal/br-federal-medida-provisoria-2001-08-23-2190-34.md"
+      ],
+      "classe": "ADI",
+      "motivo": "ambígua",
+      "norma": {
+        "ano": "2001",
+        "esfera": "federal",
+        "numero": "2190",
+        "tipo": "medida-provisoria"
+      },
+      "numero": "2658",
+      "precedente_fonte_url": "https://bnp.pdpj.jus.br/pesquisa?orgao=stf&tipo=ADI&nr=2658",
+      "precedente_path": "tribunais/STF/adi/stf-adi-2658.md",
+      "resultado": "improcedente"
+    },
+    {
+      "candidatos": [
+        "federal/br-federal-medida-provisoria-2001-06-28-2164-39.md",
+        "federal/br-federal-medida-provisoria-2001-07-27-2164-40.md",
+        "federal/br-federal-medida-provisoria-2001-08-24-2164-41.md"
+      ],
+      "classe": "ADI",
+      "motivo": "ambígua",
+      "norma": {
+        "ano": "2001",
+        "esfera": "federal",
+        "numero": "2164",
+        "tipo": "medida-provisoria"
+      },
+      "numero": "3127",
+      "precedente_fonte_url": "https://bnp.pdpj.jus.br/pesquisa?orgao=stf&tipo=ADI&nr=3127",
+      "precedente_path": "tribunais/STF/adi/stf-adi-3127.md",
+      "resultado": "improcedente"
+    },
+    {
+      "candidatos": [
+        "federal/br-federal-medida-provisoria-2001-06-28-2164-39.md",
+        "federal/br-federal-medida-provisoria-2001-07-27-2164-40.md",
+        "federal/br-federal-medida-provisoria-2001-08-24-2164-41.md"
+      ],
+      "classe": "ADI",
+      "motivo": "ambígua",
+      "norma": {
+        "ano": "2001",
+        "esfera": "federal",
+        "numero": "2164",
+        "tipo": "medida-provisoria"
+      },
+      "numero": "3127",
+      "precedente_fonte_url": "https://bnp.pdpj.jus.br/pesquisa?orgao=stf&tipo=ADI&nr=3127",
+      "precedente_path": "tribunais/STF/adi/stf-adi-3127.md",
+      "resultado": "improcedente"
+    },
+    {
+      "candidatos": [
+        "federal/br-federal-medida-provisoria-2001-06-28-2192-68.md",
+        "federal/br-federal-medida-provisoria-2001-07-26-2192-69.md",
+        "federal/br-federal-medida-provisoria-2001-08-24-2192-70.md"
+      ],
+      "classe": "ADI",
+      "motivo": "ambígua",
+      "norma": {
+        "ano": "2001",
+        "esfera": "federal",
+        "numero": "2192",
+        "tipo": "medida-provisoria"
+      },
+      "numero": "3577",
+      "precedente_fonte_url": "https://bnp.pdpj.jus.br/pesquisa?orgao=stf&tipo=ADI&nr=3577",
+      "precedente_path": "tribunais/STF/adi/stf-adi-3577.md",
+      "resultado": "parcialmente procedente"
+    },
+    {
+      "candidatos": [
+        "federal/br-federal-medida-provisoria-2001-06-28-2192-68.md",
+        "federal/br-federal-medida-provisoria-2001-07-26-2192-69.md",
+        "federal/br-federal-medida-provisoria-2001-08-24-2192-70.md"
+      ],
+      "classe": "ADI",
+      "motivo": "ambígua",
+      "norma": {
+        "ano": "2001",
+        "esfera": "federal",
+        "numero": "2192",
+        "tipo": "medida-provisoria"
+      },
+      "numero": "3578",
+      "precedente_fonte_url": "https://bnp.pdpj.jus.br/pesquisa?orgao=stf&tipo=ADI&nr=3578",
+      "precedente_path": "tribunais/STF/adi/stf-adi-3578.md",
+      "resultado": "cautelar deferida"
+    },
+    {
+      "candidatos": [
+        "federal/br-federal-medida-provisoria-2001-06-28-2180-33.md",
+        "federal/br-federal-medida-provisoria-2001-07-27-2180-34.md",
+        "federal/br-federal-medida-provisoria-2001-08-24-2180-35.md"
+      ],
+      "classe": "ADC",
+      "motivo": "ambígua",
+      "norma": {
+        "ano": "2001",
+        "esfera": "federal",
+        "numero": "2180",
+        "tipo": "medida-provisoria"
+      },
+      "numero": "11",
+      "precedente_fonte_url": "https://bnp.pdpj.jus.br/pesquisa?orgao=stf&tipo=ADC&nr=11",
+      "precedente_path": "tribunais/STF/adc/stf-adc-11.md",
+      "resultado": "cautelar deferida"
+    }
+  ],
+  "dispositivos_sem_marca": {
+    "artigo_nao_localizado_no_acervo": 16,
+    "artigo_vetado_no_acervo": 1,
+    "candidatos": 196,
+    "com_marca": 20,
+    "com_marca_da_propria_acao": 120,
+    "sem_marca": 39
+  },
+  "por_classe": {
+    "ADC": {
+      "ambiguas": 1,
+      "arquivos": 52,
+      "com_indice_de_legislacao": 48,
+      "dispositivos_sem_marca": 0,
+      "entradas_consideradas": 565,
+      "esfera_fora_do_acervo": 27,
+      "fora_do_acervo": 22,
+      "indice_sem_ano": 2,
+      "ligacoes_com_dispositivo": 25,
+      "ligacoes_jsonl": 85,
+      "ligacoes_norma": 50,
+      "nao_citada_no_texto_da_decisao": 384,
+      "precedentes_com_ligacao": 33,
+      "sem_indice_de_legislacao": 4,
+      "tipo_sem_equivalente_no_acervo": 79
+    },
+    "ADI": {
+      "ambiguas": 42,
+      "arquivos": 4581,
+      "com_indice_de_legislacao": 4439,
+      "dispositivos_sem_marca": 39,
+      "entradas_consideradas": 23465,
+      "esfera_fora_do_acervo": 436,
+      "fora_do_acervo": 3344,
+      "indice_sem_ano": 330,
+      "indice_sem_numero": 94,
+      "ligacoes_com_dispositivo": 1260,
+      "ligacoes_jsonl": 2975,
+      "ligacoes_norma": 2568,
+      "municipio_fora_do_acervo_ou_nao_identificado": 30,
+      "nao_citada_no_texto_da_decisao": 12537,
+      "precedentes_com_ligacao": 1782,
+      "sem_indice_de_legislacao": 142,
+      "tipo_sem_equivalente_no_acervo": 3832,
+      "uf_ausente_ou_ambigua_no_indice": 252
+    },
+    "ADPF": {
+      "arquivos": 530,
+      "com_indice_de_legislacao": 483,
+      "dispositivos_sem_marca": 0,
+      "entradas_consideradas": 3576,
+      "esfera_fora_do_acervo": 136,
+      "fora_do_acervo": 144,
+      "indice_sem_ano": 13,
+      "indice_sem_numero": 8,
+      "ligacoes_com_dispositivo": 191,
+      "ligacoes_jsonl": 361,
+      "ligacoes_norma": 320,
+      "municipio_fora_do_acervo_ou_nao_identificado": 180,
+      "nao_citada_no_texto_da_decisao": 2087,
+      "precedentes_com_ligacao": 217,
+      "sem_indice_de_legislacao": 47,
+      "tipo_sem_equivalente_no_acervo": 681,
+      "uf_ausente_ou_ambigua_no_indice": 7
+    },
+    "SV": {
+      "arquivos": 62,
+      "dispositivos_sem_marca": 0,
+      "entradas_consideradas": 15,
+      "fora_do_acervo": 3,
+      "ligacoes_com_dispositivo": 10,
+      "ligacoes_jsonl": 13,
+      "ligacoes_norma": 12,
+      "precedentes_com_ligacao": 10
+    }
+  },
+  "precedentes_revisao": "d97492221e5f84ff8337e2f25b2195e81ed0b81b"
+}

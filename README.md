@@ -8,7 +8,7 @@ Acervo público da [Licitei](https://www.licitei.com.br) com legislação brasil
 
 Os textos são obtidos de fontes oficiais e podem representar edições originais, históricas ou atualizadas, conforme a fonte e o registro de cada arquivo. A cobertura é parcial; há peças e anexos pendentes e reproduções em fac-símile ainda sem transcrição integral. A presença de um documento não certifica sua integralidade nem sua vigência. Consulte a fonte oficial, as alterações e eventuais revogações para cada uso.
 
-English summary: [README.en.md](README.en.md). Decisões e precedentes do STF e de outros tribunais estão no repositório irmão [Licitei/precedentes](https://github.com/Licitei/precedentes).
+English summary: [README.en.md](README.en.md). Decisões e precedentes do STF e de outros tribunais estão no repositório irmão [Licitei/precedentes](https://github.com/Licitei/precedentes); o cruzamento das ADI, ADC, ADPF e súmulas vinculantes com as normas deste acervo, com método e limites, está em [scripts/acervo/PRECEDENTES.md](scripts/acervo/PRECEDENTES.md).
 
 Pendências e contribuições são acompanhadas nas [issues](https://github.com/Licitei/leis/issues). O [registro histórico de peças pendentes](https://github.com/Licitei/leis/issues/83#issuecomment-6691992396) deve ser conferido caso a caso.
 
