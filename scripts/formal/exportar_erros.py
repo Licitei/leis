@@ -165,8 +165,7 @@ def gerar_csv(linhas: list[dict]) -> str:
     return buf.getvalue()
 
 
-def fmt(n: int) -> str:
-    return f"{n:,}".replace(",", ".")
+fmt = cobertura.fmt
 
 
 def celula(s: str, limite: int = 0) -> str:
