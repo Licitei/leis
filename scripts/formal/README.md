@@ -350,7 +350,7 @@ Nenhum deles alimenta os achados em JSONL ou o conjunto dourado:
 
 - detalhamento das provas Kani do núcleo puro (`src/nucleo.rs`);
 - modelos semânticos em Lean 4 da Lei 14.133/2021, Decretos do art. 182,
-  LC 123/2006 e LC 238/2026 (`lean/`, teoremas semânticos + trava de ponte
-  `verificar_ponte_lean.py`);
+  LC 123/2006, LC 238/2026 e EC 132/2023 × LC 214/2025 (`lean/`, teoremas
+  semânticos + trava de ponte `verificar_ponte_lean.py`);
 - registro dos pilotos redundantes removidos (Z3 em `condicoes.rs`,
   recertificação Lean de tabelas/patches do Rust e `Constituicao.lean`).
