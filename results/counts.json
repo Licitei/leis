@@ -639,7 +639,8 @@
     "status_norma": {
       "nao-informada": 335,
       "revogada": 191,
-      "sem-revogacao-expressa": 95
+      "sem-revogacao-expressa": 91,
+      "vigencia-encerrada": 4
     }
   }
 }

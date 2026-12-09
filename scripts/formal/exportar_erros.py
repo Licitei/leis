@@ -10,8 +10,9 @@ Gera, a partir de arquivos versionados:
 
 Entradas:
 - scripts/formal/avaliacao/verificados.jsonl (só leitura);
-- results/status-normas.json (situação de cada norma na fonte oficial, gerado
-  por status_normas.py; norma ausente dele fica `nao-informada`);
+- results/status-normas.json (situação de cada norma federal na fonte oficial,
+  gerado por status_normas.py; falha se faltar norma federal confirmada;
+  estaduais e municipais ficam `nao-informada`);
 - os arquivos do acervo, para as contagens.
 
 Números nos READMEs: cada número público fica entre marcadores
@@ -253,9 +254,10 @@ def gerar_erros_md(c: dict, linhas: list[dict]) -> str:
         "",
         "`status_norma` vem de [`results/status-normas.json`](results/status-normas.json), gerado por",
         "`scripts/formal/status_normas.py` com a URL e a data de cada consulta. Federais: dados abertos do",
-        "Senado; `revogada` quando o Senado marca a norma como revogada expressamente,",
-        "`sem-revogacao-expressa` quando não marca (o Senado não afirma vigência). Estaduais, municipais e",
-        "federais fora do arquivo: `nao-informada`, sem consulta. Erro em norma revogada continua erro da fonte oficial.",
+        "Senado; `revogada` quando o campo `situacao` é R (a declaração de revogação fica em `senado_vide`),",
+        "`vigencia-encerrada` quando o Senado registra \"Declaração de Vigência Encerrada\",",
+        "`sem-revogacao-expressa` quando não registra nenhum dos dois (o Senado não afirma vigência).",
+        "Estaduais e municipais: `nao-informada`, sem consulta. Erro em norma revogada continua erro da fonte oficial.",
         "",
         "| Situação | Registros confirmados |",
         "|---|---:|",
@@ -335,6 +337,10 @@ def preencher_marcadores(c: dict) -> None:
 def gerar() -> dict[Path, str]:
     registros = carregar_dourado()
     status = carregar_status()
+    faltam = {r["norma_arquivo"] for r in registros if r["veredito"] == "confirmado"}
+    faltam = sorted(n for n in faltam if n.startswith("federal/") and n not in status)
+    if faltam:
+        raise SystemExit(f"{STATUS.relative_to(RAIZ)} sem {', '.join(faltam)}; rode scripts/formal/status_normas.py")
     acervo = cobertura.contar_acervo(RAIZ)
     c = contar(registros, acervo, status)
     linhas = linhas_csv(registros, status)

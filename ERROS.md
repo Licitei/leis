@@ -66,15 +66,17 @@ com veredito `erro-de-captura` (42 registros).
 
 `status_norma` vem de [`results/status-normas.json`](results/status-normas.json), gerado por
 `scripts/formal/status_normas.py` com a URL e a data de cada consulta. Federais: dados abertos do
-Senado; `revogada` quando o Senado marca a norma como revogada expressamente,
-`sem-revogacao-expressa` quando não marca (o Senado não afirma vigência). Estaduais, municipais e
-federais fora do arquivo: `nao-informada`, sem consulta. Erro em norma revogada continua erro da fonte oficial.
+Senado; `revogada` quando o campo `situacao` é R (a declaração de revogação fica em `senado_vide`),
+`vigencia-encerrada` quando o Senado registra "Declaração de Vigência Encerrada",
+`sem-revogacao-expressa` quando não registra nenhum dos dois (o Senado não afirma vigência).
+Estaduais e municipais: `nao-informada`, sem consulta. Erro em norma revogada continua erro da fonte oficial.
 
 | Situação | Registros confirmados |
 |---|---:|
 | `nao-informada` | 335 |
 | `revogada` | 191 |
-| `sem-revogacao-expressa` | 95 |
+| `sem-revogacao-expressa` | 91 |
+| `vigencia-encerrada` | 4 |
 
 ## Lista
 
@@ -579,10 +581,10 @@ federais fora do arquivo: `nao-informada`, sem consulta. Erro em norma revogada 
 | extenso-divergente:202 | `extenso-divergente` | federal | [br-federal-decreto-lei-1969-08-18-768](federal/br-federal-decreto-lei-1969-08-18-768.md) | 20% (dois por cento) | [fonte](https://www.planalto.gov.br/ccivil_03/decreto-lei/1965-1988/Del0768.htm) |  |  |  | regex | sem-revogacao-expressa |
 | extenso-divergente:204 | `extenso-divergente` | federal | [br-federal-lei-2018-12-10-13754](federal/br-federal-lei-2018-12-10-13754.md) | R$ 1.232.893.118,00 (um bilhão, duzentos e trinta e dois milhões, trezentos e noventa e três mil, cento e dezoito reais) | [fonte](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13754.htm) |  |  |  | regex | sem-revogacao-expressa |
 | extenso-divergente:205 | `extenso-divergente` | federal | [br-federal-lei-2020-11-17-14100](federal/br-federal-lei-2020-11-17-14100.md) | R$ 3.181.000,00 (três milhões cento e oitenta e mil reais) | [fonte](https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2020/lei/l14100.htm) |  |  |  | regex | sem-revogacao-expressa |
-| extenso-divergente:229 | `extenso-divergente` | federal | [br-federal-medida-provisoria-2023-12-30-1205](federal/br-federal-medida-provisoria-2023-12-30-1205.md) | R$ 3.800.000,00 (três bilhões e oitocentos milhões de reais) | [fonte](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/mpv/mpv1205.htm) |  | sim: Lei 14.902/2024 (R$ 3.800.000.000,00) |  | regex | sem-revogacao-expressa |
-| extenso-divergente:230 | `extenso-divergente` | federal | [br-federal-medida-provisoria-2023-12-30-1205](federal/br-federal-medida-provisoria-2023-12-30-1205.md) | R$ 3.900.000,00 (três bilhões e novecentos milhões de reais) | [fonte](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/mpv/mpv1205.htm) |  | sim: Lei 14.902/2024 (R$ 3.900.000.000,00) |  | regex | sem-revogacao-expressa |
-| extenso-divergente:231 | `extenso-divergente` | federal | [br-federal-medida-provisoria-2023-12-30-1205](federal/br-federal-medida-provisoria-2023-12-30-1205.md) | R$ 4.000.000,00 (quatro bilhões de reais) | [fonte](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/mpv/mpv1205.htm) |  | sim: Lei 14.902/2024 (R$ 4.000.000.000,00) |  | regex | sem-revogacao-expressa |
-| extenso-divergente:232 | `extenso-divergente` | federal | [br-federal-medida-provisoria-2023-12-30-1205](federal/br-federal-medida-provisoria-2023-12-30-1205.md) | R$ 4.100.000,00 (quatro bilhões e cem milhões de reais) | [fonte](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/mpv/mpv1205.htm) |  | sim: Lei 14.902/2024 (R$ 4.100.000.000,00) |  | regex | sem-revogacao-expressa |
+| extenso-divergente:229 | `extenso-divergente` | federal | [br-federal-medida-provisoria-2023-12-30-1205](federal/br-federal-medida-provisoria-2023-12-30-1205.md) | R$ 3.800.000,00 (três bilhões e oitocentos milhões de reais) | [fonte](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/mpv/mpv1205.htm) |  | sim: Lei 14.902/2024 (R$ 3.800.000.000,00) |  | regex | vigencia-encerrada |
+| extenso-divergente:230 | `extenso-divergente` | federal | [br-federal-medida-provisoria-2023-12-30-1205](federal/br-federal-medida-provisoria-2023-12-30-1205.md) | R$ 3.900.000,00 (três bilhões e novecentos milhões de reais) | [fonte](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/mpv/mpv1205.htm) |  | sim: Lei 14.902/2024 (R$ 3.900.000.000,00) |  | regex | vigencia-encerrada |
+| extenso-divergente:231 | `extenso-divergente` | federal | [br-federal-medida-provisoria-2023-12-30-1205](federal/br-federal-medida-provisoria-2023-12-30-1205.md) | R$ 4.000.000,00 (quatro bilhões de reais) | [fonte](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/mpv/mpv1205.htm) |  | sim: Lei 14.902/2024 (R$ 4.000.000.000,00) |  | regex | vigencia-encerrada |
+| extenso-divergente:232 | `extenso-divergente` | federal | [br-federal-medida-provisoria-2023-12-30-1205](federal/br-federal-medida-provisoria-2023-12-30-1205.md) | R$ 4.100.000,00 (quatro bilhões e cem milhões de reais) | [fonte](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/mpv/mpv1205.htm) |  | sim: Lei 14.902/2024 (R$ 4.100.000.000,00) |  | regex | vigencia-encerrada |
 | faixas-lacuna-fronteira:233 | `faixas-lacuna-fronteira` | municipal | [br-municipal-3550308-lei-2001-06-09-13136](municipais/3550308/br-municipal-3550308-lei-2001-06-09-13136.md) | inc:1: ≥ R$ 2.819,00 e ≤ R$ 28.190,00; inc:2: ≥ R$ 28.191,00 e ≤ R$ 112.760,00; inc:3: ≥ R$ 112.761,00 e ≤ R$ 197.330,00; inc:4: ≥ R$ 197.331,00 e ≤ R$ 281.900… | [fonte](https://legislacao.prefeitura.sp.gov.br/leis/lei-13136-de-9-de-junho-de-2001) |  |  |  | SMT | nao-informada |
 | extenso-divergente:234 | `extenso-divergente` | municipal | [br-municipal-3550308-lei-2001-06-22-13151](municipais/3550308/br-municipal-3550308-lei-2001-06-22-13151.md) | 105,62% (cento e cinco e sessenta e dois por cento) | [fonte](https://legislacao.prefeitura.sp.gov.br/leis/lei-13151-de-22-de-junho-de-2001) |  |  |  | regex | nao-informada |
 | extenso-divergente:235 | `extenso-divergente` | municipal | [br-municipal-3550308-lei-2001-06-22-13151](municipais/3550308/br-municipal-3550308-lei-2001-06-22-13151.md) | 105,62% (cento e cinco e sessenta e dois por cento) | [fonte](https://legislacao.prefeitura.sp.gov.br/leis/lei-13151-de-22-de-junho-de-2001) |  |  |  | regex | nao-informada |
