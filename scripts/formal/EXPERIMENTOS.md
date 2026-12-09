@@ -144,19 +144,31 @@ não fixados na EC 132/LC 214 (`r_CBS`, `PIS/Cofins`, `IPI`);
 executa o binário Lean e compara byte a byte com o JSON versionado, sem
 reimplementar nenhuma alíquota ou regra legal em Python ou Rust.
 
+### `Formal/Esferas.lean`
+
+| Teorema | O que o modelo afirma | Dispositivo |
+|---|---|---|
+| `cf_art24_par3_plena_sem_federal_no_topico` | sem norma geral federal ativa no tópico e atendidas as peculiaridades, a lei estadual plena é eficaz | CF/88, art. 24, § 3º |
+| `cf_art24_par4_suspensao_no_contrario` | lei federal de normas gerais superveniente e contrária suspende apenas a lei estadual plena no tópico contrário; tópico sem federal ativa permanece eficaz | CF/88, art. 24, § 4º |
+| `cf_art24_par2_coexistencia_suplementar` | lei federal de normas gerais e lei estadual suplementar compatível coexistem como eficazes | CF/88, art. 24, § 2º |
+| `cf_art22_privativa_e_delegacao_lc` | em matéria privativa da União, lei estadual só é eficaz com delegação por LC; municipal e distrital são ineficazes | CF/88, art. 22, caput e p.ú. |
+| `cf_art30_II_suplementar_municipal_cede_a_superior_contraria` | lei municipal suplementar é ineficaz quando não couber ou quando há lei superior eficaz e contrária no mesmo tópico | CF/88, art. 30, II |
+| `cf_art25_par1_art32_par1_residual_estado_e_df` | em matéria residual, Estados e DF são eficazes se e somente se a competência não lhes for vedada | CF/88, art. 25, § 1º; art. 32, § 1º |
+| `cf_art23_comum_nao_altera_competencia_legislativa` | para qualquer conjunto de leis, alternar `comumArt23` não altera `eficaciaEm` (o modelo assume ortogonalidade) | CF/88, art. 23, caput |
+| `exemplo_ilustrativo_suspensao_parcial_art24_par4` | exemplo ilustrativo (`decide`): suspensão parcial da lei estadual plena no tópico contrário | CF/88, art. 24, § 4º |
+
 ## Trava de ponte (`verificar_ponte_lean.py`)
 
 Confere, contra os arquivos em `federal/`, que cada `Fonte` declarada nos
 módulos aponta para arquivo e linhas existentes, que os prazos numéricos do
 art. 55 e os valores em centavos das tabelas do art. 182 batem com o texto, e
 que as âncoras literais da LC 123, LC 238, EC 132, LC 214 (incluindo
-`CenariosReforma.lean`), LINDB, LC 95/1998 e Lei 13.964/2019 estão onde o
+`CenariosReforma.lean`), LINDB, LC 95/1998, Lei 13.964/2019 e CF/88 (esferas) estão onde o
 modelo diz. `testes/test_ponte_lean_mutacao.py` confere que a trava falha
-quando o prazo de 45 dias ou uma linha de `Fonte` em `Lindb.lean` é alterado. A
-contagem de cada grupo sai na linha `ponte texto -> Lean ok: …` do próprio
-script. A trava não prova que a tradução de frases em português para predicados
-Lean é fiel; isso continua sendo revisão humana, a partir das `Fonte`s
-declaradas em cada regra.
+quando o prazo de 45 dias ou uma linha de `Fonte` em `Lindb.lean`, ou uma linha/rótulo de `Fonte` em `Esferas.lean`, é alterado. A contagem de cada grupo sai na linha
+`ponte texto -> Lean ok: …` do próprio script. A trava não prova que a tradução
+de frases em português para predicados Lean é fiel; isso continua sendo revisão
+humana, a partir das `Fonte`s declaradas em cada regra.
 
 Ficam fora dos modelos: diálogo competitivo, inexigibilidade (art. 74),
 hipóteses não valorativas de dispensa (art. 75, III–XVIII), modificação de
@@ -168,5 +180,6 @@ industrialização incentivada na ZFM (ADCT, art. 126, III, "a"; LC 214,
 art. 454), regime próprio do Simples Nacional em 2027, Imposto Seletivo
 (ADCT, art. 126, I, "b"), créditos da não cumulatividade, compensação/ressarcimento
 facultativos (LC 214, art. 348, II) e regimes diferenciados, prazos em meses ou
-anos na vacatio, efeitos de lei nova da LINDB, art. 1º, § 4º, e efeitos de
-declaração de inconstitucionalidade.
+anos na vacatio, efeitos de lei nova da LINDB, art. 1º, § 4º, efeitos de
+declaração de inconstitucionalidade, leis complementares de cooperação
+(CF/88, art. 23, p.ú.), ADI e jurisprudência do STF.

@@ -6,6 +6,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[3]
 PONTE = REPO / "scripts/formal/verificar_ponte_lean.py"
 LINDB = REPO / "scripts/formal/lean/Formal/Lindb.lean"
+ESFERAS = REPO / "scripts/formal/lean/Formal/Esferas.lean"
 
 
 class TestPonteLeanMutacao(unittest.TestCase):
@@ -38,6 +39,28 @@ class TestPonteLeanMutacao(unittest.TestCase):
             self.assertNotEqual(res.returncode, 0, "ponte deveria falhar com linha alterada 7 -> 8")
         finally:
             LINDB.write_text(orig, encoding="utf-8")
+
+    def test_ponte_quebra_ao_mutar_linha_fonte_esferas(self) -> None:
+        orig = ESFERAS.read_text(encoding="utf-8")
+        try:
+            mutado = orig.replace('"art. 24, § 4º", 847, 847⟩', '"art. 24, § 4º", 845, 845⟩', 1)
+            self.assertNotEqual(orig, mutado)
+            ESFERAS.write_text(mutado, encoding="utf-8")
+            res = self._rodar_ponte()
+            self.assertNotEqual(res.returncode, 0, "ponte deveria falhar com art. 24 § 4º apontando para L845")
+        finally:
+            ESFERAS.write_text(orig, encoding="utf-8")
+
+    def test_ponte_quebra_ao_mutar_rotulo_fonte_esferas(self) -> None:
+        orig = ESFERAS.read_text(encoding="utf-8")
+        try:
+            mutado = orig.replace('"art. 24, § 4º", 847, 847⟩', '"art. 24, § 3º", 847, 847⟩', 1)
+            self.assertNotEqual(orig, mutado)
+            ESFERAS.write_text(mutado, encoding="utf-8")
+            res = self._rodar_ponte()
+            self.assertNotEqual(res.returncode, 0, "ponte deveria falhar com rótulo alterado em art. 24 § 4º")
+        finally:
+            ESFERAS.write_text(orig, encoding="utf-8")
 
 
 if __name__ == "__main__":
