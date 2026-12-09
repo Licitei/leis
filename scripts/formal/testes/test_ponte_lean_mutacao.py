@@ -51,6 +51,17 @@ class TestPonteLeanMutacao(unittest.TestCase):
         finally:
             ESFERAS.write_text(orig, encoding="utf-8")
 
+    def test_ponte_quebra_ao_mutar_rotulo_fonte_esferas(self) -> None:
+        orig = ESFERAS.read_text(encoding="utf-8")
+        try:
+            mutado = orig.replace('"art. 24, § 4º", 847, 847⟩', '"art. 24, § 3º", 847, 847⟩', 1)
+            self.assertNotEqual(orig, mutado)
+            ESFERAS.write_text(mutado, encoding="utf-8")
+            res = self._rodar_ponte()
+            self.assertNotEqual(res.returncode, 0, "ponte deveria falhar com rótulo alterado em art. 24 § 4º")
+        finally:
+            ESFERAS.write_text(orig, encoding="utf-8")
+
 
 if __name__ == "__main__":
     unittest.main()
