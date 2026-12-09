@@ -841,7 +841,7 @@ fn consulta_nao_vigente(
     n: &Info,
     r: &Remissao,
     alvo_norma: &str,
-) -> Option<(grafo::ConsultaTexto, i64, &'static str, &'static str)> {
+) -> Option<NaoVigente> {
     if !normas_grafo.contains(alvo_norma)
         || r.riscada
         || r.redacao_anterior
@@ -856,7 +856,54 @@ fn consulta_nao_vigente(
     if !matches!(c.estado.as_str(), "revogado" | "caducado-mp") {
         return None;
     }
-    Some((c, z, origem_data, "baixa"))
+    let nota = (c.estado == "revogado")
+        .then(|| g.revogacao_por_nota(alvo_norma, &r.alvo, z))
+        .flatten()
+        .map(|v| RevogacaoPorNota {
+            rotulo: v.ato_origem.rotulo.clone(),
+            norma: v.ato_origem.norma_id.clone(),
+            data: v.vigencia_inicio.data.clone(),
+            origem_data: v.vigencia_inicio.origem.clone(),
+        });
+    let conf = if nota.is_some() { "alta" } else { "baixa" };
+    Some(NaoVigente {
+        consulta: c,
+        z,
+        origem_data,
+        conf,
+        nota,
+    })
+}
+
+struct RevogacaoPorNota {
+    rotulo: String,
+    norma: String,
+    data: Option<String>,
+    origem_data: String,
+}
+
+struct NaoVigente {
+    consulta: grafo::ConsultaTexto,
+    z: i64,
+    origem_data: &'static str,
+    conf: &'static str,
+    nota: Option<RevogacaoPorNota>,
+}
+
+fn json_nao_vigente(v: &mut Value, nv: &NaoVigente) {
+    v["estado_alvo"] = json!(nv.consulta.estado);
+    v["data_referencia"] = json!(nucleo::iso(nv.z));
+    v["origem_data_referencia"] = json!(nv.origem_data);
+    v["vigencia_inicio_alvo"] = json!(nv.consulta.vigencia_inicio);
+    v["vigencia_fim_alvo"] = json!(nv.consulta.vigencia_fim);
+    if let Some(nota) = &nv.nota {
+        v["revogacao_por_nota"] = json!({
+            "ato": nota.rotulo,
+            "norma": nota.norma,
+            "data": nota.data,
+            "origem_data": nota.origem_data,
+        });
+    }
 }
 
 fn confianca_citacao(
@@ -1487,21 +1534,17 @@ fn main() {
                 }
                 match r.escopo {
                     Escopo::Proprio | Escopo::Relativo | Escopo::Anexo => {
-                        if let Some((consulta_alvo, z, origem_data, conf)) = grafo_scan.as_ref().and_then(|g| {
+                        if let Some(nv) = grafo_scan.as_ref().and_then(|g| {
                             consulta_nao_vigente(g, &normas_grafo, n, r, id_base(&n.id))
                         }) {
-                            let mut v = base("remissao-nao-vigente", conf);
+                            let mut v = base("remissao-nao-vigente", nv.conf);
                             v["linha"] = json!(linha_fonte(r.linha));
                             v["trecho"] = json!(r.trecho);
                             v["origem"] = json!(r.origem);
                             v["alvo"] = json!(r.alvo);
                             v["alvo_norma"] = json!(id_base(&n.id));
-                            v["estado_alvo"] = json!(consulta_alvo.estado);
-                            v["data_referencia"] = json!(nucleo::iso(z));
-                            v["origem_data_referencia"] = json!(origem_data);
-                            v["vigencia_inicio_alvo"] = json!(consulta_alvo.vigencia_inicio);
-                            v["vigencia_fim_alvo"] = json!(consulta_alvo.vigencia_fim);
-                            conta(format!("remissao-nao-vigente/{conf}"));
+                            json_nao_vigente(&mut v, &nv);
+                            conta(format!("remissao-nao-vigente/{}", nv.conf));
                             out.push(v);
                         }
                         match remissao_interna(n, r) {
@@ -1553,22 +1596,18 @@ fn main() {
                         };
                         conta("ext_resolvidas".into());
                         if let Some(g) = grafo_scan.as_ref() {
-                            if let Some((consulta_alvo, z, origem_data, conf)) =
+                            if let Some(nv) =
                                 consulta_nao_vigente(g, &normas_grafo, n, r, id_base(&a.id))
                             {
-                                let mut v = base("remissao-nao-vigente", conf);
+                                let mut v = base("remissao-nao-vigente", nv.conf);
                                 v["linha"] = json!(linha_fonte(r.linha));
                                 v["trecho"] = json!(r.trecho);
                                 v["origem"] = json!(r.origem);
                                 v["alvo"] = json!(r.alvo);
                                 v["alvo_norma"] = json!(id_base(&a.id));
                                 v["alvo_titulo"] = json!(a.titulo);
-                                v["estado_alvo"] = json!(consulta_alvo.estado);
-                                v["data_referencia"] = json!(nucleo::iso(z));
-                                v["origem_data_referencia"] = json!(origem_data);
-                                v["vigencia_inicio_alvo"] = json!(consulta_alvo.vigencia_inicio);
-                                v["vigencia_fim_alvo"] = json!(consulta_alvo.vigencia_fim);
-                                conta(format!("remissao-nao-vigente/{conf}"));
+                                json_nao_vigente(&mut v, &nv);
+                                conta(format!("remissao-nao-vigente/{}", nv.conf));
                                 out.push(v);
                             }
                         }

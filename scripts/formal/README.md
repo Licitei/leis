@@ -25,7 +25,7 @@ Em resumo:
   `smt2` do achado, e a CI a reexecuta no cvc5, um solver independente do Z3
   que a produziu. O certificado prova a fórmula; não prova que ela foi
   extraída corretamente do texto.
-- **O resto é sustentado por testes e pelo conjunto dourado**: <!-- n:dourado.registros -->728<!-- /n --> registros
+- **O resto é sustentado por testes e pelo conjunto dourado**: <!-- n:dourado.registros -->731<!-- /n --> registros
   conferidos à mão contra a fonte oficial, usados pela CI como catraca (um
   confirmado não pode sumir nem cair de confiança). O parser não tem prova
   formal.
@@ -339,8 +339,11 @@ nº 8.666 e a Lei nº 14.133 para licitações ou contratos. Nessas cláusulas a
 referência à norma revogada costuma ser a regra de transição pretendida, não um
 erro de vigência. Remissões que formam a própria cláusula revogatória da norma
 citante também não viram achado, inclusive itens enumerados abaixo de um caput
-como “Revogam-se”. O que resta é emitido em `baixa`, que é o teto editorial do
-avaliador para este tipo.
+como “Revogam-se”. O que resta é emitido em `baixa`, salvo quando o alvo traz
+nota explícita de revogação no próprio texto e a data em que essa revogação
+passou a valer é exata e anterior à redação remetente: aí o achado sai em
+`alta`, com o campo `revogacao_por_nota`. Regras e casos conferidos em
+[`avaliacao/README.md`](avaliacao/README.md#tetos-de-confiança-por-tipo).
 
 No `lint-pl`, o índice reverso alimenta `pl-remissao-externa-quebrada` quando
 o projeto revoga ou renumera um dispositivo. O diagnóstico lista normas do

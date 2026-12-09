@@ -9,8 +9,8 @@ a mesma lista está em [`results/erros-confirmados.csv`](results/erros-confirmad
 
 ## O que cada contagem significa
 
-- **728 registros** no dourado: 609 confirmados, 75 falsos positivos, 42 erros de captura (o erro está na cópia local, não na fonte) e 2 inconclusivos.
-- **609 registros confirmados** correspondem a **600 casos únicos** pela chave (tipo, arquivo, trecho). O `avaliar` conta casos únicos: é ele que reporta "confirmados presentes no checkout: 600" quando todas as normas estão no checkout.
+- **731 registros** no dourado: 612 confirmados, 75 falsos positivos, 42 erros de captura (o erro está na cópia local, não na fonte) e 2 inconclusivos.
+- **612 registros confirmados** correspondem a **603 casos únicos** pela chave (tipo, arquivo, trecho). O `avaliar` conta casos únicos: é ele que reporta "confirmados presentes no checkout: 603" quando todas as normas estão no checkout.
 - A tabela de precisão mede só o dourado, uma amostra revisada; não é a precisão sobre todos os
   achados da varredura.
 
@@ -35,21 +35,22 @@ a mesma lista está em [`results/erros-confirmados.csv`](results/erros-confirmad
 | `faixas-sobreposicao-fronteira` | SMT | 0 | 2 | 0 | 0 | 2 | 0% |
 | `interna-deslocada` | regex | 14 | 9 | 0 | 0 | 23 | 61% |
 | `interna-inexistente` | regex | 68 | 30 | 0 | 0 | 98 | 69% |
-| **total** | | **609** | **75** | **42** | **2** | **728** | |
+| `remissao-nao-vigente` | regex | 3 | 0 | 0 | 0 | 3 | 100% |
+| **total** | | **612** | **75** | **42** | **2** | **731** | |
 
 A última coluna exclui erro de captura e inconclusivo: o erro de captura não diz se a regra
 acertou sobre a lei, só que a cópia local estava errada. Tipos sem registro decidido ficam vazios.
 
 ## Proveniência
 
-Cobertura dos campos nos 609 registros confirmados:
+Cobertura dos campos nos 612 registros confirmados:
 
 | Campo | Preenchido |
 |---|---:|
-| `fonte_url` | 608 |
-| `evidencia` | 609 |
+| `fonte_url` | 612 |
+| `evidencia` | 612 |
 | `introduzido_por` | 231 |
-| `corrigido_depois` | 309 |
+| `corrigido_depois` | 312 |
 | `origem` | 211 |
 
 `introduzido_por` e `corrigido_depois` só são preenchidos a partir da fonte: de uma nota
@@ -672,6 +673,9 @@ fonte não permite saber.
 | interna-inexistente:116 | `interna-inexistente` | municipal | [br-municipal-5218805-norma-115531](municipais/5218805/br-municipal-5218805-norma-115531.md) | § 2º do art. 3º desta Lei | [fonte](https://legisla.casacivil.go.gov.br/pesquisa_legislacao/115531) | Lei nº 7.855/2026 | não |  | regex |  |
 | interna-inexistente:117 | `interna-inexistente` | municipal | [br-municipal-5218805-norma-115923](municipais/5218805/br-municipal-5218805-norma-115923.md) | art. 30 desta Lei | [fonte](https://legisla.casacivil.go.gov.br/pesquisa_legislacao/115923) | Lei Complementar nº 6.274/2013 | não |  | regex |  |
 | interna-inexistente:118 | `interna-inexistente` | municipal | [br-municipal-5218805-norma-115923](municipais/5218805/br-municipal-5218805-norma-115923.md) | inciso IX do Art. 3 desta Lei | [fonte](https://legisla.casacivil.go.gov.br/pesquisa_legislacao/115923) | Lei Complementar nº 6.148/2012 | não |  | regex |  |
-| interna-deslocada:721 | `interna-deslocada` | estadual | [br-go-norma-104724](estaduais/GO/br-go-norma-104724.md) | alínea “e” do inciso III do art. 2º desta Lei |  | LEI Nº 21.219, DE 29 DE DEZEMBRO DE 2021 |  |  | regex |  |
+| interna-deslocada:721 | `interna-deslocada` | estadual | [br-go-norma-104724](estaduais/GO/br-go-norma-104724.md) | alínea “e” do inciso III do art. 2º desta Lei | [fonte](https://legisla.casacivil.go.gov.br/pesquisa_legislacao/104724) | LEI Nº 21.219, DE 29 DE DEZEMBRO DE 2021 |  |  | regex |  |
+| remissao-nao-vigente:1 | `remissao-nao-vigente` | federal | [br-federal-lei-2019-11-11-13898](federal/br-federal-lei-2019-11-11-13898.md) | incisos I e II do § 14 do art. 166 da Constituição | [fonte](https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2019/lei/l13898.htm) |  | não |  | regex |  |
+| remissao-nao-vigente:2 | `remissao-nao-vigente` | federal | [br-federal-lei-2019-11-11-13898](federal/br-federal-lei-2019-11-11-13898.md) | inciso I do § 14 do art. 166 da Constituição | [fonte](https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2019/lei/l13898.htm) |  | não |  | regex |  |
+| remissao-nao-vigente:3 | `remissao-nao-vigente` | federal | [br-federal-lei-2019-11-11-13898](federal/br-federal-lei-2019-11-11-13898.md) | inciso II do § 14 do art. 166 da Constituição | [fonte](https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2019/lei/l13898.htm) |  | não |  | regex |  |
 
 A evidência completa de cada registro está no CSV e no dourado.
