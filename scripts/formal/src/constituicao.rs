@@ -70,70 +70,64 @@ struct Padrao {
 // Os padrões operam sobre o texto dobrado (minúsculas, sem acento), que
 // preserva a contagem de caracteres do original.
 static RE_APOSENTADORIA: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(concat!(
+    crate::compilar_regex(concat!(
         r"compulsoriamente,?\s+(?:com\s+proventos[^;.]{0,90}?,\s*)?",
         r"aos\s+(?:70\s*\(\s*setenta\s*\)|setenta)\s+anos(?:\s+de\s+idade)?",
         r"(?:\s*[,;.:)]|\s+(?:de|com|ou|e|se|nas?|por)\b|\s*$)"
     ))
-    .unwrap()
 });
 static RE_APOSENTADORIA_NOVA: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(concat!(
+    crate::compilar_regex(concat!(
         r"compulsoriamente[^.;]{0,120}?(?:75\s*\(\s*setenta\s+e\s+cinco|setenta\s+e\s+cinco\s+anos)",
         // Artigo reescrito para remeter à CF: a redação de setenta anos que
         // sobra na norma é anterior.
         r"|compulsoriamente,?\s+nos\s+termos\s+da\s+constituicao\s+(?:federal|da\s+republica)"
     ))
-    .unwrap()
 });
 static RE_ESTABILIDADE: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(concat!(
+    crate::compilar_regex(concat!(
         r"(?:sao\s+estaveis|estabilidade)[^.;]{0,60}?apos\s+(?:o\s+periodo\s+de\s+)?",
         r"(?:dois|2\s*\(\s*dois\s*\))\s+anos\s+de\s+efetivo\s+exercicio",
         r"|(?:dois|2\s*\(\s*dois\s*\))\s+anos\s+de\s+efetivo\s+exercicio[^.;]{0,40}?",
         r"(?:adquir\w+|aquisicao\s+d[ae])\s+(?:a\s+)?estabilidade"
     ))
-    .unwrap()
 });
 static RE_ESTABILIDADE_NOVA: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"(?:sao\s+estaveis|estabilidade)[^.;]{0,60}?apos\s+(?:tres|3\s*\(\s*tres\s*\))\s+anos\s+de\s+efetivo\s+exercicio").unwrap()
+    crate::compilar_regex(
+        r"(?:sao\s+estaveis|estabilidade)[^.;]{0,60}?apos\s+(?:tres|3\s*\(\s*tres\s*\))\s+anos\s+de\s+efetivo\s+exercicio",
+    )
 });
 static RE_IMUNIDADE: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(concat!(
+    crate::compilar_regex(concat!(
         r"deputados?[^.]{0,200}?\bnem\s+processad[oa]s?,?(?:\s+criminalmente,?)?\s+sem\s+",
         r"(?:previa\s+)?(?:licenca|autorizacao)(?:\s+previa)?\s+d[ao]\s+(?:assembleia|casa)"
     ))
-    .unwrap()
 });
 static RE_IMUNIDADE_NOVA: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(
+    crate::compilar_regex(
         r"recebida\s+a\s+denuncia\s+contra\s+(?:o\s+)?deputado|sustar\s+o\s+andamento\s+da\s+acao",
     )
-    .unwrap()
 });
 static RE_GOVERNADOR: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(concat!(
+    crate::compilar_regex(concat!(
         r"(?:admitida\s+a\s+acusacao\s+contra\s+o\s+governador[^.]{0,80}?",
         r"|o\s+governador,?\s+admitida\s+a\s+acusacao\s+)",
         r"(?:por|pelo\s+voto\s+de)\s+(?:dois\s+tercos|2/3|maioria\s+absoluta)"
     ))
-    .unwrap()
 });
 static RE_GOVERNADOR_NOVA: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(
+    crate::compilar_regex(
         r"(?:independe|sem\s+necessidade)\s+de\s+(?:previa\s+)?autorizacao\s+d[ao]\s+assembleia",
     )
-    .unwrap()
 });
 static RE_REELEICAO: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(concat!(
+    crate::compilar_regex(concat!(
         r"vedada\s+a\s+(?:sua\s+)?reeleicao",
         r"|inelegive(?:l|is)\s+para\s+(?:os\s+mesmos\s+cargos|o\s+mesmo\s+cargo),?\s+no\s+periodo\s+subseq\w+"
     ))
-    .unwrap()
 });
 static RE_REELEICAO_NOVA: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"reeleitos?\s+para\s+um\s+unico\s+periodo\s+subseq").unwrap());
+    LazyLock::new(|| crate::compilar_regex(r"reeleitos?\s+para\s+um\s+unico\s+periodo\s+subseq"));
 
 /// Algum padrão começa por um destes termos (texto dobrado); filtra linhas
 /// antes de montar a janela.
@@ -152,30 +146,30 @@ const GATILHOS: [&str; 11] = [
 ];
 
 static RE_PROXIMO_ARTIGO: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"\bart(?:igo)?\.?\s*\d+").unwrap());
+    LazyLock::new(|| crate::compilar_regex(r"\bart(?:igo)?\.?\s*\d+"));
 static RE_ANO_NO_NOME: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"(?:constituicao|lei-organica)-((?:18|19|20)\d\d)\b").unwrap());
+    LazyLock::new(|| crate::compilar_regex(r"(?:constituicao|lei-organica)-((?:18|19|20)\d\d)\b"));
 static RE_CRIME_COMUM: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"infracoes\s+penais\s+comuns|crimes?\s+comu(?:m|ns)").unwrap());
+    LazyLock::new(|| crate::compilar_regex(r"infracoes\s+penais\s+comuns|crimes?\s+comu(?:m|ns)"));
 static RE_SUJEITO_EXECUTIVO: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"\b(?:governador|prefeito)\b").unwrap());
+    LazyLock::new(|| crate::compilar_regex(r"\b(?:governador|prefeito)\b"));
 static RE_OUTRO_SUJEITO: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(concat!(
+    crate::compilar_regex(concat!(
         r"\b(?:presidente|mesa|vereador|deputad|conselh|diretor|reitor|tribunal|corregedor|",
         r"procurador|membros?\b|comissao|secretari|turma|camara|juiz|ouvidor|coordenador)"
     ))
-    .unwrap()
 });
 /// Marcadores de redação antiga, revogação ou anotação próximos ao trecho.
 static RE_HISTORICO: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(concat!(
+    crate::compilar_regex(concat!(
         r"redacao\s+(?:original|anterior|primitiva|antiga)|texto\s+original|",
         r"\brevogad|\bsuprimid|vigencia\s+encerrada|<revogado>"
     ))
-    .unwrap()
 });
 static RE_ANOTACAO: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"\badi(?:n|s)?\b|inconstituciona|incompativel|\bstf\b|supremo\s+tribunal").unwrap()
+    crate::compilar_regex(
+        r"\badi(?:n|s)?\b|inconstituciona|incompativel|\bstf\b|supremo\s+tribunal",
+    )
 });
 
 static PADROES: [Padrao; 5] = [

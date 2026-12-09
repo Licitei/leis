@@ -8,7 +8,29 @@ Acervo público da [Licitei](https://www.licitei.com.br) com legislação brasil
 
 Os textos são obtidos de fontes oficiais e podem representar edições originais, históricas ou atualizadas, conforme a fonte e o registro de cada arquivo. A cobertura é parcial; há peças e anexos pendentes e reproduções em fac-símile ainda sem transcrição integral. A presença de um documento não certifica sua integralidade nem sua vigência. Consulte a fonte oficial, as alterações e eventuais revogações para cada uso.
 
+English summary: [README.en.md](README.en.md). Decisões e precedentes do STF e de outros tribunais estão no repositório irmão [Licitei/precedentes](https://github.com/Licitei/precedentes).
+
 Pendências e contribuições são acompanhadas nas [issues](https://github.com/Licitei/leis/issues). O [registro histórico de peças pendentes](https://github.com/Licitei/leis/issues/83#issuecomment-6691992396) deve ser conferido caso a caso.
+
+## Números
+
+Contagens geradas por [`scripts/formal/exportar_erros.py`](scripts/formal/exportar_erros.py) em [`results/counts.json`](results/counts.json); a CI falha se um número desta página divergir da contagem.
+
+- Normas no acervo: <!-- n:acervo.normas_total -->232.848<!-- /n --> (<!-- n:acervo.normas_por_esfera.federal -->100.035<!-- /n --> federais, <!-- n:acervo.normas_por_esfera.estaduais -->119.964<!-- /n --> estaduais e distritais, <!-- n:acervo.normas_por_esfera.municipais -->12.849<!-- /n --> municipais em <!-- n:acervo.municipios_com_normas -->27<!-- /n --> municípios). Detalhe por UF e ano em [COBERTURA.md](COBERTURA.md).
+- Erros confirmados na fonte oficial: <!-- n:erros_confirmados.registros -->618<!-- /n --> registros (<!-- n:erros_confirmados.unicos -->609<!-- /n --> casos únicos), listados com fonte e evidência em [ERROS.md](ERROS.md) e [`results/erros-confirmados.csv`](results/erros-confirmados.csv).
+
+| Tipo de erro confirmado | O que é | Registros |
+|---|---|---:|
+| `extenso-divergente` | algarismos que divergem do valor por extenso | <!-- n:erros_confirmados.por_tipo.extenso-divergente -->202<!-- /n --> |
+| `citacao-data` | citação de ato com data errada | <!-- n:erros_confirmados.por_tipo.citacao-data -->170<!-- /n --> |
+| `data-impossivel` | data que não existe no calendário | <!-- n:erros_confirmados.por_tipo.data-impossivel -->139<!-- /n --> |
+| `interna-inexistente` | remissão a dispositivo inexistente da própria norma | <!-- n:erros_confirmados.por_tipo.interna-inexistente -->68<!-- /n --> |
+| `faixas-lacuna-fronteira` | faixas de valores com lacuna na fronteira | <!-- n:erros_confirmados.por_tipo.faixas-lacuna-fronteira -->15<!-- /n --> |
+| `interna-deslocada` | remissão ao dispositivo errado do mesmo artigo | <!-- n:erros_confirmados.por_tipo.interna-deslocada -->14<!-- /n --> |
+| `condicao-impossivel` | condição que nenhum valor satisfaz | <!-- n:erros_confirmados.por_tipo.condicao-impossivel -->1<!-- /n --> |
+| `conflito-constitucional` | regra que contraria a CF emendada (âncoras em [CONSTITUICAO.md](scripts/formal/CONSTITUICAO.md)) | <!-- n:erros_confirmados.por_tipo.conflito-constitucional -->9<!-- /n --> |
+
+Só `condicao-impossivel` e `faixas-*` têm certificado (SMT-LIB revalidado com cvc5). Os outros tipos são detectados por regex/parser e confirmados por conferência manual na fonte oficial. A precisão por tipo no conjunto revisado está em [ERROS.md](ERROS.md#precisão-por-tipo-no-dourado).
 
 ## Verificação formal
 
