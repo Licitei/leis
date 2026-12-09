@@ -16,8 +16,8 @@ a mesma lista está em [`results/erros-confirmados.csv`](results/erros-confirmad
 
 ## Como cada tipo é sustentado
 
-- **SMT**: fórmula SMT-LIB 2 (QF_LIA) emitida pelo Rust e certificada no cvc5 (certificado).
-- **regex+Kani**: regex + calendário com prova Kani da validade de datas; sem certificado por achado.
+- **SMT**: fórmula SMT-LIB 2 (QF_LIA) emitida pelo Rust e certificada no cvc5 (prova a fórmula emitida, não a extração do texto).
+- **regex+Kani**: regex + calendário em src/nucleo.rs (Kani prova apenas a aritmética pura de datas, não a regex); sem certificado por achado.
 - **regex**: regex/parser + testes + conferência manual na fonte oficial; sem certificado.
 
 ## Precisão por tipo no dourado

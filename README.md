@@ -31,11 +31,16 @@ Contagens geradas por [`scripts/formal/exportar_erros.py`](scripts/formal/export
 | `remissao-nao-vigente` | remissão a dispositivo de outra norma já revogado na data | <!-- n:erros_confirmados.por_tipo.remissao-nao-vigente -->3<!-- /n --> |
 | `condicao-impossivel` | condição que nenhum valor satisfaz | <!-- n:erros_confirmados.por_tipo.condicao-impossivel -->1<!-- /n --> |
 
-Só `condicao-impossivel` e `faixas-*` têm certificado (SMT-LIB revalidado com cvc5). Os outros tipos são detectados por regex/parser e confirmados por conferência manual na fonte oficial. A precisão por tipo no conjunto revisado está em [ERROS.md](ERROS.md#precisão-por-tipo-no-dourado).
+A precisão por tipo no conjunto revisado está em [ERROS.md](ERROS.md#precisão-por-tipo-no-dourado).
 
 ## Verificação formal
 
-O [verificador formal](scripts/formal/) aponta remissões quebradas, datas de citação divergentes, datas impossíveis, algarismos que divergem do extenso, condições impossíveis, faixas com lacuna ou sobreposição e falhas de técnica legislativa no acervo. Só os achados de condições e faixas levam certificado (SMT-LIB revalidado com cvc5); os demais são sustentados por testes e por um conjunto de achados conferidos à mão. O [README da ferramenta](scripts/formal/README.md) diz o que é checado e como; pilotos em Lean e Kani estão em [EXPERIMENTOS.md](scripts/formal/EXPERIMENTOS.md).
+O [verificador](scripts/formal/) organiza-se em quatro camadas sem sobreposição, cada uma com escopo explícito (detalhes em [scripts/formal/README.md](scripts/formal/README.md)):
+
+- **Rust (`scripts/formal/src/`):** varre o acervo por regex/parser e emite fórmulas SMT-LIB 2 (`QF_LIA`) para `condicao-impossivel` e `faixas-*`; os demais tipos (remissões, citações, datas, extenso, conflito constitucional e técnica legislativa) não têm certificado e são sustentados por testes e conferência manual na fonte oficial.
+- **`cvc5` (`revalidar_smt2.py`):** único solver SMT; certifica apenas `unsat`/`sat` na fórmula `QF_LIA` emitida para `condicao-impossivel` e `faixas-*` (não prova a extração do texto).
+- **Kani (`src/nucleo.rs`):** prova apenas a aritmética pura de datas, romanos, reais e intervalos; não prova regexes nem parsers.
+- **Lean 4 (`scripts/formal/lean/`, experimental em [EXPERIMENTOS.md](scripts/formal/EXPERIMENTOS.md)):** fora da varredura; prova apenas consequências semânticas de modelos escritos à mão (Lei 14.133, art. 182 e LC 123/LC 238), com trava de ponte para coordenadas e valores contra `federal/`.
 
 ## Checagem de texto
 
