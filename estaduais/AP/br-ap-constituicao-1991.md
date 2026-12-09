@@ -2500,4 +2500,68 @@ Deputado JORY OEIRAS Deputado JAIME PEREZ 3º Secretário 4º Secretário
 
 CONSTITUIÇÃO DO ESTADO DO AMAPÁ CONSOLIDADA Página 254
 
-<!-- Páginas 255 a 257 da fonte (PDF da ALEAP, espelho MDA) não têm camada de texto legível: são reproduções do Diário Oficial (Poder Legislativo) com fontes Type 3 sem mapa Unicode e imagens digitalizadas. Contêm a Emenda Constitucional nº 0065, de 30 de agosto de 2022 (altera os arts. 5º-E e 288; DOE ed. 1399, de 31/08/2022), e a Emenda Constitucional nº 0066, de 20 de dezembro de 2022 (altera o art. 68; DOE ed. 1455, de 20/12/2022). O texto dessas emendas não foi transcrito aqui nem incorporado à consolidação acima, que vai até a EC nº 0064/2022. -->
+<!-- Páginas 255 a 257 da fonte (PDF da ALEAP, espelho MDA) não têm camada de texto legível: são reproduções do Diário Oficial (Poder Legislativo) com fontes Type 3 sem mapa Unicode e imagens digitalizadas. O texto das Emendas Constitucionais nº 0065/2022 e nº 0066/2022 abaixo foi transcrito por leitura visual dessas páginas, renderizadas a 300 dpi a partir do snapshot provas/constituicoes-estaduais/AP/fontes/alap-mda-constituicao-1991.pdf.xz (removido em b752e2d e recuperável de b752e2d~1; PDF descompactado com SHA-256 223c9cf144e52c9159effda797bd5810bfd38b16cfc69be8aaf5fa970376d784), sem OCR. Grafia mantida como na fonte, inclusive "Art. Esta Emenda" sem número na EC 65 e "a passa a vigorar" na EC 66. Assinaturas omitidas; nomes e cargos transcritos. As alterações dos arts. 5º-E, 68 e 288 NÃO foram incorporadas ao texto consolidado acima, que vai até a EC nº 0064/2022. -->
+
+EMENDA CONSTITUCIONAL Nº 0065, DE 30 DE AGOSTO DE 2022
+
+Altera a redação dos artigos 5º-E e 288, da Constituição Estadual e dá outras providências.
+
+A MESA DIRETORA DA ASSEMBLEIA LEGISLATIVA DO ESTADO DO AMAPÁ faz saber que a Assembleia Legislativa do Estado do Amapá aprovou e ela, nos termos do § 3º, do art. 103 da Constituição Estadual, promulga a seguinte Emenda ao Texto Constitucional:
+
+Art. 1º O art. 5º-E e o art. 288 da Constituição do Estado do Amapá passam a vigorar com as seguintes alterações:
+
+"Art. 5º-E. (...).
+
+§ 1º O orçamento do Estado alocará para cada Secretaria Estadual os recursos necessários para o custeio das atividades dos respectivos conselhos.
+
+§ 2º O disposto no parágrafo anterior não se aplica:
+
+I. Ao Conselho Estadual de Educação que, na forma da lei, será entidade autônoma e se constituirá em uma unidade orçamentária e de despesa, vinculada diretamente ao Governador.
+
+II. Aos conselhos vinculados à Secretaria de Estado da Educação que, na forma da lei, poderão se constituir, individualmente, em unidades orçamentárias e de despesas.
+
+.......
+
+Art. 288. A lei disciplinará as formas de apoio à manutenção e ao desenvolvimento do ensino que Pessoas Jurídicas de Direito Privado deverão prestar, sempre que se beneficiarem: (NR)."
+
+Art. Esta Emenda Constitucional entra em vigor na data de sua publicação.
+
+Macapá, 30 de agosto de 2022.
+
+Deputado KAKÁ BARBOSA Presidente
+
+Deputada TELMA GURGEL Deputado MAX DA AABB 1ª Vice-Presidente 2º Vice-Presidente
+
+Deputada EDNA AUZIER Deputado PASTOR OLIVEIRA 1ª Secretária 2º Secretário
+
+Deputado JORY OEIRAS Deputado JAIME PEREZ 3º Secretário 4º Secretário
+
+Publicação: Quarta-Feira, 31 de Agosto de 2022 | DIÁRIO OFICIAL | Edição nº 1399
+
+EMENDA CONSTITUCIONAL Nº 0066, DE 20 DE DEZEMBRO DE 2022
+
+Altera o artigo 68 da Constituição do Estado do Amapá, e acrescenta os §§ 1º e 2º neste dispositivo, a fim de inserir no texto constitucional os demais Quadros de Oficiais da Polícia Militar e do Corpo de Bombeiros Militar do Estado do Amapá.
+
+A MESA DIRETORA DA ASSEMBLEIA LEGISLATIVA DO ESTADO DO AMAPÁ, nos termos do §3º do art. 103 da Constituição do Estado do Amapá, promulga a seguinte Emenda ao texto da Constituição do Estado do Amapá:
+
+Art. 1º O art. 68 da Constituição do Estado do Amapá, que trata do Quadro de Oficiais da Polícia Militar do Amapá – PMAP e do Corpo de Bombeiros Militar do Amapá – CBMAP, a passa a vigorar com a seguinte redação:
+
+Art. 68. Os Quadros de Oficiais da Polícia Militar do Amapá – PMAP e do Corpo de Bombeiros Militar do Amapá – CBMAP deverão ser formados pelos seguintes Quadros: Quadro de Oficiais Combatentes (QOC), Quadro de Oficiais da Administração (QOA), Quadro de Oficiais de Saúde (QOS), Quadro de Oficiais Complementares (QOC), Quadro de Oficiais Músicos (QOM) e Quadro Especial de Oficiais (QEO).
+
+§ 1º Os integrantes dos Quadros Oficiais Combatentes, de Saúde, Complementares, Oficiais da Administração e de Músicos poderão alcançar até o posto de Coronel; e os do Quadro Especial de Oficiais até o posto de Major, com acesso privativo e exclusivo aos referidos Quadros de Oficiais aos brasileiros natos que preencham os requisitos e tenham concluído os cursos de formação previstos no Estatuto dos Militares do Estado do Amapá.
+
+§ 2º Não poderá haver distinção de idade para o ingresso nos Quadros de Praças e Oficiais da Polícia Militar e Corpo de Bombeiros Militar do Estado do Amapá.
+
+Art. 2º Esta Emenda Constitucional entra em vigor na data de sua publicação.
+
+Macapá, 20 de dezembro de 2022.
+
+Deputado KAKÁ BARBOSA Presidente
+
+Deputada TELMA GURGEL Deputado MAX DA AABB 1ª Vice-Presidente 2º Vice-Presidente
+
+Deputada EDNA AUZIER Deputado PASTOR OLIVEIRA 1ª Secretária 2º Secretário
+
+Deputado JORY OEIRAS Deputado JAIME PEREZ 3º Secretário 4º Secretário
+
+Publicação: Terça-Feira, 20 de Dezembro de 2022 | DIÁRIO OFICIAL | Edição nº 1455

@@ -44,7 +44,7 @@ prestadas pelos membros da Mesa; Dispositivo
 declarado inconstitucional por força do julgamento do mérito da ADI nº 6983 ES, em 11 de
 novembro de 2021~~ . Transitado em julgado em 26.11.2021.
 
-Nota: ADI 6983 ES - Entrada: 24.08.2021  Acórdão: DJE 18.11.2021. 
+Nota: ADI 6983 ES - Entrada: 24.08.2021 – Acórdão: DJE 18.11.2021. 
  Transitado em julgado em
 26.11.2021.
 
@@ -110,13 +110,13 @@ Estado, ~~Presidente do Tribunal de Justiça~~ , ~~Presidente do Tribunal de
 Contas~~ e o ~~Procurador Geral da Justiça~~ , para prestar, pessoalmente,
 as informações sobre assunto previamente determinado, importando a ausência sem
 justificação adequada, crime de responsabilidade. Redação dada pela Emenda Constitucional nº 08, de 17 de
-maio de 1996. A expressão Presidente do Tribunal de Justiça foi
-declarada inconstitucional por força do julgamento do mérito da ADI nº 2911  8 ES, em 21
-de agosto de 2006  transitado em julgado em 09.02.2007. A expressão Procurador Geral de Justiça foi declarada
-inconstitucional por força do julgamento do mérito da ADI nº 5416  transitado
+maio de 1996. A expressão “Presidente do Tribunal de Justiça” foi
+declarada inconstitucional por força do julgamento do mérito da ADI nº 2911 – 8 ES, em 21
+de agosto de 2006 – transitado em julgado em 09.02.2007. A expressão “Procurador Geral de Justiça” foi declarada
+inconstitucional por força do julgamento do mérito da ADI nº 5416 – transitado
 em julgado em 20.05.2020. A expressão
-Presidente do Tribunal de Contas foi declarada inconstitucional por força do
-julgamento do mérito da ADI nº 6647 , em 09.12.2022  transitado em julgado em 19.04.2023.
+“Presidente do Tribunal de Contas” foi declarada inconstitucional por força do
+julgamento do mérito da ADI nº 6647 , em 09.12.2022 – transitado em julgado em 19.04.2023.
 
 § 1º O Secretário
 de Estado, o ~~Presidente do Tribunal de Justiça~~ , o Presidente do Tribunal
@@ -124,8 +124,8 @@ de Contas e o Procurador Geral da Justiça, poderão comparecer à Assembléia L
 por iniciativa própria e mediante prévio entendimento com a Mesa, para expor
 assunto de relevância do seu órgão. Redação
 dada pela Emenda Constitucional nº 08, de 17 de maio de 1996. A expressão
-Presidente do Tribunal de Justiça foi declarada inconstitucional por força do
-julgamento do mérito da ADI nº 2911  8 ES, em 21 de agosto de 2006  transitado em julgado
+“Presidente do Tribunal de Justiça” foi declarada inconstitucional por força do
+julgamento do mérito da ADI nº 2911 – 8 ES, em 21 de agosto de 2006 – transitado em julgado
 em 09.02.2007.
 
 ~~§ 2º ~~ ~~A Mesa da Assembléia Legislativa poderá encaminhar pedidos de
@@ -134,15 +134,15 @@ Justiça, Presidente do Tribunal de Contas e ao Procurador Geral da Justiça,
 importando crime de responsabilidade a recusa ou não-atendimento, no prazo de
 30 (trinta) dias, bem como a prestação de informações falsa~~ s. Redação dada pela Emenda Constitucional nº 08, de 17 de
 maio de 1996. A expressão
-Presidente do Tribunal de Justiça foi declarada inconstitucional por força do
-julgamento do mérito da ADI nº 2911  8 ES, em 21 de agosto de 2006  transitado em julgado
+“Presidente do Tribunal de Justiça” foi declarada inconstitucional por força do
+julgamento do mérito da ADI nº 2911 – 8 ES, em 21 de agosto de 2006 – transitado em julgado
 em 09.02.2007. A expressão
-Procurador Geral de Justiça foi declarada inconstitucional por força do
-julgamento do mérito da ADI nº 5416  transitado em julgado em 20.05.2020.
+“Procurador Geral de Justiça” foi declarada inconstitucional por força do
+julgamento do mérito da ADI nº 5416 – transitado em julgado em 20.05.2020.
 
 Nota: ADI nº
 2911 
- - 8 ES  Entrada: 16.5.2005 - Acórdão: DJ .2.2.2007. Transitado em julgado em 09.02.2007.
+ - 8 ES – Entrada: 16.5.2005 - Acórdão: DJ .2.2.2007. Transitado em julgado em 09.02.2007.
 
 Relator: Min.
 Ayres Britto
@@ -155,13 +155,13 @@ Decisão
 Final (DJ 21.8.2006): O
 Tribunal, por unanimidade, julgou procedente, em parte, a ação direta, nos
 termos do voto do Relator para
-declarar a inconstitucionalidade da expressão  Presidente do Tribunal de Justiça inserta no caput e nos § § 1º e 2º do artigo 57 com
+declarar a inconstitucionalidade da expressão “ Presidente do Tribunal de Justiça” inserta no caput e nos § § 1º e 2º do artigo 57 com
 redação dada pela Emenda Constitucional
 n° 08 , de 17/5/1996.
 
 Nota: ADI nº
 5416 
-- 8 ES  Entrada: 17.11.2015 - Acórdão:
+- 8 ES – Entrada: 17.11.2015 - Acórdão:
 Sessão Virtual de 27 .03.2020 a 2.04.2020. Transitado
 em julgado em 20.05.2020.
 
@@ -174,8 +174,8 @@ Membros do MP
 
 Decisão
 Final: O Tribunal, por
-unanimidade, declarou a inconstitucionalidade das expressões e o Procurador
-Geral de Justiça no caput do art. 57 e no § 2º do mesmo artigo.
+unanimidade, declarou a inconstitucionalidade das expressões “e o Procurador
+Geral de Justiça” no caput do art. 57 e no § 2º do mesmo artigo.
 
 § 2º A Mesa da Assembleia Legislativa
 poderá encaminhar pedidos de informação, por escrito, aos Secretários de
@@ -184,14 +184,14 @@ Justiça~~ , importando crime de responsabilidade a recusa ou não atendimento,
 no prazo de 60 (sessenta) dias úteis, bem como a prestação de informações
 falsas. Redação dada pela Emenda Constitucional nº 105, de 19 de
 outubro de 2016. A expressão
-Procurador Geral de Justiça foi declarada inconstitucional por força do
-julgamento do mérito da ADI nº 5416  transitado em julgado em 20.05.2020. A expressão ao
-Presidente do Tribunal de Contas foi declarada inconstitucional por força do
-julgamento do mérito da ADI nº 6647 , em 09.12.2022  transitado em julgado em 19.04.2023.
+“Procurador Geral de Justiça” foi declarada inconstitucional por força do
+julgamento do mérito da ADI nº 5416 – transitado em julgado em 20.05.2020. A expressão “ao
+Presidente do Tribunal de Contas” foi declarada inconstitucional por força do
+julgamento do mérito da ADI nº 6647 , em 09.12.2022 – transitado em julgado em 19.04.2023.
 
 Nota: ADI nº
 6647 
- - ES  Entrada:
+ - ES – Entrada:
 18.12.2020 - Acórdão: 09.12.2022 . Transitado
 em julgado em 19.04.2023.
 
@@ -206,13 +206,13 @@ Decisão
 Final (DJ 09.12.2022): 
 O Tribunal, por unanimidade, conheceu da presente ação direta e, no mérito,
 julgou parcialmente procedente o pedido para declarar a inconstitucionalidade
-das expressões Presidente do Tribunal de Contas e ao Presidente do Tribunal
-de Contas, constantes, respectivamente, do caput 
+das expressões “Presidente do Tribunal de Contas” e “ao Presidente do Tribunal
+de Contas”, constantes, respectivamente, do caput 
 e do § 2º do art. 57.
 
 Nota: ADI nº
 5416 
-- 8 ES  Entrada: 17.11.2015 - Acórdão:
+- 8 ES – Entrada: 17.11.2015 - Acórdão:
 Sessão Virtual de 27 .03.2020 a 2.04.2020. Transitado
 em julgado em 20.05.2020.
 
@@ -225,8 +225,8 @@ Membros do MP
 
 Decisão
 Final: O Tribunal, por
-unanimidade, declarou a inconstitucionalidade das expressões e o Procurador
-Geral de Justiça no caput do art. 57 e no § 2º do mesmo artigo.
+unanimidade, declarou a inconstitucionalidade das expressões “e o Procurador
+Geral de Justiça” no caput do art. 57 e no § 2º do mesmo artigo.
 
 § 3º Caso as informações previstas no
 parágrafo anterior sejam consideradas insuficientes, será concedido mais 10
@@ -352,11 +352,11 @@ reunir-se-á, em sessão preparatória, no dia 1º de fevereiro, para: Redação
 novembro de 2019. Dispositivo conferido
 com interpretação conforme a Constituição Federal, por força do julgamento do
 mérito da ADI nº 6684 ,
-em 17.12.2021  transitado em julgado em 08/02/2022.
+em 17.12.2021 – transitado em julgado em 08/02/2022.
 
 Nota: ADI
 6684 ES 
- - Entrada: 22.2.2021  Acórdão: DJE 17.12.2021. Transitado em julgado em 08.02.2022.
+ - Entrada: 22.2.2021 – Acórdão: DJE 17.12.2021. Transitado em julgado em 08.02.2022.
 
 Relator : Min. Gilmar Mendes
 
@@ -385,7 +385,7 @@ Legislativas que foram eleitas após a publicação do acórdão da ADI 6.524,
 mantendo-se inalterados os atos anteriores.
 
 Nota: ADI
-6283/ ES  Entrada: 09.12.2019 Transitado em julgado em
+6283/ ES – Entrada: 09.12.2019 Transitado em julgado em
 28.11.2024.
 
 Relator:
@@ -405,14 +405,14 @@ o mandato de dois anos, sendo permitida aos membros da Mesa a recondução para 
 mesmo cargo no biênio imediatamente subsequente; Dispositivo inserido pela Emenda Constitucional nº 113, de 25 de
 novembro de 2019. Dispositivo conferido com interpretação
 conforme a Constituição Federal, por força do julgamento do mérito da ADI nº 6684 ,
-em 17.12.2021  transitado em julgado em 08/02/2022.
+em 17.12.2021 – transitado em julgado em 08/02/2022.
 
 II - no 
 terceiro ano da legislatura, dar posse à Mesa, cujos membros serão eleitos na
 forma do § 9º. Dispositivo inserido pela Emenda Constitucional nº 113,
 de 25 de novembro de 2019. Dispositivo conferido com interpretação conforme a
 Constituição Federal, por força do julgamento do mérito da ADI nº 6684 ,
-em 17.12.2021  transitado em julgado em 08/02/2022.
+em 17.12.2021 – transitado em julgado em 08/02/2022.
 
 § 6 º A convocação extraordinária
 da Assembléia Legislativa far-se-á:
@@ -463,11 +463,11 @@ sendo permitida aos membros da Mesa a recondução para o mesmo cargo no biênio
 imediatamente subsequente. Redação dada pela Emenda Constitucional nº 113, de 25 de
 novembro de 2019. Dispositivo conferido com interpretação
 conforme a Constituição Federal, por força do julgamento do mérito da ADI nº 6684 ,
-em 17.12.2021  transitado em julgado em 08/02/2022.
+em 17.12.2021 – transitado em julgado em 08/02/2022.
 
 Nota: ADI
 6684 ES 
- - Entrada: 22.2.2021  Acórdão: DJE 17.12.2021. Transitado em julgado em 08.02.2022.
+ - Entrada: 22.2.2021 – Acórdão: DJE 17.12.2021. Transitado em julgado em 08.02.2022.
 
 Relator : Min. Gilmar Mendes
 
@@ -496,7 +496,7 @@ Legislativas que foram eleitas após a publicação do acórdão da ADI 6.524,
 mantendo-se inalterados os atos anteriores.
 
 Nota: ADI
-6283/ ES  Entrada: 09.12.2019 Transitado em julgado em
+6283/ ES – Entrada: 09.12.2019 Transitado em julgado em
 28.11.2024.
 
 Relator:
@@ -646,7 +646,7 @@ obtiver, em ambos, quatro quintos dos votos dos membros da Casa.~~ Redação dad
 dezembro de 1990 .
 
 Nota: ADI nº 486 -
-7 ES  Entrada: 18.4.1991  Acórdão: DJ 10.11.2006.
+7 ES – Entrada: 18.4.1991 – Acórdão: DJ 10.11.2006.
  Transitado em julgado em 17.11.2006.
 
 Relator:
@@ -715,7 +715,7 @@ serviços públicos e pessoal da administração;
 
 III - organização administrativa e pessoal da administração do
 Poder Executivo ; Redação dada pela Emenda Constitucional nº 30, de 13 de
-junho de 2001. ADI nº 2755  julgada
+junho de 2001. ADI nº 2755 – julgada
 improcedente.
 
 IV - servidores públicos do Poder 
@@ -725,12 +725,12 @@ reforma e transferência de militares para a inatividade;
 
 V - organização ~~do~~ ~~ Ministério Público~~ , da 
  Procuradoria-Geral do Estado e da
-Defensoria Pública; ADI nº 400  julgou
+Defensoria Pública; ADI nº 400 – julgou
 procedente a ação direta, para d eclarar
-a inconstitucionalidade da expressão do Ministério Público. Transitado em julgado em 27.08.2022.
+a inconstitucionalidade da expressão “do Ministério Público”. Transitado em julgado em 27.08.2022.
 
 Nota: ADI nº 400 -
-ES  Entrada: 12.11.1990  Acórdão DJ 21.06.2022.
+ES – Entrada: 12.11.1990 – Acórdão DJ 21.06.2022.
  Transitado em julgado em 27.08.2022.
 
 Relator:
@@ -740,8 +740,8 @@ Requerente: Procurador-Geral da República
 
 Decisão
 Final (Sessão virtual de 10 a 20.6.2022): Por maioria, o Tribunal julgou procedente a
-ação direta, nos termos do voto do Redator do Acórdão para d eclarar a inconstitucionalidade da expressão do
-Ministério Público.
+ação direta, nos termos do voto do Redator do Acórdão para d eclarar a inconstitucionalidade da expressão “do
+Ministério Público”.
 
 VI - criação, estruturação e atribuições 
  das Secretarias de 
@@ -930,7 +930,7 @@ contar do seu recebimento;~~
 
 ~~ ~~
 
-Nota: ADI 1964 - 3 ES  Entrada: 9.3.1999  Acórdão: DJE 9.10.2014. Transitado em
+Nota: ADI 1964 - 3 ES – Entrada: 9.3.1999 – Acórdão: DJE 9.10.2014. Transitado em
 julgado em 24.10.2014.
 
 Relator: Min. Dias Toffoli
@@ -939,8 +939,8 @@ Requerente: Procurador-Geral
 da Republica .
 
 Decisão Final (DJE 31.10.2014): O Tribunal, por unanimidade e nos termos
-do voto do Relator, julgou prejudicada a ação em relação às expressões e pela Mesa da Assembleia Legislativa 
-e e Mesas das Câmaras Municipais ,
+do voto do Relator, julgou prejudicada a ação em relação às expressões “e pela Mesa da Assembleia Legislativa” 
+e “e Mesas das Câmaras Municipais” ,
 em virtude de alteração substancial da redação dos incisos I e II do art. 71 da
 Constituição do Estado do Espírito Santo a qual resultou na eliminação das
 expressões impugnadas.
@@ -956,7 +956,7 @@ devem prestar, anualmente, em até doze meses a contar do seu recebimento; ~~
 
 ~~ ~~
 
-Nota: ADI 1964 - 3 ES  Entrada: 9.3.1999  Acórdão: DJE 9.10.2014. Transitado em
+Nota: ADI 1964 - 3 ES – Entrada: 9.3.1999 – Acórdão: DJE 9.10.2014. Transitado em
 julgado em 24.10.2014.
 
 Relator: Min. Dias Toffoli
@@ -965,8 +965,8 @@ Requerente: Procurador-Geral
 da Republica .
 
 Decisão Final (DJE 31.10.2014): O Tribunal, por unanimidade e nos termos
-do voto do Relator, julgou prejudicada a ação em relação às expressões e pela Mesa da Assembleia Legislativa 
-e e Mesas das Câmaras Municipais ,
+do voto do Relator, julgou prejudicada a ação em relação às expressões “e pela Mesa da Assembleia Legislativa” 
+e “e Mesas das Câmaras Municipais” ,
 em virtude de alteração substancial da redação dos incisos I e II do art. 71 da
 Constituição do Estado do Espírito Santo a qual resultou na eliminação das
 expressões impugnadas.
@@ -1142,7 +1142,7 @@ obedecidas as seguintes condições:~~
 
 ~~ ~~
 
-~~I ~~ ~~ dois sétimos indicados pelo Governador
+~~I –~~ ~~ dois sétimos indicados pelo Governador
 do Estado, com aprovação da Assembléia Legislativa
 sendo escolhidos, alternadamente, dentre auditores e membros do Ministério
 Público junto ao Tribunal de Contas do Estado, indicados em lista tríplice pelo
@@ -1152,7 +1152,7 @@ outubro de 1995.
 
 ~~ ~~
 
-Nota : ADI nº 419 ES  Entrada: 17.12.1990 
+Nota : ADI nº 419 ES – Entrada: 17.12.1990 –
  Acórdão:
 DJ 24.11.1995.
 
@@ -1169,7 +1169,7 @@ inconstitucionalidade do inciso I , §
 001 º do art. 074 da Constituição do Estado do Espírito
 Santo - Plenário, 11.10.1995.
 
-~~II~~ ~~ cinco sétimos
+~~II–~~ ~~ cinco sétimos
 escolhidos pela Assembléia Legislativa.~~
 
 ~~§ 1º ~~ ~~Os Conselheiros do Tribunal
@@ -1346,17 +1346,17 @@ Conselheiros e serão nomeados, depois de aprovada a escolha pela Assembléia Le
 sessenta anos de idade, de idoneidade moral, e Bacharéis em Direito, Ciências
 Econômicas, Ciências Contábeis de nível superior, ou com mais de dez anos de
 exercício de função pública comprovada~~ . Redação dada pela Emenda Constitucional nº 16, de 14 de
-dezembro de 1998. Expressão: e serão nomeados, depois de aprovada a
+dezembro de 1998. Expressão: “e serão nomeados, depois de aprovada a
 escolha pela Assembleia Legislativa, dentre brasileiros com mais de trinta e
 cinco anos e menos de sessenta anos de idade, de idoneidade moral, e Bacharéis
 em Direito, Ciências Econômicas, Ciências Contábeis de nível superior, ou com
-mais de dez anos de exercício de função pública comprovada. Declarada
+mais de dez anos de exercício de função pública comprovada”. Declarada
 Inconstitucional por força do julgamento do mérito da ADI nº 1966 - 0, em 10 de
 fevereiro de 2004.
 
 ~~ ~~
 
-Nota: ADI 1966  0 / ES  Entrada: 10.3.1999 - Acórdão: DJ de 7.5.1999 .
+Nota: ADI 1966 – 0 / ES – Entrada: 10.3.1999 - Acórdão: DJ de 7.5.1999 .
 
 Requerente : Partidos dos Trabalhadores.
 
@@ -1366,11 +1366,11 @@ Min. Ellen Grace
 Decisão Final (DJE 10.2.2004): O Tribunal, por votação unânime,
 deferiu, em parte, o pedido de medida cautelar, para suspender, em parte, a eficácia do § 5º do art. 74 Constituição do
 Estado de Espírito Santo , com redação dada pela Emenda
-Constitucional nº 16/98 , a expressão e serão nomeados, depois de aprovada a escolha pela Assembleia
+Constitucional nº 16/98 , a expressão “e serão nomeados, depois de aprovada a escolha pela Assembleia
 Legislativa, dentre brasileiros com mais de trinta e cinco anos e menos de
 sessenta anos de idade, de idoneidade moral, e Bacharéis em Direito, Ciências
 Econômicas, Ciências Contábeis de nível superior, ou com mais de dez anos de
-exercício de função pública comprovada .
+exercício de função pública comprovada” .
 
 § 5º Os Conselheiros, nas
 suas faltas e impedimentos, serão substituídos na forma determinada em lei. Redação dada pela Emenda Constitucional nº 17, de 07 de
@@ -1383,7 +1383,7 @@ do mérito da ADI nº 1994-5 / ES, em 31 de maio de 2006. Transitado em
 julgado em 20.09.2006.
 
 Nota: ADI
-1994 - 5 / ES - Entrada: 9.9.1999  Acórdão: DJ 8.9.2006. Transitado em
+1994 - 5 / ES - Entrada: 9.9.1999 – Acórdão: DJ 8.9.2006. Transitado em
 julgado em 20.09.2006.
 
 Requerente : Assoc.
@@ -1705,8 +1705,8 @@ Art. 93. Depois que a Assembléia
 Legislativa declarar a admissibilidade da acusação contra o Governador do
 Estado, pelo voto de dois terços de seus membros, será ele submetido a julgamento
 perante o Superior Tribunal de Justiça, nas infrações penais comuns ~~ou perante a Assembléia
-Legislativa, nos crimes de responsabilidade. ~~ A expressão: ou perante a Assembléia 
-Legislativa, nos crimes de responsabilidade, foi declarada inconstitucional
+Legislativa, nos crimes de responsabilidade. ~~ A expressão: “ou perante a Assembléia 
+Legislativa, nos crimes de responsabilidade”, foi declarada inconstitucional
 por força do julgamento do mérito da ADI nº 4792
 ES , em 27 de fevereiro de 2015. 
 Transitado em julgado em 05.05.2015. ~~~~
@@ -1714,7 +1714,7 @@ Transitado em julgado em 05.05.2015. ~~~~
 ~~ ~~
 
 Nota: ADI 4792 ES - Entrada:
-7.6.2006  Acórdão:
+7.6.2006 – Acórdão:
 DJE 24.4.2015. Transitado em julgado em 05.05.2015.
 
 Relatora :
@@ -1724,8 +1724,8 @@ Requerente: Conselho
 Federal da Ordem dos Advogados do Brasil .
 
 Decisão Final (DJE 27.2.2015): O Tribunal, por maioria e nos termos do
-voto da Relatora, julgou parcialmente procedente a segunda parte do art. 93 ( ou
-perante a Assembleia Legislativa, nos crimes de responsabilidade ) da
+voto da Relatora, julgou parcialmente procedente a segunda parte do art. 93 ( “ou
+perante a Assembleia Legislativa, nos crimes de responsabilidade” ) da
 Constituição do Estado do Espírito Santo.
 
 Art. 94. O Governador do Estado ficará suspenso de suas
@@ -1748,7 +1748,7 @@ sobrevier sentença condenatória pelas infrações comuns, o Governador do Esta
 não estará sujeito a prisão.~~ Dispositivo excluído pela Emenda Constitucional nº 14, de
 01 de dezembro de 1998.
 
-Nota: ADI 1013 ES - Entrada:  Acórdão: 17.11.1995
+Nota: ADI 1013 ES - Entrada: – Acórdão: 17.11.1995
 
 Relatora : Min. Ilmar Galvão
 
@@ -1760,7 +1760,7 @@ Decisão: O Tribunal julgou procedente a ação e declarou a inconstitucionalida
 ser responsabilizado por atos estranhos ao exercício de suas funções.~~ Dispositivo excluído pela Emenda Constitucional nº 14, de
 01 de dezembro de 1998.
 
-Nota: ADI 1013 ES - Entrada:  Acórdão: 17.11.1995
+Nota: ADI 1013 ES - Entrada: – Acórdão: 17.11.1995
 
 Relatora :
 Min. Ilmar Galvão
@@ -2084,7 +2084,7 @@ da quantia necessária à satisfação do débito.~~
 
 ~~ ~~
 
-~~§ 3º~~ ~~ O disposto no caput
+~~§ 3º~~ ~~ O disposto no “caput”
 deste artigo, relativamente à expedição de precatórios, não se aplica aos
 pagamentos de obrigações definidas em Lei como de pequeno valor que a Fazenda
 Estadual ou Municipal deva fazer em virtude de sentença judicial transitada em
@@ -2093,7 +2093,7 @@ julgado.~~
 29 de junho de 1999.
 
 ~~§ 3º~~ ~~ O disposto no
-caput deste artigo, relativamente à expedição de precatórios, não se aplica
+“caput” deste artigo, relativamente à expedição de precatórios, não se aplica
 aos pagamentos de obrigações definidas em Lei como de pequeno valor que a
 Fazenda Pública Estadual ou Municipal deva fazer em virtude de sentença
 judicial transitada em julgado.~~ 
@@ -2132,7 +2132,7 @@ direito de precedência, o seqüestro da quantia
 necessária à satisfação do débito. Redação dada pela Emenda Constitucional nº 66, de 27 de
 setembro de 2011.
 
-§ 4 º O disposto no caput
+§ 4 º O disposto no “caput”
 deste artigo, relativamente à expedição dos precatórios, não se aplica aos
 pagamentos de obrigações definidas em lei como de pequeno valor que a Fazenda
 Estadual ou Municipal deva fazer em virtude de sentença judicial transitada em
@@ -2291,15 +2291,15 @@ h) ~~nas ações que possam resultar na suspensão ou perda dos
 direitos políticos ou na perda da função pública ou de mandato eletivo,
 aqueles que tenham foro no Tribunal de Justiça por prerrogativa de função,
 previsto nesta Constituição~~ ; Dispositivo incluído pela Emenda Constitucional nº 85, de
-09 de julho de 2012. ADI nº 4870  O STF declarou inconstitucional a Emenda Constitucional
+09 de julho de 2012. ADI nº 4870 – O STF declarou inconstitucional a Emenda Constitucional
 nº 85. Sessão virtual de 4.12.2020 a 14.12.2020. Transitado em julgado em 03.03.2021.
 
-Nota: ADI 4870/ ES  Entrada: 17.10.2012 Transitado em julgado em 03.03.2021.
+Nota: ADI 4870/ ES – Entrada: 17.10.2012 Transitado em julgado em 03.03.2021.
 
 Relator: Min. Dias Toffoli
 
 Requerente: 
-Associação Nacional dos Membros do Ministério Público  CONAMP
+Associação Nacional dos Membros do Ministério Público – CONAMP
 
 Decisão Final: O Tribunal, por maioria,
 julgou procedente o pedido formulado na ação direta para declarar a
@@ -2578,9 +2578,9 @@ o funcionamento da Procuradoria-Geral.
 Procuradoria Geral da Assembléia Legislativa são
 remunerados por iguais subsídios~~ . Dispositivo incluído pela Emenda Constitucional nº 35, de
 13 de dezembro de 2001. 
- Declarado inconstitucional pela ADI nº 2820  transitado em julgado 13.12.2023.
+ Declarado inconstitucional pela ADI nº 2820 – transitado em julgado 13.12.2023.
 
-Nota: ADI/2820/ES  Entrada: 07/01/2003 Transitado em julgado em 13.12.2023.
+Nota: ADI/2820/ES – Entrada: 07/01/2003 Transitado em julgado em 13.12.2023.
 
 Relator: Min. Nunes
 Marques
@@ -2605,10 +2605,10 @@ interpretação conforme à Constituição Federal.
 § 5º Compete à Procuradoria Geral da Assembléia Legislativa a representação judicial e
 extrajudicial do Poder Legislativo nos atos praticados pelos seus
 representantes ou por sua administração interna. Dispositivo incluído pela Emenda Constitucional nº 35, de
-13 de dezembro de 2001. Dispositivo declarado constitucional por meio da ADI nº 2820  transitado
+13 de dezembro de 2001. Dispositivo declarado constitucional por meio da ADI nº 2820 – transitado
 em julgado 13.12.2023.
 
-Nota: ADI/2820/ES  Entrada:
+Nota: ADI/2820/ES – Entrada:
 07/01/ 2003 Transitado em julgado em 13.12.2023.
 
 Relator: Min. Nunes
@@ -2638,10 +2638,10 @@ os integrantes ativos de suas carreiras~~ . Dispositivo incluído pela Emenda Co
 § 6º A Procuradoria Geral
 do Estado tem por chefe o Procurador Geral, nomeado dentre os integrantes de
 sua carreira. Redação dada pela Emenda Constitucional nº 108, de 22 de
-maio de 2017. Dispositivo declarado constitucional por meio da ADI nº 2820  transitado
+maio de 2017. Dispositivo declarado constitucional por meio da ADI nº 2820 – transitado
 em julgado 13.12.2023.
 
-Nota: ADI/2820/ES  Entrada: 07/01/2003 Transitado em julgado em 13.12.2023.
+Nota: ADI/2820/ES – Entrada: 07/01/2003 Transitado em julgado em 13.12.2023.
 
 Relator: Min. Nunes
 Marques
@@ -2666,9 +2666,9 @@ interpretação conforme à Constituição Federal.
 ~~§ 7º ~~ ~~ Os membros integrantes da Procuradoria Geral do Estado e da
 Procuradoria Geral da Assembléia Legislativa serão
 julgados e processados perante o Tribunal de Justiça~~ . Dispositivo incluído pela Emenda Constitucional nº 35, de
-13 de dezembro de 2001. Declarado inconstitucional pela ADI nº 2820  transitado em julgado 13.12.2023.
+13 de dezembro de 2001. Declarado inconstitucional pela ADI nº 2820 – transitado em julgado 13.12.2023.
 
-Nota: ADI/2820/ES  Entrada: 07/01/2003 Transitado em julgado em 13.12.2023.
+Nota: ADI/2820/ES – Entrada: 07/01/2003 Transitado em julgado em 13.12.2023.
 
 Relator: Min. Nunes
 Marques
@@ -2691,7 +2691,7 @@ Constituição do Estado do Espírito Santo, introduzido pela Emenda
 Constitucional n. 35, de 14 de dezembro de 2001, conferindo-lhe interpretação
 conforme à Constituição Federal.
 
-Seção II  A
+Seção II – A
 
 Da Procuradoria Geral do Município
 
@@ -2782,10 +2782,10 @@ incluído pela Emenda Constitucional nº 77, de 17 de abril de 2012.
 da Defensoria Pública serão julgados e processados perante o Tribunal de
 Justiça~~ .
  Dispositivo incluído pela Emenda Constitucional nº 94, de
-25 de junho de 2013. Declarado inconstitucional pela ADI nº 5674  transitado em
+25 de junho de 2013. Declarado inconstitucional pela ADI nº 5674 – transitado em
 julgado em 18.11.2022.
 
-Nota: ADI 5674/ ES 
+Nota: ADI 5674/ ES –
 Entrada: 15.03.2017 Transitado em julgado em 18.11.2022.
 
 Relator: Min. Gilmar Mendes
@@ -2917,8 +2917,8 @@ novembro de 2001.
 
 ~~~~
 
-Nota: ADI 2710  7 ES - Entrada: 23.4.2003 
- Acórdão:
+Nota: ADI 2710 – 7 ES - Entrada: 23.4.2003 
+– Acórdão:
 DJ 13.6.2003. Transitado em julgado em 25.06.2003.
 
 Relatora :
@@ -2938,8 +2938,8 @@ imprimida pela Emenda Constitucional nº
 Civil será nomeado pelo Governador do Estado e escolhido entre os integrantes
 da última classe da carreira de delegado de polícia. Dispositivo revigorado por força do julgamento do mérito
 da ADI nº 2710 
- 7/ES, que declarou a inconstitucionalidade da Emenda Constitucional nº 31, de
-29 de novembro de 2001, em 02 de maio de 2003. Transitado em julgado em 25.06.2003. ADI nº 3922  conhecida e
+– 7/ES, que declarou a inconstitucionalidade da Emenda Constitucional nº 31, de
+29 de novembro de 2001, em 02 de maio de 2003. Transitado em julgado em 25.06.2003. ADI nº 3922 – conhecida e
 julgada improcedente.
 
 § 2º O exercício da função de autoridade de polícia
@@ -2949,11 +2949,11 @@ judiciária e de apuração de infrações penais compete ao delegado de carreir
 instrumental à propositura das ações penais, a Polícia Civil exerce atribuição
 essencial à função jurisdicional do Estado e à defesa da ordem jurídic~~ a. Dispositivo incluído pela Emenda Constitucional nº 95, de
 25 de setembro de 2013. Declarado
-inconstitucional pela ADI nº 5517 
+inconstitucional pela ADI nº 5517 –
 transitado em julgado em 14.12.2022.
 
 Nota: ADI 5517 ES - Entrada: 05.05.2016 
- Acórdão:
+– Acórdão:
 DJ 02.12.2022 Transitado em
 julgado em 14.12.2022.
 
@@ -2976,7 +2976,7 @@ motivo pelo qual se exige para o ingresso na carreira o bacharelado em Direito
 e assegura-se a participação da Ordem dos Advogados do Brasil em todas as fases
 do concurso público~~ .
  Dispositivo incluído pela Emenda Constitucional nº 95, de
-25 de setembro de 2013. Declarado inconstitucional pela ADI nº 5517  transitado em julgado em 14.12.2022.
+25 de setembro de 2013. Declarado inconstitucional pela ADI nº 5517 – transitado em julgado em 14.12.2022.
 
 § 5 º O cargo de Delegado de
 Polícia tem o subsídio previsto em lei própria. Dispositivo incluído pela Emenda Constitucional nº 95, de
@@ -2986,7 +2986,7 @@ Polícia tem o subsídio previsto em lei própria. Dispositivo incluído pela Em
 legítima autoridade policial, a quem é assegurada independência funcional pela
 livre convicção nos atos de polícia judiciária~~ . Dispositivo incluído pela Emenda Constitucional nº 95, de
 25 de setembro de 2013. Declarado
-inconstitucional pela ADI nº 5517 
+inconstitucional pela ADI nº 5517 –
 transitado em julgado em 14.12.2022.
 
 Art. 128-A . À Polícia Científica incumbem as funções de perícia
@@ -3027,7 +3027,7 @@ inconstitucionalidade parcial, sem redução de texto, excluindo a interpretaç�
 de realização de perícias exclusivamente ao Corpo de Bombeiros Militar .
 Transitado em julgado em 4.10.2023.
 
-Nota: ADI 2776 - Entrada: 02.12.2002  Acórdão:
+Nota: ADI 2776 - Entrada: 02.12.2002 – Acórdão:
 DJ 26.09.2023
 
 Relator: Min Nunes Marques
@@ -3055,14 +3055,14 @@ correspondentes.~~
 forças auxiliares e reservas do Exército, subordinadas ao Governador do Estado,
  ~~não podendo o soldo de seus postos e graduações ser inferior ao fixado pelo
 Exército para os postos e graduações correspondentes~~ . Redação dada pela Emenda Constitucional nº 12, de 20 de
-agosto de 1997. Trecho não podendo o soldo de seus postos e graduações
+agosto de 1997. Trecho “não podendo o soldo de seus postos e graduações
 ser inferior ao fixado pelo Exército para os postos e graduações
-correspondentes declarado inconstitucional por meio do julgamento do mérito da
+correspondentes” declarado inconstitucional por meio do julgamento do mérito da
  ADI nº 4944 ES ,
 em 9 de setembro de 2019. Transitado
 em julgado em 19.09.2019.
 
-Nota: ADI 4944 - Entrada: 23.04.2013  Acórdão:
+Nota: ADI 4944 - Entrada: 23.04.2013 – Acórdão:
 DJ 09.09.2019. Transitado em julgado em 19.09.2019.
 
 Relator: Min Luiz Fux
@@ -4356,7 +4356,7 @@ Estado. Redação dada pela Emenda Constitucional nº 39, de 16 de
 maio de 2002.
 
 ~~§ 1º ~~ ~~ O Município que verificar a existência de algum credor seu em situação irregular
-para com a Fazenda Estadual terá a entrega dos valores de que trata o caput
+para com a Fazenda Estadual terá a entrega dos valores de que trata o “caput”
 condicionada à retenção e repasse ao caixa do Estado do valor correspondente ao
 débito de seu credor regularmente inscrito em dívida ativa.~~ Parágrafo único transformado em § 1º e redação dada pela
 Emenda Constitucional nº 39, de 16 de maio de 2002 . Dispositivo
@@ -4366,7 +4366,7 @@ revogado pela Emenda Constitucional nº. 43, de 07 de julho de 2003 .
 condição de que trata o parágrafo anterior limitará a entrega tão somente no
 valor da dívida do Município com o credor ou ao valor do débito deste para com a
 Fazenda Estadual, conforme for mais benefício ao Município, devendo todo o
-restante ser entregue na forma do caput.~~ Dispositivo incluído pela Emenda Constitucional nº 39, de
+restante ser entregue na forma do “caput”.~~ Dispositivo incluído pela Emenda Constitucional nº 39, de
 16 de maio de 2002 . Dispositivo
 revogado pela Emenda Constitucional nº. 43, de 07 de julho de 2003 .
 
@@ -4398,7 +4398,7 @@ realizados junto a outras instituições financeiras oficiais. ~~
 
 ~~ ~~
 
-Nota: ADI 2600 - 3 ES - Entrada: 30.1.2002  Acórdão:
+Nota: ADI 2600 - 3 ES - Entrada: 30.1.2002 – Acórdão:
 DJ 25.10.2002. Transitado em
 julgado em 23.04.2016.
 
@@ -4418,7 +4418,7 @@ como dos órgãos ou entidades do Poder Público e das empresas por ele
 controladas serão depositadas em instituições 
 financeiras oficiais do Estado, ressalvados os casos previstos em lei.~~ Dispositivo revigorado por força de liminar em
 30/01/2002, que suspendeu efeitos da Emenda Constitucional nº 37, de 24 de
-janeiro de 2002, pela ADI nº 2600  julgada prejudicada a ação por perda superveniente do
+janeiro de 2002, pela ADI nº 2600 – julgada prejudicada a ação por perda superveniente do
 objeto. Transitado
 em julgado em 23.04.2016.
 
@@ -4650,7 +4650,7 @@ das despesas de capital, ressalvadas as autorizadas mediante créditos
 suplementares ou especiais com finalidade precisa, aprovados pelo Poder
 Legislativo, por maioria absoluta;
 
-~~IV ~~ ~~ a vinculação de receita de impostos a órgão, fundo ou
+~~IV –~~ ~~ a vinculação de receita de impostos a órgão, fundo ou
 despesa, ressalvadas a repartição do produto da arrecadação dos impostos a que
 se referem os arts. 141, III e 142, I a V e VII, a
 parcela destinada ao fomento de projetos de desenvolvimento científico e
@@ -5622,13 +5622,13 @@ impacto ambiental relativa a projetos de grande porte será realizada pelo órg�
 público competente~~ ~~e submetida à
 apreciação da comissão permanente e específica da Assembléia
 Legislativa, devendo ser custeada pelo interessado, proibida a participação de
-pessoas físicas ou jurídicas que atuaram na sua elaboração~~ . A expressão: e submetida à apreciação da comissão
+pessoas físicas ou jurídicas que atuaram na sua elaboração~~ . A expressão: “e submetida à apreciação da comissão
 permanente e específica da Assembleia Legislativa, devendo ser custeada pelo
 interessado, proibida a participação de pessoas físicas ou jurídicas que
-atuaram na sua elaboração, foi declarada inconstitucional por força do
-julgamento do mérito da ADI nº. 1505  2 /ES, em 1º de janeiro de 2004.
+atuaram na sua elaboração”, foi declarada inconstitucional por força do
+julgamento do mérito da ADI nº. 1505 – 2 /ES, em 1º de janeiro de 2004.
 
-Nota: ADI 1505 - 2-ES - Entrada: 16.9.1999  Acórdão: DJ 4.3.2005.
+Nota: ADI 1505 - 2-ES - Entrada: 16.9.1999 – Acórdão: DJ 4.3.2005.
 
 Relator : Min. Eros Grau
 
@@ -5755,7 +5755,7 @@ ozônio;
 II - a estocagem, a circulação e o comércio de alimentos ou
 insumos oriundos de áreas contaminadas;
 
-III - o lançamento de esgoto in natura nos corpos dágua;
+III - o lançamento de esgoto in natura nos corpos d‘água;
 
 IV - o uso de cromato em tratamento de água em sistema de
 resfriamento aberto e semi-fechado .
@@ -5774,7 +5774,7 @@ no ato de transcrição imobiliária.
 Art. 196. Os manguezais, a vegetação de restinga quando fixadora de
 dunas, as dunas, as encostas de morros com aclive superior a quarenta e cinco
 por cento, as cabeceiras de mananciais, o contorno das lagoas, as margens dos
-rios e cursos dágua constituem-se áreas de preservação especial, não podendo
+rios e cursos d’água constituem-se áreas de preservação especial, não podendo
 sofrer interferência que impliquem em alteração de suas características
 primitivas.
 
@@ -6399,9 +6399,9 @@ a concessão de gratuidade no transporte coletivo ~~urbano~~ ~~ e~~
 rodoviário intermunicipal, redução no valor de sua tarifa fora dos casos
 previstos neste artigo e, ainda, a inclusão ou manutenção de subsídio de
 qualquer natureza para cobrir déficit de outros serviços de transporte. Dispositivo incluído pela Emenda Constitucional nº 25, de
-09 de dezembro de 1999. A Expressão: urbano e, foi declarada inconstitucional
+09 de dezembro de 1999. A Expressão: “urbano e”, foi declarada inconstitucional
 por força do julgamento do mérito da ADI nº 2349 
-  7 / ES, em 08 de setembro de 2005. Transitado em julgado em 21.10.2005.
+ – 7 / ES, em 08 de setembro de 2005. Transitado em julgado em 21.10.2005.
 
 Nota: ADI 2 349 - 7 ES - Entrada:
 13.11.2000 - Acórdão DJ 14.10.2005 . Transitado em
@@ -6411,7 +6411,7 @@ Relator :
  Min. . Eros Grau
 
 Requerente:
- Conf. Bras. dos Trabalhadores Policiais Civis 
+ Conf. Bras. dos Trabalhadores Policiais Civis –
 COBRAPOL
 
 Decisão Final
@@ -6419,7 +6419,7 @@ Decisão Final
 Tribunal, por unanimidade, 
  julgou parcialmente procedente 
  a ação e declarou a inconstitucionalidade da 
- expressão urbano e , contida no § 002º do artigo 229 , da Constituição
+ expressão “urbano e” , contida no § 002º do artigo 229 , da Constituição
 do Estado do Espírito Santo, com a redação dada pela Emenda Constitucional nº 025/1999.
 
 § 3º É obrigatória a instituição de seguro de acidentes pessoais
@@ -7179,8 +7179,8 @@ do Ministério Público.~~
 
 ~~ ~~
 
-Nota: ADI 401 / ES  Entrada:
-12.11.1990  Acórdão: 08.09.2000.
+Nota: ADI 401 / ES – Entrada:
+12.11.1990 – Acórdão: 08.09.2000.
 
 Relator:
  Min. Mauricio
@@ -7210,12 +7210,12 @@ pelo Estado o sistema de previdência dos deputados estaduais, sendo o seu
 funcionamento regulado na forma da lei.
 
 Nota: ADI 148 / ES 
- Entrada: 24.11.1989  Acórdão: DJ 19.12.1997.
+– Entrada: 24.11.1989 – Acórdão: DJ 19.12.1997.
 
 Relator: Min. Sydney Sanches
 
 Requerente: 
- Partido Dos Trabalhadores  PT
+ Partido Dos Trabalhadores – PT
 
 Decisão Final (DJ 2.12.1997): O Tribunal, por votação unânime, não
 conheceu da ação direta, com 
@@ -7246,7 +7246,7 @@ Legislativa, podendo ser reconduzido~~ .
 abril de 1999. Dispositivo com eficácia suspensa por força do julgamento
 do mérito da ADI nº 1994-5 / ES, em 31 de maio de 2006. Transitado em julgado em 20.09.2006.
 
-Nota: ADI 1994 - 5 / ES - Entrada: 9.9.1999  Acórdão: DJ 8.9.2006. Transitado em
+Nota: ADI 1994 - 5 / ES - Entrada: 9.9.1999 – Acórdão: DJ 8.9.2006. Transitado em
 julgado em 20.09.2006.
 
 Requerente : Assoc.
@@ -7276,7 +7276,7 @@ nº 3499/2005 / ES, em 5 de dezembro de 2019.
  Transitado em julgado em 14.12.2019.
 
 Nota: ADI
-3499/ ES - Entrada: 16.05.2005  Acórdão: DJ 05.12.2019. Transitado em
+3499/ ES - Entrada: 16.05.2005 – Acórdão: DJ 05.12.2019. Transitado em
 julgado em 14.12.2019.
 
 Requerente : Governador do Estado do Espírito Santo.
@@ -7557,7 +7557,7 @@ estendido o benefício de que trata este artigo~~ . Dispositivo declarado incons
 julgamento do mérito da ADI nº 369 ES, em 16 de dezembro de 1998.
 
 Nota: ADI 369 ES - Entrada:
-24.9.1990  Acórdão: DJ
+24.9.1990 – Acórdão: DJ
 12.3.1998.
 
 Relator :
@@ -7587,7 +7587,7 @@ Constituição Estadual. Parágrafo único transformado em § 1º com redação 
 pela Emenda Constitucional nº 23, de 29 de junho de 1999.
 
 § 2º Os proventos da aposentadoria a ser concedida aos
-servidores públicos referidos no caput, em termos integrais ou proporcionais
+servidores públicos referidos no “caput”, em termos integrais ou proporcionais
 ao tempo de serviço já exercido até a data de publicação da Emenda
 Constitucional Federal nº 20, publicada em 16 de dezembro de 1998, bem como as
 pensões de seus dependentes, serão calculados de acordo com a legislação em
@@ -7682,12 +7682,12 @@ encaminhará o processo ao Ministério Público que formalizará, no prazo de
 noventa dias, a ação cabível.
 
 Art. 28. O
-Governo do Estado negociará com a Casa do Estudante Capixaba a devolução ou
+Governo do Estado negociará com a “Casa do Estudante Capixaba” a devolução ou
 ressarcimento de seu imóvel expropriado, situado na Avenida Marechal
 Mascarenhas de Moraes, Bento Ferreira, nesta Capital, na seguinte forma:
 
 I - em trinta dias a
-devolução do Ginásio de Esportes Jones dos Santos Neves;
+devolução do Ginásio de Esportes “Jones dos Santos Neves”;
 
 II - no 
 prazo de noventa dias, dotará com móveis, utensílios e equipamentos o ginásio
@@ -7729,8 +7729,8 @@ vinte dias, pelo regime jurídico dos servidores públicos civis do Poder
 Judiciário, na forma da lei.~~ Dispositivo declarado inconstitucional por meio da ADI nº 423 ES, em 10 de
 setembro de 2007. Transitado em julgado em 31.08.2007.
 
-Nota : ADI nº 423 ES  Entrada: 17.12.1990 
- Acórdão:
+Nota : ADI nº 423 ES – Entrada: 17.12.1990 
+– Acórdão:
 DJ 24.8.9.2007. Transitado em julgado em 31.08.2007.
 
 Relator: Min.
@@ -7757,7 +7757,7 @@ março de 1998. Dispositivo excluído pela Emenda Constitucional nº 14, de
 01 de dezembro de 1998.
 
 Nota: ADI 417 ES - Entrada:
-14.12.1990  Acórdão: DJ
+14.12.1990 – Acórdão: DJ
 8.5.1998.
 
 Relator :
@@ -7785,7 +7785,7 @@ março de 1998. Dispositivo excluído pela Emenda Constitucional nº 14, de
 ~~ ~~
 
 Nota: ADI 417 ES - Entrada:
-14.12.1990  Acórdão: DJ
+14.12.1990 – Acórdão: DJ
 8.5.1998.
 
 Relator :
@@ -7903,7 +7903,7 @@ II - Setiba , no Município de
 Guarapari;
 
 III - Lagoa de Guanandy e ecossistemas
-adjacentes, inclusive a Mata do Gomes, no Município de Itapemirim;
+adjacentes, inclusive a “Mata do Gomes”, no Município de Itapemirim;
 
 IV - Jacarenema , no Município de Vila
 Velha;
@@ -8163,7 +8163,7 @@ de 25 de novembro de 2019 .
 
 ~~II -~~ ~~ os proventos da aposentadoria
 proporcional serão equivalentes a setenta por cento do valor máximo que o
-servidor poderia obter de acordo com o caput, acrescido de cinco por cento
+servidor poderia obter de acordo com o “caput”, acrescido de cinco por cento
 por ano de contribuição que supere a soma a que se refere o inciso anterior,
 até o limite de cem por cento~~ ; Dispositivo incluído pela Emenda Constitucional nº 23, de
 29 de junho de 1999. Dispositivo revogado pela Emenda Constitucional nº 114,
@@ -8185,7 +8185,7 @@ de 25 de novembro de 2019 .
 Municípios, incluídas suas autarquias e fundações, que, até a data da
 publicação da Emenda Constitucional Federal nº 20, publicada em 16 de dezembro
 de 1998, tenha ingressado, regularmente, em cargo efetivo de magistério e que
-opte por aposentar-se na forma do disposto no caput, terá o tempo de serviço
+opte por aposentar-se na forma do disposto no “caput”, terá o tempo de serviço
 exercido até a publicação da Emenda Constitucional nº 23, contado com o
 acréscimo de dezessete por cento, se homem, e de vinte por cento, se mulher,
 desde que se aposente, exclusivamente, com o tempo de efetivo exercício das
@@ -8195,7 +8195,7 @@ funções de magistério~~ .
 de 25 de novembro de 2019 .
 
 ~~§ 5º~~ ~~ O servidor de que trata este artigo,
-que, após completar as exigências para aposentadoria estabelecidas no caput,
+que, após completar as exigências para aposentadoria estabelecidas no “caput”,
 permanecer em atividade, fará jus à isenção da contribuição previdenciária até
 completar as exigências para aposentadoria contidas no art. 39, § 1º, III, a,
 da Constituição Estadual~~ . Dispositivo incluído pela Emenda Constitucional nº 23, de
