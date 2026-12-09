@@ -595,6 +595,16 @@ pub fn extrair(n: &Norma) -> (Vec<Remissao>, Vec<Citacao>, Vec<DataImpossivel>) 
         let em_revogacao = contexto_revogacao(n, i, s);
 
         if tem_art {
+            // A redação citada no meio da linha remete aos dispositivos da norma
+            // alterada, não ao artigo da emenda que a transcreve.
+            let mascarado;
+            let s = match n.citacoes_inline.get(&i) {
+                Some(&(a, b)) => {
+                    mascarado = format!("{}{}{}", &s[..a], " ".repeat(b - a), &s[b..]);
+                    mascarado.as_str()
+                }
+                None => s.as_str(),
+            };
             for (c, posposta) in RE_ABS
                 .captures_iter(s)
                 .map(|c| (c, false))
@@ -1121,5 +1131,13 @@ mod tests {
             r.iter().any(|x| x.alvo == "art:7" && !x.em_revogacao),
             "{r:?}"
         );
+    }
+
+    #[test]
+    fn redacao_citada_no_meio_da_linha_nao_remete_ao_artigo_da_emenda() {
+        let texto = "Art. 1º O art. 164 da Constituição passa a vigorar acrescido dos §§ 15 e 16, com as seguintes redações: “Art. 164 (...) § 15 As emendas observarão o § 16 deste artigo e a alínea “a” do inciso II do § 9º deste artigo. § 16 Vide o art. 2º desta Lei.” Conforme o § 3º deste artigo.\n";
+        let (r, _, _) = extrair(&parse(texto));
+        let alvos: Vec<_> = r.iter().map(|x| x.alvo.as_str()).collect();
+        assert_eq!(alvos, ["art:164", "art:1/par:3"], "{r:?}");
     }
 }
