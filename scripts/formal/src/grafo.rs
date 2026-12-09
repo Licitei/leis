@@ -1701,6 +1701,21 @@ fn cabe(v: &VersaoDispositivo, z: i64) -> bool {
     ini_ok && fim_ok
 }
 
+fn revogacao_explicita_anterior(v: &VersaoDispositivo, z: i64) -> bool {
+    // Versões revogadas fora de `InstrucaoAlteracao` só nascem de nota
+    // operacional de revogação na linha do próprio dispositivo.
+    let nota = v.fonte != FonteEvidencia::InstrucaoAlteracao;
+    let ato_resolvido = v.ato_origem.tipo_ato == "revogacao";
+    let data_da_nota = v.vigencia_inicio.origem == "literal-anotacao";
+    let ini = &v.vigencia_inicio;
+    v.estado == EstadoDispositivo::Revogado
+        && nota
+        && (ato_resolvido || data_da_nota)
+        && ini.precisao == PrecisaoData::Exata
+        && !ini.origem.contains("fallback")
+        && ini.dia.is_some_and(|d| d < z)
+}
+
 fn prioridade_consulta(v: &VersaoDispositivo) -> (u8, u8, i64) {
     let conf = match v.confianca {
         Confianca::Alta => 0,
@@ -1728,6 +1743,31 @@ impl Grafo {
             .iter()
             .filter(|v| v.norma_id == norma && v.caminho == caminho)
             .collect()
+    }
+
+    /// Versão revogada do dispositivo que vale em `z` e que vem de nota
+    /// explícita no texto do acervo ("(Revogado pela Lei nº X, de ...)"),
+    /// com data exata do ato revogador (resolvida pelo índice de atos e por
+    /// `vigencia`, ou lida na própria nota) estritamente anterior a `z`.
+    /// Fallbacks, datas estimadas ou só com ano não contam.
+    pub fn revogacao_por_nota(
+        &self,
+        norma: &str,
+        caminho: &str,
+        z: i64,
+    ) -> Option<&VersaoDispositivo> {
+        let mut ativas: Vec<_> = self
+            .versoes_do(norma, caminho)
+            .into_iter()
+            .filter(|v| cabe(v, z))
+            .collect();
+        ativas.sort_by_key(|v| prioridade_consulta(v));
+        if ativas.first()?.estado != EstadoDispositivo::Revogado {
+            return None;
+        }
+        ativas
+            .into_iter()
+            .find(|v| revogacao_explicita_anterior(v, z))
     }
 
     pub fn consultar(&self, norma: &str, caminho: &str, z: i64) -> ConsultaTexto {
@@ -2006,6 +2046,95 @@ mod tests {
         let (vigentes, _) = g.snapshot("n", nucleo::dias(2025, 12, 1));
         assert!(vigentes.contains_key("art:1"));
     }
+    fn versao(
+        estado: EstadoDispositivo,
+        inicio: DataJuridica,
+        fim: Option<DataJuridica>,
+        fonte: FonteEvidencia,
+        tipo_ato: &str,
+    ) -> VersaoDispositivo {
+        VersaoDispositivo {
+            versao_id: "v".into(),
+            norma_id: "n".into(),
+            dispositivo_id: "n#art:5".into(),
+            caminho: "art:5".into(),
+            estado,
+            redacao: None,
+            redacao_hash: None,
+            vigencia_inicio: inicio,
+            vigencia_fim: fim,
+            efeitos_inicio: None,
+            ato_origem: RefAto {
+                norma_id: "r".into(),
+                rotulo: "Lei nº 2, de 2000".into(),
+                dispositivo: None,
+                tipo_ato: tipo_ato.into(),
+            },
+            ato_termino: None,
+            renumerado_de: None,
+            fonte,
+            edicao_origem: "teste".into(),
+            confianca: Confianca::Media,
+            linha_fonte: 1,
+        }
+    }
+
+    fn grafo_revogado(revogacao: VersaoDispositivo) -> Grafo {
+        let d0 = nucleo::dias(1990, 1, 1);
+        let fim = revogacao.vigencia_inicio.clone();
+        Grafo {
+            versoes: vec![
+                versao(
+                    EstadoDispositivo::Vigente,
+                    DataJuridica::exata(d0, "dou-publicacao", None, None),
+                    Some(fim),
+                    FonteEvidencia::AnotacaoPlanalto,
+                    "original",
+                ),
+                revogacao,
+            ],
+            divergencias: Vec::new(),
+            fontes: Vec::new(),
+        }
+    }
+
+    #[test]
+    fn revogacao_por_nota_exige_nota_data_exata_e_anterioridade() {
+        let d = nucleo::dias(2000, 3, 1);
+        let rev = |inicio: DataJuridica, fonte: FonteEvidencia, tipo: &str| {
+            versao(EstadoDispositivo::Revogado, inicio, None, fonte, tipo)
+        };
+        let exata = DataJuridica::exata(d, "dou-publicacao", None, None);
+        let g = grafo_revogado(rev(
+            exata.clone(),
+            FonteEvidencia::AnotacaoPlanalto,
+            "revogacao",
+        ));
+        assert!(g.revogacao_por_nota("n", "art:5", d + 1).is_some());
+        assert!(
+            g.revogacao_por_nota("n", "art:5", d).is_none(),
+            "revogação no mesmo dia da redação remetente não é anterior"
+        );
+        let literal = DataJuridica::exata(d, "literal-anotacao", None, None);
+        let g = grafo_revogado(rev(literal, FonteEvidencia::AnotacaoCamara, "alteracao"));
+        assert!(g.revogacao_por_nota("n", "art:5", d + 1).is_some());
+        let g = grafo_revogado(rev(
+            DataJuridica::exata(d, "data-sancao-fallback", None, None),
+            FonteEvidencia::AnotacaoPlanalto,
+            "revogacao",
+        ));
+        assert!(g.revogacao_por_nota("n", "art:5", d + 1).is_none());
+        let mut ano = exata.clone();
+        ano.precisao = PrecisaoData::Ano;
+        let g = grafo_revogado(rev(ano, FonteEvidencia::AnotacaoPlanalto, "revogacao"));
+        assert!(g.revogacao_por_nota("n", "art:5", d + 1).is_none());
+        let g = grafo_revogado(rev(exata, FonteEvidencia::InstrucaoAlteracao, "revogacao"));
+        assert!(
+            g.revogacao_por_nota("n", "art:5", d + 1).is_none(),
+            "sem nota no texto do alvo não há alta"
+        );
+    }
+
     fn mp(numero: &str, ano: u32) -> crate::anotacoes::AtoCitado {
         crate::anotacoes::AtoCitado {
             tipo: "medida-provisoria".into(),
