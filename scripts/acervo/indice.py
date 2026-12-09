@@ -10,13 +10,16 @@ Origem de cada campo, sem adivinhação:
   data) quando existir; senão do nome do arquivo, só quando ele segue
   `br-<esfera>-<tipo>-<AAAA-MM-DD>-<numero>` e o número é `N`, `N-N` ou
   `N-letra` (ex.: 51904-a). O resto fica null.
-- titulo: primeira linha com letra ou dígito do texto, fora do frontmatter, da
-  nota de edição e de comentários HTML, sem marcação Markdown/HTML.
+- titulo: do frontmatter; senão a primeira linha com letra do texto, fora do
+  frontmatter, da nota de edição e de comentários HTML, sem marcação
+  Markdown/HTML, pulando código de catálogo terminado em "@@@". Arquivo de
+  uma linha só leva o texto inteiro.
 - urn: do frontmatter; senão derivada (urn_origem "derivada") só para federal,
   com tipo mapeado em LEXML e número `N` (ou `N-N` em medida provisória, a
   forma das URNs já gravadas no acervo).
-- fonte_url: frontmatter (fonte_url ou fonte) ou o URL após "Fonte:" na nota
-  de edição.
+- fonte_url: frontmatter (fonte_url ou fonte) ou o URL após "Fonte:" (ou
+  "Fonte do ato:", "Fonte portal X:", "Fonte impressão:"; não "Fonte do
+  anexo:") na nota de edição.
 - situacao: frontmatter.
 Valores "desconhecido", "desconhecida" e "nao-informada" contam como null.
 
@@ -35,6 +38,7 @@ import json
 import os
 import re
 import sys
+import zlib
 from pathlib import Path
 
 from cobertura import ESFERAS, UF_IBGE
@@ -45,9 +49,9 @@ CAMPOS = ("id", "caminho", "esfera", "uf", "ibge", "tipo", "numero", "data", "ti
           "urn", "urn_origem", "fonte_url", "situacao", "sha256", "bytes")
 NULOS = {"", "desconhecido", "desconhecida", "nao-informada"}
 
-# Tipo do nome do arquivo -> nome LexML em urn:lex:br:federal:<tipo>:... ; só
-# os tipos cuja autoridade é "federal" nas URNs já gravadas no acervo ou no
-# exemplo canônico do LexML (lei, decreto).
+# Tipo -> nome LexML em urn:lex:br:federal:<tipo>:... ; só tipos de autoridade
+# "federal". Sem URN gravada no acervo que sirva de exemplo: lei, decreto e
+# lei-delegada (nomes do padrão LexML).
 LEXML = {
     "lei": "lei",
     "lei-complementar": "lei.complementar",
@@ -68,10 +72,10 @@ NOME = re.compile(
 )
 DATA = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 NOTA = re.compile(r"<!-- nota-edicao:inicio -->.*?<!-- nota-edicao:fim -->", re.S)
-FONTE = re.compile(r"Fonte\s*:\s*[`<]?(https?://[^\s`<>]+)")
+FONTE = re.compile(r"Fonte(?: do ato| portal [^:\n]{1,40}| impressão)?\s*:\s*[`<]?(https?://[^\s`<>)\]]+)")
 COMENTARIO = re.compile(r"<!--.*?-->", re.S)
 LINK = re.compile(r"!?\[([^\]]*)\]\([^)]*\)")
-TAG = re.compile(r"<[^>]+>")
+TAG = re.compile(r"(?<!\\)<[^<>]+>")  # \<\<Nome>> é texto, não tag
 
 
 def valor(v: str | None) -> str | None:
@@ -107,7 +111,7 @@ def titulo(corpo: str) -> str | None:
         t = html.unescape(TAG.sub(" ", LINK.sub(r"\1", linha)))
         t = re.sub(r"^\s*(?:#+|>|[-*+]\s|\d+\.\s)+", "", t)
         t = " ".join(re.sub(r"[*_`~\\]", "", t).split())
-        if re.search(r"\w", t):
+        if re.search(r"[^\W\d_]", t) and not t.endswith("@@@"):
             return t
     return None
 
@@ -149,7 +153,7 @@ def registro(raiz: Path, caminho: Path) -> dict:
         "tipo": tipo,
         "numero": numero,
         "data": data,
-        "titulo": titulo(corpo),
+        "titulo": valor(fm.get("titulo")) or titulo(corpo),
         "urn": urn,
         "urn_origem": urn_origem,
         "fonte_url": fonte,
@@ -198,10 +202,18 @@ def imprimir_cobertura(regs: list[dict]) -> None:
 
 
 def main(argv: list[str]) -> int:
+    if argv not in ([], ["--conferir"]):
+        print(__doc__.split("Uso:")[1], file=sys.stderr)
+        return 2
     regs = gerar(RAIZ)
     conteudo = jsonl(regs)
-    if "--conferir" in argv:
-        if not SAIDA.exists() or gzip.decompress(SAIDA.read_bytes()) != conteudo:
+    if argv:
+        try:
+            bruto = SAIDA.read_bytes()
+            em_dia = bruto[3:8] == bytes(5) and gzip.decompress(bruto) == conteudo  # sem FNAME, mtime 0
+        except (OSError, EOFError, zlib.error):
+            em_dia = False
+        if not em_dia:
             print(f"indice: {SAIDA.relative_to(RAIZ)} desatualizado; rode scripts/acervo/indice.py",
                   file=sys.stderr)
             return 1
