@@ -38,6 +38,7 @@ def checar_fontes_em_modulos() -> int:
         "ReformaTributaria.lean",
         "Lindb.lean",
         "CenariosReforma.lean",
+        "Esferas.lean",
     ):
         texto = (LEAN_DIR / nome).read_text(encoding="utf-8")
         for m in padrao_direto.finditer(texto):
@@ -305,6 +306,42 @@ def checar_cenarios_reforma() -> int:
     return n
 
 
+def checar_esferas() -> int:
+    texto = (LEAN_DIR / "Esferas.lean").read_text(encoding="utf-8")
+    fontes = {
+        m.group(1): (m.group(2), int(m.group(3)), int(m.group(4)))
+        for m in re.finditer(
+            r'def (fonte\w+) : Fonte :=\s*⟨"(federal/[^"]+)",\s*"[^"]+",\s*(\d+),\s*(\d+)⟩',
+            texto,
+        )
+    }
+    esperados: dict[str, tuple[str, ...]] = {
+        "fonteCFArt18Caput": ("Art. 18.", "União, os Estados, o Distrito Federal e os Municípios"),
+        "fonteCFArt22Caput": ("Art. 22.", "Compete privativamente à União legislar"),
+        "fonteCFArt22PU": ("Parágrafo único", "Lei complementar poderá autorizar os Estados"),
+        "fonteCFArt23Caput": ("Art. 23.", "competência comum da União, dos Estados, do Distrito Federal e dos Municípios"),
+        "fonteCFArt24Caput": ("Art. 24.", "legislar concorrentemente"),
+        "fonteCFArt24Par1": ("§ 1º", "competência da União limitar-se-á a estabelecer normas gerais"),
+        "fonteCFArt24Par2": ("§ 2º", "não exclui a competência suplementar dos Estados"),
+        "fonteCFArt24Par3": ("§ 3º", "Inexistindo lei federal sobre normas gerais, os Estados exercerão a competência legislativa plena"),
+        "fonteCFArt24Par4": ("§ 4º", "superveniência de lei federal sobre normas gerais suspende a eficácia da lei estadual, no que lhe for contrário"),
+        "fonteCFArt25Caput": ("Art. 25.", "Os Estados organizam-se e regem-se"),
+        "fonteCFArt25Par1": ("§ 1º", "São reservadas aos Estados as competências que não lhes sejam vedadas"),
+        "fonteCFArt30Caput": ("Art. 30.", "Compete aos Municípios"),
+        "fonteCFArt30I": ("I -", "legislar sobre assuntos de interesse local"),
+        "fonteCFArt30II": ("II -", "suplementar a legislação federal e a estadual no que couber"),
+    }
+    for nome, trechos in esperados.items():
+        if nome not in fontes:
+            raise SystemExit(f"Esferas.lean: fonte ausente {nome}")
+        rel, ini, fim = fontes[nome]
+        span = trecho_span(rel, ini, fim)
+        for trecho in trechos:
+            if trecho not in span:
+                raise SystemExit(f"Esferas.lean: {nome} espera '{trecho}' em {rel}:{ini}-{fim}")
+    return len(esperados)
+
+
 def main() -> None:
     fontes = checar_fontes_em_modulos()
     valores = checar_valores_art182()
@@ -312,10 +349,11 @@ def main() -> None:
     reforma = checar_reforma_tributaria()
     lindb = checar_lindb()
     cenarios = checar_cenarios_reforma()
+    esferas = checar_esferas()
     print(
         f"ponte texto -> Lean ok: {fontes} fontes, {valores} valores art. 182, {ancoras} âncoras LC 123/LC 238, "
-        f"{reforma} âncoras da reforma tributária, {lindb} âncoras LINDB/LC 95 e "
-        f"{cenarios} âncoras de cenários da reforma conferidos contra o acervo"
+        f"{reforma} âncoras da reforma tributária, {lindb} âncoras LINDB/LC 95, "
+        f"{cenarios} âncoras de cenários da reforma e {esferas} âncoras CF/88 esferas conferidos contra o acervo"
     )
 
 
