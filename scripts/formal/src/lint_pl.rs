@@ -62,9 +62,15 @@ fn lacuna_numeracao(
     vigentes: &BTreeMap<String, VersaoDispositivo>,
     novos: &HashSet<String>,
 ) -> Option<String> {
-    let (pai, ult) = cam.rsplit_once('/')?;
+    let (pai, ult) = match cam.rsplit_once('/') {
+        Some((p, u)) => (Some(p), u),
+        None => (None, cam),
+    };
     let (nivel, rotulo) = ult.split_once(':')?;
-    let no_pai = |x: &str| format!("{pai}/{nivel}:{x}");
+    let no_pai = |x: &str| match pai {
+        Some(p) => format!("{p}/{nivel}:{x}"),
+        None => format!("{nivel}:{x}"),
+    };
     if nivel == "art" {
         if let Some((_, suf)) = sufixo_art(rotulo) {
             let b = suf.as_bytes();
@@ -72,26 +78,28 @@ fn lacuna_numeracao(
                 let anterior = format!("{}-{}", rotulo.split('-').next()?, (b[0] - 1) as char);
                 if !vigentes.contains_key(&no_pai(&anterior)) && !novos.contains(&no_pai(&anterior))
                 {
-                    return Some(format!("cria {cam}, mas não existe {nivel}:{anterior} vigente nem revogado na sequência"));
+                    return Some(format!(
+                        "cria {cam}, mas {nivel}:{anterior} não existe na sequência vigente"
+                    ));
                 }
             }
         }
         return None;
     }
-    let (atual, anterior) = if nivel == "ali" {
-        let c = rotulo.chars().next()?;
-        if c == 'a' {
+    let anterior = if nivel == "ali" {
+        let mut letras = rotulo.chars();
+        let c = letras.next()?;
+        if letras.next().is_some() || !c.is_ascii_lowercase() || c == 'a' {
             return None;
-        };
-        (c as u32, ((c as u32) - 1).to_string())
+        }
+        char::from_u32(c as u32 - 1)?.to_string()
     } else {
         let n: u32 = rotulo.parse().ok()?;
         if n <= 1 {
             return None;
-        };
-        (n, (n - 1).to_string())
+        }
+        (n - 1).to_string()
     };
-    let _ = atual;
     if !vigentes.contains_key(&no_pai(&anterior)) && !novos.contains(&no_pai(&anterior)) {
         return Some(format!(
             "cria {cam}, mas {nivel}:{anterior} não existe na sequência vigente"
@@ -765,6 +773,32 @@ mod tests {
             confianca: Confianca::Alta,
             linha_fonte: 1,
         }
+    }
+
+    fn mapa(caminhos: &[&str]) -> BTreeMap<String, VersaoDispositivo> {
+        caminhos
+            .iter()
+            .map(|c| (c.to_string(), versao(c, "Texto.")))
+            .collect()
+    }
+
+    #[test]
+    fn lacuna_de_alinea_compara_a_letra_anterior() {
+        let vigentes = mapa(&["art:5/inc:1/ali:a"]);
+        assert_eq!(
+            lacuna_numeracao("art:5/inc:1/ali:b", &vigentes, &HashSet::new()),
+            None
+        );
+        let r = lacuna_numeracao("art:5/inc:1/ali:d", &vigentes, &HashSet::new());
+        assert!(r.unwrap().contains("ali:c"));
+    }
+
+    #[test]
+    fn lacuna_de_sufixo_de_artigo_na_raiz() {
+        let vigentes = mapa(&["art:76", "art:76-A"]);
+        assert_eq!(lacuna_numeracao("art:76-B", &vigentes, &HashSet::new()), None);
+        let r = lacuna_numeracao("art:76-C", &vigentes, &HashSet::new());
+        assert!(r.unwrap().contains("art:76-B"));
     }
 
     fn grafo_fixture() -> Grafo {

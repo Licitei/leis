@@ -475,15 +475,19 @@ fn data_ano_ou_desconhecida(ano: Option<u32>, origem: &str, bruto: &str) -> Data
     }
 }
 
-fn data_caducidade_mp(ato: &crate::anotacoes::AtoCitado) -> Option<i64> {
-    if ato.tipo == "medida-provisoria"
-        && ato.ano == Some(2023)
-        && matches!(ato.numero.as_str(), "1166" | "1167")
-    {
-        Some(nucleo::dias(2024, 6, 1))
-    } else {
-        None
+const CADUCIDADES_MP: &[(&str, u32, (i64, i64, i64), &str)] = &[
+    ("1166", 2023, (2023, 7, 21), "ADC nº 50/2023: vigência encerrada em 20/7/2023"),
+    ("1167", 2023, (2023, 7, 29), "ADC nº 51/2023: vigência encerrada em 28/7/2023"),
+];
+
+fn caducidade_mp(ato: &crate::anotacoes::AtoCitado) -> Option<(i64, &'static str)> {
+    if ato.tipo != "medida-provisoria" {
+        return None;
     }
+    CADUCIDADES_MP
+        .iter()
+        .find(|(n, a, _, _)| ato.numero == *n && ato.ano == Some(*a))
+        .map(|(_, _, (y, m, d), fonte)| (nucleo::dias(*y, *m, *d), *fonte))
 }
 
 fn coletar_eventos(
@@ -717,7 +721,7 @@ fn coletar_eventos(
                         }
                     }
                     if nota.mp_vigencia_encerrada {
-                        if let Some(z) = data_caducidade_mp(&ato_c) {
+                        if let Some((z, fonte_cad)) = caducidade_mp(&ato_c) {
                             let mut ato_cad = ato_ref.clone();
                             ato_cad.tipo_ato = "caducidade-mp".into();
                             por_cam.entry(cam.clone()).or_default().push(Evento {
@@ -727,7 +731,7 @@ fn coletar_eventos(
                                 inicio: DataJuridica::exata(
                                     z,
                                     "caducidade-mp-adc",
-                                    Some("1/6/2024".into()),
+                                    Some(fonte_cad.into()),
                                     Some(ato_c.bruto.clone()),
                                 ),
                                 efeitos: None,

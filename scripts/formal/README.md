@@ -226,9 +226,10 @@ títulos e as regras de clareza e ordem lógica dependentes de interpretação.
   preferência pelo rodapé editorial. A data de sanção serve de estimativa
   quando falta comprovação e continua identificada como tal. A cláusula
   de vigência computável mais ao fim prevalece. Efeitos podem ter data
-  distinta. Na vacatio em dias, exclui-se o dia da publicação, inclui-se o
-  do vencimento e a vigência começa no dia seguinte (LC 95/1998, art. 8º,
-  § 1º). Em meses, o prazo termina no dia de igual número do mês final
+  distinta. Na vacatio em dias, incluem-se a data da publicação e o
+  último dia do prazo, e a vigência começa no dia subsequente à consumação
+  integral (LC 95/1998, art. 8º, § 1º): publicação em P e prazo de N dias
+  dão vigência em P + N. Em meses, o prazo termina no dia de igual número do mês final
   ou no primeiro dia do mês seguinte se aquele dia não existir
   (Lei 810/1949, arts. 2º e 3º). A entrada em vigor no dia após o
   vencimento aplica a LC 95 por analogia.

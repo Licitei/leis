@@ -214,7 +214,7 @@ pub fn data_publicacao(texto: &str, meta: &HashMap<String, String>) -> DataJurid
             continue;
         }
         if let Some(pos) = lower.find("dou") {
-            if let Some((dia, lit)) = data_numerica(&ln[pos..]) {
+            if let Some((dia, lit)) = data_numerica(&lower[pos..]) {
                 return DataJuridica::exata(dia, "dou-publicacao", Some(lit), None);
             }
         }
@@ -244,13 +244,8 @@ fn calculada(
     literal: Option<String>,
     fundamento: Option<String>,
 ) -> DataJuridica {
-    let mut out = DataJuridica::exata(dia, &publi.origem.clone(), literal, fundamento);
+    let mut out = DataJuridica::exata(dia, &publi.origem, literal, fundamento);
     out.precisao = publi.precisao.clone();
-    if publi.precisao != PrecisaoData::Exata {
-        out.origem = publi.origem.clone();
-    } else {
-        out.origem = publi.origem.clone();
-    }
     out
 }
 
@@ -301,7 +296,7 @@ fn calcular_inicio(
         || c.contains("na data de publicação")
     {
         return (
-            DataJuridica::exata(pub_dia, "literal", literal, fundamento),
+            calculada(publi, pub_dia, literal, fundamento),
             calcular_efeitos(publi, clausula, None),
         );
     }
@@ -525,7 +520,7 @@ pub fn datas_na_nota(
     let mut publi = None;
     let mut efeitos = None;
     if let Some(pos) = lower.find("dou") {
-        if let Some((dia, lit)) = data_numerica(&limpo[pos..]) {
+        if let Some((dia, lit)) = data_numerica(&lower[pos..]) {
             publi = Some(DataJuridica::exata(
                 dia,
                 "dou-informado-na-consolidacao",
@@ -539,7 +534,7 @@ pub fn datas_na_nota(
         .or_else(|| lower.find("em vigor"))
         .unwrap_or(0);
     if (lower.contains("produz") && lower.contains("efeitos")) || lower.contains("em vigor") {
-        let trecho = &limpo[gatilho..];
+        let trecho = &lower[gatilho..];
         let base = DataJuridica {
             dia: publi.as_ref().and_then(|p| p.dia).or(publicacao_padrao),
             data: None,
@@ -554,23 +549,7 @@ pub fn datas_na_nota(
             expressao_literal: None,
             fundamento: None,
         };
-        if let Some(mut e) = calcular_efeitos(&base, trecho, None) {
-            if e.origem == "condicao-nao-computavel" {
-                e.origem = "condicao-nao-computavel".into();
-            }
-            efeitos = Some(e);
-        } else if lower.contains("em vigor") {
-            let mut regra = RegraVigencia {
-                publicacao: base,
-                inicio: DataJuridica::desconhecida("desconhecido"),
-                efeitos: None,
-                clausula: Some(trecho.into()),
-            };
-            let (x, e) = calcular_inicio(&regra.publicacao, trecho, None);
-            regra.inicio = x;
-            regra.efeitos = e;
-            let _ = regra;
-        }
+        efeitos = calcular_efeitos(&base, trecho, None);
     }
     (publi, efeitos)
 }

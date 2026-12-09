@@ -37,11 +37,7 @@ jobs:
         run: lake build
       - name: Exportar o piloto e comparar as quebras com a varredura Rust
         run: |
-          golden=()
-          if [[ -f scripts/formal/verificados.jsonl ]]; then
-            golden=(--golden scripts/formal/verificados.jsonl)
-          fi
-          python3 scripts/formal/piloto_lean.py "$RUNNER_TEMP/formal-target/debug/formal" "$RUNNER_TEMP/certificados-lean" "${golden[@]}"
+          python3 scripts/formal/piloto_lean.py "$RUNNER_TEMP/formal-target/debug/formal" "$RUNNER_TEMP/certificados-lean" --golden scripts/formal/avaliacao/verificados.jsonl
       - name: Verificar as provas do piloto e auditar os axiomas
         working-directory: ${{ runner.temp }}/certificados-lean
         run: lake build
