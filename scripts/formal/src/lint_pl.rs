@@ -992,6 +992,10 @@ fn copiar_base_lean(saida: &Path, raiz: &str) -> io::Result<()> {
             include_str!("../lean/Formal/Constituicao.lean"),
         ),
         (
+            "Formal/Licitacoes.lean",
+            include_str!("../lean/Formal/Licitacoes.lean"),
+        ),
+        (
             "Formal/PatchPL.lean",
             include_str!("../lean/Formal/PatchPL.lean"),
         ),

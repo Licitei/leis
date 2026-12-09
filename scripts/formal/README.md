@@ -261,6 +261,246 @@ permitidos pela auditoria (`propext`, `Quot.sound` e `Classical.choice`)
 também integram a base confiável. Nenhum certificado usa
 `native_decide`.
 
+### Auditoria de substância do piloto Lean
+
+Para medir o piloto Lean contra a crítica de que formalizações jurídicas
+costumam esconder checagens rasas sob contagem inflada de teoremas, cada
+módulo e teorema foi classificado em três categorias:
+
+- **(a) semântica real**: a regra jurídica vira tipo/predicado/função com
+  conteúdo e o teorema afirma propriedade não trivial que poderia ser falsa;
+- **(b) checagem estrutural**: existência/ausência em lista ou árvore,
+  índice válido, busca de subcadeia ou invariante de representação;
+- **(c) tautologia/decorativo**: corolário imediato (`+ 1`, `rfl`), eco de
+  constantes recém-declaradas ou tabela-verdade booleana.
+
+#### Resumo por módulo
+
+| Módulo | Teoremas declarados | `thmInfo` auditados | (a) Semântica real | (b) Estrutural | (c) Tautologia/decorativo | Origem do achado / observação |
+|---|---:|---:|---:|---:|---:|---|
+| `Formal/Auditoria.lean` | 0 | 0 | 0 | 0 | 0 | Metaprograma `#auditar_axiomas`. Antes desta auditoria imprimia o total de `thmInfo` (incluindo `sizeOf_spec`, `mk.inj`, `_proof_*`), inflando `Constituicao` de 27 para 68 e `PatchPL` de 3 para 30; agora reporta declarados e total auditado separadamente. |
+| `Formal/Basico.lean` | 0 | — | 0 | 0 | 0 | Apenas tipos e instâncias `Decidable` de estrutura de árvore/remissão; `Remissao.trecho : String` é metadado morto não lido por nenhum predicado. |
+| `Formal.lean` (`Formal.Exemplo`) | 8 | 8 | 0 | 8 | 0 | Fixture manual de 8 testes unitários sobre `Formal/Basico.lean`. |
+| `Formal.Normas.*` (gerado por `src/lean.rs`, 11 normas) | 1.287 | 2.574 | 0 | 1.287 | 0 | **100% descoberto pelo Rust** (`remissao_interna`); o Lean só reconfere busca em tabela exportada. |
+| `Formal/PatchPL.lean` (`ExemplosInternos`) | 3 | 30 | 0 | 3 | 0 | 3 fixtures sintéticos do motor de patch sobre IDs inteiros. |
+| `Formal.Projetos.PL_*` (gerado por `src/lint_pl.rs`, 6 PLs) | 18 | 36 | 0 | 18 | 0 | **100% descoberto pelo Rust** (`lint_pl.rs`); `tecnicaLc95SemErroPL` é busca de 6 subcadeias em linhas pré-filtradas pelo Rust. |
+| `Formal/Constituicao.lean` (piloto anterior) | 27 | 68 | 13 | 0 | 14 | Semântica aritmética/calendário real em 13 teoremas, mas 14 são tautologias/decorativos e **nenhum** descobre ou refuta contradição normativa no acervo. |
+| `Formal/Licitacoes.lean` (novo neste PR) | 18 | 209 | 18 | 0 | 0 | **Achados derivados e refutados pelo kernel Lean** (`decide +kernel` / `omega`) sobre a Lei nº 14.133/2021, sem Rust nem LLM; apenas `[propext, Quot.sound]`. |
+
+#### Classificação teorema a teorema (piloto anterior)
+
+- **`Formal.lean` (`Formal.Exemplo`, 8 teoremas)**: `resolve`, `revogada`,
+  `vetada`, `ausente`, `deslocada`, `adct`, `designacoes`, `duplicata` —
+  todos **(b)**.
+- **`Formal.Normas.*` (1.287 teoremas gerados)**: todos os `remissao_l*` —
+  todos **(b)**.
+- **`Formal/PatchPL.lean` (`ExemplosInternos`, 3 teoremas)**:
+  `renumeracao_aplicada_corretamente`,
+  `renumeracao_sem_origem_viola_precondicoes`,
+  `reuso_apos_revogacao_vedado` — todos **(b)**.
+- **`Formal.Projetos.PL_*` (18 teoremas gerados em 6 PLs)**:
+  `cobertura_achados_remissao` (6×), `violacao_precondicoes` (2×),
+  `violacao_designacao_unica` (1×), `violacao_integridade_referencial` (2×),
+  `violacao_tecnica_lc95` (1×), `aplicacao_violada` (5×),
+  `aplicacao_correta` (1×) — todos **(b)**.
+- **`Formal/Constituicao.lean` (27 teoremas declarados)**:
+
+| Teorema | Cat. | Justificativa honesta |
+|---|---:|---|
+| `tresQuintos_implica_maioriaAbsoluta_art60par2_art69` | (a) | Implicação universal (`omega`) entre frações constitucionais (`3/5 → >1/2`). |
+| `pec_aprovada_tambem_tem_maioriaAbsoluta_art60par2_art69` | (a) | Aplicação universal nos 4 turnos (corolário direto do anterior, limítrofe). |
+| `doisTercos_implica_maioriaAbsoluta_art51i_art69` | (a) | Implicação universal (`omega`, `2/3 → >1/2`). |
+| `maioria_simples_metade_presentes_nao_vale_art47` | (a) | Captura desigualdade estrita (`2 * presentes > membros`) sobre o art. 47. |
+| `abstencao_nao_vira_voto_contrario_art47` | (a) | Testemunha concreta distinguindo abstenção de voto contrário no art. 47. |
+| `mp1166_2023_vigencia_encerrada_ato_declarativo_mesa_50_art62` | (a) | Contagem de calendário conferida contra o Ato Declaratório nº 50/2023; o recesso vazio `(fun _ => false)` vem de escolha externa. |
+| `mp1166_2023_caducidade_exclusiva_art62par3` | (c) | Apenas `+ 1` sobre o teorema anterior (`20/7 + 1 = 21/7`). |
+| `mp1167_2023_vigencia_encerrada_ato_declarativo_mesa_51_art62` | (a) | Contagem conferida contra o Ato Declaratório nº 51/2023. |
+| `mp1167_2023_caducidade_exclusiva_art62par3` | (c) | Apenas `+ 1` sobre o teorema anterior (`28/7 + 1 = 29/7`). |
+| `mp1166_2023_recesso_julho_suspenderia_prazo_art62par4` | (a) | Computa suspensão dia a dia sobre o recesso do art. 57. |
+| `mp1167_2023_recesso_julho_suspenderia_prazo_art62par4` | (a) | Idem para MP 1.167/2023. |
+| `recesso_julho_2023_suspende_14_dias_mp1166_art57_art62par4` | (c) | Subtração redundante de constantes já provadas dois teoremas acima. |
+| `mp_nao_prorrogada_caduce_no_60o_dia_art62par3` | (a) | Contagem inclusiva de 60 dias numa data concreta. |
+| `mp_prorrogada_dura_o_dobro_da_nao_prorrogada_art62par7` | (c) | Calcula `(p + 119) - (p + 59) = 60` numa data fixa sem recesso; nem vale universalmente com recesso. |
+| `trancamento_mp1166_46o_dia_art62par6` | (a) | Fronteira exata de 45 dias; porém `trancamentoPautaMPArt62Par6` omite a suspensão por recesso. |
+| `mp_apreciada_nao_tranca_pauta_art62par6` | (c) | Prova `¬ (true = false ∧ ...)` por `Bool.noConfusion`. |
+| `sancao_tacita_15o_dia_util_sem_feriado_art66par3` | (a) | Contagem real de 15 dias úteis descontando fins de semana (embora em data única). |
+| `feriado_tiradentes_empurra_sancao_tacita_art66par1` | (a) | Deslocamento real por feriado na contagem de dias úteis. |
+| `senador_mesma_idade_que_presidente_art14par3vi` | (c) | `Iff.rfl` ecoando que dois ramos da tabela retornam `35`. |
+| `vereador_menor_idade_que_deputado_art14par3vi` | (c) | Prova `18 < 21` de constantes da mesma tabela. |
+| `elegivel_deputado_aos_25_nao_elegivel_governador_art14par3vi` | (c) | Prova `25 ≥ 21 ∧ ¬ (25 ≥ 30)` de constantes da tabela. |
+| `elegivel_vereador_aos_18_nao_elegivel_deputado_art14par3vi` | (c) | Prova `18 ≥ 18 ∧ ¬ (18 ≥ 21)` de constantes da tabela. |
+| `abolir_forma_federativa_isolada_vedada_art60par4inc1` | (c) | `Or.inl rfl` sobre booleano pré-rotulado. |
+| `abolir_voto_direto_isolado_vedada_art60par4inc2` | (c) | `Or.inr (Or.inl rfl)` sobre booleano pré-rotulado. |
+| `abolir_separacao_poderes_isolada_vedada_art60par4inc3` | (c) | `Or.inr (Or.inr (Or.inl rfl))` sobre booleano pré-rotulado. |
+| `abolir_direitos_individuais_isolado_vedada_art60par4inc4` | (c) | `Or.inr (Or.inr (Or.inr rfl))` sobre booleano pré-rotulado. |
+| `preservar_todas_clausulas_nao_vedada_art60par4` | (c) | `¬ (false ∨ false ∨ false ∨ false)` — fecha a tabela-verdade do `OR` de 4 bits. |
+
+#### Onde estamos tão rasos quanto o alvo da crítica e onde o Lean só carimba o Rust
+
+1. **Cláusulas pétreas e idades (`Constituicao.lean`)**: `PropostaEmendaArt60Par4`
+   troca strings por 4 booleanos já rotulados de fora e prova a tabela-verdade
+   de um `∨` quádruplo; `idadeMinimaArt14Par3VI` prova `Iff.rfl` e `18 < 21`.
+   Isso tem exatamente a mesma substância rasa de `Evidence.check` com `q != ""`.
+   Além disso, `saltoDiaUtilArt66` é código morto no módulo e
+   `trancamentoPautaMPArt62Par6` não recebe o predicado de recesso.
+2. **Técnica legislativa por subcadeia (`PatchPL.lean`)**: `tecnicaLc95SemErroPL`
+   repete em Lean a busca pelas 6 subcadeias que `src/lint_pl.rs` já usou para
+   filtrar `trechosTecnica`. Qualquer ocorrência de `"entra em vigor"` na
+   justificação do PL, ou um único `(NR)` num bloco cobrindo outro bloco sem
+   `(NR)`, satisfaz o predicado.
+3. **Remissões internas (`Formal/Basico.lean` + `Formal.Normas.*`)**: equivale à
+   metade puramente estrutural de `Coverage.ok`/`Evidence.check` (`.missing`,
+   `.inactive`). Nenhum dispositivo contém norma substantiva; `trecho : String`
+   não entra em prova nenhuma; `src/lean.rs` já resolve tudo via
+   `remissao_interna`, já calcula `encontrado_em`, omite `Sombra` e
+   `QualificadorIncompativel`, achata `Inconstitucional` em `.vivo` e emite o
+   enunciado pronto para o Lean apenas carimbar com `decide +kernel`.
+4. **Patches de PL (`Formal.Projetos.PL_*`)**: `src/lint_pl.rs::exportar_lean`
+   já rodou o lint, já extraiu `remissoesFinais` do texto reconstruído em Rust e
+   já decidiu quais teoremas `violacao_*` emitir. O Lean certifica consistência
+   da simulação sobre IDs inteiros contra o resultado do Rust, mas não descobre
+   achados novos nem lê o texto do PL.
+5. **Contagem de teoremas inflada (`Auditoria.lean`, corrigida neste PR)**:
+   `#auditar_axiomas` imprimia `68 teorema(s)` para `Constituicao.lean` (27
+   declarados + 41 lemas internos gerados pelo elaborador) e `30 teorema(s)`
+   para `PatchPL.lean` (3 declarados + 27 gerados). Agora a saída distingue
+   `N teorema(s) declarado(s) (M thmInfo auditados)` mantendo a auditoria de
+   axiomas sobre todos os `M` constantes.
+
+### Domínio semântico da Lei nº 14.133/2021 (`Formal/Licitacoes.lean`)
+
+`Formal/Licitacoes.lean` formaliza um recorte pequeno e real de
+`federal/edicoes/br-federal-lei-2021-04-01-14133-consolidada.md` sem strings,
+sem booleanos de rótulo e sem importar resultados do Rust ou de LLM. Todos os
+18 teoremas declarados são categoria **(a)** e compilam usando apenas
+`[propext, Quot.sound]` (sem `Classical.choice` e sem `native_decide`).
+
+#### O que o modelo codifica e o que o kernel deriva ou refuta
+
+1. **Prazos mínimos de propostas/lances e janela de impugnação (arts. 6º, 28,
+   29, 30, 31, 33, 35, 36 § 1º, 39, 46, 55 e 164)**:
+   - Tipos algébricos para modalidade (`ModalidadeArt28`), objeto
+     (`ObjetoLicitacao`), critério de julgamento (`CriterioJulgamentoArt33`),
+     regime de execução (`RegimeExecucaoArt46`) e cláusulas do art. 55
+     (`ClausulaArt55`).
+   - `licitacaoAdmissivel` codifica as combinações legalmente admitidas pelos
+     arts. 6º, 28–31, 33, 35, 36 § 1º, 39 e 46 (41 combinações admissíveis no
+     espaço cartesiano de 960 tuplas; `mem_todasLicitacoes` prova exaustividade
+     da enumeração dentro do kernel).
+   - `regraArt55` codifica cada uma das 8 cláusulas do art. 55 literalmente e de
+     forma independente, sem injetar regra de precedência não escrita no texto.
+   - **Consistência universal**: `art55_cobertura_total_sem_lacuna` prova que
+     toda licitação admissível recebe ao menos um prazo;
+     `art55_univoco_para_pregao_leilao_concurso` prova que pregão, leilão e
+     concurso têm prazo único e livre de conflito;
+     `art55par2_sus_preserva_impugnacao_art164` prova que mesmo sob a redução
+     máxima pela metade no SUS (art. 55, § 2º), todo prazo admissível permanece
+     estritamente acima do corte de 3 dias úteis da impugnação (art. 164), com
+     margem mínima exata de 1 dia útil (`8 / 2 = 4`, pregão de bem comum por
+     menor preço).
+   - **Antinomias normativas derivadas pelo kernel (não detectadas pelo Rust)**:
+     `art55_refuta_unicidade_em_concorrencia` refuta a unicidade de prazo no
+     art. 55; quatro teoremas exibem testemunhas admissíveis concretas dos 4
+     pares de cláusulas conflitantes:
+     - `art55_conflito_incIb_vs_incIV_bens_tic_art36par1iii`: concorrência de
+       bem especial de TIC por técnica e preço (autorizada pelo art. 36, § 1º,
+       III) dispara art. 55, I, "b" (**15 dias úteis**) e art. 55, IV
+       (**35 dias úteis**);
+     - `art55_conflito_incIIb_vs_incIIc_integrada_menor_preco_art46v`: obra ou
+       serviço especial de engenharia em contratação integrada por menor preço
+       dispara II, "b" (**25 dias úteis**) e II, "c" (**60 dias úteis**);
+     - `art55_conflito_incIIb_vs_incIId_semi_integrada_menor_preco_art46vi`:
+       idem em contratação semi-integrada dispara II, "b" (**25 dias úteis**) e
+       II, "d" (**35 dias úteis**), porque II, "d" usa disjunção ("quando o
+       regime for semi-integrada **ou** nas hipóteses não abrangidas...");
+     - `art55_conflito_incIIc_vs_incIV_integrada_tecnica_preco_art36par1iv_art46v`:
+       obra/serviço especial em contratação integrada por técnica e preço
+       dispara II, "c" (**60 dias úteis**) e IV (**35 dias úteis**).
+     - `art55_classificacao_exaustiva_conflitos` prova por `decide +kernel` a
+       caracterização exata de todas as 7 configurações admissíveis em conflito
+       no espaço inteiro (os 4 pares acima, contando também `maiorDesconto` e
+       `melhorTecnicaOuArtistico`).
+   - **Refutação de falso conflito**: `art55_confluencia_incIId_incIV_sem_conflito`
+     mostra que em serviço especial com técnica e preço duas cláusulas disparam
+     (`II, d` e `IV`), mas ambas prescrevem 35 dias úteis — sem antinomia (há 6
+     confluências desse tipo nas 41 combinações admissíveis).
+
+2. **Infrações, sanções, competência, defesa prévia, recursos e reabilitação
+   (arts. 155, 156 §§ 2º–7º, 157, 158, 163 III, 166 e 167)**:
+   - `AtoSancionatorio` e `atoSancionatorioValido` reúnem cabimento (art. 156,
+     §§ 2º–5º), multa em centavos inteiros (0,5% a 30%, § 3º), prazo e comissão
+     de no mínimo 2 servidores estáveis (art. 158), e competência exclusiva com
+     análise jurídica prévia (§ 6º).
+   - **Consistência e refutação de falso alarme**:
+     `art156_toda_infracao_tem_sancao_e_restritivas_exclusivas` prova cobertura
+     total das 12 infrações e exclusão mútua entre impedimento e inidoneidade;
+     `art156_refutacao_conflito_fronteira_36_meses` refuta um falso alarme de
+     sobreposição na fronteira comum de 36 meses (3 anos) provando abrangências
+     distintas (`enteAplicador ≠ todosOsEntes`) e exclusão mútua de cabimento;
+     `art156_ato_infracao_grave_exige_ritos_e_competencia` deriva, para qualquer
+     `AtoSancionatorio` válido não pecuniário em infrações VIII–XII (com
+     testemunha de não-vacuidade), a obrigatoriedade simultânea de
+     inidoneidade, análise jurídica prévia, comissão `≥ 2`, prazo entre 36 e 72
+     meses e vedação a agente comum.
+   - **Lacunas e impossibilidades derivadas pelo kernel (não detectadas pelo
+     Rust)**:
+     - `art156par2_lacuna_escalonamento_inexecucao_parcial`: embora o art. 156,
+       § 2º, ressalve `"quando não se justificar a imposição de penalidade mais
+       grave"`, nem o § 4º (impedimento: II–VII) nem o § 5º (inidoneidade:
+       II–XII) incluem o inciso I do art. 155; o kernel prova que todo
+       `AtoSancionatorio` válido para `incI` com `justificaMaisGrave = true`
+       força `sancaoPrincipal = .multa` (com testemunha de satisfatibilidade).
+     - `arts157_158_lacuna_defesa_advertencia_vs_arts166_167`: codificando
+       art. 157 (`multa`), art. 158 (`impedimento`/`inidoneidade`), art. 166
+       (`advertência`/`multa`/`impedimento`) e art. 167 (`inidoneidade`) como
+       regras independentes, o kernel prova que arts. 166–167 formam partição
+       disjunta completa das 4 sanções, enquanto arts. 157–158 são disjuntos
+       mas omitem `.advertencia`.
+     - `art163iii_impossibilidade_reabilitacao_antecipada_piso` e
+       `art163iii_reabilitacao_antecipada_possivel_acima_piso`: via `omega`, o
+       kernel prova que a reabilitação *antes do término da sanção*
+       (`mesesDecorridos < duracaoMeses`) é aritmeticamente impossível na
+       inidoneidade aplicada no piso de 36 meses e em qualquer impedimento
+       `≤ 12` meses, e constrói testemunhas (`t = 12`, `t = 36`) para durações
+       estritamente acima do piso.
+     - `art156par3_multa_factibilidade_e_limiar_centavos`: via `omega`, prova
+       factibilidade exata da multa (0,5% a 30%) em centavos inteiros para todo
+       contrato `≥ R$ 0,04` (`v ≥ 4`) e impossibilidade para `1 ≤ v ≤ 3`
+       centavos (artefato aritmético de discretização em centavos, não defeito
+       jurídico prático).
+
+#### Ponte texto → formalização (elo fraco assumido)
+
+A tradução do texto legal em português para tipos e predicados Lean foi feita
+manualmente a partir de `federal/edicoes/br-federal-lei-2021-04-01-14133-consolidada.md`
+e conferida contra as linhas literais abaixo e por busca global no arquivo para
+verificar ausência de regras de precedência ou exceções omitidas sobre art. 55,
+advertência e arts. 155–167. **Essa tradução é o elo fraco**: o kernel prova
+consequências lógicas do modelo Lean, nunca que o modelo capturou fielmente a
+norma ou sua interpretação jurisprudencial.
+
+| Dispositivo (Lei nº 14.133/2021) | Linhas no acervo | Definição Lean em `Formal/Licitacoes.lean` |
+|---|---:|---|
+| Art. 6º, XIII, XIV, XXI, XXXII, XXXIII, XXXVIII–XLI | L172–L322 | `ObjetoLicitacao`, `RegimeExecucaoArt46`, `licitacaoAdmissivelBool` |
+| Arts. 28, 29 (caput e p.ú.), 30, 31 | L782–L812 | `ModalidadeArt28`, `licitacaoAdmissivelBool` |
+| Arts. 33, 35 (p.ú.), 36 (§ 1º, I–IV), 39 (§ 1º, I, "a") | L884–L956 | `CriterioJulgamentoArt33`, `licitacaoAdmissivelBool` |
+| Art. 46 (I–VII) | L1102–L1116 | `RegimeExecucaoArt46`, `licitacaoAdmissivelBool` |
+| Art. 55, I–IV e § 2º | L1266–L1290 | `ClausulaArt55`, `regraArt55`, `prazosDistintosArt55`, `art55par2_sus_preserva_impugnacao_art164` |
+| Art. 155, I–XII | L2754–L2778 | `InfracaoArt155`, `infracaoGrupoIIaVII`, `infracaoGrupoVIIIaXII` |
+| Art. 156, I–IV e §§ 2º–7º | L2780–L2816 | `SancaoArt156`, `sancaoCabivelArt156`, `abrangenciaArt156`, `prazoSancaoValidoArt156`, `multaValidaArt156Par3`, `competenciaInidoneidadeArt156Par6`, `AtoSancionatorio` |
+| Arts. 157 e 158 | L2822–L2824 | `prazoDefesaArt157`, `ritoDefesaArt158`, `defesaPreviaPrevistaArts157_158`, `atoSancionatorioValido` |
+| Art. 163, III | L2854–L2860 | `reabilitacaoAntecipadaPossivelArt163` |
+| Art. 164 | L2872 | Corte de 3 dias úteis em `art55par2_sus_preserva_impugnacao_art164` |
+| Arts. 166 e 167 | L2906–L2910 | `prazoRecursoArt166`, `prazoReconsideracaoArt167`, `impugnacaoPrevistaArts166_167` |
+
+Ficam deliberadamente fora do modelo (e portanto da prova): diálogo competitivo
+(prazo próprio da fase competitiva no art. 32, § 1º, VIII), contratação direta
+(arts. 74–75), modificação de edital (art. 55, § 1º), regulamentos infralegais
+(ex.: Decreto nº 12.304/2024), programa de integridade na reabilitação (art. 163,
+parágrafo único) e critérios doutrinários/jurisprudenciais de resolução das
+antinomias do art. 55 (como adoção do maior prazo ou *lex specialis*), que não
+constam do texto literal da lei.
+
 ## Extração e limites
 
 - **Estrutura.** O parser mantém a linha original, inclusive após remover

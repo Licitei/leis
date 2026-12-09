@@ -1,6 +1,7 @@
 import Formal.Basico
 import Formal.Auditoria
 import Formal.Constituicao
+import Formal.Licitacoes
 import Formal.PatchPL
 
 namespace Formal.Exemplo

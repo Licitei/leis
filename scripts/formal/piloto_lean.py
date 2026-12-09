@@ -168,6 +168,7 @@ BASE_LEAN = [
     "Formal/Basico.lean",
     "Formal/Auditoria.lean",
     "Formal/Constituicao.lean",
+    "Formal/Licitacoes.lean",
     "Formal/PatchPL.lean",
 ]
 
