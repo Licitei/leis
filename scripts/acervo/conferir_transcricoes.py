@@ -13,9 +13,10 @@ Uso:
 
 from __future__ import annotations
 
-import re
 import sys
 from pathlib import Path
+
+from conferir_caracteres import conferir_arquivo
 
 TRANSCRICOES: dict[str, list[str]] = {
     # Páginas 255 a 257 da fonte (PDF da ALEAP), sem camada de texto.
@@ -34,8 +35,6 @@ TRANSCRICOES: dict[str, list[str]] = {
     ],
 }
 
-CONTROLE = re.compile("[\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x9f]")
-
 
 def main(argv: list[str]) -> int:
     raiz = Path(argv[0]) if argv else Path(".")
@@ -51,7 +50,7 @@ def main(argv: list[str]) -> int:
             if marcador not in texto:
                 print(f"{rel}: falta o trecho transcrito {marcador!r}")
                 falhas += 1
-        if CONTROLE.search(texto):
+        if conferir_arquivo(caminho):
             print(f"{rel}: caractere de controle no texto")
             falhas += 1
     total = sum(len(m) for m in TRANSCRICOES.values())

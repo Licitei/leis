@@ -40,9 +40,7 @@ MESES = {
     "outubro": 10, "novembro": 11, "dezembro": 12,
 }
 RE_CONV = re.compile(r"(?i)transformad[oa]\s+na\s+lei(?:\s+ordin[áa]ria)?\s*(?:n[º°o.]?\s*)?([\d.]+)(?:\s*/\s*(\d{2,4}))?")
-RE_ATO = re.compile(r"(?i)ato\s+(?:declarat[óo]rio\s+)?n[º°o.]?\s*(\d+)(?:\s*,\s*de\s*(\d{1,2})/(\d{1,2})/(\d{4})|\s*,\s*de\s*(\d{1,2})\s+de\s+([a-zçãõé]+)\s+de\s+(\d{4}))?")
 RE_ENC_EXPL = re.compile(r"(?i)no\s+dia\s+(\d{1,2})\s+de\s+([a-zçãõé]+)(?:\s+de\s+(\d{4})|\s+do\s+corrente\s+ano)")
-RE_DATA_BR = re.compile(r"(\d{1,2})/(\d{1,2})/(\d{2,4})")
 RE_MPV_NOME = re.compile(r"^br-federal-medida-provisoria-(\d{4})-(\d{2})-(\d{2})-([^.]+)\.md$")
 
 def iso(a, m, d):
@@ -59,30 +57,6 @@ def mes_nome(s):
 
 def normal_numero(s):
     return re.sub(r"\D", "", str(s or ""))
-
-def baixar(url, destino, forcar=False):
-    if destino.exists() and not forcar:
-        return destino
-    destino.parent.mkdir(parents=True, exist_ok=True)
-    tmp = destino.with_suffix(destino.suffix + ".parcial")
-    espera = 1.0
-    for tentativa in range(4):
-        try:
-            time.sleep(espera)
-            req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "*/*"})
-            with urllib.request.urlopen(req, timeout=120) as r, open(tmp, "wb") as w:
-                shutil.copyfileobj(r, w, 1024 * 256)
-            tmp.replace(destino)
-            return destino
-        except urllib.error.HTTPError as e:
-            if e.code not in (429, 500, 502, 503, 504) or tentativa == 3:
-                raise
-            espera = max(5.0, float(e.headers.get("retry-after") or 10))
-        except (urllib.error.URLError, TimeoutError):
-            if tentativa == 3:
-                raise
-            espera *= 2
-    raise RuntimeError(url)
 
 def baixar_gzip(url, destino, forcar=False):
     if destino.exists() and not forcar:
