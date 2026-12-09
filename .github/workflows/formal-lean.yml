@@ -5,6 +5,8 @@ on:
       - '.github/workflows/formal-lean.yml'
       - 'scripts/formal/lean/**'
       - 'scripts/formal/verificar_ponte_lean.py'
+      - 'scripts/formal/testes/test_cenarios_reforma.py'
+      - 'results/cenarios-reforma.json'
       - 'federal/**'
   workflow_dispatch:
 permissions:
@@ -30,3 +32,5 @@ jobs:
         run: lake build
       - name: Conferir trava de ponte contra o acervo federal
         run: python3 scripts/formal/verificar_ponte_lean.py
+      - name: Conferir cenários executáveis em Lean contra JSON versionado
+        run: python3 scripts/formal/testes/test_cenarios_reforma.py

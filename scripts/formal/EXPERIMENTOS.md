@@ -45,6 +45,7 @@ Como o modelo está organizado (`Formal/Nucleo.lean`):
 ```sh
 cd scripts/formal/lean && lake build
 python3 scripts/formal/verificar_ponte_lean.py
+python3 scripts/formal/testes/test_cenarios_reforma.py
 ```
 
 ## Teoremas por módulo
@@ -125,24 +126,47 @@ com o Lean.
 | `divergencia_lindb_vs_repristinacao_automatica` | na cadeia A ← B ← C sem cláusula expressa, a LINDB mantém A fora de vigor, e a semântica ingênua de repristinação automática a declararia vigente | LINDB, art. 2º, § 3º |
 | `lindb_art2par2_disposicao_a_par_nao_revoga` | disposição geral ou especial a par das existentes não muda a vigência da anterior | LINDB, art. 2º, § 2º |
 
+### `Formal/CenariosReforma.lean`
+
+| Teorema | O que o modelo afirma | Dispositivo |
+|---|---|---|
+| `tabela_transicao_fecha_todo_ano`, `tabela_transicao_nunca_conflita` | `aplicar regrasTransicao` fecha 2026–2028 em `.unico`/`.confluencia` (IBS municipal `.vazio` em 2026; `.vazio` fora da janela) e nunca dá `.conflito` | ADCT, arts. 125 e 127; LC 214, arts. 343–347 |
+| `cenario_rejeita_fora_do_escopo` | o avaliador recusa (`.error`, sem gerar números) Simples em 2027, combustíveis em regime específico, produto com industrialização incentivada na ZFM e `r_CBS < 10` bps | LC 214, arts. 347, 348, III, "b", e 454; ADCT, art. 126, III, "a" |
+| `ano_teste_2026_neutro_apos_dispensa_ou_compensacao` | sob dispensa em 2026 ou `PIS/Cofins ≥ 1,00%` (compensação obrigatória no mesmo período), a carga efetiva no modelo fica em `PIS/Cofins + IPI` (vale por construção sob essa hipótese; não assume compensação/ressarcimento facultativos do art. 348, II nem fluxo de caixa) | ADCT, art. 125, §§ 1º e 4º; LC 214, art. 348, I e §§ 1º–2º |
+| `cenario_empresa_nova_ibs_cbs_2026_vs_2027_universal`, `cenario_empresa_nova_carga_efetiva_2026_vs_2027_universal` | fora do Simples, combustíveis e produto com industrialização incentivada na ZFM (e sob dispensa ou `PIS/Cofins ≥ 1,00%` em 2026), em 2027 PIS/Cofins é extinto, IPI zera e IBS+CBS fecha em `r_CBS` (`r_CBS ≥ 10` bps); a alíquota efetiva acompanha `r_CBS` vs `PIS/Cofins + IPI` e a diferença em centavos é estrita com `receita ≥ R$ 100,00` | ADCT, arts. 125–127 e 130, I; LC 214, arts. 343–349, 542 e 544, III |
+| `cenario_simples_nacional_2026_isento_ibs_cbs` | optante pelo Simples Nacional (fora de combustíveis) tem IBS/CBS zerado em 2026 e 2027 recusado (`.error`) | LC 214, art. 348, III, "c" |
+
+`lean/CenariosMain.lean` gera [`results/cenarios-reforma.json`](../../results/cenarios-reforma.json)
+via `(cd scripts/formal/lean && lake exe --quiet cenarios) > results/cenarios-reforma.json`
+com exemplos ilustrativos marcados como `"exemplo": true` e parâmetros externos
+não fixados na EC 132/LC 214 (`r_CBS`, `PIS/Cofins`, `IPI`);
+[`testes/test_cenarios_reforma.py`](testes/test_cenarios_reforma.py) apenas
+executa o binário Lean e compara byte a byte com o JSON versionado, sem
+reimplementar nenhuma alíquota ou regra legal em Python ou Rust.
+
 ## Trava de ponte (`verificar_ponte_lean.py`)
 
 Confere, contra os arquivos em `federal/`, que cada `Fonte` declarada nos
 módulos aponta para arquivo e linhas existentes, que os prazos numéricos do
 art. 55 e os valores em centavos das tabelas do art. 182 batem com o texto, e
-que as âncoras literais da LC 123, LC 238, EC 132, LC 214, LINDB, LC 95/1998 e Lei
-13.964/2019 estão onde o modelo diz. `testes/test_ponte_lean_mutacao.py` confere
-que a trava falha quando o prazo de 45 dias ou uma linha de `Fonte` em
-`Lindb.lean` é alterado. A contagem de cada grupo sai na linha `ponte texto -> Lean ok: …` do
-próprio script. A trava não prova que a tradução de frases em português para
-predicados Lean é fiel; isso continua sendo revisão humana, a partir das
-`Fonte`s declaradas em cada regra.
+que as âncoras literais da LC 123, LC 238, EC 132, LC 214 (incluindo
+`CenariosReforma.lean`), LINDB, LC 95/1998 e Lei 13.964/2019 estão onde o
+modelo diz. `testes/test_ponte_lean_mutacao.py` confere que a trava falha
+quando o prazo de 45 dias ou uma linha de `Fonte` em `Lindb.lean` é alterado. A
+contagem de cada grupo sai na linha `ponte texto -> Lean ok: …` do próprio
+script. A trava não prova que a tradução de frases em português para predicados
+Lean é fiel; isso continua sendo revisão humana, a partir das `Fonte`s
+declaradas em cada regra.
 
 Ficam fora dos modelos: diálogo competitivo, inexigibilidade (art. 74),
 hipóteses não valorativas de dispensa (art. 75, III–XVIII), modificação de
 edital (art. 55, § 1º), regulamentos infralegais, cota reservada (LC 123,
 art. 48, III), programa de integridade na reabilitação, feriados locais
 (parâmetro `feriado`), diferença de base entre as alíquotas da LC 214 e do
-ADCT, art. 128, extinção em 2033 (ADCT, art. 129), compensações e regimes
-diferenciados, prazos em meses ou anos na vacatio, efeitos de lei nova da
-LINDB, art. 1º, § 4º, e efeitos de declaração de inconstitucionalidade.
+ADCT, art. 128, extinção em 2033 (ADCT, art. 129), produtos com
+industrialização incentivada na ZFM (ADCT, art. 126, III, "a"; LC 214,
+art. 454), regime próprio do Simples Nacional em 2027, Imposto Seletivo
+(ADCT, art. 126, I, "b"), créditos da não cumulatividade, compensação/ressarcimento
+facultativos (LC 214, art. 348, II) e regimes diferenciados, prazos em meses ou
+anos na vacatio, efeitos de lei nova da LINDB, art. 1º, § 4º, e efeitos de
+declaração de inconstitucionalidade.

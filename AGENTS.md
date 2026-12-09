@@ -44,7 +44,7 @@ verificador em `scripts/formal` ou a documentação.
   - `cargo test --release --locked` em `scripts/formal`;
   - varredura completa e `avaliar` com portão ok;
   - `revalidar_smt2.py` com `cvc5`;
-  - `lake build` em `scripts/formal/lean` e `python3 scripts/formal/verificar_ponte_lean.py`, como em `.github/workflows/formal-lean.yml`;
+  - `lake build` em `scripts/formal/lean`, `python3 scripts/formal/verificar_ponte_lean.py` e `python3 scripts/formal/testes/test_cenarios_reforma.py`, como em `.github/workflows/formal-lean.yml` (se alterar cenários em Lean, regenere o JSON com `(cd scripts/formal/lean && lake exe --quiet cenarios) > results/cenarios-reforma.json`);
   - scripts de `scripts/acervo/` (`conferir_caracteres.py --testar`, `conferir_provas.py --testar` e sem argumento, `conferir_transcricoes.py`, `python3 -m unittest discover -s scripts/acervo -p 'test_*.py'`, `cruzar_precedentes.py --conferir-doc`, `indice.py --conferir`) e `scripts/formal/testes/` (`conferir_docs.py`, `exportar_erros.py --conferir`, `python3 -m unittest discover -s scripts/formal/testes -p 'test_*.py'`, `preencher_proveniencia.py --conferir`, `pl/conferir.py`, `mutacao/conferir.py`).
 - Rode `ohmyrust gate --cwd scripts/formal` (binário instalado via
   `cargo install ohmyrust`). Relate o resultado exatamente como ele sai; não
