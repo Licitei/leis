@@ -25,7 +25,7 @@ tabelas: 5
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "92e814cd4d14c3eba2f605f43e76b974a9912cc299f07dbd7dc27dd3af543d02"
-manifesto: "provas/mps-pos-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pos-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:2004-08-31;210"
@@ -33,18 +33,18 @@ urn: "urn:lex:br:federal:medida.provisoria:2004-08-31;210"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 210 de 2004-08-31 — publicação original (normas.leg.br/Senado)** com anexos Câmara.** Fonte corpo: https://normas.leg.br/api/public/binario/a1abed70-227c-4f4d-9d8b-81d169f92472/texto (capturada em 2026-11-04T19:17:36Z, SHA-256 `d5b1dd0e1ee49f125462d108b9d9e46ac6c9eede3c6ec57ff67163295c9f56a6`). Snapshot: `provas/mps-pos-ec32/fontes/br-federal-medida-provisoria-2004-08-31-210.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 210 de 2004-08-31 — publicação original (normas.leg.br/Senado)** com anexos Câmara.** Fonte corpo: https://normas.leg.br/api/public/binario/a1abed70-227c-4f4d-9d8b-81d169f92472/texto (capturada em 2026-11-04T19:17:36Z, SHA-256 `d5b1dd0e1ee49f125462d108b9d9e46ac6c9eede3c6ec57ff67163295c9f56a6`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/fontes/br-federal-medida-provisoria-2004-08-31-210.html.xz`. O acervo não certifica vigência.
 >
 > Série pós-EC 32/2001 (numeração contínua sem reedição). Não fundir com MPs/reedições anteriores a 11/09/2001 (issue #95).
 >
 > Vínculos declarados na fonte (sem inferência de vigência): Medida Provisória nº 210/2004 (https://www.congressonacional.leg.br/materias/pesquisa/-/materia/69854)
 >
 > Anexos recuperados da Câmara dos Deputados (ficha LexML→norma-pe), convertidos de `.doc` via LibreOffice→HTML→Markdown, substituindo o placeholder oficial de anexo/tabela do HTML normas.leg.br:
-> - `https://www2.camara.leg.br/legin/fed/medpro/2004/medidaprovisoria-210-31-agosto-2004-533941-anexoi-pe.doc` (SHA-256 `9923c4ef7a8ac597d8c283f0976f98d040918c1322e5ea65182a237cfcbfe840`, snapshot `provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2004-08-31-210.0.medidaprovisoria-210-31-agosto-2004-533941-anexoi-pe.doc.xz`)
-> - `https://www2.camara.leg.br/legin/fed/medpro/2004/medidaprovisoria-210-31-agosto-2004-533941-anexoii-pe.doc` (SHA-256 `eddae8a499586f845746ce51b09b06c8d924ef835940ce62ddd45a68dfea0185`, snapshot `provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2004-08-31-210.1.medidaprovisoria-210-31-agosto-2004-533941-anexoii-pe.doc.xz`)
-> - `https://www2.camara.leg.br/legin/fed/medpro/2004/medidaprovisoria-210-31-agosto-2004-533941-anexoiii-pe.doc` (SHA-256 `13810b2aeb0d0f05a8f8dba3a482714b55df5aab28d58e4a55541ebc85c6f27c`, snapshot `provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2004-08-31-210.2.medidaprovisoria-210-31-agosto-2004-533941-anexoiii-pe.doc.xz`)
-> - `https://www2.camara.leg.br/legin/fed/medpro/2004/medidaprovisoria-210-31-agosto-2004-533941-anexoiv-pe.doc` (SHA-256 `6069e6754d46cba1db8e80f209bda1905264fd409c3a2d26a2775b70b8ab943c`, snapshot `provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2004-08-31-210.3.medidaprovisoria-210-31-agosto-2004-533941-anexoiv-pe.doc.xz`)
-> - `https://www2.camara.leg.br/legin/fed/medpro/2004/medidaprovisoria-210-31-agosto-2004-533941-anexov-pe.doc` (SHA-256 `0a727f02273b7ba9bcfbe1003a5d8fa6589ff596d26183ee0702fd73e5f7061f`, snapshot `provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2004-08-31-210.4.medidaprovisoria-210-31-agosto-2004-533941-anexov-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/2004/medidaprovisoria-210-31-agosto-2004-533941-anexoi-pe.doc` (SHA-256 `9923c4ef7a8ac597d8c283f0976f98d040918c1322e5ea65182a237cfcbfe840`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2004-08-31-210.0.medidaprovisoria-210-31-agosto-2004-533941-anexoi-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/2004/medidaprovisoria-210-31-agosto-2004-533941-anexoii-pe.doc` (SHA-256 `eddae8a499586f845746ce51b09b06c8d924ef835940ce62ddd45a68dfea0185`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2004-08-31-210.1.medidaprovisoria-210-31-agosto-2004-533941-anexoii-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/2004/medidaprovisoria-210-31-agosto-2004-533941-anexoiii-pe.doc` (SHA-256 `13810b2aeb0d0f05a8f8dba3a482714b55df5aab28d58e4a55541ebc85c6f27c`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2004-08-31-210.2.medidaprovisoria-210-31-agosto-2004-533941-anexoiii-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/2004/medidaprovisoria-210-31-agosto-2004-533941-anexoiv-pe.doc` (SHA-256 `6069e6754d46cba1db8e80f209bda1905264fd409c3a2d26a2775b70b8ab943c`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2004-08-31-210.3.medidaprovisoria-210-31-agosto-2004-533941-anexoiv-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/2004/medidaprovisoria-210-31-agosto-2004-533941-anexov-pe.doc` (SHA-256 `0a727f02273b7ba9bcfbe1003a5d8fa6589ff596d26183ee0702fd73e5f7061f`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2004-08-31-210.4.medidaprovisoria-210-31-agosto-2004-533941-anexov-pe.doc.xz`)
 >
 > Situação parlamentar, conversão em lei, rejeição ou perda de eficácia exigem evidência própria; ausência de arquivo ou tipo de catálogo não as substitui.
 

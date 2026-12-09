@@ -24,7 +24,7 @@ tabelas: 1
 imagens_omitidas: 1
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "b42328950085f755b186aa749c8e36a18756460769980a1d03d95af4217d67af"
-manifesto: "provas/emendas-cf1988/faixa-101-141/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/emendas-cf1988/faixa-101-141/manifesto.json"
 contrato_versao: 1
 ---
 
@@ -34,7 +34,7 @@ Presidência da República Casa Civil Secretaria Especial para Assuntos Jurídic
 
 <!-- nota-edicao:inicio -->
 
-> **Edição Planalto — texto autônomo da Emenda Constitucional nº 131.** Fonte: https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc131.htm (capturada em 2026-11-04T12:54:08Z, SHA-256 da fonte `7d1497f103ceecfb6877b3b6be77b80a8bc3573a9318b79c153eae90206ac91f`, SHA-256 do conteúdo sem script de proteção `93019b3fb4864bcfa5e5df7913dc006433267572dc65c1ad4bba45a1f06a03a7`). Snapshot: `provas/emendas-cf1988/faixa-101-141/fontes/planalto-emc131.htm.xz`. O acervo não certifica vigência.
+> **Edição Planalto — texto autônomo da Emenda Constitucional nº 131.** Fonte: https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc131.htm (capturada em 2026-11-04T12:54:08Z, SHA-256 da fonte `7d1497f103ceecfb6877b3b6be77b80a8bc3573a9318b79c153eae90206ac91f`, SHA-256 do conteúdo sem script de proteção `93019b3fb4864bcfa5e5df7913dc006433267572dc65c1ad4bba45a1f06a03a7`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/emendas-cf1988/faixa-101-141/fontes/planalto-emc131.htm.xz`. O acervo não certifica vigência.
 >
 > Texto autônomo do ato modificador (regras de transição, produção de efeitos, aplicação, revogações e dispositivos próprios), conforme publicado pelo Planalto — não é apenas a redação incorporada no corpo consolidado da Constituição/ADCT.
 >
@@ -46,7 +46,7 @@ Presidência da República Casa Civil Secretaria Especial para Assuntos Jurídic
 >
 > Este texto não substitui o publicado no DOU de 4.10.2023
 >
-> Prova de cobertura fonte→Markdown e reconversão: `provas/emendas-cf1988/faixa-101-141/reconciliacao-br-federal-emenda-constitucional-2023-10-03-131.json`.
+> Prova de cobertura fonte→Markdown e reconversão: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/emendas-cf1988/faixa-101-141/reconciliacao-br-federal-emenda-constitucional-2023-10-03-131.json`.
 >
 > 1 imagem(ns) institucional(is) do cabeçalho da página foram omitidas do Markdown (brasão/logotipo sem texto jurídico).
 >

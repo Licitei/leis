@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "576b20bf6be0a34e018d092bdf07efc2194f7272a11e38f98d21a7d0bb5caa18"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/dfe8a059-dd20-465d-867a-ae4cfc9b8302/texto (capturada em 2026-11-04T19:18:51Z, SHA-256 da fonte `d68a7802b62323427a9a449847d05fe7f1bbaab1f9212182e6b436dd81ac4683`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-2015-03-23-2.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561152. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/dfe8a059-dd20-465d-867a-ae4cfc9b8302/texto (capturada em 2026-11-04T19:18:51Z, SHA-256 da fonte `d68a7802b62323427a9a449847d05fe7f1bbaab1f9212182e6b436dd81ac4683`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-2015-03-23-2.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561152. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: DISPÕE SOBRE A REPRESENTAÇÃO BRASILEIRA NO PARLAMENTO DO MERCOSUL, SUA COMPOSIÇÃO E ORGANIZAÇÃO.
 

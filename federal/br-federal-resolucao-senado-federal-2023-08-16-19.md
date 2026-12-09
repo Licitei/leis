@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "16b72990a1dfd7093551cf212bc9d99a86db24f71db18af030e8927dc82219fa"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/37492256/publicacao/37494142 (capturada em 2026-11-04T20:19:20Z, SHA-256 da fonte `e9a7f2ca047b442c62cea569604517b88c6090c222b4251a36ede77c94137ce3`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2023-08-16-19.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/37492256. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/37492256/publicacao/37494142 (capturada em 2026-11-04T20:19:20Z, SHA-256 da fonte `e9a7f2ca047b442c62cea569604517b88c6090c222b4251a36ede77c94137ce3`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2023-08-16-19.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/37492256. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Estado de Alagoas a contratar operação de crédito externo, com garantia da República Federativa do Brasil, no valor de até US$ 15.000.000,00 (quinze milhões de dólares dos Estados Unidos da América).
 

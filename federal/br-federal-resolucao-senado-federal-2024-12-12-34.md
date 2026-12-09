@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "34490a00b1c69d432be1484e265ee8e4ad4b79e9555452a9cf3699e29cd7d887"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/39940636/publicacao/39943247 (capturada em 2026-11-04T20:15:16Z, SHA-256 da fonte `5994f7450f1dcdb05d6c1180a9bef071fc6ecdb7987a8a1aaea4f5313bbccab1`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2024-12-12-34.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/39940636. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/39940636/publicacao/39943247 (capturada em 2026-11-04T20:15:16Z, SHA-256 da fonte `5994f7450f1dcdb05d6c1180a9bef071fc6ecdb7987a8a1aaea4f5313bbccab1`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2024-12-12-34.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/39940636. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Estado da Paraíba a contratar operação de crédito externo com o New Development Bank (NDB), com garantia da República Federativa do Brasil, no valor de US$ 60.949.600,00 (sessenta milhões, novecentos e quarenta e nove mil e seiscentos dólares dos Estados Unidos da América).
 

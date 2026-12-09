@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "d27e3cce380b3c4087dd75668b015b42acefed54d772ce9cf9524dbcaa23a9fa"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/5722522d-5e1c-43e7-b20e-3ffb9032de0e/texto (capturada em 2026-11-04T19:51:53Z, SHA-256 da fonte `9a869ec711ec654d55d68e9c94d3b79300720a8ec5f40a03fcba12b52a934935`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-24-371.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43700892. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/5722522d-5e1c-43e7-b20e-3ffb9032de0e/texto (capturada em 2026-11-04T19:51:53Z, SHA-256 da fonte `9a869ec711ec654d55d68e9c94d3b79300720a8ec5f40a03fcba12b52a934935`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-24-371.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43700892. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que outorga autorização à Associação de Radiodifusão Comunitária Chapéu de Couro para executar serviço de radiodifusão comunitária no Município de Governador Newton Bello, Estado do Maranhão.
 

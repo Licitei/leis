@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "bd310622e56eb48b4d917b58ac3c81f59890a256f80cfecb114877507a648b6f"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://www2.camara.leg.br/legin/fed/rescad/2022/resolucaodacamaradosdeputados-38-22-dezembro-2022-793548-publicacaooriginal-166626-pl.html (capturada em 2026-11-04T20:37:48Z, SHA-256 da fonte `a164ef9ce989e6751368fbcd43fb986628c1372cf4a86e0950540a2cc239462d`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-2022-12-22-38.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/None. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://www2.camara.leg.br/legin/fed/rescad/2022/resolucaodacamaradosdeputados-38-22-dezembro-2022-793548-publicacaooriginal-166626-pl.html (capturada em 2026-11-04T20:37:48Z, SHA-256 da fonte `a164ef9ce989e6751368fbcd43fb986628c1372cf4a86e0950540a2cc239462d`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-2022-12-22-38.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/None. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Altera as Resoluções nºs 1, de 7 de fevereiro de 2007, e 30, de 12 de dezembro de 2018, para dispor sobre a estrutura das Lideranças de Partidos Políticos e de Federações Partidárias. Faço saber que a CÂMARA DOS DEPUTADOS aprovou e eu promulgo a
 

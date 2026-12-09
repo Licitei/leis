@@ -1,6 +1,6 @@
 <!-- nota-edicao:inicio -->
 
-> **Constituição do Estado de Mato Grosso do Sul recuperada de fonte oficial (ALEMS).** Fonte: https://www.al.ms.gov.br/upload/Pdf/2019_07_15_05_15_11_constituicao-do-estado-de-mato-grosso-do-sul-1989.pdf. Captura em 2026-11-04T20:22:53Z. SHA-256 do conteúdo `2e3455d54328e210c8c14aea3458468e0ce446ce6254a34b8bad7e03c3715677`. Snapshot: `provas/constituicoes-estaduais/MS/fontes/alems-constituicao-1989.pdf.xz`.
+> **Constituição do Estado de Mato Grosso do Sul recuperada de fonte oficial (ALEMS).** Fonte: https://www.al.ms.gov.br/upload/Pdf/2019_07_15_05_15_11_constituicao-do-estado-de-mato-grosso-do-sul-1989.pdf. Captura em 2026-11-04T20:22:53Z. SHA-256 do conteúdo `2e3455d54328e210c8c14aea3458468e0ce446ce6254a34b8bad7e03c3715677`. Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/constituicoes-estaduais/MS/fontes/alems-constituicao-1989.pdf.xz`.
 >
 > Edição: compilada-informada-pela-fonte. Trechos riscados (`<s>`/`<strike>`) convertidos para `~~…~~` quando presentes no HTML. Não certifica vigência. Lista autônoma de emendas constitucionais estaduais aplicadas permanece pendente de inventário próprio. PDF ALEMS (upload 2019-07-15); consolidação na data do arquivo da Assembleia — não certifica atualização posterior.
 

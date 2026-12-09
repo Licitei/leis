@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "3e575bf80d9d2f21e9406d859e7e1e4f7f49fcd93d98734e6a2534b70d3e0d64"
-manifesto: "provas/mps-pre-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pre-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:1998-06-18;1554-29"
@@ -34,7 +34,7 @@ tipo_catalogo: "MPV-cs"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 1554, reedição 29 de 1998-06-18 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/d9e0ab92-1c03-4e12-88aa-9735ef2d5894/texto (capturada em 2026-11-04T20:44:41Z, SHA-256 `c0517a14a91e57c9f62e4066c98599a1517998783e87c23c3b409922767676af`). Snapshot: `provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-06-18-1554-29.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 1554, reedição 29 de 1998-06-18 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/d9e0ab92-1c03-4e12-88aa-9735ef2d5894/texto (capturada em 2026-11-04T20:44:41Z, SHA-256 `c0517a14a91e57c9f62e4066c98599a1517998783e87c23c3b409922767676af`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-06-18-1554-29.html.xz`. O acervo não certifica vigência.
 >
 > Série histórica pré-EC 32/2001 (issue #95). Tipo de catálogo: `MPV-cs`. Identidade `numero[-reedicao]` preservada; não fundir com a numeração contínua pós-11/09/2001 (#84).
 >

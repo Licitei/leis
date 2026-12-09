@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "88435119c30b65f38b66382491553c85d8125aa420c2aa97a5f8e17e7fde1e39"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/43298718/publicacao/43298811 (capturada em 2026-11-04T19:53:56Z, SHA-256 da fonte `445e1da34e8cfd4279aed3c6473d96ebd76c8266f1cb949a44426a4a78bb7a40`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2026-05-18-6.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43298718. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/43298718/publicacao/43298811 (capturada em 2026-11-04T19:53:56Z, SHA-256 da fonte `445e1da34e8cfd4279aed3c6473d96ebd76c8266f1cb949a44426a4a78bb7a40`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2026-05-18-6.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43298718. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Institui a Frente Parlamentar Mista das Startups e do Empreendedorismo Inovador.
 

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "73b2655ee825c5251048703278cea068b153bd2f848764989f7cc6f340248283"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/8251fb5a-a8a9-440a-90cc-2e400d4fe7a4/texto (capturada em 2026-11-04T20:12:24Z, SHA-256 da fonte `0e1dfd293158031cf2600aa20980e2a63426c04e94755ec06aef20c3118337c4`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-22-151.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43446643. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/8251fb5a-a8a9-440a-90cc-2e400d4fe7a4/texto (capturada em 2026-11-04T20:12:24Z, SHA-256 da fonte `0e1dfd293158031cf2600aa20980e2a63426c04e94755ec06aef20c3118337c4`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-22-151.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43446643. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que outorga autorização à Associação Beneficente e Cultural do Distrito de Barra para executar serviço de radiodifusão comunitária no Município de Aiuaba, Estado do Ceará.
 

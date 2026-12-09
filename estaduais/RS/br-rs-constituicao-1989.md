@@ -1,6 +1,6 @@
 <!-- nota-edicao:inicio -->
 
-> **Constituição do Estado do Rio Grande do Sul recuperada de fonte oficial (ALERS — Departamento de Assessoramento Legislativo).** Fonte: https://ww2.al.rs.gov.br/dal/LinkClick.aspx?fileticket=WQdIfqNoXO4%3d&tabid=3683&mid=5359. Captura em 2026-11-04T20:18:16Z. SHA-256 do conteúdo `f8abf00ba09ac773af814eeb6e905257215fea9e84ed33d77924441de313b16b`. Snapshot: `provas/constituicoes-estaduais/RS/fontes/alers-constituicao-compilada-1989.html.xz`.
+> **Constituição do Estado do Rio Grande do Sul recuperada de fonte oficial (ALERS — Departamento de Assessoramento Legislativo).** Fonte: https://ww2.al.rs.gov.br/dal/LinkClick.aspx?fileticket=WQdIfqNoXO4%3d&tabid=3683&mid=5359. Captura em 2026-11-04T20:18:16Z. SHA-256 do conteúdo `f8abf00ba09ac773af814eeb6e905257215fea9e84ed33d77924441de313b16b`. Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/constituicoes-estaduais/RS/fontes/alers-constituicao-compilada-1989.html.xz`.
 >
 > Edição: compilada-informada-pela-fonte. Trechos riscados (`<s>`/`<strike>`) convertidos para `~~…~~` quando presentes no HTML. Não certifica vigência. Lista autônoma de emendas constitucionais estaduais aplicadas permanece pendente de inventário próprio. HTML «Constituição Compilada» (mid=5359) a partir do portal ww4.al.rs.gov.br/legislacao-estadual.
 

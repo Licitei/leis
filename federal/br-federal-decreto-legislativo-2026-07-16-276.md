@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "00bb8f3b31018d4dd15ad620f39046fce0ce12daaabb14b3bdfd287184241253"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/82bde4c5-218d-44ea-a2f8-089e47ef4d7b/texto (capturada em 2026-11-04T20:09:48Z, SHA-256 da fonte `8f825df6db274a0ab6f4f6effc8cbfbf50e88afc3bb33e5fe83359893699415f`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-16-276.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43564431. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/82bde4c5-218d-44ea-a2f8-089e47ef4d7b/texto (capturada em 2026-11-04T20:09:48Z, SHA-256 da fonte `8f825df6db274a0ab6f4f6effc8cbfbf50e88afc3bb33e5fe83359893699415f`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-16-276.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43564431. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a concessão outorgada à Rádio Cruzeiro do Sul de Londrina Ltda. para explorar serviço de radiodifusão sonora em onda média, posteriormente adaptado para o serviço de radiodifusão sonora em frequência modulada, no Município de Londrina, Estado do Paraná.
 

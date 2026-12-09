@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "891a4b9caeaffe3c4916824713cb99d9ac8ea1bc7661523fcc043f2445184744"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/561161/publicacao/15677288 (capturada em 2026-11-04T19:46:54Z, SHA-256 da fonte `899228fb4df54f2f5fed02edb0356c5cfaf61e31273a9c789b8e98071bc3da0b`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-2000-10-19-3.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561161. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/561161/publicacao/15677288 (capturada em 2026-11-04T19:46:54Z, SHA-256 da fonte `899228fb4df54f2f5fed02edb0356c5cfaf61e31273a9c789b8e98071bc3da0b`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-2000-10-19-3.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561161. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: REGULA, A TITULO EXCEPCIONAL, A APRECIAÇÃO DO PROJETO DE LEI ORÇAMENTARIA PARA O EXERCICIO FINANCEIRO DE 2001.
 

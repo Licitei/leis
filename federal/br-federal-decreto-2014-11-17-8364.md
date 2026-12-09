@@ -24,7 +24,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "daaf73a87aa22f59cc94413038c64e9a08ff7edac5e6fa3c8d023269d4bf5c12"
-manifesto: "provas/federal-decretos-8001-9000/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/manifesto.json"
 contrato_versao: 1
 ---
 
@@ -32,13 +32,13 @@ contrato_versao: 1
 
 <!-- nota-edicao:inicio -->
 
-> **Edição histórica — Câmara dos Deputados — LegIn.** Fonte: https://www2.camara.gov.br/legin/fed/decret/2014/decreto-8364-17-novembro-2014-779599-publicacaooriginal-145428-pe.html (capturada em 2026-11-04T20:20:31Z, SHA-256 da fonte `ae806db707e6a6bdf496625a06285f441a04046f7c4f7c79fb692b8df14fea61`, SHA-256 do conteúdo sem script de proteção `ae806db707e6a6bdf496625a06285f441a04046f7c4f7c79fb692b8df14fea61`). Snapshot: `provas/federal-decretos-8001-9000/fontes/camara-D8364.htm.xz`. O acervo não certifica vigência.
+> **Edição histórica — Câmara dos Deputados — LegIn.** Fonte: https://www2.camara.gov.br/legin/fed/decret/2014/decreto-8364-17-novembro-2014-779599-publicacaooriginal-145428-pe.html (capturada em 2026-11-04T20:20:31Z, SHA-256 da fonte `ae806db707e6a6bdf496625a06285f441a04046f7c4f7c79fb692b8df14fea61`, SHA-256 do conteúdo sem script de proteção `ae806db707e6a6bdf496625a06285f441a04046f7c4f7c79fb692b8df14fea61`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/fontes/camara-D8364.htm.xz`. O acervo não certifica vigência.
 >
 > Página oficial da Câmara (publicação original). Notas, remissões, tabelas e trechos riscados da região normativa foram preservados literalmente.
 >
 > Texto entre `~~` é redação superada, vetada ou revogada que a fonte oficial mantém riscada; não é dispositivo em vigor. A presença deste arquivo no acervo não indica vigência.
 >
-> Prova de cobertura fonte→Markdown e reconversão: `provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2014-11-17-8364.json`.
+> Prova de cobertura fonte→Markdown e reconversão: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2014-11-17-8364.json`.
 
 <!-- nota-edicao:fim -->
 

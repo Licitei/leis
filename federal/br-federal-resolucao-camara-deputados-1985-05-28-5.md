@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "9997e5a38966c1ff17bcee2eff1f0c8eefd28aa862d5c42c20adf9235231cc9e"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559308/publicacao/15723481 (capturada em 2026-11-04T20:28:12Z, SHA-256 da fonte `b0ac9e6e5f5769a3b5ce0010dba537a98134875053aa63b21a26dc90e78c7e4a`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1985-05-28-5.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559308. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559308/publicacao/15723481 (capturada em 2026-11-04T20:28:12Z, SHA-256 da fonte `b0ac9e6e5f5769a3b5ce0010dba537a98134875053aa63b21a26dc90e78c7e4a`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1985-05-28-5.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559308. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: INSTITUI A GRATIFICAÇÃO LEGISLATIVA.
 

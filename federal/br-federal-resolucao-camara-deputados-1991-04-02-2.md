@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "2065526ca31ca8021f609fcac47c5445f31da839cdd96436b63c99ad05a8ea10"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559249/publicacao/15724759 (capturada em 2026-11-04T19:18:42Z, SHA-256 da fonte `f4570d4e2e42c8f11ed7838d839b467e73017e0369a9a5d4879a4adcc46b8fcb`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1991-04-02-2.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559249. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559249/publicacao/15724759 (capturada em 2026-11-04T19:18:42Z, SHA-256 da fonte `f4570d4e2e42c8f11ed7838d839b467e73017e0369a9a5d4879a4adcc46b8fcb`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1991-04-02-2.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559249. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: INSTITUI COMISSÃO PARLAMENTAR DE INQUERITO DESTINADA A INVESTIGAR O EXTERMINIO DAS CRIANÇAS E ADOLESCENTES.
 

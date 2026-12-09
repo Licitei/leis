@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "407b3dd4510bff5dc9301044543539c2dd7b96f7a0e4158492ed0a1db6c4a928"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/30948477/publicacao/30948558 (capturada em 2026-11-05T11:20:40Z, SHA-256 da fonte `e2a5f43f9e9a42846cc36d8db5f80853f7fde6f23ec88d406158cfe06429155d`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2019-05-15-7.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/30948477. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/30948477/publicacao/30948558 (capturada em 2026-11-05T11:20:40Z, SHA-256 da fonte `e2a5f43f9e9a42846cc36d8db5f80853f7fde6f23ec88d406158cfe06429155d`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2019-05-15-7.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/30948477. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Município de Vitória (ES) a contratar operação de crédito externo, com garantia da República Federativa do Brasil, com o Banco Interamericano de Desenvolvimento (BID), no valor de até US$ 100.000.000,00 (cem milhões de dólares dos Estados Unidos da América).
 

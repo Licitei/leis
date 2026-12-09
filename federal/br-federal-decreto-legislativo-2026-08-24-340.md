@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "5114d599576b5c8b64df80857d26bf76fd7fd2b729cc9c55106f34af46618423"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/d9bb73b9-fbb5-4576-b190-02a5a612c1cd/texto (capturada em 2026-11-04T19:51:55Z, SHA-256 da fonte `3cd9161ade20e9f80810ba980ea22aef63b8a53e12ab36b2aa03485c7fe60a9d`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-24-340.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43699946. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/d9bb73b9-fbb5-4576-b190-02a5a612c1cd/texto (capturada em 2026-11-04T19:51:55Z, SHA-256 da fonte `3cd9161ade20e9f80810ba980ea22aef63b8a53e12ab36b2aa03485c7fe60a9d`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-24-340.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43699946. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Comunitária Cultural de Tocantins para executar serviço de radiodifusão comunitária no Município de Tocantins, Estado de Minas Gerais.
 

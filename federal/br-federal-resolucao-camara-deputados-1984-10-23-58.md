@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "433f8ed9d7447a240b080eeda5dea9779a87c6cde990c43213a1cff9d2c9ba11"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560182/publicacao/15822364 (capturada em 2026-11-04T20:30:50Z, SHA-256 da fonte `9a75dde9631c14a4bc0fb07c7c6b3d99b18c7407b2a24821beb751b0ab904700`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-10-23-58.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560182. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560182/publicacao/15822364 (capturada em 2026-11-04T20:30:50Z, SHA-256 da fonte `9a75dde9631c14a4bc0fb07c7c6b3d99b18c7407b2a24821beb751b0ab904700`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-10-23-58.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560182. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: AUTORIZA O SENHOR DEPUTADO MARIO JURUNA A PARTICIPAR DE MISSÃO CULTURAL NO EXTERIOR.
 

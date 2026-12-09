@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "12c947958342c300d361a6c0e7171360ccc84215723919f017b71b56a68886f7"
-manifesto: "provas/mps-pos-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pos-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:2004-10-01;221"
@@ -33,15 +33,15 @@ urn: "urn:lex:br:federal:medida.provisoria:2004-10-01;221"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 221 de 2004-10-01 — publicação original (normas.leg.br/Senado)** com anexos Câmara.** Fonte corpo: https://normas.leg.br/api/public/binario/9e65ea70-cbe7-43c3-8b04-c97b115e4411/texto (capturada em 2026-11-04T19:17:39Z, SHA-256 `727606618c20f904875bf5a68223fad640d12eea4863d18180a36c30b1b81639`). Snapshot: `provas/mps-pos-ec32/fontes/br-federal-medida-provisoria-2004-10-01-221.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 221 de 2004-10-01 — publicação original (normas.leg.br/Senado)** com anexos Câmara.** Fonte corpo: https://normas.leg.br/api/public/binario/9e65ea70-cbe7-43c3-8b04-c97b115e4411/texto (capturada em 2026-11-04T19:17:39Z, SHA-256 `727606618c20f904875bf5a68223fad640d12eea4863d18180a36c30b1b81639`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/fontes/br-federal-medida-provisoria-2004-10-01-221.html.xz`. O acervo não certifica vigência.
 >
 > Série pós-EC 32/2001 (numeração contínua sem reedição). Não fundir com MPs/reedições anteriores a 11/09/2001 (issue #95).
 >
 > Vínculos declarados na fonte (sem inferência de vigência): Medida Provisória nº 221/2004 (https://www.congressonacional.leg.br/materias/pesquisa/-/materia/70556)
 >
 > Anexos recuperados da Câmara dos Deputados (ficha LexML→norma-pe), convertidos de `.doc` via LibreOffice→HTML→Markdown, substituindo o placeholder oficial de anexo/tabela do HTML normas.leg.br:
-> - `https://www2.camara.leg.br/legin/fed/medpro/2004/medidaprovisoria-221-1-outubro-2004-534238-anexoi-pe.doc` (SHA-256 `8dda2dcc8af0bc8fb815485494a68ae8bd9178180b5139ac6c7b806aac799b1d`, snapshot `provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2004-10-01-221.0.medidaprovisoria-221-1-outubro-2004-534238-anexoi-pe.doc.xz`)
-> - `https://www2.camara.leg.br/legin/fed/medpro/2004/medidaprovisoria-221-1-outubro-2004-534238-anexoii-pe.doc` (SHA-256 `8cf7aa6046aa1020511cdc7277732d22c3a9c7d4ed2e18eb3dd20ee0241aff6a`, snapshot `provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2004-10-01-221.1.medidaprovisoria-221-1-outubro-2004-534238-anexoii-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/2004/medidaprovisoria-221-1-outubro-2004-534238-anexoi-pe.doc` (SHA-256 `8dda2dcc8af0bc8fb815485494a68ae8bd9178180b5139ac6c7b806aac799b1d`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2004-10-01-221.0.medidaprovisoria-221-1-outubro-2004-534238-anexoi-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/2004/medidaprovisoria-221-1-outubro-2004-534238-anexoii-pe.doc` (SHA-256 `8cf7aa6046aa1020511cdc7277732d22c3a9c7d4ed2e18eb3dd20ee0241aff6a`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2004-10-01-221.1.medidaprovisoria-221-1-outubro-2004-534238-anexoii-pe.doc.xz`)
 >
 > Situação parlamentar, conversão em lei, rejeição ou perda de eficácia exigem evidência própria; ausência de arquivo ou tipo de catálogo não as substitui.
 

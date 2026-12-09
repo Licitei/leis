@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "5aa84edbd2ce3a7029d44e8670229e2b465170b2c59f4bee4afbea8d51d13d8c"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/561135/publicacao/15807562 (capturada em 2026-11-04T19:48:26Z, SHA-256 da fonte `119e5200225ed9a47a05fefd616b68f56ea42e3e203f29afae3b45e2466ab36d`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-1987-05-25-2.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561135. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/561135/publicacao/15807562 (capturada em 2026-11-04T19:48:26Z, SHA-256 da fonte `119e5200225ed9a47a05fefd616b68f56ea42e3e203f29afae3b45e2466ab36d`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-1987-05-25-2.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561135. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: DISPÕE SOBRE A FORMAçÃO DE COMISSÃO PARLAMENTAR DE INQUERITO MISTA, PARA AVALIAR OS PREJUIZOS DA SECA NO NORDESTE.
 

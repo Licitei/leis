@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "dacbdd72bc0572fa4c062deb84ce5310f9f868c83a4225cb14a9004c7bbb5793"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/f081d006-f83d-42a7-ad3f-6dab5bbd0954/texto (capturada em 2026-11-04T20:08:00Z, SHA-256 da fonte `e3175d766c06f89aaceca4fd6bb26803301c90d26911c6cc3b1816ccd63ce1cf`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-10-300.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43663679. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/f081d006-f83d-42a7-ad3f-6dab5bbd0954/texto (capturada em 2026-11-04T20:08:00Z, SHA-256 da fonte `e3175d766c06f89aaceca4fd6bb26803301c90d26911c6cc3b1816ccd63ce1cf`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-10-300.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43663679. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que outorga autorização à Associação Beneficente e Cultural do Distrito de Roldão - ABCDR para executar serviço de radiodifusão comunitária no Município de Morada Nova, Estado do Ceará.
 

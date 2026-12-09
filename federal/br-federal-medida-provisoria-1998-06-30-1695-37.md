@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "2a2f2ad7a41d06c7817f298c53229f8a04283cd5f93221d1b2f3e3a7e860c5e0"
-manifesto: "provas/mps-pre-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pre-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:1998-06-30;1695-37"
@@ -34,12 +34,12 @@ tipo_catalogo: "MPV-cs"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 1695, reedição 37 de 1998-06-30 — publicação original com anexos Câmara.** Fonte: https://normas.leg.br/api/public/binario/acc51833-f2f9-4f0f-b3df-bb9b858d9a5d/texto (capturada em 2026-11-04T20:44:10Z, SHA-256 `e9a2d9e094a13460bbbaee02765acf4e549c22dfe93f797c7d4bc0be7d074a01`). Snapshot: `provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-06-30-1695-37.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 1695, reedição 37 de 1998-06-30 — publicação original com anexos Câmara.** Fonte: https://normas.leg.br/api/public/binario/acc51833-f2f9-4f0f-b3df-bb9b858d9a5d/texto (capturada em 2026-11-04T20:44:10Z, SHA-256 `e9a2d9e094a13460bbbaee02765acf4e549c22dfe93f797c7d4bc0be7d074a01`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-06-30-1695-37.html.xz`. O acervo não certifica vigência.
 >
 > Série histórica pré-EC 32/2001 (issue #95). Tipo de catálogo: `MPV-cs`. Identidade `numero[-reedicao]` preservada; não fundir com a numeração contínua pós-11/09/2001 (#84).
 >
 > Anexos recuperados da Câmara (LexML→norma-pe), `.doc`→HTML→Markdown, no lugar do placeholder oficial do HTML normas.leg.br:
-> - `https://www2.camara.leg.br/legin/fed/medpro/1998/medidaprovisoria-1695-37-30-junho-1998-367628-anexo1-pe.doc` (SHA-256 `99186c7af4faec89a6210fb66cc1726b5cd2de3f5ea65b69d5d60e0a3e8218fb`, snapshot `provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-1998-06-30-1695-37.0.medidaprovisoria-1695-37-30-junho-1998-367628-anexo1-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/1998/medidaprovisoria-1695-37-30-junho-1998-367628-anexo1-pe.doc` (SHA-256 `99186c7af4faec89a6210fb66cc1726b5cd2de3f5ea65b69d5d60e0a3e8218fb`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-1998-06-30-1695-37.0.medidaprovisoria-1695-37-30-junho-1998-367628-anexo1-pe.doc.xz`)
 >
 > Conversão/efeitos somente com evidência documentada; filtros #70 / rastreador #83.
 

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "27c3fd524ff2dfe5097bbfbe72de6e192a74f722baeb055951c4bdd5c8d397cf"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/41346017/publicacao/41346237 (capturada em 2026-11-04T19:55:13Z, SHA-256 da fonte `47951b3a78155ed174ac1475d475d1eb1d81797692e34451ce74a87c9b4993f4`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2025-08-27-21.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41346017. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/41346017/publicacao/41346237 (capturada em 2026-11-04T19:55:13Z, SHA-256 da fonte `47951b3a78155ed174ac1475d475d1eb1d81797692e34451ce74a87c9b4993f4`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2025-08-27-21.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41346017. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Estado do Pará a contratar operação de crédito externo com o Banco Interamericano de Desenvolvimento (BID), com garantia da União, no valor de até US$ 100.000.000,00 (cem milhões de dólares dos Estados Unidos da América), de principal.
 

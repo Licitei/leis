@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "edeeed804799ab950e9ee0b1d4ea09e981c4157fd58126d575860c47f177f2b0"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/c520fe84-4b32-4299-8622-9f1aae775704/texto (capturada em 2026-11-04T20:08:14Z, SHA-256 da fonte `87f7c466404543e31ddfbb8ad0c36e3ad686e0bc94b96cb98bd967370cb6be63`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-10-306.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43664097. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/c520fe84-4b32-4299-8622-9f1aae775704/texto (capturada em 2026-11-04T20:08:14Z, SHA-256 da fonte `87f7c466404543e31ddfbb8ad0c36e3ad686e0bc94b96cb98bd967370cb6be63`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-10-306.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43664097. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a concessão outorgada ao Sistema Plug de Comunicações Ltda. para explorar serviço de radiodifusão sonora em onda média, posteriormente adaptado para o serviço de radiodifusão sonora em frequência modulada, no Município de Paranaíta, Estado de Mato Grosso.
 

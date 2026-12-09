@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 5
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "56ab57565f4387cd16b9e287a5928608397377cdbd757d2d781d67d2eb76509c"
-manifesto: "provas/especies-historicas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "ato-complementar-1965-1978"
 urn: "urn:lex:br:federal:ato.complementar:1969-04-17;51"
@@ -35,7 +35,7 @@ fonte_canal: "senado-sigen"
 
 <!-- nota-edicao:inicio -->
 
-> **Ato Complementar nº 51 de 17/04/1969 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/372521/publicacao/15643023 (capturada em 2026-11-04T19:35:18Z, SHA-256 `774ddf4b7d4de1d74355482b55a2ec7ca5317ea6f51eb47fc5b03c2d1c333eee`). Snapshot: `provas/especies-historicas/fontes/br-federal-ato-complementar-1969-04-17-51.html.xz`. O acervo não certifica vigência.
+> **Ato Complementar nº 51 de 17/04/1969 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/372521/publicacao/15643023 (capturada em 2026-11-04T19:35:18Z, SHA-256 `774ddf4b7d4de1d74355482b55a2ec7ca5317ea6f51eb47fc5b03c2d1c333eee`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/fontes/br-federal-ato-complementar-1969-04-17-51.html.xz`. O acervo não certifica vigência.
 >
 > Espécie: `ato-complementar` / série `ato-complementar-1965-1978`. Não misturar com lei complementar nem com emendas à CF/1988. Denominação e texto seguem a fonte, sem normalização editorial de natureza jurídica. Canal de captura: `senado-sigen` (normas.leg.br não indexa a maioria destas espécies históricas).
 >

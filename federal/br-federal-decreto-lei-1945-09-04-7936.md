@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "458ac018635308ca6930d6aef636cbcfd425e190fa49ae5eddba88b2b1c2aa21"
-manifesto: "provas/decretos-leis-lacunas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "decreto-lei"
 urn: "urn:lex:br:federal:decreto.lei:1945-09-04;7936"
@@ -34,7 +34,7 @@ tipo_catalogo: "DEL"
 
 <!-- nota-edicao:inicio -->
 
-> **Decreto-Lei nº 7936 de 1945-09-04 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/4e1f5f49-bc9c-4f93-a049-f419fa6d2408/texto (capturada em 2026-11-04T19:32:24Z, SHA-256 `f9b88178629c77e89ded8e2ccd5155a14ab4f790703085fedb638ea33cf702fa`). Snapshot: `provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1945-09-04-7936.html.xz`. O acervo não certifica vigência.
+> **Decreto-Lei nº 7936 de 1945-09-04 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/4e1f5f49-bc9c-4f93-a049-f419fa6d2408/texto (capturada em 2026-11-04T19:32:24Z, SHA-256 `f9b88178629c77e89ded8e2ccd5155a14ab4f790703085fedb638ea33cf702fa`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1945-09-04-7936.html.xz`. O acervo não certifica vigência.
 >
 > Tipo de catálogo Senado: `DEL`. Subtipo `DEL-mpv` (se aplicável) é preservado; vínculos de conversão em MPV exigem evidência própria, sem fusão de documentos.
 >

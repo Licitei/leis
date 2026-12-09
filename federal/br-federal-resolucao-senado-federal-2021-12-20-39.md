@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "61ad231fa8759bb112495b49e50bcad63eb4e9b7bcee7a71016d193bb6934d57"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/35313054/publicacao/35314618 (capturada em 2026-11-04T20:22:51Z, SHA-256 da fonte `3bf17cbeccb2ef8d2ba03466551384750089ed501c4bfa922e7eceeacf24ab42`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2021-12-20-39.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/35313054. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/35313054/publicacao/35314618 (capturada em 2026-11-04T20:22:51Z, SHA-256 da fonte `3bf17cbeccb2ef8d2ba03466551384750089ed501c4bfa922e7eceeacf24ab42`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2021-12-20-39.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/35313054. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Altera o inciso V do art. 2º da Resolução nº 28, de 2021, que "autoriza a República Federativa do Brasil a contratar operação de crédito externo com o KfW Entwicklungsbank no valor de até € 350.000.000,00 (trezentos e cinquenta milhões de euros)".
 

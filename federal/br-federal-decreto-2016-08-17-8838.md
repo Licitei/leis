@@ -24,7 +24,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "a1ce6a7d002dcf826b28ce1059c9d5c77dd8fea0abcd49b1e8a8476fada51467"
-manifesto: "provas/federal-decretos-8001-9000/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/manifesto.json"
 contrato_versao: 1
 ---
 
@@ -32,13 +32,13 @@ contrato_versao: 1
 
 <!-- nota-edicao:inicio -->
 
-> **Edição histórica — Câmara dos Deputados — LegIn.** Fonte: https://www2.camara.gov.br/legin/fed/decret/2016/decreto-8838-17-agosto-2016-783507-publicacaooriginal-150965-pe.html (capturada em 2026-11-04T20:31:45Z, SHA-256 da fonte `fbabbba350f5bd4eb7101e0ec69750d187ee42b68a4e439bc01802d51d92d8e0`, SHA-256 do conteúdo sem script de proteção `fbabbba350f5bd4eb7101e0ec69750d187ee42b68a4e439bc01802d51d92d8e0`). Snapshot: `provas/federal-decretos-8001-9000/fontes/camara-D8838.htm.xz`. O acervo não certifica vigência.
+> **Edição histórica — Câmara dos Deputados — LegIn.** Fonte: https://www2.camara.gov.br/legin/fed/decret/2016/decreto-8838-17-agosto-2016-783507-publicacaooriginal-150965-pe.html (capturada em 2026-11-04T20:31:45Z, SHA-256 da fonte `fbabbba350f5bd4eb7101e0ec69750d187ee42b68a4e439bc01802d51d92d8e0`, SHA-256 do conteúdo sem script de proteção `fbabbba350f5bd4eb7101e0ec69750d187ee42b68a4e439bc01802d51d92d8e0`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/fontes/camara-D8838.htm.xz`. O acervo não certifica vigência.
 >
 > Página oficial da Câmara (publicação original). Notas, remissões, tabelas e trechos riscados da região normativa foram preservados literalmente.
 >
 > Texto entre `~~` é redação superada, vetada ou revogada que a fonte oficial mantém riscada; não é dispositivo em vigor. A presença deste arquivo no acervo não indica vigência.
 >
-> Prova de cobertura fonte→Markdown e reconversão: `provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2016-08-17-8838.json`.
+> Prova de cobertura fonte→Markdown e reconversão: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2016-08-17-8838.json`.
 
 <!-- nota-edicao:fim -->
 

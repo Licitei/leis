@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "6e7f3f42038a87c9f31c8c9ed6424368cd840e092b403b211d1d6c7d937851a0"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/d31f7ca8-0c19-4ebb-8216-a095d6e92fb6/texto (capturada em 2026-11-04T20:13:49Z, SHA-256 da fonte `f6262abe96ab65ef19bdbeb4f533f9d4170e4f21f890aff44c481aa1c98fedc0`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-102.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43384192. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/d31f7ca8-0c19-4ebb-8216-a095d6e92fb6/texto (capturada em 2026-11-04T20:13:49Z, SHA-256 da fonte `f6262abe96ab65ef19bdbeb4f533f9d4170e4f21f890aff44c481aa1c98fedc0`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-102.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43384192. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a permissão outorgada à Rádio Imbituba Ltda. para explorar serviço de radiodifusão sonora em frequência modulada no Município de Imbituba, Estado de Santa Catarina.
 

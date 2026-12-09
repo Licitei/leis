@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "4e323d10998e5a137f22ecb75600ce8c6bb477521f4992ff9065420a9f49c319"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/39978533/publicacao/39981147 (capturada em 2026-11-04T20:14:36Z, SHA-256 da fonte `cc2e3a243ec81b0c18e25aee25fd0a7fa6bfc52af4abae98cc4bc1bcc9840e21`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2024-12-19-50.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/39978533. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/39978533/publicacao/39981147 (capturada em 2026-11-04T20:14:36Z, SHA-256 da fonte `cc2e3a243ec81b0c18e25aee25fd0a7fa6bfc52af4abae98cc4bc1bcc9840e21`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2024-12-19-50.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/39978533. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Município de Serra, situado no Estado do Espírito Santo, a contratar operação de crédito externo com o New Development Bank (NDB), com garantia da República Federativa do Brasil, no valor de US$ 57.600.000,00 (cinquenta e sete milhões e seiscentos mil dólares dos Estados Unidos da América).
 

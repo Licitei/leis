@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "ac0739fe0aef28ad630e57e0c882816313b9b7417d9a24363002ba8fe770eec9"
-manifesto: "provas/mps-pre-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pre-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:1998-05-12;1620-37"
@@ -34,7 +34,7 @@ tipo_catalogo: "MPV-cs"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 1620, reedição 37 de 1998-05-12 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/fab99ed3-d103-4f92-b8d5-9c446756027f/texto (capturada em 2026-11-04T20:45:30Z, SHA-256 `f37c21121d42dd342468eaed8c8f896ed16dae6ad96eee8d91e55dfa84121d54`). Snapshot: `provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-05-12-1620-37.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 1620, reedição 37 de 1998-05-12 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/fab99ed3-d103-4f92-b8d5-9c446756027f/texto (capturada em 2026-11-04T20:45:30Z, SHA-256 `f37c21121d42dd342468eaed8c8f896ed16dae6ad96eee8d91e55dfa84121d54`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-05-12-1620-37.html.xz`. O acervo não certifica vigência.
 >
 > Série histórica pré-EC 32/2001 (issue #95). Tipo de catálogo: `MPV-cs`. Identidade `numero[-reedicao]` preservada; não fundir com a numeração contínua pós-11/09/2001 (#84).
 >

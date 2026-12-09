@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "0832b993af24304ebe24513b6c3823dad325d417032cd64e99c7cb80a14a3c93"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560018/publicacao/15727054 (capturada em 2026-11-04T20:33:30Z, SHA-256 da fonte `342e835232ca4f1c3f4c47d436147bf721ff0dcc9dbcbb5388917c0cc613c5e8`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1983-11-24-44.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560018. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560018/publicacao/15727054 (capturada em 2026-11-04T20:33:30Z, SHA-256 da fonte `342e835232ca4f1c3f4c47d436147bf721ff0dcc9dbcbb5388917c0cc613c5e8`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1983-11-24-44.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560018. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: AUTORIZA O SENHOR DEPUTADO JORGE VIANNA A PARTICIPAR DE MISSÃO CULTURAL NO EXTERIOR.
 

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "c8627b0df6f2b5e934e3fa04cb5d24987dbaa7fa651583a6ea87497369f92416"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559329/publicacao/15822028 (capturada em 2026-11-04T20:28:09Z, SHA-256 da fonte `3b353ac45948bbdf46247b00d7b1005f333f6469d266c5975c3a4df36984823f`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1985-06-04-6.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559329. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559329/publicacao/15822028 (capturada em 2026-11-04T20:28:09Z, SHA-256 da fonte `3b353ac45948bbdf46247b00d7b1005f333f6469d266c5975c3a4df36984823f`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1985-06-04-6.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559329. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: ESTENDE O DISPOSTO NO DECRETO-LEI 2.270, DE 13 DE MARÇO DE 1985, AOS SERVIDORES DA CAMARA DOS DEPUTADOS INVESTIDOS EM CARGOS DO GRUPO-DIREÇÃO E ASSESSORAMENTO SUPERIORES E OPTANTES PELA RETRIBUIÇÃO DE SEUS CARGOS EFETIVOS E DA OUTRAS PROVIDENCIAS.
 

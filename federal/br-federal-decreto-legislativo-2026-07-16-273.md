@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "254ac9c0db32fbe6b3abd49ffa63f1e3035207946e296d520e301cb0ff2a161c"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/7c7cf12b-1391-4047-9e00-ab0adffae674/texto (capturada em 2026-11-04T20:08:55Z, SHA-256 da fonte `a14dfe53c2f799765dd9f4453c7e80751fbeaaf1d7f9cb148b0ff248f874eeaa`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-16-273.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43564331. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/7c7cf12b-1391-4047-9e00-ab0adffae674/texto (capturada em 2026-11-04T20:08:55Z, SHA-256 da fonte `a14dfe53c2f799765dd9f4453c7e80751fbeaaf1d7f9cb148b0ff248f874eeaa`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-16-273.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43564331. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Comunitária Cultural Garças para executar serviço de radiodifusão comunitária no Município de Alto Garças, Estado de Mato Grosso.
 

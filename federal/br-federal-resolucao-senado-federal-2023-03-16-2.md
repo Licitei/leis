@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "7b898a6439d6ca2d9293f9c54f0471977dde5f32a6ed16a9e3226a3be8840015"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/36934839/publicacao/36935754 (capturada em 2026-11-04T20:20:14Z, SHA-256 da fonte `b9005b7a4b6874fce065caea88af8771ea57f08e8d02406a4831dcf0155e085b`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2023-03-16-2.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/36934839. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/36934839/publicacao/36935754 (capturada em 2026-11-04T20:20:14Z, SHA-256 da fonte `b9005b7a4b6874fce065caea88af8771ea57f08e8d02406a4831dcf0155e085b`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2023-03-16-2.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/36934839. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Cria a Frente Parlamentar de Fomento do Saneamento Básico, do Hidrogênio Verde e do Crédito de Carbono.
 

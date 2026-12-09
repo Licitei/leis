@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "593b34e98695800fd9487929958f106d886452b04f54e714661ca5fcddafed66"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559265/publicacao/15822139 (capturada em 2026-11-04T20:36:42Z, SHA-256 da fonte `81f9c71b75dfa692e3939cbe5f740d4b5d548816c65a57c6f8a4fe4f5e40f2e6`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1982-03-11-3.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559265. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559265/publicacao/15822139 (capturada em 2026-11-04T20:36:42Z, SHA-256 da fonte `81f9c71b75dfa692e3939cbe5f740d4b5d548816c65a57c6f8a4fe4f5e40f2e6`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1982-03-11-3.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559265. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: DA NOVA REDAÇÃO AO ARTIGO 22 DO REGIMENTO INTERNO DA CAMARA DOS DEPUTADOS.
 

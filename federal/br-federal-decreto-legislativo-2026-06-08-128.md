@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "65111777ddae87ddf51ae37bc009bc0a61974cdd8d3ce183d8f356738f78cf40"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/52f7a5f1-073c-4913-958d-92f17d03a5d3/texto (capturada em 2026-11-04T20:13:00Z, SHA-256 da fonte `fe44265b1077db9518a3fc2ba90cad79dbcd143917ff3d13c28b9e3c438622f0`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-128.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43385970. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/52f7a5f1-073c-4913-958d-92f17d03a5d3/texto (capturada em 2026-11-04T20:13:00Z, SHA-256 da fonte `fe44265b1077db9518a3fc2ba90cad79dbcd143917ff3d13c28b9e3c438622f0`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-128.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43385970. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação de Rádio Difusão Comunitária de Antas para executar serviço de radiodifusão comunitária no Município de Antas, Estado da Bahia
 

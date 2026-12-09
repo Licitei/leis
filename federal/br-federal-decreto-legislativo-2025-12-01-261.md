@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "bb187916dfd71655907a26821ca0b7e95a6319811501a3fe9534884ebf05f75e"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/d9440538-4f4b-4249-9027-f1a911cc7f88/texto (capturada em 2026-11-05T13:02:42Z, SHA-256 da fonte `cd2b0c0592ca605feb1092e9bd02cb702cbc46408c48a8b38e3930964c87d4c2`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-01-261.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41796634. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/d9440538-4f4b-4249-9027-f1a911cc7f88/texto (capturada em 2026-11-05T13:02:42Z, SHA-256 da fonte `cd2b0c0592ca605feb1092e9bd02cb702cbc46408c48a8b38e3930964c87d4c2`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-01-261.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41796634. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que outorga permissão ao Município de Avaré para explorar serviço de radiodifusão sonora em frequência modulada, com fins exclusivamente educativos, no Município de Avaré, Estado de São Paulo.
 

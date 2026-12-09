@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 5
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "3019ffcc392129baa1c86a093106aa4ec5f3e7592f7df3e83c0ae869f2c43a39"
-manifesto: "provas/especies-historicas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "lei-constitucional-1938-1946"
 urn: "urn:lex:br:federal:lei.constitucional:1945-12-31;19"
@@ -35,7 +35,7 @@ fonte_canal: "senado-sigen"
 
 <!-- nota-edicao:inicio -->
 
-> **Lei Constitucional nº 19 de 31/12/1945 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/572931/publicacao/15835943 (capturada em 2026-11-04T19:31:05Z, SHA-256 `71c7bca2bb25c6e71c442d4d76c56fe3fb9a541705c3375c31150c715da77fb0`). Snapshot: `provas/especies-historicas/fontes/br-federal-lei-constitucional-1945-12-31-19.html.xz`. O acervo não certifica vigência.
+> **Lei Constitucional nº 19 de 31/12/1945 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/572931/publicacao/15835943 (capturada em 2026-11-04T19:31:05Z, SHA-256 `71c7bca2bb25c6e71c442d4d76c56fe3fb9a541705c3375c31150c715da77fb0`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/fontes/br-federal-lei-constitucional-1945-12-31-19.html.xz`. O acervo não certifica vigência.
 >
 > Espécie: `lei-constitucional` / série `lei-constitucional-1938-1946`. Não misturar com lei complementar nem com emendas à CF/1988. Denominação e texto seguem a fonte, sem normalização editorial de natureza jurídica. Canal de captura: `senado-sigen` (normas.leg.br não indexa a maioria destas espécies históricas).
 >

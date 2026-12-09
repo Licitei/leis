@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "8d620be63d673041842f7a5d0c88334d3662c6c5783cd107655608fe5e67fe79"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/0d3d927e-c3a7-4685-ba2b-2a3771ddbb7b/texto (capturada em 2026-11-04T20:11:24Z, SHA-256 da fonte `a7b7e9b474cd40e144fbf6d539e10638b41e0e06331cc2df6312a19eedfb20c0`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-03-181.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43485587. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/0d3d927e-c3a7-4685-ba2b-2a3771ddbb7b/texto (capturada em 2026-11-04T20:11:24Z, SHA-256 da fonte `a7b7e9b474cd40e144fbf6d539e10638b41e0e06331cc2df6312a19eedfb20c0`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-03-181.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43485587. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Cultural Amigos de Dores de Campos - ASCAD para executar serviço de radiodifusão comunitária no Município de Dores de Campos, Estado de Minas Gerais.
 

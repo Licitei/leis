@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "8a311ed97fadb4871617c151940d7f8b93597127cea668f4f5436041de8e3541"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/7d4ef974-ed37-4394-bbd3-56f4313b81e9/texto (capturada em 2026-11-05T13:00:07Z, SHA-256 da fonte `9c194188c9c9f489fb214ad36067e69e4f6d54d498a65d3454395060d6a4675c`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-23-309.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41883002. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/7d4ef974-ed37-4394-bbd3-56f4313b81e9/texto (capturada em 2026-11-05T13:00:07Z, SHA-256 da fonte `9c194188c9c9f489fb214ad36067e69e4f6d54d498a65d3454395060d6a4675c`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-23-309.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41883002. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que outorga permissão à Televisão Ouro Verde Ltda. para explorar serviço de radiodifusão sonora em frequência modulada no Município de Glaucilândia, Estado de Minas Gerais.
 

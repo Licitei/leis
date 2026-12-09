@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "e56dda59d9dfbc5e44a38f58624662884ffbbbb3b97df4186072205b6d7d052e"
-manifesto: "provas/decretos-leis-lacunas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "decreto-lei"
 urn: "urn:lex:br:federal:decreto.lei:1943-04-26;5423"
@@ -34,7 +34,7 @@ tipo_catalogo: "DEL"
 
 <!-- nota-edicao:inicio -->
 
-> **Decreto-Lei nº 5423 de 1943-04-26 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/390f7d8a-3ef7-4215-b534-a17532876696/texto (capturada em 2026-11-04T19:33:11Z, SHA-256 `97ea978cfa6c91b25f23600ca28f40a5503fe415104ab8e8db6e04207d618591`). Snapshot: `provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1943-04-26-5423.html.xz`. O acervo não certifica vigência.
+> **Decreto-Lei nº 5423 de 1943-04-26 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/390f7d8a-3ef7-4215-b534-a17532876696/texto (capturada em 2026-11-04T19:33:11Z, SHA-256 `97ea978cfa6c91b25f23600ca28f40a5503fe415104ab8e8db6e04207d618591`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1943-04-26-5423.html.xz`. O acervo não certifica vigência.
 >
 > Tipo de catálogo Senado: `DEL`. Subtipo `DEL-mpv` (se aplicável) é preservado; vínculos de conversão em MPV exigem evidência própria, sem fusão de documentos.
 >

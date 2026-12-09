@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "12de0bbe7491a39524f34e4f43eaabd3b3e4330ebb421ee3d2782a1882e5aa7a"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559752/publicacao/15729875 (capturada em 2026-11-04T20:34:08Z, SHA-256 da fonte `4a705bd2f3c069c8cd02ef354e9eb2a317cbf9103b3c30d771f77b337557009b`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1983-08-29-27.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559752. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559752/publicacao/15729875 (capturada em 2026-11-04T20:34:08Z, SHA-256 da fonte `4a705bd2f3c069c8cd02ef354e9eb2a317cbf9103b3c30d771f77b337557009b`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1983-08-29-27.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559752. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: AUTORIZA O SENHOR DEPUTADO AERCIO DE BORBA A PARTICIPAR DE MISSÃO CULTURAL NO EXTERIOR.
 

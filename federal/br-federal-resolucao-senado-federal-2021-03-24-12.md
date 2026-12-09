@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "a69278cf7c393c493f9267c92d4211f671bae36c0091abaf9cc4ac00aeb57e98"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/33351718/publicacao/33351976 (capturada em 2026-11-04T20:24:07Z, SHA-256 da fonte `4658b8b22f5af79d1288fa93db02babf1acbb6492f7595e0baca3e88d41cc4c1`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2021-03-24-12.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/33351718. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/33351718/publicacao/33351976 (capturada em 2026-11-04T20:24:07Z, SHA-256 da fonte `4658b8b22f5af79d1288fa93db02babf1acbb6492f7595e0baca3e88d41cc4c1`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2021-03-24-12.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/33351718. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Institui o Grupo Parlamentar Brasil-Bolívia.
 

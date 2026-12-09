@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "nao-aplicavel-sem-notas-na-edicao"
 sha256_markdown: "d654939484b54eeb1c3f90918bbf06ba6be0fe9ddb8ef71a905c95ad8d7fda40"
-manifesto: "provas/lc-complementares-68/reconciliacao-identidades.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/lc-complementares-68/reconciliacao-identidades.json"
 contrato_versao: 1
 orgao_emissor: "Congresso Nacional"
 serie_historica: "desconhecido"
@@ -39,11 +39,11 @@ Altera as Leis Complementares nº 87, de 13 de setembro de 1996, e 102, de 11 de
 
 <!-- nota-edicao:inicio -->
 
-> **Edição da publicação original — Senado/normas.leg.br (lote lc-complementares-68, issue #68).** Fonte: https://normas.leg.br/api/public/binario/e61c759e-5602-4206-bb16-a4b31a3c5939/texto (coletada em 2026-10-21T17:44:40.342Z, SHA-256 `872c113419b050dd8d269662a6331514e4a3d69d348ee5843944a33afbce8f5f`). Snapshot: `provas/lc-complementares-68/fontes/br-federal-lei-complementar-2002-12-26-115.html.xz`. URN: `urn:lex:br:federal:lei.complementar:2002-12-26;115`. O acervo não certifica vigência.
+> **Edição da publicação original — Senado/normas.leg.br (lote lc-complementares-68, issue #68).** Fonte: https://normas.leg.br/api/public/binario/e61c759e-5602-4206-bb16-a4b31a3c5939/texto (coletada em 2026-10-21T17:44:40.342Z, SHA-256 `872c113419b050dd8d269662a6331514e4a3d69d348ee5843944a33afbce8f5f`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/lc-complementares-68/fontes/br-federal-lei-complementar-2002-12-26-115.html.xz`. URN: `urn:lex:br:federal:lei.complementar:2002-12-26;115`. O acervo não certifica vigência.
 >
 > Marcadores internos do coletor (código LCP no topo e marcador de anexo) foram removidos; o Anexo textual da fonte permanece no corpo.
 >
-> Prova: `provas/lc-complementares-68/`. Reconciliação: `provas/lc-complementares-68/reconciliacao-identidades.json`.
+> Prova: `https://github.com/Licitei/leis/tree/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/lc-complementares-68/`. Reconciliação: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/lc-complementares-68/reconciliacao-identidades.json`.
 
 <!-- nota-edicao:fim -->
 O PRESIDENTE DA REPÚBLICA

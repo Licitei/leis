@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "3fdb9b6b29f09f49a62f17d2b804b83bf44f9c11efd0b17a5127a5dc6fce6c42"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560034/publicacao/15723879 (capturada em 2026-11-04T19:59:14Z, SHA-256 da fonte `7f7cc9b82ca27d00d100956b94bbf183de790a3dab2eede0c2a4733196e09723`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1985-10-01-45.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560034. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560034/publicacao/15723879 (capturada em 2026-11-04T19:59:14Z, SHA-256 da fonte `7f7cc9b82ca27d00d100956b94bbf183de790a3dab2eede0c2a4733196e09723`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1985-10-01-45.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560034. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: AUTORIZA OS SENHORES DEPUTADOS FRANCISCO BENJAMIM, JOÃO HERRMANN NETO, ISRAEL DIAS-NOVAES, JOSE CARLOS FONSECA, SALVADOR JULIANELLI E PEDRO COLIN A PARTICIPAREM DE MISSÃO CULTURAL NO EXTERIOR.
 

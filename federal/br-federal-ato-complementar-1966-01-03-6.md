@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 5
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "6a981bac7d2c8198a7a9100630388cfb014e910be5e232d42aac6d1104edd320"
-manifesto: "provas/especies-historicas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "ato-complementar-1965-1978"
 urn: "urn:lex:br:federal:ato.complementar:1966-01-03;6"
@@ -35,7 +35,7 @@ fonte_canal: "senado-sigen"
 
 <!-- nota-edicao:inicio -->
 
-> **Ato Complementar nº 6 de 03/01/1966 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/372476/publicacao/15642076 (capturada em 2026-11-04T19:37:29Z, SHA-256 `d3f8e5e6abda7ec47c2b28d1a7acf7feb907f1ac818de852f5248b5e91205f9e`). Snapshot: `provas/especies-historicas/fontes/br-federal-ato-complementar-1966-01-03-6.html.xz`. O acervo não certifica vigência.
+> **Ato Complementar nº 6 de 03/01/1966 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/372476/publicacao/15642076 (capturada em 2026-11-04T19:37:29Z, SHA-256 `d3f8e5e6abda7ec47c2b28d1a7acf7feb907f1ac818de852f5248b5e91205f9e`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/fontes/br-federal-ato-complementar-1966-01-03-6.html.xz`. O acervo não certifica vigência.
 >
 > Espécie: `ato-complementar` / série `ato-complementar-1965-1978`. Não misturar com lei complementar nem com emendas à CF/1988. Denominação e texto seguem a fonte, sem normalização editorial de natureza jurídica. Canal de captura: `senado-sigen` (normas.leg.br não indexa a maioria destas espécies históricas).
 >

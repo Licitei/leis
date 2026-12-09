@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "76e200c7bf80a540c4bd215d79fd6dd272aa76cd838cad140e5217b44275078e"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/5759fe2c-637e-4704-ac70-1ccae5daa93c/texto (capturada em 2026-11-05T12:58:55Z, SHA-256 da fonte `9c4c537a1ab5ec777a065a36c4df48ad4851d2648b5ce329a28ea9950560d3f6`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-05-04-33.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43240402. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/5759fe2c-637e-4704-ac70-1ccae5daa93c/texto (capturada em 2026-11-05T12:58:55Z, SHA-256 da fonte `9c4c537a1ab5ec777a065a36c4df48ad4851d2648b5ce329a28ea9950560d3f6`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-05-04-33.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43240402. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que outorga permissão à Assembleia Legislativa do Estado do Amazonas para explorar serviço de radiodifusão sonora em frequência modulada no Município de Parintins, Estado do Amazonas.
 

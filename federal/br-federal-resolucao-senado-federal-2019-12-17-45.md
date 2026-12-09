@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "f1fe7816e30368e4a40b1505f790ca52b555a764c97d4964c16408eb74121e7a"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/31849395/publicacao/31849761 (capturada em 2026-11-04T20:25:59Z, SHA-256 da fonte `920a7229df0ff0dc2e5a02bb240657a5bd7e4fc5616851da018fa3e46dd8042e`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2019-12-17-45.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/31849395. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/31849395/publicacao/31849761 (capturada em 2026-11-04T20:25:59Z, SHA-256 da fonte `920a7229df0ff0dc2e5a02bb240657a5bd7e4fc5616851da018fa3e46dd8042e`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2019-12-17-45.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/31849395. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Município de Araguaína (TO) a contratar operação de crédito externo, com garantia da República Federativa do Brasil, com a Corporação Andina de Fomento (CAF), no valor de até US$ 54.900.000,00 (cinquenta e quatro milhões e novecentos mil dólares dos Estados Unidos da América).
 

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "9564f66af85ad4ac6d2f8dbeca2390f421a6146499ee8984cd357db0531ce6b9"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/ae2692cc-3818-4fda-bb69-ddbe1a0988f1/texto (capturada em 2026-11-05T12:56:36Z, SHA-256 da fonte `04ed9723bf5248490643398efa75b78f83083899a51abac8bc615a65ad60fc59`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-93.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43383750. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/ae2692cc-3818-4fda-bb69-ddbe1a0988f1/texto (capturada em 2026-11-05T12:56:36Z, SHA-256 da fonte `04ed9723bf5248490643398efa75b78f83083899a51abac8bc615a65ad60fc59`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-93.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43383750. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Comunitária Flor do Panema para executar serviço de radiodifusão comunitária no Município de Capão Bonito, Estado de São Paulo.
 

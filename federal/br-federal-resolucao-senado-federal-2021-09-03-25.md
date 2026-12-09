@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "488c4c41c18be759d1bdc223f8d52488ba759b5c79ba36a39c28f5c805a1e199"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/34813821/publicacao/34818873 (capturada em 2026-11-04T20:23:31Z, SHA-256 da fonte `ca4397c3b73b2b20fdddfd1b144d7fa59a5a2c36d760a5b4ca16054a3bb93733`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2021-09-03-25.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/34813821. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/34813821/publicacao/34818873 (capturada em 2026-11-04T20:23:31Z, SHA-256 da fonte `ca4397c3b73b2b20fdddfd1b144d7fa59a5a2c36d760a5b4ca16054a3bb93733`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2021-09-03-25.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/34813821. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Estado do Amazonas a contratar operação de crédito externo, com garantia da República Federativa do Brasil, com o Banco Internacional para Reconstrução e Desenvolvimento (Bird), no valor de US$ 200.000.000,00 (duzentos milhões de dólares dos Estados Unidos da América).
 

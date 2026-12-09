@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 5
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "4c2ae5772d1500bda8c0f8eda91851fd7869816593ef605c1f6c049844ffd011"
-manifesto: "provas/especies-historicas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "lei-constitucional-1938-1946"
 urn: "urn:lex:br:federal:lei.constitucional:1945-02-28;9"
@@ -35,7 +35,7 @@ fonte_canal: "senado-sigen"
 
 <!-- nota-edicao:inicio -->
 
-> **Lei Constitucional nº 9 de 28/02/1945 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/572921/publicacao/15713389 (capturada em 2026-11-04T19:31:30Z, SHA-256 `7990690d183471a15c9a77346305c6a50605b09a667bb1b534df3db96f308fde`). Snapshot: `provas/especies-historicas/fontes/br-federal-lei-constitucional-1945-02-28-9.html.xz`. O acervo não certifica vigência.
+> **Lei Constitucional nº 9 de 28/02/1945 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/572921/publicacao/15713389 (capturada em 2026-11-04T19:31:30Z, SHA-256 `7990690d183471a15c9a77346305c6a50605b09a667bb1b534df3db96f308fde`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/fontes/br-federal-lei-constitucional-1945-02-28-9.html.xz`. O acervo não certifica vigência.
 >
 > Espécie: `lei-constitucional` / série `lei-constitucional-1938-1946`. Não misturar com lei complementar nem com emendas à CF/1988. Denominação e texto seguem a fonte, sem normalização editorial de natureza jurídica. Canal de captura: `senado-sigen` (normas.leg.br não indexa a maioria destas espécies históricas).
 >

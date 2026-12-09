@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "3e3d60617e63ac263457c186dc19c5be0835ab99db3de0afcd35e574bdddc414"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/33428633/publicacao/33432157 (capturada em 2026-11-04T20:24:02Z, SHA-256 da fonte `640ef14f1701e8df1585c8acb8ccda86d2a789c81995666f5fafd99f9b1abd75`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2021-04-08-13.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/33428633. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/33428633/publicacao/33432157 (capturada em 2026-11-04T20:24:02Z, SHA-256 da fonte `640ef14f1701e8df1585c8acb8ccda86d2a789c81995666f5fafd99f9b1abd75`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2021-04-08-13.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/33428633. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Institui o Grupo Parlamentar da Organização do Tratado de Cooperação Amazônica.
 

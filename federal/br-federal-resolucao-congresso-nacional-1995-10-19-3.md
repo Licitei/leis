@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "c38d96e07b5504d058d1c27904b63abc97b92a8f3bd9ea74ec4350ae87427f02"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/561158/publicacao/15718194 (capturada em 2026-11-04T19:47:24Z, SHA-256 da fonte `19a706334e6d7f105ae96559b6ee5a2b31f1b2c9d757c1beb7bf4553a112ec00`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-1995-10-19-3.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561158. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/561158/publicacao/15718194 (capturada em 2026-11-04T19:47:24Z, SHA-256 da fonte `19a706334e6d7f105ae96559b6ee5a2b31f1b2c9d757c1beb7bf4553a112ec00`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-1995-10-19-3.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561158. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: ESTENDE A COMISSÃO QUE MENCIONA O DISPOSTO NO INCISO I DO ARTIGO 20 DA RESOLUçÃO 2 , DE 1995 - CN.
 

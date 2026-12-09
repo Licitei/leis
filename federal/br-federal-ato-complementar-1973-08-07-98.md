@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 5
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "8c23c2f661fd0f162b3759396a197f527216f6bc51a6cb63cde0107ce757a3bb"
-manifesto: "provas/especies-historicas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "ato-complementar-1965-1978"
 urn: "urn:lex:br:federal:ato.complementar:1973-08-07;98"
@@ -35,7 +35,7 @@ fonte_canal: "senado-sigen"
 
 <!-- nota-edicao:inicio -->
 
-> **Ato Complementar nº 98 de 07/08/1973 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/372568/publicacao/15644636 (capturada em 2026-11-04T19:33:13Z, SHA-256 `361081e5226a4f1758f118bb81f2f1c7f1120db222b65b950a7b5f17996db341`). Snapshot: `provas/especies-historicas/fontes/br-federal-ato-complementar-1973-08-07-98.html.xz`. O acervo não certifica vigência.
+> **Ato Complementar nº 98 de 07/08/1973 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/372568/publicacao/15644636 (capturada em 2026-11-04T19:33:13Z, SHA-256 `361081e5226a4f1758f118bb81f2f1c7f1120db222b65b950a7b5f17996db341`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/fontes/br-federal-ato-complementar-1973-08-07-98.html.xz`. O acervo não certifica vigência.
 >
 > Espécie: `ato-complementar` / série `ato-complementar-1965-1978`. Não misturar com lei complementar nem com emendas à CF/1988. Denominação e texto seguem a fonte, sem normalização editorial de natureza jurídica. Canal de captura: `senado-sigen` (normas.leg.br não indexa a maioria destas espécies históricas).
 >

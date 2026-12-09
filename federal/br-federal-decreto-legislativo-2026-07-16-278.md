@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "829635258b91b20e0f73e3940f7ae3aba7d82e87bf87ae4db7e57e4abb239b14"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/27d3e31f-82b7-4657-b817-484e5854cd55/texto (capturada em 2026-11-04T20:09:05Z, SHA-256 da fonte `98ab49cd25c14467472ddd42c8d1b9e5b1a97165afa15dceab7b9c8ae026d246`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-16-278.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43564745. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/27d3e31f-82b7-4657-b817-484e5854cd55/texto (capturada em 2026-11-04T20:09:05Z, SHA-256 da fonte `98ab49cd25c14467472ddd42c8d1b9e5b1a97165afa15dceab7b9c8ae026d246`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-16-278.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43564745. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que outorga permissão à Faculdade de Ciências Contábeis e de Administração do Vale do Juruena, mantida pela Associação Juinense de Ensino Superior do Vale do Juruena - AJES para explorar serviço de radiodifusão sonora em frequência modulada no Município de Campo Novo do Parecis, Estado de Mato Grosso.
 

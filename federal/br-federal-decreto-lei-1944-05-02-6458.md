@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "14bb87029c4d1328f04e997942d4c5888142ea69493dbca12445e3aa76e57c1b"
-manifesto: "provas/decretos-leis-lacunas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "decreto-lei"
 urn: "urn:lex:br:federal:decreto.lei:1944-05-02;6458"
@@ -34,7 +34,7 @@ tipo_catalogo: "DEL"
 
 <!-- nota-edicao:inicio -->
 
-> **Decreto-Lei nº 6458 de 1944-05-02 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/304c2141-3412-48e0-9feb-1ee217b081e0/texto (capturada em 2026-11-04T19:32:59Z, SHA-256 `c9a549b0f8f177bae41bd4dae3d7ac11c6c588745486720592898763fc5148ba`). Snapshot: `provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1944-05-02-6458.html.xz`. O acervo não certifica vigência.
+> **Decreto-Lei nº 6458 de 1944-05-02 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/304c2141-3412-48e0-9feb-1ee217b081e0/texto (capturada em 2026-11-04T19:32:59Z, SHA-256 `c9a549b0f8f177bae41bd4dae3d7ac11c6c588745486720592898763fc5148ba`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1944-05-02-6458.html.xz`. O acervo não certifica vigência.
 >
 > Tipo de catálogo Senado: `DEL`. Subtipo `DEL-mpv` (se aplicável) é preservado; vínculos de conversão em MPV exigem evidência própria, sem fusão de documentos.
 >

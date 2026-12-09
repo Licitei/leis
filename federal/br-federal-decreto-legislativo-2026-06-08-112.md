@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "5e8fc88b116d4cde63f98b49d839d4077fa110c6472c12ce05ae85ba9ede2998"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/9a2252e6-fe50-45c9-8d95-6a0059e09e89/texto (capturada em 2026-11-04T20:13:41Z, SHA-256 da fonte `d697c955caa251d0f3b64928e92e975b98661f8e7c109eb1a7f97d10b53f7e6d`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-112.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43384844. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/9a2252e6-fe50-45c9-8d95-6a0059e09e89/texto (capturada em 2026-11-04T20:13:41Z, SHA-256 da fonte `d697c955caa251d0f3b64928e92e975b98661f8e7c109eb1a7f97d10b53f7e6d`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-112.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43384844. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Cultural e Comunitária Amigos de Treze Tílias para executar serviço de radiodifusão comunitária no Município de Treze Tílias, Estado de Santa Catarina.
 

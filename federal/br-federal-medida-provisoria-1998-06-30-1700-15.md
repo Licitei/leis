@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "3d60b6f6fac2f687bfad2f700519c5fbda2c85444213374a351a119d56513570"
-manifesto: "provas/mps-pre-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pre-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:1998-06-30;1700-15"
@@ -34,7 +34,7 @@ tipo_catalogo: "MPV-cs"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 1700, reedição 15 de 1998-06-30 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/6aeb45f5-4774-44d7-ba41-5600cd365fc6/texto (capturada em 2026-11-04T20:44:11Z, SHA-256 `13ae0c89e6e45137d2406a764898b365067a9d9814ef2952b00c34c57c648299`). Snapshot: `provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-06-30-1700-15.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 1700, reedição 15 de 1998-06-30 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/6aeb45f5-4774-44d7-ba41-5600cd365fc6/texto (capturada em 2026-11-04T20:44:11Z, SHA-256 `13ae0c89e6e45137d2406a764898b365067a9d9814ef2952b00c34c57c648299`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-06-30-1700-15.html.xz`. O acervo não certifica vigência.
 >
 > Série histórica pré-EC 32/2001 (issue #95). Tipo de catálogo: `MPV-cs`. Identidade `numero[-reedicao]` preservada; não fundir com a numeração contínua pós-11/09/2001 (#84).
 >

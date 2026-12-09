@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "8171734c5c139ea7adbb93e7534f449319f755dfbec6745f57450887f805ef0d"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560124/publicacao/15735312 (capturada em 2026-11-04T20:36:56Z, SHA-256 da fonte `dd24ffa7fe8271b35d92c50ba5ceb01f3a09e52a630d1f99025161ea53913823`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1981-12-03-52.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560124. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560124/publicacao/15735312 (capturada em 2026-11-04T20:36:56Z, SHA-256 da fonte `dd24ffa7fe8271b35d92c50ba5ceb01f3a09e52a630d1f99025161ea53913823`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1981-12-03-52.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560124. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: AUTORIZA O SENHOR DEPUTADO RAIMUNDO URBANO A PARTICIPAR DE MISSÃO CULTURA NO EXTERIOR.
 

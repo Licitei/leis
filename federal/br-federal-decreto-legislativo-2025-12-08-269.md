@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "64b50f52957f4ac55cf80c33da0544ca965d6b452d48295b64d4bc4117713fd2"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/29038666-a346-4291-bbfc-d61c9520dee5/texto (capturada em 2026-11-05T13:01:43Z, SHA-256 da fonte `b57f04319b393ba17a9caa6c4c343a728bc735ce722f9a07396e366351efcb38`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-08-269.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41817674. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/29038666-a346-4291-bbfc-d61c9520dee5/texto (capturada em 2026-11-05T13:01:43Z, SHA-256 da fonte `b57f04319b393ba17a9caa6c4c343a728bc735ce722f9a07396e366351efcb38`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-08-269.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41817674. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Comunitária do Bairro Novo Horizonte para executar serviço de radiodifusão comunitária no Município de Candeias do Jamari, Estado de Rondônia.
 

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "eb4ef275ed4d4e83dfdc0cb196b42a656f2696b411678c9ea7290ece5f10e0b9"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/d4fc5773-3877-4fe4-a882-f25c42988c21/texto (capturada em 2026-11-05T12:58:47Z, SHA-256 da fonte `cdd1f7f835af77f35cdc828a15eb2fc2c95a4ca30363afe02bbf629917aa6ef8`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-05-04-39.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43240593. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/d4fc5773-3877-4fe4-a882-f25c42988c21/texto (capturada em 2026-11-05T12:58:47Z, SHA-256 da fonte `cdd1f7f835af77f35cdc828a15eb2fc2c95a4ca30363afe02bbf629917aa6ef8`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-05-04-39.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43240593. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que outorga permissão ao Instituto Federal de Educação, Ciência e Tecnologia do Sul de Minas Gerais para explorar serviço de radiodifusão sonora em frequência modulada no Município de Passos, Estado de Minas Gerais.
 

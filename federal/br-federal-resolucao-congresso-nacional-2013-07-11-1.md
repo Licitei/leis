@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "8932a9dddc9db4668af54cba01f6601293af74d374d3981eefe74f87be87b8e3"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/561128/publicacao/15630482 (capturada em 2026-11-04T19:46:12Z, SHA-256 da fonte `30fa424aa083fc20caf49acda6a593462afed0ae96dec3d24d6bdd7d4bce388d`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-2013-07-11-1.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561128. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/561128/publicacao/15630482 (capturada em 2026-11-04T19:46:12Z, SHA-256 da fonte `30fa424aa083fc20caf49acda6a593462afed0ae96dec3d24d6bdd7d4bce388d`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-2013-07-11-1.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561128. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: ALTERA A REDAÇÃO DOS ARTIGOS 104 A 106 DA RESOLUÇÃO  1, DE 1970-CN, QUE DISPÕE SOBRE O REGIMENTO COMUM DO CONGRESSO  NACIONAL.
 

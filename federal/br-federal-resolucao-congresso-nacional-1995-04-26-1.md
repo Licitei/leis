@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "fe15482568d622a3ac5c3d001cf1a36b3615bf65cfbc02f0d48a7ad3a58a4108"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/561113/publicacao/15784103 (capturada em 2026-11-04T19:47:30Z, SHA-256 da fonte `c18992c1f3a2c1113ca3a186e87ededa0c3b4b2afe8d2a897cada6af49f35305`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-1995-04-26-1.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561113. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/561113/publicacao/15784103 (capturada em 2026-11-04T19:47:30Z, SHA-256 da fonte `c18992c1f3a2c1113ca3a186e87ededa0c3b4b2afe8d2a897cada6af49f35305`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-1995-04-26-1.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561113. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: ALTERA A REDAçÃO DOS ARTIGOS 4 E 6 DA RESOLUçÃO 1, DE 1970 - CN - REGIMENTO COMUM.
 

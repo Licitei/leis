@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "898d274146f6303e7791a0d324e020f8ecc162721a06b2df1ebd04728a648fb1"
-manifesto: "provas/mps-pre-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pre-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:1998-05-12;1619-44"
@@ -34,7 +34,7 @@ tipo_catalogo: "MPV-cs"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 1619, reedição 44 de 1998-05-12 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/57db4c3a-a513-45a0-bf41-862bed76122d/texto (capturada em 2026-11-04T20:45:28Z, SHA-256 `434382af4582e71dca3dec495a45d037c85c38e9e84dcd71615a335bb4c4c1ff`). Snapshot: `provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-05-12-1619-44.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 1619, reedição 44 de 1998-05-12 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/57db4c3a-a513-45a0-bf41-862bed76122d/texto (capturada em 2026-11-04T20:45:28Z, SHA-256 `434382af4582e71dca3dec495a45d037c85c38e9e84dcd71615a335bb4c4c1ff`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-05-12-1619-44.html.xz`. O acervo não certifica vigência.
 >
 > Série histórica pré-EC 32/2001 (issue #95). Tipo de catálogo: `MPV-cs`. Identidade `numero[-reedicao]` preservada; não fundir com a numeração contínua pós-11/09/2001 (#84).
 >

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "aab2df90d1ad29bd7edce36ce7c961a166e78059a2aca25bfaad4398873a4e0f"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/34227502/publicacao/34251765 (capturada em 2026-11-04T20:23:50Z, SHA-256 da fonte `dfe2dc5715ddce392dbf2c7b3af2ef503631eaa0fa2da6e8597083af6f41c322`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2021-06-11-17.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/34227502. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/34227502/publicacao/34251765 (capturada em 2026-11-04T20:23:50Z, SHA-256 da fonte `dfe2dc5715ddce392dbf2c7b3af2ef503631eaa0fa2da6e8597083af6f41c322`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2021-06-11-17.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/34227502. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Institui o “Prêmio Adoção Tardia – Gesto Redobrado de Cidadania”, a ser conferido, anualmente, pelo Senado Federal.
 

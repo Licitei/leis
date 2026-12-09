@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "08e7016b5f7f0ff0f982e66df2ff6ea96ee1c175d264df450bfef6971ef376e5"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/41150513/publicacao/41152553 (capturada em 2026-11-04T19:55:27Z, SHA-256 da fonte `d207325a187728e4fdb7d8410d301f2cfdda1f41754748c86bdddc4a8b35f3d8`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2025-07-18-17.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41150513. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/41150513/publicacao/41152553 (capturada em 2026-11-04T19:55:27Z, SHA-256 da fonte `d207325a187728e4fdb7d8410d301f2cfdda1f41754748c86bdddc4a8b35f3d8`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2025-07-18-17.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41150513. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Estado da Bahia a contratar operação de crédito externo com o Banco Internacional para Reconstrução e Desenvolvimento (Bird), com garantia da União, no valor de US$ 100.000.000,00 (cem milhões de dólares dos Estados Unidos da América).
 

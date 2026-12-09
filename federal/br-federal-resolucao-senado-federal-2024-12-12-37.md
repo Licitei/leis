@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "c60a82ac1ffa305edc79ae1b23f7355b2a4ddfa34a09d4548b78481761e83ad4"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/39940904/publicacao/39943300 (capturada em 2026-11-04T20:15:22Z, SHA-256 da fonte `3343a9c96e7b08662acc4ab96e3341acb755c995e6897721a2b0e1deb5ac9ec9`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2024-12-12-37.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/39940904. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/39940904/publicacao/39943300 (capturada em 2026-11-04T20:15:22Z, SHA-256 da fonte `3343a9c96e7b08662acc4ab96e3341acb755c995e6897721a2b0e1deb5ac9ec9`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2024-12-12-37.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/39940904. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Município de Porto Alegre, no Estado do Rio Grande do Sul, a contratar operação de crédito externo com a Agência Francesa de Desenvolvimento (AFD), com garantia da República Federativa do Brasil, no valor de € 51.840.000,00 (cinquenta e um milhões, oitocentos e quarenta mil euros).
 

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "613741a4e12e11e83f71b8d3e50a06f4b020cd97ac121150580977221ccdf008"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/7893b1ce-e843-4513-9150-7db876cf0e99/texto (capturada em 2026-11-04T20:07:07Z, SHA-256 da fonte `83195b8d30f81073ce726f3ceb268e4d9eb86234aa44cfedfcc0c684f290044f`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-24-361.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43700490. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/7893b1ce-e843-4513-9150-7db876cf0e99/texto (capturada em 2026-11-04T20:07:07Z, SHA-256 da fonte `83195b8d30f81073ce726f3ceb268e4d9eb86234aa44cfedfcc0c684f290044f`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-24-361.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43700490. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação de Desenvolvimento Social e Comunicação Popular de Paraipaba para executar serviço de radiodifusão comunitária no Município de Paraipaba, Estado do Ceará.
 

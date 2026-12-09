@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "677d721e3dba7af5fac7c82c4cc576d4530bebb30e2b8346b1d3863f5b5e3e48"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/a64824fb-2636-48da-b001-a9f1fcacfe9a/texto (capturada em 2026-11-04T20:08:41Z, SHA-256 da fonte `ccc4a0d954626a19d1f0207a935dc3ff5cfc34e9918bb2bbe897eeb9cb64616d`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-10-324.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43664596. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/a64824fb-2636-48da-b001-a9f1fcacfe9a/texto (capturada em 2026-11-04T20:08:41Z, SHA-256 da fonte `ccc4a0d954626a19d1f0207a935dc3ff5cfc34e9918bb2bbe897eeb9cb64616d`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-10-324.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43664596. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que outorga permissão ao Instituto Federal de Educação, Ciência e Tecnologia do Maranhão para explorar serviço de radiodifusão sonora em frequência modulada no Município de Barreirinhas, Estado do Maranhão.
 

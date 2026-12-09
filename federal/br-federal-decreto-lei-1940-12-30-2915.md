@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "e0c4403bcd12924f37db0ae75515f8a8111abb0992a8353b293b011b491b29d0"
-manifesto: "provas/decretos-leis-lacunas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "decreto-lei"
 urn: "urn:lex:br:federal:decreto.lei:1940-12-30;2915"
@@ -34,7 +34,7 @@ tipo_catalogo: "DEL"
 
 <!-- nota-edicao:inicio -->
 
-> **Decreto-Lei nº 2915 de 1940-12-30 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/3a093615-7492-46fe-a10f-788e4a4ec158/texto (capturada em 2026-11-04T20:46:44Z, SHA-256 `8fc725c08d931bc1c128eaa3f02ded262e0dd70065fe3e82daf1aa9df0fde8c7`). Snapshot: `provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1940-12-30-2915.html.xz`. O acervo não certifica vigência.
+> **Decreto-Lei nº 2915 de 1940-12-30 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/3a093615-7492-46fe-a10f-788e4a4ec158/texto (capturada em 2026-11-04T20:46:44Z, SHA-256 `8fc725c08d931bc1c128eaa3f02ded262e0dd70065fe3e82daf1aa9df0fde8c7`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1940-12-30-2915.html.xz`. O acervo não certifica vigência.
 >
 > Tipo de catálogo Senado: `DEL`. Subtipo `DEL-mpv` (se aplicável) é preservado; vínculos de conversão em MPV exigem evidência própria, sem fusão de documentos.
 >

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "a1feb14fae49dee614c39e1c19cc514d2eea6a1c7dfb38b535e75387cd7b6ae8"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/32218712/publicacao/32222005 (capturada em 2026-11-04T20:25:39Z, SHA-256 da fonte `96eec79893e16ef73a1f17a8472d3072b58108f2173649f85d9753c032d98a24`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2020-05-27-4.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/32218712. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/32218712/publicacao/32222005 (capturada em 2026-11-04T20:25:39Z, SHA-256 da fonte `96eec79893e16ef73a1f17a8472d3072b58108f2173649f85d9753c032d98a24`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2020-05-27-4.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/32218712. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Município de São Gonçalo do Amarante (RN) a contratar operação de crédito externo, com garantia da República Federativa do Brasil, com o Fundo Financeiro para o Desenvolvimento da Bacia do Prata (Fonplata), no valor de até US$ 34.000.000,00 (trinta e quatro milhões de dólares dos Estados Unidos da América).
 

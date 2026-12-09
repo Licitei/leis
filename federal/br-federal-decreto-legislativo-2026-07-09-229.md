@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "a62af261935de2939cc250edf662d60f65ea73c1c08c720093267dd81a655f36"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/f7a0ae96-3de9-477f-89df-8cdc52b5654b/texto (capturada em 2026-11-04T20:10:20Z, SHA-256 da fonte `69677e4b93d7bb19614a8d6f1ec64d74dda26ccc50701ed731e72d9e54886140`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-09-229.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43537646. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/f7a0ae96-3de9-477f-89df-8cdc52b5654b/texto (capturada em 2026-11-04T20:10:20Z, SHA-256 da fonte `69677e4b93d7bb19614a8d6f1ec64d74dda26ccc50701ed731e72d9e54886140`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-09-229.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43537646. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que outorga autorização à Associação Beneficente e Cultural Semente da Paz para executar serviço de radiodifusão comunitária no Município de Cascavel, Estado do Ceará.
 

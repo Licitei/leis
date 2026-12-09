@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "14b1b7e447205f8f4401cf7041a9694abd3bcf334f1e25b0c7ac4899f6e53719"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/26317969/publicacao/26318137 (capturada em 2026-11-05T11:22:43Z, SHA-256 da fonte `908102139f238c5f686484f4e9a3176eaff2384f47910fe3eb807e9a0bdcb23f`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2017-12-11-24.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/26317969. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/26317969/publicacao/26318137 (capturada em 2026-11-05T11:22:43Z, SHA-256 da fonte `908102139f238c5f686484f4e9a3176eaff2384f47910fe3eb807e9a0bdcb23f`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2017-12-11-24.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/26317969. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Institui, no âmbito do Senado Federal, a Frente Parlamentar em Defesa da Amazônia Legal.
 

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "6ef0e49d31ad61d9d6694b8ee1feea7bd4f96ab206df682f0eb2f6101d90836d"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/087502df-bada-4c62-9cd7-0a6b660c022e/texto (capturada em 2026-11-04T20:10:54Z, SHA-256 da fonte `f52b82b259c3aaee140beacb6d56644dc5bf633b25c9bd2068134f54d61418b1`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-09-243.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43538240. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/087502df-bada-4c62-9cd7-0a6b660c022e/texto (capturada em 2026-11-04T20:10:54Z, SHA-256 da fonte `f52b82b259c3aaee140beacb6d56644dc5bf633b25c9bd2068134f54d61418b1`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-09-243.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43538240. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a permissão outorgada à Frequência Brasileira de Comunicações Ltda. para explorar serviço de radiodifusão sonora em frequência modulada no Município de Arceburgo, Estado de Minas Gerais.
 

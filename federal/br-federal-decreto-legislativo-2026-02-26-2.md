@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "c82470b1c2f5b1229b87f7b03636483d3bb4612bffc7d36e508124b64b435c0d"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/2874013d-3c5f-4755-a077-9a073a3c348c/texto (capturada em 2026-11-05T12:59:45Z, SHA-256 da fonte `8b1f990796a178787d6c5faeb47f140edcbffb74d2d97a037dfb149f5a608550`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-02-26-2.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/42848658. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/2874013d-3c5f-4755-a077-9a073a3c348c/texto (capturada em 2026-11-05T12:59:45Z, SHA-256 da fonte `8b1f990796a178787d6c5faeb47f140edcbffb74d2d97a037dfb149f5a608550`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-02-26-2.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/42848658. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação de Desenvolvimento Comunitário e Cultural de Regeneração para executar serviço de radiodifusão comunitária no Município de Regeneração, Estado do Piauí.
 

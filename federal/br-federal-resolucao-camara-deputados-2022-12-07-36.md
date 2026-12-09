@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "011e29c2eaa96fc31aa735bdcc156138de26ac7246e1809a9e2a585cb6f1c48e"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://www2.camara.leg.br/legin/fed/rescad/2022/resolucaodacamaradosdeputados-36-7-dezembro-2022-793437-publicacaooriginal-166471-pl.html (capturada em 2026-11-04T20:37:45Z, SHA-256 da fonte `43aecf2dd25e3a27a1231b9db3d32e7b1da32e381728ee94026ab6542967ef04`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-2022-12-07-36.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/None. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://www2.camara.leg.br/legin/fed/rescad/2022/resolucaodacamaradosdeputados-36-7-dezembro-2022-793437-publicacaooriginal-166471-pl.html (capturada em 2026-11-04T20:37:45Z, SHA-256 da fonte `43aecf2dd25e3a27a1231b9db3d32e7b1da32e381728ee94026ab6542967ef04`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-2022-12-07-36.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/None. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Altera o Capítulo II-B do Título II do Regimento Interno da Câmara dos Deputados, aprovado pela Resolução nº 17, de 21 de setembro de 1989, para transformar a Secretaria da Juventude em Secretaria da Primeira Infância, Infância, Adolescência e Ju
 

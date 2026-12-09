@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "6222ed938b7df167bba00c32a50d4f4fd56a1df4fb45cca2887b46829677ee94"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/41854014/publicacao/41862914 (capturada em 2026-11-04T19:54:11Z, SHA-256 da fonte `3a2d28b8b5d9cd811abba4d287d17ef4ec460ae6f7d2bed0f5aca4922bdc5e2d`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2025-12-19-45.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41854014. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/41854014/publicacao/41862914 (capturada em 2026-11-04T19:54:11Z, SHA-256 da fonte `3a2d28b8b5d9cd811abba4d287d17ef4ec460ae6f7d2bed0f5aca4922bdc5e2d`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2025-12-19-45.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41854014. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Institui, no âmbito do Senado Federal, o Prêmio Carmen Portinho, destinado a homenagear mulheres brasileiras que se tenham destacado no meio empresarial ou no empreendedorismo.
 

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "86ec467125fff4ad2ea584fe8eb49c19b6efdc3bde4b2e523032750e8faf27f3"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559310/publicacao/15781842 (capturada em 2026-11-04T19:56:52Z, SHA-256 da fonte `93b28e3a3bd262236965d0a9f205e009ce26d061f8fda7c5ed18eea47f8f2d41`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1989-02-23-5.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559310. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559310/publicacao/15781842 (capturada em 2026-11-04T19:56:52Z, SHA-256 da fonte `93b28e3a3bd262236965d0a9f205e009ce26d061f8fda7c5ed18eea47f8f2d41`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1989-02-23-5.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559310. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: ALTERA DISPOSITIVOS DA RESOLUÇÃO 30, DE 31 DE OUTUBRO DE 1972 - REGIMENTO INTERNO DA CAMARA DOS DEPUTADOS, E DA OUTRAS PROVIDENCIAS.
 

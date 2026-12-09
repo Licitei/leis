@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "062211cc772e1771cef204aba3e117fa4316b7d19c53e5239ebe4c6d31db3b21"
-manifesto: "provas/mps-pre-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pre-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:1998-05-28;1475-40"
@@ -34,7 +34,7 @@ tipo_catalogo: "MPV-cs"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 1475, reedição 40 de 1998-05-28 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/c3cd99c2-bf20-4787-ab7c-4e591503e129/texto (capturada em 2026-11-04T20:45:10Z, SHA-256 `47fe6a7d4bf0190ce8e577d27788b763a98deacf76afb2479190cf36d0dbdf0d`). Snapshot: `provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-05-28-1475-40.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 1475, reedição 40 de 1998-05-28 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/c3cd99c2-bf20-4787-ab7c-4e591503e129/texto (capturada em 2026-11-04T20:45:10Z, SHA-256 `47fe6a7d4bf0190ce8e577d27788b763a98deacf76afb2479190cf36d0dbdf0d`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-05-28-1475-40.html.xz`. O acervo não certifica vigência.
 >
 > Série histórica pré-EC 32/2001 (issue #95). Tipo de catálogo: `MPV-cs`. Identidade `numero[-reedicao]` preservada; não fundir com a numeração contínua pós-11/09/2001 (#84).
 >

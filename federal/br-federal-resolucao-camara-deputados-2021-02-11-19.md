@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "5b64dd56d19da2aa3e8fe09d2c1d1076ee006a4b256140b44a79d3c36fdeb4c4"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://www2.camara.leg.br/legin/fed/rescad/2021/resolucaodacamaradosdeputados-19-11-fevereiro-2021-791048-publicacaooriginal-162284-pl.html (capturada em 2026-11-04T20:37:43Z, SHA-256 da fonte `101a4f6e4255f03fa73b8518fc1a1147b58246f7d0d52415b8591b08292cd05d`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-2021-02-11-19.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/None. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://www2.camara.leg.br/legin/fed/rescad/2021/resolucaodacamaradosdeputados-19-11-fevereiro-2021-791048-publicacaooriginal-162284-pl.html (capturada em 2026-11-04T20:37:43Z, SHA-256 da fonte `101a4f6e4255f03fa73b8518fc1a1147b58246f7d0d52415b8591b08292cd05d`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-2021-02-11-19.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/None. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Altera a Resolução nº 14, de 17 de março de 2020, a fim de autorizar o funcionamento das Comissões e do Conselho de Ética e Decoro Parlamentar durante a emergência de saúde pública de importância internacional relacionada ao coronavírus, responsá
 

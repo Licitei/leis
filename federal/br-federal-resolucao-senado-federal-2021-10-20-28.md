@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "91345faffda35a6cc366773c0415497e93513fea062a213b0e9ff36686a21626"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/35067438/publicacao/35073519 (capturada em 2026-11-04T20:23:20Z, SHA-256 da fonte `5911f71ac16ec0398d5d9ee70ccaefa413dfa58de1c9ddd7793add8b3f722c20`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2021-10-20-28.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/35067438. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/35067438/publicacao/35073519 (capturada em 2026-11-04T20:23:20Z, SHA-256 da fonte `5911f71ac16ec0398d5d9ee70ccaefa413dfa58de1c9ddd7793add8b3f722c20`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2021-10-20-28.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/35067438. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza a República Federativa do Brasil a contratar operação de crédito externo com o KfW Entwicklungsbank no valor de até € 350.000.000,00 (trezentos e cinquenta milhões de euros).
 

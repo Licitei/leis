@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "b76b04f7961f86c6701b79258ffdeedd7fbf76a2a011191b945beb64f84192bd"
-manifesto: "provas/mps-pre-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pre-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:1998-06-26;1661-4"
@@ -34,7 +34,7 @@ tipo_catalogo: "MPV-cs"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 1661, reedição 4 de 1998-06-26 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/dffb5ebc-dd40-4089-a352-6df421c823fb/texto (capturada em 2026-11-04T20:44:39Z, SHA-256 `6a09df2c7e5b2b6e3c085a9ad1632439ff52765958a304b70ecafc92d728b860`). Snapshot: `provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-06-26-1661-4.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 1661, reedição 4 de 1998-06-26 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/dffb5ebc-dd40-4089-a352-6df421c823fb/texto (capturada em 2026-11-04T20:44:39Z, SHA-256 `6a09df2c7e5b2b6e3c085a9ad1632439ff52765958a304b70ecafc92d728b860`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-06-26-1661-4.html.xz`. O acervo não certifica vigência.
 >
 > Série histórica pré-EC 32/2001 (issue #95). Tipo de catálogo: `MPV-cs`. Identidade `numero[-reedicao]` preservada; não fundir com a numeração contínua pós-11/09/2001 (#84).
 >

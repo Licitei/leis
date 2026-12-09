@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "90714fadf1a5fa9e4a950c08c007227689772d97552ecfde7be125873e8dc3ab"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560159/publicacao/15822208 (capturada em 2026-11-04T19:58:43Z, SHA-256 da fonte `ba449cddbe7205bb517cd7210460d84cf67a99685d9dd2beb56a3ee33ca63a3e`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1985-11-19-55.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560159. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560159/publicacao/15822208 (capturada em 2026-11-04T19:58:43Z, SHA-256 da fonte `ba449cddbe7205bb517cd7210460d84cf67a99685d9dd2beb56a3ee33ca63a3e`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1985-11-19-55.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560159. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: ALTERA DISPOSITIVOS DA RESOLUÇÃO 30, DE 31 DE OUTUBRO DE 1972 - REGIMENTO INTERNO DA CAMARA DOS DEPUTADOS -, DISPONDO SOBRE A COMISSÃO PERMANENTE DE COMUNICAÇÃO E INFORMATICA.
 

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "a5e3a5a29bf24d04b15fd7574070ff447f1eb1bd2d813e25b2800cd8bcdab5b6"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559886/publicacao/15785950 (capturada em 2026-11-04T19:57:06Z, SHA-256 da fonte `7295029abd719315d8aafa3936e0aaf28f6f59cb8c9df876ea66156ab1a40836`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1986-11-25-35.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559886. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559886/publicacao/15785950 (capturada em 2026-11-04T19:57:06Z, SHA-256 da fonte `7295029abd719315d8aafa3936e0aaf28f6f59cb8c9df876ea66156ab1a40836`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1986-11-25-35.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559886. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: CRIA, NO GRUPO-ATIVIDADES DE APOIO LEGISLATIVO DO QUADRO PERMANENTE DA CAMARA DOS DEPUTADOS, A CATEGORIA FUNCIONAL DO ASSISTENTE ADMINISTRATIVO E DA OUTRAS PROVIDENCIAS.
 

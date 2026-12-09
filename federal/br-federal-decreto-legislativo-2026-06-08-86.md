@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "2024a03b81c1172de6fb7b56670566aab9c0ecb010022d46a3851e939ddf493b"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/f42156ee-dd0f-4e20-891b-014f9a4e3641/texto (capturada em 2026-11-05T12:57:17Z, SHA-256 da fonte `5a594efa0f02a1ff2ac70dd24dcf24367a9acf6b30412bc6a38e9547d4eadcc5`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-86.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43383463. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/f42156ee-dd0f-4e20-891b-014f9a4e3641/texto (capturada em 2026-11-05T12:57:17Z, SHA-256 da fonte `5a594efa0f02a1ff2ac70dd24dcf24367a9acf6b30412bc6a38e9547d4eadcc5`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-86.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43383463. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a permissão outorgada à Rádio Quiguay Ltda. para explorar serviço de radiodifusão sonora em frequência modulada no Município de Francisco Beltrão, Estado do Paraná.
 

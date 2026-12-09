@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "dc4b1903ff32e32a847013817c441d136e782cc2cc25de8924573c1bb6118e0e"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/f589b474-381e-4e7d-8429-73dfbf381bef/texto (capturada em 2026-11-04T20:09:08Z, SHA-256 da fonte `65c02f59b4e256c2735758e82c39fc4438c988a2da32609bfbc360f76a7364aa`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-16-282.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43564179. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/f589b474-381e-4e7d-8429-73dfbf381bef/texto (capturada em 2026-11-04T20:09:08Z, SHA-256 da fonte `65c02f59b4e256c2735758e82c39fc4438c988a2da32609bfbc360f76a7364aa`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-16-282.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43564179. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Comunitária Amigos de Guaíra para executar serviço de radiodifusão comunitária no Município de Guaíra, Estado do Paraná.
 

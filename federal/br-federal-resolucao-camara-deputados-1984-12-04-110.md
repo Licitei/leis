@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "96b16906cfdddd85109ef871369e8652c58a655ca644f8dc183e5808396c69a4"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560484/publicacao/15822337 (capturada em 2026-11-04T20:28:48Z, SHA-256 da fonte `163b63ef81fba5ce2f2898a257fbfceeb120c486d85886b604a94ca14fcd4498`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-12-04-110.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560484. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560484/publicacao/15822337 (capturada em 2026-11-04T20:28:48Z, SHA-256 da fonte `163b63ef81fba5ce2f2898a257fbfceeb120c486d85886b604a94ca14fcd4498`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-12-04-110.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560484. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: AUTORIZA O SENHOR DEPUTADO MANSUETO DE LAVOR A PARTICIPAR DE MISSÃO CULTURAL NO EXTERIOR.
 

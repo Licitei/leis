@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "28c9121b4a283b7a666778025f4a5c3651d1e6c03ee922897e445e697aa19eef"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/7eef50d9-6b39-4ff7-8e9e-8444279941f1/texto (capturada em 2026-11-04T19:50:46Z, SHA-256 da fonte `9f6a837cf511eb15728a85a85aa4f008aabe6296a0de4b72ee37f61cd2948962`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-09-16-393.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43925885. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/7eef50d9-6b39-4ff7-8e9e-8444279941f1/texto (capturada em 2026-11-04T19:50:46Z, SHA-256 da fonte `9f6a837cf511eb15728a85a85aa4f008aabe6296a0de4b72ee37f61cd2948962`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-09-16-393.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43925885. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação de Radiodifusão Comunitária da Cidade de Dom Silvério para executar serviço de radiodifusão comunitária no Município de Dom Silvério, Estado de Minas Gerais.
 

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "4242ee62b7092448e55f452715604b71d01570e35867e3663521d69d56a7604e"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/41524532/publicacao/41531790 (capturada em 2026-11-04T19:54:49Z, SHA-256 da fonte `80c50dc8bbb8f8eb8f6e40b9ff909291dc768edd36f8fe6331f32ce1801ee0cd`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2025-10-02-30.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41524532. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/41524532/publicacao/41531790 (capturada em 2026-11-04T19:54:49Z, SHA-256 da fonte `80c50dc8bbb8f8eb8f6e40b9ff909291dc768edd36f8fe6331f32ce1801ee0cd`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2025-10-02-30.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41524532. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Institui a Frente Parlamentar para o Desenvolvimento da Navegação Brasileira.
 

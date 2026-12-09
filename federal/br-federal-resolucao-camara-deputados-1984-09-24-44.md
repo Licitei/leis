@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "96f690f56377abc48ed1f417737af73bdeb239598f47f9a33e834d45c5944000"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560019/publicacao/15782186 (capturada em 2026-11-04T20:31:18Z, SHA-256 da fonte `a0ba4e9d6bf224a70ad704d9ce6a6de34332a32e653de6a509f1d3eef811d24b`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-09-24-44.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560019. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560019/publicacao/15782186 (capturada em 2026-11-04T20:31:18Z, SHA-256 da fonte `a0ba4e9d6bf224a70ad704d9ce6a6de34332a32e653de6a509f1d3eef811d24b`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-09-24-44.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560019. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: AUTORIZA O SENHOR DEPUTADO HAROLDO SANFORD A PARTICIPAR DE MISSÃO CULTURAL NO EXTERIOR.
 

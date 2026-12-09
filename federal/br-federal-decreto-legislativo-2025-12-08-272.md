@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "09b310196be73629a8260fba18e40513fc1f0cc5261ff844f8fe00be3be8b36a"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/66c8cc16-3447-4434-9c59-1106a0919763/texto (capturada em 2026-11-05T13:02:03Z, SHA-256 da fonte `4589e824c04de2aab415f51ec7347abcd0325580356c87fea3cccda10af9ea26`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-08-272.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41817753. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/66c8cc16-3447-4434-9c59-1106a0919763/texto (capturada em 2026-11-05T13:02:03Z, SHA-256 da fonte `4589e824c04de2aab415f51ec7347abcd0325580356c87fea3cccda10af9ea26`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-08-272.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41817753. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que outorga permissão ao Sistema de Comunicação Sol Ltda. para explorar serviço de radiofusão sonora em frequência modulada no Município de Apuí, Estado do Amazonas.
 

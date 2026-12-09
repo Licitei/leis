@@ -25,7 +25,7 @@ tabelas: 6
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "c5ea6d5cb364affb41fd53bfa659f16a6dc7798a7f886d288a95f93d22b4d436"
-manifesto: "provas/mps-pos-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pos-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:2004-02-18;166"
@@ -33,17 +33,17 @@ urn: "urn:lex:br:federal:medida.provisoria:2004-02-18;166"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 166 de 2004-02-18 — publicação original (normas.leg.br/Senado)** com anexos Câmara.** Fonte corpo: https://normas.leg.br/api/public/binario/1b346078-fb87-441c-ae1b-19cfdfb7b876/texto (capturada em 2026-11-04T19:17:25Z, SHA-256 `e382ac63a3268bcaeb1cde968a8bba76f0caea0ffb48a9b177f921d79dd9cd8a`). Snapshot: `provas/mps-pos-ec32/fontes/br-federal-medida-provisoria-2004-02-18-166.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 166 de 2004-02-18 — publicação original (normas.leg.br/Senado)** com anexos Câmara.** Fonte corpo: https://normas.leg.br/api/public/binario/1b346078-fb87-441c-ae1b-19cfdfb7b876/texto (capturada em 2026-11-04T19:17:25Z, SHA-256 `e382ac63a3268bcaeb1cde968a8bba76f0caea0ffb48a9b177f921d79dd9cd8a`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/fontes/br-federal-medida-provisoria-2004-02-18-166.html.xz`. O acervo não certifica vigência.
 >
 > Série pós-EC 32/2001 (numeração contínua sem reedição). Não fundir com MPs/reedições anteriores a 11/09/2001 (issue #95).
 >
 > Vínculos declarados na fonte (sem inferência de vigência): Medida Provisória nº 166/2004 (https://www.congressonacional.leg.br/materias/pesquisa/-/materia/66288)
 >
 > Anexos recuperados da Câmara dos Deputados (ficha LexML→norma-pe), convertidos de `.doc` via LibreOffice→HTML→Markdown, substituindo o placeholder oficial de anexo/tabela do HTML normas.leg.br:
-> - `https://www2.camara.leg.br/legin/fed/medpro/2004/medidaprovisoria-166-18-fevereiro-2004-531035-anexoi-pe.doc` (SHA-256 `9f12646c44490f15b4a6b5cb176c214027c7940640659ef2357aae1b23f89dc6`, snapshot `provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2004-02-18-166.0.medidaprovisoria-166-18-fevereiro-2004-531035-anexoi-pe.doc.xz`)
-> - `https://www2.camara.leg.br/legin/fed/medpro/2004/medidaprovisoria-166-18-fevereiro-2004-531035-anexoii-pe.doc` (SHA-256 `d6f6f064cd68258e880a0c742f1d25df7492d334066970446ecc44276308722b`, snapshot `provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2004-02-18-166.1.medidaprovisoria-166-18-fevereiro-2004-531035-anexoii-pe.doc.xz`)
-> - `https://www2.camara.leg.br/legin/fed/medpro/2004/medidaprovisoria-166-18-fevereiro-2004-531035-anexoiii-pe.doc` (SHA-256 `0e52da5181ec802f843c8ea38cb4097877cc9f54685b302b925abe15c4f694d1`, snapshot `provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2004-02-18-166.2.medidaprovisoria-166-18-fevereiro-2004-531035-anexoiii-pe.doc.xz`)
-> - `https://www2.camara.leg.br/legin/fed/medpro/2004/medidaprovisoria-166-18-fevereiro-2004-531035-anexoiv-pe.doc` (SHA-256 `ed5b1e8c0e30bfec8303b779456e8aafb59f9f620e9dd9908167d742a6a8457e`, snapshot `provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2004-02-18-166.3.medidaprovisoria-166-18-fevereiro-2004-531035-anexoiv-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/2004/medidaprovisoria-166-18-fevereiro-2004-531035-anexoi-pe.doc` (SHA-256 `9f12646c44490f15b4a6b5cb176c214027c7940640659ef2357aae1b23f89dc6`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2004-02-18-166.0.medidaprovisoria-166-18-fevereiro-2004-531035-anexoi-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/2004/medidaprovisoria-166-18-fevereiro-2004-531035-anexoii-pe.doc` (SHA-256 `d6f6f064cd68258e880a0c742f1d25df7492d334066970446ecc44276308722b`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2004-02-18-166.1.medidaprovisoria-166-18-fevereiro-2004-531035-anexoii-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/2004/medidaprovisoria-166-18-fevereiro-2004-531035-anexoiii-pe.doc` (SHA-256 `0e52da5181ec802f843c8ea38cb4097877cc9f54685b302b925abe15c4f694d1`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2004-02-18-166.2.medidaprovisoria-166-18-fevereiro-2004-531035-anexoiii-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/2004/medidaprovisoria-166-18-fevereiro-2004-531035-anexoiv-pe.doc` (SHA-256 `ed5b1e8c0e30bfec8303b779456e8aafb59f9f620e9dd9908167d742a6a8457e`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2004-02-18-166.3.medidaprovisoria-166-18-fevereiro-2004-531035-anexoiv-pe.doc.xz`)
 >
 > Situação parlamentar, conversão em lei, rejeição ou perda de eficácia exigem evidência própria; ausência de arquivo ou tipo de catálogo não as substitui.
 

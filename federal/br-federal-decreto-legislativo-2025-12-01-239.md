@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "5cf3ab3b57c41510364ff8750b3dca8915a6a794df58a797f48a0751a9040804"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/25ef1df4-7a98-45cd-90d9-471084e00f6c/texto (capturada em 2026-11-05T13:02:26Z, SHA-256 da fonte `40685d01c425aef1a50c3c49ff221d6da955a3d4ba71538069569d286151bd16`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-01-239.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41796148. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/25ef1df4-7a98-45cd-90d9-471084e00f6c/texto (capturada em 2026-11-05T13:02:26Z, SHA-256 da fonte `40685d01c425aef1a50c3c49ff221d6da955a3d4ba71538069569d286151bd16`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-01-239.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41796148. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que outorga autorização à Associação Rádio Comunitária Interativa FM para executar serviço de radiodifusão comunitária no Município de Betânia do Piauí, Estado do Piauí.
 

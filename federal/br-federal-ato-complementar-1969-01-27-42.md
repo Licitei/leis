@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 5
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "cf1159a4c1202d576993ee52e8df3230f2879baa7c897c3b15591f26424899b4"
-manifesto: "provas/especies-historicas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "ato-complementar-1965-1978"
 urn: "urn:lex:br:federal:ato.complementar:1969-01-27;42"
@@ -35,7 +35,7 @@ fonte_canal: "senado-sigen"
 
 <!-- nota-edicao:inicio -->
 
-> **Ato Complementar nº 42 de 27/01/1969 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/372512/publicacao/15774034 (capturada em 2026-11-04T19:35:45Z, SHA-256 `c9c6a106931d9e0ed01da5057c9b956213d487f9d4fa24a2c56a295e2179e5e6`). Snapshot: `provas/especies-historicas/fontes/br-federal-ato-complementar-1969-01-27-42.html.xz`. O acervo não certifica vigência.
+> **Ato Complementar nº 42 de 27/01/1969 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/372512/publicacao/15774034 (capturada em 2026-11-04T19:35:45Z, SHA-256 `c9c6a106931d9e0ed01da5057c9b956213d487f9d4fa24a2c56a295e2179e5e6`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/fontes/br-federal-ato-complementar-1969-01-27-42.html.xz`. O acervo não certifica vigência.
 >
 > Espécie: `ato-complementar` / série `ato-complementar-1965-1978`. Não misturar com lei complementar nem com emendas à CF/1988. Denominação e texto seguem a fonte, sem normalização editorial de natureza jurídica. Canal de captura: `senado-sigen` (normas.leg.br não indexa a maioria destas espécies históricas).
 >

@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "8b89e9843448df565bc1d1c21fb2dcb83d1c6bc0c933eb1aa3cad1d47c092ac7"
-manifesto: "provas/mps-pre-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pre-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:1998-07-29;1678-26"
@@ -34,7 +34,7 @@ tipo_catalogo: "MPV-cs"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 1678, reedição 26 de 1998-07-29 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/1cdbe426-50d2-4bcd-a034-764e8ac9f88c/texto (capturada em 2026-11-04T20:43:40Z, SHA-256 `11f8d08fd6434d309ad19cbf8558d7286f78ea22a56b6d73c3b9688468fa1d4b`). Snapshot: `provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-07-29-1678-26.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 1678, reedição 26 de 1998-07-29 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/1cdbe426-50d2-4bcd-a034-764e8ac9f88c/texto (capturada em 2026-11-04T20:43:40Z, SHA-256 `11f8d08fd6434d309ad19cbf8558d7286f78ea22a56b6d73c3b9688468fa1d4b`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-07-29-1678-26.html.xz`. O acervo não certifica vigência.
 >
 > Série histórica pré-EC 32/2001 (issue #95). Tipo de catálogo: `MPV-cs`. Identidade `numero[-reedicao]` preservada; não fundir com a numeração contínua pós-11/09/2001 (#84).
 >

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "77aaa3c60b533116495d9815a0d6e78c0f9c2275c6b28123635afaaacb301455"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/439629de-7bdc-4b36-9bd2-9b5a5604f1bd/texto (capturada em 2026-11-05T12:58:05Z, SHA-256 da fonte `bceacb8ceda2cc28929edd0d11f799280ab79dadce3805742e049ca86419a0fa`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-05-21-55.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43315603. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/439629de-7bdc-4b36-9bd2-9b5a5604f1bd/texto (capturada em 2026-11-05T12:58:05Z, SHA-256 da fonte `bceacb8ceda2cc28929edd0d11f799280ab79dadce3805742e049ca86419a0fa`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-05-21-55.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43315603. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Cultural e Comunitária Pousonovense para executar serviço de radiodifusão comunitária no Município de Pouso Novo, Estado do Rio Grande do Sul.
 

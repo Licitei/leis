@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "65b73727cfd53c57394863b43320eb5de690dd8657f8b448032d9f6c7e480335"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/26917703/publicacao/26918356 (capturada em 2026-11-05T11:22:12Z, SHA-256 da fonte `282cb78d367ec32aa86383286f16cc226de4c438b6b49371f427739fa96885f1`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2018-05-30-11.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/26917703. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/26917703/publicacao/26918356 (capturada em 2026-11-05T11:22:12Z, SHA-256 da fonte `282cb78d367ec32aa86383286f16cc226de4c438b6b49371f427739fa96885f1`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2018-05-30-11.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/26917703. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Institui o Grupo Parlamentar de Amizade Brasil-República Popular Democrática da Coreia.
 

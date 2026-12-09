@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "afa6e365f9fd404f16cead2442f3d7cf1b686441f38be3b6b1556117fc61b0b9"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/625dd584-96b6-48be-9697-1de800959fab/texto (capturada em 2026-11-04T19:51:52Z, SHA-256 da fonte `3eb0904c55e6f7820de31dbf04e65a023fa667a7563d15e161243d7efd74fa12`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-24-356.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43700394. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/625dd584-96b6-48be-9697-1de800959fab/texto (capturada em 2026-11-04T19:51:52Z, SHA-256 da fonte `3eb0904c55e6f7820de31dbf04e65a023fa667a7563d15e161243d7efd74fa12`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-24-356.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43700394. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que outorga permissão ao Sistema de Comunicação Sol Ltda. para explorar serviço de radiodifusão sonora em frequência modulada no Município de Beruri, Estado do Amazonas.
 

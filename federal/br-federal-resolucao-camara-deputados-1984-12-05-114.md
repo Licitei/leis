@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "b3e41a788344cae2f13930f9db950ed098e4c1c18e3abda1ed9ce38d6b929754"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560502/publicacao/15727377 (capturada em 2026-11-04T20:28:25Z, SHA-256 da fonte `2c73fdc5bc5be53d734aeee6c7e60955d4e30b598c5792f3d62a73b8f2b10ee5`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-12-05-114.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560502. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560502/publicacao/15727377 (capturada em 2026-11-04T20:28:25Z, SHA-256 da fonte `2c73fdc5bc5be53d734aeee6c7e60955d4e30b598c5792f3d62a73b8f2b10ee5`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-12-05-114.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560502. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: ALTERA AS ESTRUTURAS DAS CATEGORIAS FUNCIONAIS DE PSICOLOGO E DE TECNICO EM REABILITAÇÃO, E A DENOMINAÇÃO DESTA ULTIMA, E DA OUTRAS PROVIDENCIAS.
 

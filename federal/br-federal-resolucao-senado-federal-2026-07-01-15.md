@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "284c0861171ddd88f3fe4e048df849b0f00f733e166cb6d3788aa89120a0208f"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/43476325/publicacao/43479184 (capturada em 2026-11-04T19:53:31Z, SHA-256 da fonte `7385d49115dfa5228568ff48bd2639c7af838d2881e0e87aa39b525253d6396a`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2026-07-01-15.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43476325. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/43476325/publicacao/43479184 (capturada em 2026-11-04T19:53:31Z, SHA-256 da fonte `7385d49115dfa5228568ff48bd2639c7af838d2881e0e87aa39b525253d6396a`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2026-07-01-15.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43476325. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Estado da Paraíba a contratar operação de crédito externo com o Fundo Internacional de Desenvolvimento Agrícola (Fida), com garantia da União, no valor de até US$ 10.000.000,00 (dez milhões de dólares dos Estados Unidos da América), de principal.
 

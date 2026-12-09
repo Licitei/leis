@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "6e4a51121840e522b15d6c0f1f814b41923af491db7f4f4da4e72a154536b340"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/3c176651-23dd-49ec-a977-445cb2be806a/texto (capturada em 2026-11-05T12:57:43Z, SHA-256 da fonte `4104e3bbd6abf43b07cb31bf2f4e791766c322d7279e0ab1ee4e935aa5c4c5f7`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-05-21-44.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43315307. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/3c176651-23dd-49ec-a977-445cb2be806a/texto (capturada em 2026-11-05T12:57:43Z, SHA-256 da fonte `4104e3bbd6abf43b07cb31bf2f4e791766c322d7279e0ab1ee4e935aa5c4c5f7`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-05-21-44.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43315307. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que autoriza a Associação Master de Radiodifusão Comunitária de Itanhém, a executar serviço de radiodifusão comunitária no Município de Itanhém, Estado da Bahia.
 

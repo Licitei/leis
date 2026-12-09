@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "5a78b90e0b657d691aae15cb40bf31a37c8eb3cd7ca84859532ae700de6d8e13"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560003/publicacao/15751245 (capturada em 2026-11-04T20:37:14Z, SHA-256 da fonte `409858b22d901994b1f8b3d3042997fbc55ed3a32e8a32c1f4c94e8d5e123207`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1981-12-03-43.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560003. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560003/publicacao/15751245 (capturada em 2026-11-04T20:37:14Z, SHA-256 da fonte `409858b22d901994b1f8b3d3042997fbc55ed3a32e8a32c1f4c94e8d5e123207`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1981-12-03-43.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560003. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: AUTORIZA O SENHOR GENIVAL TOURINHO A PARTICIPAR DE MISSÃO CULTURAL NO EXTERIOR.
 

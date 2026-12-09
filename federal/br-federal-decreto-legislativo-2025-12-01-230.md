@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "231ad5183aeca69ad90ca0b12673d84226ea1783c3cd53645336d8bb0d71523f"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/b671b404-1cc1-4b57-9af3-3dbe42ce8452/texto (capturada em 2026-11-05T13:02:27Z, SHA-256 da fonte `6726fbe8ab26668e7abfbb113d6a5087aa9e62122f515b5ba1d8402afaa47ac7`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-01-230.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41796706. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/b671b404-1cc1-4b57-9af3-3dbe42ce8452/texto (capturada em 2026-11-05T13:02:27Z, SHA-256 da fonte `6726fbe8ab26668e7abfbb113d6a5087aa9e62122f515b5ba1d8402afaa47ac7`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-01-230.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41796706. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação São Sebastião de Rádio e Comunicação para executar serviço de radiodifusão comunitária no Município de Nova Serrana, Estado de Minas Gerais.
 

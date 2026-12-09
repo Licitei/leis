@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "29c99c42309014eb80625122a68e464d2197fa496e9e76d1a1aa635e678b910c"
-manifesto: "provas/mps-pre-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pre-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:1998-05-05;1658-12"
@@ -34,7 +34,7 @@ tipo_catalogo: "MPV-cs"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 1658, reedição 12 de 1998-05-05 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/ad0cd674-245a-4701-9f9e-dffb6bf085aa/texto (capturada em 2026-11-04T20:45:35Z, SHA-256 `e6071631814fecee90487a87f02e21d39dee031f7cfa2df960296cbb94d146d9`). Snapshot: `provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-05-05-1658-12.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 1658, reedição 12 de 1998-05-05 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/ad0cd674-245a-4701-9f9e-dffb6bf085aa/texto (capturada em 2026-11-04T20:45:35Z, SHA-256 `e6071631814fecee90487a87f02e21d39dee031f7cfa2df960296cbb94d146d9`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-05-05-1658-12.html.xz`. O acervo não certifica vigência.
 >
 > Série histórica pré-EC 32/2001 (issue #95). Tipo de catálogo: `MPV-cs`. Identidade `numero[-reedicao]` preservada; não fundir com a numeração contínua pós-11/09/2001 (#84).
 >

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "0e15fbd5c8ea6efecd0a051ce896310c8fa7a119f7635c9fd5c97c5081eb0c6a"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559307/publicacao/15784015 (capturada em 2026-11-04T20:32:43Z, SHA-256 da fonte `a353cf60c82598988315e75c62443a4694d371fbf7981569b8c928de58ff5819`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-05-15-5.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559307. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559307/publicacao/15784015 (capturada em 2026-11-04T20:32:43Z, SHA-256 da fonte `a353cf60c82598988315e75c62443a4694d371fbf7981569b8c928de58ff5819`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-05-15-5.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559307. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: ALTERA A RESOLUÇÃO 20, DE 30 DE NOVEMBRO DE 1971, CRIA E TRANSFORMA, NA FORMA DO ANEXO, FUNÇÕES DO GRUPO-DIREÇÃO E ASSISTENCIA INTERMEDIARIAS, E DA OUTRAS PROVIDENCIAS.
 

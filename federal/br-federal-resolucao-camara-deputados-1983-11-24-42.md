@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "c4521b4833fa69c5acbdcc159d916213c515a83896bfe4cedb8594f4a8531324"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559990/publicacao/15732453 (capturada em 2026-11-04T20:33:27Z, SHA-256 da fonte `66261612608a46c404c45d074ffca24e89781bcfe00939218df1cc9574a64306`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1983-11-24-42.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559990. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559990/publicacao/15732453 (capturada em 2026-11-04T20:33:27Z, SHA-256 da fonte `66261612608a46c404c45d074ffca24e89781bcfe00939218df1cc9574a64306`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1983-11-24-42.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559990. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: AUTORIZA O SENHOR DEPUTADO GILTON GARCIA A PARTICIPAR DE MISSÃO CULTURAL NO EXTERIOR.
 

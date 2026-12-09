@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "0f83f12e5452816ab6a2fc6ece4f78d2cb68a24c7ba93787bc6babb65a62084d"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/561154/publicacao/15807563 (capturada em 2026-11-04T19:48:23Z, SHA-256 da fonte `20f613ebcb2118dcc464e9436c5f29956896ed40429cc508a2eb0c900b4761cb`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-1987-08-13-3.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561154. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/561154/publicacao/15807563 (capturada em 2026-11-04T19:48:23Z, SHA-256 da fonte `20f613ebcb2118dcc464e9436c5f29956896ed40429cc508a2eb0c900b4761cb`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-1987-08-13-3.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561154. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: CONSTITUIÇÃO DE UMA COMISSÃO PARLAMENTAR MISTA DE INQUERITO PARA APURAR AS DENUNCIAS QUE VEEM SENDO FORMULADAS PELO JORNAL O ESTADO DE SÃO PAULO.
 

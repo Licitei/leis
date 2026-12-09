@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "a30b7c1fcdbcfb46d568d1713ea246bd27d78f8769e459945e1b9fd918ed5a5e"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/30911209/publicacao/30911262 (capturada em 2026-11-05T11:20:47Z, SHA-256 da fonte `9cd7bd0d84b6823dbb68677c0d9667a5e7840b6b7d9e957334e89756f4a74534`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2019-04-22-4.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/30911209. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/30911209/publicacao/30911262 (capturada em 2026-11-05T11:20:47Z, SHA-256 da fonte `9cd7bd0d84b6823dbb68677c0d9667a5e7840b6b7d9e957334e89756f4a74534`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2019-04-22-4.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/30911209. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Altera a Resolução do Senado Federal nº 42, de 2016, para estabelecer que a Instituição Fiscal Independente apresentará, até o encerramento de cada semestre, em reunião da Comissão de Assuntos Econômicos, a evolução do quadro fiscal brasileiro.
 

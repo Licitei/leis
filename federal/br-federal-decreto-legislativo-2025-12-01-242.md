@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "23a72b549881f963d454d44678ce4451830f9b9b1cf2eae90307dd0a0962d640"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/4f05d21e-0243-4d42-9182-91accf16b6f2/texto (capturada em 2026-11-05T13:02:49Z, SHA-256 da fonte `97cef4dcc0b2b1a7f65b6da1e77e396ed570789ea0afff7e43096799e722d904`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-01-242.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41797102. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/4f05d21e-0243-4d42-9182-91accf16b6f2/texto (capturada em 2026-11-05T13:02:49Z, SHA-256 da fonte `97cef4dcc0b2b1a7f65b6da1e77e396ed570789ea0afff7e43096799e722d904`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-01-242.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41797102. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Cultural e de Promoção Social Casimiro Mikucki para executar serviço de radiodifusão comunitária no Município de Ribeirão Bonito, Estado de São Paulo.
 

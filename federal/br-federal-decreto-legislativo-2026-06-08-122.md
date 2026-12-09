@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "29b6239ce1d85d5ac6c2ec54679d3b2e3a6ba24eb4a022d7958b0e84381cff87"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/4eb24c1b-bb08-4642-8a2a-c0e31ad2cf03/texto (capturada em 2026-11-04T20:12:58Z, SHA-256 da fonte `c7929ac71512a039cbc49ffc4080a7ec973e52fb1813a0f5d7a0afddc3c50642`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-122.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43384927. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/4eb24c1b-bb08-4642-8a2a-c0e31ad2cf03/texto (capturada em 2026-11-04T20:12:58Z, SHA-256 da fonte `c7929ac71512a039cbc49ffc4080a7ec973e52fb1813a0f5d7a0afddc3c50642`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-122.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43384927. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação de Comunicação e Rádio Comunitária do Bairro São Bernardo - Campinas para executar serviço de radiodifusão comunitária no Município de Campinas, Estado de São Paulo
 

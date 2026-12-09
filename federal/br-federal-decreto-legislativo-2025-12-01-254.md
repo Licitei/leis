@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "23f88a4ae0dade73d2b0973fd5e86ff0cc4c4bc2c144e699c964b5dd27d046fd"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/2a3ce756-b67c-4e65-a4d7-cef0a2372e18/texto (capturada em 2026-11-05T13:02:24Z, SHA-256 da fonte `15dc5a5e821982d9f86909770106d56b520276f18f91212212e6711b61aa99d9`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-01-254.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41796256. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/2a3ce756-b67c-4e65-a4d7-cef0a2372e18/texto (capturada em 2026-11-05T13:02:24Z, SHA-256 da fonte `15dc5a5e821982d9f86909770106d56b520276f18f91212212e6711b61aa99d9`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-01-254.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41796256. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação de Rádio Comunicação Comunitária Lafaiete para executar serviço de radiodifusão comunitária no Município de Conselheiro Lafaiete, Estado de Minas Gerais.
 

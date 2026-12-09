@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "aabecd53e3fb96becd255f38e7d9e1a6e71df43999ff01c5d312684c033f6b29"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/151c970d-efe2-43ac-aa20-4290b67d6497/texto (capturada em 2026-11-04T19:49:42Z, SHA-256 da fonte `8ccc4f650eb3f49202d5a7284d2d8bfe39a0829c0226040b8a28fe5a48677328`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-09-16-436.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43924237. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/151c970d-efe2-43ac-aa20-4290b67d6497/texto (capturada em 2026-11-04T19:49:42Z, SHA-256 da fonte `8ccc4f650eb3f49202d5a7284d2d8bfe39a0829c0226040b8a28fe5a48677328`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-09-16-436.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43924237. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a permissão outorgada à A Cidade Azul FM Radiodifusão Ltda. para explorar serviço de radiodifusão sonora em frequência modulada no Município de Capivari de Baixo, Estado de Santa Catarina.
 

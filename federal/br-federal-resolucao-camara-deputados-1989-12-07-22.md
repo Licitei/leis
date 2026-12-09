@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "64e9ef8bf596c3ae9425e40b8dad8b31ecd14fb7f15b6dd055cef56a19e66a0b"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559660/publicacao/15724931 (capturada em 2026-11-04T19:56:02Z, SHA-256 da fonte `3691faa03477bb4e137304595dc6471a7ad2baee0ce3c3f7e3af0598fe07bf43`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1989-12-07-22.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559660. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559660/publicacao/15724931 (capturada em 2026-11-04T19:56:02Z, SHA-256 da fonte `3691faa03477bb4e137304595dc6471a7ad2baee0ce3c3f7e3af0598fe07bf43`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1989-12-07-22.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559660. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: APROVA O RELATORIO, AS RECOMENDAÇÕES E AS CONCLUSÕES DA COMISSÃO PARLAMENTAR DE INQUERITO DESTINADA A INVESTIGAR IRREGULARIDADES OCORRIDAS NO INAMPS, INPS, IAPAS E DATAPREV.
 

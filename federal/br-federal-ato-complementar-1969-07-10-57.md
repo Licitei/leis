@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 5
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "fc4bf62b03a41e99c1c60506ee2db975ad65526ded5b46c4b1339417c0375b44"
-manifesto: "provas/especies-historicas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "ato-complementar-1965-1978"
 urn: "urn:lex:br:federal:ato.complementar:1969-07-10;57"
@@ -35,7 +35,7 @@ fonte_canal: "senado-sigen"
 
 <!-- nota-edicao:inicio -->
 
-> **Ato Complementar nº 57 de 10/07/1969 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/372527/publicacao/15642695 (capturada em 2026-11-04T19:35:02Z, SHA-256 `d90ed8e2e0e0b4f114317d301c1e120144423e192d99d60ce975170355c3ed7d`). Snapshot: `provas/especies-historicas/fontes/br-federal-ato-complementar-1969-07-10-57.html.xz`. O acervo não certifica vigência.
+> **Ato Complementar nº 57 de 10/07/1969 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/372527/publicacao/15642695 (capturada em 2026-11-04T19:35:02Z, SHA-256 `d90ed8e2e0e0b4f114317d301c1e120144423e192d99d60ce975170355c3ed7d`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/fontes/br-federal-ato-complementar-1969-07-10-57.html.xz`. O acervo não certifica vigência.
 >
 > Espécie: `ato-complementar` / série `ato-complementar-1965-1978`. Não misturar com lei complementar nem com emendas à CF/1988. Denominação e texto seguem a fonte, sem normalização editorial de natureza jurídica. Canal de captura: `senado-sigen` (normas.leg.br não indexa a maioria destas espécies históricas).
 >

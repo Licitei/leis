@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "eeed527f23ad83e993941582230bc8349edb12c54543a97f85a5003f2c559b14"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/43530970/publicacao/43535992 (capturada em 2026-11-04T19:53:26Z, SHA-256 da fonte `fc0a84d1ab47470f11de72dfd7695efb3777da14b124d4ca5f6b5497710fb42e`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2026-07-09-19.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43530970. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/43530970/publicacao/43535992 (capturada em 2026-11-04T19:53:26Z, SHA-256 da fonte `fc0a84d1ab47470f11de72dfd7695efb3777da14b124d4ca5f6b5497710fb42e`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2026-07-09-19.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43530970. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Institui a Frente Parlamentar Mista de Inteligência Artificial, Proteção de Dados e Segurança Digital.
 

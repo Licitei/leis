@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "5524b198a0953fe2af71f6d820c82e6a49476e6e2e639dd081d885bbd1789a1d"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/f35b142a-d2cd-4696-99cc-d3a26aa0cfe0/texto (capturada em 2026-11-05T12:57:31Z, SHA-256 da fonte `a49e9785236b46158e3037bb24890ca31a17cd99090eb54ae695744ad0e64e02`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-05-21-57.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43315659. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/f35b142a-d2cd-4696-99cc-d3a26aa0cfe0/texto (capturada em 2026-11-05T12:57:31Z, SHA-256 da fonte `a49e9785236b46158e3037bb24890ca31a17cd99090eb54ae695744ad0e64e02`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-05-21-57.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43315659. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que outorga autorização à Associação de Radiodifusão Comunitária de São Francisco do Piauí para executar serviço de radiodifusão comunitária no Município de São Francisco do Piauí, Estado do Piauí.
 

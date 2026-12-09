@@ -24,7 +24,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "7531b000d05108db5e200e31aea32c5b6d950c202e5309623266bccc1e7dfd9e"
-manifesto: "provas/federal-decretos-8001-9000/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/manifesto.json"
 contrato_versao: 1
 ---
 
@@ -32,13 +32,13 @@ contrato_versao: 1
 
 <!-- nota-edicao:inicio -->
 
-> **Edição histórica — Câmara dos Deputados — LegIn.** Fonte: https://www2.camara.gov.br/legin/fed/decret/2017/decreto-8990-15-fevereiro-2017-784332-publicacaooriginal-151996-pe.html (capturada em 2026-11-04T20:37:34Z, SHA-256 da fonte `02ab4e37f7c3be6ebdbc3e9a2156c511e939dfade33ed5158d6f68b4e18e7a2c`, SHA-256 do conteúdo sem script de proteção `02ab4e37f7c3be6ebdbc3e9a2156c511e939dfade33ed5158d6f68b4e18e7a2c`). Snapshot: `provas/federal-decretos-8001-9000/fontes/camara-D8990.htm.xz`. O acervo não certifica vigência.
+> **Edição histórica — Câmara dos Deputados — LegIn.** Fonte: https://www2.camara.gov.br/legin/fed/decret/2017/decreto-8990-15-fevereiro-2017-784332-publicacaooriginal-151996-pe.html (capturada em 2026-11-04T20:37:34Z, SHA-256 da fonte `02ab4e37f7c3be6ebdbc3e9a2156c511e939dfade33ed5158d6f68b4e18e7a2c`, SHA-256 do conteúdo sem script de proteção `02ab4e37f7c3be6ebdbc3e9a2156c511e939dfade33ed5158d6f68b4e18e7a2c`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/fontes/camara-D8990.htm.xz`. O acervo não certifica vigência.
 >
 > Página oficial da Câmara (publicação original). Notas, remissões, tabelas e trechos riscados da região normativa foram preservados literalmente.
 >
 > Texto entre `~~` é redação superada, vetada ou revogada que a fonte oficial mantém riscada; não é dispositivo em vigor. A presença deste arquivo no acervo não indica vigência.
 >
-> Prova de cobertura fonte→Markdown e reconversão: `provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2017-02-15-8990.json`.
+> Prova de cobertura fonte→Markdown e reconversão: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2017-02-15-8990.json`.
 
 <!-- nota-edicao:fim -->
 

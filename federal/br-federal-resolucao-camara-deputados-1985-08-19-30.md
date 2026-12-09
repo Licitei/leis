@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "b9d65619f938e78677f3e93c19151e6b589e4700e9bc2bfc60716870b2ab4ab7"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559805/publicacao/15822404 (capturada em 2026-11-04T20:27:02Z, SHA-256 da fonte `9ee0b5dff00b657c6fa12b115fa3e0aab33854fe27ff6f7333845a4bfa653588`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1985-08-19-30.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559805. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559805/publicacao/15822404 (capturada em 2026-11-04T20:27:02Z, SHA-256 da fonte `9ee0b5dff00b657c6fa12b115fa3e0aab33854fe27ff6f7333845a4bfa653588`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1985-08-19-30.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559805. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: CRIA A COMISSÃO DE PREVIDENCIA E ASSISTENCIA SOCIAL, E DA OUTRAS PROVIDENCIAS.
 

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "e1cae0ca081d97aa27bcb46e1b9f0878f66e2728121883c53a95fa8de436be46"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/f33d7774-cab2-475d-84d8-76a79c801675/texto (capturada em 2026-11-04T20:10:48Z, SHA-256 da fonte `754b4c35c65ea9d71908985bab8365d87d243e996ed57f8373faa16cc8ef4087`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-09-236.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43537774. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/f33d7774-cab2-475d-84d8-76a79c801675/texto (capturada em 2026-11-04T20:10:48Z, SHA-256 da fonte `754b4c35c65ea9d71908985bab8365d87d243e996ed57f8373faa16cc8ef4087`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-09-236.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43537774. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a concessão outorgada à Rádio Cultura de Campos Novos Ltda. para explorar serviço de radiodifusão sonora em onda média, posteriormente adaptado para o serviço de radiodifusão sonora em frequência modulada, no Município de Campos Novos, Estado de Santa Catarina.
 

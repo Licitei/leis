@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "182fd8a57957e618ac8aa7f1cc3074d7870600379a89f5d089648a281e699e6b"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/561159/publicacao/15652688 (capturada em 2026-11-04T19:47:10Z, SHA-256 da fonte `092effa7b44f9b2d6cbda63e8716875128a38cc6e7479470731f617914b534fb`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-1998-11-10-3.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561159. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/561159/publicacao/15652688 (capturada em 2026-11-04T19:47:10Z, SHA-256 da fonte `092effa7b44f9b2d6cbda63e8716875128a38cc6e7479470731f617914b534fb`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-1998-11-10-3.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561159. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: REGULA, A TITULO EXCEPCIONAL, A APRECIAÇÃO DO PROJETO DE LEI ORÇAMENTARIA ANUAL PARA O EXERCICIO FINANCEIRO DE 1999.
 

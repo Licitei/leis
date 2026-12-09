@@ -28,7 +28,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "5396b0ef70136d9b906695b944786f62eed111d4ff3338341abc151304c33699"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 anexo_fonte_alternativa_url: "https://www2.camara.leg.br/legin/fed/rescon/2014/resolucao-2-16-janeiro-2014-778014-publicacaooriginal-142934-pl.html"
 anexo_fonte_alternativa_sha256: "673b3c304f074dd937a4ece4c542c3704d21e24b6464e75da25b8280a1ff6eef"
@@ -37,7 +37,7 @@ anexo_bloqueio_senado: "PDF ANX Senado HTTP 200 com 0 bytes; peça recuperada em
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/561151/publicacao/15615395 (capturada em 2026-11-04T19:46:04Z, SHA-256 da fonte `1e49e07a54589e5eacde80f039d986f057831bff57b2df09268b371cebc8e2dc`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-2014-01-16-2.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561151. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/561151/publicacao/15615395 (capturada em 2026-11-04T19:46:04Z, SHA-256 da fonte `1e49e07a54589e5eacde80f039d986f057831bff57b2df09268b371cebc8e2dc`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-2014-01-16-2.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561151. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: DISPÕE SOBRE A COMISSÃO MISTA DO CONGRESSO NACIONAL DE ASSUNTOS RELACIONADOS  A COMUNIDADE DOS PAISES DE LINGUA PORTUGUESA, SUA COMPOSIÇÃO, ORGANIZAÇÃO E COMPETENCIAS.
 

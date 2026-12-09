@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "4a06b6f08b907e9a4c41bbcc92fc4a2a76a9064c77acda46918d8fae40ba8d03"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/867db955-7e94-4392-91d3-6bc7cb6ca17c/texto (capturada em 2026-11-04T19:51:42Z, SHA-256 da fonte `760e0125bbb494560dbac8de6cc4092db0b83c5a9f450fbbc7cb689d0020174a`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-24-373.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43700956. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/867db955-7e94-4392-91d3-6bc7cb6ca17c/texto (capturada em 2026-11-04T19:51:42Z, SHA-256 da fonte `760e0125bbb494560dbac8de6cc4092db0b83c5a9f450fbbc7cb689d0020174a`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-24-373.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43700956. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que outorga autorização à Associação Comunitária do Distrito de Angico - ASDA para executar serviço de radiodifusão comunitária no Município de Mairi, Estado da Bahia.
 

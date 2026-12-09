@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "5414b1970ad50bd8d1d343bef2243a64990daf667b32603f9cd53fa244f58fd8"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/17763224/publicacao/17763233 (capturada em 2026-11-05T11:23:13Z, SHA-256 da fonte `6950372c5d1c047e1d391c409bbb47e3639a6e9fe7644bef150f01662f5b8c7d`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2017-09-12-17.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/17763224. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/17763224/publicacao/17763233 (capturada em 2026-11-05T11:23:13Z, SHA-256 da fonte `6950372c5d1c047e1d391c409bbb47e3639a6e9fe7644bef150f01662f5b8c7d`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2017-09-12-17.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/17763224. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Município de Taubaté (SP) a contratar operação de crédito externo, com garantia da União, com a Corporação Andina de Fomento (CAF), no valor de até US$ 60.000.000,00 (sessenta milhões de dólares dos Estados Unidos da América).
 

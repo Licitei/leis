@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "23a1a022d6aef214f86881023bd39cf725b0bf577bae4d4909bc0e111bac24f1"
-manifesto: "provas/decretos-leis-lacunas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "decreto-lei"
 urn: "urn:lex:br:federal:decreto.lei:1943-06-16;5580"
@@ -34,7 +34,7 @@ tipo_catalogo: "DEL"
 
 <!-- nota-edicao:inicio -->
 
-> **Decreto-Lei nº 5580 de 1943-06-16 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/62fa8315-bc64-4def-b2fb-266e390a9c5b/texto (capturada em 2026-11-04T19:33:09Z, SHA-256 `0292e974ec52e8a8303453665f1c7d64c9a5d1112154e238198d02fcdef2c5f0`). Snapshot: `provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1943-06-16-5580.html.xz`. O acervo não certifica vigência.
+> **Decreto-Lei nº 5580 de 1943-06-16 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/62fa8315-bc64-4def-b2fb-266e390a9c5b/texto (capturada em 2026-11-04T19:33:09Z, SHA-256 `0292e974ec52e8a8303453665f1c7d64c9a5d1112154e238198d02fcdef2c5f0`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1943-06-16-5580.html.xz`. O acervo não certifica vigência.
 >
 > Tipo de catálogo Senado: `DEL`. Subtipo `DEL-mpv` (se aplicável) é preservado; vínculos de conversão em MPV exigem evidência própria, sem fusão de documentos.
 >

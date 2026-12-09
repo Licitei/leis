@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "ab3ae4028ae22762a06fa97c329cd59daa381da17f32810496470adcfcb780fb"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/f4390ea7-0db0-4bfd-bb32-c950f773ff64/texto (capturada em 2026-11-04T20:07:38Z, SHA-256 da fonte `2bdc98dc80f2de6e3b30eaa0fc47a3ae064ecea399803148193b99a17321fde7`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-10-295.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43663875. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/f4390ea7-0db0-4bfd-bb32-c950f773ff64/texto (capturada em 2026-11-04T20:07:38Z, SHA-256 da fonte `2bdc98dc80f2de6e3b30eaa0fc47a3ae064ecea399803148193b99a17321fde7`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-10-295.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43663875. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que outorga autorização à Associação Comunitária do Povoado Km 17 de Codó - ACOPOC para executar serviço de radiodifusão comunitária no Município de Codó, Estado do Maranhão.
 

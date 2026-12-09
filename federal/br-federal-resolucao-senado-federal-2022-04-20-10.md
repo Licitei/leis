@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "6f72bb9121852628d2dda924ddb85d3f886ba613b5006ce85e8441264acb45cc"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/35720735/publicacao/35721217 (capturada em 2026-11-04T20:22:15Z, SHA-256 da fonte `b7c45d7a1190327c65a24e729d8d2a511f0257e41628b257fc6a14be87d94325`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2022-04-20-10.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/35720735. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/35720735/publicacao/35721217 (capturada em 2026-11-04T20:22:15Z, SHA-256 da fonte `b7c45d7a1190327c65a24e729d8d2a511f0257e41628b257fc6a14be87d94325`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2022-04-20-10.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/35720735. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Denomina "Repórter Fotográfico Orlando Brito" a tribuna de imprensa do Plenário do Senado Federal.
 

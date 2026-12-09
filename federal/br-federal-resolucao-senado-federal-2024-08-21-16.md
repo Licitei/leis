@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "7c0fdaf0174610a92e314325717f1d767113d81ac8e5e7781cf4294149496f68"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/39483251/publicacao/39485211 (capturada em 2026-11-04T20:16:25Z, SHA-256 da fonte `d6125289f11cabb3bddc4ebca5f4b4a01459ea8438d9806380bbffe3e2fc68aa`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2024-08-21-16.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/39483251. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/39483251/publicacao/39485211 (capturada em 2026-11-04T20:16:25Z, SHA-256 da fonte `d6125289f11cabb3bddc4ebca5f4b4a01459ea8438d9806380bbffe3e2fc68aa`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2024-08-21-16.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/39483251. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Município de João Pessoa (PB) a contratar operação de crédito externo com a Agência Francesa de Desenvolvimento (AFD), com garantia da República Federativa do Brasil, no valor de até € 44.364.000,00 (quarenta e quatro milhões, trezentos e sessenta e quatro mil euros).
 

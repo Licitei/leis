@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "a297fe899f5be71bbb066d150b75007dfae8f5122e61d970385e3759aeae6a5d"
-manifesto: "provas/decretos-leis-lacunas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "decreto-lei"
 urn: "urn:lex:br:federal:decreto.lei:1942-11-27;5000"
@@ -34,7 +34,7 @@ tipo_catalogo: "DEL"
 
 <!-- nota-edicao:inicio -->
 
-> **Decreto-Lei nº 5000 de 1942-11-27 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/c202a6ad-eab7-460d-b078-fad8d24c3e06/texto (capturada em 2026-11-04T20:46:00Z, SHA-256 `1761dbc1bb043f090be5b65542abecc9b6d763df1c53d6370c1d3c13671ed33f`). Snapshot: `provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1942-11-27-5000.html.xz`. O acervo não certifica vigência.
+> **Decreto-Lei nº 5000 de 1942-11-27 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/c202a6ad-eab7-460d-b078-fad8d24c3e06/texto (capturada em 2026-11-04T20:46:00Z, SHA-256 `1761dbc1bb043f090be5b65542abecc9b6d763df1c53d6370c1d3c13671ed33f`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1942-11-27-5000.html.xz`. O acervo não certifica vigência.
 >
 > Tipo de catálogo Senado: `DEL`. Subtipo `DEL-mpv` (se aplicável) é preservado; vínculos de conversão em MPV exigem evidência própria, sem fusão de documentos.
 >

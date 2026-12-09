@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "8e7f6804448b620558c046b3bd41991d0ef9dadd2cda9e6947ce5a13d6fd4964"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/d1fe407a-1d1e-4e6e-8006-d1c6024908d1/texto (capturada em 2026-11-04T20:07:56Z, SHA-256 da fonte `2fb257a4374ec1e32c66e55d9578cc2c8698e24927e14b8be0ec5b7a6852b546`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-10-316.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43664709. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/d1fe407a-1d1e-4e6e-8006-d1c6024908d1/texto (capturada em 2026-11-04T20:07:56Z, SHA-256 da fonte `2fb257a4374ec1e32c66e55d9578cc2c8698e24927e14b8be0ec5b7a6852b546`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-10-316.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43664709. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Batataense Cultural - ABC para executar serviço de radiodifusão comunitária no Município de Batatais, Estado de São Paulo.
 

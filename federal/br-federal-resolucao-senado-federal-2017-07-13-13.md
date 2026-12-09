@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "979ccb06cbd392d5cec6d139ac003b0614af4198f5973915865e3ab053f01f5b"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/17728714/publicacao/17728723 (capturada em 2026-11-05T11:23:18Z, SHA-256 da fonte `088f8b0276a3f45fdb78076119e7d0c7ce544dea3d4a4c27bf28090712290135`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2017-07-13-13.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/17728714. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/17728714/publicacao/17728723 (capturada em 2026-11-05T11:23:18Z, SHA-256 da fonte `088f8b0276a3f45fdb78076119e7d0c7ce544dea3d4a4c27bf28090712290135`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2017-07-13-13.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/17728714. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Município de Belém (PA) a contratar operação de crédito externo, com garantia da República Federativa do Brasil, com o Banco Interamericano de Desenvolvimento (BID), no valor de até US$ 125.000.000,00 (cento e vinte e cinco milhões de dólares dos Estados Unidos da América).
 

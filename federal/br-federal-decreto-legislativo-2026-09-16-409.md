@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "b2e6a02ac3ac0423456f5d4892f8b5e4669729a798ce203caa776f2138ab4fac"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/640a4798-727d-4ee7-8913-f6e680e6f9bc/texto (capturada em 2026-11-04T19:50:07Z, SHA-256 da fonte `3cdbd08d68076d4b1c64f2500cc7b28b9164a27db430a50aa17c53832d20412c`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-09-16-409.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43927248. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/640a4798-727d-4ee7-8913-f6e680e6f9bc/texto (capturada em 2026-11-04T19:50:07Z, SHA-256 da fonte `3cdbd08d68076d4b1c64f2500cc7b28b9164a27db430a50aa17c53832d20412c`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-09-16-409.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43927248. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a permissão outorgada à Rádio Hortência Ltda. para explorar serviço de radiodifusão sonora em frequência modulada no Município de Corupá, Estado de Santa Catarina.
 

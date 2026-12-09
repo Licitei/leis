@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 5
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "342a86793c0885a93989e2b31650504b6fd0f01902e8ca2885a1a1bb17c1ef12"
-manifesto: "provas/especies-historicas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "ato-complementar-1965-1978"
 urn: "urn:lex:br:federal:ato.complementar:1970-07-08;91"
@@ -35,7 +35,7 @@ fonte_canal: "senado-sigen"
 
 <!-- nota-edicao:inicio -->
 
-> **Ato Complementar nº 91 de 08/07/1970 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/372561/publicacao/15783262 (capturada em 2026-11-04T19:33:46Z, SHA-256 `84674d6f14cc8e1b8034fe983da813c68b8cd627ce1d3cd84ec5765f379342a6`). Snapshot: `provas/especies-historicas/fontes/br-federal-ato-complementar-1970-07-08-91.html.xz`. O acervo não certifica vigência.
+> **Ato Complementar nº 91 de 08/07/1970 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/372561/publicacao/15783262 (capturada em 2026-11-04T19:33:46Z, SHA-256 `84674d6f14cc8e1b8034fe983da813c68b8cd627ce1d3cd84ec5765f379342a6`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/fontes/br-federal-ato-complementar-1970-07-08-91.html.xz`. O acervo não certifica vigência.
 >
 > Espécie: `ato-complementar` / série `ato-complementar-1965-1978`. Não misturar com lei complementar nem com emendas à CF/1988. Denominação e texto seguem a fonte, sem normalização editorial de natureza jurídica. Canal de captura: `senado-sigen` (normas.leg.br não indexa a maioria destas espécies históricas).
 >

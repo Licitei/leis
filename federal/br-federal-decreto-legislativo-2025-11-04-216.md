@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "0f877e9b74120b6eaf8920285ef3bd6fa2d9f127f2abe3cf1e71776fff55b06c"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/587a222e-c00f-4ff5-a421-bbb16223b225/texto (capturada em 2026-11-05T13:03:46Z, SHA-256 da fonte `35291cc0dfdc31c67f8ddb03ce9452723460dac2af5471f46b58590fe3075131`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-11-04-216.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41661233. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/587a222e-c00f-4ff5-a421-bbb16223b225/texto (capturada em 2026-11-05T13:03:46Z, SHA-256 da fonte `35291cc0dfdc31c67f8ddb03ce9452723460dac2af5471f46b58590fe3075131`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-11-04-216.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41661233. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Comunitária Rádio Golfinho FM para executar serviço de radiodifusão comunitária no Município de Imbé, Estado do Rio Grande do Sul.
 

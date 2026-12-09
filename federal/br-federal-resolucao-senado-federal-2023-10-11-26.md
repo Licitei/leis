@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "f8c4e9519101b8b6e102e8e1d120159411f2c4b6b232e64c565a2e890c35bed3"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/37713395/publicacao/37716723 (capturada em 2026-11-04T20:18:59Z, SHA-256 da fonte `bcf45dc1530afa77e96aa4e705d9ec3559409dd5f0329d86b0d393a570cf8555`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2023-10-11-26.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/37713395. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/37713395/publicacao/37716723 (capturada em 2026-11-04T20:18:59Z, SHA-256 da fonte `bcf45dc1530afa77e96aa4e705d9ec3559409dd5f0329d86b0d393a570cf8555`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2023-10-11-26.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/37713395. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza a Companhia Pernambucana de Saneamento (Compesa) a contratar operação de crédito externo com o New Development Bank (NDB), com garantia da República Federativa do Brasil, no valor de até US$ 202.000.000,00 (duzentos e dois milhões de dólares dos Estados Unidos da América).
 

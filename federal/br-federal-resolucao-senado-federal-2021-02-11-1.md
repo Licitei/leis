@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "0e2b0781f27b37cd2c815c0b094249c2bf53d658e89ef82eab3e5db60c1dbe9c"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/33230544/publicacao/33324350 (capturada em 2026-11-04T20:24:27Z, SHA-256 da fonte `a87f8cbe80ff5ca9c793a49c8e0eb4a1630324a1501e27fccbd74e9cf42683d8`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2021-02-11-1.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/33230544. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/33230544/publicacao/33324350 (capturada em 2026-11-04T20:24:27Z, SHA-256 da fonte `a87f8cbe80ff5ca9c793a49c8e0eb4a1630324a1501e27fccbd74e9cf42683d8`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2021-02-11-1.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/33230544. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza a República Federativa do Brasil a contratar operação de crédito externo no valor de até US$ 200.000.000,00 (duzentos milhões de dólares dos Estados Unidos da América), com o Banco Interamericano de Desenvolvimento (BID), cujos recursos destinam-se ao financiamento do "Programa Emergencial de Acesso a Crédito - FGI".
 

@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "8e3240693f26cb95cdf57ae50a78a4a747b26446d73fda25f25dcdd99e717b92"
-manifesto: "provas/mps-pre-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pre-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:1999-06-29;1890-63"
@@ -34,13 +34,13 @@ tipo_catalogo: "MPV-cs"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 1890, reedição 63 de 1999-06-29 — publicação original com anexos Câmara.** Fonte: https://normas.leg.br/api/public/binario/3631c0c9-5792-425e-bfaf-dce310d8d80d/texto (capturada em 2026-11-04T19:31:44Z, SHA-256 `dd87bab6dd8fbf649bd8b644398bb33709614f955f218133c70946d2375fe00b`). Snapshot: `provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1999-06-29-1890-63.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 1890, reedição 63 de 1999-06-29 — publicação original com anexos Câmara.** Fonte: https://normas.leg.br/api/public/binario/3631c0c9-5792-425e-bfaf-dce310d8d80d/texto (capturada em 2026-11-04T19:31:44Z, SHA-256 `dd87bab6dd8fbf649bd8b644398bb33709614f955f218133c70946d2375fe00b`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1999-06-29-1890-63.html.xz`. O acervo não certifica vigência.
 >
 > Série histórica pré-EC 32/2001 (issue #95). Tipo de catálogo: `MPV-cs`. Identidade `numero[-reedicao]` preservada; não fundir com a numeração contínua pós-11/09/2001 (#84).
 >
 > Anexos recuperados da Câmara (LexML→norma-pe), `.doc`→HTML→Markdown, no lugar do placeholder oficial do HTML normas.leg.br:
-> - `https://www2.camara.leg.br/legin/fed/medpro/1999/medidaprovisoria-1890-63-29-junho-1999-376941-anexo1-pe.doc` (SHA-256 `1688496c08442590e053f4b15649bb61fd19f9f68b85ac70899525585fa11aba`, snapshot `provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-1999-06-29-1890-63.0.medidaprovisoria-1890-63-29-junho-1999-376941-anexo1-pe.doc.xz`)
-> - `https://www2.camara.leg.br/legin/fed/medpro/1999/medidaprovisoria-1890-63-29-junho-1999-376941-anexo2-pe.doc` (SHA-256 `93eafb6c7db1763b983c5c115c306f20fe02a3043cb6a8e264d27fa5e2e50518`, snapshot `provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-1999-06-29-1890-63.1.medidaprovisoria-1890-63-29-junho-1999-376941-anexo2-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/1999/medidaprovisoria-1890-63-29-junho-1999-376941-anexo1-pe.doc` (SHA-256 `1688496c08442590e053f4b15649bb61fd19f9f68b85ac70899525585fa11aba`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-1999-06-29-1890-63.0.medidaprovisoria-1890-63-29-junho-1999-376941-anexo1-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/1999/medidaprovisoria-1890-63-29-junho-1999-376941-anexo2-pe.doc` (SHA-256 `93eafb6c7db1763b983c5c115c306f20fe02a3043cb6a8e264d27fa5e2e50518`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-1999-06-29-1890-63.1.medidaprovisoria-1890-63-29-junho-1999-376941-anexo2-pe.doc.xz`)
 >
 > Conversão/efeitos somente com evidência documentada; filtros #70 / rastreador #83.
 

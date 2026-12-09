@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "4e1601318cdc6150ee42e87b49b4ae8eee78a46422cf6103a13099aca3aa7077"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/fa54782c-5e5b-4cc7-8a80-45a8e714ca9d/texto (capturada em 2026-11-04T20:08:12Z, SHA-256 da fonte `095fd11150476bf8b79b618cd45f88a70feee71d0e5f6f6a2caa5d00ecf2cd2f`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-10-328.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43665230. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/fa54782c-5e5b-4cc7-8a80-45a8e714ca9d/texto (capturada em 2026-11-04T20:08:12Z, SHA-256 da fonte `095fd11150476bf8b79b618cd45f88a70feee71d0e5f6f6a2caa5d00ecf2cd2f`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-10-328.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43665230. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a concessão outorgada à Rádio Mirante do Maranhão Ltda. para explorar serviço de radiodifusão sonora em onda média, posteriormente adaptado para o serviço de radiodifusão sonora em frequência modulada, no Município de Imperatriz, Estado do Maranhão.
 

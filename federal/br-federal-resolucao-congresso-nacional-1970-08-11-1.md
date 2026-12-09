@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "d4c1a95efe1bd9df289e432051aa1e31d1781f399e43dc63a807fa425109d5a0"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/561098/publicacao/15758328 (capturada em 2026-11-04T19:49:06Z, SHA-256 da fonte `f4cda18cc2cecdeedecb3fa378e6a86c98de830dd3cf49d8fce7821488de1ff5`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-1970-08-11-1.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561098. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/561098/publicacao/15758328 (capturada em 2026-11-04T19:49:06Z, SHA-256 da fonte `f4cda18cc2cecdeedecb3fa378e6a86c98de830dd3cf49d8fce7821488de1ff5`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-1970-08-11-1.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561098. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: REGIMENTO COMUM DO CONGRESSO NACIONAL.
 

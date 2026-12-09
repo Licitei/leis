@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "cb5011ad8e11df5a88252a5646eb39614429231fec3e6cf20792a8e006c04d23"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559497/publicacao/15729805 (capturada em 2026-11-04T20:28:01Z, SHA-256 da fonte `f825c47fc92875d5bd02c548812cd51a90b09d3063f2b6084644fad00463a9db`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1985-06-17-14.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559497. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559497/publicacao/15729805 (capturada em 2026-11-04T20:28:01Z, SHA-256 da fonte `f825c47fc92875d5bd02c548812cd51a90b09d3063f2b6084644fad00463a9db`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1985-06-17-14.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559497. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: AUTORIZA O SENHOR DEPUTADO CELSO PEÇANHA A PARTICIPAR DE MISSÃO CULTURAL NO EXTERIOR.
 

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "6307a361ea9eaa06899f961ff7fd8d338a0de573b378329661ea611831c42baf"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/0ad52863-4064-49ff-9383-2d906e4d7525/texto (capturada em 2026-11-05T13:00:41Z, SHA-256 da fonte `4735f7a7066044a3e0dcbdd4907d6d9e9d037c81bba89587ff3d7170306259a7`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-23-291.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41882460. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/0ad52863-4064-49ff-9383-2d906e4d7525/texto (capturada em 2026-11-05T13:00:41Z, SHA-256 da fonte `4735f7a7066044a3e0dcbdd4907d6d9e9d037c81bba89587ff3d7170306259a7`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-23-291.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41882460. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Cultural de Comunicação de Governador Valadares Minas Gerais para executar serviço de radiodifusão comunitária no Município de Governador Valadares, Estado de Minas Gerais.
 

@@ -28,7 +28,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "abfdf587687a7c30307cb6fc9b9bbc0a10307fcf6be2cdd74cfef5a14e64c615"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 status_publicacao: "publicado-corpo-parcial"
 corpo_status: "parcial-remissao-explicita"
@@ -38,7 +38,7 @@ remissoes_literais: ["O texto do Acordo acima citado está publicado no Diário 
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/975bdae6-7485-48d2-95c9-94bb99f7738c/texto (capturada em 2026-11-04T19:51:09Z, SHA-256 da fonte `66cd09c4463e320941eb541f1d629f17970de6468d1e91ea671c1ede25331939`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-09-04-388.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43755333. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/975bdae6-7485-48d2-95c9-94bb99f7738c/texto (capturada em 2026-11-04T19:51:09Z, SHA-256 da fonte `66cd09c4463e320941eb541f1d629f17970de6468d1e91ea671c1ede25331939`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-09-04-388.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43755333. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o texto do Acordo de Cooperação Técnica entre o Governo da República Federativa do Brasil e o Governo do Reino do Camboja, assinado em Bangkok, em 2 de julho de 2021.
 

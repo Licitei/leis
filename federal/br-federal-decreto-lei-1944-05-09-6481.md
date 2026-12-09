@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "a5a03efccbb6bbeef090edcbdfcee61a789ff95f2cf62b24608f51b0079d8f3b"
-manifesto: "provas/decretos-leis-lacunas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "decreto-lei"
 urn: "urn:lex:br:federal:decreto.lei:1944-05-09;6481"
@@ -34,7 +34,7 @@ tipo_catalogo: "DEL"
 
 <!-- nota-edicao:inicio -->
 
-> **Decreto-Lei nº 6481 de 1944-05-09 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/05563bed-8e55-472d-889b-6eda0b2cbd9a/texto (capturada em 2026-11-04T19:32:58Z, SHA-256 `594de8c24ea08b125c6fe58c431620c7c7deeff09066aaa5ebcfec13b1919876`). Snapshot: `provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1944-05-09-6481.html.xz`. O acervo não certifica vigência.
+> **Decreto-Lei nº 6481 de 1944-05-09 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/05563bed-8e55-472d-889b-6eda0b2cbd9a/texto (capturada em 2026-11-04T19:32:58Z, SHA-256 `594de8c24ea08b125c6fe58c431620c7c7deeff09066aaa5ebcfec13b1919876`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1944-05-09-6481.html.xz`. O acervo não certifica vigência.
 >
 > Tipo de catálogo Senado: `DEL`. Subtipo `DEL-mpv` (se aplicável) é preservado; vínculos de conversão em MPV exigem evidência própria, sem fusão de documentos.
 >

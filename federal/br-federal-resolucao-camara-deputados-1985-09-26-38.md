@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "7563c9acfc342a71609da0260930b375cecfb628a42edb9ca01086ad5536ba07"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559934/publicacao/15735885 (capturada em 2026-11-04T20:26:39Z, SHA-256 da fonte `89e975a4ace8791fc7fda5c537a9e11bc164fddd1567169746113bf54fb760e6`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1985-09-26-38.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559934. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559934/publicacao/15735885 (capturada em 2026-11-04T20:26:39Z, SHA-256 da fonte `89e975a4ace8791fc7fda5c537a9e11bc164fddd1567169746113bf54fb760e6`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1985-09-26-38.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559934. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: AUTORIZA O SENHOR DEPUTADO SERGIO MOREIRA A PARTICIPAR DE MISSÃO CULTURAL NO EXTERIOR.
 

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "8991294e14127adaf4b01942ff69f81cbb310c2e3ef10cdf23c2b95630142f9a"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/27422992/publicacao/27423068 (capturada em 2026-11-05T11:22:02Z, SHA-256 da fonte `ea648929cad4b3295ba041d838af7cf6d4cebd72c1bae51b5236a16a6e193712`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2018-07-04-15.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/27422992. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/27422992/publicacao/27423068 (capturada em 2026-11-05T11:22:02Z, SHA-256 da fonte `ea648929cad4b3295ba041d838af7cf6d4cebd72c1bae51b5236a16a6e193712`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2018-07-04-15.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/27422992. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Altera a Resolução do Senado Federal nº 43, de 2001, para possibilitar aos consórcios públicos o recebimento de recursos decorrentes de operações de crédito.
 

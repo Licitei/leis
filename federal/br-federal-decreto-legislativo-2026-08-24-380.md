@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "405999944ef70b6d35f3b5396581d42df801cbe978ae7069ff2448b8880fefb3"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/5ebbd5f9-c54d-4317-b766-60aadbe85ad7/texto (capturada em 2026-11-04T19:51:31Z, SHA-256 da fonte `7b1c3857c0a0b7f52fac6fd0a07a4abd5fd8dc4b4751fdf6481610b032e5efc2`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-24-380.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43701181. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/5ebbd5f9-c54d-4317-b766-60aadbe85ad7/texto (capturada em 2026-11-04T19:51:31Z, SHA-256 da fonte `7b1c3857c0a0b7f52fac6fd0a07a4abd5fd8dc4b4751fdf6481610b032e5efc2`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-24-380.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43701181. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Água Boa Associação Comunitária - ABAC para executar serviço de radiodifusão comunitária no Município de Dourados, Estado de Mato Grosso do Sul.
 

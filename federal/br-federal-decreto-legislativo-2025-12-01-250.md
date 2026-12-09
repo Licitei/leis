@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "3c746ec45841d0b77c48ac9519a51b440ae4f350a48f6508f2cae3de6020e22f"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/5fee6a9c-8a4c-487d-b337-0a349afa6f92/texto (capturada em 2026-11-05T13:03:06Z, SHA-256 da fonte `dda5d9bc9f83b6b08d986942acd391562e38a3d2864213e3352057f429db97af`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-01-250.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41797318. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/5fee6a9c-8a4c-487d-b337-0a349afa6f92/texto (capturada em 2026-11-05T13:03:06Z, SHA-256 da fonte `dda5d9bc9f83b6b08d986942acd391562e38a3d2864213e3352057f429db97af`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-01-250.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41797318. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Comunitária Cultural Pampiana para executar serviço de radiodifusão comunitária no Município de Vila Nova do Sul, Estado do Rio Grande do Sul.
 

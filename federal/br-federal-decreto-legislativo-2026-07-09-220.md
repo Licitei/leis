@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "7437249a0f3179d359e2f58794af834c6cbf4eff3f4ba862f7005c00b278fd28"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/91409ea1-79b5-4747-907c-8f25263e8041/texto (capturada em 2026-11-04T20:10:58Z, SHA-256 da fonte `e1bac0269735d9d478477039ced36c39cf71db3a89a92c14871d594c0fb9a8bc`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-09-220.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43537614. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/91409ea1-79b5-4747-907c-8f25263e8041/texto (capturada em 2026-11-04T20:10:58Z, SHA-256 da fonte `e1bac0269735d9d478477039ced36c39cf71db3a89a92c14871d594c0fb9a8bc`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-09-220.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43537614. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Comunitária Betel FM para executar serviço de radiodifusão comunitária no Município de São Francisco do Sul, Estado de Santa Catarina.
 

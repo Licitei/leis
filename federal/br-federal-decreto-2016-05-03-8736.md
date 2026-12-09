@@ -24,7 +24,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "025cf28aa70df5a8ba551b8ca8becffc150489b699f1f1a85babded14ab50706"
-manifesto: "provas/federal-decretos-8001-9000/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/manifesto.json"
 contrato_versao: 1
 ---
 
@@ -32,13 +32,13 @@ contrato_versao: 1
 
 <!-- nota-edicao:inicio -->
 
-> **Edição histórica — Câmara dos Deputados — LegIn.** Fonte: https://www2.camara.gov.br/legin/fed/decret/2016/decreto-8736-3-maio-2016-782992-publicacaooriginal-150240-pe.html (capturada em 2026-11-04T20:28:31Z, SHA-256 da fonte `84e2c8bc6e87f3a8dee5c7ba221c29e1ba27834fec88ae281369f3daf6c6b350`, SHA-256 do conteúdo sem script de proteção `84e2c8bc6e87f3a8dee5c7ba221c29e1ba27834fec88ae281369f3daf6c6b350`). Snapshot: `provas/federal-decretos-8001-9000/fontes/camara-D8736.htm.xz`. O acervo não certifica vigência.
+> **Edição histórica — Câmara dos Deputados — LegIn.** Fonte: https://www2.camara.gov.br/legin/fed/decret/2016/decreto-8736-3-maio-2016-782992-publicacaooriginal-150240-pe.html (capturada em 2026-11-04T20:28:31Z, SHA-256 da fonte `84e2c8bc6e87f3a8dee5c7ba221c29e1ba27834fec88ae281369f3daf6c6b350`, SHA-256 do conteúdo sem script de proteção `84e2c8bc6e87f3a8dee5c7ba221c29e1ba27834fec88ae281369f3daf6c6b350`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/fontes/camara-D8736.htm.xz`. O acervo não certifica vigência.
 >
 > Página oficial da Câmara (publicação original). Notas, remissões, tabelas e trechos riscados da região normativa foram preservados literalmente.
 >
 > Texto entre `~~` é redação superada, vetada ou revogada que a fonte oficial mantém riscada; não é dispositivo em vigor. A presença deste arquivo no acervo não indica vigência.
 >
-> Prova de cobertura fonte→Markdown e reconversão: `provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2016-05-03-8736.json`.
+> Prova de cobertura fonte→Markdown e reconversão: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2016-05-03-8736.json`.
 
 <!-- nota-edicao:fim -->
 

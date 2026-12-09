@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "b0400bd5022f97aa75f5adb0dbf39d0400a3a2ddd4cb00611ecc8387e662841a"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560370/publicacao/15726810 (capturada em 2026-11-04T20:29:29Z, SHA-256 da fonte `788c2ef15ac6128ff5e42162d544a92bb50e527fb2d3655bdeab6b3be6329019`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-11-21-87.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560370. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560370/publicacao/15726810 (capturada em 2026-11-04T20:29:29Z, SHA-256 da fonte `788c2ef15ac6128ff5e42162d544a92bb50e527fb2d3655bdeab6b3be6329019`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-11-21-87.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560370. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: AUTORIZA O SENHOR DEPUTADO FRANCISCO PINTO A PARTICIPAR DE MISSÃO CULTURAL NO EXTERIOR.
 

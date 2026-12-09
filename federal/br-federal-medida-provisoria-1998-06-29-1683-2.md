@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "66168f8f4f0c63ef89f04fc1e63b8af665a469f11e3f2c625e46f0f7aac87995"
-manifesto: "provas/mps-pre-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pre-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:1998-06-29;1683-2"
@@ -34,7 +34,7 @@ tipo_catalogo: "MPV-cs"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 1683, reedição 2 de 1998-06-29 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/4a0eb48f-50b9-4e9c-b520-2b1564c2f0b6/texto (capturada em 2026-11-04T20:44:22Z, SHA-256 `0b9469e815d62331d4960aee2febe4e28b9f5d12e40bac2cb800df03a048d57d`). Snapshot: `provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-06-29-1683-2.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 1683, reedição 2 de 1998-06-29 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/4a0eb48f-50b9-4e9c-b520-2b1564c2f0b6/texto (capturada em 2026-11-04T20:44:22Z, SHA-256 `0b9469e815d62331d4960aee2febe4e28b9f5d12e40bac2cb800df03a048d57d`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-06-29-1683-2.html.xz`. O acervo não certifica vigência.
 >
 > Série histórica pré-EC 32/2001 (issue #95). Tipo de catálogo: `MPV-cs`. Identidade `numero[-reedicao]` preservada; não fundir com a numeração contínua pós-11/09/2001 (#84).
 >

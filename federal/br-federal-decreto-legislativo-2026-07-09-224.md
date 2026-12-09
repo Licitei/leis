@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "6af0daaf4359b94c6d5c0336bf3bb614caa258d6b3861548ea11a38ec5a4f762"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/c4d0632b-26e5-45e0-9d24-631c78b82e2a/texto (capturada em 2026-11-04T20:10:29Z, SHA-256 da fonte `9801a917870f7c3e3c31032c8eaf689078889fc23a174892418cdc3df5e72fc3`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-09-224.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43537407. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/c4d0632b-26e5-45e0-9d24-631c78b82e2a/texto (capturada em 2026-11-04T20:10:29Z, SHA-256 da fonte `9801a917870f7c3e3c31032c8eaf689078889fc23a174892418cdc3df5e72fc3`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-09-224.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43537407. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que outorga autorização à Associação Rádio Comunitária Agroana FM para executar serviço de radiodifusão comunitária no Município de Poconé, Estado do Mato Grosso.
 

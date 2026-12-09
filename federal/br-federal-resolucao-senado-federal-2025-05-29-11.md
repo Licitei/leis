@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "37dd2222b37ca723fca1cd596fd5e8dbb4b389094fa1c7dc0d9d93695ea3f288"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/40937357/publicacao/40938195 (capturada em 2026-11-04T19:55:43Z, SHA-256 da fonte `f773da14c3e7edf1c4ae52a641f93c36c34e4933a8c32c42844f446245e6e858`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2025-05-29-11.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/40937357. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/40937357/publicacao/40938195 (capturada em 2026-11-04T19:55:43Z, SHA-256 da fonte `f773da14c3e7edf1c4ae52a641f93c36c34e4933a8c32c42844f446245e6e858`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2025-05-29-11.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/40937357. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Estado de Pernambuco a contratar operação de crédito externo com o Banco Interamericano de Desenvolvimento (BID), com garantia da República Federativa do Brasil, no valor de US$ 32.800.000,00 (trinta e dois milhões e oitocentos mil dólares dos Estados Unidos da América).
 

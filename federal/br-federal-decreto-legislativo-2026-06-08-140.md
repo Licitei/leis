@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "352dae6616450917f04decadec782f6df162d7065bd4ca86fee9c5d3bc264658"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/79e2005c-ee0a-4f17-b038-711e1f6e72f2/texto (capturada em 2026-11-04T20:13:34Z, SHA-256 da fonte `0f6b33b73783b9dd58f1d49c9e6c8153fb9199a95394fff08ba93b36a5793684`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-140.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43383013. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/79e2005c-ee0a-4f17-b038-711e1f6e72f2/texto (capturada em 2026-11-04T20:13:34Z, SHA-256 da fonte `0f6b33b73783b9dd58f1d49c9e6c8153fb9199a95394fff08ba93b36a5793684`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-140.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43383013. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a permissão outorgada à Tempo FM Ltda. para explorar serviço de radiodifusão sonora em frequência modulada no Município de Fortaleza, Estado do Ceará.
 

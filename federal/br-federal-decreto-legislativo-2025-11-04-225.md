@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "96d63f99b229547f91c94db08d75f2acdd1004e667a517c04baf7ec29df6e9d0"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/d4ea2d6b-afc6-41a3-b167-50b1c3d7c1b9/texto (capturada em 2026-11-05T13:03:31Z, SHA-256 da fonte `0379761afde596cba6816825db685f4693bd9b0d7400c4144dad1dda8e504a8a`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-11-04-225.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41670461. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/d4ea2d6b-afc6-41a3-b167-50b1c3d7c1b9/texto (capturada em 2026-11-05T13:03:31Z, SHA-256 da fonte `0379761afde596cba6816825db685f4693bd9b0d7400c4144dad1dda8e504a8a`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-11-04-225.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41670461. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que outorga autorização à Associação Comunitária de Radiodifusão Cruviana para executar serviço de radiodifusão comunitária no Município de Boa Vista, Estado de Roraima.
 

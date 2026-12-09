@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "d09397794d4c0a10cf5bfc2bbed4c8b4c4d0cb244ec330d0fe42f371553b4caf"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559772/publicacao/15784392 (capturada em 2026-11-04T19:57:39Z, SHA-256 da fonte `b2ae63318128316e8934b914d8790cf2e3ee4c11bc9a48759e36d60edb405d1d`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1986-06-18-28.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559772. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559772/publicacao/15784392 (capturada em 2026-11-04T19:57:39Z, SHA-256 da fonte `b2ae63318128316e8934b914d8790cf2e3ee4c11bc9a48759e36d60edb405d1d`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1986-06-18-28.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559772. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: CRIA, NO GRUPO-ATIVIDADES DE APOIO LEGISLATIVO DO QUADRO PERMANENTE DA CAMARA DOS DEPUTADOS, AS CATEGORIAS FUNCIONAIS DE OPERADOR DE AUDIOVISUAL, OPERADOR DE MAQUINAS, AGENTE DE ENCADERNAÇÃO E DOURAÇÃO E DE AGENTE DE CONSERVAÇÃO E RESTAURAÇÃO, E DA OUTRAS PROVIDENCIAS.
 

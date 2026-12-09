@@ -24,7 +24,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "6eab4172bd2d491a41e3b4caa2fec9a3c1802cb90db08dab8c7106ad3d19c496"
-manifesto: "provas/federal-decretos-8001-9000/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/manifesto.json"
 contrato_versao: 1
 ---
 
@@ -32,13 +32,13 @@ contrato_versao: 1
 
 <!-- nota-edicao:inicio -->
 
-> **Edição histórica — Câmara dos Deputados — LegIn.** Fonte: https://www2.camara.gov.br/legin/fed/decret/2017/decreto-8974-24-janeiro-2017-784205-publicacaooriginal-151858-pe.html (capturada em 2026-11-04T20:36:49Z, SHA-256 da fonte `b338741bc537b9cfa6a460d9decfc339b15a2ae68bc51df8be145fd8d7639208`, SHA-256 do conteúdo sem script de proteção `b338741bc537b9cfa6a460d9decfc339b15a2ae68bc51df8be145fd8d7639208`). Snapshot: `provas/federal-decretos-8001-9000/fontes/camara-D8974.htm.xz`. O acervo não certifica vigência.
+> **Edição histórica — Câmara dos Deputados — LegIn.** Fonte: https://www2.camara.gov.br/legin/fed/decret/2017/decreto-8974-24-janeiro-2017-784205-publicacaooriginal-151858-pe.html (capturada em 2026-11-04T20:36:49Z, SHA-256 da fonte `b338741bc537b9cfa6a460d9decfc339b15a2ae68bc51df8be145fd8d7639208`, SHA-256 do conteúdo sem script de proteção `b338741bc537b9cfa6a460d9decfc339b15a2ae68bc51df8be145fd8d7639208`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/fontes/camara-D8974.htm.xz`. O acervo não certifica vigência.
 >
 > Página oficial da Câmara (publicação original). Notas, remissões, tabelas e trechos riscados da região normativa foram preservados literalmente.
 >
 > Texto entre `~~` é redação superada, vetada ou revogada que a fonte oficial mantém riscada; não é dispositivo em vigor. A presença deste arquivo no acervo não indica vigência.
 >
-> Prova de cobertura fonte→Markdown e reconversão: `provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2017-01-24-8974.json`.
+> Prova de cobertura fonte→Markdown e reconversão: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2017-01-24-8974.json`.
 
 <!-- nota-edicao:fim -->
 

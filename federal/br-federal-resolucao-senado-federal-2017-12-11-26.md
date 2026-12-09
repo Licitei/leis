@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "7dafce82d6d17e700393f7317aefc1f563c8464a9ee72ab4e1de51efd5bc9975"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/26318029/publicacao/26318149 (capturada em 2026-11-05T11:22:46Z, SHA-256 da fonte `5722fc20f52a7216f26b457c3bd2d84f3beb2f62f3d12b955bbab7cc8c40d966`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2017-12-11-26.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/26318029. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/26318029/publicacao/26318149 (capturada em 2026-11-05T11:22:46Z, SHA-256 da fonte `5722fc20f52a7216f26b457c3bd2d84f3beb2f62f3d12b955bbab7cc8c40d966`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2017-12-11-26.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/26318029. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Institui o Grupo Parlamentar Brasil-Nova Zelândia.
 

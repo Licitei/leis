@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "e29bc2b4836215c4f78a9faafe4db9d4a827d25be4b230688004683f69f4c25d"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/cf10ee02-41fc-4123-ab3b-65ec740c371a/texto (capturada em 2026-11-05T12:56:39Z, SHA-256 da fonte `a4839cef2961a46bfbc512041e28cdac15d2673bc4aa78cc06d28973274ce8a9`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-101.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43384565. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/cf10ee02-41fc-4123-ab3b-65ec740c371a/texto (capturada em 2026-11-05T12:56:39Z, SHA-256 da fonte `a4839cef2961a46bfbc512041e28cdac15d2673bc4aa78cc06d28973274ce8a9`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-101.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43384565. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que outorga autorização à Associação de Difusão Comunitária Guiomarense para executar serviço de radiodifusão comunitária no Município de Senador Guiomard, Estado do Acre.
 

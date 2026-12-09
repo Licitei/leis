@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "1d5a4791cd0487a6a3722c5ab1ab3e31e7bcc4a80c09d65acc323692f4b0b201"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/31624699/publicacao/31624786 (capturada em 2026-11-05T11:19:42Z, SHA-256 da fonte `a623320d58b674177890c4c11b73866b11a14cae7f3e598e9da1b1d75fa28baa`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2019-10-29-27.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/31624699. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/31624699/publicacao/31624786 (capturada em 2026-11-05T11:19:42Z, SHA-256 da fonte `a623320d58b674177890c4c11b73866b11a14cae7f3e598e9da1b1d75fa28baa`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2019-10-29-27.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/31624699. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Município de Vila Velha (ES) a contratar operação de crédito externo, com garantia da República Federativa do Brasil, com o Fundo Financeiro para o Desenvolvimento da Bacia do Prata (Fonplata), no valor de até US$ 27.600.000,00 (vinte e sete milhões e seiscentos mil dólares dos Estados Unidos da América).
 

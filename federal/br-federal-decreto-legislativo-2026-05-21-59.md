@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "af69d1de022550fedabca8910ebb2347d69a98989b7412389a272a2d602eb288"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/c2e1f960-cb03-4e1c-b4fa-4ea3e648d86d/texto (capturada em 2026-11-05T12:58:18Z, SHA-256 da fonte `2b7d32be4bafbd0b16f92a24b993a18cc77ba017bae864468a3df74fa1817ffe`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-05-21-59.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43315640. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/c2e1f960-cb03-4e1c-b4fa-4ea3e648d86d/texto (capturada em 2026-11-05T12:58:18Z, SHA-256 da fonte `2b7d32be4bafbd0b16f92a24b993a18cc77ba017bae864468a3df74fa1817ffe`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-05-21-59.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43315640. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Organização para Cidadania e Desenvolvimento de Umarizal Terezinha de Souza Fonseca para executar serviço de radiodifusão comunitária no Município de Umarizal, Estado do Rio Grande do Norte.
 

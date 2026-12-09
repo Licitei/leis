@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "058224797a97cc58b7eccb03004dcb298fee0faf6a257d374c34fd6dc9f3307b"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/582615/publicacao/15650033 (capturada em 2026-11-05T11:23:50Z, SHA-256 da fonte `d63526c13ef540dac93d266a4890f7fc653ea311bd97736e992e0b39c99016c0`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2016-12-20-43.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/582615. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/582615/publicacao/15650033 (capturada em 2026-11-05T11:23:50Z, SHA-256 da fonte `d63526c13ef540dac93d266a4890f7fc653ea311bd97736e992e0b39c99016c0`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2016-12-20-43.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/582615. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: INSTITUI A COMENDA NISE MAGALHÃES DA SILVEIRA, A SER CONFERIDA PELO SENADO FEDERAL A PERSONALIDADES QUE TENHAM OFERECIDO CONTRIBUIÇÃO RELEVANTE AO DESENVOLVIMENTO DE TÉCNICAS E CONDIÇÕES DE TRATAMENTO HUMANIZADO DA SAÚDE NO BRASIL.
 

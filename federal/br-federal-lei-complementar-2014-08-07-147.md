@@ -25,7 +25,7 @@ tabelas: 1
 imagens_omitidas: 1
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "20404a14f5a4f37f8d04678764ee9f48cb9a1f79ff2a6da9b1c9fc494a434ae2"
-manifesto: "provas/lc-complementares-68/reconciliacao-identidades.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/lc-complementares-68/reconciliacao-identidades.json"
 contrato_versao: 1
 orgao_emissor: "Congresso Nacional"
 serie_historica: "desconhecido"
@@ -39,9 +39,9 @@ Presidência da República Casa Civil Subchefia para Assuntos Jurídicos
 
 <!-- nota-edicao:inicio -->
 
-> **Edição Planalto — Lcp147.htm (lote lc-complementares-68, issue #68).** Fonte: https://www.planalto.gov.br/ccivil_03/leis/lcp/Lcp147.htm (capturada em 2026-11-04T19:57:24Z, SHA-256 `172164ee8f947c88eb14eb0b8623316f3e994518e02beb8b4be5167770cf7fb9`, conteúdo sem script de proteção `150665b7e71759ec336c5f40849be1ea5c162c6a97587538055a908689699b1c`). Snapshot: `provas/lc-complementares-68/fontes/planalto-lcp147.htm.xz`. O acervo não certifica vigência.
+> **Edição Planalto — Lcp147.htm (lote lc-complementares-68, issue #68).** Fonte: https://www.planalto.gov.br/ccivil_03/leis/lcp/Lcp147.htm (capturada em 2026-11-04T19:57:24Z, SHA-256 `172164ee8f947c88eb14eb0b8623316f3e994518e02beb8b4be5167770cf7fb9`, conteúdo sem script de proteção `150665b7e71759ec336c5f40849be1ea5c162c6a97587538055a908689699b1c`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/lc-complementares-68/fontes/planalto-lcp147.htm.xz`. O acervo não certifica vigência.
 >
-> A publicação original do Senado/normas.leg.br preservada em `provas/lc-complementares-68/fontes/br-federal-lei-complementar-2014-08-07-147.html.xz` termina em marcadores de anexo/tabela sem as peças tabulares; o Anexo Único com tabelas foi recuperado do Planalto. Snapshots do Senado permanecem como evidência.
+> A publicação original do Senado/normas.leg.br preservada em `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/lc-complementares-68/fontes/br-federal-lei-complementar-2014-08-07-147.html.xz` termina em marcadores de anexo/tabela sem as peças tabulares; o Anexo Único com tabelas foi recuperado do Planalto. Snapshots do Senado permanecem como evidência.
 >
 > 1 imagem(ns) institucional(is) omitida(s); tabelas do anexo convertidas para Markdown.
 

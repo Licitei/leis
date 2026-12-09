@@ -24,7 +24,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "4d4431108473ba979c2549b49b91feec114ed7e17f3fc1cfc008f22c815486a3"
-manifesto: "provas/federal-decretos-8001-9000/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/manifesto.json"
 contrato_versao: 1
 ---
 
@@ -38,7 +38,7 @@ Subchefia para Assuntos Jurídicos
 
 <!-- nota-edicao:inicio -->
 
-> **Edição histórica — Presidência da República — Planalto.** Fonte: https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/decreto/D8371.htm (capturada em 2026-11-04T20:43:39Z, SHA-256 da fonte `2a2b642b47d8c28c68892e165f42c958558679d0cc693be8cc80926db967732e`, SHA-256 do conteúdo sem script de proteção `da54bf407026d25bbba7610fe4732ded7aa9ae939439fbf4f76974359a223bcc`). Snapshot: `provas/federal-decretos-8001-9000/fontes/planalto-D8371.htm.xz`. O acervo não certifica vigência.
+> **Edição histórica — Presidência da República — Planalto.** Fonte: https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/decreto/D8371.htm (capturada em 2026-11-04T20:43:39Z, SHA-256 da fonte `2a2b642b47d8c28c68892e165f42c958558679d0cc693be8cc80926db967732e`, SHA-256 do conteúdo sem script de proteção `da54bf407026d25bbba7610fe4732ded7aa9ae939439fbf4f76974359a223bcc`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/fontes/planalto-D8371.htm.xz`. O acervo não certifica vigência.
 >
 > Página oficial do Planalto. Notas, remissões, tabelas e trechos riscados da página foram preservados literalmente. Não é republicação isolada do DOU.
 >
@@ -46,7 +46,7 @@ Subchefia para Assuntos Jurídicos
 >
 > Este texto não substitui o publicado no DOU de 12.12.2014
 >
-> Prova de cobertura fonte→Markdown e reconversão: `provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2014-12-11-8371.json`.
+> Prova de cobertura fonte→Markdown e reconversão: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2014-12-11-8371.json`.
 
 <!-- nota-edicao:fim -->
 

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "0b890fea451295a21e482ff594e5ba5cd41c7ebe37803d1d4e978fa177db150a"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559616/publicacao/15729628 (capturada em 2026-11-04T20:32:12Z, SHA-256 da fonte `fe570f044b39fcaeb701d81b43e5097bf8bba058e3f4953a3679ea4dba06c68b`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-05-22-20.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559616. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559616/publicacao/15729628 (capturada em 2026-11-04T20:32:12Z, SHA-256 da fonte `fe570f044b39fcaeb701d81b43e5097bf8bba058e3f4953a3679ea4dba06c68b`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-05-22-20.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559616. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: AUTORIZA O SENHOR DEPUTADO PEDRO SAMPAIO A PARTICIPAR DE MISSÃO CULTURAL NO EXTERIOR.
 

@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "c796bb85c336a0236dc5252e5f264096b665da2d6271331276d3e3be8671bbf9"
-manifesto: "provas/mps-pre-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pre-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:1999-01-13;1733-57"
@@ -34,13 +34,13 @@ tipo_catalogo: "MPV-cs"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 1733, reedição 57 de 1999-01-13 — publicação original com anexos Câmara.** Fonte: https://normas.leg.br/api/public/binario/076223de-071e-413e-a761-1ed635e880e6/texto (capturada em 2026-11-04T20:43:25Z, SHA-256 `41d02d60f3e7591a34aa45f38c460987ffc308bb980d3347f9bb8d46ddd15d07`). Snapshot: `provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1999-01-13-1733-57.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 1733, reedição 57 de 1999-01-13 — publicação original com anexos Câmara.** Fonte: https://normas.leg.br/api/public/binario/076223de-071e-413e-a761-1ed635e880e6/texto (capturada em 2026-11-04T20:43:25Z, SHA-256 `41d02d60f3e7591a34aa45f38c460987ffc308bb980d3347f9bb8d46ddd15d07`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1999-01-13-1733-57.html.xz`. O acervo não certifica vigência.
 >
 > Série histórica pré-EC 32/2001 (issue #95). Tipo de catálogo: `MPV-cs`. Identidade `numero[-reedicao]` preservada; não fundir com a numeração contínua pós-11/09/2001 (#84).
 >
 > Anexos recuperados da Câmara (LexML→norma-pe), `.doc`→HTML→Markdown, no lugar do placeholder oficial do HTML normas.leg.br:
-> - `https://www2.camara.leg.br/legin/fed/medpro/1999/medidaprovisoria-1733-57-13-janeiro-1999-322261-anexo1-pe.doc` (SHA-256 `166bfdbca9db229d7af27b190a470ac043233079452a24a9e7f7381c8dc4205b`, snapshot `provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-1999-01-13-1733-57.0.medidaprovisoria-1733-57-13-janeiro-1999-322261-anexo1-pe.doc.xz`)
-> - `https://www2.camara.leg.br/legin/fed/medpro/1999/medidaprovisoria-1733-57-13-janeiro-1999-322261-anexo2-pe.doc` (SHA-256 `a58a25c17302fa1966d017ba6b365f5e1683b4d97c5c3ce3b76841713a09bae5`, snapshot `provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-1999-01-13-1733-57.1.medidaprovisoria-1733-57-13-janeiro-1999-322261-anexo2-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/1999/medidaprovisoria-1733-57-13-janeiro-1999-322261-anexo1-pe.doc` (SHA-256 `166bfdbca9db229d7af27b190a470ac043233079452a24a9e7f7381c8dc4205b`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-1999-01-13-1733-57.0.medidaprovisoria-1733-57-13-janeiro-1999-322261-anexo1-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/1999/medidaprovisoria-1733-57-13-janeiro-1999-322261-anexo2-pe.doc` (SHA-256 `a58a25c17302fa1966d017ba6b365f5e1683b4d97c5c3ce3b76841713a09bae5`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-1999-01-13-1733-57.1.medidaprovisoria-1733-57-13-janeiro-1999-322261-anexo2-pe.doc.xz`)
 >
 > Conversão/efeitos somente com evidência documentada; filtros #70 / rastreador #83.
 

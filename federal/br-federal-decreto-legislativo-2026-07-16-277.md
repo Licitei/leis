@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "cec89189179c2512753b3c31411322e96f5368b9c36236fd3e2c67673bfb403c"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/e6a5998b-b298-42e4-9de0-2ddc59e28166/texto (capturada em 2026-11-04T20:09:35Z, SHA-256 da fonte `a92e13501e8846e9fa071d29ffd041d441a151794fd88aa41890a80cccb51638`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-16-277.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43564708. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/e6a5998b-b298-42e4-9de0-2ddc59e28166/texto (capturada em 2026-11-04T20:09:35Z, SHA-256 da fonte `a92e13501e8846e9fa071d29ffd041d441a151794fd88aa41890a80cccb51638`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-16-277.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43564708. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Cultural São Paulo das Missões para executar serviço de radiodifusão comunitária no Município de São Paulo das Missões, Estado do Rio Grande do Sul.
 

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "a322c41742f439f5f89efe48eeecbce086493b99527112c8154363306e146f1e"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/a6ad6c7c-0296-4559-8700-e98715d06e7f/texto (capturada em 2026-11-04T19:50:23Z, SHA-256 da fonte `637f64913839c5df813d231c2788c4e7bd160e5b3d77447d08db3c3b9204a914`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-09-16-440.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43926576. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/a6ad6c7c-0296-4559-8700-e98715d06e7f/texto (capturada em 2026-11-04T19:50:23Z, SHA-256 da fonte `637f64913839c5df813d231c2788c4e7bd160e5b3d77447d08db3c3b9204a914`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-09-16-440.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43926576. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a concessão outorgada à Fundação Inoversasul para explorar serviço de radiodifusão de sons e imagens no Município de Tubarão, Estado de Santa Catarina.
 

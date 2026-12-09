@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "0c50e2aae3c17caab5eeef80e4b40905adfbb15067d9f99fef04bf350194fa51"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/39941071/publicacao/39943303 (capturada em 2026-11-04T20:14:57Z, SHA-256 da fonte `5fff8eee0733e0ec7035eb0082e22ec0bb6b2671c28b7fe473a8fda2d982ec3b`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2024-12-12-40.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/39941071. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/39941071/publicacao/39943303 (capturada em 2026-11-04T20:14:57Z, SHA-256 da fonte `5fff8eee0733e0ec7035eb0082e22ec0bb6b2671c28b7fe473a8fda2d982ec3b`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2024-12-12-40.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/39941071. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Distrito Federal a contratar operação de crédito externo com o Banco Interamericano de Desenvolvimento (BID), com garantia da República Federativa do Brasil, no valor de US$ 72.700.000,00 (setenta e dois milhões e setecentos mil dólares dos Estados Unidos da América).
 

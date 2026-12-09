@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "68a6b0f9dcf83514c4866b54c573843cf9545b80d9a5089b375bf8f6238d15e8"
-manifesto: "provas/decretos-leis-lacunas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "decreto-lei"
 urn: "urn:lex:br:federal:decreto.lei:1945-04-11;7457"
@@ -34,7 +34,7 @@ tipo_catalogo: "DEL"
 
 <!-- nota-edicao:inicio -->
 
-> **Decreto-Lei nº 7457 de 1945-04-11 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/0efec9e5-1678-448f-8ee6-ece7f6d3bcb9/texto (capturada em 2026-11-04T19:32:46Z, SHA-256 `8731e4b187f33b5cbf49c193f1c9b96023bbe80d6eb5a126522e3c2fbcaa04d5`). Snapshot: `provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1945-04-11-7457.html.xz`. O acervo não certifica vigência.
+> **Decreto-Lei nº 7457 de 1945-04-11 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/0efec9e5-1678-448f-8ee6-ece7f6d3bcb9/texto (capturada em 2026-11-04T19:32:46Z, SHA-256 `8731e4b187f33b5cbf49c193f1c9b96023bbe80d6eb5a126522e3c2fbcaa04d5`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1945-04-11-7457.html.xz`. O acervo não certifica vigência.
 >
 > Tipo de catálogo Senado: `DEL`. Subtipo `DEL-mpv` (se aplicável) é preservado; vínculos de conversão em MPV exigem evidência própria, sem fusão de documentos.
 >

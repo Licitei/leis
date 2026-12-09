@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "9c7af42acba983914733e7abb7c2f45e50a0a0748c7146a12744c1f6838c05de"
-manifesto: "provas/mps-pre-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pre-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:1998-07-30;1707-1"
@@ -34,7 +34,7 @@ tipo_catalogo: "MPV-cs"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 1707, reedição 1 de 1998-07-30 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/c476e3e4-2e9e-44fe-9cb7-4035fbe69f8b/texto (capturada em 2026-11-04T20:43:36Z, SHA-256 `94174bb67c7d4b1d5df008a350a9c546c9d6cf609349202db84744c80b100cec`). Snapshot: `provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-07-30-1707-1.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 1707, reedição 1 de 1998-07-30 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/c476e3e4-2e9e-44fe-9cb7-4035fbe69f8b/texto (capturada em 2026-11-04T20:43:36Z, SHA-256 `94174bb67c7d4b1d5df008a350a9c546c9d6cf609349202db84744c80b100cec`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-07-30-1707-1.html.xz`. O acervo não certifica vigência.
 >
 > Série histórica pré-EC 32/2001 (issue #95). Tipo de catálogo: `MPV-cs`. Identidade `numero[-reedicao]` preservada; não fundir com a numeração contínua pós-11/09/2001 (#84).
 >

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "8ff42ddc017b2d88099f92e22c5af05b737bb39ad3e707932e53f927ecf2e34c"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/36492180/publicacao/36492370 (capturada em 2026-11-04T20:20:57Z, SHA-256 da fonte `f811873b82b39863cc2ff8ce5927358ab7447b53e433e7dd62e7bb29238d8e6d`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2022-10-11-38.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/36492180. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/36492180/publicacao/36492370 (capturada em 2026-11-04T20:20:57Z, SHA-256 da fonte `f811873b82b39863cc2ff8ce5927358ab7447b53e433e7dd62e7bb29238d8e6d`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2022-10-11-38.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/36492180. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Município de Criciúma, no Estado de Santa Catarina, a contratar operação de crédito externo com o Fundo Financeiro para o Desenvolvimento da Bacia do Prata (Fonplata), com garantia da República Federativa do Brasil, no valor de até US$ 25.000.000,00 (vinte e cinco milhões de dólares dos Estados Unidos da América).
 

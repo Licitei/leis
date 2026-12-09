@@ -24,7 +24,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "76679b9c107bb9a6c4e1f6f9cdf6dab3fbd6497b1ceeb0f3ca63e1091843ca64"
-manifesto: "provas/federal-decretos-8001-9000/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/manifesto.json"
 contrato_versao: 1
 ---
 
@@ -32,13 +32,13 @@ contrato_versao: 1
 
 <!-- nota-edicao:inicio -->
 
-> **Edição histórica — Câmara dos Deputados — LegIn.** Fonte: https://www2.camara.gov.br/legin/fed/decret/2014/decreto-8340-13-novembro-2014-779575-publicacaooriginal-145378-pe.html (capturada em 2026-11-04T20:18:28Z, SHA-256 da fonte `e361218c54a21bc18e4cbc448681ddc24f0b02c4fbf03c8aeaee2160f2911298`, SHA-256 do conteúdo sem script de proteção `e361218c54a21bc18e4cbc448681ddc24f0b02c4fbf03c8aeaee2160f2911298`). Snapshot: `provas/federal-decretos-8001-9000/fontes/camara-D8340.htm.xz`. O acervo não certifica vigência.
+> **Edição histórica — Câmara dos Deputados — LegIn.** Fonte: https://www2.camara.gov.br/legin/fed/decret/2014/decreto-8340-13-novembro-2014-779575-publicacaooriginal-145378-pe.html (capturada em 2026-11-04T20:18:28Z, SHA-256 da fonte `e361218c54a21bc18e4cbc448681ddc24f0b02c4fbf03c8aeaee2160f2911298`, SHA-256 do conteúdo sem script de proteção `e361218c54a21bc18e4cbc448681ddc24f0b02c4fbf03c8aeaee2160f2911298`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/fontes/camara-D8340.htm.xz`. O acervo não certifica vigência.
 >
 > Página oficial da Câmara (publicação original). Notas, remissões, tabelas e trechos riscados da região normativa foram preservados literalmente.
 >
 > Texto entre `~~` é redação superada, vetada ou revogada que a fonte oficial mantém riscada; não é dispositivo em vigor. A presença deste arquivo no acervo não indica vigência.
 >
-> Prova de cobertura fonte→Markdown e reconversão: `provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2014-11-13-8340.json`.
+> Prova de cobertura fonte→Markdown e reconversão: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2014-11-13-8340.json`.
 
 <!-- nota-edicao:fim -->
 

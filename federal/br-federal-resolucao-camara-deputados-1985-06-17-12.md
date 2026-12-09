@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "7feafb24af9e9745932e9311ceccc5be7863d99d23cc3653fe4eccadd89e753a"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559456/publicacao/15723472 (capturada em 2026-11-04T20:27:48Z, SHA-256 da fonte `44aa5d77fde5adf7e08bf06696efbff5e8bb9c3d46cf1dfe72de91fb70dbe434`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1985-06-17-12.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559456. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559456/publicacao/15723472 (capturada em 2026-11-04T20:27:48Z, SHA-256 da fonte `44aa5d77fde5adf7e08bf06696efbff5e8bb9c3d46cf1dfe72de91fb70dbe434`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1985-06-17-12.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559456. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: AUTORIZA O SENHOR DEPUTADO FLAVIO FLORES DA CUNHA BIERRENBACH A PARTICIPAR DE MISSÃO CULTURAL NO EXTERIOR.
 

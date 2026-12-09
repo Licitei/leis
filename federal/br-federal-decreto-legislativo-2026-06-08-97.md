@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "4f11dee736daaa41f1d5239f579f14f0985fab800b423700f4ae90910e33464f"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/13e49014-c84b-4549-bb1e-1782ddaf9142/texto (capturada em 2026-11-04T20:13:04Z, SHA-256 da fonte `8eece59c43e8b5d30d943a4f1bbad86520bbfd9a269e76055ff9a717c8e7cd22`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-97.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43384155. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/13e49014-c84b-4549-bb1e-1782ddaf9142/texto (capturada em 2026-11-04T20:13:04Z, SHA-256 da fonte `8eece59c43e8b5d30d943a4f1bbad86520bbfd9a269e76055ff9a717c8e7cd22`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-97.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43384155. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Comunitária Rádio Transversal para executar serviço de radiodifusão comunitária no Município de Salto de Pirapora, Estado de São Paulo.
 

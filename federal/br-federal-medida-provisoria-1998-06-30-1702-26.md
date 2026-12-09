@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "0d1cb67c15cd49b6a52b2a397d94196c816feaa9b6de36c8078bf3a764eb2385"
-manifesto: "provas/mps-pre-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pre-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:1998-06-30;1702-26"
@@ -34,7 +34,7 @@ tipo_catalogo: "MPV-cs"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 1702, reedição 26 de 1998-06-30 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/d834ccf2-5244-4c96-9365-d1f799613331/texto (capturada em 2026-11-04T20:44:06Z, SHA-256 `4fcfe997201a48bbd2e56c0290980293398584976ea55bb3311c4d3da44515f0`). Snapshot: `provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-06-30-1702-26.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 1702, reedição 26 de 1998-06-30 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/d834ccf2-5244-4c96-9365-d1f799613331/texto (capturada em 2026-11-04T20:44:06Z, SHA-256 `4fcfe997201a48bbd2e56c0290980293398584976ea55bb3311c4d3da44515f0`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-06-30-1702-26.html.xz`. O acervo não certifica vigência.
 >
 > Série histórica pré-EC 32/2001 (issue #95). Tipo de catálogo: `MPV-cs`. Identidade `numero[-reedicao]` preservada; não fundir com a numeração contínua pós-11/09/2001 (#84).
 >

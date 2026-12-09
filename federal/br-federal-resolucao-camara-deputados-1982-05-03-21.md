@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "55d5d8291a026b9701256ea5f7322355b46b8966d0edbe03bcfb3bea42944458"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559635/publicacao/15726989 (capturada em 2026-11-04T20:35:51Z, SHA-256 da fonte `b89f6246079c9724603789d2c15f9b36803d94a7942d63578ac3bc93d34c9ab0`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1982-05-03-21.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559635. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559635/publicacao/15726989 (capturada em 2026-11-04T20:35:51Z, SHA-256 da fonte `b89f6246079c9724603789d2c15f9b36803d94a7942d63578ac3bc93d34c9ab0`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1982-05-03-21.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559635. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: AUTORIZA O SENHOR DEPUTADO ROGERIO REGO A PARTICIPAR DE MISSÃO CULTURAL NO EXTERIOR.
 

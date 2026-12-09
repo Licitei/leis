@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "56268da2a0f755a5c3c0d425714c0ba9796e4a8c15d53685d65f5b9266ec5324"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/13e6f754-4c47-4eef-8e11-49bb7eb029f2/texto (capturada em 2026-11-04T19:49:46Z, SHA-256 da fonte `7fdcb078161e6ee3f80510683e3ce700dd47e5c202982f92c45d2b4f90202a12`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-09-16-410.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43927328. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/13e6f754-4c47-4eef-8e11-49bb7eb029f2/texto (capturada em 2026-11-04T19:49:46Z, SHA-256 da fonte `7fdcb078161e6ee3f80510683e3ce700dd47e5c202982f92c45d2b4f90202a12`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-09-16-410.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43927328. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a permissão outorgada à Rádio Tropical FM Ltda. para explorar serviço de radiodifusão sonora em frequência modulada no Município de Treze Tílias, Estado de Santa Catarina.
 

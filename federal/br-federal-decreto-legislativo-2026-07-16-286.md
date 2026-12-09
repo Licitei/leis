@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "6cede39fa3c6415d42255ff29caa37f795f1f300580e2242a585952fdbe588bf"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/ebe27c3d-ddb3-4b57-8ede-06f415f56a03/texto (capturada em 2026-11-04T20:09:26Z, SHA-256 da fonte `395889b14d03f37ee1b457b248096970f97fd6aaa3cbf40ae10c9b2f1316604f`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-16-286.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43563685. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/ebe27c3d-ddb3-4b57-8ede-06f415f56a03/texto (capturada em 2026-11-04T20:09:26Z, SHA-256 da fonte `395889b14d03f37ee1b457b248096970f97fd6aaa3cbf40ae10c9b2f1316604f`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-16-286.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43563685. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que outorga autorização à Associação dos Moradores e Produtores Rurais de Salsa e Região para executar serviço de radiodifusão comunitária no Município de Quixelô, Estado do Ceará.
 

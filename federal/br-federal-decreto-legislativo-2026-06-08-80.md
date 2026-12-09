@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "d9ec6ab5a506e8f8927726f439a705d967a04feed1fdf407268239067063000f"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/271679b1-aebc-451e-95c5-384e6c96df38/texto (capturada em 2026-11-04T20:13:37Z, SHA-256 da fonte `685c68d279b390ed46ae0aedd1906294b7af34a138a563e5a4ba1b5bd144d231`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-80.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43383548. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/271679b1-aebc-451e-95c5-384e6c96df38/texto (capturada em 2026-11-04T20:13:37Z, SHA-256 da fonte `685c68d279b390ed46ae0aedd1906294b7af34a138a563e5a4ba1b5bd144d231`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-80.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43383548. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a permissão outorgada à Rádio e TV Maíra Ltda. para explorar serviço de radiodifusão sonora em frequência modulada no Município de Manoel Urbano, Estado do Acre.
 

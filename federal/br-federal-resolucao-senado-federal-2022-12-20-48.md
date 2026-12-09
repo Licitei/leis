@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "b82b7bbc7165432e5bd2f18a2fc3f119898e64a84fb7ef83581af9c1b8c36fa2"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/36820629/publicacao/36820874 (capturada em 2026-11-04T20:20:26Z, SHA-256 da fonte `0589516794b5482eee80d15590a2b9d8860494862ffb406ecd94df2948e1e191`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2022-12-20-48.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/36820629. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/36820629/publicacao/36820874 (capturada em 2026-11-04T20:20:26Z, SHA-256 da fonte `0589516794b5482eee80d15590a2b9d8860494862ffb406ecd94df2948e1e191`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2022-12-20-48.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/36820629. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Denomina “Academia Pedro Ricardo Araujo Carvalho” a academia de treinamento dos servidores da Polícia Legislativa do Senado Federal.
 

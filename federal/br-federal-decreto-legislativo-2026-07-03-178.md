@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "f8edbdfacf033cfe316a6383bebad538bb6a60bbd156dd29d53587078d2fa8ce"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/6b42e74c-c3b3-4bd2-ac69-5dae81044222/texto (capturada em 2026-11-04T20:11:52Z, SHA-256 da fonte `d22a6db007a15f9899ba53b41d8b5adc8a3e97e0ecc66a89f61a86f15040b1da`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-03-178.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43485423. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/6b42e74c-c3b3-4bd2-ac69-5dae81044222/texto (capturada em 2026-11-04T20:11:52Z, SHA-256 da fonte `d22a6db007a15f9899ba53b41d8b5adc8a3e97e0ecc66a89f61a86f15040b1da`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-03-178.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43485423. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que outorga autorização à Associação Comunitária de Radiodifusão Tabajara FM para executar serviço de radiodifusão comunitária no Município de Petrolina, Estado de Pernambuco.
 

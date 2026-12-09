@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "af682880911d4d737ec6d71383cb4781f5c0685cfcab92c3e2f6628ebd092207"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/35135408/publicacao/35136201 (capturada em 2026-11-04T20:23:13Z, SHA-256 da fonte `84d6d00b623b13b7ae5175c924c8ce91977dc0a24bbc5886c6ddd563854f6510`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2021-11-11-33.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/35135408. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/35135408/publicacao/35136201 (capturada em 2026-11-04T20:23:13Z, SHA-256 da fonte `84d6d00b623b13b7ae5175c924c8ce91977dc0a24bbc5886c6ddd563854f6510`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2021-11-11-33.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/35135408. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Institui o Grupo Parlamentar Brasil-Confederação Suíça.
 

@@ -24,7 +24,7 @@ tabelas: 6
 imagens_omitidas: 1
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "0c4cf6d57ac19e18d633f9b7a3c042f844d9303fcfd5bc1e05308bbf304f5f6b"
-manifesto: "provas/federal-decretos-8001-9000/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/manifesto.json"
 contrato_versao: 1
 ---
 
@@ -34,7 +34,7 @@ Presidência da República Secretaria-Geral Subchefia para Assuntos Jurídicos
 
 <!-- nota-edicao:inicio -->
 
-> **Edição histórica — Presidência da República — Planalto.** Fonte: https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/decreto/D8900.htm (capturada em 2026-11-04T19:28:37Z, SHA-256 da fonte `83972320b91f21fd53ad401134f52275fc1f2a3960bac9ac8164e3971376ece5`, SHA-256 do conteúdo sem script de proteção `959e19f2374ef96bb39b4a29fee00d1366fc4c0a17f48f63fe80272774d77c8a`). Snapshot: `provas/federal-decretos-8001-9000/fontes/D8900.htm.xz`. O acervo não certifica vigência.
+> **Edição histórica — Presidência da República — Planalto.** Fonte: https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/decreto/D8900.htm (capturada em 2026-11-04T19:28:37Z, SHA-256 da fonte `83972320b91f21fd53ad401134f52275fc1f2a3960bac9ac8164e3971376ece5`, SHA-256 do conteúdo sem script de proteção `959e19f2374ef96bb39b4a29fee00d1366fc4c0a17f48f63fe80272774d77c8a`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/fontes/D8900.htm.xz`. O acervo não certifica vigência.
 >
 > Página oficial do Planalto. Notas, remissões, tabelas e trechos riscados da página foram preservados literalmente. Não é republicação isolada do DOU.
 >
@@ -42,7 +42,7 @@ Presidência da República Secretaria-Geral Subchefia para Assuntos Jurídicos
 >
 > Este texto não substitui o publicado no DOU de 11.11.2016
 >
-> Prova de cobertura fonte→Markdown e reconversão: `provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2016-11-10-8900.json`.
+> Prova de cobertura fonte→Markdown e reconversão: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2016-11-10-8900.json`.
 >
 > 1 imagem(ns) institucional(is) do cabeçalho da página foram omitidas do Markdown (brasão/logotipo sem texto jurídico).
 >

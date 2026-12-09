@@ -25,7 +25,7 @@ tabelas: 2
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "e787c5454e83dc67bd295ac0c99c66bca946fb3aa79a53167df17478d2226130"
-manifesto: "provas/mps-pos-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pos-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:2002-11-29;81"
@@ -33,14 +33,14 @@ urn: "urn:lex:br:federal:medida.provisoria:2002-11-29;81"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 81 de 2002-11-29 — publicação original (normas.leg.br/Senado)** com anexos Câmara.** Fonte corpo: https://normas.leg.br/api/public/binario/b2a01a24-658f-4f3d-ba31-97e34fa8b8e3/texto (capturada em 2026-11-04T19:17:07Z, SHA-256 `dc872081b86133691be3446fa08a3f60769916316529befdb0a447ae7d662a13`). Snapshot: `provas/mps-pos-ec32/fontes/br-federal-medida-provisoria-2002-11-29-81.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 81 de 2002-11-29 — publicação original (normas.leg.br/Senado)** com anexos Câmara.** Fonte corpo: https://normas.leg.br/api/public/binario/b2a01a24-658f-4f3d-ba31-97e34fa8b8e3/texto (capturada em 2026-11-04T19:17:07Z, SHA-256 `dc872081b86133691be3446fa08a3f60769916316529befdb0a447ae7d662a13`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/fontes/br-federal-medida-provisoria-2002-11-29-81.html.xz`. O acervo não certifica vigência.
 >
 > Série pós-EC 32/2001 (numeração contínua sem reedição). Não fundir com MPs/reedições anteriores a 11/09/2001 (issue #95).
 >
 > Vínculos declarados na fonte (sem inferência de vigência): Medida Provisória nº 81/2002 : Lei nº 10.644 de 14/03/2003 (https://www.congressonacional.leg.br/materias/pesquisa/-/materia/53385)
 >
 > Anexos recuperados da Câmara dos Deputados (ficha LexML→norma-pe), convertidos de `.doc` via LibreOffice→HTML→Markdown, substituindo o placeholder oficial de anexo/tabela do HTML normas.leg.br:
-> - `https://www2.camara.leg.br/legin/fed/medpro/2002/medidaprovisoria-81-29-novembro-2002-487421-anexo1-pe.doc` (SHA-256 `9f09ca0a31566c3a1652d431022cf077f30d0d43fa3ddb4b4c46e96043a7ad9a`, snapshot `provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2002-11-29-81.0.medidaprovisoria-81-29-novembro-2002-487421-anexo1-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/2002/medidaprovisoria-81-29-novembro-2002-487421-anexo1-pe.doc` (SHA-256 `9f09ca0a31566c3a1652d431022cf077f30d0d43fa3ddb4b4c46e96043a7ad9a`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2002-11-29-81.0.medidaprovisoria-81-29-novembro-2002-487421-anexo1-pe.doc.xz`)
 >
 > Situação parlamentar, conversão em lei, rejeição ou perda de eficácia exigem evidência própria; ausência de arquivo ou tipo de catálogo não as substitui.
 

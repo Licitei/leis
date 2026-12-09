@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "960b4ffb451b42b93740e9d4579c8c21d9af8cf6c71473bbf3b5d969d41616f7"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/d9ed3520-4fcb-46db-befa-76922ae827f5/texto (capturada em 2026-11-04T20:12:43Z, SHA-256 da fonte `59b1d8ba4cb70662081b25630d98876bff5fc93f77819ce4ef5d5fb10e6bd39d`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-22-157.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43446121. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/d9ed3520-4fcb-46db-befa-76922ae827f5/texto (capturada em 2026-11-04T20:12:43Z, SHA-256 da fonte `59b1d8ba4cb70662081b25630d98876bff5fc93f77819ce4ef5d5fb10e6bd39d`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-22-157.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43446121. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Comunitária Soledadense para executar serviço de radiodifusão comunitária no Município de Soledade de Minas, Estado de Minas Gerais.
 

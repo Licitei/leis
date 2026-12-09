@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "17fb7307586611887d68e2c3fd8e7135a50494f29d73f8ff1f69ced19769176e"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/40937243/publicacao/40938514 (capturada em 2026-11-04T19:55:51Z, SHA-256 da fonte `3a311df40b9678c621d1fda15f8956413c8d971d769e66e08f3277e564242318`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2025-05-29-7.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/40937243. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/40937243/publicacao/40938514 (capturada em 2026-11-04T19:55:51Z, SHA-256 da fonte `3a311df40b9678c621d1fda15f8956413c8d971d769e66e08f3277e564242318`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2025-05-29-7.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/40937243. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Institui o Grupo Parlamentar Brasil-União Europeia.
 

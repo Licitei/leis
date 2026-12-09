@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "9be034e5ceb60fdd8b9fc6449303747ca668c014960a6c7d1dcf276eee8d8183"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559695/publicacao/15822152 (capturada em 2026-11-04T20:34:12Z, SHA-256 da fonte `75a264a709d62d18c653fbf992720876012fde9e526e96a69af5c67fb20ec908`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1983-06-27-24.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559695. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559695/publicacao/15822152 (capturada em 2026-11-04T20:34:12Z, SHA-256 da fonte `75a264a709d62d18c653fbf992720876012fde9e526e96a69af5c67fb20ec908`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1983-06-27-24.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559695. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: ALTERA DISPOSITIVO DA RESOLUÇÃO 30, DE 31 DE OUTUBRO DE 1972 - REGIMENTO INTERNO DA CAMARA DOS DEPUTADOS, E DA OUTRAS PROVIDENCIAS.
 

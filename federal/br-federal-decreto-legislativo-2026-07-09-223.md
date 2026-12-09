@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "552aed95b7daa1b2ec60e4d778a328b7f757947b816c18aaca1f3165493b9007"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/6bdc0a9b-04f8-4d86-a1d8-da1acdf72028/texto (capturada em 2026-11-04T20:10:32Z, SHA-256 da fonte `49501d1a473b34df7e282461433dcb1975679031b9067d868354da3daf0bec4c`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-09-223.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43537375. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/6bdc0a9b-04f8-4d86-a1d8-da1acdf72028/texto (capturada em 2026-11-04T20:10:32Z, SHA-256 da fonte `49501d1a473b34df7e282461433dcb1975679031b9067d868354da3daf0bec4c`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-09-223.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43537375. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que outorga autorização à Associação de Desenvolvimento Artístico e Cultural de Nova Monte Verde - ADAC para executar serviço de radiodifusão comunitária no Município de Nova Monte Verde, Estado de Mato Grosso.
 

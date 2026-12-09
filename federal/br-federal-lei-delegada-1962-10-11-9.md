@@ -24,7 +24,7 @@ tabelas: 3
 imagens_omitidas: 1
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "2092b0e953c07228bec41c9ce2c15e7409290facdbee2f021edbb5307d23c2e0"
-manifesto: "provas/leis-delegadas/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/leis-delegadas/manifesto.json"
 contrato_versao: 1
 ---
 
@@ -34,13 +34,13 @@ Presidência da República Casa Civil Subchefia para Assuntos Jurídicos
 
 <!-- nota-edicao:inicio -->
 
-> **Edição histórica — Presidência da República — Planalto.** Fonte: https://www.planalto.gov.br/ccivil_03/leis/ldl/ldl09.htm (capturada em 2026-11-04T18:54:31Z, SHA-256 da fonte `76c482bb2f8578fd301fbb3cde4d6986d20bacb24cb0300abb32babd8a2ef2d4`, SHA-256 do conteúdo sem script de proteção `ff578d1ffcfc239fec9d89fe216603b1222bc3d154ffa4e49d4c7e4174251c23`). Snapshot: `provas/leis-delegadas/fontes/planalto-ldl09.htm.xz`. O acervo não certifica vigência.
+> **Edição histórica — Presidência da República — Planalto.** Fonte: https://www.planalto.gov.br/ccivil_03/leis/ldl/ldl09.htm (capturada em 2026-11-04T18:54:31Z, SHA-256 da fonte `76c482bb2f8578fd301fbb3cde4d6986d20bacb24cb0300abb32babd8a2ef2d4`, SHA-256 do conteúdo sem script de proteção `ff578d1ffcfc239fec9d89fe216603b1222bc3d154ffa4e49d4c7e4174251c23`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/leis-delegadas/fontes/planalto-ldl09.htm.xz`. O acervo não certifica vigência.
 >
 > Página oficial do Planalto (`ldlNN.htm`). Notas, remissões, tabelas e trechos riscados da página foram preservados literalmente. Não é republicação do DOU nem consolidação certificada de toda a cadeia de alterações.
 >
 > Texto entre `~~` é redação superada, vetada ou revogada que a fonte oficial mantém riscada; não é dispositivo em vigor. A presença deste arquivo no acervo não indica vigência.
 >
-> Prova de cobertura fonte→Markdown e reconversão: `provas/leis-delegadas/reconciliacao-br-federal-lei-delegada-1962-10-11-9.json`.
+> Prova de cobertura fonte→Markdown e reconversão: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/leis-delegadas/reconciliacao-br-federal-lei-delegada-1962-10-11-9.json`.
 >
 > Identidade do catálogo Senado: id `572942` (https://legis.senado.leg.br/norma/572942).
 >

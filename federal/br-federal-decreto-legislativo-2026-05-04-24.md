@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "d30323992647f7a91068059b2d77d49772fa980c77a7cefb75caad01c9775d0a"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/3c8aaf8c-371a-4578-9f83-a000ce04b67f/texto (capturada em 2026-11-05T12:58:41Z, SHA-256 da fonte `4e03adf026facad07d97442b62fecef084cf4d63dedbe10a2c79d8487fda8cee`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-05-04-24.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43240721. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/3c8aaf8c-371a-4578-9f83-a000ce04b67f/texto (capturada em 2026-11-05T12:58:41Z, SHA-256 da fonte `4e03adf026facad07d97442b62fecef084cf4d63dedbe10a2c79d8487fda8cee`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-05-04-24.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43240721. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação de Difusão Comunitária Nossa Senhora D'Abadia para executar serviço de radiodifusão comunitária no Município de Romaria, Estado de Minas Gerais.
 

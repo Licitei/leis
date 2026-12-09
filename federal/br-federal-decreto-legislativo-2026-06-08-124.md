@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "55d4e372ae8ba0c576d393fb77fedb3a0a8d9f67c5478fdf878f92e6c06fcff5"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/af522de0-0ef1-4979-a5d4-de396a5b6dc2/texto (capturada em 2026-11-04T20:13:57Z, SHA-256 da fonte `d665f804f7c07ae3d15d1d2e7a83b9b821d517d1bae53539ebd672edb51eac8f`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-124.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43385643. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/af522de0-0ef1-4979-a5d4-de396a5b6dc2/texto (capturada em 2026-11-04T20:13:57Z, SHA-256 da fonte `d665f804f7c07ae3d15d1d2e7a83b9b821d517d1bae53539ebd672edb51eac8f`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-124.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43385643. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Comunitária Itanhanduense de Radiodifusão para executar serviço de radiodifusão comunitária no Município de Itanhandu, Estado de Minas Gerais.
 

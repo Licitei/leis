@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "304e394e404a2b3fc86a7480a23e378ecd8b7a4c1f462b0a6ad8000cf52ced67"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/561118/publicacao/15717433 (capturada em 2026-11-04T19:47:00Z, SHA-256 da fonte `96ba990f79a2f90d1fa53206135795d26785455b263c2626609cadb18ed5b7e3`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-2000-01-28-1.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561118. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/561118/publicacao/15717433 (capturada em 2026-11-04T19:47:00Z, SHA-256 da fonte `96ba990f79a2f90d1fa53206135795d26785455b263c2626609cadb18ed5b7e3`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-2000-01-28-1.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561118. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: ALTERA A RESOLUÇÃO 1, DE 1970-CN, QUE DISPÕE SOBRE O REGIMENTO COMUM DO CONGRESSO NACIONAL.
 

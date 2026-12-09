@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "f7b9fe00e548cfc036ed5637de35a160a9e19e26e75f7a88605fdc38a3c8cc76"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559945/publicacao/15822316 (capturada em 2026-11-04T20:37:27Z, SHA-256 da fonte `d015ad8ae557ccba7301ae1cfbfe37fdb0dd62c8b68bd6bd2f1f88986a866c5e`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1981-11-16-39.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559945. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559945/publicacao/15822316 (capturada em 2026-11-04T20:37:27Z, SHA-256 da fonte `d015ad8ae557ccba7301ae1cfbfe37fdb0dd62c8b68bd6bd2f1f88986a866c5e`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1981-11-16-39.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559945. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: DA NOVA REDAÇÃO AO ARTIGO 1 E SEU PARAGRAFO 1 DA RESOLUÇÃO 31, DE 6 DE SETEMBRO DE 1979.
 

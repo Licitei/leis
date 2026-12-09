@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "f1d1d089366361206b74617e7e401bd94d1dfcf31b14c1b85e23b0f236f36a06"
-manifesto: "provas/mps-pre-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pre-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:1998-05-28;1463-26"
@@ -34,7 +34,7 @@ tipo_catalogo: "MPV-cs"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 1463, reedição 26 de 1998-05-28 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/f18e8fd3-05eb-4e1e-a86a-f91f98128a85/texto (capturada em 2026-11-04T20:45:08Z, SHA-256 `7241aca727a0970d9957d307a9c7ebc2bc5337abdc3f2ef79c6c5c14c99f974d`). Snapshot: `provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-05-28-1463-26.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 1463, reedição 26 de 1998-05-28 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/f18e8fd3-05eb-4e1e-a86a-f91f98128a85/texto (capturada em 2026-11-04T20:45:08Z, SHA-256 `7241aca727a0970d9957d307a9c7ebc2bc5337abdc3f2ef79c6c5c14c99f974d`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-05-28-1463-26.html.xz`. O acervo não certifica vigência.
 >
 > Série histórica pré-EC 32/2001 (issue #95). Tipo de catálogo: `MPV-cs`. Identidade `numero[-reedicao]` preservada; não fundir com a numeração contínua pós-11/09/2001 (#84).
 >

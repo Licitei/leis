@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "68a71d752bb08bf0617eeca2565b3d4f2f1c70adefd5851082525c8f6aa7f115"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/36324478/publicacao/36325196 (capturada em 2026-11-04T20:21:22Z, SHA-256 da fonte `b8b53711cca3d27a38c532fa0cbcc1e3f8865af27375472528ddd8539ad7bd0f`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2022-08-31-29.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/36324478. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/36324478/publicacao/36325196 (capturada em 2026-11-04T20:21:22Z, SHA-256 da fonte `b8b53711cca3d27a38c532fa0cbcc1e3f8865af27375472528ddd8539ad7bd0f`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2022-08-31-29.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/36324478. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Estado do Ceará a contratar operação de crédito externo com o Banco Interamericano de Desenvolvimento (BID), com garantia da República Federativa do Brasil, no valor de até US$ 31.000.000,00 (trinta e um milhões de dólares dos Estados Unidos da América).
 

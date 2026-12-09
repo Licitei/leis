@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "f070fefcda5cb94f72899454327bbdc498caa2e4f25065f8a0e5c11f120d42d4"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 anexo_pdf_url: "https://legis.senado.leg.br/norma/27410175/publicacao/27411313"
 anexo_pdf_sha256: "9d71bc6e759d122452e4b9988cd889ff391e90ea5b682ff7acdd7a7716acdb7e"
 anexo_pdf_bytes: 33178282
 anexo_pdf_capturado_em: "2026-11-05T12:51:16Z"
-anexo_pdf_snapshot: "provas/especies-legislativas-federais/anexos-rsf/rsf-2018-13/rsf13-dsf-suplemento-86.pdf"
+anexo_pdf_snapshot: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/anexos-rsf/rsf-2018-13/rsf13-dsf-suplemento-86.pdf"
 anexo_pdf_paginas: 261
 anexo_pdf_paginas_transcritas: [1, 261]
 anexo_pdf_publicacao_id: "27411313"
@@ -44,7 +44,7 @@ anexo_facsimiles_tabulares_pdf: [176, 214]
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/27410175/publicacao/27410291 (capturada em 2026-11-05T11:22:07Z, SHA-256 da fonte `a502a5462c709a50074b6ea78fa42d5a4b18829d35079575215df69488544295`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2018-06-25-13.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/27410175. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/27410175/publicacao/27410291 (capturada em 2026-11-05T11:22:07Z, SHA-256 da fonte `a502a5462c709a50074b6ea78fa42d5a4b18829d35079575215df69488544295`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2018-06-25-13.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/27410175. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Consolida e ratifica as alterações promovidas na estrutura administrativa do Senado Federal.
 
@@ -77,7 +77,7 @@ Presidente do Senado Federal
 (\*) O texto do Regulamento Administrativo a que se refere esta Resolução está publicado no Suplemento Único ao Diário do Senado Federal nº 86, de 14 de junho de 2018.
 
 <!-- anexo-rsf-2018-13:inicio -->
-> **Anexo da Resolução do Senado Federal nº 13, de 25 de junho de 2018.** Transcrição do Suplemento Único do Diário do Senado Federal nº 86, de 14 de junho de 2018. PDF oficial: [publicação 27411313](https://legis.senado.leg.br/norma/27410175/publicacao/27411313), preservada em `provas/especies-legislativas-federais/anexos-rsf/rsf-2018-13/rsf13-dsf-suplemento-86.pdf` (SHA-256 `9d71bc6e759d122452e4b9988cd889ff391e90ea5b682ff7acdd7a7716acdb7e`).
+> **Anexo da Resolução do Senado Federal nº 13, de 25 de junho de 2018.** Transcrição do Suplemento Único do Diário do Senado Federal nº 86, de 14 de junho de 2018. PDF oficial: [publicação 27411313](https://legis.senado.leg.br/norma/27410175/publicacao/27411313), preservada em `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/anexos-rsf/rsf-2018-13/rsf13-dsf-suplemento-86.pdf` (SHA-256 `9d71bc6e759d122452e4b9988cd889ff391e90ea5b682ff7acdd7a7716acdb7e`).
 >
 > O PDF contém 261 páginas (folhas impressas 5–265); todas foram transcritas. Os quadros do Anexo I–III nas páginas PDF 176–214 (folhas impressas 180–218) foram delimitados pelas linhas e células visíveis e por caixas de palavra `xMin/xMax`; seus 39 fac-símiles acompanham a transcrição. Cabeçalhos e rodapés repetidos da publicação, folios e marcas de autenticação foram omitidos; a captura oficial integral está preservada.
 

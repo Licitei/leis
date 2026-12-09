@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "d91a0fbd670ebb735ec1e85347915e64f473dd8c8f3dae370b9c5a6104ea12f8"
-manifesto: "provas/mps-pre-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pre-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:1998-07-29;1691-2"
@@ -34,7 +34,7 @@ tipo_catalogo: "MPV-cs"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 1691, reedição 2 de 1998-07-29 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/b08a8947-b89c-4134-8921-3d472f90debc/texto (capturada em 2026-11-04T20:43:51Z, SHA-256 `8bb3d7feae57308e10c103855a08dcc878c3f0f47297fd048cbc158732ad19ac`). Snapshot: `provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-07-29-1691-2.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 1691, reedição 2 de 1998-07-29 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/b08a8947-b89c-4134-8921-3d472f90debc/texto (capturada em 2026-11-04T20:43:51Z, SHA-256 `8bb3d7feae57308e10c103855a08dcc878c3f0f47297fd048cbc158732ad19ac`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-07-29-1691-2.html.xz`. O acervo não certifica vigência.
 >
 > Série histórica pré-EC 32/2001 (issue #95). Tipo de catálogo: `MPV-cs`. Identidade `numero[-reedicao]` preservada; não fundir com a numeração contínua pós-11/09/2001 (#84).
 >

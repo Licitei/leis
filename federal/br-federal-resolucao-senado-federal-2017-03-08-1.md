@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "f4a7f865c191bd2a0d6fc2befb34ea6bc1da448772639a836a4a95656a72cf2e"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/17652548/publicacao/17652557 (capturada em 2026-11-05T11:23:47Z, SHA-256 da fonte `9ab8863db630dc0ab265d56f03e015ebc3f33438e58f4a12297bd4014ba85198`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2017-03-08-1.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/17652548. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/17652548/publicacao/17652557 (capturada em 2026-11-05T11:23:47Z, SHA-256 da fonte `9ab8863db630dc0ab265d56f03e015ebc3f33438e58f4a12297bd4014ba85198`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2017-03-08-1.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/17652548. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Suspende, nos termos do art. 52, inciso X, da Constituição Federal, a execução do § 2º do art. 14 da Lei nº 4.502, de 30 de novembro de 1964, com a redação conferida pelo art. 15 da Lei nº 7.798, de 10 de julho de 1989.
 

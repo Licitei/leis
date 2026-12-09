@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "3f5608798a1cb0ef50ca6c575aca15114a39beab5491285976a2fcca3cc0d5a4"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560231/publicacao/15645225 (capturada em 2026-11-04T20:30:36Z, SHA-256 da fonte `8cbbc7bb065a744b480f685c1c4830dd15f1876f1b8d32e0540950ef8eabf8d2`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-10-25-65.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560231. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560231/publicacao/15645225 (capturada em 2026-11-04T20:30:36Z, SHA-256 da fonte `8cbbc7bb065a744b480f685c1c4830dd15f1876f1b8d32e0540950ef8eabf8d2`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-10-25-65.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560231. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: DISPÕE SOBRE A ESTRUTURA ADMINISTRATIVA DO DEPARTAMENTO DE FINANÇAS E DE CONTROLE INTERNO, E DA OUTRAS PROVIDENCIAS.
 

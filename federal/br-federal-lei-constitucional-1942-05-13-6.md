@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 5
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "2b2d69fe711db8febd63b7fc36bdfac0670202cd9c5f5d7c908c53f3b7bbb9d6"
-manifesto: "provas/especies-historicas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "lei-constitucional-1938-1946"
 urn: "urn:lex:br:federal:lei.constitucional:1942-05-13;6"
@@ -35,7 +35,7 @@ fonte_canal: "senado-sigen"
 
 <!-- nota-edicao:inicio -->
 
-> **Lei Constitucional nº 6 de 13/05/1942 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/572918/publicacao/15811549 (capturada em 2026-11-04T19:31:40Z, SHA-256 `a00aa2d6d49da31d3fe1bb981e9d16ef0f4a2d54b342fb9f1d3e12ac4fb9f161`). Snapshot: `provas/especies-historicas/fontes/br-federal-lei-constitucional-1942-05-13-6.html.xz`. O acervo não certifica vigência.
+> **Lei Constitucional nº 6 de 13/05/1942 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/572918/publicacao/15811549 (capturada em 2026-11-04T19:31:40Z, SHA-256 `a00aa2d6d49da31d3fe1bb981e9d16ef0f4a2d54b342fb9f1d3e12ac4fb9f161`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/fontes/br-federal-lei-constitucional-1942-05-13-6.html.xz`. O acervo não certifica vigência.
 >
 > Espécie: `lei-constitucional` / série `lei-constitucional-1938-1946`. Não misturar com lei complementar nem com emendas à CF/1988. Denominação e texto seguem a fonte, sem normalização editorial de natureza jurídica. Canal de captura: `senado-sigen` (normas.leg.br não indexa a maioria destas espécies históricas).
 >

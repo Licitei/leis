@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "d54580d6735d4162529d270048535ba2e3c2f6ee4a4629978d8d98f09e74f524"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/43531000/publicacao/43532367 (capturada em 2026-11-04T19:53:19Z, SHA-256 da fonte `f2218b3cbc67c9ca6656f280f38db87aa94d1b8b4296d07fa24058bfa30fe33e`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2026-07-09-20.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43531000. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/43531000/publicacao/43532367 (capturada em 2026-11-04T19:53:19Z, SHA-256 da fonte `f2218b3cbc67c9ca6656f280f38db87aa94d1b8b4296d07fa24058bfa30fe33e`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2026-07-09-20.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43531000. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza a República Federativa do Brasil, no interesse do Ministério da Integração e do Desenvolvimento Regional, a contratar operação de crédito externo com o New Development Bank (NDB), no valor de até US$ 500.000.000,00 (quinhentos milhões de dólares dos Estados Unidos da América).
 

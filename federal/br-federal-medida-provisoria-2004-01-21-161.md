@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "89276bbabd2fe65cb2b05521b775814f88ddc4c46c470914433c7afd150ce4d0"
-manifesto: "provas/mps-pos-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pos-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:2004-01-21;161"
@@ -33,14 +33,14 @@ urn: "urn:lex:br:federal:medida.provisoria:2004-01-21;161"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 161 de 2004-01-21 — publicação original (normas.leg.br/Senado)** com anexos Câmara.** Fonte corpo: https://normas.leg.br/api/public/binario/fd45053e-e18d-41e6-acbb-10d2b2dea977/texto (capturada em 2026-11-04T19:17:24Z, SHA-256 `8318492e23807e4a12a4f077ec170c83c4b264b25e88a6c8c41ced76f26636f4`). Snapshot: `provas/mps-pos-ec32/fontes/br-federal-medida-provisoria-2004-01-21-161.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 161 de 2004-01-21 — publicação original (normas.leg.br/Senado)** com anexos Câmara.** Fonte corpo: https://normas.leg.br/api/public/binario/fd45053e-e18d-41e6-acbb-10d2b2dea977/texto (capturada em 2026-11-04T19:17:24Z, SHA-256 `8318492e23807e4a12a4f077ec170c83c4b264b25e88a6c8c41ced76f26636f4`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/fontes/br-federal-medida-provisoria-2004-01-21-161.html.xz`. O acervo não certifica vigência.
 >
 > Série pós-EC 32/2001 (numeração contínua sem reedição). Não fundir com MPs/reedições anteriores a 11/09/2001 (issue #95).
 >
 > Vínculos declarados na fonte (sem inferência de vigência): Medida Provisória nº 161/2004 (https://www.congressonacional.leg.br/materias/pesquisa/-/materia/65488)
 >
 > Anexos recuperados da Câmara dos Deputados (ficha LexML→norma-pe), convertidos de `.doc` via LibreOffice→HTML→Markdown, substituindo o placeholder oficial de anexo/tabela do HTML normas.leg.br:
-> - `https://www2.camara.leg.br/legin/fed/medpro/2004/medidaprovisoria-161-21-janeiro-2004-498136-anexo1-pe.doc` (SHA-256 `846601c9ea05e29e4b7c0917d482e7577efcd9e9a57a59181da30a7fbb52147e`, snapshot `provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2004-01-21-161.0.medidaprovisoria-161-21-janeiro-2004-498136-anexo1-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/2004/medidaprovisoria-161-21-janeiro-2004-498136-anexo1-pe.doc` (SHA-256 `846601c9ea05e29e4b7c0917d482e7577efcd9e9a57a59181da30a7fbb52147e`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2004-01-21-161.0.medidaprovisoria-161-21-janeiro-2004-498136-anexo1-pe.doc.xz`)
 >
 > Situação parlamentar, conversão em lei, rejeição ou perda de eficácia exigem evidência própria; ausência de arquivo ou tipo de catálogo não as substitui.
 

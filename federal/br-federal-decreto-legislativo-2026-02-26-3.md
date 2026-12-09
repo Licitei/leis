@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "0deaa5503e9fd20793668c668369e469c22fa6382d02c53fc573fc4a1fee2d1e"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/952e3070-bd14-4fab-87c7-beb0dc032218/texto (capturada em 2026-11-05T12:59:32Z, SHA-256 da fonte `02642634f468e7cddc2e650a621ebf5a7e1140cd19b4932a8aaaadd54e1ef1d1`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-02-26-3.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/42842371. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/952e3070-bd14-4fab-87c7-beb0dc032218/texto (capturada em 2026-11-05T12:59:32Z, SHA-256 da fonte `02642634f468e7cddc2e650a621ebf5a7e1140cd19b4932a8aaaadd54e1ef1d1`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-02-26-3.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/42842371. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação a Serviço da Vida e da Verdade para executar serviço de radiodifusão comunitária no Município de Taciba, Estado de São Paulo.
 

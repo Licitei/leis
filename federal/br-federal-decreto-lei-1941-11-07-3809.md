@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "69db623cf648fa26b6488a24e6a7cad9cf164b77a2789276b92a24aca17e24af"
-manifesto: "provas/decretos-leis-lacunas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "decreto-lei"
 urn: "urn:lex:br:federal:decreto.lei:1941-11-07;3809"
@@ -34,7 +34,7 @@ tipo_catalogo: "DEL"
 
 <!-- nota-edicao:inicio -->
 
-> **Decreto-Lei nº 3809 de 1941-11-07 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/bb8f1dae-ca1b-472e-a124-46278cc20380/texto (capturada em 2026-11-04T20:46:18Z, SHA-256 `e2d7a53293fa84a07a68d866d7547d9c5ffeacedf39e83132415df7e96caeb51`). Snapshot: `provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1941-11-07-3809.html.xz`. O acervo não certifica vigência.
+> **Decreto-Lei nº 3809 de 1941-11-07 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/bb8f1dae-ca1b-472e-a124-46278cc20380/texto (capturada em 2026-11-04T20:46:18Z, SHA-256 `e2d7a53293fa84a07a68d866d7547d9c5ffeacedf39e83132415df7e96caeb51`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1941-11-07-3809.html.xz`. O acervo não certifica vigência.
 >
 > Tipo de catálogo Senado: `DEL`. Subtipo `DEL-mpv` (se aplicável) é preservado; vínculos de conversão em MPV exigem evidência própria, sem fusão de documentos.
 >

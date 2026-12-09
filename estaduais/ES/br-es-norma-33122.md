@@ -1,6 +1,6 @@
 <!-- nota-edicao:inicio -->
 
-> **Constituição do Estado do Espírito Santo, 05 de outubro de 1989 recuperada de fonte oficial (ALEES).** Fonte: https://www3.al.es.gov.br/Arquivo/Documents/legislacao/html/COE11989.html. Captura em 2026-11-04T20:18:19Z. SHA-256 do conteúdo `44ddcfc5ea7f6efc395564f9476630d608f2387e029a6c46e8b08e8734345273`. Snapshot: `provas/constituicoes-estaduais/ES/fontes/alees-constituicao-1989.html.xz`.
+> **Constituição do Estado do Espírito Santo, 05 de outubro de 1989 recuperada de fonte oficial (ALEES).** Fonte: https://www3.al.es.gov.br/Arquivo/Documents/legislacao/html/COE11989.html. Captura em 2026-11-04T20:18:19Z. SHA-256 do conteúdo `44ddcfc5ea7f6efc395564f9476630d608f2387e029a6c46e8b08e8734345273`. Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/constituicoes-estaduais/ES/fontes/alees-constituicao-1989.html.xz`.
 >
 > Edição: compilada-informada-pela-fonte. Trechos riscados (`<s>`/`<strike>`) convertidos para `~~…~~` quando presentes no HTML. Não certifica vigência. Lista autônoma de emendas constitucionais estaduais aplicadas permanece pendente de inventário próprio.
 

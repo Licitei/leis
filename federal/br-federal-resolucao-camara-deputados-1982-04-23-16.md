@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "9ec2f26520a277f799ce0de46a8b25aa3b80131c26cb5452336128832cad9d14"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559534/publicacao/15822047 (capturada em 2026-11-04T20:36:08Z, SHA-256 da fonte `19b5f77b0047eb83f61e0809df1d5208d350b39c1cfaa45221b81306b1f4df7a`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1982-04-23-16.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559534. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559534/publicacao/15822047 (capturada em 2026-11-04T20:36:08Z, SHA-256 da fonte `19b5f77b0047eb83f61e0809df1d5208d350b39c1cfaa45221b81306b1f4df7a`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1982-04-23-16.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559534. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: AUTORIZA O SENHOR DEPUTADO JOSE AMORIM A PARTICIPAR DE MISSÃO CULTURAL NO EXTERIOR.
 

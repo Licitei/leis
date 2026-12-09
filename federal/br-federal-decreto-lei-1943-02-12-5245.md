@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "e04341323073770bc6bacbed7835a4ae9a86c743a1c557eb4a2b16e6e0dd8192"
-manifesto: "provas/decretos-leis-lacunas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "decreto-lei"
 urn: "urn:lex:br:federal:decreto.lei:1943-02-12;5245"
@@ -34,7 +34,7 @@ tipo_catalogo: "DEL"
 
 <!-- nota-edicao:inicio -->
 
-> **Decreto-Lei nº 5245 de 1943-02-12 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/f9a72c92-145d-4c89-94ac-ed534ffc7478/texto (capturada em 2026-11-04T20:45:57Z, SHA-256 `7ebfd492a30014902df184b3f15c8f9f0443996d8cf41654512324a7fbf99407`). Snapshot: `provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1943-02-12-5245.html.xz`. O acervo não certifica vigência.
+> **Decreto-Lei nº 5245 de 1943-02-12 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/f9a72c92-145d-4c89-94ac-ed534ffc7478/texto (capturada em 2026-11-04T20:45:57Z, SHA-256 `7ebfd492a30014902df184b3f15c8f9f0443996d8cf41654512324a7fbf99407`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1943-02-12-5245.html.xz`. O acervo não certifica vigência.
 >
 > Tipo de catálogo Senado: `DEL`. Subtipo `DEL-mpv` (se aplicável) é preservado; vínculos de conversão em MPV exigem evidência própria, sem fusão de documentos.
 >

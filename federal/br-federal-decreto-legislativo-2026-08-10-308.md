@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "b0c3fb8a479e942c81cac9935b61379816b30e105d37788d33334790cda56732"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/c64d2215-7050-42b6-9c6c-06efb083fbba/texto (capturada em 2026-11-04T20:08:17Z, SHA-256 da fonte `4951bb323c4fa1284dcef524bc8225d748bd8ebffa94c48f8b907ce6f7973dfe`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-10-308.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43664230. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/c64d2215-7050-42b6-9c6c-06efb083fbba/texto (capturada em 2026-11-04T20:08:17Z, SHA-256 da fonte `4951bb323c4fa1284dcef524bc8225d748bd8ebffa94c48f8b907ce6f7973dfe`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-10-308.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43664230. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a permissão outorgada ao Sistema Interativa de Comunicação Ltda., posteriormente transferida à Rádio Cidade FM de Araranguá Ltda., para explorar serviço de radiodifusão sonora em frequência modulada no Município de Araranguá, Estado de Santa Catarina.
 

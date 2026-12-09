@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "923ace75b4027467a30f9406391eb333d3d7d0d03687662bc73310f3b611f3fb"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/17763129/publicacao/17763138 (capturada em 2026-11-05T11:23:08Z, SHA-256 da fonte `4bd4b6588b803a1f08b4fdf28ae60af65b7cc7e3c8e488b17671409ec726b8c8`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2017-09-12-15.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/17763129. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/17763129/publicacao/17763138 (capturada em 2026-11-05T11:23:08Z, SHA-256 da fonte `4bd4b6588b803a1f08b4fdf28ae60af65b7cc7e3c8e488b17671409ec726b8c8`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2017-09-12-15.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/17763129. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Suspende, nos termos do art. 52, inciso X, da Constituição Federal, a execução do inciso VII do art. 12 da Lei nº 8.212, de 24 de julho de 1991, e a execução do art. 1º da Lei nº 8.540, de 22 de dezembro de 1992, que deu nova redação ao art. 12, inciso V, ao art. 25, incisos I e II, e ao art. 30, inciso IV, da Lei nº 8.212, de 24 de julho de 1991, todos com a redação atualizada até a Lei nº 9.528, de 10 de dezembro de 1997.
 

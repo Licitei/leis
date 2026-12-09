@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "12119ac2b2205def34a1f02556f51aa74682d2b8457c7290a722202b844c8331"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/39939484/publicacao/39943197 (capturada em 2026-11-04T20:15:03Z, SHA-256 da fonte `b9b499419a4d9fe74104c2f2117c733339c7c033cd041bb6513bdc490bce77e3`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2024-12-12-49.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/39939484. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/39939484/publicacao/39943197 (capturada em 2026-11-04T20:15:03Z, SHA-256 da fonte `b9b499419a4d9fe74104c2f2117c733339c7c033cd041bb6513bdc490bce77e3`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2024-12-12-49.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/39939484. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Institui no Senado Federal a Comenda Ceci Cunha.
 

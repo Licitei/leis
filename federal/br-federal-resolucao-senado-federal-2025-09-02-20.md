@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "b9ef572575d55875d0cdef7bc3bb1e2a72b84adbc5a5e4a678501c71fda23ae1"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/41379199/publicacao/41379945 (capturada em 2026-11-04T19:54:59Z, SHA-256 da fonte `6e6f2bdcbfd7ed4c8bf0f03c4642fa8c9be87c6f9321367dd9cf13889a9bd30c`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2025-09-02-20.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41379199. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/41379199/publicacao/41379945 (capturada em 2026-11-04T19:54:59Z, SHA-256 da fonte `6e6f2bdcbfd7ed4c8bf0f03c4642fa8c9be87c6f9321367dd9cf13889a9bd30c`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2025-09-02-20.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41379199. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Institui, no âmbito do Senado Federal, a Frente Parlamentar em Defesa das Terras Raras Brasileiras.
 

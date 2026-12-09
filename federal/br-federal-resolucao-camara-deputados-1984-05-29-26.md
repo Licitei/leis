@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "649d4c7096695a19063cb3c33cc9dfabfbe0719dc4d2e17397f7ca637bc626bb"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559734/publicacao/15737988 (capturada em 2026-11-04T20:31:47Z, SHA-256 da fonte `12fb66dc11d01dd193434b16b40afe40094f32bcba76a130216993cb37ed0983`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-05-29-26.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559734. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559734/publicacao/15737988 (capturada em 2026-11-04T20:31:47Z, SHA-256 da fonte `12fb66dc11d01dd193434b16b40afe40094f32bcba76a130216993cb37ed0983`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-05-29-26.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559734. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: AUTORIZA O SENHOR DEPUTADO ANTONIO OSORIO A PARTICIPAR DE MISSÃO CULTURAL NO EXTERIOR.
 

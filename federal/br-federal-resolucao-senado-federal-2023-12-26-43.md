@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "0e8c8857488e265a43309be8717e0e6f3eb84bb7fdd5564110bdcdc1c2bb1594"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/38031391/publicacao/38037005 (capturada em 2026-11-04T20:18:00Z, SHA-256 da fonte `f6f36c79db718411884e52d0c2c8d9c17a13060be3cb12ef385ab137743bab0a`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2023-12-26-43.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/38031391. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/38031391/publicacao/38037005 (capturada em 2026-11-04T20:18:00Z, SHA-256 da fonte `f6f36c79db718411884e52d0c2c8d9c17a13060be3cb12ef385ab137743bab0a`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2023-12-26-43.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/38031391. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Município de Belém, no Estado do Pará, a contratar operação de crédito externo com o Fundo Financeiro para o Desenvolvimento da Bacia do Prata (Fonplata), com garantia da República Federativa do Brasil, no valor de até US$ 60.000.000,00 (sessenta milhões de dólares dos Estados Unidos da América).
 

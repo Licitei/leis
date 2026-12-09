@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "07ccbe50e086c2f5136c7dafbee266fe62a62da616447897b3767f5687e38d28"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560349/publicacao/15727170 (capturada em 2026-11-04T20:29:56Z, SHA-256 da fonte `2b2535e918ea459fae95613f49eac85d672d7992b6a696bcf1ae84a875f61b5b`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-11-08-83.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560349. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560349/publicacao/15727170 (capturada em 2026-11-04T20:29:56Z, SHA-256 da fonte `2b2535e918ea459fae95613f49eac85d672d7992b6a696bcf1ae84a875f61b5b`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-11-08-83.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560349. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: AUTORIZA O SENHOR DEPUTADO OSCAR CORREA JUNIOR A PARTICIPAR DE MISSÃO CULTURAL NO EXTERIOR.
 

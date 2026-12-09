@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "90d7f64e04d4361512d9a03400477b8dcb4884b568a6009239fe2a57039dc6ac"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/06290a47-b90c-4d07-9c7b-cd8d41a9fe3c/texto (capturada em 2026-11-04T20:06:38Z, SHA-256 da fonte `f9166ddec882d65064070afce010876ec8395ada4e38c5ffbd0f088fa4b0fed8`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-24-381.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43701213. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/06290a47-b90c-4d07-9c7b-cd8d41a9fe3c/texto (capturada em 2026-11-04T20:06:38Z, SHA-256 da fonte `f9166ddec882d65064070afce010876ec8395ada4e38c5ffbd0f088fa4b0fed8`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-24-381.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43701213. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação de Proteção ao Adolescente de Itacaré para executar serviço de radiodifusão comunitária no Município de Itacaré, Estado da Bahia.
 

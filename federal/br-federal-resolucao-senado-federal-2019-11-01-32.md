@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "434a741ee1b36d09cd7b739233028e4036454e11a209bab80f3d678965a3b904"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/31634553/publicacao/31634792 (capturada em 2026-11-04T20:26:17Z, SHA-256 da fonte `3499c11636d2badb6d312d500b127e08143f9d7d96bdff379e464c9f7051508b`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2019-11-01-32.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/31634553. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/31634553/publicacao/31634792 (capturada em 2026-11-04T20:26:17Z, SHA-256 da fonte `3499c11636d2badb6d312d500b127e08143f9d7d96bdff379e464c9f7051508b`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2019-11-01-32.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/31634553. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Institui o Grupo Parlamentar Brasil-Estados Unidos da América.
 

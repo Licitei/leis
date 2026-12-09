@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "1b41ee34636a777809437581cdd4b3210d234e4207fd0cd1fb3745dd7dc6797e"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/6fe1762f-4e33-4c87-b290-deb937cc6d4f/texto (capturada em 2026-11-05T13:00:25Z, SHA-256 da fonte `b62eefc7e1198f87fa48f7f8b2f116d154819846b00139a02d24a7ce4661b2b7`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-23-293.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41882532. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/6fe1762f-4e33-4c87-b290-deb937cc6d4f/texto (capturada em 2026-11-05T13:00:25Z, SHA-256 da fonte `b62eefc7e1198f87fa48f7f8b2f116d154819846b00139a02d24a7ce4661b2b7`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-23-293.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41882532. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação de Radiodifusão e Desenvolvimento Comunitário de Forquilha para executar serviço de radiodifusão comunitária no Município de Forquilha, Estado do Ceará.
 

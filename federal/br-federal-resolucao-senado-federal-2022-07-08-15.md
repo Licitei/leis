@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "43d7ad2111ca0c4e003baa6a621e8c2f08a783effa8407ee863659a387e9744c"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/36061620/publicacao/43668620 (capturada em 2026-11-04T20:22:04Z, SHA-256 da fonte `8fad7035d68412999e0dc1c152bc67ec0c948801c9052a53482efd4b5d42caeb`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2022-07-08-15.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/36061620. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/36061620/publicacao/43668620 (capturada em 2026-11-04T20:22:04Z, SHA-256 da fonte `8fad7035d68412999e0dc1c152bc67ec0c948801c9052a53482efd4b5d42caeb`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2022-07-08-15.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/36061620. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Estabelece, nos termos do art. 155, § 6º, incisos I e II, da Constituição Federal, alíquota mínima de 0% (zero por cento) para o Imposto sobre Propriedade de Veículos Automotores (IPVA) para veículos de 2 (duas) rodas de até 170 (cento e setenta) cilindradas.
 

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "c8df270674806804098fedcc2c66a47b596c2a81e35d3c0cfa3d67baca7d945a"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/43664973/publicacao/43673347 (capturada em 2026-11-04T20:08:04Z, SHA-256 da fonte `923298b6e56505d86c1a846aeebdff53a6596b0ea15846e738bbed3b1752e8f8`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-10-327.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43664973. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/43664973/publicacao/43673347 (capturada em 2026-11-04T20:08:04Z, SHA-256 da fonte `923298b6e56505d86c1a846aeebdff53a6596b0ea15846e738bbed3b1752e8f8`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-10-327.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43664973. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Amigos de Arari - A.A.A. para executar serviço de radiodifusão comunitária no Município de Arari, Estado do Maranhão.
 

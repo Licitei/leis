@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "aa9a8c5caf27ad394f7f84fd826400d6311656a736f9d0597140c5c61e9f2e6f"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559822/publicacao/15759369 (capturada em 2026-11-04T19:57:24Z, SHA-256 da fonte `ee87a6dabb224232bdc02cbf3ffc40d578d285953c39b3b48ee04dbbae774a6e`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1986-06-19-31.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559822. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559822/publicacao/15759369 (capturada em 2026-11-04T19:57:24Z, SHA-256 da fonte `ee87a6dabb224232bdc02cbf3ffc40d578d285953c39b3b48ee04dbbae774a6e`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1986-06-19-31.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559822. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: CRIA FUNÇÕES NO GRUPO-DIREÇÃO E ASSISTENCIA INTERMEDIARIA DA CAMARA DOS DEPUTADOS.
 

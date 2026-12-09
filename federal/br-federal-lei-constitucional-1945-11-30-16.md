@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 5
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "8a0935a6da5439947babdb482def9964bb713421614d517635cc46c19b397c67"
-manifesto: "provas/especies-historicas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "lei-constitucional-1938-1946"
 urn: "urn:lex:br:federal:lei.constitucional:1945-11-30;16"
@@ -35,7 +35,7 @@ fonte_canal: "senado-sigen"
 
 <!-- nota-edicao:inicio -->
 
-> **Lei Constitucional nº 16 de 30/11/1945 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/572928/publicacao/15713381 (capturada em 2026-11-04T19:31:12Z, SHA-256 `bef4515632c4bb18146bf8f02f8d06387e71e432079e10143849071c1cfcf2ec`). Snapshot: `provas/especies-historicas/fontes/br-federal-lei-constitucional-1945-11-30-16.html.xz`. O acervo não certifica vigência.
+> **Lei Constitucional nº 16 de 30/11/1945 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/572928/publicacao/15713381 (capturada em 2026-11-04T19:31:12Z, SHA-256 `bef4515632c4bb18146bf8f02f8d06387e71e432079e10143849071c1cfcf2ec`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/fontes/br-federal-lei-constitucional-1945-11-30-16.html.xz`. O acervo não certifica vigência.
 >
 > Espécie: `lei-constitucional` / série `lei-constitucional-1938-1946`. Não misturar com lei complementar nem com emendas à CF/1988. Denominação e texto seguem a fonte, sem normalização editorial de natureza jurídica. Canal de captura: `senado-sigen` (normas.leg.br não indexa a maioria destas espécies históricas).
 >

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "486abfb81f60a259f22131ae96acf2d0590c452cbf883199cbe2b834af775b37"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/17763164/publicacao/17763173 (capturada em 2026-11-05T11:23:11Z, SHA-256 da fonte `4fb35aeb1feaac3cee40a7efa67dbcc13270ee2e4cf1f8aaa471d0a8ba40c35e`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2017-09-12-16.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/17763164. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/17763164/publicacao/17763173 (capturada em 2026-11-05T11:23:11Z, SHA-256 da fonte `4fb35aeb1feaac3cee40a7efa67dbcc13270ee2e4cf1f8aaa471d0a8ba40c35e`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2017-09-12-16.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/17763164. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Suspende, nos termos do art. 52, inciso X, da Constituição Federal, a execução do art. 1º da Lei nº 10.905, de 18 de dezembro de 1990, do Município de São Paulo (SP).
 

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "83141886a563344be950dd8cc9b153009f2f01e9cf6f53a8d86e61c4d1851368"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/9621af5a-07b0-4275-91ba-09c30b7f393c/texto (capturada em 2026-11-05T13:03:09Z, SHA-256 da fonte `5647c580a301d65ddb907b56efbfe4b499f724777e590b1fcf3632173e2e1aea`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-01-255.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41797066. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/9621af5a-07b0-4275-91ba-09c30b7f393c/texto (capturada em 2026-11-05T13:03:09Z, SHA-256 da fonte `5647c580a301d65ddb907b56efbfe4b499f724777e590b1fcf3632173e2e1aea`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-01-255.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41797066. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação de Desenvolvimento Artístico, Cultural e Social Cidade para executar serviço de radiodifusão comunitária no Município de General Salgado, Estado de São Paulo.
 

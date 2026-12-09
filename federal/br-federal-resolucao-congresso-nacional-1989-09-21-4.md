@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "f7ebf35e62bb6e72fb2b830a5bbff165ffe060c68ba7e239fac8b42a7ae51505"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/561168/publicacao/15784434 (capturada em 2026-11-04T19:47:59Z, SHA-256 da fonte `cd100933caa8bc81e98ef137815c4a705ec1644bea455fcd167a9767464b233b`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-1989-09-21-4.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561168. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/561168/publicacao/15784434 (capturada em 2026-11-04T19:47:59Z, SHA-256 da fonte `cd100933caa8bc81e98ef137815c4a705ec1644bea455fcd167a9767464b233b`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-1989-09-21-4.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561168. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: CRIA COMISSÃO PARLAMENTAR MISTA DE INQUERITO DESTINADA A INVESTIGAR A ATUAL CRISE FINANCEIRA NA PETROLEO BRASILEIRO S.A. - PETROBRAS, ASSIM COMO POSSIVEIS IRREGULARIDADES ADMINISTRATIVAS.
 

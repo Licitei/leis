@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "fb36aaa90c42d08f57c64f409c985ac7846861e7bec6663dd1a000c78970468e"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/884c6ea1-f492-4f37-a508-b66d3964e47d/texto (capturada em 2026-11-04T20:13:05Z, SHA-256 da fonte `b98d49a3acca59c595b75ba9b388b3264a2a734a53e43a3a71103a46e6d94586`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-117.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43385284. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/884c6ea1-f492-4f37-a508-b66d3964e47d/texto (capturada em 2026-11-04T20:13:05Z, SHA-256 da fonte `b98d49a3acca59c595b75ba9b388b3264a2a734a53e43a3a71103a46e6d94586`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-117.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43385284. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação de Desenvolvimento Comunitário de Anapurus para executar serviço de radiodifusão comunitária no Município de Anapurus, Estado do Maranhão.
 

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "c7d6d32f528e7d459ffc58a754d941b28c8036df8d86177f9cd793589c7993a8"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/2cfbcf93-5f29-4ed3-a2ea-733e072c90cb/texto (capturada em 2026-11-04T20:08:30Z, SHA-256 da fonte `d7b2ccaa463b3f222bf200951157b4bb9d24b739eaa6d93532722b4bf2b00bf5`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-10-304.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43664023. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/2cfbcf93-5f29-4ed3-a2ea-733e072c90cb/texto (capturada em 2026-11-04T20:08:30Z, SHA-256 da fonte `d7b2ccaa463b3f222bf200951157b4bb9d24b739eaa6d93532722b4bf2b00bf5`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-10-304.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43664023. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Comunitária Cultural Frutalense para executar serviço de radiodifusão comunitária no Município de Frutal, Estado de Minas Gerais.
 

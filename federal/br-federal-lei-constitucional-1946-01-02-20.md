@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 5
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "196aa9852f85fdeec5e77c83db28495c158c993752dd5b480fe3ecce998c5751"
-manifesto: "provas/especies-historicas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "lei-constitucional-1938-1946"
 urn: "urn:lex:br:federal:lei.constitucional:1946-01-02;20"
@@ -35,7 +35,7 @@ fonte_canal: "senado-sigen"
 
 <!-- nota-edicao:inicio -->
 
-> **Lei Constitucional nº 20 de 02/01/1946 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/572932/publicacao/15835267 (capturada em 2026-11-04T19:31:03Z, SHA-256 `366d64f0882d3633d0ef9a67c06612b7a5a7bf9a59168d6ba4d1be6ae890a3fd`). Snapshot: `provas/especies-historicas/fontes/br-federal-lei-constitucional-1946-01-02-20.html.xz`. O acervo não certifica vigência.
+> **Lei Constitucional nº 20 de 02/01/1946 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/572932/publicacao/15835267 (capturada em 2026-11-04T19:31:03Z, SHA-256 `366d64f0882d3633d0ef9a67c06612b7a5a7bf9a59168d6ba4d1be6ae890a3fd`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/fontes/br-federal-lei-constitucional-1946-01-02-20.html.xz`. O acervo não certifica vigência.
 >
 > Espécie: `lei-constitucional` / série `lei-constitucional-1938-1946`. Não misturar com lei complementar nem com emendas à CF/1988. Denominação e texto seguem a fonte, sem normalização editorial de natureza jurídica. Canal de captura: `senado-sigen` (normas.leg.br não indexa a maioria destas espécies históricas).
 >

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "6ecfbbdf45eb01726e19db177e4225081b9e5bf5c9b0c25dc352db8c3d1ae998"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/10857a2e-d9de-4a93-a51f-90cb6abfec6d/texto (capturada em 2026-11-04T20:09:49Z, SHA-256 da fonte `ffae69abb09c333027929cfe241c91c10e05e037521d5c85e577e675941f1d61`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-16-257.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43563241. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/10857a2e-d9de-4a93-a51f-90cb6abfec6d/texto (capturada em 2026-11-04T20:09:49Z, SHA-256 da fonte `ffae69abb09c333027929cfe241c91c10e05e037521d5c85e577e675941f1d61`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-16-257.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43563241. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Comunitária Surubinense de Radiodifusão para executar serviço de radiodifusão comunitária no Município de Surubim, Estado de Pernambuco.
 

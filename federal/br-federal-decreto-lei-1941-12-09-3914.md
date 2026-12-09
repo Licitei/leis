@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "eb6aa4d19391e557d61a104dbb86138c1261d3abb9ef3aa3551d497e73f202b6"
-manifesto: "provas/decretos-leis-lacunas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "decreto-lei"
 urn: "urn:lex:br:federal:decreto.lei:1941-12-09;3914"
@@ -34,7 +34,7 @@ tipo_catalogo: "DEL"
 
 <!-- nota-edicao:inicio -->
 
-> **Decreto-Lei nº 3914 de 1941-12-09 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/6656089c-a42e-4316-99fc-287e7373480b/texto (capturada em 2026-11-04T20:46:17Z, SHA-256 `5824f34fd0b4b3de3f5859c8f05ec444ba9b80bbe41b65868b98f6640d8d6ca8`). Snapshot: `provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1941-12-09-3914.html.xz`. O acervo não certifica vigência.
+> **Decreto-Lei nº 3914 de 1941-12-09 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/6656089c-a42e-4316-99fc-287e7373480b/texto (capturada em 2026-11-04T20:46:17Z, SHA-256 `5824f34fd0b4b3de3f5859c8f05ec444ba9b80bbe41b65868b98f6640d8d6ca8`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1941-12-09-3914.html.xz`. O acervo não certifica vigência.
 >
 > Tipo de catálogo Senado: `DEL`. Subtipo `DEL-mpv` (se aplicável) é preservado; vínculos de conversão em MPV exigem evidência própria, sem fusão de documentos.
 >

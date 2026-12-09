@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "febf219ebabea73d4ff38d7b14fea7f497538968ef8a2f28a99eb2c26cce5063"
-manifesto: "provas/mps-pre-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pre-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:1998-05-12;1627-35"
@@ -34,7 +34,7 @@ tipo_catalogo: "MPV-cs"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 1627, reedição 35 de 1998-05-12 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/a804cbd5-0db6-4a57-bed6-fb906e3259a3/texto (capturada em 2026-11-04T20:45:31Z, SHA-256 `f095837beccaa2500dd08316343449d78d5f7f58b5153ccda1385e81793159bd`). Snapshot: `provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-05-12-1627-35.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 1627, reedição 35 de 1998-05-12 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/a804cbd5-0db6-4a57-bed6-fb906e3259a3/texto (capturada em 2026-11-04T20:45:31Z, SHA-256 `f095837beccaa2500dd08316343449d78d5f7f58b5153ccda1385e81793159bd`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-05-12-1627-35.html.xz`. O acervo não certifica vigência.
 >
 > Série histórica pré-EC 32/2001 (issue #95). Tipo de catálogo: `MPV-cs`. Identidade `numero[-reedicao]` preservada; não fundir com a numeração contínua pós-11/09/2001 (#84).
 >

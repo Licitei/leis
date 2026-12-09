@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "5fe715a43d12912a3c15f7498009fac976b974f29f01d385bc780725907b1b9c"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560175/publicacao/15727129 (capturada em 2026-11-04T20:30:47Z, SHA-256 da fonte `5b3340c7dfd3b67f8ebd63e8a2ff0777790bf80a649ceb1b8432e1572ab91c47`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-10-23-57.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560175. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560175/publicacao/15727129 (capturada em 2026-11-04T20:30:47Z, SHA-256 da fonte `5b3340c7dfd3b67f8ebd63e8a2ff0777790bf80a649ceb1b8432e1572ab91c47`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-10-23-57.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560175. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: AUTORIZA O SENHOR DEPUTADO LUIZ HENRIQUE DA SILVEIRA A PARTICIPAR DE MISSÃO CULTURAL NO EXTERIOR.
 

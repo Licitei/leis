@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "3993f82617ec414618683d6f2de6de0c9f28dff9bddaa9149dd205054e620c50"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/38031541/publicacao/38038161 (capturada em 2026-11-04T20:17:45Z, SHA-256 da fonte `96ca41559410a595a60bf0d41c70aa8f6892dc0beea3ebb982bbe432df43a1bf`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2023-12-26-48.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/38031541. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/38031541/publicacao/38038161 (capturada em 2026-11-04T20:17:45Z, SHA-256 da fonte `96ca41559410a595a60bf0d41c70aa8f6892dc0beea3ebb982bbe432df43a1bf`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2023-12-26-48.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/38031541. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Estado do Acre a contratar operação de crédito externo com o Banco Internacional para Reconstrução e Desenvolvimento (Bird), com garantia da República Federativa do Brasil, no valor de até US$ 40.000.000,00 (quarenta milhões de dólares dos Estados Unidos da América).
 

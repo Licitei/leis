@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "625ae8b14652db26aebd75bbc5f412c970a32dc4b1ee1897771cb29ebe1c2adb"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559517/publicacao/15735976 (capturada em 2026-11-04T20:27:39Z, SHA-256 da fonte `238b406e5eebf52c27dffcfd8e152ce97d9bb8baecd9f88028f5c6d19cf90768`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1985-06-18-15.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559517. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559517/publicacao/15735976 (capturada em 2026-11-04T20:27:39Z, SHA-256 da fonte `238b406e5eebf52c27dffcfd8e152ce97d9bb8baecd9f88028f5c6d19cf90768`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1985-06-18-15.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559517. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: AUTORIZA OS SENHORES DEPUTADOS HAROLDO SANFORD, SAULO QUEIROZ, JOSE RIBAMAR MACHADO, LEONIDAS RACHID, ALBINO COIMBRA, JOSE LUIZ MAIA, ASSIS CANUTO, NEY FERREIRA, LEORNE BELEM, CLAUDIO PHILOMENO, JOÃO CARLOS DE CARLI, LEUR LOMANTO, CARLOS WILSON CAMPOS, OSSIAN ARARIPE, ORLANDO BEZERRA, JOSE THOMAZ NONO, UBALDO BAREM, SERGIO PHILOMENO, NELSON COSTA E PEDRO CORREA A PARTICIPAR DE MISSÃO CULTURAL NO EXTERIOR.
 

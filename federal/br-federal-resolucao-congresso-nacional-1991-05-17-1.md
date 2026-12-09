@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "6f404db82bd5858d02a1612bec972d500e48f2e2e5d96b570e2d0c0109a5099b"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/561109/publicacao/15717431 (capturada em 2026-11-04T19:47:48Z, SHA-256 da fonte `0190151b2f80f5579da22f9e07e05198d8c6245fe54ee02efc66e594b26dc63a`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-1991-05-17-1.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561109. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/561109/publicacao/15717431 (capturada em 2026-11-04T19:47:48Z, SHA-256 da fonte `0190151b2f80f5579da22f9e07e05198d8c6245fe54ee02efc66e594b26dc63a`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-1991-05-17-1.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561109. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: DISPÕE SOBRE A COMISSÃO MISTA PERMANENTE A QUE SE REFERE O PARAGRAFO 1 DO ARTIGO 166 DA CONSTITUIÇÃO FEDERAL.
 

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "199732f6da49ea9a5139e7ccdc1bb6abf4c33c0d90b3d43d491343285305d8d5"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559270/publicacao/15822472 (capturada em 2026-11-04T19:56:58Z, SHA-256 da fonte `09ade230631238436a21ec854077aacf4a11de54ae7bd108b6024306521b7e9a`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1988-02-24-3.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559270. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559270/publicacao/15822472 (capturada em 2026-11-04T19:56:58Z, SHA-256 da fonte `09ade230631238436a21ec854077aacf4a11de54ae7bd108b6024306521b7e9a`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1988-02-24-3.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559270. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: SUSTA INQUERITO 359-0/SP, DO SUPREMO TRIBUNAL FEDERAL, CONTRA O DEPUTADO GASTONE RIGHI.
 

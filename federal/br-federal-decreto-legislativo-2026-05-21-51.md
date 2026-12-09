@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "c5f06bb974b5aa550743c4c958966dfb18a7897e52de7571cd7408a1e467b9fc"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/6851d4d3-dd3b-48e5-a0a0-925c4afdc652/texto (capturada em 2026-11-05T12:57:27Z, SHA-256 da fonte `5e8350dcb1cdb7dfc6a2ed0d4229913f2140454bdcd355ce9018d06901e09e1a`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-05-21-51.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43315492. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/6851d4d3-dd3b-48e5-a0a0-925c4afdc652/texto (capturada em 2026-11-05T12:57:27Z, SHA-256 da fonte `5e8350dcb1cdb7dfc6a2ed0d4229913f2140454bdcd355ce9018d06901e09e1a`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-05-21-51.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43315492. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação do Desenvolvimento Comunitário para executar serviço de radiodifusão comunitária no Município de Tenente Portela, Estado do Rio Grande do Sul.
 

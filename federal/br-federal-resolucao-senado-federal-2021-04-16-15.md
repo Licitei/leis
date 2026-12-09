@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "29b70e5c91f45d51ac87037a9e059f97a847f35366b093b501ac322c4c1a0e43"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/33546562/publicacao/33547044 (capturada em 2026-11-04T20:23:56Z, SHA-256 da fonte `4c5650f0e760947d7088ecf6b3082c9f041346d2621fe7428d31067f59b8442c`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2021-04-16-15.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/33546562. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/33546562/publicacao/33547044 (capturada em 2026-11-04T20:23:56Z, SHA-256 da fonte `4c5650f0e760947d7088ecf6b3082c9f041346d2621fe7428d31067f59b8442c`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2021-04-16-15.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/33546562. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Disciplina o tratamento a ser dispensado às operações realizadas de acordo com as Leis Complementares nº 156, de 28 de dezembro de 2016, nº 159, de 19 de maio de 2017, e nº 178, de 13 de janeiro de 2021, no que tange às contratações dessas operações e às concessões de garantia pela União previstas nas Resoluções do Senado Federal nºs 40 e 43, de 2001, e nº 48, de 2007, bem como autoriza a realização de aditamentos contratuais a operações de crédito externo da União, dos Estados, do Distrito Federal e dos Municípios, e de suas respectivas administrações indiretas, cuja finalidade seja a substituição da taxa de juros aplicável a essas operações, no caso de a taxa vigente ser baseada na London InterBank Offered Rate (Libor) ou na European Interbank Offered Rate (Euribor).
 

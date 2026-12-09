@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "39769279299f9c955e78fedf7ee471407c3da33679d04595ad2b976c5152dc61"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560148/publicacao/15723704 (capturada em 2026-11-04T19:58:40Z, SHA-256 da fonte `3a28835f48dbc3f7a011aa9fd155846a11b3efe21be557b66409848ce592c0a6`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1985-11-19-54.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560148. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560148/publicacao/15723704 (capturada em 2026-11-04T19:58:40Z, SHA-256 da fonte `3a28835f48dbc3f7a011aa9fd155846a11b3efe21be557b66409848ce592c0a6`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1985-11-19-54.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560148. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: APROVA O RELATORIO E AS CONCLUSÕES DA COMISSÃO PARLAMENTAR DE INQUERITO DESTINADA A EXAMINAR A UTILIZAÇÃO DOS RECURSOS HIDRICOS NO BRASIL.
 

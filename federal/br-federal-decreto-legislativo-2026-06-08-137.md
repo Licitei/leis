@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "aee7ae8226ba65be1910599a2d254be768f62804f70350b73fca03c1666de86f"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/3ec24838-f9b9-415d-b776-c452f85aa984/texto (capturada em 2026-11-05T12:56:12Z, SHA-256 da fonte `22255f0d12207bc5c6e005596b1bb48196bffbc30a52ce6c609531b3359ec393`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-137.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43382003. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/3ec24838-f9b9-415d-b776-c452f85aa984/texto (capturada em 2026-11-05T12:56:12Z, SHA-256 da fonte `22255f0d12207bc5c6e005596b1bb48196bffbc30a52ce6c609531b3359ec393`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-137.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43382003. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a permissão outorgada à Rádio Itaperuna Ltda. para explorar serviço de radiodifusão sonora em onda média, posteriormente adaptado para o serviço de radiodifusão sonora em frequência modulada, no Município de Itaperuna, Estado do Rio de Janeiro.
 

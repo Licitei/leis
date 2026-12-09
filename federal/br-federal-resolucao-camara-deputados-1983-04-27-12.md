@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "494a671f2db67dfb9db759ff5feb4fc2b5a00eaff4b7fda7a30eb02c38985de2"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559454/publicacao/15724379 (capturada em 2026-11-04T20:34:43Z, SHA-256 da fonte `421a6205dc13c5548ab1a2af316657f8937af1e5ce28320321651fe573bed9a2`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1983-04-27-12.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559454. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559454/publicacao/15724379 (capturada em 2026-11-04T20:34:43Z, SHA-256 da fonte `421a6205dc13c5548ab1a2af316657f8937af1e5ce28320321651fe573bed9a2`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1983-04-27-12.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559454. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: TRANSFORMA CARGOS, FUNÇÕES E ENCARGOS CONSTANTES DA LOTAÇÃO DO EXTINTO PARTIDO POPULAR E DA OUTRAS PROVIDENCIAS.
 

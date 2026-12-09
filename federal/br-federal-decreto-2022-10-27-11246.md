@@ -35,13 +35,13 @@ Presidência da República Secretaria-Geral Subchefia para Assuntos Jurídicos
 
 <!-- nota-edicao:inicio -->
 
-> **Edição consolidada — Presidência da República — Planalto (lote atualizacao-planalto-licitacao, issue #93).** Fonte: https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2022/decreto/D11246.htm (capturada em 2026-11-04T19:07:11Z, SHA-256 da fonte `d85394a46d55299b0bf5d92a196fcb39827b7f2ef3376db77d38fdee47899066`, SHA-256 do conteúdo sem script de proteção `408957136087232654072a1064824bd9bf0f2c8f3ad0e9326f43ad5dcacbb5a6`). Snapshot: `provas/atualizacao-planalto-licitacao/fontes/planalto-d11246.htm.xz`. O acervo não certifica vigência.
+> **Edição consolidada — Presidência da República — Planalto (lote atualizacao-planalto-licitacao, issue #93).** Fonte: https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2022/decreto/D11246.htm (capturada em 2026-11-04T19:07:11Z, SHA-256 da fonte `d85394a46d55299b0bf5d92a196fcb39827b7f2ef3376db77d38fdee47899066`, SHA-256 do conteúdo sem script de proteção `408957136087232654072a1064824bd9bf0f2c8f3ad0e9326f43ad5dcacbb5a6`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/atualizacao-planalto-licitacao/fontes/planalto-d11246.htm.xz`. O acervo não certifica vigência.
 >
 > Texto entre `~~` é redação superada, vetada ou revogada que a fonte oficial mantém riscada; não é dispositivo em vigor. Notas de alteração da fonte foram preservadas.
 >
-> A edição anterior deste caminho está preservada como edição histórica em `federal/edicoes/br-federal-decreto-2022-10-27-11246-historica.md` (autenticada também por SHA-256 em `provas/atualizacao-planalto-licitacao/baseline-edicao-anterior.json`); não foi apagada silenciosamente.
+> A edição anterior deste caminho está preservada como edição histórica em `federal/edicoes/br-federal-decreto-2022-10-27-11246-historica.md` (autenticada também por SHA-256 em `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/atualizacao-planalto-licitacao/baseline-edicao-anterior.json`); não foi apagada silenciosamente.
 >
-> Prova: `provas/atualizacao-planalto-licitacao/reconciliacao-br-federal-decreto-2022-10-27-11246.json`. Contrato: `metadados/CONTRATO-atualizacao-planalto-licitacao.md`.
+> Prova: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/atualizacao-planalto-licitacao/reconciliacao-br-federal-decreto-2022-10-27-11246.json`. Contrato: `metadados/CONTRATO-atualizacao-planalto-licitacao.md`.
 >
 > 1 imagem(ns) institucional(is) do cabeçalho foram omitidas (brasão/logotipo sem texto jurídico).
 

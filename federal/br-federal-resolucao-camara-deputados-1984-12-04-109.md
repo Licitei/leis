@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "ecf02f6b30b3732b775a10f44c44210b3b985bee55f22bc9dde06cd17578eb1f"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560479/publicacao/15822336 (capturada em 2026-11-04T20:28:43Z, SHA-256 da fonte `434f7311e5b746342607fcfd3943c73b969730bf9f138c695fdf4c9553daa133`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-12-04-109.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560479. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560479/publicacao/15822336 (capturada em 2026-11-04T20:28:43Z, SHA-256 da fonte `434f7311e5b746342607fcfd3943c73b969730bf9f138c695fdf4c9553daa133`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-12-04-109.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560479. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: AUTORIZA OS SENHORES DEPUTADOS AIRTON SOARES, HELIO DUQUE, JOSE FREJAT E LEORNE BELEM A PARTICIPAREM DE MISSÃO CULTURAL NO EXTERIOR.
 

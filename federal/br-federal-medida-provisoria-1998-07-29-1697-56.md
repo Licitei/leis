@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "c5a04daac145caad701f20c73f944dd5600799b7c7ea7cb5db7beed8bb15839f"
-manifesto: "provas/mps-pre-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pre-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:1998-07-29;1697-56"
@@ -34,7 +34,7 @@ tipo_catalogo: "MPV-cs"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 1697, reedição 56 de 1998-07-29 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/3865e1aa-c859-4a5d-bffe-8d8cca21ddcd/texto (capturada em 2026-11-04T20:43:44Z, SHA-256 `c1c15c237c04451e766e1407bae69eb986c9a705bc8ee43d317f80d176b844de`). Snapshot: `provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-07-29-1697-56.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 1697, reedição 56 de 1998-07-29 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/3865e1aa-c859-4a5d-bffe-8d8cca21ddcd/texto (capturada em 2026-11-04T20:43:44Z, SHA-256 `c1c15c237c04451e766e1407bae69eb986c9a705bc8ee43d317f80d176b844de`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-07-29-1697-56.html.xz`. O acervo não certifica vigência.
 >
 > Série histórica pré-EC 32/2001 (issue #95). Tipo de catálogo: `MPV-cs`. Identidade `numero[-reedicao]` preservada; não fundir com a numeração contínua pós-11/09/2001 (#84).
 >

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "4631669739efd71b29f59e457ae1ef78b43ff6e02faa4bb971f077a096b68ccf"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/64ee136f-d67a-4327-920e-dc2cfbc11f16/texto (capturada em 2026-11-05T13:02:58Z, SHA-256 da fonte `e70e1c3afa1cc06b8d82b6a5e94d2ab3b11115f689b7a1c748a890f33f7e92b9`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-01-234.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41796004. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/64ee136f-d67a-4327-920e-dc2cfbc11f16/texto (capturada em 2026-11-05T13:02:58Z, SHA-256 da fonte `e70e1c3afa1cc06b8d82b6a5e94d2ab3b11115f689b7a1c748a890f33f7e92b9`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-01-234.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41796004. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Comunitária do Município de Laranjal para executar serviço de radiodifusão comunitária no Município de Laranjal, Estado do Paraná.
 

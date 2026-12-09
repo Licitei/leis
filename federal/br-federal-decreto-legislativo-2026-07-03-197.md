@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "d80a1f58b1280ba82f3b7cd932176a6689d524bf30274426c8b9fadcb5e86443"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/085c467d-a8d0-4384-9887-0e60cb176b26/texto (capturada em 2026-11-04T20:11:03Z, SHA-256 da fonte `9f8f864a8d5ee0d752ac5534927cbe9a7ab5b7a5ac03c89a25003642a1e24893`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-03-197.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43485055. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/085c467d-a8d0-4384-9887-0e60cb176b26/texto (capturada em 2026-11-04T20:11:03Z, SHA-256 da fonte `9f8f864a8d5ee0d752ac5534927cbe9a7ab5b7a5ac03c89a25003642a1e24893`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-03-197.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43485055. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a concessão outorgada à Rádio Voz do Sudoeste Ltda. para explorar serviço de radiodifusão sonora em onda média no Município de Coronel Vivida, Estado do Paraná.
 

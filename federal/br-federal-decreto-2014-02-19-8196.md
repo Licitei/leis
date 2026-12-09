@@ -24,7 +24,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "ddad589eb8b4d2f8f45f1ad35ffad47d6bfa710f42435bc4853505e9b10058b3"
-manifesto: "provas/federal-decretos-8001-9000/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/manifesto.json"
 contrato_versao: 1
 ---
 
@@ -32,13 +32,13 @@ contrato_versao: 1
 
 <!-- nota-edicao:inicio -->
 
-> **Edição histórica — Câmara dos Deputados — LegIn.** Fonte: https://www2.camara.gov.br/legin/fed/decret/2014/decreto-8196-19-fevereiro-2014-778210-publicacaooriginal-143430-pe.html (capturada em 2026-11-04T20:15:08Z, SHA-256 da fonte `318cf2af2be217a64576d781bf339eabb0495736a0916619327fe094af7c3c02`, SHA-256 do conteúdo sem script de proteção `318cf2af2be217a64576d781bf339eabb0495736a0916619327fe094af7c3c02`). Snapshot: `provas/federal-decretos-8001-9000/fontes/camara-D8196.htm.xz`. O acervo não certifica vigência.
+> **Edição histórica — Câmara dos Deputados — LegIn.** Fonte: https://www2.camara.gov.br/legin/fed/decret/2014/decreto-8196-19-fevereiro-2014-778210-publicacaooriginal-143430-pe.html (capturada em 2026-11-04T20:15:08Z, SHA-256 da fonte `318cf2af2be217a64576d781bf339eabb0495736a0916619327fe094af7c3c02`, SHA-256 do conteúdo sem script de proteção `318cf2af2be217a64576d781bf339eabb0495736a0916619327fe094af7c3c02`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/fontes/camara-D8196.htm.xz`. O acervo não certifica vigência.
 >
 > Página oficial da Câmara (publicação original). Notas, remissões, tabelas e trechos riscados da região normativa foram preservados literalmente.
 >
 > Texto entre `~~` é redação superada, vetada ou revogada que a fonte oficial mantém riscada; não é dispositivo em vigor. A presença deste arquivo no acervo não indica vigência.
 >
-> Prova de cobertura fonte→Markdown e reconversão: `provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2014-02-19-8196.json`.
+> Prova de cobertura fonte→Markdown e reconversão: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2014-02-19-8196.json`.
 
 <!-- nota-edicao:fim -->
 

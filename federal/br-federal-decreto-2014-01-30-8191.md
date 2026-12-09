@@ -24,7 +24,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "1a77165492ee4c0c929cc6035bf525bba24dee18074caff29257123cd97079d8"
-manifesto: "provas/federal-decretos-8001-9000/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/manifesto.json"
 contrato_versao: 1
 ---
 
@@ -32,13 +32,13 @@ contrato_versao: 1
 
 <!-- nota-edicao:inicio -->
 
-> **Edição histórica — Câmara dos Deputados — LegIn.** Fonte: https://www2.camara.gov.br/legin/fed/decret/2014/decreto-8191-30-janeiro-2014-778097-publicacaooriginal-143189-pe.html (capturada em 2026-11-04T20:15:00Z, SHA-256 da fonte `9d03eab11de662b81c07ae7749ebda5e2038d2376379cd952f4df39e6d3c63cd`, SHA-256 do conteúdo sem script de proteção `9d03eab11de662b81c07ae7749ebda5e2038d2376379cd952f4df39e6d3c63cd`). Snapshot: `provas/federal-decretos-8001-9000/fontes/camara-D8191.htm.xz`. O acervo não certifica vigência.
+> **Edição histórica — Câmara dos Deputados — LegIn.** Fonte: https://www2.camara.gov.br/legin/fed/decret/2014/decreto-8191-30-janeiro-2014-778097-publicacaooriginal-143189-pe.html (capturada em 2026-11-04T20:15:00Z, SHA-256 da fonte `9d03eab11de662b81c07ae7749ebda5e2038d2376379cd952f4df39e6d3c63cd`, SHA-256 do conteúdo sem script de proteção `9d03eab11de662b81c07ae7749ebda5e2038d2376379cd952f4df39e6d3c63cd`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/fontes/camara-D8191.htm.xz`. O acervo não certifica vigência.
 >
 > Página oficial da Câmara (publicação original). Notas, remissões, tabelas e trechos riscados da região normativa foram preservados literalmente.
 >
 > Texto entre `~~` é redação superada, vetada ou revogada que a fonte oficial mantém riscada; não é dispositivo em vigor. A presença deste arquivo no acervo não indica vigência.
 >
-> Prova de cobertura fonte→Markdown e reconversão: `provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2014-01-30-8191.json`.
+> Prova de cobertura fonte→Markdown e reconversão: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2014-01-30-8191.json`.
 
 <!-- nota-edicao:fim -->
 

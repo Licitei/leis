@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "dea51209d81bd877241fd7d5f044dc2fa8f81fe28498e1b1c78789cc68a3e9d8"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/39940600/publicacao/39942885 (capturada em 2026-11-04T20:15:06Z, SHA-256 da fonte `bddc0d85c70da795593e69ef527b1e1c23cb1d9a9ad94520e77df18d57ebc40e`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2024-12-12-48.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/39940600. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/39940600/publicacao/39942885 (capturada em 2026-11-04T20:15:06Z, SHA-256 da fonte `bddc0d85c70da795593e69ef527b1e1c23cb1d9a9ad94520e77df18d57ebc40e`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2024-12-12-48.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/39940600. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza a contratação de operação de crédito externo entre o Município de Porto Alegre, no Estado do Rio Grande do Sul, e a Corporação Andina de Fomento (CAF), com garantia da República Federativa do Brasil, no valor de US$ 80.000.000,00 (oitenta milhões de dólares dos Estados Unidos da América).
 

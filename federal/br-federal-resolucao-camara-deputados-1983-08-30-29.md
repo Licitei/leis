@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "7b767f707bb7fd9b32bce0c5d4883ad8e3d3413b355fb8f63c4ec5aa7e4ed814"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559786/publicacao/15725404 (capturada em 2026-11-04T20:33:55Z, SHA-256 da fonte `98f93b3588735880b06e3c051be0088aef0cef1cc286fb4e472a3529e6d5f33f`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1983-08-30-29.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559786. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559786/publicacao/15725404 (capturada em 2026-11-04T20:33:55Z, SHA-256 da fonte `98f93b3588735880b06e3c051be0088aef0cef1cc286fb4e472a3529e6d5f33f`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1983-08-30-29.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559786. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: AUTORIZA O SENHOR DEPUTADO JOSE FERNANDES A PARTICIPAR DE MISSÃO CULTURAL NO EXTERIOR.
 

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "2d337390b0246200710ac129f266813bfca4c4c7719f384013ee5537a6371f90"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/80d8d18c-ae8e-49c3-adef-25e19ce0df83/texto (capturada em 2026-11-04T19:50:45Z, SHA-256 da fonte `e367d455a75f166db38b8d3653d91d07c0a9a552fa1dfefcb4948c69d505cad2`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-09-16-443.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43926758. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/80d8d18c-ae8e-49c3-adef-25e19ce0df83/texto (capturada em 2026-11-04T19:50:45Z, SHA-256 da fonte `e367d455a75f166db38b8d3653d91d07c0a9a552fa1dfefcb4948c69d505cad2`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-09-16-443.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43926758. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que outorga autorização ao Instituto de Radiodifusão e Desenvolvimento Comunitário de Taperuaba para executar serviço de radiodifusão comunitária no Município de Sobral, Estado do Ceará.
 

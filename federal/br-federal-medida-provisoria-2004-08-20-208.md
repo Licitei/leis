@@ -25,7 +25,7 @@ tabelas: 1
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "f98b87392e911f834138e9043827f32c9b54470011bb6ef290724a5092a8f5d3"
-manifesto: "provas/mps-pos-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pos-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:2004-08-20;208"
@@ -33,14 +33,14 @@ urn: "urn:lex:br:federal:medida.provisoria:2004-08-20;208"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 208 de 2004-08-20 — publicação original (normas.leg.br/Senado)** com anexos Câmara.** Fonte corpo: https://normas.leg.br/api/public/binario/8ae37705-1c56-4c44-a85f-75a0703b206d/texto (capturada em 2026-11-04T19:17:35Z, SHA-256 `d684463e3f9a300d3000ecee9d82b8b51dc9d09cac9f0bb32eab110bbd04ef98`). Snapshot: `provas/mps-pos-ec32/fontes/br-federal-medida-provisoria-2004-08-20-208.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 208 de 2004-08-20 — publicação original (normas.leg.br/Senado)** com anexos Câmara.** Fonte corpo: https://normas.leg.br/api/public/binario/8ae37705-1c56-4c44-a85f-75a0703b206d/texto (capturada em 2026-11-04T19:17:35Z, SHA-256 `d684463e3f9a300d3000ecee9d82b8b51dc9d09cac9f0bb32eab110bbd04ef98`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/fontes/br-federal-medida-provisoria-2004-08-20-208.html.xz`. O acervo não certifica vigência.
 >
 > Série pós-EC 32/2001 (numeração contínua sem reedição). Não fundir com MPs/reedições anteriores a 11/09/2001 (issue #95).
 >
 > Vínculos declarados na fonte (sem inferência de vigência): Medida Provisória nº 208/2004 (https://www.congressonacional.leg.br/materias/pesquisa/-/materia/69675)
 >
 > Anexos recuperados da Câmara dos Deputados (ficha LexML→norma-pe), convertidos de `.doc` via LibreOffice→HTML→Markdown, substituindo o placeholder oficial de anexo/tabela do HTML normas.leg.br:
-> - `https://www2.camara.leg.br/legin/fed/medpro/2004/medidaprovisoria-208-20-agosto-2004-533723-anexo-pe.doc` (SHA-256 `5a69df198459b7295a211e02895228a37232c58881aacb8a584283036e360bbf`, snapshot `provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2004-08-20-208.0.medidaprovisoria-208-20-agosto-2004-533723-anexo-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/2004/medidaprovisoria-208-20-agosto-2004-533723-anexo-pe.doc` (SHA-256 `5a69df198459b7295a211e02895228a37232c58881aacb8a584283036e360bbf`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2004-08-20-208.0.medidaprovisoria-208-20-agosto-2004-533723-anexo-pe.doc.xz`)
 >
 > Situação parlamentar, conversão em lei, rejeição ou perda de eficácia exigem evidência própria; ausência de arquivo ou tipo de catálogo não as substitui.
 

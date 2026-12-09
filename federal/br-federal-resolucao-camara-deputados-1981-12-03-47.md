@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "a410fb031c8d27496499848baeeeb867c81cf08e2e477815a6f1332d8fedb473"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560059/publicacao/15727082 (capturada em 2026-11-04T20:37:22Z, SHA-256 da fonte `a73038104b9af458f1ab0b4484d20e2967b88c4d44442589c99434be11b9d0fb`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1981-12-03-47.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560059. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560059/publicacao/15727082 (capturada em 2026-11-04T20:37:22Z, SHA-256 da fonte `a73038104b9af458f1ab0b4484d20e2967b88c4d44442589c99434be11b9d0fb`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1981-12-03-47.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560059. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: AUTORIZA O SENHOR DEPUTADO JOSE FREJAT A PARTICIPAR DE MISSÃO CULTURAL NO EXTERIOR.
 

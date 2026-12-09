@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "108476fab63b8b9599a85ccad5d93c0c471cdfa1eb6715ef1bf2ee1baa67d957"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/9e5c964b-2049-4c1a-a0c3-67de4480e1a3/texto (capturada em 2026-11-05T12:56:52Z, SHA-256 da fonte `2794feb2e3a678c8f3232e73692a9f9eb6cbe2c7685b9cc237c93a0145405fab`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-110.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43384716. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/9e5c964b-2049-4c1a-a0c3-67de4480e1a3/texto (capturada em 2026-11-05T12:56:52Z, SHA-256 da fonte `2794feb2e3a678c8f3232e73692a9f9eb6cbe2c7685b9cc237c93a0145405fab`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-110.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43384716. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação de Moradores do Bravo para executar serviço de radiodifusão comunitária no Município de Serra Preta, Estado da Bahia.
 

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "d01b2224a4eda1544e3aa297d07025b6927814b3d31a93cd9c25c8daf020513a"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/32317161/publicacao/32318938 (capturada em 2026-11-04T20:25:25Z, SHA-256 da fonte `49f05fbcb92fc0c3b00aee9d4561b7f118c3bb6196f470ca8bd676bd18204e77`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2020-07-02-8.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/32317161. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/32317161/publicacao/32318938 (capturada em 2026-11-04T20:25:25Z, SHA-256 da fonte `49f05fbcb92fc0c3b00aee9d4561b7f118c3bb6196f470ca8bd676bd18204e77`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2020-07-02-8.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/32317161. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Município de Curitiba (PR) a contratar operação de crédito externo, com garantia da República Federativa do Brasil, com a Agência Francesa de Desenvolvimento (AFD), no valor de até € 38.141.124,00 (trinta e oito milhões, cento e quarenta e um mil, cento e vinte e quatro euros).
 

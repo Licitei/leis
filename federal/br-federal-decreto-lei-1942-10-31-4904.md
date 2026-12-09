@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "d28e69b31ae44134c64766b8756163ca8313a2391eab30ffeb8572d245028e1d"
-manifesto: "provas/decretos-leis-lacunas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "decreto-lei"
 urn: "urn:lex:br:federal:decreto.lei:1942-10-31;4904"
@@ -34,7 +34,7 @@ tipo_catalogo: "DEL"
 
 <!-- nota-edicao:inicio -->
 
-> **Decreto-Lei nº 4904 de 1942-10-31 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/a0163872-7299-43f1-9729-7c08a152e5f2/texto (capturada em 2026-11-04T20:46:02Z, SHA-256 `4b39e7304b4775e243fef28b43466b8cc34c9f65aad5ba069c7babe29bf0c11d`). Snapshot: `provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1942-10-31-4904.html.xz`. O acervo não certifica vigência.
+> **Decreto-Lei nº 4904 de 1942-10-31 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/a0163872-7299-43f1-9729-7c08a152e5f2/texto (capturada em 2026-11-04T20:46:02Z, SHA-256 `4b39e7304b4775e243fef28b43466b8cc34c9f65aad5ba069c7babe29bf0c11d`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1942-10-31-4904.html.xz`. O acervo não certifica vigência.
 >
 > Tipo de catálogo Senado: `DEL`. Subtipo `DEL-mpv` (se aplicável) é preservado; vínculos de conversão em MPV exigem evidência própria, sem fusão de documentos.
 >

@@ -24,7 +24,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "ed14e5a5f2274cd92096da34fa82160c9580ed73a9727cfe5ad9bbf63c6ee055"
-manifesto: "provas/federal-decretos-8001-9000/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/manifesto.json"
 contrato_versao: 1
 ---
 
@@ -32,13 +32,13 @@ contrato_versao: 1
 
 <!-- nota-edicao:inicio -->
 
-> **Edição histórica — Câmara dos Deputados — LegIn.** Fonte: https://www2.camara.gov.br/legin/fed/decret/2014/decreto-8276-27-junho-2014-778979-publicacaooriginal-144480-pe.html (capturada em 2026-11-04T20:16:17Z, SHA-256 da fonte `9e9d9ba8650e3577052576671084ac73d74c279a1ff8e6d60304ae129ea539a4`, SHA-256 do conteúdo sem script de proteção `9e9d9ba8650e3577052576671084ac73d74c279a1ff8e6d60304ae129ea539a4`). Snapshot: `provas/federal-decretos-8001-9000/fontes/camara-D8276.htm.xz`. O acervo não certifica vigência.
+> **Edição histórica — Câmara dos Deputados — LegIn.** Fonte: https://www2.camara.gov.br/legin/fed/decret/2014/decreto-8276-27-junho-2014-778979-publicacaooriginal-144480-pe.html (capturada em 2026-11-04T20:16:17Z, SHA-256 da fonte `9e9d9ba8650e3577052576671084ac73d74c279a1ff8e6d60304ae129ea539a4`, SHA-256 do conteúdo sem script de proteção `9e9d9ba8650e3577052576671084ac73d74c279a1ff8e6d60304ae129ea539a4`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/fontes/camara-D8276.htm.xz`. O acervo não certifica vigência.
 >
 > Página oficial da Câmara (publicação original). Notas, remissões, tabelas e trechos riscados da região normativa foram preservados literalmente.
 >
 > Texto entre `~~` é redação superada, vetada ou revogada que a fonte oficial mantém riscada; não é dispositivo em vigor. A presença deste arquivo no acervo não indica vigência.
 >
-> Prova de cobertura fonte→Markdown e reconversão: `provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2014-06-27-8276.json`.
+> Prova de cobertura fonte→Markdown e reconversão: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2014-06-27-8276.json`.
 
 <!-- nota-edicao:fim -->
 

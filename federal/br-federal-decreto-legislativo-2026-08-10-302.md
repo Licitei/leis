@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "39a1b7234aa6fee206a29a5e271d4a5a132215fadb2d170d08c34580a85c3897"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/91324a12-778e-4588-bc86-9063c200d578/texto (capturada em 2026-11-04T20:07:46Z, SHA-256 da fonte `3cd82b4d748a8eca3d40c2856ca9da4abd4957f877ca9199c635b5a39ac19d1e`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-10-302.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43663949. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/91324a12-778e-4588-bc86-9063c200d578/texto (capturada em 2026-11-04T20:07:46Z, SHA-256 da fonte `3cd82b4d748a8eca3d40c2856ca9da4abd4957f877ca9199c635b5a39ac19d1e`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-10-302.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43663949. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que outorga autorização à Associação de Comunicação Alto Astral FM para executar serviço de radiodifusão comunitária no Município de Belo Horizonte, Estado de Minas Gerais.
 

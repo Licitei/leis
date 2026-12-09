@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "50bc97af0f85aab7f72616e2a63650f4b738f00f20d44feee4ace1d95e6db29c"
-manifesto: "provas/mps-pre-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pre-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:1998-07-29;1682-4"
@@ -34,7 +34,7 @@ tipo_catalogo: "MPV-cs"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 1682, reedição 4 de 1998-07-29 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/142f19e6-e357-46a3-974d-5cdf3745d705/texto (capturada em 2026-11-04T20:43:47Z, SHA-256 `ba0f09cfbc7de39b7bed7f472d69572d5a88223038ee60d71aa1b6d55cf9d4e7`). Snapshot: `provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-07-29-1682-4.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 1682, reedição 4 de 1998-07-29 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/142f19e6-e357-46a3-974d-5cdf3745d705/texto (capturada em 2026-11-04T20:43:47Z, SHA-256 `ba0f09cfbc7de39b7bed7f472d69572d5a88223038ee60d71aa1b6d55cf9d4e7`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-07-29-1682-4.html.xz`. O acervo não certifica vigência.
 >
 > Série histórica pré-EC 32/2001 (issue #95). Tipo de catálogo: `MPV-cs`. Identidade `numero[-reedicao]` preservada; não fundir com a numeração contínua pós-11/09/2001 (#84).
 >

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "d8afeae4a4452167d6d2c4a3b75e4aac770c45472a8813a2b507adc56dbb3d70"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/43685927/publicacao/43688363 (capturada em 2026-11-04T19:52:39Z, SHA-256 da fonte `f45facd20f5e87fd356a644c855ed77f7559767aab0c138348117224d8dac24e`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2026-08-14-24.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43685927. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/43685927/publicacao/43688363 (capturada em 2026-11-04T19:52:39Z, SHA-256 da fonte `f45facd20f5e87fd356a644c855ed77f7559767aab0c138348117224d8dac24e`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2026-08-14-24.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43685927. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza a República Federativa do Brasil, no interesse do Ministério da Fazenda, a contratar operação de crédito externo com o Banco Interamericano de Desenvolvimento (BID), no valor de até US$ 1.000.000.000,00 (um bilhão de dólares dos Estados Unidos da América).
 

@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "11099b0c038be0c27e60a160cc287142dc6dcd85a37d52e46f3fee34a30f8774"
-manifesto: "provas/mps-pos-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pos-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:2011-03-25;528"
@@ -33,7 +33,7 @@ urn: "urn:lex:br:federal:medida.provisoria:2011-03-25;528"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 528 de 2011-03-25 — publicação original (normas.leg.br/Senado).** Fonte: https://normas.leg.br/api/public/binario/21a4be97-bd21-49f0-886b-de77ccede5d8/texto (capturada em 2026-11-04T19:19:17Z, SHA-256 `8cd090b0c35f3018b9c1d527b0f68089d6c6ef03f3ae229f5fcca324401044dd`). Snapshot: `provas/mps-pos-ec32/fontes/br-federal-medida-provisoria-2011-03-25-528.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 528 de 2011-03-25 — publicação original (normas.leg.br/Senado).** Fonte: https://normas.leg.br/api/public/binario/21a4be97-bd21-49f0-886b-de77ccede5d8/texto (capturada em 2026-11-04T19:19:17Z, SHA-256 `8cd090b0c35f3018b9c1d527b0f68089d6c6ef03f3ae229f5fcca324401044dd`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/fontes/br-federal-medida-provisoria-2011-03-25-528.html.xz`. O acervo não certifica vigência.
 >
 > Série pós-EC 32/2001 (numeração contínua sem reedição). Não fundir com MPs/reedições anteriores a 11/09/2001 (issue #95).
 >

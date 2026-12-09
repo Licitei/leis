@@ -1,6 +1,6 @@
 <!-- nota-edicao:inicio -->
 
-> **Constituição do Estado da Paraíba recuperada de fonte oficial (ALPB).** Fonte: https://www.al.pb.leg.br/wp-content/uploads/2023/10/constituicao_estadual.pdf. Captura em 2026-11-04T20:18:34Z. SHA-256 do conteúdo `d85cd248c58aa1aba1e3e5ebe8d02b8994926e6d2679e2a29dc991226677ebf7`. Snapshot: `provas/constituicoes-estaduais/PB/fontes/alpb-constituicao-1989.pdf.xz`.
+> **Constituição do Estado da Paraíba recuperada de fonte oficial (ALPB).** Fonte: https://www.al.pb.leg.br/wp-content/uploads/2023/10/constituicao_estadual.pdf. Captura em 2026-11-04T20:18:34Z. SHA-256 do conteúdo `d85cd248c58aa1aba1e3e5ebe8d02b8994926e6d2679e2a29dc991226677ebf7`. Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/constituicoes-estaduais/PB/fontes/alpb-constituicao-1989.pdf.xz`.
 >
 > Edição: compilada-informada-pela-fonte. Trechos riscados (`<s>`/`<strike>`) convertidos para `~~…~~` quando presentes no HTML. Não certifica vigência. Lista autônoma de emendas constitucionais estaduais aplicadas permanece pendente de inventário próprio. PDF oficial ALPB (atualizado até EC n° 053/2023).
 

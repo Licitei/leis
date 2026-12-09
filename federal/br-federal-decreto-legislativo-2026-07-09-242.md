@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "c12dd18e292efcd539bb495e591fc0833d17aacd311a1782f915991856074571"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/c33b46de-1683-40d6-bee3-9c1ab757b784/texto (capturada em 2026-11-04T20:10:36Z, SHA-256 da fonte `48662a32c677a9f964c4f2624af369fd89f6af0c37d24d96a887755bc9147757`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-09-242.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43537806. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/c33b46de-1683-40d6-bee3-9c1ab757b784/texto (capturada em 2026-11-04T20:10:36Z, SHA-256 da fonte `48662a32c677a9f964c4f2624af369fd89f6af0c37d24d96a887755bc9147757`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-09-242.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43537806. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a permissão outorgada à Rádio Paranhana FM Ltda. para explorar serviço de radiodifusão sonora em frequência modulada no Município de Parobé, Estado do Rio Grande do Sul.
 

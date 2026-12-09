@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "809d64f889f654627e08d8a0eaaed4b2ff0f54bc125e4a23b6bce9b4c82f869a"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/eb7de12c-0384-4ccc-8ebc-8033a6a5ef96/texto (capturada em 2026-11-04T19:50:36Z, SHA-256 da fonte `e4473ffd1f9d8c43860efae7653b5fae76c53eb331f07973ebbddd9864c70522`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-09-16-445.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43926243. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/eb7de12c-0384-4ccc-8ebc-8033a6a5ef96/texto (capturada em 2026-11-04T19:50:36Z, SHA-256 da fonte `e4473ffd1f9d8c43860efae7653b5fae76c53eb331f07973ebbddd9864c70522`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-09-16-445.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43926243. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a concessão outorgada à Televisão Lages Ltda. para explorar serviço de radiodifusão de sons e imagens em tecnologia digital no Município de Lages, Estado de Santa Catarina.
 

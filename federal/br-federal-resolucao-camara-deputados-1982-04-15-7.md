@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "4d8e75f3bf8fa11834c70c9815a383249ed1aa5d95f0a604bc6a83d3ddf41b92"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559347/publicacao/15726545 (capturada em 2026-11-04T20:36:26Z, SHA-256 da fonte `5cfac45cf115adc00db730c8b3463bbc80cbfbfc0edfd6d03b976447c8929b5f`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1982-04-15-7.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559347. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559347/publicacao/15726545 (capturada em 2026-11-04T20:36:26Z, SHA-256 da fonte `5cfac45cf115adc00db730c8b3463bbc80cbfbfc0edfd6d03b976447c8929b5f`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1982-04-15-7.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559347. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: AUTORIZA A SENHORA DEPUTADA JUNIA MARISE A PARTICIPAR DE MISSÃO CULTURAL NO EXTERIOR.
 

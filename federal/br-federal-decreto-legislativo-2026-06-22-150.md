@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "9358f766f4a9ee7d7fbe9e32d1aace6eb4b733c535fade6e19d7972ab6759c83"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/c376df39-4fd1-4fe4-8b01-99c55476425e/texto (capturada em 2026-11-04T20:12:36Z, SHA-256 da fonte `b865ec2632cf60bf9fd1cb2a2b0fa695a5f5a6bcda7dd36866c2af170a256443`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-22-150.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43446692. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/c376df39-4fd1-4fe4-8b01-99c55476425e/texto (capturada em 2026-11-04T20:12:36Z, SHA-256 da fonte `b865ec2632cf60bf9fd1cb2a2b0fa695a5f5a6bcda7dd36866c2af170a256443`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-22-150.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43446692. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação de Desenvolvimento Artístico, Cultural e Social Atividade para executar serviço de radiodifusão comunitária no Município de Murutinga do Sul, Estado de São Paulo.
 

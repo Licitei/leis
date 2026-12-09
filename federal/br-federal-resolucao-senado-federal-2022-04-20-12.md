@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "9c7b903013a30e820f8f7f26ba1a01becc45badbf9d83f682302cc6fdfff2127"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/35720795/publicacao/35721240 (capturada em 2026-11-04T20:22:20Z, SHA-256 da fonte `490fe12c6b526c682b90b694403166681614be2d8902723979802206768da7f9`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2022-04-20-12.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/35720795. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/35720795/publicacao/35721240 (capturada em 2026-11-04T20:22:20Z, SHA-256 da fonte `490fe12c6b526c682b90b694403166681614be2d8902723979802206768da7f9`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2022-04-20-12.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/35720795. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Denomina “Redação Repórter Larissa Bortoni” a sala de redação da Rádio Senado.
 

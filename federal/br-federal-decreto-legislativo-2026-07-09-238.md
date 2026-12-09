@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "760be45fa78b4e5c254d03138b620933ec2ed2a3a96c5acd3cca445ce73dc113"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/97ede9d4-7b29-4611-b324-50b7465fb021/texto (capturada em 2026-11-04T20:10:04Z, SHA-256 da fonte `4ada4925d899d201a7b4b2f08556192864c1e8a2c10a9038e0bee145d9ec010e`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-09-238.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43538112. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/97ede9d4-7b29-4611-b324-50b7465fb021/texto (capturada em 2026-11-04T20:10:04Z, SHA-256 da fonte `4ada4925d899d201a7b4b2f08556192864c1e8a2c10a9038e0bee145d9ec010e`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-09-238.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43538112. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a permissão outorgada à Rádio Vale Feliz Ltda. para explorar serviço de radiodifusão sonora em frequência modulada no Município de Feliz, Estado do Rio Grande do Sul.
 

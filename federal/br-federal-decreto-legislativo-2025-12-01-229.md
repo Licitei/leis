@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "c690d5783cfe336c90f9b843a860b75242962fe6089bbc4b5080e4187b92eaa5"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/34d7a6d9-fa7a-4bd7-add5-2ec1e45640a4/texto (capturada em 2026-11-05T13:02:40Z, SHA-256 da fonte `4e1ccc520a6025b9c00439ae9b72d28caa6d746a8fe48396055ab348071505c7`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-01-229.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41796670. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/34d7a6d9-fa7a-4bd7-add5-2ec1e45640a4/texto (capturada em 2026-11-05T13:02:40Z, SHA-256 da fonte `4e1ccc520a6025b9c00439ae9b72d28caa6d746a8fe48396055ab348071505c7`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-01-229.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41796670. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que autoriza a Associação de Comunicação e Desenvolvimento Comunitário de Castelo do Piauí - ACDCC a executar serviço de radiodifusão comunitária no Município de Castelo do Piauí, Estado do Piauí.
 

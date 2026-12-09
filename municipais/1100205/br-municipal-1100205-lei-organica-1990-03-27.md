@@ -1,6 +1,6 @@
 <!-- nota-edicao:inicio -->
 
-> **Lei Orgânica do Município de Porto Velho/RO (27 de março de 1990) recuperada do SAPL da Câmara Municipal de Porto Velho (texto atual).** Fonte: https://sapl.portovelho.ro.leg.br/ta/1639/text. Captura em 2026-11-04T21:05:00Z. SHA-256 da página/fonte `388cdb0515f8243b1192fd2d75053532c1e47fe123b5ce68b92bed31e0f69ae7`. Snapshot: `provas/norte-co-14133/RO-porto-velho-lo/fontes/sapl-lei-organica-1100205.html.xz`.
+> **Lei Orgânica do Município de Porto Velho/RO (27 de março de 1990) recuperada do SAPL da Câmara Municipal de Porto Velho (texto atual).** Fonte: https://sapl.portovelho.ro.leg.br/ta/1639/text. Captura em 2026-11-04T21:05:00Z. SHA-256 da página/fonte `388cdb0515f8243b1192fd2d75053532c1e47fe123b5ce68b92bed31e0f69ae7`. Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/norte-co-14133/RO-porto-velho-lo/fontes/sapl-lei-organica-1100205.html.xz`.
 >
 > Lei Orgânica municipal da capital de Rondônia (IBGE 1100205), critério issue #101. Edição do texto atual exibido no SAPL, com notas de alteração quando presentes no HTML do dispositivo. Não certifica vigência. Mapa completo de emendas e anexos permanece a inventariar.
 

@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "f0a6298dc4f56d0f59c4bed6bf21ec6ce7665fc4c4fa5ab8d75b81e6779ef63a"
-manifesto: "provas/mps-pre-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pre-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:1998-07-30;1699-38"
@@ -34,7 +34,7 @@ tipo_catalogo: "MPV-cs"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 1699, reedição 38 de 1998-07-30 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/345ec080-09f0-4fee-9513-0f8eacf862d1/texto (capturada em 2026-11-04T20:43:33Z, SHA-256 `cdcc4a1be9c7df583472259a4da7bf199c88b340837e4d9f61e0da717d8220a3`). Snapshot: `provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-07-30-1699-38.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 1699, reedição 38 de 1998-07-30 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/345ec080-09f0-4fee-9513-0f8eacf862d1/texto (capturada em 2026-11-04T20:43:33Z, SHA-256 `cdcc4a1be9c7df583472259a4da7bf199c88b340837e4d9f61e0da717d8220a3`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-07-30-1699-38.html.xz`. O acervo não certifica vigência.
 >
 > Série histórica pré-EC 32/2001 (issue #95). Tipo de catálogo: `MPV-cs`. Identidade `numero[-reedicao]` preservada; não fundir com a numeração contínua pós-11/09/2001 (#84).
 >

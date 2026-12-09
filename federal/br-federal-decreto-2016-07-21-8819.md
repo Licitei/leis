@@ -24,7 +24,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "0b31d1c184430a6787eb84782bfad66ede24a48dd16e988708475e791bee28c0"
-manifesto: "provas/federal-decretos-8001-9000/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/manifesto.json"
 contrato_versao: 1
 ---
 
@@ -32,13 +32,13 @@ contrato_versao: 1
 
 <!-- nota-edicao:inicio -->
 
-> **Edição histórica — Câmara dos Deputados — LegIn.** Fonte: https://www2.camara.gov.br/legin/fed/decret/2016/decreto-8819-21-julho-2016-783395-publicacaooriginal-150824-pe.html (capturada em 2026-11-04T20:30:59Z, SHA-256 da fonte `7bb73a81669aa58e9ae341046deebb28a33d4a45bf91d5df6e9a5f0261fd8ba6`, SHA-256 do conteúdo sem script de proteção `7bb73a81669aa58e9ae341046deebb28a33d4a45bf91d5df6e9a5f0261fd8ba6`). Snapshot: `provas/federal-decretos-8001-9000/fontes/camara-D8819.htm.xz`. O acervo não certifica vigência.
+> **Edição histórica — Câmara dos Deputados — LegIn.** Fonte: https://www2.camara.gov.br/legin/fed/decret/2016/decreto-8819-21-julho-2016-783395-publicacaooriginal-150824-pe.html (capturada em 2026-11-04T20:30:59Z, SHA-256 da fonte `7bb73a81669aa58e9ae341046deebb28a33d4a45bf91d5df6e9a5f0261fd8ba6`, SHA-256 do conteúdo sem script de proteção `7bb73a81669aa58e9ae341046deebb28a33d4a45bf91d5df6e9a5f0261fd8ba6`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/fontes/camara-D8819.htm.xz`. O acervo não certifica vigência.
 >
 > Página oficial da Câmara (publicação original). Notas, remissões, tabelas e trechos riscados da região normativa foram preservados literalmente.
 >
 > Texto entre `~~` é redação superada, vetada ou revogada que a fonte oficial mantém riscada; não é dispositivo em vigor. A presença deste arquivo no acervo não indica vigência.
 >
-> Prova de cobertura fonte→Markdown e reconversão: `provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2016-07-21-8819.json`.
+> Prova de cobertura fonte→Markdown e reconversão: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2016-07-21-8819.json`.
 
 <!-- nota-edicao:fim -->
 

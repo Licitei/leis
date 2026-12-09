@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "bf8bb5adcf22b4cb3e98bc874e7aca51ff15714a22f89942b75abe7f8753356f"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/07df75cb-ca5e-4fda-a490-2d0bcf7a3244/texto (capturada em 2026-11-04T19:50:55Z, SHA-256 da fonte `e25def4edd909be0fc005bb1f66ed87781176e726e1920124df2b40385da70c9`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-09-16-432.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43924740. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/07df75cb-ca5e-4fda-a490-2d0bcf7a3244/texto (capturada em 2026-11-04T19:50:55Z, SHA-256 da fonte `e25def4edd909be0fc005bb1f66ed87781176e726e1920124df2b40385da70c9`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-09-16-432.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43924740. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Comunitária de Comunicação e Cultura de Ferreiros para executar serviço de radiodifusão comunitária no Município de Ferreiros, Estado de Pernambuco.
 

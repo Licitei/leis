@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 5
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "2bd1615c16baac41934399a6e79494f80fad3a4b20b7b175d08c6d469cb7d91b"
-manifesto: "provas/especies-historicas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "ato-complementar-1965-1978"
 urn: "urn:lex:br:federal:ato.complementar:1969-08-22;62"
@@ -35,7 +35,7 @@ fonte_canal: "senado-sigen"
 
 <!-- nota-edicao:inicio -->
 
-> **Ato Complementar nº 62 de 22/08/1969 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/372532/publicacao/15641795 (capturada em 2026-11-04T19:34:46Z, SHA-256 `91c5f6a7bad3532cb39824edd90fcb500720d1c3e6fc271073397e5ec083379c`). Snapshot: `provas/especies-historicas/fontes/br-federal-ato-complementar-1969-08-22-62.html.xz`. O acervo não certifica vigência.
+> **Ato Complementar nº 62 de 22/08/1969 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/372532/publicacao/15641795 (capturada em 2026-11-04T19:34:46Z, SHA-256 `91c5f6a7bad3532cb39824edd90fcb500720d1c3e6fc271073397e5ec083379c`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/fontes/br-federal-ato-complementar-1969-08-22-62.html.xz`. O acervo não certifica vigência.
 >
 > Espécie: `ato-complementar` / série `ato-complementar-1965-1978`. Não misturar com lei complementar nem com emendas à CF/1988. Denominação e texto seguem a fonte, sem normalização editorial de natureza jurídica. Canal de captura: `senado-sigen` (normas.leg.br não indexa a maioria destas espécies históricas).
 >

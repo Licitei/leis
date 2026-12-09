@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "4d48e8d5c470c213494e65a8455a6cd24e182edc572c5696ea652741a80f83ea"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/089ed092-ac8f-42c5-ae5a-47d21246a22c/texto (capturada em 2026-11-05T13:02:18Z, SHA-256 da fonte `4422cebb2badc669782f2aaf43cdbd402f53dd8dc15a0bebbe46d28470852020`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-01-233.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41795968. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/089ed092-ac8f-42c5-ae5a-47d21246a22c/texto (capturada em 2026-11-05T13:02:18Z, SHA-256 da fonte `4422cebb2badc669782f2aaf43cdbd402f53dd8dc15a0bebbe46d28470852020`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-01-233.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41795968. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Comunitária de Desenvolvimento Artístico e Cultural de Itamogi para executar serviço de radiodifusão comunitária no Município de Itamogi, Estado de Minas Gerais.
 

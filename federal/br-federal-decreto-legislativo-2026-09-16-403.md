@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "bf9cf22c654e0614879248dacdfb6a85f8197b1f1751097713babc2ee3d84f1e"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/98db210f-c41b-4332-91a1-eaa9897ac70f/texto (capturada em 2026-11-04T19:50:34Z, SHA-256 da fonte `c999a8271da1b5de19cd6ba1d354ed01f4048272912655039ebd6c68f1f34066`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-09-16-403.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43924413. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/98db210f-c41b-4332-91a1-eaa9897ac70f/texto (capturada em 2026-11-04T19:50:34Z, SHA-256 da fonte `c999a8271da1b5de19cd6ba1d354ed01f4048272912655039ebd6c68f1f34066`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-09-16-403.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43924413. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que outorga permissão à Fundação Universidade Federal da Grande Dourados para explorar serviço de radiodifusão sonora em frequência modulada no Município de Dourados, Estado de Mato Grosso do Sul.
 

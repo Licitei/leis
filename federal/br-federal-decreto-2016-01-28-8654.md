@@ -24,7 +24,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "af1668de6ef7c0d781199209b3075a7cd7c97c6089211b69733ab0f67ab4c91e"
-manifesto: "provas/federal-decretos-8001-9000/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/manifesto.json"
 contrato_versao: 1
 ---
 
@@ -32,13 +32,13 @@ contrato_versao: 1
 
 <!-- nota-edicao:inicio -->
 
-> **Edição histórica — Câmara dos Deputados — LegIn.** Fonte: https://www2.camara.gov.br/legin/fed/decret/2016/decreto-8654-28-janeiro-2016-782301-publicacaooriginal-149314-pe.html (capturada em 2026-11-04T20:25:11Z, SHA-256 da fonte `03b97c3f4142061a0c783eb5486043b996de9db5037ec6b8049dc6141494b2f0`, SHA-256 do conteúdo sem script de proteção `03b97c3f4142061a0c783eb5486043b996de9db5037ec6b8049dc6141494b2f0`). Snapshot: `provas/federal-decretos-8001-9000/fontes/camara-D8654.htm.xz`. O acervo não certifica vigência.
+> **Edição histórica — Câmara dos Deputados — LegIn.** Fonte: https://www2.camara.gov.br/legin/fed/decret/2016/decreto-8654-28-janeiro-2016-782301-publicacaooriginal-149314-pe.html (capturada em 2026-11-04T20:25:11Z, SHA-256 da fonte `03b97c3f4142061a0c783eb5486043b996de9db5037ec6b8049dc6141494b2f0`, SHA-256 do conteúdo sem script de proteção `03b97c3f4142061a0c783eb5486043b996de9db5037ec6b8049dc6141494b2f0`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/fontes/camara-D8654.htm.xz`. O acervo não certifica vigência.
 >
 > Página oficial da Câmara (publicação original). Notas, remissões, tabelas e trechos riscados da região normativa foram preservados literalmente.
 >
 > Texto entre `~~` é redação superada, vetada ou revogada que a fonte oficial mantém riscada; não é dispositivo em vigor. A presença deste arquivo no acervo não indica vigência.
 >
-> Prova de cobertura fonte→Markdown e reconversão: `provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2016-01-28-8654.json`.
+> Prova de cobertura fonte→Markdown e reconversão: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2016-01-28-8654.json`.
 
 <!-- nota-edicao:fim -->
 

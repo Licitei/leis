@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "f32e51057e2f6e29a866fc6ab9da4f7e6d03f01ebb62c5a7d667e485b572daf8"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/42900519/publicacao/43668817 (capturada em 2026-11-04T19:54:09Z, SHA-256 da fonte `daf8fd5d1cca0d736728942119f6a05fc7d6b6754bde2892da8363b0a8a0e022`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2026-03-13-1.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/42900519. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/42900519/publicacao/43668817 (capturada em 2026-11-04T19:54:09Z, SHA-256 da fonte `daf8fd5d1cca0d736728942119f6a05fc7d6b6754bde2892da8363b0a8a0e022`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2026-03-13-1.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/42900519. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Cria a Comenda Laço Branco, a ser concedida a homens ou instituições que atuam na luta pelo fim da violência contra a mulher.
 

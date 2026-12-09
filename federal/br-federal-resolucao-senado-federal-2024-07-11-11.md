@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "86e6d7c2e39b2b06b1b3e40ce1a9dcd33428fae5ffe609c24b60b62bfb30afb6"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/38730912/publicacao/38734102 (capturada em 2026-11-04T20:16:39Z, SHA-256 da fonte `b1ae5526ffd8b245567f9e2480fbd372e30da88860d671b0650b8d83331e391a`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2024-07-11-11.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/38730912. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/38730912/publicacao/38734102 (capturada em 2026-11-04T20:16:39Z, SHA-256 da fonte `b1ae5526ffd8b245567f9e2480fbd372e30da88860d671b0650b8d83331e391a`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2024-07-11-11.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/38730912. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Município de Rio Grande, no Estado do Rio Grande do Sul, a contratar operação de crédito externo com a Agência Francesa de Desenvolvimento (AFD), com garantia da República Federativa do Brasil, no valor de € 58.593.750,00 (cinquenta e oito milhões, quinhentos e noventa e três mil, setecentos e cinquenta euros).
 

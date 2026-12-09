@@ -1,6 +1,6 @@
 <!-- nota-edicao:inicio -->
 
-> **Lei Orgânica do Município de Curitiba (PR), consolidação da Câmara Municipal de Curitiba (PDF mid.curitiba.pr.gov.br), atualizada com a Emenda à Lei Orgânica nº 15, de 20 de dezembro de 2011.** Fonte: https://mid.curitiba.pr.gov.br/2014/00146667.pdf. Portal de remissão: https://www.cmc.pr.gov.br/transparencia/legislacao. Captura em 2026-11-04T21:30:00Z. SHA-256 do PDF `d9a754729d8e11026a851973d7f6e4d561fa68b4010baae295b73f8388ad7bc4`. Snapshot: `provas/sul-sudeste-14133/capitais/curitiba/fontes/cmc-lei-organica-2014-emenda15.pdf.xz`.
+> **Lei Orgânica do Município de Curitiba (PR), consolidação da Câmara Municipal de Curitiba (PDF mid.curitiba.pr.gov.br), atualizada com a Emenda à Lei Orgânica nº 15, de 20 de dezembro de 2011.** Fonte: https://mid.curitiba.pr.gov.br/2014/00146667.pdf. Portal de remissão: https://www.cmc.pr.gov.br/transparencia/legislacao. Captura em 2026-11-04T21:30:00Z. SHA-256 do PDF `d9a754729d8e11026a851973d7f6e4d561fa68b4010baae295b73f8388ad7bc4`. Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/sul-sudeste-14133/capitais/curitiba/fontes/cmc-lei-organica-2014-emenda15.pdf.xz`.
 >
 > Edição histórica da consolidação CMC 2014 (101 páginas). Emendas posteriores a 2011/2014 podem existir e **não** estão incorporadas nesta edição. Extração de **todas** as 101 páginas via `pdftotext -layout` com hashes por página em `cobertura-lei-organica.json`; bounding boxes amostrados nas páginas 1, 50 e 101. Não certifica vigência. IBGE 4106902.
 

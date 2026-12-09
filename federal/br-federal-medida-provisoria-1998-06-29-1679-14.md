@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "c3e94eb431783a16533b7e24789cb937bc2b753947e96d14fe6da16bc38f4433"
-manifesto: "provas/mps-pre-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pre-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:1998-06-29;1679-14"
@@ -34,7 +34,7 @@ tipo_catalogo: "MPV-cs"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 1679, reedição 14 de 1998-06-29 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/e858dc87-80fb-49d8-abaa-63f170eb7134/texto (capturada em 2026-11-04T20:44:18Z, SHA-256 `0b07ef4d18c4722082b36da0893db9d9646fda208ca999ac5ebe31f8cc6be35c`). Snapshot: `provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-06-29-1679-14.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 1679, reedição 14 de 1998-06-29 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/e858dc87-80fb-49d8-abaa-63f170eb7134/texto (capturada em 2026-11-04T20:44:18Z, SHA-256 `0b07ef4d18c4722082b36da0893db9d9646fda208ca999ac5ebe31f8cc6be35c`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-06-29-1679-14.html.xz`. O acervo não certifica vigência.
 >
 > Série histórica pré-EC 32/2001 (issue #95). Tipo de catálogo: `MPV-cs`. Identidade `numero[-reedicao]` preservada; não fundir com a numeração contínua pós-11/09/2001 (#84).
 >

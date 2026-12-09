@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "21029621d616cfad7a0e0e6a7324740538a239bb73045b66720a8808067db04a"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/36325003/publicacao/36325513 (capturada em 2026-11-04T20:21:19Z, SHA-256 da fonte `264f53d859180b1247d71724259d2ab81b27ab0fe857dbef220e676fce771c89`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2022-08-31-33.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/36325003. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/36325003/publicacao/36325513 (capturada em 2026-11-04T20:21:19Z, SHA-256 da fonte `264f53d859180b1247d71724259d2ab81b27ab0fe857dbef220e676fce771c89`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2022-08-31-33.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/36325003. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Estado do Paraná a contratar operação de crédito externo com o Banco Internacional para Reconstrução e Desenvolvimento (Bird), com garantia da República Federativa do Brasil, no valor de até US$ 130.000.000,00 (cento e trinta milhões de dólares dos Estados Unidos da América).
 

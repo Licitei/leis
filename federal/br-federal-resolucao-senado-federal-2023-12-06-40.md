@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "eff671eea0cb00c64c4a18afc8b9790ecde04e35b4d359683e0a59411af88865"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/37903205/publicacao/37904017 (capturada em 2026-11-04T20:18:15Z, SHA-256 da fonte `067b94c72c9e45210545faaedaeec929a4f7b05213aad45ae5bfd43094522b71`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2023-12-06-40.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/37903205. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/37903205/publicacao/37904017 (capturada em 2026-11-04T20:18:15Z, SHA-256 da fonte `067b94c72c9e45210545faaedaeec929a4f7b05213aad45ae5bfd43094522b71`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2023-12-06-40.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/37903205. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Município de Itabuna, situado no Estado da Bahia, a contratar operação de crédito externo com o Fundo Financeiro para o Desenvolvimento da Bacia do Prata (Fonplata), com garantia da República Federativa do Brasil, no valor de até US$ 30.000.000,00 (trinta milhões de dólares dos Estados Unidos da América).
 

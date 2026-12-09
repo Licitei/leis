@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "c739e0923b71148f2fbc74b4d0bdf10a2c32cd1cf2b47e0d2f34fa3679a40741"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/6a6d0a62-3126-4573-987b-bf9a14cbba16/texto (capturada em 2026-11-05T13:01:40Z, SHA-256 da fonte `9206a421a38a9853f12455e6aff1b8696b4c5b4fd992b778501fe82ea369ee63`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-08-274.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41817845. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/6a6d0a62-3126-4573-987b-bf9a14cbba16/texto (capturada em 2026-11-05T13:01:40Z, SHA-256 da fonte `9206a421a38a9853f12455e6aff1b8696b4c5b4fd992b778501fe82ea369ee63`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-08-274.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41817845. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Comunitária de Martinópolis para executar serviço de radiodifusão comunitária no Município de Martinópolis, Estado de São Paulo.
 

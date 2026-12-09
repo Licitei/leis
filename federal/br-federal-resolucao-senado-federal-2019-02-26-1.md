@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "60a6bcbde708cc498fccbe1d34453074e35fbc8fc280198838a62791266ae3e8"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/30827255/publicacao/30827338 (capturada em 2026-11-05T11:20:53Z, SHA-256 da fonte `2702e30752a4ffcee04cabdd71aeac8ece9237e65b571015e4845f67d57c505b`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2019-02-26-1.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/30827255. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/30827255/publicacao/30827338 (capturada em 2026-11-05T11:20:53Z, SHA-256 da fonte `2702e30752a4ffcee04cabdd71aeac8ece9237e65b571015e4845f67d57c505b`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2019-02-26-1.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/30827255. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Estado da Paraíba a contratar operação de crédito externo, com garantia da República Federativa do Brasil, com o Banco Internacional para Reconstrução e Desenvolvimento (Bird), no valor de até US$ 50.000.000,00 (cinquenta milhões de dólares dos Estados Unidos da América).
 

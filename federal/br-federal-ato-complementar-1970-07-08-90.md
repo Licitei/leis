@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 5
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "954948c22cd4ee65ff26026ebdefeb4f93e11959fb88249ca701553327d7fa2a"
-manifesto: "provas/especies-historicas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "ato-complementar-1965-1978"
 urn: "urn:lex:br:federal:ato.complementar:1970-07-08;90"
@@ -35,7 +35,7 @@ fonte_canal: "senado-sigen"
 
 <!-- nota-edicao:inicio -->
 
-> **Ato Complementar nº 90 de 08/07/1970 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/372560/publicacao/15644450 (capturada em 2026-11-04T19:33:43Z, SHA-256 `d4d21d5f699d1f4cdb23d0e9700a5d9afc429650e77c53923b77373597fab27b`). Snapshot: `provas/especies-historicas/fontes/br-federal-ato-complementar-1970-07-08-90.html.xz`. O acervo não certifica vigência.
+> **Ato Complementar nº 90 de 08/07/1970 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/372560/publicacao/15644450 (capturada em 2026-11-04T19:33:43Z, SHA-256 `d4d21d5f699d1f4cdb23d0e9700a5d9afc429650e77c53923b77373597fab27b`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/fontes/br-federal-ato-complementar-1970-07-08-90.html.xz`. O acervo não certifica vigência.
 >
 > Espécie: `ato-complementar` / série `ato-complementar-1965-1978`. Não misturar com lei complementar nem com emendas à CF/1988. Denominação e texto seguem a fonte, sem normalização editorial de natureza jurídica. Canal de captura: `senado-sigen` (normas.leg.br não indexa a maioria destas espécies históricas).
 >

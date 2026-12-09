@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "03cc3b6a52f06dc822d9a9f5bca71e7039e036f0455623992785501d9cbc4ee6"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/30913373/publicacao/30913426 (capturada em 2026-11-05T11:20:45Z, SHA-256 da fonte `861043577c3b483a2c4d8df2f20342c4d64bfc6557b733cdefb1dcb04c6df501`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2019-04-23-5.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/30913373. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/30913373/publicacao/30913426 (capturada em 2026-11-05T11:20:45Z, SHA-256 da fonte `861043577c3b483a2c4d8df2f20342c4d64bfc6557b733cdefb1dcb04c6df501`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2019-04-23-5.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/30913373. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Município de Camaçari (BA) a contratar operação de crédito externo, com garantia da República Federativa do Brasil, com a Corporação Andina de Fomento (CAF), no valor de até US$ 80.000.000,00 (oitenta milhões de dólares dos Estados Unidos da América).
 

@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "b1e1e4f1e155aeb8a68c118d4fc62e576727e3329981e4fc0ac545f00e37baff"
-manifesto: "provas/mps-pre-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pre-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:2000-07-26;1961-25"
@@ -34,12 +34,12 @@ tipo_catalogo: "MPV-cs"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 1961, reedição 25 de 2000-07-26 — publicação original com anexos Câmara.** Fonte: https://normas.leg.br/api/public/binario/0abe446e-e60e-417b-90e8-0ad57fa62ff7/texto (capturada em 2026-11-04T19:21:10Z, SHA-256 `322710c785d0ba59fe3e058ddb9e4222b929930de1a90d3ccfb97905948eec13`). Snapshot: `provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-2000-07-26-1961-25.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 1961, reedição 25 de 2000-07-26 — publicação original com anexos Câmara.** Fonte: https://normas.leg.br/api/public/binario/0abe446e-e60e-417b-90e8-0ad57fa62ff7/texto (capturada em 2026-11-04T19:21:10Z, SHA-256 `322710c785d0ba59fe3e058ddb9e4222b929930de1a90d3ccfb97905948eec13`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-2000-07-26-1961-25.html.xz`. O acervo não certifica vigência.
 >
 > Série histórica pré-EC 32/2001 (issue #95). Tipo de catálogo: `MPV-cs`. Identidade `numero[-reedicao]` preservada; não fundir com a numeração contínua pós-11/09/2001 (#84).
 >
 > Anexos recuperados da Câmara (LexML→norma-pe), `.doc`→HTML→Markdown, no lugar do placeholder oficial do HTML normas.leg.br:
-> - `https://www2.camara.leg.br/legin/fed/medpro/2000/medidaprovisoria-1961-25-26-julho-2000-359931-anexo1-pe.doc` (SHA-256 `b0003d6d92b19f4f2de9536bbbb7c85185c4df5a8af1209a07b8e80f89bf2ba7`, snapshot `provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-2000-07-26-1961-25.0.medidaprovisoria-1961-25-26-julho-2000-359931-anexo1-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/2000/medidaprovisoria-1961-25-26-julho-2000-359931-anexo1-pe.doc` (SHA-256 `b0003d6d92b19f4f2de9536bbbb7c85185c4df5a8af1209a07b8e80f89bf2ba7`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-2000-07-26-1961-25.0.medidaprovisoria-1961-25-26-julho-2000-359931-anexo1-pe.doc.xz`)
 >
 > Conversão/efeitos somente com evidência documentada; filtros #70 / rastreador #83.
 

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "34504e841ca917fd78619a38cdab812bf4735d78df9bd0618f0035fb5b2e949b"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/6ca3fe6d-aba1-4d15-939c-4b0c079fd9d6/texto (capturada em 2026-11-04T20:12:22Z, SHA-256 da fonte `48c22f0d0aee7b16bcad48501b85e84296549e342a85b24657155f099d56ed96`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-22-165.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43445476. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/6ca3fe6d-aba1-4d15-939c-4b0c079fd9d6/texto (capturada em 2026-11-04T20:12:22Z, SHA-256 da fonte `48c22f0d0aee7b16bcad48501b85e84296549e342a85b24657155f099d56ed96`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-22-165.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43445476. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que outorga autorização à Associação Comunitária, Cultural e Comunicação Social Santa Maria - ACSM para executar serviço de radiodifusão comunitária no Município de Guapiara, Estado de São Paulo.
 

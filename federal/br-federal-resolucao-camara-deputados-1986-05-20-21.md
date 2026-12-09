@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "a88a537c78123e3e5be59318fe273acfd1cdec7e6c65c687d14181a52fe08a02"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559639/publicacao/15822842 (capturada em 2026-11-04T19:58:06Z, SHA-256 da fonte `fc7bf973aec2e46f46f5e2003d935b63b9da6024c362e6de0b91201e86fcdd66`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1986-05-20-21.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559639. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559639/publicacao/15822842 (capturada em 2026-11-04T19:58:06Z, SHA-256 da fonte `fc7bf973aec2e46f46f5e2003d935b63b9da6024c362e6de0b91201e86fcdd66`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1986-05-20-21.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559639. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: ALTERA A ESTRUTURA DA CATEGORIA FUNCIONAL DE ASSISTENTE SOCIAL, DO GRUPO-OUTRAS ATIVIDADES DE NIVEL SUPERIOR E DA OUTRAS PROVIDENCIAS.
 

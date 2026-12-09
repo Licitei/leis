@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "20aff2ed12608097b95f5ad55b43b43ef6ed60c07cb7395ab4c10df5d1c109f2"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/a21829a4-0acf-4a4d-b217-febd1b8308b2/texto (capturada em 2026-11-05T13:00:17Z, SHA-256 da fonte `6d090a15803f2dd2d580f14b0da97a9d95b05102236c20bcc3e4f672983ceb4c`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-23-292.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41882496. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/a21829a4-0acf-4a4d-b217-febd1b8308b2/texto (capturada em 2026-11-05T13:00:17Z, SHA-256 da fonte `6d090a15803f2dd2d580f14b0da97a9d95b05102236c20bcc3e4f672983ceb4c`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-23-292.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41882496. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Pró Desenvolvimento de Cerro Branco para executar serviço de radiodifusão comunitária no Município de Cerro Branco, Estado do Rio Grande do Sul.
 

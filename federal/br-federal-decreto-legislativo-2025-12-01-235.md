@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "601fca35fd41ce8ae3be11f12a00abda183c51a309e205d2ddf43cccd3da604c"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/62030660-d30b-4417-91c7-0cb8ebda9d9f/texto (capturada em 2026-11-05T13:03:19Z, SHA-256 da fonte `e41d71deac70c06de70bfa09fea3badf4a8e15fce38dc88a54142a06951d9d37`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-01-235.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41796922. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/62030660-d30b-4417-91c7-0cb8ebda9d9f/texto (capturada em 2026-11-05T13:03:19Z, SHA-256 da fonte `e41d71deac70c06de70bfa09fea3badf4a8e15fce38dc88a54142a06951d9d37`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-01-235.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41796922. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que outorga permissão ao Instituto Federal de Educação, Ciência e Tecnologia do Paraná para explorar serviço de radiodifusão sonora em frequência modulada no Município de Londrina, Estado do Paraná.
 

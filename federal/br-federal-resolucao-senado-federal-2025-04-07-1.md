@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "dceae48185bfbe78f2beb0745c6268467710a5923d5552c6109cb0f399586bf5"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/40514653/publicacao/40515379 (capturada em 2026-11-04T20:14:18Z, SHA-256 da fonte `a3a0ecf24feeb7cd2f92f927dc46faee43fffc39c43f66662a23404023d59d5e`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2025-04-07-1.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/40514653. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/40514653/publicacao/40515379 (capturada em 2026-11-04T20:14:18Z, SHA-256 da fonte `a3a0ecf24feeb7cd2f92f927dc46faee43fffc39c43f66662a23404023d59d5e`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2025-04-07-1.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/40514653. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Institui a Frente Parlamentar pelo Desenvolvimento da Indústria Farmacêutica e da Produção de Insumos Farmacêuticos Ativos no Brasil.
 

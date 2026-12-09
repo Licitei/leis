@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "4f50754f289d35ab1b81a1cba0b6ee9184c8e901e541095f8aa822e09b9480d1"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/ccfcbb85-37a5-4ea8-863d-1c10381de434/texto (capturada em 2026-11-05T12:59:55Z, SHA-256 da fonte `fec35e5a5f1691d431b05c3b5de76f960007c72e6673bec6cb67e545759b81ef`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-23-310.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41883258. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/ccfcbb85-37a5-4ea8-863d-1c10381de434/texto (capturada em 2026-11-05T12:59:55Z, SHA-256 da fonte `fec35e5a5f1691d431b05c3b5de76f960007c72e6673bec6cb67e545759b81ef`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-23-310.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41883258. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que outorga concessão à Fundação TV Minas Cultural e Educativa para explorar serviço de radiodifusão de sons e imagens em tecnologia digital no Município de Varginha, Estado de Minas Gerais.
 

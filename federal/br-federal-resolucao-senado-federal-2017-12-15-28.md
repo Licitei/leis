@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "b66b281e65c402a6280bfef7dada546434e75558550f49f5adb339fd3eb3a4e9"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/26323058/publicacao/26323178 (capturada em 2026-11-05T11:22:40Z, SHA-256 da fonte `6f8a2ae7978b0b5dd93a1975827e77b792dadc32f3d406192f2ab33b30294318`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2017-12-15-28.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/26323058. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/26323058/publicacao/26323178 (capturada em 2026-11-05T11:22:40Z, SHA-256 da fonte `6f8a2ae7978b0b5dd93a1975827e77b792dadc32f3d406192f2ab33b30294318`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2017-12-15-28.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/26323058. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Altera a Resolução do Senado Federal nº 93, de 1970 (Regimento Interno do Senado Federal), para estabelecer que autoridade do Poder Executivo Federal comparecerá à Comissão de Assuntos Econômicos, em audiência pública, para prestar contas sobre a agenda da produtividade e da melhoria do ambiente de negócios.
 

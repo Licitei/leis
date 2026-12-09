@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "6d793e89498f5cca767193cf963b163d0d95cc981854bf6e0a3d9371dc6cc6e6"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/63cd02ac-1a32-4bf4-b375-45937ae2bb41/texto (capturada em 2026-11-04T20:07:24Z, SHA-256 da fonte `238165a0e6501d2943d566a23200083e2edab260d60785db685e0eff028efc48`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-10-297.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43663568. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/63cd02ac-1a32-4bf4-b375-45937ae2bb41/texto (capturada em 2026-11-04T20:07:24Z, SHA-256 da fonte `238165a0e6501d2943d566a23200083e2edab260d60785db685e0eff028efc48`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-10-297.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43663568. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que outorga autorização à Associação Comunitária para o Desenvolvimento Artístico e Cultural de Guanambi para executar serviço de radiodifusão comunitária no Município de Guanambi, Estado da Bahia.
 

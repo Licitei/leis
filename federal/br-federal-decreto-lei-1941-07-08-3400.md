@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "d16e8afd4033529029f4f925d056753b1d7f2aed1e0c0a905586bf1a7b2b4fb1"
-manifesto: "provas/decretos-leis-lacunas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "decreto-lei"
 urn: "urn:lex:br:federal:decreto.lei:1941-07-08;3400"
@@ -34,7 +34,7 @@ tipo_catalogo: "DEL"
 
 <!-- nota-edicao:inicio -->
 
-> **Decreto-Lei nº 3400 de 1941-07-08 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/97ea1160-b0dd-4d06-9a8f-6ce73cf1635a/texto (capturada em 2026-11-04T20:46:21Z, SHA-256 `3e4f066aac39113902c4709d4eedba6561d174150307e9303a65abfd7e591f5d`). Snapshot: `provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1941-07-08-3400.html.xz`. O acervo não certifica vigência.
+> **Decreto-Lei nº 3400 de 1941-07-08 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/97ea1160-b0dd-4d06-9a8f-6ce73cf1635a/texto (capturada em 2026-11-04T20:46:21Z, SHA-256 `3e4f066aac39113902c4709d4eedba6561d174150307e9303a65abfd7e591f5d`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1941-07-08-3400.html.xz`. O acervo não certifica vigência.
 >
 > Tipo de catálogo Senado: `DEL`. Subtipo `DEL-mpv` (se aplicável) é preservado; vínculos de conversão em MPV exigem evidência própria, sem fusão de documentos.
 >

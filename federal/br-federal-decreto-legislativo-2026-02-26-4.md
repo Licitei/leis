@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "6b00caef6f86e529f9bfce970dcdbea7206f1d1d45811bfd003642e88de94daa"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/3ca4b91f-f56d-469c-8d1c-8ad1bab4a9e2/texto (capturada em 2026-11-05T12:59:30Z, SHA-256 da fonte `f4b70a278b91aad2e4a66b0f50b0f09b1cb2dc952bfc23fb10cfacab1dd950c8`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-02-26-4.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/42848737. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/3ca4b91f-f56d-469c-8d1c-8ad1bab4a9e2/texto (capturada em 2026-11-05T12:59:30Z, SHA-256 da fonte `f4b70a278b91aad2e4a66b0f50b0f09b1cb2dc952bfc23fb10cfacab1dd950c8`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-02-26-4.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/42848737. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Comunitária Bonitense de Radiodifusão - ACB para executar serviço de radiodifusão comunitária no Município de Bonito, Estado de Mato Grosso do Sul.
 

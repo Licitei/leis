@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "569d0a093c7030b694dffbcb54ff61c752f67f370149be1a4701198dafccfcd0"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/c18f91bb-fa05-4875-9cb1-ac6b16439777/texto (capturada em 2026-11-04T19:49:51Z, SHA-256 da fonte `0c7bb8de20a181b516a4e25c7fee4ecfbc53e601aa3d00af520b5323603f0d4a`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-09-16-401.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43926613. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/c18f91bb-fa05-4875-9cb1-ac6b16439777/texto (capturada em 2026-11-04T19:49:51Z, SHA-256 da fonte `0c7bb8de20a181b516a4e25c7fee4ecfbc53e601aa3d00af520b5323603f0d4a`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-09-16-401.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43926613. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação de Desenvolvimento Comunitário de Lucrécia para executar serviço de radiodifusão comunitária no Município de Lucrécia, Estado do Rio Grande do Norte.
 

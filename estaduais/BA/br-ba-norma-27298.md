@@ -1,6 +1,6 @@
 <!-- nota-edicao:inicio -->
 
-> **Constituição do Estado da Bahia (1989) publicada a partir da captura oficial da Casa Civil / Legisla Bahia.** Fonte: https://www.legislabahia.ba.gov.br/documentos/constituicao-do-estado-da-bahia-de-05-de-outubro-de-1989. SHA-256 da página HTML `3af9d63a7899618595d6b0f38fa0eeaaa2b6a1e1c74c1e4a269b666ac2520e1e` (revalidado em 2026-11-04T18:57:00Z contra nova captura idêntica). Snapshot: `provas/constituicoes-estaduais/BA/fontes/legislabahia-constituicao-1989.html.xz`. Coleta original do coletor privado em 2026-10-21T10:29:37.241Z.
+> **Constituição do Estado da Bahia (1989) publicada a partir da captura oficial da Casa Civil / Legisla Bahia.** Fonte: https://www.legislabahia.ba.gov.br/documentos/constituicao-do-estado-da-bahia-de-05-de-outubro-de-1989. SHA-256 da página HTML `3af9d63a7899618595d6b0f38fa0eeaaa2b6a1e1c74c1e4a269b666ac2520e1e` (revalidado em 2026-11-04T18:57:00Z contra nova captura idêntica). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/constituicoes-estaduais/BA/fontes/legislabahia-constituicao-1989.html.xz`. Coleta original do coletor privado em 2026-10-21T10:29:37.241Z.
 >
 > Texto compilado disponibilizado pela fonte. Não certifica vigência. Constituições históricas da Bahia já presentes no acervo (ex.: 1935) permanecem como edições distintas. Inventário das emendas constitucionais estaduais aplicadas fica pendente.
 

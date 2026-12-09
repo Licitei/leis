@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "cd6f5ed4c3b876e903f2dc0a49d42d8dfc1cc892f6446b6f862e459151acfcc3"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559229/publicacao/15724067 (capturada em 2026-11-04T19:57:03Z, SHA-256 da fonte `bc0993b2f784780893a92528c0634ea715719ceb2f9338c9fb5151f794acd3e9`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1987-06-18-1.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559229. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559229/publicacao/15724067 (capturada em 2026-11-04T19:57:03Z, SHA-256 da fonte `bc0993b2f784780893a92528c0634ea715719ceb2f9338c9fb5151f794acd3e9`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1987-06-18-1.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559229. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: ALTERA A RESOLUÇÃO 36, DE 1983, E DA OUTRAS PROVIDENCIAS.
 

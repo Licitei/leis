@@ -1,6 +1,6 @@
 <!-- nota-edicao:inicio -->
 
-> **Constituição do Estado do Rio Grande do Norte recuperada de fonte oficial (ALRN).** Fonte: https://www.al.rn.leg.br/documentos/Constituicao_Estadual-2023%20-%202024.pdf. Captura em 2026-11-04T20:18:41Z. SHA-256 do conteúdo `7e9ea65f28044c114d96b6efbaa26c5813730ed7fa6c5a6051e11c4434e0e808`. Snapshot: `provas/constituicoes-estaduais/RN/fontes/alrn-constituicao-1989.pdf.xz`.
+> **Constituição do Estado do Rio Grande do Norte recuperada de fonte oficial (ALRN).** Fonte: https://www.al.rn.leg.br/documentos/Constituicao_Estadual-2023%20-%202024.pdf. Captura em 2026-11-04T20:18:41Z. SHA-256 do conteúdo `7e9ea65f28044c114d96b6efbaa26c5813730ed7fa6c5a6051e11c4434e0e808`. Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/constituicoes-estaduais/RN/fontes/alrn-constituicao-1989.pdf.xz`.
 >
 > Edição: compilada-informada-pela-fonte. Trechos riscados (`<s>`/`<strike>`) convertidos para `~~…~~` quando presentes no HTML. Não certifica vigência. Lista autônoma de emendas constitucionais estaduais aplicadas permanece pendente de inventário próprio. PDF ALRN (versão digital 2023–2024).
 

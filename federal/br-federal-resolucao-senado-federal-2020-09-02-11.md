@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "b1cd625660497071b40ee3afa75e3bb568829c54c2e95e56b4bfd575f904b60c"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/32617964/publicacao/32618820 (capturada em 2026-11-04T20:25:20Z, SHA-256 da fonte `d8d45b86a25d0be9e6fb3f82cdca74f60c9835937c14978c063456994bf12762`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2020-09-02-11.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/32617964. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/32617964/publicacao/32618820 (capturada em 2026-11-04T20:25:20Z, SHA-256 da fonte `d8d45b86a25d0be9e6fb3f82cdca74f60c9835937c14978c063456994bf12762`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2020-09-02-11.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/32617964. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Município de Juazeiro do Norte (CE) a contratar operação de crédito externo, com garantia da República Federativa do Brasil, com a Corporação Andina de Fomento (CAF), no valor de até US$ 80.000.000,00 (oitenta milhões de dólares dos Estados Unidos da América).
 

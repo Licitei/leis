@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "7bd3e62b8badcfc0f287958ade7053aa3b66ac99af0ec7403a449150459b748d"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559856/publicacao/15822031 (capturada em 2026-11-04T19:57:14Z, SHA-256 da fonte `9c3d0b4fcb65c858b5aaef8bf443d4a1b0056503f7fa32422996a5e1b4616c43`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1986-06-25-33.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559856. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559856/publicacao/15822031 (capturada em 2026-11-04T19:57:14Z, SHA-256 da fonte `9c3d0b4fcb65c858b5aaef8bf443d4a1b0056503f7fa32422996a5e1b4616c43`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1986-06-25-33.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559856. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: DISPÕE SOBRE A LOTAÇÃO DE SERVIDORES NAS COMISSÕES PERMANENTES E DA OUTRAS PROVIDENCIAS.
 

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "9ded14498572c86f8c5ccb8413d08f3275141d52a6ceced0850fdbf15c5bd17f"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/38031571/publicacao/38037140 (capturada em 2026-11-04T20:17:33Z, SHA-256 da fonte `b89d9b5aae92815241f8e8d684893a10582c34a0f6344f960a8260cb9842c1a5`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2023-12-26-49.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/38031571. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/38031571/publicacao/38037140 (capturada em 2026-11-04T20:17:33Z, SHA-256 da fonte `b89d9b5aae92815241f8e8d684893a10582c34a0f6344f960a8260cb9842c1a5`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2023-12-26-49.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/38031571. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Município do Rio de Janeiro a contratar operação de crédito externo com o Banco Internacional para Reconstrução e Desenvolvimento (Bird), com garantia da República Federativa do Brasil, no valor de até US$ 135.238.245,00 (cento e trinta e cinco milhões, duzentos e trinta e oito mil, duzentos e quarenta e cinco dólares dos Estados Unidos da América).
 

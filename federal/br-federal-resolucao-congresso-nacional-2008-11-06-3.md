@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "5283d7153c172f4b07559b6b05a984f522adf06fcfcbe257ebd9466d18bcb49c"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/561163/publicacao/15814923 (capturada em 2026-11-04T19:46:20Z, SHA-256 da fonte `640d2cd73b19a926ddb15c4b81f86aa0def33ddc79950bc0b19d8b945b68386e`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-2008-11-06-3.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561163. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/561163/publicacao/15814923 (capturada em 2026-11-04T19:46:20Z, SHA-256 da fonte `640d2cd73b19a926ddb15c4b81f86aa0def33ddc79950bc0b19d8b945b68386e`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-2008-11-06-3.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561163. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: ACRESCENTA PARAGRAFO 3 DO ARTIGO 26 DA RESOLUÇÃO 1, DE 2006-CN, QUE DISPÕE SOBRE A COMISSÃO MISTA PERMANENTE A QUE SE REFERE O PARAGRAFO 1 DO ARTIGO 166 DA CONSTITUIÇÃO FEDERAL.
 

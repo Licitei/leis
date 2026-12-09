@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "36e20b663108aa33ff3ef42893106335cf71f9e62fdcbb9fbed5f1df4c4d0ae4"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/32285417/publicacao/32286012 (capturada em 2026-11-04T20:25:28Z, SHA-256 da fonte `b1e20a3446d9ef1d81f7ad792a3ed36a0c80bfaac063e38ec3eaf26020f054dd`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2020-06-23-6.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/32285417. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/32285417/publicacao/32286012 (capturada em 2026-11-04T20:25:28Z, SHA-256 da fonte `b1e20a3446d9ef1d81f7ad792a3ed36a0c80bfaac063e38ec3eaf26020f054dd`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2020-06-23-6.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/32285417. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Município de Mogi das Cruzes (SP) a contratar operação de crédito externo, com garantia da República Federativa do Brasil, com a Corporação Andina de Fomento (CAF), no valor de até US$ 69.439.000,00 (sessenta e nove milhões, quatrocentos e trinta e nove mil dólares dos Estados Unidos da América).
 

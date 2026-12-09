@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "103a904a52de45908a4b236df1f8e59db9ce04f7ac07c4588e3278d38f01e9b3"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/afaea7ba-45a8-4b01-981f-1f6b5c02f5aa/texto (capturada em 2026-11-05T12:59:50Z, SHA-256 da fonte `a9d0e96b4832c7d27af13b57ee7edfa295a45bae8cc43cee753936aa60b8c013`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-23-297.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41882640. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/afaea7ba-45a8-4b01-981f-1f6b5c02f5aa/texto (capturada em 2026-11-05T12:59:50Z, SHA-256 da fonte `a9d0e96b4832c7d27af13b57ee7edfa295a45bae8cc43cee753936aa60b8c013`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-23-297.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41882640. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Sociedade Amiga Pró Deficientes Carentes para executar serviço de radiodifusão comunitária no Município de Ribeirão Preto, Estado de São Paulo.
 

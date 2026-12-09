@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "31c61bf75a878d51781db35534c5c157abba4d7419bc764f18d40080fa797c5a"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/dacd2ce4-22ae-4831-bfcd-2851e88c89ec/texto (capturada em 2026-11-05T13:01:42Z, SHA-256 da fonte `5f0ac4e43530f19d11742e89b425d9f3ee51beff20bade292fe1a513a4d6b407`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-08-271.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41817776. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/dacd2ce4-22ae-4831-bfcd-2851e88c89ec/texto (capturada em 2026-11-05T13:01:42Z, SHA-256 da fonte `5f0ac4e43530f19d11742e89b425d9f3ee51beff20bade292fe1a513a4d6b407`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-08-271.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41817776. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Vale do Araguaia de Desenvolvimento Artístico/Cultural - FM para executar serviço de radiodifusão comunitária no Município de São Miguel do Araguaia, Estado de Goiás.
 

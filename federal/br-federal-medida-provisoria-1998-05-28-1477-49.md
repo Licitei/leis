@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "60f9734825630b50125bb8dab2ccefe4c07079b9356b4ec95aa6b477c6d4aee0"
-manifesto: "provas/mps-pre-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pre-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:1998-05-28;1477-49"
@@ -34,13 +34,13 @@ tipo_catalogo: "MPV-cs"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 1477, reedição 49 de 1998-05-28 — publicação original com anexos Câmara.** Fonte: https://normas.leg.br/api/public/binario/70671eb1-2932-4b65-b0c0-de363904d561/texto (capturada em 2026-11-04T20:45:14Z, SHA-256 `447eb1820e452a25d13e00c8f0e32dd8355145ee463b756d21a294ae4ed770ef`). Snapshot: `provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-05-28-1477-49.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 1477, reedição 49 de 1998-05-28 — publicação original com anexos Câmara.** Fonte: https://normas.leg.br/api/public/binario/70671eb1-2932-4b65-b0c0-de363904d561/texto (capturada em 2026-11-04T20:45:14Z, SHA-256 `447eb1820e452a25d13e00c8f0e32dd8355145ee463b756d21a294ae4ed770ef`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-05-28-1477-49.html.xz`. O acervo não certifica vigência.
 >
 > Série histórica pré-EC 32/2001 (issue #95). Tipo de catálogo: `MPV-cs`. Identidade `numero[-reedicao]` preservada; não fundir com a numeração contínua pós-11/09/2001 (#84).
 >
 > Anexos recuperados da Câmara (LexML→norma-pe), `.doc`→HTML→Markdown, no lugar do placeholder oficial do HTML normas.leg.br:
-> - `https://www2.camara.leg.br/legin/fed/medpro/1998/medidaprovisoria-1477-49-28-maio-1998-370405-anexo1-pe.doc` (SHA-256 `70e637a2a1afb06318c79900789127b3fa1568a062506861273ef0e6c95da2ca`, snapshot `provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-1998-05-28-1477-49.0.medidaprovisoria-1477-49-28-maio-1998-370405-anexo1-pe.doc.xz`)
-> - `https://www2.camara.leg.br/legin/fed/medpro/1998/medidaprovisoria-1477-49-28-maio-1998-370405-anexo2-pe.doc` (SHA-256 `fb33834d9d6f5c4a42dc1cde48d4beec4e8a2be86dbacfd0adfb03512adbd1e4`, snapshot `provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-1998-05-28-1477-49.1.medidaprovisoria-1477-49-28-maio-1998-370405-anexo2-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/1998/medidaprovisoria-1477-49-28-maio-1998-370405-anexo1-pe.doc` (SHA-256 `70e637a2a1afb06318c79900789127b3fa1568a062506861273ef0e6c95da2ca`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-1998-05-28-1477-49.0.medidaprovisoria-1477-49-28-maio-1998-370405-anexo1-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/1998/medidaprovisoria-1477-49-28-maio-1998-370405-anexo2-pe.doc` (SHA-256 `fb33834d9d6f5c4a42dc1cde48d4beec4e8a2be86dbacfd0adfb03512adbd1e4`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-1998-05-28-1477-49.1.medidaprovisoria-1477-49-28-maio-1998-370405-anexo2-pe.doc.xz`)
 >
 > Conversão/efeitos somente com evidência documentada; filtros #70 / rastreador #83.
 

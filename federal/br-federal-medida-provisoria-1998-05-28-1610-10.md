@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "7e4743fa448ef57badb845ebc56c1a9549f8b26c711f3f1fdc75d41a625c74d3"
-manifesto: "provas/mps-pre-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pre-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:1998-05-28;1610-10"
@@ -34,7 +34,7 @@ tipo_catalogo: "MPV-cs"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 1610, reedição 10 de 1998-05-28 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/f1d3205e-1523-4fc2-b65b-9b58026fb34d/texto (capturada em 2026-11-04T20:45:11Z, SHA-256 `4d9e9acb0e68aef2684c0ddd4968cef4df9a0e8fadf8e6859c05b4bb7f8a8671`). Snapshot: `provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-05-28-1610-10.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 1610, reedição 10 de 1998-05-28 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/f1d3205e-1523-4fc2-b65b-9b58026fb34d/texto (capturada em 2026-11-04T20:45:11Z, SHA-256 `4d9e9acb0e68aef2684c0ddd4968cef4df9a0e8fadf8e6859c05b4bb7f8a8671`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-05-28-1610-10.html.xz`. O acervo não certifica vigência.
 >
 > Série histórica pré-EC 32/2001 (issue #95). Tipo de catálogo: `MPV-cs`. Identidade `numero[-reedicao]` preservada; não fundir com a numeração contínua pós-11/09/2001 (#84).
 >

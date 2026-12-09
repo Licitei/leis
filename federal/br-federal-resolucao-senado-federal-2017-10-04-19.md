@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "ebc2c702cf924c81a81796702e4883ad4ebccb88081197c9c2f3f0688b3825f1"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/26247429/publicacao/26247438 (capturada em 2026-11-05T11:23:03Z, SHA-256 da fonte `98152b4119c83173d054d082730729e1681645b5cb7474a67571bbadb9b45453`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2017-10-04-19.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/26247429. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/26247429/publicacao/26247438 (capturada em 2026-11-05T11:23:03Z, SHA-256 da fonte `98152b4119c83173d054d082730729e1681645b5cb7474a67571bbadb9b45453`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2017-10-04-19.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/26247429. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Município de Caxias do Sul (RS) a contratar operação de crédito externo, com garantia da República Federativa do Brasil, com a Corporação Andina de Fomento (CAF), no valor de até US$ 33.000.000,00 (trinta e três milhões de dólares dos Estados Unidos da América).
 

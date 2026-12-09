@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "e0589f0b78b5d8103c04c1b642cad17b41eb345a5393e056709c5cc523ec76c2"
-manifesto: "provas/historico-constitucional/matriz-lote.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/historico-constitucional/matriz-lote.json"
 contrato_versao: 1
 serie_historica: "constituicao-1946"
 urn: "urn:lex:br:federal:constituicao:1946-09-18;1946"
@@ -33,7 +33,7 @@ urn: "urn:lex:br:federal:constituicao:1946-09-18;1946"
 
 <!-- nota-edicao:inicio -->
 
-> **Edição histórica — Constituição dos Estados Unidos do Brasil (1946).** Fonte: https://www2.camara.leg.br/legin/fed/consti/1940-1949/constituicao-1946-18-julho-1946-365199-publicacaooriginal-1-pl.html (capturada em 2026-11-04T19:14:51Z, SHA-256 `ebdcc9d129ad5803134c9a4bc3228b2609fd49aaa3876020d37258deb7215ec3`). Snapshot: `provas/historico-constitucional/fontes/camara-br-federal-constituicao-1946-09-18.html.xz`. O acervo não certifica vigência.
+> **Edição histórica — Constituição dos Estados Unidos do Brasil (1946).** Fonte: https://www2.camara.leg.br/legin/fed/consti/1940-1949/constituicao-1946-18-julho-1946-365199-publicacaooriginal-1-pl.html (capturada em 2026-11-04T19:14:51Z, SHA-256 `ebdcc9d129ad5803134c9a4bc3228b2609fd49aaa3876020d37258deb7215ec3`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/historico-constitucional/fontes/camara-br-federal-constituicao-1946-09-18.html.xz`. O acervo não certifica vigência.
 >
 > Série: `constituicao-1946`. Identidade `br-federal-constituicao-1946-09-18`. Não apresentar este diploma como Constituição atual por ausência de filtro de edição/série.
 >
@@ -41,7 +41,7 @@ urn: "urn:lex:br:federal:constituicao:1946-09-18;1946"
 >
 > A URL de catálogo da Câmara contém "18-julho"; Senado/normas e o ADCT usam 18/09/1946 (promulgação). O id do arquivo usa 1946-09-18; a divergência de rótulo na URL da Câmara permanece documentada, sem reescrita silenciosa. A página de publicação original da Câmara desta Constituição também reproduz o ADCT; o arquivo `br-federal-constituicao-1946-09-18-adct` publica a peça ADCT como identidade própria da mesma edição.
 >
-> Provas: `provas/historico-constitucional/`. Dependências de filtro/metadados: issue #70; rastreador nacional: #83.
+> Provas: `https://github.com/Licitei/leis/tree/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/historico-constitucional/`. Dependências de filtro/metadados: issue #70; rastreador nacional: #83.
 
 <!-- nota-edicao:fim -->
 

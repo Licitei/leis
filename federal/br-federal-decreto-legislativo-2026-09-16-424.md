@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "077dbff530c236c378c29192bc229e5f45ab9d7bae8212462d919e1ef4e0eebf"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/d676b71e-5024-40e2-a2e8-3e9945e268fc/texto (capturada em 2026-11-04T19:18:22Z, SHA-256 da fonte `20d197961e576f17b1c9d5fe72334f45fa3a7effac9b74369c1f62deca6fec92`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-09-16-424.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43924376. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/d676b71e-5024-40e2-a2e8-3e9945e268fc/texto (capturada em 2026-11-04T19:18:22Z, SHA-256 da fonte `20d197961e576f17b1c9d5fe72334f45fa3a7effac9b74369c1f62deca6fec92`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-09-16-424.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43924376. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a permissão outorgada à Portugal Telecomunicações Ltda. para explorar serviço de radiodifusão sonora em frequência modulada no Município de Faxinal dos Guedes, Estado de Santa Catarina.
 

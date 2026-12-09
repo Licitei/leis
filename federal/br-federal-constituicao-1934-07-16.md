@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "45a372df4993a324e760ea29dc71bd6839be0a015fd832f47c0a3ac9f96bdfe8"
-manifesto: "provas/historico-constitucional/matriz-lote.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/historico-constitucional/matriz-lote.json"
 contrato_versao: 1
 serie_historica: "constituicao-1934"
 urn: "urn:lex:br:federal:constituicao:1934-07-14;1934"
@@ -33,7 +33,7 @@ urn: "urn:lex:br:federal:constituicao:1934-07-14;1934"
 
 <!-- nota-edicao:inicio -->
 
-> **Edição histórica — Constituição da República dos Estados Unidos do Brasil (1934).** Fonte: https://www2.camara.leg.br/legin/fed/consti/1930-1939/constituicao-1934-16-julho-1934-365196-publicacaooriginal-1-pl.html (capturada em 2026-11-04T19:14:48Z, SHA-256 `8caf0216b65de679093c47e891a6e918abc4a74f417e882eb3d732ab9ffa5969`). Snapshot: `provas/historico-constitucional/fontes/camara-br-federal-constituicao-1934-07-16.html.xz`. O acervo não certifica vigência.
+> **Edição histórica — Constituição da República dos Estados Unidos do Brasil (1934).** Fonte: https://www2.camara.leg.br/legin/fed/consti/1930-1939/constituicao-1934-16-julho-1934-365196-publicacaooriginal-1-pl.html (capturada em 2026-11-04T19:14:48Z, SHA-256 `8caf0216b65de679093c47e891a6e918abc4a74f417e882eb3d732ab9ffa5969`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/historico-constitucional/fontes/camara-br-federal-constituicao-1934-07-16.html.xz`. O acervo não certifica vigência.
 >
 > Série: `constituicao-1934`. Identidade `br-federal-constituicao-1934-07-16`. Não apresentar este diploma como Constituição atual por ausência de filtro de edição/série.
 >
@@ -41,7 +41,7 @@ urn: "urn:lex:br:federal:constituicao:1934-07-14;1934"
 >
 > Câmara identifica a publicação original em 16/07/1934; o catálogo do Senado/normas.leg.br usa 14/07/1934 na URN. O arquivo segue a data da fonte do Markdown (Câmara).
 >
-> Provas: `provas/historico-constitucional/`. Dependências de filtro/metadados: issue #70; rastreador nacional: #83.
+> Provas: `https://github.com/Licitei/leis/tree/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/historico-constitucional/`. Dependências de filtro/metadados: issue #70; rastreador nacional: #83.
 
 <!-- nota-edicao:fim -->
 

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "5de96ab908737467ce9b583e56d35e769e71e62fe59b44d2e79ce3d875c25091"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559755/publicacao/15645301 (capturada em 2026-11-04T19:57:36Z, SHA-256 da fonte `f2026e0a1cab0fe4e83e0644fd88582be658a4bb4f0266069b8543726a410b3a`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1986-06-18-27.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559755. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559755/publicacao/15645301 (capturada em 2026-11-04T19:57:36Z, SHA-256 da fonte `f2026e0a1cab0fe4e83e0644fd88582be658a4bb4f0266069b8543726a410b3a`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1986-06-18-27.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559755. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: CRIA, NO GRUPO-ATIVIDADES DE APOIO LEGISLATIVO DO QUADRO PERMANENTE DA CAMARA DOS DEPUTADOS, A CATEGORIA FUNCIONAL DE TECNICO EM MATERIAL E PATRIMONIO, E DA OUTRAS PROVIDENCIAS.
 

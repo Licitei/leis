@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "0c8d79bd4fa0d697c5bc997792b7d9ec86b53ba519074cf4859af1e7c9788ff2"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/d952b1e0-df6a-4cd9-b375-e6b163b6393e/texto (capturada em 2026-11-04T19:18:24Z, SHA-256 da fonte `1705ccb7a9431fcd8a56a37330ebde2c6db8c4f27628ade1e9ac16f5febaefa1`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-09-16-400.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43926468. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/d952b1e0-df6a-4cd9-b375-e6b163b6393e/texto (capturada em 2026-11-04T19:18:24Z, SHA-256 da fonte `1705ccb7a9431fcd8a56a37330ebde2c6db8c4f27628ade1e9ac16f5febaefa1`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-09-16-400.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43926468. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Comunitária Anunciação de Santa Bárbara d'Oeste para executar serviço de radiodifusão comunitária no Município de Santa Bárbara d'Oeste, Estado de São Paulo.
 

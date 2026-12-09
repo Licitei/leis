@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 5
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "25dfba45a4f0ab2e9fd3815d29689b08aea6eb83bd77d62df1de3ec0ea9c4976"
-manifesto: "provas/especies-historicas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "ato-complementar-1965-1978"
 urn: "urn:lex:br:federal:ato.complementar:1970-07-08;93"
@@ -35,7 +35,7 @@ fonte_canal: "senado-sigen"
 
 <!-- nota-edicao:inicio -->
 
-> **Ato Complementar nº 93 de 08/07/1970 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/372563/publicacao/15644452 (capturada em 2026-11-04T19:33:27Z, SHA-256 `583a626a11c45bb1dad9cea970857c3182a3958e3059d4f8c6e0887cc8c8f9a5`). Snapshot: `provas/especies-historicas/fontes/br-federal-ato-complementar-1970-07-08-93.html.xz`. O acervo não certifica vigência.
+> **Ato Complementar nº 93 de 08/07/1970 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/372563/publicacao/15644452 (capturada em 2026-11-04T19:33:27Z, SHA-256 `583a626a11c45bb1dad9cea970857c3182a3958e3059d4f8c6e0887cc8c8f9a5`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/fontes/br-federal-ato-complementar-1970-07-08-93.html.xz`. O acervo não certifica vigência.
 >
 > Espécie: `ato-complementar` / série `ato-complementar-1965-1978`. Não misturar com lei complementar nem com emendas à CF/1988. Denominação e texto seguem a fonte, sem normalização editorial de natureza jurídica. Canal de captura: `senado-sigen` (normas.leg.br não indexa a maioria destas espécies históricas).
 >

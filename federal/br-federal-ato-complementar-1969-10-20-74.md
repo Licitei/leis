@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 5
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "4869dc94bf0158d8d1ed88d51858836fa029e877515bad5d72b12f2c93f99279"
-manifesto: "provas/especies-historicas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "ato-complementar-1965-1978"
 urn: "urn:lex:br:federal:ato.complementar:1969-10-20;74"
@@ -35,7 +35,7 @@ fonte_canal: "senado-sigen"
 
 <!-- nota-edicao:inicio -->
 
-> **Ato Complementar nº 74 de 20/10/1969 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/372544/publicacao/15772268 (capturada em 2026-11-04T19:34:19Z, SHA-256 `e2ec7a8e79830cd46192dd787e34298aff665aac7dd90c4b1d20966feb4c687c`). Snapshot: `provas/especies-historicas/fontes/br-federal-ato-complementar-1969-10-20-74.html.xz`. O acervo não certifica vigência.
+> **Ato Complementar nº 74 de 20/10/1969 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/372544/publicacao/15772268 (capturada em 2026-11-04T19:34:19Z, SHA-256 `e2ec7a8e79830cd46192dd787e34298aff665aac7dd90c4b1d20966feb4c687c`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/fontes/br-federal-ato-complementar-1969-10-20-74.html.xz`. O acervo não certifica vigência.
 >
 > Espécie: `ato-complementar` / série `ato-complementar-1965-1978`. Não misturar com lei complementar nem com emendas à CF/1988. Denominação e texto seguem a fonte, sem normalização editorial de natureza jurídica. Canal de captura: `senado-sigen` (normas.leg.br não indexa a maioria destas espécies históricas).
 >

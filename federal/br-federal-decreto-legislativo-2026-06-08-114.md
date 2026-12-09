@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "baee6341ec5d4ce84e06d929914069af3f43ac112a8f256ae71996b5a54f9708"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/fd33ac33-dd3f-4b85-b26f-f1e3fb37c92c/texto (capturada em 2026-11-05T12:56:44Z, SHA-256 da fonte `eb980ea3cdec946e052f6f79464f844b389ee5c71bfde3bcfaaf2de463d323e9`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-114.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43384890. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/fd33ac33-dd3f-4b85-b26f-f1e3fb37c92c/texto (capturada em 2026-11-05T12:56:44Z, SHA-256 da fonte `eb980ea3cdec946e052f6f79464f844b389ee5c71bfde3bcfaaf2de463d323e9`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-114.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43384890. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação de Radiodifusão Comunitária Pérola do Triângulo para executar serviço de radiodifusão comunitária no Município de Iturama, Estado de Minas Gerais.
 

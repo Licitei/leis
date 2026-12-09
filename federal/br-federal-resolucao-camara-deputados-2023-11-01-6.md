@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "3b98d2c11df35fd5b2bc7dca07ce469d5377444607a2b82ea536efdf2c374cc1"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://www2.camara.leg.br/legin/fed/rescad/2023/resolucaodacamaradosdeputados-6-1-novembro-2023-795119-publicacaooriginal-170576-pl.html (capturada em 2026-11-04T20:37:53Z, SHA-256 da fonte `6874204b92122d0b2746b15f6a99344d813c9ea4bb8b1356bc413896bdd52b37`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-2023-11-01-6.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/None. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://www2.camara.leg.br/legin/fed/rescad/2023/resolucaodacamaradosdeputados-6-1-novembro-2023-795119-publicacaooriginal-170576-pl.html (capturada em 2026-11-04T20:37:53Z, SHA-256 da fonte `6874204b92122d0b2746b15f6a99344d813c9ea4bb8b1356bc413896bdd52b37`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-2023-11-01-6.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/None. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Altera o Regimento Interno da Câmara dos Deputados, aprovado pela Resolução nº 17, de 21 de setembro de 1989, para criar a Bancada Negra da Câmara dos Deputados. Faço saber que a CÂMARA DOS DEPUTADOS aprovou e eu promulgo a seguinte Resolução: Ar
 

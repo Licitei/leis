@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "ab66ba6fdcf9a359700b9d7597a0d30d026c208c0b73c910a1e555573854182d"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/10bffa88-84a5-4c12-bf62-be298986cf08/texto (capturada em 2026-11-04T20:10:02Z, SHA-256 da fonte `f081d2feda32f03ea83c77c3212f8a210ca2c8e0dfb64f170b025932edf166b7`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-09-222.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43537343. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/10bffa88-84a5-4c12-bf62-be298986cf08/texto (capturada em 2026-11-04T20:10:02Z, SHA-256 da fonte `f081d2feda32f03ea83c77c3212f8a210ca2c8e0dfb64f170b025932edf166b7`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-09-222.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43537343. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que outorga autorização à Associação Comunitária de Nova Bandeirantes para executar serviço de radiodifusão comunitária no Município de Nova Bandeirantes, Estado do Mato Grosso.
 

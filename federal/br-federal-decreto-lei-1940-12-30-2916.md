@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "4cad4cecb7ff43c40f782cef2a9ecda6a2329908aeedd920ec376d5a406db740"
-manifesto: "provas/decretos-leis-lacunas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "decreto-lei"
 urn: "urn:lex:br:federal:decreto.lei:1940-12-30;2916"
@@ -34,7 +34,7 @@ tipo_catalogo: "DEL"
 
 <!-- nota-edicao:inicio -->
 
-> **Decreto-Lei nº 2916 de 1940-12-30 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/c77390ea-796d-4f33-abc2-1fadf462fd8c/texto (capturada em 2026-11-04T20:46:42Z, SHA-256 `cd133c6cc74c3e2668a60d61ccd92a3dc743e633b1ce07e36ed64c128ec05e4a`). Snapshot: `provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1940-12-30-2916.html.xz`. O acervo não certifica vigência.
+> **Decreto-Lei nº 2916 de 1940-12-30 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/c77390ea-796d-4f33-abc2-1fadf462fd8c/texto (capturada em 2026-11-04T20:46:42Z, SHA-256 `cd133c6cc74c3e2668a60d61ccd92a3dc743e633b1ce07e36ed64c128ec05e4a`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1940-12-30-2916.html.xz`. O acervo não certifica vigência.
 >
 > Tipo de catálogo Senado: `DEL`. Subtipo `DEL-mpv` (se aplicável) é preservado; vínculos de conversão em MPV exigem evidência própria, sem fusão de documentos.
 >

@@ -1,6 +1,6 @@
 <!-- nota-edicao:inicio -->
 
-> **Constituição do Estado de Santa Catarina recuperada do portal de leis da ALESC.** Fonte: http://leis.alesc.sc.gov.br/html/constituicao_estadual_1989.html. Captura em 2026-11-04T18:57:00Z. SHA-256 da página HTML `3ca0860ec368a52712bfb2c9ff456e1061986dbef0eb8b7cfabae1dc2a4a1f72`. Snapshot: `provas/constituicoes-estaduais/SC/fontes/alesc-constituicao-estadual-1989.html.xz`.
+> **Constituição do Estado de Santa Catarina recuperada do portal de leis da ALESC.** Fonte: http://leis.alesc.sc.gov.br/html/constituicao_estadual_1989.html. Captura em 2026-11-04T18:57:00Z. SHA-256 da página HTML `3ca0860ec368a52712bfb2c9ff456e1061986dbef0eb8b7cfabae1dc2a4a1f72`. Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/constituicoes-estaduais/SC/fontes/alesc-constituicao-estadual-1989.html.xz`.
 >
 > A página indica atualização até a Emenda Constitucional nº 101, de 2026 (metadado do portal na captura). Trechos em `<s>` convertidos para `~~…~~`. Não certifica vigência. Lista autônoma de emendas constitucionais estaduais aplicadas permanece pendente de inventário próprio.
 

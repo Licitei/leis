@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "8f74a2ac5cc1de3f9347b8d3ffcfe8cfb60f7a0d7fc4d88b6360408bb74f9bc6"
-manifesto: "provas/decretos-leis-lacunas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "decreto-lei"
 urn: "urn:lex:br:federal:decreto.lei:1967-02-21;183"
@@ -34,7 +34,7 @@ tipo_catalogo: "DEL"
 
 <!-- nota-edicao:inicio -->
 
-> **Decreto-Lei nº 183 de 1967-02-21 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/48877b80-aaa5-4535-980a-989abf38af78/texto (capturada em 2026-11-04T19:22:18Z, SHA-256 `187b609847735b63081f31ecceaa94f3717ba82325f931d100a76408a880e7f2`). Snapshot: `provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1967-02-21-183.html.xz`. O acervo não certifica vigência.
+> **Decreto-Lei nº 183 de 1967-02-21 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/48877b80-aaa5-4535-980a-989abf38af78/texto (capturada em 2026-11-04T19:22:18Z, SHA-256 `187b609847735b63081f31ecceaa94f3717ba82325f931d100a76408a880e7f2`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1967-02-21-183.html.xz`. O acervo não certifica vigência.
 >
 > Tipo de catálogo Senado: `DEL`. Subtipo `DEL-mpv` (se aplicável) é preservado; vínculos de conversão em MPV exigem evidência própria, sem fusão de documentos.
 >

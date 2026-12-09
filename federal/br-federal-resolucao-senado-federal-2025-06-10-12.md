@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "037575b43b8d292505fbe2063f5510f31d9b0a643d7f970a681f3d5d7a43e91d"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/41026663/publicacao/41028107 (capturada em 2026-11-04T19:55:38Z, SHA-256 da fonte `cc024f4b8943ff91be8bf0513d82a22c5d6d23db3a1b6530c1f6fa652736a586`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2025-06-10-12.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41026663. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/41026663/publicacao/41028107 (capturada em 2026-11-04T19:55:38Z, SHA-256 da fonte `cc024f4b8943ff91be8bf0513d82a22c5d6d23db3a1b6530c1f6fa652736a586`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2025-06-10-12.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41026663. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Institui a Frente Parlamentar Mista em Defesa dos Médicos Brasileiros Formados no Exterior e da Revalidação.
 

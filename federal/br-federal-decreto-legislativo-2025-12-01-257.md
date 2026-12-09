@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "448b672e59a8790049fd7b581ab50c5300f19bce77bc64bb67f8615528e4496a"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/1a7e30aa-df06-4235-98e8-9dad812fe01c/texto (capturada em 2026-11-05T13:02:46Z, SHA-256 da fonte `616a628c750fd9a2892dbda673bf251725c182898b65874fd62fd9bd4e9c62b3`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-01-257.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41796400. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/1a7e30aa-df06-4235-98e8-9dad812fe01c/texto (capturada em 2026-11-05T13:02:46Z, SHA-256 da fonte `616a628c750fd9a2892dbda673bf251725c182898b65874fd62fd9bd4e9c62b3`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-01-257.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41796400. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Cultural Comunitária para executar serviço de radiodifusão comunitária no Município de Duartina, Estado de São Paulo.
 

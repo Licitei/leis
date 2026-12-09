@@ -25,7 +25,7 @@ tabelas: 1
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "bb5917b799ec962d7433840f2fce54d1aed565d14a7806c63fbdba27a5423579"
-manifesto: "provas/mps-pre-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pre-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:1999-05-20;1814-3"
@@ -34,12 +34,12 @@ tipo_catalogo: "MPV-cs"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 1814, reedição 3 de 1999-05-20 — publicação original com anexos Câmara.** Fonte: https://normas.leg.br/api/public/binario/c7a45738-4f07-44fa-8f15-a52e51e7a241/texto (capturada em 2026-11-04T19:31:55Z, SHA-256 `ae70fe6ce972ab1487181989264799583c1db00fae8fee3860b9b832a1439616`). Snapshot: `provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1999-05-20-1814-3.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 1814, reedição 3 de 1999-05-20 — publicação original com anexos Câmara.** Fonte: https://normas.leg.br/api/public/binario/c7a45738-4f07-44fa-8f15-a52e51e7a241/texto (capturada em 2026-11-04T19:31:55Z, SHA-256 `ae70fe6ce972ab1487181989264799583c1db00fae8fee3860b9b832a1439616`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1999-05-20-1814-3.html.xz`. O acervo não certifica vigência.
 >
 > Série histórica pré-EC 32/2001 (issue #95). Tipo de catálogo: `MPV-cs`. Identidade `numero[-reedicao]` preservada; não fundir com a numeração contínua pós-11/09/2001 (#84).
 >
 > Anexos recuperados da Câmara (LexML→norma-pe), `.doc`→HTML→Markdown, no lugar do placeholder oficial do HTML normas.leg.br:
-> - `https://www2.camara.leg.br/legin/fed/medpro/1999/medidaprovisoria-1814-3-20-maio-1999-377948-anexo1-pe.doc` (SHA-256 `bfa8a861504a5671ad32e281e43f611a88457982818dd3634a3bd8c5b45a1309`, snapshot `provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-1999-05-20-1814-3.0.medidaprovisoria-1814-3-20-maio-1999-377948-anexo1-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/1999/medidaprovisoria-1814-3-20-maio-1999-377948-anexo1-pe.doc` (SHA-256 `bfa8a861504a5671ad32e281e43f611a88457982818dd3634a3bd8c5b45a1309`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-1999-05-20-1814-3.0.medidaprovisoria-1814-3-20-maio-1999-377948-anexo1-pe.doc.xz`)
 >
 > Conversão/efeitos somente com evidência documentada; filtros #70 / rastreador #83.
 

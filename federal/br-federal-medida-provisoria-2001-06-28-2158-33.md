@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "ac6cae9b0c982b6eb9a86b71c57bc26f276cf5329f462cdfdfd979920297ed85"
-manifesto: "provas/mps-pre-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pre-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:2001-06-28;2158-33"
@@ -34,13 +34,13 @@ tipo_catalogo: "MPV-cs"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 2158, reedição 33 de 2001-06-28 — publicação original com anexos Câmara.** Fonte: https://normas.leg.br/api/public/binario/f3a37982-d297-42ef-94bb-8b0a6e1e3251/texto (capturada em 2026-11-04T19:21:02Z, SHA-256 `9cede370298a416b5d187585640ac75b2bff153d3076899244d12185192cba29`). Snapshot: `provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-2001-06-28-2158-33.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 2158, reedição 33 de 2001-06-28 — publicação original com anexos Câmara.** Fonte: https://normas.leg.br/api/public/binario/f3a37982-d297-42ef-94bb-8b0a6e1e3251/texto (capturada em 2026-11-04T19:21:02Z, SHA-256 `9cede370298a416b5d187585640ac75b2bff153d3076899244d12185192cba29`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-2001-06-28-2158-33.html.xz`. O acervo não certifica vigência.
 >
 > Série histórica pré-EC 32/2001 (issue #95). Tipo de catálogo: `MPV-cs`. Identidade `numero[-reedicao]` preservada; não fundir com a numeração contínua pós-11/09/2001 (#84).
 >
 > Anexos recuperados da Câmara (LexML→norma-pe), `.doc`→HTML→Markdown, no lugar do placeholder oficial do HTML normas.leg.br:
-> - `https://www2.camara.leg.br/legin/fed/medpro/2001/medidaprovisoria-2158-33-28-junho-2001-335615-anexo1-pe.doc` (SHA-256 `1bdcd94b896ea0d88cea6716cd0245f75f1f3eff010c332ccc269c54cb13859a`, snapshot `provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-2001-06-28-2158-33.0.medidaprovisoria-2158-33-28-junho-2001-335615-anexo1-pe.doc.xz`)
-> - `https://www2.camara.leg.br/legin/fed/medpro/2001/medidaprovisoria-2158-33-28-junho-2001-335615-anexo2-pe.doc` (SHA-256 `36d840248b24598c4c29d6ed2f6b72246ce15ccf60505de5b55988403673bad9`, snapshot `provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-2001-06-28-2158-33.1.medidaprovisoria-2158-33-28-junho-2001-335615-anexo2-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/2001/medidaprovisoria-2158-33-28-junho-2001-335615-anexo1-pe.doc` (SHA-256 `1bdcd94b896ea0d88cea6716cd0245f75f1f3eff010c332ccc269c54cb13859a`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-2001-06-28-2158-33.0.medidaprovisoria-2158-33-28-junho-2001-335615-anexo1-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/2001/medidaprovisoria-2158-33-28-junho-2001-335615-anexo2-pe.doc` (SHA-256 `36d840248b24598c4c29d6ed2f6b72246ce15ccf60505de5b55988403673bad9`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-2001-06-28-2158-33.1.medidaprovisoria-2158-33-28-junho-2001-335615-anexo2-pe.doc.xz`)
 >
 > Conversão/efeitos somente com evidência documentada; filtros #70 / rastreador #83.
 

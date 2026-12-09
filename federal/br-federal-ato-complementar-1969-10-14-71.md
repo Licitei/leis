@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 5
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "54afea06f96e35702976c2122d604329af68121730da1dfc4746642d12ed086f"
-manifesto: "provas/especies-historicas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "ato-complementar-1965-1978"
 urn: "urn:lex:br:federal:ato.complementar:1969-10-14;71"
@@ -35,7 +35,7 @@ fonte_canal: "senado-sigen"
 
 <!-- nota-edicao:inicio -->
 
-> **Ato Complementar nº 71 de 14/10/1969 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/372541/publicacao/15771988 (capturada em 2026-11-04T19:34:28Z, SHA-256 `101c3ffbec2c7c6eb3ea94de2dc1b1b6c71ca7e9fcc5776f0341b415b8db897f`). Snapshot: `provas/especies-historicas/fontes/br-federal-ato-complementar-1969-10-14-71.html.xz`. O acervo não certifica vigência.
+> **Ato Complementar nº 71 de 14/10/1969 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/372541/publicacao/15771988 (capturada em 2026-11-04T19:34:28Z, SHA-256 `101c3ffbec2c7c6eb3ea94de2dc1b1b6c71ca7e9fcc5776f0341b415b8db897f`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/fontes/br-federal-ato-complementar-1969-10-14-71.html.xz`. O acervo não certifica vigência.
 >
 > Espécie: `ato-complementar` / série `ato-complementar-1965-1978`. Não misturar com lei complementar nem com emendas à CF/1988. Denominação e texto seguem a fonte, sem normalização editorial de natureza jurídica. Canal de captura: `senado-sigen` (normas.leg.br não indexa a maioria destas espécies históricas).
 >

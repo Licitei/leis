@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "7d2f5c8db5ef8722f1a77300dc6bce60692ced22b35cde8acff324ca2a828024"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/561165/publicacao/15622227 (capturada em 2026-11-04T19:45:59Z, SHA-256 da fonte `e2cb67f4e869f024d86e0c9a5174782d5ca87833f0533a40c49a75d5b4c3ed52`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-2015-09-25-3.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561165. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/561165/publicacao/15622227 (capturada em 2026-11-04T19:45:59Z, SHA-256 da fonte `e2cb67f4e869f024d86e0c9a5174782d5ca87833f0533a40c49a75d5b4c3ed52`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-2015-09-25-3.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561165. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: ALTERA A RESOLUÇÃO Nº 1, DE 2006 - CN, PARA AMPLIAR O NÚMERO DE RELATORIAS SETORIAIS DO PROJETO DE LEI ORÇAMENTÁRIA ANUAL E DÁ OUTRAS PROVIDÊNCIAS.
 

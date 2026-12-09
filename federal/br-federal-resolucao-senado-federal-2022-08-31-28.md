@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "c0ac54b88cc6fd0f6cd5bae4d3092854a0f08c4b287c59a790ff55cccb261465"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/36324443/publicacao/36324974 (capturada em 2026-11-04T20:21:35Z, SHA-256 da fonte `0cadc781cc3a778115126d7d1e9cd136b5e1589d13995831cc5e7745564a137e`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2022-08-31-28.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/36324443. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/36324443/publicacao/36324974 (capturada em 2026-11-04T20:21:35Z, SHA-256 da fonte `0cadc781cc3a778115126d7d1e9cd136b5e1589d13995831cc5e7745564a137e`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2022-08-31-28.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/36324443. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Estado do Amazonas a contratar operação de crédito externo com o Banco Interamericano de Desenvolvimento (BID), com garantia da República Federativa do Brasil, no valor de até US$ 80.000.000,00 (oitenta milhões de dólares dos Estados Unidos da América).
 

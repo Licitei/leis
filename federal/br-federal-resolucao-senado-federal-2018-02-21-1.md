@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "4e17d059ef361dcc2ccc8826759c0050918b970f659dbb3e15e33ae64b744aa0"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/26359172/publicacao/26359250 (capturada em 2026-11-05T11:22:34Z, SHA-256 da fonte `53e4ca441d118bd62b3aaa8c0c53c4c3a1da848a52c46b222df27d00d9652dec`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2018-02-21-1.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/26359172. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/26359172/publicacao/26359250 (capturada em 2026-11-05T11:22:34Z, SHA-256 da fonte `53e4ca441d118bd62b3aaa8c0c53c4c3a1da848a52c46b222df27d00d9652dec`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2018-02-21-1.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/26359172. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Município de Fortaleza (CE) a contratar operação de crédito externo, com garantia da República Federativa do Brasil, com a Corporação Andina de Fomento (CAF), no valor de até US$ 83.250.000,00 (oitenta e três milhões, duzentos e cinquenta mil dólares dos Estados Unidos da América).
 

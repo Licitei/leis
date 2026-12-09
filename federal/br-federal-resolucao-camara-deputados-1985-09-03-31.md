@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "ca840bae8c32af815d2d6282ebc8842969b54e034b2f4a49eb652440b0c9e933"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559821/publicacao/15735512 (capturada em 2026-11-04T20:26:59Z, SHA-256 da fonte `8f6b1d84acb16270359474fd225969416b1110e13972487c2a08b1ff7cae349a`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1985-09-03-31.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559821. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559821/publicacao/15735512 (capturada em 2026-11-04T20:26:59Z, SHA-256 da fonte `8f6b1d84acb16270359474fd225969416b1110e13972487c2a08b1ff7cae349a`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1985-09-03-31.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559821. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: ALTERA A REDAÇÃO DO ARTIGO 154 DA RESOLUÇÃO 67, DE 1962.
 

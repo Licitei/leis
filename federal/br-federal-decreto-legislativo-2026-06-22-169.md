@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "aecf2ed613ce8f20099573faec15e8976950174e292b51b05364d9de8074a496"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/89cddc95-25cf-423b-9a8b-5a9a00845bda/texto (capturada em 2026-11-04T20:12:39Z, SHA-256 da fonte `596a4401b348d59a25ff34b9ae37a4945f4be7d64fe99d48a53aa0c1440e80c3`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-22-169.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43445680. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/89cddc95-25cf-423b-9a8b-5a9a00845bda/texto (capturada em 2026-11-04T20:12:39Z, SHA-256 da fonte `596a4401b348d59a25ff34b9ae37a4945f4be7d64fe99d48a53aa0c1440e80c3`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-22-169.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43445680. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a permissão outorgada à Rede Central de Comunicação Ltda. para explorar serviço de radiodifusão sonora em frequência modulada em Brasília, Distrito Federal.
 

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "6fc4604200c29cf05ef653747b2a21c2a84e963046caaab870b967e0d27fc85a"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/2e4eb6cb-e4ee-49f2-bc84-5dca195437e8/texto (capturada em 2026-11-04T20:10:27Z, SHA-256 da fonte `e6e93cd2ff246e51d1a897d0640d97c87e4749b86181837eb97536a5bbda0b15`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-09-233.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43537710. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/2e4eb6cb-e4ee-49f2-bc84-5dca195437e8/texto (capturada em 2026-11-04T20:10:27Z, SHA-256 da fonte `e6e93cd2ff246e51d1a897d0640d97c87e4749b86181837eb97536a5bbda0b15`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-09-233.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43537710. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação de Águas e Comunicações de São José do Seridó para executar serviço de radiodifusão comunitária no Município de São José do Seridó, Estado do Rio Grande do Norte.
 

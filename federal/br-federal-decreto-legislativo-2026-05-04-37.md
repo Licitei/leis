@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "b8905dbc6c27578afc92e24beb5e668bb9dfd6a515783f1f6a0ba0d864359bce"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/452b6d8c-fdc0-443a-b6c9-cad7b971f844/texto (capturada em 2026-11-05T12:58:58Z, SHA-256 da fonte `2ab278ebd3575c8b3ac0ce6a6b49e6c0629c8587bdeda08f96a95899d0644bb2`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-05-04-37.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43240530. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/452b6d8c-fdc0-443a-b6c9-cad7b971f844/texto (capturada em 2026-11-05T12:58:58Z, SHA-256 da fonte `2ab278ebd3575c8b3ac0ce6a6b49e6c0629c8587bdeda08f96a95899d0644bb2`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-05-04-37.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43240530. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação de Desenvolvimento Comunitário e Cultural de São Miguel do Guamá para executar serviço de radiodifusão comunitária no Município de São Miguel do Guamá, Estado do Pará.
 

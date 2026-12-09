@@ -25,7 +25,7 @@ tabelas: 8
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "579984b82ad023db23400161b68aa28b4cc734da86ed3fd21522bd506769c4e0"
-manifesto: "provas/mps-pos-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pos-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:2004-03-04;170"
@@ -33,18 +33,18 @@ urn: "urn:lex:br:federal:medida.provisoria:2004-03-04;170"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 170 de 2004-03-04 — publicação original (normas.leg.br/Senado)** com anexos Câmara.** Fonte corpo: https://normas.leg.br/api/public/binario/ee9cf846-b106-4776-be36-68e1c23a5a47/texto (capturada em 2026-11-04T19:17:26Z, SHA-256 `90ed4bc7c3cec964cc889175ec36e098b5869bea8b43a86857b05f6b5d9cb1ee`). Snapshot: `provas/mps-pos-ec32/fontes/br-federal-medida-provisoria-2004-03-04-170.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 170 de 2004-03-04 — publicação original (normas.leg.br/Senado)** com anexos Câmara.** Fonte corpo: https://normas.leg.br/api/public/binario/ee9cf846-b106-4776-be36-68e1c23a5a47/texto (capturada em 2026-11-04T19:17:26Z, SHA-256 `90ed4bc7c3cec964cc889175ec36e098b5869bea8b43a86857b05f6b5d9cb1ee`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/fontes/br-federal-medida-provisoria-2004-03-04-170.html.xz`. O acervo não certifica vigência.
 >
 > Série pós-EC 32/2001 (numeração contínua sem reedição). Não fundir com MPs/reedições anteriores a 11/09/2001 (issue #95).
 >
 > Vínculos declarados na fonte (sem inferência de vigência): Medida Provisória nº 170/2004 (https://www.congressonacional.leg.br/materias/pesquisa/-/materia/66439)
 >
 > Anexos recuperados da Câmara dos Deputados (ficha LexML→norma-pe), convertidos de `.doc` via LibreOffice→HTML→Markdown, substituindo o placeholder oficial de anexo/tabela do HTML normas.leg.br:
-> - `https://www2.camara.leg.br/legin/fed/medpro/2004/medidaprovisoria-170-4-marco-2004-531099-anexoi-pe.doc` (SHA-256 `96f3f621ec3dedd623a77ceca8ac205d21891ea71cf875be3007aca06eeb4e27`, snapshot `provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2004-03-04-170.0.medidaprovisoria-170-4-marco-2004-531099-anexoi-pe.doc.xz`)
-> - `https://www2.camara.leg.br/legin/fed/medpro/2004/medidaprovisoria-170-4-marco-2004-531099-anexoii-pe.doc` (SHA-256 `ea680b993aa953b4056a0b797fe84626436d914238964d00775154ff7156aa49`, snapshot `provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2004-03-04-170.1.medidaprovisoria-170-4-marco-2004-531099-anexoii-pe.doc.xz`)
-> - `https://www2.camara.leg.br/legin/fed/medpro/2004/medidaprovisoria-170-4-marco-2004-531099-anexoiii-pe.doc` (SHA-256 `86ec3622610169def7897dddbb05c7e49bc2771032ecab4498d2b2edc4424796`, snapshot `provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2004-03-04-170.2.medidaprovisoria-170-4-marco-2004-531099-anexoiii-pe.doc.xz`)
-> - `https://www2.camara.leg.br/legin/fed/medpro/2004/medidaprovisoria-170-4-marco-2004-531099-anexoiv-pe.doc` (SHA-256 `444913eacfc24571f9c6eb4560523f9bdd10a3a73a0e25ce761c70c7e1700fa5`, snapshot `provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2004-03-04-170.3.medidaprovisoria-170-4-marco-2004-531099-anexoiv-pe.doc.xz`)
-> - `https://www2.camara.leg.br/legin/fed/medpro/2004/medidaprovisoria-170-4-marco-2004-531099-anexov-pe.doc` (SHA-256 `4e025c9471e56b3993c168adf1ff221ec0c2c0a313e100efcb74315c9d270716`, snapshot `provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2004-03-04-170.4.medidaprovisoria-170-4-marco-2004-531099-anexov-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/2004/medidaprovisoria-170-4-marco-2004-531099-anexoi-pe.doc` (SHA-256 `96f3f621ec3dedd623a77ceca8ac205d21891ea71cf875be3007aca06eeb4e27`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2004-03-04-170.0.medidaprovisoria-170-4-marco-2004-531099-anexoi-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/2004/medidaprovisoria-170-4-marco-2004-531099-anexoii-pe.doc` (SHA-256 `ea680b993aa953b4056a0b797fe84626436d914238964d00775154ff7156aa49`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2004-03-04-170.1.medidaprovisoria-170-4-marco-2004-531099-anexoii-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/2004/medidaprovisoria-170-4-marco-2004-531099-anexoiii-pe.doc` (SHA-256 `86ec3622610169def7897dddbb05c7e49bc2771032ecab4498d2b2edc4424796`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2004-03-04-170.2.medidaprovisoria-170-4-marco-2004-531099-anexoiii-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/2004/medidaprovisoria-170-4-marco-2004-531099-anexoiv-pe.doc` (SHA-256 `444913eacfc24571f9c6eb4560523f9bdd10a3a73a0e25ce761c70c7e1700fa5`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2004-03-04-170.3.medidaprovisoria-170-4-marco-2004-531099-anexoiv-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/2004/medidaprovisoria-170-4-marco-2004-531099-anexov-pe.doc` (SHA-256 `4e025c9471e56b3993c168adf1ff221ec0c2c0a313e100efcb74315c9d270716`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2004-03-04-170.4.medidaprovisoria-170-4-marco-2004-531099-anexov-pe.doc.xz`)
 >
 > Situação parlamentar, conversão em lei, rejeição ou perda de eficácia exigem evidência própria; ausência de arquivo ou tipo de catálogo não as substitui.
 

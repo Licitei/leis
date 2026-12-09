@@ -1,6 +1,6 @@
 <!-- nota-edicao:inicio -->
 
-> **Constituição do Estado do Maranhão recuperada de fonte oficial (ALEMA).** Fonte: https://www.al.ma.leg.br/sitealema/wp-content/uploads/2025/11/Constituicao-MA-nov25.pdf. Captura em 2026-11-04T20:18:36Z. SHA-256 do conteúdo `6e69d677a566b32e6308b6169a23f7c4e00f54624d53b4be4ce5b8b4bcb59c00`. Snapshot: `provas/constituicoes-estaduais/MA/fontes/alema-constituicao-1989.pdf.xz`.
+> **Constituição do Estado do Maranhão recuperada de fonte oficial (ALEMA).** Fonte: https://www.al.ma.leg.br/sitealema/wp-content/uploads/2025/11/Constituicao-MA-nov25.pdf. Captura em 2026-11-04T20:18:36Z. SHA-256 do conteúdo `6e69d677a566b32e6308b6169a23f7c4e00f54624d53b4be4ce5b8b4bcb59c00`. Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/constituicoes-estaduais/MA/fontes/alema-constituicao-1989.pdf.xz`.
 >
 > Edição: compilada-informada-pela-fonte. Trechos riscados (`<s>`/`<strike>`) convertidos para `~~…~~` quando presentes no HTML. Não certifica vigência. Lista autônoma de emendas constitucionais estaduais aplicadas permanece pendente de inventário próprio. PDF ALEMA edição comemorativa (emendas 1/1989 a 101/2024).
 

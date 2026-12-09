@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 5
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "091494a8e7a4a8aadd94e8c2d61b9a1c43a551df732c2fd5e44bd0f4a49db5a5"
-manifesto: "provas/especies-historicas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "ato-institucional-1964-1969"
 urn: "urn:lex:br:federal:ato.institucional:1969-10-14;17"
@@ -35,7 +35,7 @@ fonte_canal: "senado-sigen"
 
 <!-- nota-edicao:inicio -->
 
-> **Ato Institucional nº 17 de 14/10/1969 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/584069/publicacao/15669483 (capturada em 2026-11-04T19:32:00Z, SHA-256 `be9b26b29e594b63150c9d77778c0b116ef6aa22a84c761ee910efe4c7b0ad6b`). Snapshot: `provas/especies-historicas/fontes/br-federal-ato-institucional-1969-10-14-17.html.xz`. O acervo não certifica vigência.
+> **Ato Institucional nº 17 de 14/10/1969 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/584069/publicacao/15669483 (capturada em 2026-11-04T19:32:00Z, SHA-256 `be9b26b29e594b63150c9d77778c0b116ef6aa22a84c761ee910efe4c7b0ad6b`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/fontes/br-federal-ato-institucional-1969-10-14-17.html.xz`. O acervo não certifica vigência.
 >
 > Espécie: `ato-institucional` / série `ato-institucional-1964-1969`. Não misturar com lei complementar nem com emendas à CF/1988. Denominação e texto seguem a fonte, sem normalização editorial de natureza jurídica. Canal de captura: `senado-sigen` (normas.leg.br não indexa a maioria destas espécies históricas).
 >

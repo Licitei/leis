@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "b9db0a8764c1664cc649d8e423b3495a9a31934358c3da15614468480511fc75"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559769/publicacao/15822142 (capturada em 2026-11-04T20:33:53Z, SHA-256 da fonte `2a65ad8fdc638c8860dd032e90fd733b933b475a3dbbbd4273856cfc27e4bbc5`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1983-08-30-28.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559769. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559769/publicacao/15822142 (capturada em 2026-11-04T20:33:53Z, SHA-256 da fonte `2a65ad8fdc638c8860dd032e90fd733b933b475a3dbbbd4273856cfc27e4bbc5`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1983-08-30-28.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559769. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: AUTORIZA O SENHOR DEPUTADO FLAVIO FLORES DA CUNHA BIERRENBACH A PARTICIPAR DE MISSÃO CULTURAL NO EXTERIOR (CARACAS, VENEZUELA).
 

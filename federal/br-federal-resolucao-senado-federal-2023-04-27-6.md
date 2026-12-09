@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "71f6591151746a774d72353eb29ccb1ffc9c7f09ba387e01fcf0f0786be1a73a"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/37000329/publicacao/37001316 (capturada em 2026-11-04T20:19:48Z, SHA-256 da fonte `5ccf2331539262e0596dbb0a2635baa557c84e77a87e2b9f1b8b7b31c40571f1`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2023-04-27-6.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/37000329. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/37000329/publicacao/37001316 (capturada em 2026-11-04T20:19:48Z, SHA-256 da fonte `5ccf2331539262e0596dbb0a2635baa557c84e77a87e2b9f1b8b7b31c40571f1`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2023-04-27-6.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/37000329. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Institui o Grupo Parlamentar Brasil-Ucrânia.
 

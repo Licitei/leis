@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "1baa31539a0a33c14c326655a932d6ac0cbf1e9f4d4b50d9635c569cda56edb9"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560167/publicacao/15822349 (capturada em 2026-11-04T20:30:44Z, SHA-256 da fonte `e3b4bd131325712c7fe7a6cc364373042946bb28a2f8cdda48b24feca490df3e`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-10-23-56.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560167. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560167/publicacao/15822349 (capturada em 2026-11-04T20:30:44Z, SHA-256 da fonte `e3b4bd131325712c7fe7a6cc364373042946bb28a2f8cdda48b24feca490df3e`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-10-23-56.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560167. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: AUTORIZA O SENHOR DEPUTADO NADYR ROSSETTI A PARTICIPAR DE MISSÃO CULTURAL NO EXTERIOR.
 

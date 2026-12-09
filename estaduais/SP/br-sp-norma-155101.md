@@ -1,6 +1,6 @@
 <!-- nota-edicao:inicio -->
 
-> **Constituição Estadual de 05 de outubro de 1989 recuperada de fonte oficial (ALESP).** Fonte: https://www.al.sp.gov.br/repositorio/legislacao/constituicao/1989/compilacao-constituicao-0-05.10.1989.html. Captura em 2026-11-04T20:18:21Z. SHA-256 do conteúdo `98864f817b30e9cfe05fcbab70dcb230d8c1146cec3e1c9eafd8ed0583db14fe`. Snapshot: `provas/constituicoes-estaduais/SP/fontes/alesp-constituicao-1989-compilacao.html.xz`.
+> **Constituição Estadual de 05 de outubro de 1989 recuperada de fonte oficial (ALESP).** Fonte: https://www.al.sp.gov.br/repositorio/legislacao/constituicao/1989/compilacao-constituicao-0-05.10.1989.html. Captura em 2026-11-04T20:18:21Z. SHA-256 do conteúdo `98864f817b30e9cfe05fcbab70dcb230d8c1146cec3e1c9eafd8ed0583db14fe`. Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/constituicoes-estaduais/SP/fontes/alesp-constituicao-1989-compilacao.html.xz`.
 >
 > Edição: compilado-alesp-informado. Trechos riscados (`<s>`/`<strike>`) convertidos para `~~…~~` quando presentes no HTML. Não certifica vigência. Lista autônoma de emendas constitucionais estaduais aplicadas permanece pendente de inventário próprio.
 

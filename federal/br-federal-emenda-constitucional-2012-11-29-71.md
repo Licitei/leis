@@ -24,7 +24,7 @@ tabelas: 1
 imagens_omitidas: 1
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "fbf0f9403d25d70599d4fbcc0ab9440a5e0caccac945d35882531cf9f8b4506c"
-manifesto: "provas/emendas-cf1988/faixa-051-100/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/emendas-cf1988/faixa-051-100/manifesto.json"
 contrato_versao: 1
 ---
 
@@ -34,7 +34,7 @@ Presidência da República Casa Civil Subchefia para Assuntos Jurídicos
 
 <!-- nota-edicao:inicio -->
 
-> **Edição Planalto — texto autônomo da Emenda Constitucional nº 71.** Fonte: https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc71.htm (capturada em 2026-11-04T12:40:24Z, SHA-256 da fonte `2e6d25c6485ee36575ff6a393f58d614cf1995f6ccee984eff30b73b7cd1cf61`, SHA-256 do conteúdo sem script de proteção `913464e015afa2386893eba4a80fa23e14eb987205d5263fe6af384899fca111`). Snapshot: `provas/emendas-cf1988/faixa-051-100/fontes/planalto-emc71.htm.xz`. O acervo não certifica vigência.
+> **Edição Planalto — texto autônomo da Emenda Constitucional nº 71.** Fonte: https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc71.htm (capturada em 2026-11-04T12:40:24Z, SHA-256 da fonte `2e6d25c6485ee36575ff6a393f58d614cf1995f6ccee984eff30b73b7cd1cf61`, SHA-256 do conteúdo sem script de proteção `913464e015afa2386893eba4a80fa23e14eb987205d5263fe6af384899fca111`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/emendas-cf1988/faixa-051-100/fontes/planalto-emc71.htm.xz`. O acervo não certifica vigência.
 >
 > Texto autônomo do ato modificador (regras de transição, produção de efeitos, aplicação, revogações e dispositivos próprios), conforme publicado pelo Planalto — não é apenas a redação incorporada no corpo consolidado da Constituição/ADCT.
 >
@@ -46,7 +46,7 @@ Presidência da República Casa Civil Subchefia para Assuntos Jurídicos
 >
 > Este texto não substitui o publicado no DOU de 30.11.2012
 >
-> Prova de cobertura fonte→Markdown e reconversão: `provas/emendas-cf1988/faixa-051-100/reconciliacao-br-federal-emenda-constitucional-2012-11-29-71.json`.
+> Prova de cobertura fonte→Markdown e reconversão: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/emendas-cf1988/faixa-051-100/reconciliacao-br-federal-emenda-constitucional-2012-11-29-71.json`.
 >
 > 1 imagem(ns) institucional(is) do cabeçalho da página foram omitidas do Markdown (brasão/logotipo sem texto jurídico).
 >

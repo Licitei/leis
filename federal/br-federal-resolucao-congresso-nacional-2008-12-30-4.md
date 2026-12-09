@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "2b98335c38cafd405e7687125e21adb2909db0b0a7f9804902d31dc4101b2eb0"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/eb590b72-e966-4098-9847-80d22e9a1519/texto (capturada em 2026-11-04T19:46:18Z, SHA-256 da fonte `474479ba9a7a299489c152a506f50fab6a0493299cfc3dc4b25f52ebc1ad665f`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-2008-12-30-4.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561169. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/eb590b72-e966-4098-9847-80d22e9a1519/texto (capturada em 2026-11-04T19:46:18Z, SHA-256 da fonte `474479ba9a7a299489c152a506f50fab6a0493299cfc3dc4b25f52ebc1ad665f`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-2008-12-30-4.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561169. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: CRIA, NO AMBITO DO CONGRESSO NACIONAL, COMISSÃO MISTA PERMANENTE SOBRE MUDANÇAS CLIMATICAS - CMMC.
 

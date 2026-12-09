@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "e0101ac344605bd17d72cbf62d62a857200379a07b64dc0d0a47248d2be3bad5"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/ad6f50aa-37c4-4a16-a014-b0d6979bb9e7/texto (capturada em 2026-11-04T20:11:59Z, SHA-256 da fonte `f77a843e290f1cc86506c7dd6d8477ce9fa59d8762db8c025c73e7b2f32c4400`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-22-170.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43445643. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/ad6f50aa-37c4-4a16-a014-b0d6979bb9e7/texto (capturada em 2026-11-04T20:11:59Z, SHA-256 da fonte `f77a843e290f1cc86506c7dd6d8477ce9fa59d8762db8c025c73e7b2f32c4400`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-22-170.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43445643. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que outorga permissão à Comunicar Sociedade Comercial Ltda. para explorar serviço de radiodifusão sonora em frequência modulada no Município de Brasilândia de Minas, Estado de Minas Gerais.
 

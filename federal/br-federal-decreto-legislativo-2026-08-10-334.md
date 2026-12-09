@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "d31c45cc8c308826cfa43337b768d9be3552a5993266ebe8c02999416c38d315"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/e7d40b71-71bb-45ab-96b9-22e99a8c4e9c/texto (capturada em 2026-11-04T20:07:26Z, SHA-256 da fonte `b89a6bcf6a2626faeb77e443d485284b12e45de741fb258ceb7456ef6067a71e`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-10-334.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43665379. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/e7d40b71-71bb-45ab-96b9-22e99a8c4e9c/texto (capturada em 2026-11-04T20:07:26Z, SHA-256 da fonte `b89a6bcf6a2626faeb77e443d485284b12e45de741fb258ceb7456ef6067a71e`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-10-334.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43665379. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Comunitária de Comunicação e Cultura de Pouso Redondo para executar serviço de radiodifusão comunitária no Município de Pouso Redondo, Estado de Santa Catarina.
 

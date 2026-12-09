@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "6cffa0f2c9a055759b7260466a16c4b0e361f2b80e987e9b6201d2e628baaa88"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/cc3346cb-1bd2-41fc-8275-f120da62dc06/texto (capturada em 2026-11-05T13:00:03Z, SHA-256 da fonte `2f7ee8a636dc98a54ea5ccb4b102006ad6d19c1da5c50910d040a22417944166`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-23-305.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41882930. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/cc3346cb-1bd2-41fc-8275-f120da62dc06/texto (capturada em 2026-11-05T13:00:03Z, SHA-256 da fonte `2f7ee8a636dc98a54ea5ccb4b102006ad6d19c1da5c50910d040a22417944166`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-23-305.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41882930. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que outorga autorização à Associação Cultural e Comunitária de Guidoval para executar serviço de radiodifusão comunitária no Município de Guidoval, Estado de Minas Gerais.
 

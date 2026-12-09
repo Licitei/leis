@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "f086166ef623c7e07b13d3409277ddad751abf49ddcb0f550624ab4b26168a24"
-manifesto: "provas/decretos-leis-lacunas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "decreto-lei"
 urn: "urn:lex:br:federal:decreto.lei:1945-12-28;8497"
@@ -34,7 +34,7 @@ tipo_catalogo: "DEL"
 
 <!-- nota-edicao:inicio -->
 
-> **Decreto-Lei nº 8497 de 1945-12-28 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/798ba5d3-4a54-4256-b99b-e5446815f792/texto (capturada em 2026-11-04T19:32:18Z, SHA-256 `4a1a974b9ae11f6758a15afa91aeadc7ad2ecb152662eb6979e25f814eadbec2`). Snapshot: `provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1945-12-28-8497.html.xz`. O acervo não certifica vigência.
+> **Decreto-Lei nº 8497 de 1945-12-28 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/798ba5d3-4a54-4256-b99b-e5446815f792/texto (capturada em 2026-11-04T19:32:18Z, SHA-256 `4a1a974b9ae11f6758a15afa91aeadc7ad2ecb152662eb6979e25f814eadbec2`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1945-12-28-8497.html.xz`. O acervo não certifica vigência.
 >
 > Tipo de catálogo Senado: `DEL`. Subtipo `DEL-mpv` (se aplicável) é preservado; vínculos de conversão em MPV exigem evidência própria, sem fusão de documentos.
 >

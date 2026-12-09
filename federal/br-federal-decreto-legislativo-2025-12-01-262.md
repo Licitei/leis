@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "51014688c0209ea8a0e85cf037349cfd949f3469693d322dca376a4d7e211b64"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/5ae53f51-b616-4388-9703-a65b9a3d75af/texto (capturada em 2026-11-05T13:03:11Z, SHA-256 da fonte `dbb5cabcd4496d88cd89fb1a445b3ca7943728577ed41a3093eb1ef52c7b95d6`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-01-262.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41795896. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/5ae53f51-b616-4388-9703-a65b9a3d75af/texto (capturada em 2026-11-05T13:03:11Z, SHA-256 da fonte `dbb5cabcd4496d88cd89fb1a445b3ca7943728577ed41a3093eb1ef52c7b95d6`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-01-262.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41795896. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Amigos de Campo Bom para executar serviço de radiodifusão comunitária no Município de Campo Bom, Estado do Rio Grande do Sul.
 

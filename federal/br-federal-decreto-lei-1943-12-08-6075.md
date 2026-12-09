@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "9bbd326819110b498e0eda5fbe8408fcd90c9cfcfd82cdd9653666c61d5b3945"
-manifesto: "provas/decretos-leis-lacunas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "decreto-lei"
 urn: "urn:lex:br:federal:decreto.lei:1943-12-08;6075"
@@ -34,7 +34,7 @@ tipo_catalogo: "DEL"
 
 <!-- nota-edicao:inicio -->
 
-> **Decreto-Lei nº 6075 de 1943-12-08 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/228a63f1-16fc-4362-8b3e-1268900c58ca/texto (capturada em 2026-11-04T19:33:04Z, SHA-256 `14f0bd6a4b59c7ac5bb7d63f5ff9830c2585799dbcf18fce536df4b0b5c44ece`). Snapshot: `provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1943-12-08-6075.html.xz`. O acervo não certifica vigência.
+> **Decreto-Lei nº 6075 de 1943-12-08 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/228a63f1-16fc-4362-8b3e-1268900c58ca/texto (capturada em 2026-11-04T19:33:04Z, SHA-256 `14f0bd6a4b59c7ac5bb7d63f5ff9830c2585799dbcf18fce536df4b0b5c44ece`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1943-12-08-6075.html.xz`. O acervo não certifica vigência.
 >
 > Tipo de catálogo Senado: `DEL`. Subtipo `DEL-mpv` (se aplicável) é preservado; vínculos de conversão em MPV exigem evidência própria, sem fusão de documentos.
 >

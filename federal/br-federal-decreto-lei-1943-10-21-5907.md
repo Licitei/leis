@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "3ec00e8f7c72ab94247be3f79d557e8620d8aba126d5929a1e42618bea209a1d"
-manifesto: "provas/decretos-leis-lacunas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "decreto-lei"
 urn: "urn:lex:br:federal:decreto.lei:1943-10-21;5907"
@@ -34,7 +34,7 @@ tipo_catalogo: "DEL"
 
 <!-- nota-edicao:inicio -->
 
-> **Decreto-Lei nº 5907 de 1943-10-21 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/b2b77885-9ce8-4742-828d-0945842d935e/texto (capturada em 2026-11-04T19:33:05Z, SHA-256 `c5a22537b7452be32bddb04c9624153e767c1b2bc99ab9881ebd3005ed06949b`). Snapshot: `provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1943-10-21-5907.html.xz`. O acervo não certifica vigência.
+> **Decreto-Lei nº 5907 de 1943-10-21 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/b2b77885-9ce8-4742-828d-0945842d935e/texto (capturada em 2026-11-04T19:33:05Z, SHA-256 `c5a22537b7452be32bddb04c9624153e767c1b2bc99ab9881ebd3005ed06949b`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1943-10-21-5907.html.xz`. O acervo não certifica vigência.
 >
 > Tipo de catálogo Senado: `DEL`. Subtipo `DEL-mpv` (se aplicável) é preservado; vínculos de conversão em MPV exigem evidência própria, sem fusão de documentos.
 >

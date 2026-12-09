@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "b91292e0b216bbfcecbd1aacd215517774db9e2adbf782dfd90ec59ec42dcc42"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/43530940/publicacao/43533003 (capturada em 2026-11-04T19:53:16Z, SHA-256 da fonte `e23ac0a1e10862f7676ec02fb0d45bed5a62ace812664aa35f1753adb0f7fdfc`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2026-07-09-18.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43530940. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/43530940/publicacao/43533003 (capturada em 2026-11-04T19:53:16Z, SHA-256 da fonte `e23ac0a1e10862f7676ec02fb0d45bed5a62ace812664aa35f1753adb0f7fdfc`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2026-07-09-18.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43530940. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Estado do Piauí a contratar operação de crédito externo com o Banco Interamericano de Desenvolvimento (BID), com garantia da União, no valor de US$ 50.000.000,00 (cinquenta milhões de dólares dos Estados Unidos da América), de principal.
 

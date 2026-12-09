@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "42df7692d71453de4fb981cb9309f707571bd6cdbf36e4c69bb8c23d15cbdd99"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/d83a2838-f030-40ac-a519-2924964d9b0d/texto (capturada em 2026-11-05T13:02:32Z, SHA-256 da fonte `954c60470f219fe706e9ffb8653a0be5065114c927322bcb3a72bc8cd434be89`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-01-260.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41796508. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/d83a2838-f030-40ac-a519-2924964d9b0d/texto (capturada em 2026-11-05T13:02:32Z, SHA-256 da fonte `954c60470f219fe706e9ffb8653a0be5065114c927322bcb3a72bc8cd434be89`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-01-260.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41796508. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que outorga permissão à Fundação Jaboticabal de Radiodifusão Educativa para explorar serviço de radiodifusão sonora em frequência modulada no Município de Jaboticabal, Estado de São Paulo.
 

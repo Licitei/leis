@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "c62ac7118365e9accf20aa947f386307890ca4e9a24d4c5d60a7912154a5588c"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559675/publicacao/15735859 (capturada em 2026-11-04T20:34:18Z, SHA-256 da fonte `4a7cea862b104f809b5d743a6f7c6c922cea23d871f09a50e6a61045a8269055`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1983-06-08-23.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559675. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559675/publicacao/15735859 (capturada em 2026-11-04T20:34:18Z, SHA-256 da fonte `4a7cea862b104f809b5d743a6f7c6c922cea23d871f09a50e6a61045a8269055`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1983-06-08-23.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559675. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: AUTORIZA O SENHOR DEPUTADO DIOGO NOMURA A PARTICIPAR DE MISSÃO CULTURAL NO EXTERIOR.
 

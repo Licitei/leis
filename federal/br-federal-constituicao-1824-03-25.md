@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "6dc70496002a933ad1d865d5cd73d1e88fe8b79dbe76d16cdc8356971bf4ba89"
-manifesto: "provas/historico-constitucional/matriz-lote.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/historico-constitucional/matriz-lote.json"
 contrato_versao: 1
 serie_historica: "constituicao-1824"
 urn: "urn:lex:br:federal:constituicao:1824-03-25;1824"
@@ -33,13 +33,13 @@ urn: "urn:lex:br:federal:constituicao:1824-03-25;1824"
 
 <!-- nota-edicao:inicio -->
 
-> **Edição histórica — Constituição Política do Império do Brasil (1824).** Fonte: https://www2.camara.leg.br/legin/fed/consti/1824-1899/constituicao-35041-25-marco-1824-532540-publicacaooriginal-14770-pl.html (capturada em 2026-11-04T19:14:46Z, SHA-256 `0815cabe91ed80c19929852f138b9c6980d200d78842d1d36199c09ab406534b`). Snapshot: `provas/historico-constitucional/fontes/camara-br-federal-constituicao-1824-03-25.html.xz`. O acervo não certifica vigência.
+> **Edição histórica — Constituição Política do Império do Brasil (1824).** Fonte: https://www2.camara.leg.br/legin/fed/consti/1824-1899/constituicao-35041-25-marco-1824-532540-publicacaooriginal-14770-pl.html (capturada em 2026-11-04T19:14:46Z, SHA-256 `0815cabe91ed80c19929852f138b9c6980d200d78842d1d36199c09ab406534b`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/historico-constitucional/fontes/camara-br-federal-constituicao-1824-03-25.html.xz`. O acervo não certifica vigência.
 >
 > Série: `constituicao-1824`. Identidade `br-federal-constituicao-1824-03-25`. Não apresentar este diploma como Constituição atual por ausência de filtro de edição/série.
 >
 > Texto entre `~~` é redação superada, vetada ou revogada que a fonte oficial mantém riscada; não é dispositivo em vigor.
 >
-> Provas: `provas/historico-constitucional/`. Dependências de filtro/metadados: issue #70; rastreador nacional: #83.
+> Provas: `https://github.com/Licitei/leis/tree/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/historico-constitucional/`. Dependências de filtro/metadados: issue #70; rastreador nacional: #83.
 
 <!-- nota-edicao:fim -->
 

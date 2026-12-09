@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "ec49419bc0da501d59a0630bfe201b28f6b6d5e7c3937a9895f5bac90a1da8fb"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://normas.leg.br/api/public/binario/53ac46ca-4ef1-4924-9e0b-1a43c13bfe0c/texto (capturada em 2026-11-05T11:19:50Z, SHA-256 da fonte `dc72aee04d49ee753f7b19cf13878b1e42fa494f8165b4e2dc3c304ac0859fd4`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2019-10-02-22.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/31531537. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://normas.leg.br/api/public/binario/53ac46ca-4ef1-4924-9e0b-1a43c13bfe0c/texto (capturada em 2026-11-05T11:19:50Z, SHA-256 da fonte `dc72aee04d49ee753f7b19cf13878b1e42fa494f8165b4e2dc3c304ac0859fd4`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2019-10-02-22.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/31531537. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Município de Jacareí (SP) a contratar operação de crédito externo, com garantia da República Federativa do Brasil, com a Corporação Andina de Fomento (CAF), no valor de até US$ 60.000.000,00 (sessenta milhões de dólares dos Estados Unidos da América).
 

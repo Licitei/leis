@@ -24,7 +24,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "60feb09a56f27f5ae15439efde7397018a87e793c78db08c67484b10769e65a0"
-manifesto: "provas/federal-decretos-8001-9000/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/manifesto.json"
 contrato_versao: 1
 ---
 
@@ -32,13 +32,13 @@ contrato_versao: 1
 
 <!-- nota-edicao:inicio -->
 
-> **Edição histórica — Câmara dos Deputados — LegIn.** Fonte: https://www2.camara.gov.br/legin/fed/decret/2016/decreto-8729-28-abril-2016-782953-publicacaooriginal-150200-pe.html (capturada em 2026-11-04T20:28:11Z, SHA-256 da fonte `052b1e42fb64303af4577336a731ebbb3edd404cc83824474ab417d0b612cf31`, SHA-256 do conteúdo sem script de proteção `052b1e42fb64303af4577336a731ebbb3edd404cc83824474ab417d0b612cf31`). Snapshot: `provas/federal-decretos-8001-9000/fontes/camara-D8729.htm.xz`. O acervo não certifica vigência.
+> **Edição histórica — Câmara dos Deputados — LegIn.** Fonte: https://www2.camara.gov.br/legin/fed/decret/2016/decreto-8729-28-abril-2016-782953-publicacaooriginal-150200-pe.html (capturada em 2026-11-04T20:28:11Z, SHA-256 da fonte `052b1e42fb64303af4577336a731ebbb3edd404cc83824474ab417d0b612cf31`, SHA-256 do conteúdo sem script de proteção `052b1e42fb64303af4577336a731ebbb3edd404cc83824474ab417d0b612cf31`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/fontes/camara-D8729.htm.xz`. O acervo não certifica vigência.
 >
 > Página oficial da Câmara (publicação original). Notas, remissões, tabelas e trechos riscados da região normativa foram preservados literalmente.
 >
 > Texto entre `~~` é redação superada, vetada ou revogada que a fonte oficial mantém riscada; não é dispositivo em vigor. A presença deste arquivo no acervo não indica vigência.
 >
-> Prova de cobertura fonte→Markdown e reconversão: `provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2016-04-28-8729.json`.
+> Prova de cobertura fonte→Markdown e reconversão: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2016-04-28-8729.json`.
 
 <!-- nota-edicao:fim -->
 

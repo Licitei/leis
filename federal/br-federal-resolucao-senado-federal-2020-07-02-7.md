@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "19df65275a72a33a5810167326c6f72bc4aa1834cd2a6d5f28761cfc33f456c1"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/32317059/publicacao/32319382 (capturada em 2026-11-04T20:25:23Z, SHA-256 da fonte `a4bc463b2a828cab009e8b4eefcaaaf6394622967d8d57bd779d3be2116c9c44`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2020-07-02-7.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/32317059. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/32317059/publicacao/32319382 (capturada em 2026-11-04T20:25:23Z, SHA-256 da fonte `a4bc463b2a828cab009e8b4eefcaaaf6394622967d8d57bd779d3be2116c9c44`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2020-07-02-7.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/32317059. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Município de Curitiba (PR) a contratar operação de crédito externo, com garantia da República Federativa do Brasil, com o Banco Interamericano de Desenvolvimento (BID), no valor de até US$ 106.700.000,00 (cento e seis milhões e setecentos mil dólares dos Estados Unidos da América).
 

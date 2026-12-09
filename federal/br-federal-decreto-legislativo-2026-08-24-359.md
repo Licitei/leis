@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "281e2dc4e7b5899191d1186c4cb8e038e43098bcd00ee74b5bfb005856bde852"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/ad4929b6-f4df-4226-b31f-bfa06b05ec87/texto (capturada em 2026-11-04T19:51:26Z, SHA-256 da fonte `88e3c63e4503e02128fd1704536615b0aedaca8c591187676177a828c16802f2`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-24-359.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43700458. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/ad4929b6-f4df-4226-b31f-bfa06b05ec87/texto (capturada em 2026-11-04T19:51:26Z, SHA-256 da fonte `88e3c63e4503e02128fd1704536615b0aedaca8c591187676177a828c16802f2`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-24-359.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43700458. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação de Desenvolvimento Econômico e Social de Cândido Sales para executar serviço de radiodifusão comunitária no Município de Cândido Sales, Estado da Bahia.
 

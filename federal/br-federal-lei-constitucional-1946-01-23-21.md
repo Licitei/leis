@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 5
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "8d0f898fd4a3ac89ff6ad689e4561993ed536bfebe921b3ec8842609a05bf7d4"
-manifesto: "provas/especies-historicas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "lei-constitucional-1938-1946"
 urn: "urn:lex:br:federal:lei.constitucional:1946-01-23;21"
@@ -35,7 +35,7 @@ fonte_canal: "senado-sigen"
 
 <!-- nota-edicao:inicio -->
 
-> **Lei Constitucional nº 21 de 23/01/1946 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/572933/publicacao/15808648 (capturada em 2026-11-04T19:31:00Z, SHA-256 `80cf5e08a258382937dccf5074ca7b42abc1518d0db81020209f38057f5a5ae4`). Snapshot: `provas/especies-historicas/fontes/br-federal-lei-constitucional-1946-01-23-21.html.xz`. O acervo não certifica vigência.
+> **Lei Constitucional nº 21 de 23/01/1946 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/572933/publicacao/15808648 (capturada em 2026-11-04T19:31:00Z, SHA-256 `80cf5e08a258382937dccf5074ca7b42abc1518d0db81020209f38057f5a5ae4`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/fontes/br-federal-lei-constitucional-1946-01-23-21.html.xz`. O acervo não certifica vigência.
 >
 > Espécie: `lei-constitucional` / série `lei-constitucional-1938-1946`. Não misturar com lei complementar nem com emendas à CF/1988. Denominação e texto seguem a fonte, sem normalização editorial de natureza jurídica. Canal de captura: `senado-sigen` (normas.leg.br não indexa a maioria destas espécies históricas).
 >

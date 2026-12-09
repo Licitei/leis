@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "29f8d993ce70e8387242c904a088ebb5154e9a556d52c6b9890f446c019b362b"
-manifesto: "provas/decretos-leis-lacunas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "decreto-lei"
 urn: "urn:lex:br:federal:decreto.lei:1941-07-08;3404"
@@ -34,7 +34,7 @@ tipo_catalogo: "DEL"
 
 <!-- nota-edicao:inicio -->
 
-> **Decreto-Lei nº 3404 de 1941-07-08 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/e9d70472-a5ba-4c0a-afb3-679aada04f31/texto (capturada em 2026-11-04T20:46:22Z, SHA-256 `b306435276494ba5deabea5c0423e387052ef9c370e24577a19ea480bd516c31`). Snapshot: `provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1941-07-08-3404.html.xz`. O acervo não certifica vigência.
+> **Decreto-Lei nº 3404 de 1941-07-08 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/e9d70472-a5ba-4c0a-afb3-679aada04f31/texto (capturada em 2026-11-04T20:46:22Z, SHA-256 `b306435276494ba5deabea5c0423e387052ef9c370e24577a19ea480bd516c31`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1941-07-08-3404.html.xz`. O acervo não certifica vigência.
 >
 > Tipo de catálogo Senado: `DEL`. Subtipo `DEL-mpv` (se aplicável) é preservado; vínculos de conversão em MPV exigem evidência própria, sem fusão de documentos.
 >

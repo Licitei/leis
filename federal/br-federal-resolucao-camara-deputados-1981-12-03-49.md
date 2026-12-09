@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "a2d4683d0f084dcc4fa6a3b9d9854658b82f8377574de8288de7e494526c04eb"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560086/publicacao/15727140 (capturada em 2026-11-04T20:36:53Z, SHA-256 da fonte `e8a8775a4976893c399391790b5eee72fbc5d0d89b23c6ce97b141396397f813`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1981-12-03-49.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560086. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560086/publicacao/15727140 (capturada em 2026-11-04T20:36:53Z, SHA-256 da fonte `e8a8775a4976893c399391790b5eee72fbc5d0d89b23c6ce97b141396397f813`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1981-12-03-49.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560086. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: AUTORIZA O SENHOR DEPUTADO MILTON FIGUEIREDO A PARTICIPAR DE MISSÃO CULTURAL NO EXTERIOR.
 

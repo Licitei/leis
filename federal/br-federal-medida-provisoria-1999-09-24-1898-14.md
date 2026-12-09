@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "213d5bc001f93d56aeb092532fbbd5fa161bc4d8f0c7b501af42feb13f9fa1b8"
-manifesto: "provas/mps-pre-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pre-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:1999-09-24;1898-14"
@@ -34,12 +34,12 @@ tipo_catalogo: "MPV-cs"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 1898, reedição 14 de 1999-09-24 — publicação original com anexos Câmara.** Fonte: https://normas.leg.br/api/public/binario/0693cd21-812e-42ff-8679-a53736c69ee0/texto (capturada em 2026-11-04T19:31:20Z, SHA-256 `e55712905f02ccfadaa8ad29080738a21f3bdd2053e3c341d6ca2fa5155da2dd`). Snapshot: `provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1999-09-24-1898-14.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 1898, reedição 14 de 1999-09-24 — publicação original com anexos Câmara.** Fonte: https://normas.leg.br/api/public/binario/0693cd21-812e-42ff-8679-a53736c69ee0/texto (capturada em 2026-11-04T19:31:20Z, SHA-256 `e55712905f02ccfadaa8ad29080738a21f3bdd2053e3c341d6ca2fa5155da2dd`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1999-09-24-1898-14.html.xz`. O acervo não certifica vigência.
 >
 > Série histórica pré-EC 32/2001 (issue #95). Tipo de catálogo: `MPV-cs`. Identidade `numero[-reedicao]` preservada; não fundir com a numeração contínua pós-11/09/2001 (#84).
 >
 > Anexos recuperados da Câmara (LexML→norma-pe), `.doc`→HTML→Markdown, no lugar do placeholder oficial do HTML normas.leg.br:
-> - `https://www2.camara.leg.br/legin/fed/medpro/1999/medidaprovisoria-1898-14-24-setembro-1999-344420-anexo1-pe.doc` (SHA-256 `dd568c5b0c4e9690c116da3ec646bf03ae769405ebf72630bd43e1f40e73de22`, snapshot `provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-1999-09-24-1898-14.0.medidaprovisoria-1898-14-24-setembro-1999-344420-anexo1-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/1999/medidaprovisoria-1898-14-24-setembro-1999-344420-anexo1-pe.doc` (SHA-256 `dd568c5b0c4e9690c116da3ec646bf03ae769405ebf72630bd43e1f40e73de22`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-1999-09-24-1898-14.0.medidaprovisoria-1898-14-24-setembro-1999-344420-anexo1-pe.doc.xz`)
 >
 > Conversão/efeitos somente com evidência documentada; filtros #70 / rastreador #83.
 

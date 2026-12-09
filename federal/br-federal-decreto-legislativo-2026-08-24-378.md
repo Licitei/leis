@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "fd8ca072898e86920c926c460baf28de0f5974d36fe7387a8d69674845b2c0bb"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/becc5140-a150-4d5a-b37c-cd8d8c082702/texto (capturada em 2026-11-04T20:07:17Z, SHA-256 da fonte `a7fb64ed3451e38f9ffec6c4c9a67d99996fb2ebdbe56a10d244db8fd2c0776e`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-24-378.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43700877. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/becc5140-a150-4d5a-b37c-cd8d8c082702/texto (capturada em 2026-11-04T20:07:17Z, SHA-256 da fonte `a7fb64ed3451e38f9ffec6c4c9a67d99996fb2ebdbe56a10d244db8fd2c0776e`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-24-378.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43700877. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Comunitária de Desenvolvimento Artístico e Cultural de Corumbá - ACODAC para executar serviço de radiodifusão comunitária no Município de Corumbá, Estado de Mato Grosso do Sul.
 

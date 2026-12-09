@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "549d23b1706531a3db28bf407bafcff10d4926411a531b188deac07f47edd3d0"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/86d684bd-be6f-424f-9ef6-4cc6c3785bbe/texto (capturada em 2026-11-04T20:11:57Z, SHA-256 da fonte `3ccffaa5fd179c072b2ec18c87e9c31e09651a68717334ebb582540cfb749115`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-22-177.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43445232. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/86d684bd-be6f-424f-9ef6-4cc6c3785bbe/texto (capturada em 2026-11-04T20:11:57Z, SHA-256 da fonte `3ccffaa5fd179c072b2ec18c87e9c31e09651a68717334ebb582540cfb749115`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-22-177.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43445232. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a permissão outorgada à Êxitus Sistema de Comunicação Ltda. para explorar serviço de radiodifusão sonora em frequência modulada no Município de Mineiros do Tietê, Estado de São Paulo.
 

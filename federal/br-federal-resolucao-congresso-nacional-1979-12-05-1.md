@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "e5356562a2ef73427446d92132a5f4f0e5fcacbf7037d07d2dc83b50b4a8fa4d"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/561101/publicacao/15645534 (capturada em 2026-11-04T19:48:49Z, SHA-256 da fonte `74c4a6a0f132e406bd854525adf9a74846c9babf21571c6d7f68a5ef70564827`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-1979-12-05-1.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561101. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/561101/publicacao/15645534 (capturada em 2026-11-04T19:48:49Z, SHA-256 da fonte `74c4a6a0f132e406bd854525adf9a74846c9babf21571c6d7f68a5ef70564827`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-1979-12-05-1.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561101. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: APROVA O III PLANO NACIONAL DE DESENVOLVIMENTO.
 

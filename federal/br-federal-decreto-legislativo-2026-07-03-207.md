@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "c2b2a11660a217a5571bcdfe55bf25ae6effcceb036dcaf758c3f3231e0be1e2"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/1ab8f981-95e3-4a61-8b0b-c967eaae62e5/texto (capturada em 2026-11-04T20:11:19Z, SHA-256 da fonte `a945f06c4374165e683f3898b91c48dd036c2eb6f6b11bed7ce0c3872ca0a9c4`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-03-207.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43484766. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/1ab8f981-95e3-4a61-8b0b-c967eaae62e5/texto (capturada em 2026-11-04T20:11:19Z, SHA-256 da fonte `a945f06c4374165e683f3898b91c48dd036c2eb6f6b11bed7ce0c3872ca0a9c4`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-03-207.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43484766. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que outorga autorização à Associação de Radiodifusão Comunitária dos Moradores de Serrinha para executar serviço de radiodifusão comunitária no Município de Serrinha, Estado da Bahia.
 

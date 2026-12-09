@@ -25,7 +25,7 @@ tabelas: 4
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "111c9f8ac9e62e9077a0c9bc0ee97a88e2f80aee825b00ea35d94dc5f65ad8cd"
-manifesto: "provas/mps-pos-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pos-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:2003-12-23;158"
@@ -33,15 +33,15 @@ urn: "urn:lex:br:federal:medida.provisoria:2003-12-23;158"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 158 de 2003-12-23 — publicação original (normas.leg.br/Senado)** com anexos Câmara.** Fonte corpo: https://normas.leg.br/api/public/binario/72f73bb2-33c1-45ae-9c2a-ebbda92ec477/texto (capturada em 2026-11-04T19:17:22Z, SHA-256 `4adcf2eb6d05ab2716a99137875e5478c599c5c8cacf1a45a699d13db9cdd2e5`). Snapshot: `provas/mps-pos-ec32/fontes/br-federal-medida-provisoria-2003-12-23-158.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 158 de 2003-12-23 — publicação original (normas.leg.br/Senado)** com anexos Câmara.** Fonte corpo: https://normas.leg.br/api/public/binario/72f73bb2-33c1-45ae-9c2a-ebbda92ec477/texto (capturada em 2026-11-04T19:17:22Z, SHA-256 `4adcf2eb6d05ab2716a99137875e5478c599c5c8cacf1a45a699d13db9cdd2e5`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/fontes/br-federal-medida-provisoria-2003-12-23-158.html.xz`. O acervo não certifica vigência.
 >
 > Série pós-EC 32/2001 (numeração contínua sem reedição). Não fundir com MPs/reedições anteriores a 11/09/2001 (issue #95).
 >
 > Vínculos declarados na fonte (sem inferência de vigência): Medida Provisória nº 158/2003 (https://www.congressonacional.leg.br/materias/pesquisa/-/materia/65211)
 >
 > Anexos recuperados da Câmara dos Deputados (ficha LexML→norma-pe), convertidos de `.doc` via LibreOffice→HTML→Markdown, substituindo o placeholder oficial de anexo/tabela do HTML normas.leg.br:
-> - `https://www2.camara.leg.br/legin/fed/medpro/2003/medidaprovisoria-158-23-dezembro-2003-497008-anexo1-pe.doc` (SHA-256 `f398dd545b035f98d837c3c64fe2f1dfb36686845e38e1c5e3c63077abc1fa85`, snapshot `provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2003-12-23-158.0.medidaprovisoria-158-23-dezembro-2003-497008-anexo1-pe.doc.xz`)
-> - `https://www2.camara.leg.br/legin/fed/medpro/2003/medidaprovisoria-158-23-dezembro-2003-497008-anexo2-pe.doc` (SHA-256 `ad6846d8aae78741031c5d9dc738692dab863ec0f139ff647b74d57b3d1e805d`, snapshot `provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2003-12-23-158.1.medidaprovisoria-158-23-dezembro-2003-497008-anexo2-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/2003/medidaprovisoria-158-23-dezembro-2003-497008-anexo1-pe.doc` (SHA-256 `f398dd545b035f98d837c3c64fe2f1dfb36686845e38e1c5e3c63077abc1fa85`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2003-12-23-158.0.medidaprovisoria-158-23-dezembro-2003-497008-anexo1-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/2003/medidaprovisoria-158-23-dezembro-2003-497008-anexo2-pe.doc` (SHA-256 `ad6846d8aae78741031c5d9dc738692dab863ec0f139ff647b74d57b3d1e805d`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2003-12-23-158.1.medidaprovisoria-158-23-dezembro-2003-497008-anexo2-pe.doc.xz`)
 >
 > Situação parlamentar, conversão em lei, rejeição ou perda de eficácia exigem evidência própria; ausência de arquivo ou tipo de catálogo não as substitui.
 

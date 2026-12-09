@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "c88c521691af5ce58407de708d48ddb7ed695797c9218eb60a9326eda4f47d5e"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/14a72ec8-67c0-4bea-a8dc-1363016fa363/texto (capturada em 2026-11-05T12:58:20Z, SHA-256 da fonte `b5963834a79fd209f8ecac08d76a03ea01f446caf099d21740c91f800f882d67`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-05-21-53.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43315211. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/14a72ec8-67c0-4bea-a8dc-1363016fa363/texto (capturada em 2026-11-05T12:58:20Z, SHA-256 da fonte `b5963834a79fd209f8ecac08d76a03ea01f446caf099d21740c91f800f882d67`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-05-21-53.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43315211. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Comunitária Para o Desenvolvimento Artístico e Cultural para executar serviço de radiodifusão comunitária no Município de Pirapetinga, Estado de Minas Gerais.
 

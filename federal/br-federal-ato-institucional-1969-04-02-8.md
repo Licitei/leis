@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 5
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "0bbed0191b66b1a81ba87f10b1bc42075946ab8726ec72343b6c4fc7e707ea51"
-manifesto: "provas/especies-historicas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "ato-institucional-1964-1969"
 urn: "urn:lex:br:federal:ato.institucional:1969-04-02;8"
@@ -35,7 +35,7 @@ fonte_canal: "senado-sigen"
 
 <!-- nota-edicao:inicio -->
 
-> **Ato Institucional nº 8 de 02/04/1969 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/584060/publicacao/15669380 (capturada em 2026-11-04T19:32:28Z, SHA-256 `1dfbba117f62823eb8cef0ed95dd99963fd52d0f6e240c6d0e0bcb549b7bfc84`). Snapshot: `provas/especies-historicas/fontes/br-federal-ato-institucional-1969-04-02-8.html.xz`. O acervo não certifica vigência.
+> **Ato Institucional nº 8 de 02/04/1969 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/584060/publicacao/15669380 (capturada em 2026-11-04T19:32:28Z, SHA-256 `1dfbba117f62823eb8cef0ed95dd99963fd52d0f6e240c6d0e0bcb549b7bfc84`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/fontes/br-federal-ato-institucional-1969-04-02-8.html.xz`. O acervo não certifica vigência.
 >
 > Espécie: `ato-institucional` / série `ato-institucional-1964-1969`. Não misturar com lei complementar nem com emendas à CF/1988. Denominação e texto seguem a fonte, sem normalização editorial de natureza jurídica. Canal de captura: `senado-sigen` (normas.leg.br não indexa a maioria destas espécies históricas).
 >

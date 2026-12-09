@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "af8b07e175f8cb331612ac638ad8f03874bc52ba6ae005bd18ff6a7bf1ba96b1"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/ba0a5ed7-b2ea-477a-8538-4e4238c760a5/texto (capturada em 2026-11-04T19:51:13Z, SHA-256 da fonte `c1edd370467c4c59d68db3ae034c19169d85ef2c039708470092daeaa36839a5`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-24-360.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43699897. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/ba0a5ed7-b2ea-477a-8538-4e4238c760a5/texto (capturada em 2026-11-04T19:51:13Z, SHA-256 da fonte `c1edd370467c4c59d68db3ae034c19169d85ef2c039708470092daeaa36839a5`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-24-360.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43699897. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a concessão outorgada à Rádio Clube de Canoinhas Ltda. para explorar serviço de radiodifusão sonora em onda média, posteriormente adaptado para o serviço de radiodifusão sonora em frequência modulada, no Município de Canoinhas, Estado de Santa Catarina.
 

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "b3972af6f6a4c67c99fefa4d64cbcbece9186844bfc58fe84f8d74a5dbd589af"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559991/publicacao/15730850 (capturada em 2026-11-04T20:31:34Z, SHA-256 da fonte `48beea5fb2c5efa67e0df6c790cb1023e0d95aad1c9d034d781dc2a51c7bf005`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-09-24-42.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559991. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559991/publicacao/15730850 (capturada em 2026-11-04T20:31:34Z, SHA-256 da fonte `48beea5fb2c5efa67e0df6c790cb1023e0d95aad1c9d034d781dc2a51c7bf005`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-09-24-42.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559991. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: ESTENDE AOS SERVIDORES APOSENTADOS DA CAMARA DOS DEPUTADOS DISPOSIÇÕES DA LEI 7.184, DE 16 DE ABRIL DE 1984.
 

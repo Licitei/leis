@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "dcd3c288b5d2f281a79f6f6d85302a066c0ccad42ad871f4597729c28649f04b"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/7a419b5b-1f1b-4463-b408-616672249242/texto (capturada em 2026-11-04T20:08:39Z, SHA-256 da fonte `5076225291a19de9d0ccd9f1c0caa4f386eccb0c33dfa0b20993760398dab3ba`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-10-319.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43664825. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/7a419b5b-1f1b-4463-b408-616672249242/texto (capturada em 2026-11-04T20:08:39Z, SHA-256 da fonte `5076225291a19de9d0ccd9f1c0caa4f386eccb0c33dfa0b20993760398dab3ba`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-10-319.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43664825. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que outorga autorização à Associação Comunitária de Comunicação Social e Educacional de Capivari ACSEC para executar serviço de radiodifusão comunitária no Município de Capivari, Estado de São Paulo.
 

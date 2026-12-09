@@ -1,6 +1,6 @@
 <!-- nota-edicao:inicio -->
 
-> **Lei Orgânica do Município de Boa Vista/RR (11 de julho de 1992) recuperada do SAPL da Câmara Municipal de Boa Vista (texto atual).** Fonte: https://sapl.boavista.rr.leg.br/ta/641/text. Captura em 2026-11-04T21:05:00Z. SHA-256 da página/fonte `3fddc45fe14bf1e2fa620647ba56bf6e3bdd7aa2284efd3c48ff80c6ccd35de3`. Snapshot: `provas/norte-co-14133/RR-boa-vista-lo/fontes/sapl-lei-organica-1400100.html.xz`.
+> **Lei Orgânica do Município de Boa Vista/RR (11 de julho de 1992) recuperada do SAPL da Câmara Municipal de Boa Vista (texto atual).** Fonte: https://sapl.boavista.rr.leg.br/ta/641/text. Captura em 2026-11-04T21:05:00Z. SHA-256 da página/fonte `3fddc45fe14bf1e2fa620647ba56bf6e3bdd7aa2284efd3c48ff80c6ccd35de3`. Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/norte-co-14133/RR-boa-vista-lo/fontes/sapl-lei-organica-1400100.html.xz`.
 >
 > Lei Orgânica municipal da capital de Roraima (IBGE 1400100), critério issue #101. Edição do texto atual exibido no SAPL, com notas de alteração quando presentes no HTML do dispositivo. Não certifica vigência. Mapa completo de emendas e anexos permanece a inventariar.
 

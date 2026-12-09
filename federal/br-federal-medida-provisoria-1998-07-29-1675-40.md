@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "2048af3258f04c9c69d0f2e0f61098f7a26f838579838368339b563eb3263ea3"
-manifesto: "provas/mps-pre-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pre-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:1998-07-29;1675-40"
@@ -34,7 +34,7 @@ tipo_catalogo: "MPV-cs"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 1675, reedição 40 de 1998-07-29 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/35c82293-d4db-4e11-af00-3a0212fcce1a/texto (capturada em 2026-11-04T20:43:43Z, SHA-256 `740d2f2a82b4e5371f3ee8ddd0fb22abcb2858f4bbff82eca73528b9f8e0d96a`). Snapshot: `provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-07-29-1675-40.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 1675, reedição 40 de 1998-07-29 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/35c82293-d4db-4e11-af00-3a0212fcce1a/texto (capturada em 2026-11-04T20:43:43Z, SHA-256 `740d2f2a82b4e5371f3ee8ddd0fb22abcb2858f4bbff82eca73528b9f8e0d96a`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-07-29-1675-40.html.xz`. O acervo não certifica vigência.
 >
 > Série histórica pré-EC 32/2001 (issue #95). Tipo de catálogo: `MPV-cs`. Identidade `numero[-reedicao]` preservada; não fundir com a numeração contínua pós-11/09/2001 (#84).
 >

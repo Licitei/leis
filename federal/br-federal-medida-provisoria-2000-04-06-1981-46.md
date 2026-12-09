@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "24ff5a9459e22b9b5a09c89d7d746174cb6ee57acf74a264f1cf48f894ce9188"
-manifesto: "provas/mps-pre-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pre-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:2000-04-06;1981-46"
@@ -34,7 +34,7 @@ tipo_catalogo: "MPV-cs"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 1981, reedição 46 de 2000-04-06 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/347dc5de-4523-4d7c-8742-2aa956b371f9/texto (capturada em 2026-11-04T19:21:28Z, SHA-256 `4a53becd72269c428406cc602469f0ce0f072d275b05f84ab9d6ecd2ea537c8c`). Snapshot: `provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-2000-04-06-1981-46.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 1981, reedição 46 de 2000-04-06 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/347dc5de-4523-4d7c-8742-2aa956b371f9/texto (capturada em 2026-11-04T19:21:28Z, SHA-256 `4a53becd72269c428406cc602469f0ce0f072d275b05f84ab9d6ecd2ea537c8c`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-2000-04-06-1981-46.html.xz`. O acervo não certifica vigência.
 >
 > Série histórica pré-EC 32/2001 (issue #95). Tipo de catálogo: `MPV-cs`. Identidade `numero[-reedicao]` preservada; não fundir com a numeração contínua pós-11/09/2001 (#84).
 >

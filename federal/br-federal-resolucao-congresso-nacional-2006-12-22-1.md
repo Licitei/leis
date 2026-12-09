@@ -28,7 +28,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "2690ea53bd27f8d3edde972416774806b776bea4d0bc497ae9c8718bccf8f975"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 anexo_fonte_alternativa_url: "https://www2.camara.leg.br/legin/fed/rescon/2006/resolucao-1-22-dezembro-2006-548706-anexo-pl.pdf"
 anexo_fonte_alternativa_sha256: "4082e22797bfa10f206ed99373223f1a627c5f5fffcc45a2424ca1fc55803bb6"
@@ -37,7 +37,7 @@ anexo_bloqueio_senado: "PDF ANX Senado HTTP 200 com 0 bytes; peça recuperada em
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/1c784d82-d5f8-428d-a7de-6d3e2d6e422e/texto (capturada em 2026-11-04T19:46:34Z, SHA-256 da fonte `8fbc004d47b7fe6aa179497938a49ad81dae9abf75f1a13b6afad3900e7b2747`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-2006-12-22-1.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561123. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/1c784d82-d5f8-428d-a7de-6d3e2d6e422e/texto (capturada em 2026-11-04T19:46:34Z, SHA-256 da fonte `8fbc004d47b7fe6aa179497938a49ad81dae9abf75f1a13b6afad3900e7b2747`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-2006-12-22-1.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561123. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: DISPÕE SOBRE A COMISSÃO MISTA PERMANENTE A QUE SE REFERE O PARAGRAFO 1 DO ARTIGO 166 DA CONSTITUIÇÃO, BEM COMO A TRAMITAÇÃO DAS MATERIAS A QUE SE REFERE O MESMO ARTIGO.
 

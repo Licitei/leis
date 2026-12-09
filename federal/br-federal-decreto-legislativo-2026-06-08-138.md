@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "5e0967982e3c17c12a8cb5263309a0ab8a2a62fa50ace206609e2d519e3a6d14"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/0af93281-dce6-4e4c-a75b-6c89fa64d7e7/texto (capturada em 2026-11-05T12:57:02Z, SHA-256 da fonte `9d9c37d6c0d92e9863c5fa7c7b3c35f7f6981f1eabfcb199e35affebde1f6dcc`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-138.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43382775. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/0af93281-dce6-4e4c-a75b-6c89fa64d7e7/texto (capturada em 2026-11-05T12:57:02Z, SHA-256 da fonte `9d9c37d6c0d92e9863c5fa7c7b3c35f7f6981f1eabfcb199e35affebde1f6dcc`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-138.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43382775. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a permissão outorgada à Fundação Vicente Pinzon para explorar serviço de radiodifusão sonora em frequência modulada no Município de Cabo de Santo Agostinho, Estado de Pernambuco.
 

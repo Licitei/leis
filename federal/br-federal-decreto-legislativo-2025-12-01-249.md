@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "317a771a3a774ebd985031bc81e5914ee0da4800103fc646d801d5233e566ceb"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/c64385a7-6d39-49e3-be52-f5408b0ae7ce/texto (capturada em 2026-11-05T13:02:23Z, SHA-256 da fonte `3916b27cbe2198aa757530143e626638a0773aca1a0db44ef9065c5267b44275`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-01-249.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41797282. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/c64385a7-6d39-49e3-be52-f5408b0ae7ce/texto (capturada em 2026-11-05T13:02:23Z, SHA-256 da fonte `3916b27cbe2198aa757530143e626638a0773aca1a0db44ef9065c5267b44275`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-01-249.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41797282. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação de Rádio Comunitária Transamazônica FM para executar serviço de radiodifusão comunitária no Município de Porto Velho, Estado de Rondônia.
 

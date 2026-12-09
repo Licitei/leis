@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "766ba5893c9bef6225d1bb4422eceafc8805ac044550d8e79affad310ab2ae9e"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/41432226/publicacao/41443890 (capturada em 2026-11-04T19:54:51Z, SHA-256 da fonte `4c4233e6fe2c76a79c4935e38173cf70586e7fa30d67d9ea5fd9890034949da7`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2025-09-11-28.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41432226. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/41432226/publicacao/41443890 (capturada em 2026-11-04T19:54:51Z, SHA-256 da fonte `4c4233e6fe2c76a79c4935e38173cf70586e7fa30d67d9ea5fd9890034949da7`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2025-09-11-28.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41432226. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Estado de Alagoas a contratar operação de crédito externo com o Banco Internacional para Reconstrução e Desenvolvimento (Bird), com garantia da União, no valor de JPY 41.623.036.649,00 (quarenta e um bilhões, seiscentos e vinte e três milhões, trinta e seis mil, seiscentos e quarenta e nove ienes japoneses).
 

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "3a4cfc6cfb217ce64dc3f6543c2d9ad328a8691ff56e425b19d5736548c02f52"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/31441963/publicacao/31442816 (capturada em 2026-11-05T11:20:19Z, SHA-256 da fonte `38d61fa93e3ba1fa43630fd3c96d70bbe81d610dd14f0b73d08ee85f4d376047`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2019-09-26-18.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/31441963. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/31441963/publicacao/31442816 (capturada em 2026-11-05T11:20:19Z, SHA-256 da fonte `38d61fa93e3ba1fa43630fd3c96d70bbe81d610dd14f0b73d08ee85f4d376047`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2019-09-26-18.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/31441963. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Município de Belo Horizonte (MG) a contratar operação de crédito externo, com garantia da República Federativa do Brasil, com a Corporação Andina de Fomento (CAF), no valor de até US$ 82.500.000,00 (oitenta e dois milhões e quinhentos mil dólares dos Estados Unidos da América).
 

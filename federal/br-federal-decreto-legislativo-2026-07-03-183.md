@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "e8fff6ba0ff439b719b45d2802117afa36696e4fbbabb75ef479e87b4df8876f"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/33391bad-cfd0-4fa9-a41a-6ee7c85d74ef/texto (capturada em 2026-11-04T20:11:33Z, SHA-256 da fonte `02a6ebd29c0a723e71e2f1d1c61409b23218cd216fbbe51da6655a353eeda423`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-03-183.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43485171. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/33391bad-cfd0-4fa9-a41a-6ee7c85d74ef/texto (capturada em 2026-11-04T20:11:33Z, SHA-256 da fonte `02a6ebd29c0a723e71e2f1d1c61409b23218cd216fbbe51da6655a353eeda423`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-03-183.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43485171. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Fundação Rosa Leal para executar serviço de radiodifusão comunitária no Município de Bocaina, Estado do Piauí.
 

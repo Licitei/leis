@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "40528deebcf27e7b73d6db8357dbb63ec6f5f92f9d43633e7c337a396ea1033c"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/63f329dc-a1a0-4335-8e90-dab315e86952/texto (capturada em 2026-11-04T20:08:44Z, SHA-256 da fonte `a84a9002364fc2b0cf5df4c5e1fbd39e009fb3b723e1a7191d5dbce0b0176129`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-10-330.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43665073. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/63f329dc-a1a0-4335-8e90-dab315e86952/texto (capturada em 2026-11-04T20:08:44Z, SHA-256 da fonte `a84a9002364fc2b0cf5df4c5e1fbd39e009fb3b723e1a7191d5dbce0b0176129`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-10-330.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43665073. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Comunitária Progressiva de Serrinha dos Pintos para executar serviço de radiodifusão comunitária no Município de Serrinha dos Pintos, Estado do Rio Grande do Norte.
 

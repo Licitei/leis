@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "20d7eebfac2d74fe08feda9a3737b18fdfd4dd246807a29a55a2a2cae5c07ff9"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/41853906/publicacao/41861678 (capturada em 2026-11-04T19:54:16Z, SHA-256 da fonte `af9775bb9255f0d0c828b7a43c3cb0873e9d1974443dda4ab52942d365c05531`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2025-12-19-42.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41853906. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/41853906/publicacao/41861678 (capturada em 2026-11-04T19:54:16Z, SHA-256 da fonte `af9775bb9255f0d0c828b7a43c3cb0873e9d1974443dda4ab52942d365c05531`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2025-12-19-42.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41853906. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Município de Itajaí, Estado de Santa Catarina, a contratar sua cota-parte na operação de crédito externo entre o Consórcio Intermunicipal Multifinalitário da Região da AMFRI (CIM-AMFRI) e o Banco Internacional para Reconstrução e Desenvolvimento (Bird), com garantia da União, no valor de até US$ 30.438.595,07 (trinta milhões, quatrocentos e trinta e oito mil, quinhentos e noventa e cinco dólares dos Estados Unidos da América e sete centavos).
 

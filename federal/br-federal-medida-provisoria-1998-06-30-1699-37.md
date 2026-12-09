@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "5df7853c0315c5bd282bce2bc70fd484ef40aaacd9cc6098f0e8bf6a90fd0538"
-manifesto: "provas/mps-pre-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pre-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:1998-06-30;1699-37"
@@ -34,7 +34,7 @@ tipo_catalogo: "MPV-cs"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 1699, reedição 37 de 1998-06-30 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/35159ae7-2ff5-48bf-9d8e-0478105369d3/texto (capturada em 2026-11-04T20:44:12Z, SHA-256 `383cdeff0a05a0fe78762874d8a2e74bff632afc54473a6c270500a1d87dbf11`). Snapshot: `provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-06-30-1699-37.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 1699, reedição 37 de 1998-06-30 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/35159ae7-2ff5-48bf-9d8e-0478105369d3/texto (capturada em 2026-11-04T20:44:12Z, SHA-256 `383cdeff0a05a0fe78762874d8a2e74bff632afc54473a6c270500a1d87dbf11`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-06-30-1699-37.html.xz`. O acervo não certifica vigência.
 >
 > Série histórica pré-EC 32/2001 (issue #95). Tipo de catálogo: `MPV-cs`. Identidade `numero[-reedicao]` preservada; não fundir com a numeração contínua pós-11/09/2001 (#84).
 >

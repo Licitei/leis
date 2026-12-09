@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "0f97c274599532c485fff5eb80054cad10589c40e28e89b181c626bce8668345"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/39575578/publicacao/39577550 (capturada em 2026-11-04T20:16:04Z, SHA-256 da fonte `00c01ff570fa0a91595aaada599c3afc4128c3c3373f38229832d3095d6f504e`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2024-09-05-21.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/39575578. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/39575578/publicacao/39577550 (capturada em 2026-11-04T20:16:04Z, SHA-256 da fonte `00c01ff570fa0a91595aaada599c3afc4128c3c3373f38229832d3095d6f504e`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2024-09-05-21.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/39575578. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Estado de Mato Grosso a contratar operação de crédito externo com o Banco Internacional para
 Reconstrução e Desenvolvimento (Bird), com garantia da União, no valor de US$ 100.000.000,00 (cem milhões de dólares dos Estados Unidos da América).

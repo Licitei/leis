@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "dd1e46dd9db59ec8f8901431ff93fb6352952836bee00db39313489d1710981f"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560464/publicacao/15822454 (capturada em 2026-11-04T20:29:03Z, SHA-256 da fonte `8e17dda2757dde65c08102886bca931d924ecb26ba67bec8ab66754e20fc21d4`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-12-03-106.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560464. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560464/publicacao/15822454 (capturada em 2026-11-04T20:29:03Z, SHA-256 da fonte `8e17dda2757dde65c08102886bca931d924ecb26ba67bec8ab66754e20fc21d4`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-12-03-106.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560464. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: INTRODUZ PARAGRAFO AO ARTIGO 3 DA RESOLUÇÃO 1, DE 1980, E DA OUTRAS PROVIDENCIAS.
 

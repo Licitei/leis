@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "e276c9631be47ca32d0f283b94ef63745d691a18edad264470253b6fc6c303e7"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559498/publicacao/15731513 (capturada em 2026-11-04T19:58:30Z, SHA-256 da fonte `e7154573eabce4f8e76928b3fc175b6265cbca1f883ca59c435884d312ed8633`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1986-05-20-14.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559498. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559498/publicacao/15731513 (capturada em 2026-11-04T19:58:30Z, SHA-256 da fonte `e7154573eabce4f8e76928b3fc175b6265cbca1f883ca59c435884d312ed8633`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1986-05-20-14.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559498. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: AUTORIZA OS SENHORES DEPUTADOS JOSE FREJAT, FREITAS NOBRE, JOÃO HERRMANN NETO, LELIO SOUZA, IRMA PASSONI, INOCENCIO OLIVEIRA, ROBERTO ROLLEMBERG, TOBIAS ALVES, ADROALDO CAMPOS E JOSE EUDES A PARTICIPAREM DE MISSÃO CULTURAL NO EXTERIOR.
 

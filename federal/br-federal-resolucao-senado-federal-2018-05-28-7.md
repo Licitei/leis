@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "7574a1e63636aa3d11455fb076711c9fb18cece2f4c0c4751a05b24918801b20"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/26914749/publicacao/26914782 (capturada em 2026-11-05T11:22:15Z, SHA-256 da fonte `efd1f92b539c92dad75d6a1a379205ef3496595668eef97307334c5155652303`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2018-05-28-7.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/26914749. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/26914749/publicacao/26914782 (capturada em 2026-11-05T11:22:15Z, SHA-256 da fonte `efd1f92b539c92dad75d6a1a379205ef3496595668eef97307334c5155652303`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2018-05-28-7.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/26914749. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Institui, no âmbito do Senado Federal, a Comenda de Incentivo à Cultura Luís da Câmara Cascudo.
 

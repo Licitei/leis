@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "b02c78e36b5e1494bd7f5ad183e919eb5bf277dae4459195daee39d2a089df3e"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/32981693/publicacao/32984478 (capturada em 2026-11-04T20:24:47Z, SHA-256 da fonte `f28889b613269611661302ce6abf76e14d5e621ddafa7a49f05c854cb143c9f1`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2020-12-16-22.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/32981693. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/32981693/publicacao/32984478 (capturada em 2026-11-04T20:24:47Z, SHA-256 da fonte `f28889b613269611661302ce6abf76e14d5e621ddafa7a49f05c854cb143c9f1`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2020-12-16-22.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/32981693. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza a República Federativa do Brasil a contratar operação de crédito externo, no valor total de até € 200.000.000,00 (duzentos milhões de euros), com a Agência Francesa de Desenvolvimento (AFD).
 

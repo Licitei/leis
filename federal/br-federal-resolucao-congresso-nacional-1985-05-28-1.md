@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "ed892d53b8bb87f533b390a8e83b54c50b1043fb032881eedcbe5ec33f6071c2"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/561104/publicacao/15645400 (capturada em 2026-11-04T19:48:32Z, SHA-256 da fonte `ec9836a2df7fab4bc429c09b4108ca3d3b5a96269a58e4907f58ba75a325fa46`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-1985-05-28-1.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561104. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/561104/publicacao/15645400 (capturada em 2026-11-04T19:48:32Z, SHA-256 da fonte `ec9836a2df7fab4bc429c09b4108ca3d3b5a96269a58e4907f58ba75a325fa46`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-1985-05-28-1.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561104. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: DELEGA PODERES AO SENHOR PRESIDENTE DA REPUBLICA PARA A ELABORAÇÃO DE LEI DISPONDO SOBRE A REESTRUTURAÇÃO DOS MINISTERIOS DA SAUDE E DA PREVIDENCIA E ASSISTENCIA SOCIAL.
 

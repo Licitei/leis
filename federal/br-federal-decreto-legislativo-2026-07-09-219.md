@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "203c2e9af9406c9ff0a454d66699f121b18ddcfae6fa8bbeca68e20b342ca0ee"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/39959285-0f8e-471b-8aa1-e4ab2ce10a98/texto (capturada em 2026-11-04T20:10:31Z, SHA-256 da fonte `9e92d3ea7e3922007aa436a5f16facd67f957660a04218d50df74d9de4f06098`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-09-219.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43537582. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/39959285-0f8e-471b-8aa1-e4ab2ce10a98/texto (capturada em 2026-11-04T20:10:31Z, SHA-256 da fonte `9e92d3ea7e3922007aa436a5f16facd67f957660a04218d50df74d9de4f06098`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-09-219.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43537582. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Comunitária Unidos para Sempre para executar serviço de radiodifusão comunitária no Município de Conceição do Araguaia, Estado do Pará.
 

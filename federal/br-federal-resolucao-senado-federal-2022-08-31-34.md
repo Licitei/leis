@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "9f4a77a5427ae52c098e31713ce0ee70256c73f13e9194622af3e80ff581bcbf"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/36325214/publicacao/36325540 (capturada em 2026-11-04T20:21:27Z, SHA-256 da fonte `faa0540c61a6ce229d60bfbc446ac7bfb2ba0c8a2a62ab4e9c593903bf63488f`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2022-08-31-34.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/36325214. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/36325214/publicacao/36325540 (capturada em 2026-11-04T20:21:27Z, SHA-256 da fonte `faa0540c61a6ce229d60bfbc446ac7bfb2ba0c8a2a62ab4e9c593903bf63488f`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2022-08-31-34.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/36325214. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Município de Sorocaba (SP) a contratar operação de crédito externo, com garantia da República Federativa do Brasil, com o New Development Bank (NDB), no valor de até US$ 40.000.000,00 (quarenta milhões de dólares dos Estados Unidos da América).
 

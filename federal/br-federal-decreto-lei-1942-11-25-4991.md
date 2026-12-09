@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "aace5976614e3291b98bb07cef9ca0da43c7b9c72daac6b27701d6cb0dead7ad"
-manifesto: "provas/decretos-leis-lacunas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "decreto-lei"
 urn: "urn:lex:br:federal:decreto.lei:1942-11-25;4991"
@@ -34,7 +34,7 @@ tipo_catalogo: "DEL"
 
 <!-- nota-edicao:inicio -->
 
-> **Decreto-Lei nº 4991 de 1942-11-25 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/c97c8a01-4ee1-4ac9-9ba0-e45f1fe1d4b9/texto (capturada em 2026-11-04T20:46:01Z, SHA-256 `2d5ac3476d48406beea155246369f6bd9f7a642a2965169575241297bcffbce6`). Snapshot: `provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1942-11-25-4991.html.xz`. O acervo não certifica vigência.
+> **Decreto-Lei nº 4991 de 1942-11-25 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/c97c8a01-4ee1-4ac9-9ba0-e45f1fe1d4b9/texto (capturada em 2026-11-04T20:46:01Z, SHA-256 `2d5ac3476d48406beea155246369f6bd9f7a642a2965169575241297bcffbce6`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1942-11-25-4991.html.xz`. O acervo não certifica vigência.
 >
 > Tipo de catálogo Senado: `DEL`. Subtipo `DEL-mpv` (se aplicável) é preservado; vínculos de conversão em MPV exigem evidência própria, sem fusão de documentos.
 >

@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "7511370a20116b3d2eaaf3fae0c291d74401b0d75f6d28c4f4bddcb33a43fef1"
-manifesto: "provas/mps-pre-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pre-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:1998-05-12;1618-53"
@@ -34,7 +34,7 @@ tipo_catalogo: "MPV-cs"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 1618, reedição 53 de 1998-05-12 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/aba0c37e-a352-47f5-8d90-8ca79920aa1b/texto (capturada em 2026-11-04T20:45:29Z, SHA-256 `c1fd81f6d14590143213c6fe2f27d0aa93dc633aeda9f2332e07a9288d4cf1c3`). Snapshot: `provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-05-12-1618-53.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 1618, reedição 53 de 1998-05-12 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/aba0c37e-a352-47f5-8d90-8ca79920aa1b/texto (capturada em 2026-11-04T20:45:29Z, SHA-256 `c1fd81f6d14590143213c6fe2f27d0aa93dc633aeda9f2332e07a9288d4cf1c3`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-05-12-1618-53.html.xz`. O acervo não certifica vigência.
 >
 > Série histórica pré-EC 32/2001 (issue #95). Tipo de catálogo: `MPV-cs`. Identidade `numero[-reedicao]` preservada; não fundir com a numeração contínua pós-11/09/2001 (#84).
 >

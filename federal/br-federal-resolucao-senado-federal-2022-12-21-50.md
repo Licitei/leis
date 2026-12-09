@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "c7bad44e7a0b772f1f9159eb32b3a580eaf5b9b3a81094e39b5fa19a9504f650"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/36622090/publicacao/36635481 (capturada em 2026-11-04T20:20:20Z, SHA-256 da fonte `8dfc5b1b059b1404bb0073eb6eac6629a91fd45e487d6d4b8530de9b5afe67b3`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2022-12-21-50.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/36622090. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/36622090/publicacao/36635481 (capturada em 2026-11-04T20:20:20Z, SHA-256 da fonte `8dfc5b1b059b1404bb0073eb6eac6629a91fd45e487d6d4b8530de9b5afe67b3`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2022-12-21-50.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/36622090. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Estado de Alagoas a contratar operação de crédito externo com o Banco Interamericano de Desenvolvimento (BID), com garantia da União, no valor de até US$ 36.000.000,00 (trinta e seis milhões de dólares dos Estados Unidos da América).
 

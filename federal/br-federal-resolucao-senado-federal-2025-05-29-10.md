@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "867df849280fe8be6cfc0b0f05ad50ccf6e47fe84a8a9f7e85aa8e56e859f8e1"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/40937327/publicacao/40938201 (capturada em 2026-11-04T19:55:46Z, SHA-256 da fonte `b3dd20e5f3a926c58cd4c501976bdd0754446cdc634eaa37832718ebe6ffd286`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2025-05-29-10.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/40937327. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/40937327/publicacao/40938201 (capturada em 2026-11-04T19:55:46Z, SHA-256 da fonte `b3dd20e5f3a926c58cd4c501976bdd0754446cdc634eaa37832718ebe6ffd286`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2025-05-29-10.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/40937327. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Institui a Frente Parlamentar Mista das Ferrovias Autorizadas (Frenfer).
 

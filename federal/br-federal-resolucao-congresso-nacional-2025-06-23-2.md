@@ -28,7 +28,7 @@ tabelas: 1
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "6608f753d7fe0c093ec4d94c9c8f398b5c0867221eafe907fe0c79078e590e5f"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 anexo_fonte_alternativa_url: "https://www2.camara.leg.br/legin/fed/rescon/2025/resolucao-2-23-junho-2025-797630-anexo-pl.pdf"
 anexo_fonte_alternativa_sha256: "a6528092afa324775e33373fc94c88fae83f1f0cc50707a0f21b0487f798ef89"
@@ -37,7 +37,7 @@ anexo_bloqueio_senado: "PDF ANX Senado HTTP 200 com 0 bytes; peça recuperada em
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/41071372/publicacao/41073877 (capturada em 2026-11-04T19:45:44Z, SHA-256 da fonte `57f04f9751987b30e2c22302e6faff41add7cd7a26ef56f25dba7df52d7c3dab`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-2025-06-23-2.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41071372. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/41071372/publicacao/41073877 (capturada em 2026-11-04T19:45:44Z, SHA-256 da fonte `57f04f9751987b30e2c22302e6faff41add7cd7a26ef56f25dba7df52d7c3dab`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-2025-06-23-2.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41071372. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Altera disposições da Resolução nº 1, de 2006-CN, para aprimorar o rito de apresentação e de indicação de emendas parlamentares às leis orçamentárias; e altera os anexos da Resolução nº 1, de 2025-CN.
 

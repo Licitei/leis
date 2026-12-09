@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "1792a46303be8b16a3d645bacff65252b91ac97d0396c68e5ea36e5db03dbaa0"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559394/publicacao/15728073 (capturada em 2026-11-04T19:18:36Z, SHA-256 da fonte `7339d9931ad2b01a645d26545a97c152c64d4c8712f7aa09f3d04441bcbe3d13`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1991-09-25-9.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559394. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559394/publicacao/15728073 (capturada em 2026-11-04T19:18:36Z, SHA-256 da fonte `7339d9931ad2b01a645d26545a97c152c64d4c8712f7aa09f3d04441bcbe3d13`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1991-09-25-9.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559394. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: CRIA O GRUPO PARLAMENTAR BRASIL-MEXICO.
 

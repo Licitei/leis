@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "e22c51b2bf23a78afe150103f29796961e9d25962aa199d530db96c2a2496486"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/37883849/publicacao/37885239 (capturada em 2026-11-04T20:18:17Z, SHA-256 da fonte `8148109ed11aaa6be1ee3cf2310af5d9daad65c3df66440bbdd6f995f77198a3`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2023-11-29-39.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/37883849. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/37883849/publicacao/37885239 (capturada em 2026-11-04T20:18:17Z, SHA-256 da fonte `8148109ed11aaa6be1ee3cf2310af5d9daad65c3df66440bbdd6f995f77198a3`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2023-11-29-39.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/37883849. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza a concessão de garantia da República Federativa do Brasil à operação de crédito externo a ser contratada pela Companhia Águas de Joinville (CAJ) com o Banco Interamericano de Desenvolvimento (BID) no valor de até US$ 128.000.000,00 (cento e vinte e oito milhões de dólares dos Estados Unidos da América).
 

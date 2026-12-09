@@ -24,7 +24,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "c5666f15224c9157884c4ecd85d80016d9e91e52179733c40dc02ad586af1507"
-manifesto: "provas/federal-decretos-8001-9000/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/manifesto.json"
 contrato_versao: 1
 ---
 
@@ -32,13 +32,13 @@ contrato_versao: 1
 
 <!-- nota-edicao:inicio -->
 
-> **Edição histórica — Câmara dos Deputados — LegIn.** Fonte: https://www2.camara.gov.br/legin/fed/decret/2014/decreto-8186-17-janeiro-2014-778027-publicacaooriginal-142963-pe.html (capturada em 2026-11-04T20:14:51Z, SHA-256 da fonte `4491b52e59907b48ee4e5ef4dbd0f8499221f05c5781d94e3e62bffa31eac42c`, SHA-256 do conteúdo sem script de proteção `4491b52e59907b48ee4e5ef4dbd0f8499221f05c5781d94e3e62bffa31eac42c`). Snapshot: `provas/federal-decretos-8001-9000/fontes/camara-D8186.htm.xz`. O acervo não certifica vigência.
+> **Edição histórica — Câmara dos Deputados — LegIn.** Fonte: https://www2.camara.gov.br/legin/fed/decret/2014/decreto-8186-17-janeiro-2014-778027-publicacaooriginal-142963-pe.html (capturada em 2026-11-04T20:14:51Z, SHA-256 da fonte `4491b52e59907b48ee4e5ef4dbd0f8499221f05c5781d94e3e62bffa31eac42c`, SHA-256 do conteúdo sem script de proteção `4491b52e59907b48ee4e5ef4dbd0f8499221f05c5781d94e3e62bffa31eac42c`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/fontes/camara-D8186.htm.xz`. O acervo não certifica vigência.
 >
 > Página oficial da Câmara (publicação original). Notas, remissões, tabelas e trechos riscados da região normativa foram preservados literalmente.
 >
 > Texto entre `~~` é redação superada, vetada ou revogada que a fonte oficial mantém riscada; não é dispositivo em vigor. A presença deste arquivo no acervo não indica vigência.
 >
-> Prova de cobertura fonte→Markdown e reconversão: `provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2014-01-17-8186.json`.
+> Prova de cobertura fonte→Markdown e reconversão: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2014-01-17-8186.json`.
 
 <!-- nota-edicao:fim -->
 

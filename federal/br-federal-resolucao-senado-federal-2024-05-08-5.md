@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "6f59d9f7429b09cb34cba34aadbd32ecc6275fb5320b2a37bf84a0c570a7a821"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/38544071/publicacao/38544908 (capturada em 2026-11-04T20:17:08Z, SHA-256 da fonte `2435aff60aea5b60af38ffba9944f9870e6fe306658a04bb0cad706e7dab1be4`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2024-05-08-5.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/38544071. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/38544071/publicacao/38544908 (capturada em 2026-11-04T20:17:08Z, SHA-256 da fonte `2435aff60aea5b60af38ffba9944f9870e6fe306658a04bb0cad706e7dab1be4`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2024-05-08-5.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/38544071. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Institui, no âmbito do Senado Federal, a Frente Parlamentar da Advocacia no Senado.
 

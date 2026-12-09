@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "a1d7f2d54940b510d0d98e75d87f2e379e94bb0708abd5a79d0522b201abbc5f"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/51450b35-ff5c-4050-92b5-137db48a398e/texto (capturada em 2026-11-04T19:50:30Z, SHA-256 da fonte `6407c6b31f66ac57265e6232c1cb93162f71bcc51c27c361090b2a02533ab6d8`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-09-16-394.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43925956. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/51450b35-ff5c-4050-92b5-137db48a398e/texto (capturada em 2026-11-04T19:50:30Z, SHA-256 da fonte `6407c6b31f66ac57265e6232c1cb93162f71bcc51c27c361090b2a02533ab6d8`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-09-16-394.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43925956. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação dos Moradores da Comunidade de Restinga-SP para executar serviço de radiodifusão comunitária no Município de Restinga, Estado de São Paulo.
 

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "285c4bdf26d62622900181e198af59e15d815fc12d102fedd3f73f660f160ff8"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/43330929/publicacao/43334548 (capturada em 2026-11-04T19:53:43Z, SHA-256 da fonte `1fd3db6881b61fd0933dda7090f60622a9a444f4ab88e67585a6e8e5f4b3d08e`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2026-05-28-11.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43330929. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/43330929/publicacao/43334548 (capturada em 2026-11-04T19:53:43Z, SHA-256 da fonte `1fd3db6881b61fd0933dda7090f60622a9a444f4ab88e67585a6e8e5f4b3d08e`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2026-05-28-11.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43330929. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Institui a Frente Parlamentar Mista em Defesa da Liberdade Religiosa dos Psicólogos Cristãos.
 

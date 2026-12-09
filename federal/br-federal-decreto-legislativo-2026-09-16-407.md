@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "62a843347c41df6cba2d266be6b09dd98539373c9d4fb96fd944d431aa54b65c"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/a8245abb-7b12-4e6a-ade9-9d12e27a6b26/texto (capturada em 2026-11-04T19:50:01Z, SHA-256 da fonte `722d8636e88285e8a3f4a6e1c128f6958aa1d606709b7111bf91f7ac77b82d28`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-09-16-407.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43927168. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/a8245abb-7b12-4e6a-ade9-9d12e27a6b26/texto (capturada em 2026-11-04T19:50:01Z, SHA-256 da fonte `722d8636e88285e8a3f4a6e1c128f6958aa1d606709b7111bf91f7ac77b82d28`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-09-16-407.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43927168. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a permissão outorgada à San Marino Radiodifusão Ltda. para explorar serviço de radiodifusão sonora em frequência modulada no Município de Ampére, Estado do Paraná.
 

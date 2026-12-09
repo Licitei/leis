@@ -28,7 +28,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "94e6c29a8e4be7d8883cd4ec8e19f05bd99774facfdc5f9267827613ed623880"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 anexo_fonte_alternativa_url: "https://www2.camara.leg.br/legin/fed/rescon/2025/resolucao-1-14-marco-2025-797194-anexo-pl.pdf"
 anexo_fonte_alternativa_sha256: "8db1950f926bb3dc3e629f732a1c1899f2e568a32b35ea6c18803f46a5138ad8"
@@ -37,7 +37,7 @@ anexo_bloqueio_senado: "PDF ANX Senado HTTP 200 com 0 bytes; peça recuperada em
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/84681e00-91e2-4bb7-b3a3-2eac72123f18/texto (capturada em 2026-11-04T19:45:47Z, SHA-256 da fonte `65e6ae4b575b569f7c69f5723db5c40fcb1c56e2088cfd72709fa64464f898c5`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-2025-03-14-1.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/40435851. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/84681e00-91e2-4bb7-b3a3-2eac72123f18/texto (capturada em 2026-11-04T19:45:47Z, SHA-256 da fonte `65e6ae4b575b569f7c69f5723db5c40fcb1c56e2088cfd72709fa64464f898c5`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-2025-03-14-1.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/40435851. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Altera disposições da Resolução n° l, de 2006-CN, para adequar o rito de apresentação e indicação de emendas parlamentares.
 

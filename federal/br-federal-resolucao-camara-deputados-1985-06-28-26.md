@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "fc7e564f79834c2b1d63dde0a41940839d2b0bcf81f58603b6fe2e1f9310f965"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559735/publicacao/15723565 (capturada em 2026-11-04T20:27:16Z, SHA-256 da fonte `17dae621efcbfcd2be67954410dd9b703c46e8054e1d6c42318a47ec106c1d67`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1985-06-28-26.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559735. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559735/publicacao/15723565 (capturada em 2026-11-04T20:27:16Z, SHA-256 da fonte `17dae621efcbfcd2be67954410dd9b703c46e8054e1d6c42318a47ec106c1d67`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1985-06-28-26.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559735. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: AUTORIZA O SENHOR DEPUTADO ABDIAS NASCIMENTO A PARTICIPAR DE MISSÃO CULTURAL NO EXTERIOR.
 

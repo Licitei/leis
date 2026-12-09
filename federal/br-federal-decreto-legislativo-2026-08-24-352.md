@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "389baa6c1473deb242879656f12a7b4fd6b08c4436b03747b5221df3f4b153ef"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/0dbfe2f5-da83-4093-a2d0-70baa0f57442/texto (capturada em 2026-11-04T20:06:48Z, SHA-256 da fonte `34aa2fcc42fe3fdb79e6e6f12c2c7b58031ea5ddd9c885c491a3f7265788e0cc`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-24-352.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43700266. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/0dbfe2f5-da83-4093-a2d0-70baa0f57442/texto (capturada em 2026-11-04T20:06:48Z, SHA-256 da fonte `34aa2fcc42fe3fdb79e6e6f12c2c7b58031ea5ddd9c885c491a3f7265788e0cc`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-24-352.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43700266. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que outorga autorização à Associação dos Moradores da Zona Oeste de Bandeirantes para executar serviço de radiodifusão comunitária no Município de Bandeirantes, Estado do Paraná.
 

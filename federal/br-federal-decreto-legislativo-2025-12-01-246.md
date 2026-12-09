@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "bc63b5e234f10d1d77fb4e573b17ab08d5d43100a0294f61d7b74f8bee8ebc77"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/1849b9ce-280d-4e21-ad77-673e391a5792/texto (capturada em 2026-11-05T13:02:21Z, SHA-256 da fonte `00a4ce6e47e6ba6560305c238b108d89ba64b79916c680e2d8416ed26d7c5304`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-01-246.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41796472. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/1849b9ce-280d-4e21-ad77-673e391a5792/texto (capturada em 2026-11-05T13:02:21Z, SHA-256 da fonte `00a4ce6e47e6ba6560305c238b108d89ba64b79916c680e2d8416ed26d7c5304`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-01-246.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41796472. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que outorga permissão ao Sistema de Comunicação da Região Sisaleira Ltda. para explorar serviço de radiodifusão sonora em onda média no Município de Campo Formoso, Estado da Bahia.
 

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "a5b2000dd50b60d8a0d93ce558ca14ed81811de21f43edfc49523d318b0b14a1"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559961/publicacao/15725752 (capturada em 2026-11-04T20:33:24Z, SHA-256 da fonte `295574a3f5e93ad317aa7d53e12ae4ae57e84ac771add2375806b9ed32f56fd8`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1983-11-24-40.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559961. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559961/publicacao/15725752 (capturada em 2026-11-04T20:33:24Z, SHA-256 da fonte `295574a3f5e93ad317aa7d53e12ae4ae57e84ac771add2375806b9ed32f56fd8`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1983-11-24-40.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559961. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: AUTORIZA O SENHOR DEPUTADO RUBEM MEDINA A PARTICIPAR DE MISSÃO CULTURAL NO EXTERIOR.
 

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "6c4eff8fa64eab6b17deef6f1a20eec3607cdbaf138308b287d716609ca7326d"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/35694011/publicacao/35694724 (capturada em 2026-11-04T20:22:28Z, SHA-256 da fonte `f3783e2dd20b482e0e6a1ffd361c98b9f43ad513b433088a64f9da8fbfc20f84`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2022-04-20-8.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/35694011. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/35694011/publicacao/35694724 (capturada em 2026-11-04T20:22:28Z, SHA-256 da fonte `f3783e2dd20b482e0e6a1ffd361c98b9f43ad513b433088a64f9da8fbfc20f84`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2022-04-20-8.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/35694011. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Institui a Frente Parlamentar do Matopiba.
 

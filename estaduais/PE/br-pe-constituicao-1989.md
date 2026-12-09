@@ -1,6 +1,6 @@
 <!-- nota-edicao:inicio -->
 
-> **Constituição do Estado de Pernambuco recuperada do portal Alepe Legis.** Fonte: https://legis.alepe.pe.gov.br/texto.aspx?tiponorma=12&numero=1989&complemento=0&ano=1989 (atalho `/?ce19891989`; id interno `4937`; `hfTexto=CE19891989`). Captura em 2026-11-04T20:15:00Z. SHA-256 da página HTML `838bda526b3c73b38f1c85afc0f86264ef1e1dbd53db65139cfa40f2a1dc2f53`. Snapshot: `provas/constituicoes-estaduais/PE/fontes/alepe-constituicao-estadual-1989.html.xz`.
+> **Constituição do Estado de Pernambuco recuperada do portal Alepe Legis.** Fonte: https://legis.alepe.pe.gov.br/texto.aspx?tiponorma=12&numero=1989&complemento=0&ano=1989 (atalho `/?ce19891989`; id interno `4937`; `hfTexto=CE19891989`). Captura em 2026-11-04T20:15:00Z. SHA-256 da página HTML `838bda526b3c73b38f1c85afc0f86264ef1e1dbd53db65139cfa40f2a1dc2f53`. Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/constituicoes-estaduais/PE/fontes/alepe-constituicao-estadual-1989.html.xz`.
 >
 > Texto atualizado exibido pelo portal (tiponorma=12). Trechos em `<s>` convertidos para `~~…~~`. Não certifica vigência. Lista autônoma de emendas constitucionais estaduais aplicadas permanece pendente de inventário próprio.
 

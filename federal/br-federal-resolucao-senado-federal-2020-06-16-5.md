@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "de251bd619628851159513850e99564bc4b12184bb2ab1c836f89a22e71b7edc"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/32270535/publicacao/32270744 (capturada em 2026-11-04T20:25:32Z, SHA-256 da fonte `991612f673f40fb8aa0b990f2c5d8b6d908e394e326466d4a08e4be6d845c918`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2020-06-16-5.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/32270535. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/32270535/publicacao/32270744 (capturada em 2026-11-04T20:25:32Z, SHA-256 da fonte `991612f673f40fb8aa0b990f2c5d8b6d908e394e326466d4a08e4be6d845c918`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2020-06-16-5.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/32270535. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Disciplina o tratamento a ser dispensado às operações realizadas de acordo com os §§ 1º, 2º e 3º do art. 65 da Lei Complementar nº 101, de 4 de maio de 2000, e com o art. 4º da Lei Complementar nº 173, de 27 de maio de 2020, no que tange às contratações dessas operações e às concessões de garantia pela União previstas nas Resoluções do Senado Federal nºs 40 e 43, de 2001, e nº 48, de 2007.
 

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "6cec0179bbe0c80f0341cc65780f1026f1c03fac6b783a9faca06819f463686e"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/54454c07-c8c0-470f-bd8f-71aae2cc13fe/texto (capturada em 2026-11-05T12:59:36Z, SHA-256 da fonte `cbcd0e8f1f00b814fa72956118eba68dec524ae66c182230000fcfd5b512753b`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-02-26-1.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/42848591. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/54454c07-c8c0-470f-bd8f-71aae2cc13fe/texto (capturada em 2026-11-05T12:59:36Z, SHA-256 da fonte `cbcd0e8f1f00b814fa72956118eba68dec524ae66c182230000fcfd5b512753b`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-02-26-1.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/42848591. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Cultural Comunitária União de São Tiago para executar serviço de radiodifusão comunitária no Município de São Tiago, Estado de Minas Gerais.
 

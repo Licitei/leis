@@ -28,7 +28,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "e3739e3e61c24d92fbd4259ec804a2501189e3f7b934d42717f2b0079b607aff"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 status_publicacao: "publicado-corpo-parcial"
 corpo_status: "parcial-remissao-explicita"
@@ -38,7 +38,7 @@ remissoes_literais: ["O texto da Convenção acima citado está publicado no Di�
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/0f2418b0-b4e6-4b97-98ff-d824f6534b13/texto (capturada em 2026-11-04T19:51:06Z, SHA-256 da fonte `7651173881d5787002c2f8f2abd5dea64cc32cc44150c6ff5b43de46dc3da654`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-09-04-390.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43755201. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/0f2418b0-b4e6-4b97-98ff-d824f6534b13/texto (capturada em 2026-11-04T19:51:06Z, SHA-256 da fonte `7651173881d5787002c2f8f2abd5dea64cc32cc44150c6ff5b43de46dc3da654`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-09-04-390.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43755201. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o texto da Convenção nº 187 da Organização Internacional do Trabalho (OIT) sobre o Marco Promocional para a Segurança e a Saúde no Trabalho (SST), adotada durante a 95ª Conferência Internacional do Trabalho, em maio de 2006.
 

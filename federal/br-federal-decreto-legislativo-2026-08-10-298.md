@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "32c26ecce412b195be9839efe84e48c7bd331fbb117d11f4f74467036d7bdb24"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/a10630d8-4bdc-43d2-b34a-0a4bbba78c93/texto (capturada em 2026-11-04T20:08:37Z, SHA-256 da fonte `fd4c0562a7f387428ca22aaf9f02d8a0e91f67303a56e274df57b05b74ffcfe9`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-10-298.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43663605. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/a10630d8-4bdc-43d2-b34a-0a4bbba78c93/texto (capturada em 2026-11-04T20:08:37Z, SHA-256 da fonte `fd4c0562a7f387428ca22aaf9f02d8a0e91f67303a56e274df57b05b74ffcfe9`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-10-298.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43663605. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que outorga autorização ao Instituto Técnico de Capacitação Humana - INTECH para executar serviço de radiodifusão comunitária no Município de Paço do Lumiar, Estado do Maranhão.
 

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "55dd6df2a01b7d26fee1715d1bc1c4e193cd44eb8db7ef094b8aeb178f127591"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/cd55bee3-81d1-42db-b25c-39f88c9837eb/texto (capturada em 2026-11-05T12:57:45Z, SHA-256 da fonte `c000066f8409d13e9221c09eec9ca43ab24af1f6bd10f08596ba55e54ccb8b1a`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-05-21-58.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43315696. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/cd55bee3-81d1-42db-b25c-39f88c9837eb/texto (capturada em 2026-11-05T12:57:45Z, SHA-256 da fonte `c000066f8409d13e9221c09eec9ca43ab24af1f6bd10f08596ba55e54ccb8b1a`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-05-21-58.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43315696. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Brasil Comunitário para executar serviço de radiodifusão comunitária no Município de São Gabriel, Estado do Rio Grande do Sul.
 

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "3915d1bc2be9652c0ed5365d59018c4d4c76c51ab803ef7b7416c66dc0340f26"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559712/publicacao/15725380 (capturada em 2026-11-04T20:35:41Z, SHA-256 da fonte `5e878b9e90ee7d6841e8f6a67b35295922b1514862299899772cc5af67d8bf37`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1982-05-26-25.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559712. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559712/publicacao/15725380 (capturada em 2026-11-04T20:35:41Z, SHA-256 da fonte `5e878b9e90ee7d6841e8f6a67b35295922b1514862299899772cc5af67d8bf37`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1982-05-26-25.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559712. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: NEGA LICENÇA PARA PROSSEGUIMENTO, NO SUPREMO TRIBUNAL FEDERAL, DA PETIÇÃO 97-8, CONTENDO INTERPELAÇÃO AO DEPUTADO ULYSSES GUIMARÃES.
 

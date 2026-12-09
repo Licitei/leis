@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "3bc3bce89c38428b975107b1cda7f219f038cfc2ed43c6273a71ac17656e5bee"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559659/publicacao/15731579 (capturada em 2026-11-04T19:57:44Z, SHA-256 da fonte `c33e4b750c952c68bfdea217b4b4f91979122b7cf4feaabffeeedff93dab7d38`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1986-05-21-22.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559659. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559659/publicacao/15731579 (capturada em 2026-11-04T19:57:44Z, SHA-256 da fonte `c33e4b750c952c68bfdea217b4b4f91979122b7cf4feaabffeeedff93dab7d38`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1986-05-21-22.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559659. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: APROVA O RELATORIO E AS CONCLUSÕES DA COMISSÃO PARLAMENTAR DE INQUERITO DESTINADA A INVESTIGAR OS EPISODIOS QUE ENVOLVERAM O BANCO NACIONAL DE HABITAÇÃO E O GRUPO DELFIM E, QUE CULMINARAM COM A INTERVENÇÃO DO BANCO CENTRAL NO REFERIDO GRUPO.
 

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "a92b6214e920281a3b3388371cb445188d1d3e49327b457601e6192365881ee2"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/38231172/publicacao/38231778 (capturada em 2026-11-04T20:17:22Z, SHA-256 da fonte `3dfbc415dc592b422b89af1918f5aeeb9102a27d85c488c7376464fe5c165c86`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2024-02-29-1.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/38231172. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/38231172/publicacao/38231778 (capturada em 2026-11-04T20:17:22Z, SHA-256 da fonte `3dfbc415dc592b422b89af1918f5aeeb9102a27d85c488c7376464fe5c165c86`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2024-02-29-1.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/38231172. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Institui o Grupo Parlamentar Brasil-Líbano.
 

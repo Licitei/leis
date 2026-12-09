@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "1df79a1d7acdb88c48afb1271235c11a8a4eaf4d55a9bd12a9529a55f8c373c2"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/73dfb8cc-2133-492e-b553-c06b03c134f0/texto (capturada em 2026-11-05T12:56:50Z, SHA-256 da fonte `bbefa3aa449e1757cbcddced17d4d2d7ed026de1022a57ad6c56629f915c3691`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-136.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43381966. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/73dfb8cc-2133-492e-b553-c06b03c134f0/texto (capturada em 2026-11-05T12:56:50Z, SHA-256 da fonte `bbefa3aa449e1757cbcddced17d4d2d7ed026de1022a57ad6c56629f915c3691`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-136.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43381966. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a concessão outorgada à Rádio Independência de Goiânia Ltda. para explorar serviço de radiodifusão sonora em onda média, posteriormente adaptado para o serviço de radiodifusão sonora em frequência modulada, no Município de Goiânia, Estado de Goiás.
 

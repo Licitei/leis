@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 5
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "066d9697d3b562e78ef7be38f0b1f0c818a74ad3896787a691abd547dc39798f"
-manifesto: "provas/especies-historicas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "ato-complementar-1965-1978"
 urn: "urn:lex:br:federal:ato.complementar:1965-10-27;1"
@@ -35,7 +35,7 @@ fonte_canal: "senado-sigen"
 
 <!-- nota-edicao:inicio -->
 
-> **Ato Complementar nº 1 de 27/10/1965 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/372471/publicacao/15642877 (capturada em 2026-11-04T19:37:41Z, SHA-256 `f99f2627c3bea6b57f125c8fd98ba991501a62b6f251c5119266f0752b29fd3c`). Snapshot: `provas/especies-historicas/fontes/br-federal-ato-complementar-1965-10-27-1.html.xz`. O acervo não certifica vigência.
+> **Ato Complementar nº 1 de 27/10/1965 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/372471/publicacao/15642877 (capturada em 2026-11-04T19:37:41Z, SHA-256 `f99f2627c3bea6b57f125c8fd98ba991501a62b6f251c5119266f0752b29fd3c`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/fontes/br-federal-ato-complementar-1965-10-27-1.html.xz`. O acervo não certifica vigência.
 >
 > Espécie: `ato-complementar` / série `ato-complementar-1965-1978`. Não misturar com lei complementar nem com emendas à CF/1988. Denominação e texto seguem a fonte, sem normalização editorial de natureza jurídica. Canal de captura: `senado-sigen` (normas.leg.br não indexa a maioria destas espécies históricas).
 >

@@ -25,7 +25,7 @@ tabelas: 5
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "9f14d131b616628392f44a80bd0ae360577e4dcf417be6d01f2b3b1b20301b77"
-manifesto: "provas/mps-pos-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pos-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:2002-02-15;31"
@@ -33,15 +33,15 @@ urn: "urn:lex:br:federal:medida.provisoria:2002-02-15;31"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 31 de 2002-02-15 — publicação original (normas.leg.br/Senado)** com anexos Câmara.** Fonte corpo: https://normas.leg.br/api/public/binario/5e923440-1c3c-4a69-9e7a-81be9d059182/texto (capturada em 2026-11-04T19:17:04Z, SHA-256 `bca489a91da1abd05108911a1cd350e554599a426ab275716de049d263284b45`). Snapshot: `provas/mps-pos-ec32/fontes/br-federal-medida-provisoria-2002-02-15-31.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 31 de 2002-02-15 — publicação original (normas.leg.br/Senado)** com anexos Câmara.** Fonte corpo: https://normas.leg.br/api/public/binario/5e923440-1c3c-4a69-9e7a-81be9d059182/texto (capturada em 2026-11-04T19:17:04Z, SHA-256 `bca489a91da1abd05108911a1cd350e554599a426ab275716de049d263284b45`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/fontes/br-federal-medida-provisoria-2002-02-15-31.html.xz`. O acervo não certifica vigência.
 >
 > Série pós-EC 32/2001 (numeração contínua sem reedição). Não fundir com MPs/reedições anteriores a 11/09/2001 (issue #95).
 >
 > Vínculos declarados na fonte (sem inferência de vigência): Medida Provisória nº 31/2002 : Lei nº 10.462 de 23/05/2002 (https://www.congressonacional.leg.br/materias/pesquisa/-/materia/49450)
 >
 > Anexos recuperados da Câmara dos Deputados (ficha LexML→norma-pe), convertidos de `.doc` via LibreOffice→HTML→Markdown, substituindo o placeholder oficial de anexo/tabela do HTML normas.leg.br:
-> - `https://www2.camara.leg.br/legin/fed/medpro/2002/medidaprovisoria-31-15-fevereiro-2002-444698-anexo1-pe.doc` (SHA-256 `55afc1e674362154fc7608f1c602c6720a50120675ca0986b47bb16fd716189c`, snapshot `provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2002-02-15-31.0.medidaprovisoria-31-15-fevereiro-2002-444698-anexo1-pe.doc.xz`)
-> - `https://www2.camara.leg.br/legin/fed/medpro/2002/medidaprovisoria-31-15-fevereiro-2002-444698-anexo2-pe.doc` (SHA-256 `7e7ec2456c8cff2b040d72127f2508d9f06c975c7f0810c164d939636dcff4c9`, snapshot `provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2002-02-15-31.1.medidaprovisoria-31-15-fevereiro-2002-444698-anexo2-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/2002/medidaprovisoria-31-15-fevereiro-2002-444698-anexo1-pe.doc` (SHA-256 `55afc1e674362154fc7608f1c602c6720a50120675ca0986b47bb16fd716189c`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2002-02-15-31.0.medidaprovisoria-31-15-fevereiro-2002-444698-anexo1-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/2002/medidaprovisoria-31-15-fevereiro-2002-444698-anexo2-pe.doc` (SHA-256 `7e7ec2456c8cff2b040d72127f2508d9f06c975c7f0810c164d939636dcff4c9`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2002-02-15-31.1.medidaprovisoria-31-15-fevereiro-2002-444698-anexo2-pe.doc.xz`)
 >
 > Situação parlamentar, conversão em lei, rejeição ou perda de eficácia exigem evidência própria; ausência de arquivo ou tipo de catálogo não as substitui.
 

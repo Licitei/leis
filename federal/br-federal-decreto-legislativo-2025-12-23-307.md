@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "60eec0e6b16c4bde8b9d60eedbd7ca2e9ada1164d2956cc50f73f1b50e33c23b"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/4937c74f-ba04-4592-8e45-3304a147c6a0/texto (capturada em 2026-11-05T13:00:00Z, SHA-256 da fonte `4d043146e66cf2be61559471b7f176b75cb50aa5f4e11c8c105ad8eefce3decd`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-23-307.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41883040. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/4937c74f-ba04-4592-8e45-3304a147c6a0/texto (capturada em 2026-11-05T13:00:00Z, SHA-256 da fonte `4d043146e66cf2be61559471b7f176b75cb50aa5f4e11c8c105ad8eefce3decd`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-23-307.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41883040. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que outorga permissão à Rede Alternativa de Comunicações Ltda. para explorar serviço de radiodifusão sonora em frequência modulada no Município de Dois Vizinhos, Estado do Paraná.
 

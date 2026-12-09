@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "1118a41843b056c427119666b66eaf1ca0394169bd324f155bcd4942c9beaf7d"
-manifesto: "provas/decretos-leis-lacunas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "decreto-lei"
 urn: "urn:lex:br:federal:decreto.lei:1941-11-29;3868"
@@ -34,7 +34,7 @@ tipo_catalogo: "DEL"
 
 <!-- nota-edicao:inicio -->
 
-> **Decreto-Lei nº 3868 de 1941-11-29 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/2f2d6986-074c-42f5-a879-9413e6f0669d/texto (capturada em 2026-11-04T20:46:17Z, SHA-256 `fbf113c93d65d462bf5a478498444a800e9e26e03d648a24452a18fbb4c68856`). Snapshot: `provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1941-11-29-3868.html.xz`. O acervo não certifica vigência.
+> **Decreto-Lei nº 3868 de 1941-11-29 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/2f2d6986-074c-42f5-a879-9413e6f0669d/texto (capturada em 2026-11-04T20:46:17Z, SHA-256 `fbf113c93d65d462bf5a478498444a800e9e26e03d648a24452a18fbb4c68856`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1941-11-29-3868.html.xz`. O acervo não certifica vigência.
 >
 > Tipo de catálogo Senado: `DEL`. Subtipo `DEL-mpv` (se aplicável) é preservado; vínculos de conversão em MPV exigem evidência própria, sem fusão de documentos.
 >

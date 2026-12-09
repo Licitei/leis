@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "f5d810dfb41385ebc1884f7f9678394400b0c229298a9f3a4957ad84a9692ab5"
-manifesto: "provas/decretos-leis-lacunas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "decreto-lei"
 urn: "urn:lex:br:federal:decreto.lei:1941-03-12;3108"
@@ -34,7 +34,7 @@ tipo_catalogo: "DEL"
 
 <!-- nota-edicao:inicio -->
 
-> **Decreto-Lei nº 3108 de 1941-03-12 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/ee1521f4-c65a-44b4-9803-024d4ccfed90/texto (capturada em 2026-11-04T20:46:31Z, SHA-256 `6299d63e5ef346ba9f4c1aa9d19efabdfea6759cef56413cd9b35aa76545f87d`). Snapshot: `provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1941-03-12-3108.html.xz`. O acervo não certifica vigência.
+> **Decreto-Lei nº 3108 de 1941-03-12 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/ee1521f4-c65a-44b4-9803-024d4ccfed90/texto (capturada em 2026-11-04T20:46:31Z, SHA-256 `6299d63e5ef346ba9f4c1aa9d19efabdfea6759cef56413cd9b35aa76545f87d`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1941-03-12-3108.html.xz`. O acervo não certifica vigência.
 >
 > Tipo de catálogo Senado: `DEL`. Subtipo `DEL-mpv` (se aplicável) é preservado; vínculos de conversão em MPV exigem evidência própria, sem fusão de documentos.
 >

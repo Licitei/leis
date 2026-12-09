@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "baacd71727a9e72a88b867a75b32d40bb8e80f767217256872cec7a95cb2d679"
-manifesto: "provas/decretos-leis-lacunas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "decreto-lei"
 urn: "urn:lex:br:federal:decreto.lei:1940-12-31;2933"
@@ -34,7 +34,7 @@ tipo_catalogo: "DEL"
 
 <!-- nota-edicao:inicio -->
 
-> **Decreto-Lei nº 2933 de 1940-12-31 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/5df2e0a1-1c11-4b13-a7b0-e19e0a9cb3e2/texto (capturada em 2026-11-04T20:46:35Z, SHA-256 `fec1f3cee7bd55f7bef478cf183e4256a0e7a0856de80ae6c54c0b693f5cd475`). Snapshot: `provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1940-12-31-2933.html.xz`. O acervo não certifica vigência.
+> **Decreto-Lei nº 2933 de 1940-12-31 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/5df2e0a1-1c11-4b13-a7b0-e19e0a9cb3e2/texto (capturada em 2026-11-04T20:46:35Z, SHA-256 `fec1f3cee7bd55f7bef478cf183e4256a0e7a0856de80ae6c54c0b693f5cd475`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1940-12-31-2933.html.xz`. O acervo não certifica vigência.
 >
 > Tipo de catálogo Senado: `DEL`. Subtipo `DEL-mpv` (se aplicável) é preservado; vínculos de conversão em MPV exigem evidência própria, sem fusão de documentos.
 >

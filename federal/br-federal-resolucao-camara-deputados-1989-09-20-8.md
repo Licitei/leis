@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "37a0e72c66bd21da5efa0cb92817c7acdafe797018312ce7e720306e5b8b6d04"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559373/publicacao/15724309 (capturada em 2026-11-04T19:56:28Z, SHA-256 da fonte `29344b8179008f56d2d953b05865729811ab9d2af2c7ab567c33f2e6f962f5fd`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1989-09-20-8.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559373. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559373/publicacao/15724309 (capturada em 2026-11-04T19:56:28Z, SHA-256 da fonte `29344b8179008f56d2d953b05865729811ab9d2af2c7ab567c33f2e6f962f5fd`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1989-09-20-8.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559373. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: CRIA O GRUPO PARLAMENTAR BRASIL-ANGOLA.
 

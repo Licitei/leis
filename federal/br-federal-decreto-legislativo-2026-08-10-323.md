@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "837ba67e9ad3c38ef27ebb424a9169d46e0baed9fc498e415cfc623c24391f06"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/41ecf91a-6d64-4ea3-a63b-27f1dd96522d/texto (capturada em 2026-11-04T20:08:24Z, SHA-256 da fonte `37cd3117d3bd808f7d65c3ae2855c30e44a5d595cf867119ab12e09ca1320a5e`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-10-323.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43664559. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/41ecf91a-6d64-4ea3-a63b-27f1dd96522d/texto (capturada em 2026-11-04T20:08:24Z, SHA-256 da fonte `37cd3117d3bd808f7d65c3ae2855c30e44a5d595cf867119ab12e09ca1320a5e`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-10-323.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43664559. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que outorga autorização à Associação Comunitária e Cultural de Caxambu do Sul - Acocas para executar serviço de radiodifusão comunitária no Município de Caxambu do Sul, Estado de Santa Catarina.
 

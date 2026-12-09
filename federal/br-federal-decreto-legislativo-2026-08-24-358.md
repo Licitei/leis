@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "7e2a6bcfa59ba2d14d05620312301c26d38fc7b4e43a44583a32d99fc759c960"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/1db9f56d-74ff-43c9-b7b4-45617788aca5/texto (capturada em 2026-11-04T20:06:55Z, SHA-256 da fonte `0f95b4e3dd044597604071fdfdb7c0212e24a4cc6d88986fe550ebb9c06248d5`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-24-358.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43700426. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/1db9f56d-74ff-43c9-b7b4-45617788aca5/texto (capturada em 2026-11-04T20:06:55Z, SHA-256 da fonte `0f95b4e3dd044597604071fdfdb7c0212e24a4cc6d88986fe550ebb9c06248d5`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-24-358.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43700426. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Cultural Nova Palma para executar serviço de radiodifusão comunitária no Município de Nova Palma, Estado do Rio Grande do Sul.
 

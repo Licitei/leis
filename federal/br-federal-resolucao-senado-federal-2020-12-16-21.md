@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "b6116b9806b7549b58917de7cb75d0854c00db82e964f4b1b17519ad89a77ed2"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/32981654/publicacao/32985264 (capturada em 2026-11-04T20:24:44Z, SHA-256 da fonte `f049d680642760242a09517d1fda0673a63cb6e38807af7b6ed99966c4f0c032`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2020-12-16-21.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/32981654. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/32981654/publicacao/32985264 (capturada em 2026-11-04T20:24:44Z, SHA-256 da fonte `f049d680642760242a09517d1fda0673a63cb6e38807af7b6ed99966c4f0c032`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2020-12-16-21.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/32981654. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza a República Federativa do Brasil a contratar operação de crédito externo, no valor total de até US$ 1.000.000.000,00 (um bilhão de dólares dos Estados Unidos da América), com o New Development Bank (NDB).
 

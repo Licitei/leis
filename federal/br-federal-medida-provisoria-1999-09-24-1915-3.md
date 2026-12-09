@@ -25,7 +25,7 @@ tabelas: 5
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "a178c4839da484124f17cfbd5e9b056f0378dd57e4b32e692e78b5d58200ff41"
-manifesto: "provas/mps-pre-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pre-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:1999-09-24;1915-3"
@@ -34,17 +34,17 @@ tipo_catalogo: "MPV-cs"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 1915, reedição 3 de 1999-09-24 — publicação original com anexos Câmara.** Fonte: https://normas.leg.br/api/public/binario/83a0c4e5-9bb7-4cc7-9c70-c5075224d7c7/texto (capturada em 2026-11-04T19:31:21Z, SHA-256 `c1c7dbabc95b46c22db618b911119b27912c1de661457274132137e5cf2a0953`). Snapshot: `provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1999-09-24-1915-3.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 1915, reedição 3 de 1999-09-24 — publicação original com anexos Câmara.** Fonte: https://normas.leg.br/api/public/binario/83a0c4e5-9bb7-4cc7-9c70-c5075224d7c7/texto (capturada em 2026-11-04T19:31:21Z, SHA-256 `c1c7dbabc95b46c22db618b911119b27912c1de661457274132137e5cf2a0953`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1999-09-24-1915-3.html.xz`. O acervo não certifica vigência.
 >
 > Série histórica pré-EC 32/2001 (issue #95). Tipo de catálogo: `MPV-cs`. Identidade `numero[-reedicao]` preservada; não fundir com a numeração contínua pós-11/09/2001 (#84).
 >
 > Anexos recuperados da Câmara (LexML→norma-pe), `.doc`→HTML→Markdown, no lugar do placeholder oficial do HTML normas.leg.br:
-> - `https://www2.camara.leg.br/legin/fed/medpro/1999/medidaprovisoria-1915-3-24-setembro-1999-344994-anexo1-pe.doc` (SHA-256 `a0e2b020a7d872e0c9fb2c4efc73cba9800efe2c5cb2576b7effa67cd7da5cb4`, snapshot `provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-1999-09-24-1915-3.0.medidaprovisoria-1915-3-24-setembro-1999-344994-anexo1-pe.doc.xz`)
-> - `https://www2.camara.leg.br/legin/fed/medpro/1999/medidaprovisoria-1915-3-24-setembro-1999-344994-anexo2-pe.doc` (SHA-256 `1ea464b363f9d6a3dade991651db14e54e97c65825770a0a6d3a5d3a70ac491d`, snapshot `provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-1999-09-24-1915-3.1.medidaprovisoria-1915-3-24-setembro-1999-344994-anexo2-pe.doc.xz`)
-> - `https://www2.camara.leg.br/legin/fed/medpro/1999/medidaprovisoria-1915-3-24-setembro-1999-344994-anexo3-pe.doc` (SHA-256 `a24f41f52884a66b59d76d539e9f4031719e9b554cd37c39f03c9e64e5930212`, snapshot `provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-1999-09-24-1915-3.2.medidaprovisoria-1915-3-24-setembro-1999-344994-anexo3-pe.doc.xz`)
-> - `https://www2.camara.leg.br/legin/fed/medpro/1999/medidaprovisoria-1915-3-24-setembro-1999-344994-anexo4-pe.doc` (SHA-256 `927d2b2cf6397d39e11422e7da76007aa810f2f2cfdd16aa42837cd1387c1c0f`, snapshot `provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-1999-09-24-1915-3.3.medidaprovisoria-1915-3-24-setembro-1999-344994-anexo4-pe.doc.xz`)
-> - `https://www2.camara.leg.br/legin/fed/medpro/1999/medidaprovisoria-1915-3-24-setembro-1999-344994-anexo5-pe.doc` (SHA-256 `78d95d99959715546169f7bc8bc6f1fa2363dc717afc3afbc25f02d8e950c338`, snapshot `provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-1999-09-24-1915-3.4.medidaprovisoria-1915-3-24-setembro-1999-344994-anexo5-pe.doc.xz`)
-> - `https://www2.camara.leg.br/legin/fed/medpro/1999/medidaprovisoria-1915-3-24-setembro-1999-344994-anexo6-pe.doc` (SHA-256 `810832a21e45b4448ea6a905c9e2226d7cd8dd2ab551c774f64f8e4db2127f01`, snapshot `provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-1999-09-24-1915-3.5.medidaprovisoria-1915-3-24-setembro-1999-344994-anexo6-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/1999/medidaprovisoria-1915-3-24-setembro-1999-344994-anexo1-pe.doc` (SHA-256 `a0e2b020a7d872e0c9fb2c4efc73cba9800efe2c5cb2576b7effa67cd7da5cb4`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-1999-09-24-1915-3.0.medidaprovisoria-1915-3-24-setembro-1999-344994-anexo1-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/1999/medidaprovisoria-1915-3-24-setembro-1999-344994-anexo2-pe.doc` (SHA-256 `1ea464b363f9d6a3dade991651db14e54e97c65825770a0a6d3a5d3a70ac491d`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-1999-09-24-1915-3.1.medidaprovisoria-1915-3-24-setembro-1999-344994-anexo2-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/1999/medidaprovisoria-1915-3-24-setembro-1999-344994-anexo3-pe.doc` (SHA-256 `a24f41f52884a66b59d76d539e9f4031719e9b554cd37c39f03c9e64e5930212`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-1999-09-24-1915-3.2.medidaprovisoria-1915-3-24-setembro-1999-344994-anexo3-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/1999/medidaprovisoria-1915-3-24-setembro-1999-344994-anexo4-pe.doc` (SHA-256 `927d2b2cf6397d39e11422e7da76007aa810f2f2cfdd16aa42837cd1387c1c0f`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-1999-09-24-1915-3.3.medidaprovisoria-1915-3-24-setembro-1999-344994-anexo4-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/1999/medidaprovisoria-1915-3-24-setembro-1999-344994-anexo5-pe.doc` (SHA-256 `78d95d99959715546169f7bc8bc6f1fa2363dc717afc3afbc25f02d8e950c338`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-1999-09-24-1915-3.4.medidaprovisoria-1915-3-24-setembro-1999-344994-anexo5-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/1999/medidaprovisoria-1915-3-24-setembro-1999-344994-anexo6-pe.doc` (SHA-256 `810832a21e45b4448ea6a905c9e2226d7cd8dd2ab551c774f64f8e4db2127f01`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-1999-09-24-1915-3.5.medidaprovisoria-1915-3-24-setembro-1999-344994-anexo6-pe.doc.xz`)
 >
 > Conversão/efeitos somente com evidência documentada; filtros #70 / rastreador #83.
 

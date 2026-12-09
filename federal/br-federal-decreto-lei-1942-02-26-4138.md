@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "98beee0bf3a586cdeb26c4e0ed971041831bffaecf4809e50a3c4bfa82571a7e"
-manifesto: "provas/decretos-leis-lacunas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "decreto-lei"
 urn: "urn:lex:br:federal:decreto.lei:1942-02-26;4138"
@@ -34,7 +34,7 @@ tipo_catalogo: "DEL"
 
 <!-- nota-edicao:inicio -->
 
-> **Decreto-Lei nº 4138 de 1942-02-26 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/421da64b-2890-4ccb-8d7b-4a36256beaec/texto (capturada em 2026-11-04T20:46:15Z, SHA-256 `7d1be0f7c67c7091d15145625492ec40fe7faa56e9fc9af4177f5f7703dae2b0`). Snapshot: `provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1942-02-26-4138.html.xz`. O acervo não certifica vigência.
+> **Decreto-Lei nº 4138 de 1942-02-26 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/421da64b-2890-4ccb-8d7b-4a36256beaec/texto (capturada em 2026-11-04T20:46:15Z, SHA-256 `7d1be0f7c67c7091d15145625492ec40fe7faa56e9fc9af4177f5f7703dae2b0`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1942-02-26-4138.html.xz`. O acervo não certifica vigência.
 >
 > Tipo de catálogo Senado: `DEL`. Subtipo `DEL-mpv` (se aplicável) é preservado; vínculos de conversão em MPV exigem evidência própria, sem fusão de documentos.
 >

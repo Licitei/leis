@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "bf6a67bc30197b32a3143e55515efb5fe2db8b3f661b1e548c143fbd2d47921d"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/c8ef6507-5b06-466c-a7d0-7eb185c09cd6/texto (capturada em 2026-11-04T20:07:30Z, SHA-256 da fonte `611e5117d4ab00ec55ad3d1d56e6d6aae2159499fefb6b50a5d93317f1d21fe8`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-10-329.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43665036. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/c8ef6507-5b06-466c-a7d0-7eb185c09cd6/texto (capturada em 2026-11-04T20:07:30Z, SHA-256 da fonte `611e5117d4ab00ec55ad3d1d56e6d6aae2159499fefb6b50a5d93317f1d21fe8`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-10-329.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43665036. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a concessão outorgada à Rádio Piratininga de Piraju Ltda. para explorar serviço de radiodifusão sonora em onda média, posteriormente adaptado para o serviço de radiodifusão sonora em frequência modulada, no Município de Piraju, Estado de São Paulo.
 

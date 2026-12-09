@@ -45,7 +45,7 @@ verificador em `scripts/formal` ou a documentação.
   - varredura completa e `avaliar` com portão ok;
   - `revalidar_smt2.py` com `cvc5`;
   - `lake build` em `scripts/formal/lean` e `python3 scripts/formal/verificar_ponte_lean.py`, como em `.github/workflows/formal-lean.yml`;
-  - scripts de `scripts/acervo/` (`conferir_caracteres.py --testar`, `conferir_transcricoes.py`, `python3 -m unittest discover -s scripts/acervo -p 'test_*.py'`, `cruzar_precedentes.py --conferir-doc`) e `scripts/formal/testes/` (`conferir_docs.py`, `exportar_erros.py --conferir`, `python3 -m unittest discover -s scripts/formal/testes -p 'test_*.py'`, `preencher_proveniencia.py --conferir`, `pl/conferir.py`, `mutacao/conferir.py`).
+  - scripts de `scripts/acervo/` (`conferir_caracteres.py --testar`, `conferir_provas.py --testar` e sem argumento, `conferir_transcricoes.py`, `python3 -m unittest discover -s scripts/acervo -p 'test_*.py'`, `cruzar_precedentes.py --conferir-doc`) e `scripts/formal/testes/` (`conferir_docs.py`, `exportar_erros.py --conferir`, `python3 -m unittest discover -s scripts/formal/testes -p 'test_*.py'`, `preencher_proveniencia.py --conferir`, `pl/conferir.py`, `mutacao/conferir.py`).
 - Rode `ohmyrust gate --cwd scripts/formal` (binário instalado via
   `cargo install ohmyrust`). Relate o resultado exatamente como ele sai; não
   declare aprovado o que saiu `degraded` ou `fail`.

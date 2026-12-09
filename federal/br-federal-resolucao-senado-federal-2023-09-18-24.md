@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "11724dea138dbe652802012a145ac389a18d4cb67ae2c381c86db505d3c390a0"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/37628746/publicacao/37633878 (capturada em 2026-11-04T20:19:04Z, SHA-256 da fonte `236f6b4437e416e6c93bd894339fb082295b26aefac4c641c8787cad3354c961`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2023-09-18-24.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/37628746. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/37628746/publicacao/37633878 (capturada em 2026-11-04T20:19:04Z, SHA-256 da fonte `236f6b4437e416e6c93bd894339fb082295b26aefac4c641c8787cad3354c961`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2023-09-18-24.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/37628746. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Institui a Frente Parlamentar Mista pelo Fortalecimento da Empresa Brasileira de Pesquisa Agropecuária (Embrapa).
 

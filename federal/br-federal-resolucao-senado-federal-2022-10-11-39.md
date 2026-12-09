@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "4eb6fcd36f2917cfa2ef2fdcf60d6cf11b35fdf31baba019d5a01b5f41574f28"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/36492255/publicacao/36492367 (capturada em 2026-11-04T20:20:54Z, SHA-256 da fonte `0419a68dd308334b8eda22246647717d18ca225db4c20ee743dba0a0b31c9707`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2022-10-11-39.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/36492255. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/36492255/publicacao/36492367 (capturada em 2026-11-04T20:20:54Z, SHA-256 da fonte `0419a68dd308334b8eda22246647717d18ca225db4c20ee743dba0a0b31c9707`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2022-10-11-39.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/36492255. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Município de Juazeiro do Norte (CE) a contratar operação de crédito externo, com garantia da República Federativa do Brasil, com a Corporação Andina de Fomento (CAF), no valor de até US$ 80.000.000,00 (oitenta milhões de dólares dos Estados Unidos da América).
 

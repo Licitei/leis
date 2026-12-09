@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "fd05f6fcaa57ec44d36d287fcd9b854c2c2ee5dae3615d70d43b7ce045831019"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/2883d9d9-62db-4a35-b74e-fc1301866f06/texto (capturada em 2026-11-04T20:09:29Z, SHA-256 da fonte `8151e310bd4913afe754b657c27fe6ef9ccd06b01428ba582f87637c8bd31dd6`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-16-272.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43564473. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/2883d9d9-62db-4a35-b74e-fc1301866f06/texto (capturada em 2026-11-04T20:09:29Z, SHA-256 da fonte `8151e310bd4913afe754b657c27fe6ef9ccd06b01428ba582f87637c8bd31dd6`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-16-272.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43564473. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que outorga permissão ao Instituto Federal de Educação, Ciência e Tecnologia do Norte de Minas Gerais - Campus Januária para explorar serviço de radiodifusão sonora em frequência modulada no Município de Januária, Estado de Minas Gerais.
 

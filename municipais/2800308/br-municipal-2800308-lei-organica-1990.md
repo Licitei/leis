@@ -1,6 +1,6 @@
 <!-- nota-edicao:inicio -->
 
-> **Lei Orgânica do Município de Aracaju/SE (IBGE 2800308), recuperada de fonte oficial da Câmara Municipal.** Fonte: https://www.aracaju.se.leg.br/institucional/legislacao/LeiOrgnicaAtualizadaataEmenda72.pdf. Captura em 2026-11-04T21:09:02Z. SHA-256 do PDF `68300ed6855ff9ff5ed1efe69b0abe7ce45c20fd45f5ff96a84e7afdf3501ef4`. Snapshot: `provas/nordeste-lei-14133/capitais/2800308/fontes/br-municipal-2800308-lei-organica-1990.pdf.xz`.
+> **Lei Orgânica do Município de Aracaju/SE (IBGE 2800308), recuperada de fonte oficial da Câmara Municipal.** Fonte: https://www.aracaju.se.leg.br/institucional/legislacao/LeiOrgnicaAtualizadaataEmenda72.pdf. Captura em 2026-11-04T21:09:02Z. SHA-256 do PDF `68300ed6855ff9ff5ed1efe69b0abe7ce45c20fd45f5ff96a84e7afdf3501ef4`. Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/nordeste-lei-14133/capitais/2800308/fontes/br-municipal-2800308-lei-organica-1990.pdf.xz`.
 >
 > Texto integral extraído do PDF (pdftotext -raw), 107 págs., edição atualizada até Emenda 72. Contém ADCT. **Não certifica vigência.** Colação visual página-a-página: **desconhecido**. SAPL aracaju.se.leg.br inacessível (DNS) neste ambiente.
 

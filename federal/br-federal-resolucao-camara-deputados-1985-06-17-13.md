@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "be05dd3106629227a0d39dd49db5f8bf2d1a49dc436075a63fe2e4cea0c03d64"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559477/publicacao/15723483 (capturada em 2026-11-04T20:28:04Z, SHA-256 da fonte `358aeef9bb5ca805cf9e65ab90f195b09c78ed861a1fbaf37c19c00423330e66`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1985-06-17-13.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559477. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559477/publicacao/15723483 (capturada em 2026-11-04T20:28:04Z, SHA-256 da fonte `358aeef9bb5ca805cf9e65ab90f195b09c78ed861a1fbaf37c19c00423330e66`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1985-06-17-13.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559477. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: AUTORIZA OS SENHORES DEPUTADOS MARCELO LINHARES, CARLOS VIRGILIO, FRANCISCO AMARAL, ARMANDO PINHEIRO, VIRGILDASIO DE SENNA E MARIO ASSAD A PARTICIPAREM DE MISSÃO CULTURAL NO EXTERIOR.
 

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "93fa46b4fb222e66606db6247078940c10289a9b2703843e6594a779f634ed95"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/ab11c123-12c4-4d15-9e52-25bf8b0a1558/texto (capturada em 2026-11-04T20:12:47Z, SHA-256 da fonte `2053adb04f88e958196dbf6125e69d86ede209ae95f12d6679170c3d1ef6320c`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-22-161.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43446010. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/ab11c123-12c4-4d15-9e52-25bf8b0a1558/texto (capturada em 2026-11-04T20:12:47Z, SHA-256 da fonte `2053adb04f88e958196dbf6125e69d86ede209ae95f12d6679170c3d1ef6320c`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-22-161.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43446010. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que outorga autorização à Associação Rádio Comunitária Kativa FM para executar serviço de radiodifusão comunitária no Município de Balsas, Estado do Maranhão.
 

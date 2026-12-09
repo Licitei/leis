@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "7ab3bddba0da61bb2efdb86c4dc10130f50dc35b9092c96953eaa6fb8ff2a39d"
-manifesto: "provas/decretos-leis-lacunas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "decreto-lei"
 urn: "urn:lex:br:federal:decreto.lei:1941-10-25;3757"
@@ -34,7 +34,7 @@ tipo_catalogo: "DEL"
 
 <!-- nota-edicao:inicio -->
 
-> **Decreto-Lei nº 3757 de 1941-10-25 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/bda8ebb1-50ec-4d5d-9f7e-bfce81b23354/texto (capturada em 2026-11-04T20:46:18Z, SHA-256 `c47d56c1bfac52212e3f2a6fb5a04d0617c7136498b18f9ded074f8104ff1ac0`). Snapshot: `provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1941-10-25-3757.html.xz`. O acervo não certifica vigência.
+> **Decreto-Lei nº 3757 de 1941-10-25 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/bda8ebb1-50ec-4d5d-9f7e-bfce81b23354/texto (capturada em 2026-11-04T20:46:18Z, SHA-256 `c47d56c1bfac52212e3f2a6fb5a04d0617c7136498b18f9ded074f8104ff1ac0`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1941-10-25-3757.html.xz`. O acervo não certifica vigência.
 >
 > Tipo de catálogo Senado: `DEL`. Subtipo `DEL-mpv` (se aplicável) é preservado; vínculos de conversão em MPV exigem evidência própria, sem fusão de documentos.
 >

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "079b7bb661c48ae40ee463347110e9199002c9726be6124eb3c82ca129e0c6bc"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560099/publicacao/15728738 (capturada em 2026-11-04T20:37:17Z, SHA-256 da fonte `7fcf9f6bea3cf2b3adb38e0c99c9442ab847976e707e87e99ea650d51c250474`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1981-12-03-50.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560099. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560099/publicacao/15728738 (capturada em 2026-11-04T20:37:17Z, SHA-256 da fonte `7fcf9f6bea3cf2b3adb38e0c99c9442ab847976e707e87e99ea650d51c250474`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1981-12-03-50.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560099. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: AUTORIZA O SENHOR DEPUTADO UBALDO BAREM A PARTICIPAR DE MISSÃO CULTURAL NO EXTERIOR.
 

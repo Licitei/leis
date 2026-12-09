@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "82241486fd040924479fc801385d422352fb03ed1c0e7755d6859356445176fe"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/965345ed-588a-40bb-a3fe-fb1f539da88a/texto (capturada em 2026-11-04T20:08:10Z, SHA-256 da fonte `278a447036a42c80422d862a1367a95010d763e5392b3ceb261e6852be5dda1c`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-10-317.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43664411. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/965345ed-588a-40bb-a3fe-fb1f539da88a/texto (capturada em 2026-11-04T20:08:10Z, SHA-256 da fonte `278a447036a42c80422d862a1367a95010d763e5392b3ceb261e6852be5dda1c`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-10-317.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43664411. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação de Comunicação Comunitária Vida Nova para executar serviço de radiodifusão comunitária no Município de Porto Ferreira, Estado de São Paulo.
 

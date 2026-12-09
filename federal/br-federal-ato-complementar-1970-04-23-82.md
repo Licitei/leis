@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 5
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "449f6eaf1984917b501b7159dd804ed43f1060d7e849e2dadea725557f31eed5"
-manifesto: "provas/especies-historicas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "ato-complementar-1965-1978"
 urn: "urn:lex:br:federal:ato.complementar:1970-04-23;82"
@@ -35,7 +35,7 @@ fonte_canal: "senado-sigen"
 
 <!-- nota-edicao:inicio -->
 
-> **Ato Complementar nº 82 de 23/04/1970 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/372552/publicacao/15642706 (capturada em 2026-11-04T19:33:59Z, SHA-256 `495c62e00e965232c33b9d237ee4f9cc4c1f02f1c82f0db1dc3168ad5a7d0eda`). Snapshot: `provas/especies-historicas/fontes/br-federal-ato-complementar-1970-04-23-82.html.xz`. O acervo não certifica vigência.
+> **Ato Complementar nº 82 de 23/04/1970 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/372552/publicacao/15642706 (capturada em 2026-11-04T19:33:59Z, SHA-256 `495c62e00e965232c33b9d237ee4f9cc4c1f02f1c82f0db1dc3168ad5a7d0eda`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/fontes/br-federal-ato-complementar-1970-04-23-82.html.xz`. O acervo não certifica vigência.
 >
 > Espécie: `ato-complementar` / série `ato-complementar-1965-1978`. Não misturar com lei complementar nem com emendas à CF/1988. Denominação e texto seguem a fonte, sem normalização editorial de natureza jurídica. Canal de captura: `senado-sigen` (normas.leg.br não indexa a maioria destas espécies históricas).
 >

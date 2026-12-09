@@ -1,6 +1,6 @@
 <!-- nota-edicao:inicio -->
 
-> **Anexo recuperado — Presidência da República — Planalto.** Fonte do anexo: https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/decreto/d10922.htm (capturada em 2026-11-03T17:50:53Z, SHA-256 da fonte `b3708bdd59ca70e6963d9ac94873d492ffe966799eb3854510029d9b68bcd4e3`, SHA-256 do conteúdo sem script de proteção `ebcc594efce59aafa15b8ae28b72e79abaef851086bd9dc39a274f6f68b227b5`). Snapshot: `provas/decretos-atualizacao-14133/fontes/planalto-d10922.htm.xz`. Prova de cobertura de todas as linhas: `provas/decretos-atualizacao-14133/cobertura-anexos.json`.
+> **Anexo recuperado — Presidência da República — Planalto.** Fonte do anexo: https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/decreto/d10922.htm (capturada em 2026-11-03T17:50:53Z, SHA-256 da fonte `b3708bdd59ca70e6963d9ac94873d492ffe966799eb3854510029d9b68bcd4e3`, SHA-256 do conteúdo sem script de proteção `ebcc594efce59aafa15b8ae28b72e79abaef851086bd9dc39a274f6f68b227b5`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-atualizacao-14133/fontes/planalto-d10922.htm.xz`. Prova de cobertura de todas as linhas: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-atualizacao-14133/cobertura-anexos.json`.
 >
 > Este texto não substitui o publicado no DOU de 31.12.2021.
 >

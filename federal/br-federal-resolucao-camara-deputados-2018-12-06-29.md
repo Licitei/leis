@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "88361e1942dfb4d3af729d3b59706405461bd3f26998b200459928955862e8b9"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://www2.camara.leg.br/legin/fed/rescad/2018/resolucaodacamaradosdeputados-29-6-dezembro-2018-787423-publicacaooriginal-156898-pl.html (capturada em 2026-11-04T20:37:38Z, SHA-256 da fonte `24ff2bb12407ecd8bb2bd80dabdb96e8834019273b8d55c32420aa8570bf60a6`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-2018-12-06-29.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/None. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://www2.camara.leg.br/legin/fed/rescad/2018/resolucaodacamaradosdeputados-29-6-dezembro-2018-787423-publicacaooriginal-156898-pl.html (capturada em 2026-11-04T20:37:38Z, SHA-256 da fonte `24ff2bb12407ecd8bb2bd80dabdb96e8834019273b8d55c32420aa8570bf60a6`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-2018-12-06-29.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/None. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Dispõe sobre a adoção de numeração comum com o Senado Federal das proposições que especifica e dá outras providências. Faço saber que a CÂMARA DOS DEPUTADOS aprovou e eu promulgo a seguinte Resolução: Art. 1º O art. 138 do Regimento Interno da Câ
 

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "14a31bdb36a931b2559222d12f9411e2d9cc2ddf43b54a9c065b0193dc5207ee"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/562393/publicacao/15639798 (capturada em 2026-11-05T11:23:59Z, SHA-256 da fonte `daf4a4370388deea1d1b8df43e400f0a9c80802a5acad933bf5d7184c3ff4525`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2016-09-14-36.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/562393. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/562393/publicacao/15639798 (capturada em 2026-11-05T11:23:59Z, SHA-256 da fonte `daf4a4370388deea1d1b8df43e400f0a9c80802a5acad933bf5d7184c3ff4525`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2016-09-14-36.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/562393. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: PRORROGA O PRAZO ESTABELECIDO NO ART. 4º DA RESOLUÇÃO DO SENADO FEDERAL Nº 37, DE 19 DE NOVEMBRO DE 2014.
 

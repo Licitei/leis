@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 5
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "b3495c2a4ccdbd0e98b1a3ccc0ea73d94c94808bb68c68cff92eb2e1aac16191"
-manifesto: "provas/especies-historicas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "ato-institucional-1964-1969"
 urn: "urn:lex:br:federal:ato.institucional:1965-10-27;2"
@@ -35,7 +35,7 @@ fonte_canal: "senado-sigen"
 
 <!-- nota-edicao:inicio -->
 
-> **Ato Institucional nº 2 de 27/10/1965 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/584054/publicacao/15793301 (capturada em 2026-11-04T19:32:47Z, SHA-256 `1ed62bb193821fd8c55ed6b62ba296dcf18b664927804a301fc021a77dd8b116`). Snapshot: `provas/especies-historicas/fontes/br-federal-ato-institucional-1965-10-27-2.html.xz`. O acervo não certifica vigência.
+> **Ato Institucional nº 2 de 27/10/1965 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/584054/publicacao/15793301 (capturada em 2026-11-04T19:32:47Z, SHA-256 `1ed62bb193821fd8c55ed6b62ba296dcf18b664927804a301fc021a77dd8b116`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/fontes/br-federal-ato-institucional-1965-10-27-2.html.xz`. O acervo não certifica vigência.
 >
 > Espécie: `ato-institucional` / série `ato-institucional-1964-1969`. Não misturar com lei complementar nem com emendas à CF/1988. Denominação e texto seguem a fonte, sem normalização editorial de natureza jurídica. Canal de captura: `senado-sigen` (normas.leg.br não indexa a maioria destas espécies históricas).
 >

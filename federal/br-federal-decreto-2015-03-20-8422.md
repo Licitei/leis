@@ -24,7 +24,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "3e7381854d6d9d2a5c6a59d077039c4edb3e70717e95f812266c36bc34ebc4c8"
-manifesto: "provas/federal-decretos-8001-9000/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/manifesto.json"
 contrato_versao: 1
 ---
 
@@ -32,13 +32,13 @@ contrato_versao: 1
 
 <!-- nota-edicao:inicio -->
 
-> **Edição histórica — Câmara dos Deputados — LegIn.** Fonte: https://www2.camara.gov.br/legin/fed/decret/2015/decreto-8422-20-marco-2015-780323-publicacaooriginal-146425-pe.html (capturada em 2026-11-04T20:21:48Z, SHA-256 da fonte `f66963c531de76605f36838fd4d60590e92db0e0b005c11403e5a6d87ace6975`, SHA-256 do conteúdo sem script de proteção `f66963c531de76605f36838fd4d60590e92db0e0b005c11403e5a6d87ace6975`). Snapshot: `provas/federal-decretos-8001-9000/fontes/camara-D8422.htm.xz`. O acervo não certifica vigência.
+> **Edição histórica — Câmara dos Deputados — LegIn.** Fonte: https://www2.camara.gov.br/legin/fed/decret/2015/decreto-8422-20-marco-2015-780323-publicacaooriginal-146425-pe.html (capturada em 2026-11-04T20:21:48Z, SHA-256 da fonte `f66963c531de76605f36838fd4d60590e92db0e0b005c11403e5a6d87ace6975`, SHA-256 do conteúdo sem script de proteção `f66963c531de76605f36838fd4d60590e92db0e0b005c11403e5a6d87ace6975`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/fontes/camara-D8422.htm.xz`. O acervo não certifica vigência.
 >
 > Página oficial da Câmara (publicação original). Notas, remissões, tabelas e trechos riscados da região normativa foram preservados literalmente.
 >
 > Texto entre `~~` é redação superada, vetada ou revogada que a fonte oficial mantém riscada; não é dispositivo em vigor. A presença deste arquivo no acervo não indica vigência.
 >
-> Prova de cobertura fonte→Markdown e reconversão: `provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2015-03-20-8422.json`.
+> Prova de cobertura fonte→Markdown e reconversão: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2015-03-20-8422.json`.
 
 <!-- nota-edicao:fim -->
 

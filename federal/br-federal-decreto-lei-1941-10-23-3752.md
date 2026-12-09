@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "608fa3a47bf64172857148fddcf80ad59f7f6de6d009f6d908cc93e032534316"
-manifesto: "provas/decretos-leis-lacunas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "decreto-lei"
 urn: "urn:lex:br:federal:decreto.lei:1941-10-23;3752"
@@ -34,7 +34,7 @@ tipo_catalogo: "DEL"
 
 <!-- nota-edicao:inicio -->
 
-> **Decreto-Lei nº 3752 de 1941-10-23 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/ab3c761a-8110-4705-924a-f14181d04132/texto (capturada em 2026-11-04T20:46:19Z, SHA-256 `5e15d2beaab28eeab33064863dad6fdb6d243cdc717416c1e7c4cc71f1e6fb3a`). Snapshot: `provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1941-10-23-3752.html.xz`. O acervo não certifica vigência.
+> **Decreto-Lei nº 3752 de 1941-10-23 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/ab3c761a-8110-4705-924a-f14181d04132/texto (capturada em 2026-11-04T20:46:19Z, SHA-256 `5e15d2beaab28eeab33064863dad6fdb6d243cdc717416c1e7c4cc71f1e6fb3a`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1941-10-23-3752.html.xz`. O acervo não certifica vigência.
 >
 > Tipo de catálogo Senado: `DEL`. Subtipo `DEL-mpv` (se aplicável) é preservado; vínculos de conversão em MPV exigem evidência própria, sem fusão de documentos.
 >

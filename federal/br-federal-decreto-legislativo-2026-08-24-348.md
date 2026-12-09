@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "797d4b6fd3273a670a66c4ba6f079da3ee50978320798b83fa554f3e9a990259"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/e7fcf01a-6119-4527-bd60-c3f64ca68f0a/texto (capturada em 2026-11-04T19:51:34Z, SHA-256 da fonte `55a576b22c764350364c3e3541f9f3c73fd529c6df64c59962556a1ab808d40c`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-24-348.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43699801. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/e7fcf01a-6119-4527-bd60-c3f64ca68f0a/texto (capturada em 2026-11-04T19:51:34Z, SHA-256 da fonte `55a576b22c764350364c3e3541f9f3c73fd529c6df64c59962556a1ab808d40c`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-24-348.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43699801. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que outorga permissão à Universidade Federal do Recôncavo da Bahia - UFRB para explorar serviço de radiodifusão sonora em frequência modulada no Município de Muritiba, Estado da Bahia.
 

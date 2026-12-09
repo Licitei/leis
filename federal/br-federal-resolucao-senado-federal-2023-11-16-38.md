@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "ac9c1813ff1f98decfe508bcaf5c3f3bce5459a8d414e82c83b58713b29a4407"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/37833950/publicacao/37835199 (capturada em 2026-11-04T20:18:24Z, SHA-256 da fonte `465c471f34ece5bd930703d5751684fdb03748d1920ea83e8aa4289377e05dc0`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2023-11-16-38.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/37833950. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/37833950/publicacao/37835199 (capturada em 2026-11-04T20:18:24Z, SHA-256 da fonte `465c471f34ece5bd930703d5751684fdb03748d1920ea83e8aa4289377e05dc0`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2023-11-16-38.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/37833950. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Estado do Amapá a contratar operação de crédito externo com o Banco Interamericano de Desenvolvimento (BID), com garantia da República Federativa do Brasil, no valor de até US$ 30.000.000,00 (trinta milhões de dólares dos Estados Unidos da América).
 

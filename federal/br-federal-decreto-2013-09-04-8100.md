@@ -24,7 +24,7 @@ tabelas: 8
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "389b2b063c2a80700565f1ccf46f9f92e7c40b7f7a5090cd1a821d28de11c693"
-manifesto: "provas/federal-decretos-8001-9000/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/manifesto.json"
 contrato_versao: 1
 ---
 
@@ -38,7 +38,7 @@ Subchefia para Assuntos Jurídicos
 
 <!-- nota-edicao:inicio -->
 
-> **Edição histórica — Presidência da República — Planalto.** Fonte: https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/decreto/D8100.htm (capturada em 2026-11-04T19:28:37Z, SHA-256 da fonte `a57755c72fafd88b84b46647c00106bb3cdea1d2c8b2e76e4b83750afe720ddb`, SHA-256 do conteúdo sem script de proteção `3b4a72fa2ed84f57898b4c71d016c21965baf786dae4c73c22f59731a52a6cc2`). Snapshot: `provas/federal-decretos-8001-9000/fontes/D8100.htm.xz`. O acervo não certifica vigência.
+> **Edição histórica — Presidência da República — Planalto.** Fonte: https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/decreto/D8100.htm (capturada em 2026-11-04T19:28:37Z, SHA-256 da fonte `a57755c72fafd88b84b46647c00106bb3cdea1d2c8b2e76e4b83750afe720ddb`, SHA-256 do conteúdo sem script de proteção `3b4a72fa2ed84f57898b4c71d016c21965baf786dae4c73c22f59731a52a6cc2`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/fontes/D8100.htm.xz`. O acervo não certifica vigência.
 >
 > Página oficial do Planalto. Notas, remissões, tabelas e trechos riscados da página foram preservados literalmente. Não é republicação isolada do DOU.
 >
@@ -46,7 +46,7 @@ Subchefia para Assuntos Jurídicos
 >
 > Este texto não substitui o publicado no DOU de 5.9.2013
 >
-> Prova de cobertura fonte→Markdown e reconversão: `provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2013-09-04-8100.json`.
+> Prova de cobertura fonte→Markdown e reconversão: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2013-09-04-8100.json`.
 >
 > 8 tabela(s) da fonte foram convertidas para Markdown/`<table>` no corpo.
 

@@ -25,7 +25,7 @@ tabelas: 2
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "81d6bc85fef0eb5e227941155fb54590763fbbf041926d7d62f01510fb6103dd"
-manifesto: "provas/mps-pos-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pos-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:2004-05-31;189"
@@ -33,15 +33,15 @@ urn: "urn:lex:br:federal:medida.provisoria:2004-05-31;189"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 189 de 2004-05-31 — publicação original (normas.leg.br/Senado)** com anexos Câmara.** Fonte corpo: https://normas.leg.br/api/public/binario/63ad805c-ff6b-4cbb-833a-8154ca9ce44f/texto (capturada em 2026-11-04T19:17:29Z, SHA-256 `28bec4b92dfecbb2f007a140d1089dd9ca410ebee258f384c30f688999834937`). Snapshot: `provas/mps-pos-ec32/fontes/br-federal-medida-provisoria-2004-05-31-189.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 189 de 2004-05-31 — publicação original (normas.leg.br/Senado)** com anexos Câmara.** Fonte corpo: https://normas.leg.br/api/public/binario/63ad805c-ff6b-4cbb-833a-8154ca9ce44f/texto (capturada em 2026-11-04T19:17:29Z, SHA-256 `28bec4b92dfecbb2f007a140d1089dd9ca410ebee258f384c30f688999834937`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/fontes/br-federal-medida-provisoria-2004-05-31-189.html.xz`. O acervo não certifica vigência.
 >
 > Série pós-EC 32/2001 (numeração contínua sem reedição). Não fundir com MPs/reedições anteriores a 11/09/2001 (issue #95).
 >
 > Vínculos declarados na fonte (sem inferência de vigência): Medida Provisória nº 189/2004 : Lei nº 10.939 de 26/08/2004 (https://www.congressonacional.leg.br/materias/pesquisa/-/materia/68151)
 >
 > Anexos recuperados da Câmara dos Deputados (ficha LexML→norma-pe), convertidos de `.doc` via LibreOffice→HTML→Markdown, substituindo o placeholder oficial de anexo/tabela do HTML normas.leg.br:
-> - `https://www2.camara.leg.br/legin/fed/medpro/2004/medidaprovisoria-189-31-maio-2004-532507-anexoi-pe.doc` (SHA-256 `52db09182099cbc493a55ae82c8a59aa5e09c524cc6446c2effd3ed72f7a0150`, snapshot `provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2004-05-31-189.0.medidaprovisoria-189-31-maio-2004-532507-anexoi-pe.doc.xz`)
-> - `https://www2.camara.leg.br/legin/fed/medpro/2004/medidaprovisoria-189-31-maio-2004-532507-anexoii-pe.doc` (SHA-256 `a3ab2a9825d3e3f80a78c437da5ff7c1176c440f1e70d1743af2bcfe922c7381`, snapshot `provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2004-05-31-189.1.medidaprovisoria-189-31-maio-2004-532507-anexoii-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/2004/medidaprovisoria-189-31-maio-2004-532507-anexoi-pe.doc` (SHA-256 `52db09182099cbc493a55ae82c8a59aa5e09c524cc6446c2effd3ed72f7a0150`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2004-05-31-189.0.medidaprovisoria-189-31-maio-2004-532507-anexoi-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/2004/medidaprovisoria-189-31-maio-2004-532507-anexoii-pe.doc` (SHA-256 `a3ab2a9825d3e3f80a78c437da5ff7c1176c440f1e70d1743af2bcfe922c7381`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2004-05-31-189.1.medidaprovisoria-189-31-maio-2004-532507-anexoii-pe.doc.xz`)
 >
 > Situação parlamentar, conversão em lei, rejeição ou perda de eficácia exigem evidência própria; ausência de arquivo ou tipo de catálogo não as substitui.
 

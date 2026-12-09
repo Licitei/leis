@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "73eb14fbc6de29601923e4d55cbd1b19cdf4011b40c833cd6c70fc2b8d4cf535"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559288/publicacao/15729564 (capturada em 2026-11-04T19:58:35Z, SHA-256 da fonte `fe2a3d0fd3772ef962925efb652fba7b9d895d2053914bf8f41eccc6f757dc76`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1986-04-16-4.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559288. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559288/publicacao/15729564 (capturada em 2026-11-04T19:58:35Z, SHA-256 da fonte `fe2a3d0fd3772ef962925efb652fba7b9d895d2053914bf8f41eccc6f757dc76`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1986-04-16-4.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559288. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: SUSTA INQUERITOS, EM CURSO NO SUPREMO TRIBUNAL FEDERAL, CONTRA O DEPUTADO JORGE SAID CURY.
 

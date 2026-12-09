@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "35c59f17e43280196e41b230474674c3aefa69e18dd0b980d8e69fbeae151e09"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/34203053/publicacao/34203182 (capturada em 2026-11-04T20:23:48Z, SHA-256 da fonte `7ea0f1615155a4f61dfa927477a8d62a6168cef770d65b58ebf3a679758646f7`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2021-06-16-18.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/34203053. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/34203053/publicacao/34203182 (capturada em 2026-11-04T20:23:48Z, SHA-256 da fonte `7ea0f1615155a4f61dfa927477a8d62a6168cef770d65b58ebf3a679758646f7`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2021-06-16-18.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/34203053. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Estado da Paraíba a contratar operação de crédito externo, com garantia da República Federativa do Brasil, com o Banco Interamericano de Desenvolvimento (BID), no valor de US$ 38.412.000,00 (trinta e oito milhões, quatrocentos e doze mil dólares dos Estados Unidos da América).
 

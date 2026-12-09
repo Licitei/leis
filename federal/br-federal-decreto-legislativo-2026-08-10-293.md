@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "cd74ee36fa08ae51a0ca20fadbe5fc2fe70fc77943b31684ab7fdb3766fc8529"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/b209a727-9d1a-44eb-ad33-94a4d0c21e57/texto (capturada em 2026-11-04T20:07:59Z, SHA-256 da fonte `8fd3e8b235ee30a15746a43083f96bcb006a17a65c05aa3b3bfd800f5641f621`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-10-293.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43663429. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/b209a727-9d1a-44eb-ad33-94a4d0c21e57/texto (capturada em 2026-11-04T20:07:59Z, SHA-256 da fonte `8fd3e8b235ee30a15746a43083f96bcb006a17a65c05aa3b3bfd800f5641f621`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-10-293.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43663429. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Assistencial Rio de Contas para executar serviço de radiodifusão comunitária no Município de Jequié, Estado da Bahia.
 

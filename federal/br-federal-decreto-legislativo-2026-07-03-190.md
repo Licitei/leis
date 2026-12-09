@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "5202efd49a011ef30e7d8efaf8b5d20f7af3988bc2009fd37ecd883da6de67ca"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/cc9c8bef-a921-4ce2-8661-2ac0ff439033/texto (capturada em 2026-11-04T20:11:36Z, SHA-256 da fonte `cfc1df826e51736d0291fe7b311f994ada529de7b5be1219fc2cb99bfb830f16`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-03-190.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43486147. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/cc9c8bef-a921-4ce2-8661-2ac0ff439033/texto (capturada em 2026-11-04T20:11:36Z, SHA-256 da fonte `cfc1df826e51736d0291fe7b311f994ada529de7b5be1219fc2cb99bfb830f16`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-03-190.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43486147. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Beneficente Cultural de Comunicação Comunitária de Marapoama para executar serviço de radiodifusão comunitária no Município de Marapoama, Estado de São Paulo.
 

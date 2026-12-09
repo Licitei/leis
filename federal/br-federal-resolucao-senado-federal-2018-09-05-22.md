@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "f794431abaf90398e27c8935988cb9c3ca0c54ea0db1561b14c02dcd28c71011"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/27471718/publicacao/27472497 (capturada em 2026-11-05T11:21:47Z, SHA-256 da fonte `a5bdc1a4270cc12d4312efbfc01e34f9910647e2d54e49c43e0b8518257ea09f`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2018-09-05-22.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/27471718. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/27471718/publicacao/27472497 (capturada em 2026-11-05T11:21:47Z, SHA-256 da fonte `a5bdc1a4270cc12d4312efbfc01e34f9910647e2d54e49c43e0b8518257ea09f`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2018-09-05-22.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/27471718. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza a concessão de garantia da República Federativa do Brasil à operação de crédito externo a ser contratada pela Celesc Distribuição S.A. com o Banco Interamericano de Desenvolvimento (BID), no valor de até US$ 276.051.000,00 (duzentos e setenta e seis milhões e cinquenta e um mil dólares dos Estados Unidos da América).
 

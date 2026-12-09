@@ -25,7 +25,7 @@ tabelas: 2
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "b756ea190e1dd710c4955075d134816e6fa49064c79ae2b24377848c3b6f1ed7"
-manifesto: "provas/mps-pos-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pos-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:2004-06-28;194"
@@ -33,15 +33,15 @@ urn: "urn:lex:br:federal:medida.provisoria:2004-06-28;194"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 194 de 2004-06-28 — publicação original (normas.leg.br/Senado)** com anexos Câmara.** Fonte corpo: https://normas.leg.br/api/public/binario/c69425a8-ddfb-41d2-ae15-8be39bf53bd8/texto (capturada em 2026-11-04T19:17:31Z, SHA-256 `4c80bdbe95f4715dc47ca190089d43c3297e44f76c1ad135574d07a594c04e8e`). Snapshot: `provas/mps-pos-ec32/fontes/br-federal-medida-provisoria-2004-06-28-194.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 194 de 2004-06-28 — publicação original (normas.leg.br/Senado)** com anexos Câmara.** Fonte corpo: https://normas.leg.br/api/public/binario/c69425a8-ddfb-41d2-ae15-8be39bf53bd8/texto (capturada em 2026-11-04T19:17:31Z, SHA-256 `4c80bdbe95f4715dc47ca190089d43c3297e44f76c1ad135574d07a594c04e8e`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/fontes/br-federal-medida-provisoria-2004-06-28-194.html.xz`. O acervo não certifica vigência.
 >
 > Série pós-EC 32/2001 (numeração contínua sem reedição). Não fundir com MPs/reedições anteriores a 11/09/2001 (issue #95).
 >
 > Vínculos declarados na fonte (sem inferência de vigência): Medida Provisória nº 194/2004 : Lei nº 10.967 de 09/11/2004 (https://www.congressonacional.leg.br/materias/pesquisa/-/materia/68771)
 >
 > Anexos recuperados da Câmara dos Deputados (ficha LexML→norma-pe), convertidos de `.doc` via LibreOffice→HTML→Markdown, substituindo o placeholder oficial de anexo/tabela do HTML normas.leg.br:
-> - `https://www2.camara.leg.br/legin/fed/medpro/2004/medidaprovisoria-194-28-junho-2004-532812-anexoi-pe.doc` (SHA-256 `f86b28c85022a62dcea94be54890cb7b9ec54516a1b040fed50a0a8bfbd7c5dc`, snapshot `provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2004-06-28-194.0.medidaprovisoria-194-28-junho-2004-532812-anexoi-pe.doc.xz`)
-> - `https://www2.camara.leg.br/legin/fed/medpro/2004/medidaprovisoria-194-28-junho-2004-532812-anexoii-pe.doc` (SHA-256 `ce8694308fa86f7e6b8c717ba1ef1950a64bbd5615bdb93940d9bb07e36a07db`, snapshot `provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2004-06-28-194.1.medidaprovisoria-194-28-junho-2004-532812-anexoii-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/2004/medidaprovisoria-194-28-junho-2004-532812-anexoi-pe.doc` (SHA-256 `f86b28c85022a62dcea94be54890cb7b9ec54516a1b040fed50a0a8bfbd7c5dc`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2004-06-28-194.0.medidaprovisoria-194-28-junho-2004-532812-anexoi-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/2004/medidaprovisoria-194-28-junho-2004-532812-anexoii-pe.doc` (SHA-256 `ce8694308fa86f7e6b8c717ba1ef1950a64bbd5615bdb93940d9bb07e36a07db`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2004-06-28-194.1.medidaprovisoria-194-28-junho-2004-532812-anexoii-pe.doc.xz`)
 >
 > Situação parlamentar, conversão em lei, rejeição ou perda de eficácia exigem evidência própria; ausência de arquivo ou tipo de catálogo não as substitui.
 

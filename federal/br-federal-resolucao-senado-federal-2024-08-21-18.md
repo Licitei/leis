@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "6365cbf65ae1def36e3b56a68dd8cce50302393a07582ff1e8b5189e2fc3de15"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/39484492/publicacao/39485392 (capturada em 2026-11-04T20:16:19Z, SHA-256 da fonte `10424cd6d329e1c18fb41f125d4a03cf0148121b3b2ce86f24677221e61c6d9b`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2024-08-21-18.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/39484492. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/39484492/publicacao/39485392 (capturada em 2026-11-04T20:16:19Z, SHA-256 da fonte `10424cd6d329e1c18fb41f125d4a03cf0148121b3b2ce86f24677221e61c6d9b`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2024-08-21-18.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/39484492. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza a contratação de operação de crédito externo entre o Município de Ribeirão Preto (SP) e a Corporação Andina de Fomento (CAF), com garantia da República Federativa do Brasil, no valor de até US$ 69.704.279,00 (sessenta e nove milhões, setecentos e quatro mil, duzentos e setenta e nove dólares dos Estados Unidos da América).
 

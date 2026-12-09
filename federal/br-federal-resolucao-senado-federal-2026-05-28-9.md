@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "2694a582482ce2d81184773119c08c7eb0fd2829597bb20c485f12db013ab5d1"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/43330892/publicacao/43334545 (capturada em 2026-11-04T19:53:46Z, SHA-256 da fonte `d7d4d44d24be2d3ec77e636208b1f8ce5a8e69c53a48c5a440bbf34fda3e8b2e`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2026-05-28-9.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43330892. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/43330892/publicacao/43334545 (capturada em 2026-11-04T19:53:46Z, SHA-256 da fonte `d7d4d44d24be2d3ec77e636208b1f8ce5a8e69c53a48c5a440bbf34fda3e8b2e`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2026-05-28-9.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43330892. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Estado do Piauí a contratar operação de crédito externo com a Agência Francesa de Desenvolvimento (AFD), com garantia da União, no valor € 39.000.000,00 (trinta e nove milhões de euros).
 

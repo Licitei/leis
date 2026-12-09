@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "d487f684b7a274a7e07bbc93e47839fce13e14cc953d57bc0e58094c17a64a3a"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/15e6fb40-5329-4020-bf50-c170f1844c36/texto (capturada em 2026-11-04T19:49:53Z, SHA-256 da fonte `deb431d7daeebfe11dd27e3ee9bc583f96f8a673f7c892c8f161ebd80748c704`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-09-16-419.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43924916. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/15e6fb40-5329-4020-bf50-c170f1844c36/texto (capturada em 2026-11-04T19:49:53Z, SHA-256 da fonte `deb431d7daeebfe11dd27e3ee9bc583f96f8a673f7c892c8f161ebd80748c704`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-09-16-419.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43924916. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a permissão outorgada à Rádio Clube de Mallet Ltda. para explorar serviço de radiodifusão sonora em onda média, posteriormente adaptado para o serviço de radiodifusão sonora em frequência modulada, no Município de Mallet, Estado do Paraná.
 

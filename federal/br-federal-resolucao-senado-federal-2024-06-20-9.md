@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "7d470494cc6602055eb7879beb15463c794e10552ad09c52c132a7922a7313b0"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/38640909/publicacao/38641577 (capturada em 2026-11-04T20:16:51Z, SHA-256 da fonte `5ce6338cd7def3833694875a99c1fd0eb39e5451c5c3ef1c5bab8df3214d39b9`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2024-06-20-9.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/38640909. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/38640909/publicacao/38641577 (capturada em 2026-11-04T20:16:51Z, SHA-256 da fonte `5ce6338cd7def3833694875a99c1fd0eb39e5451c5c3ef1c5bab8df3214d39b9`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2024-06-20-9.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/38640909. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Município de Santos, Estado de São Paulo, a contratar operação de crédito externo com a Corporação Andina de Fomento (CAF), com garantia da República Federativa do Brasil, no valor de US$ 105.041.704,00 (cento e cinco milhões, quarenta e um mil, setecentos e quatro dólares dos Estados Unidos da América), de principal.
 

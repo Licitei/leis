@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "2b3f6c6f6d4785360d487ffdbe458ca69d1d28fe96ce8da35000f66b100fb511"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/0baba8d6-544c-42cc-9ad0-96283d338d6c/texto (capturada em 2026-11-04T20:11:00Z, SHA-256 da fonte `18d0c4acf9ec9d9380b6242457541fed1c696d5c5fe56d23808c82abbc88fc04`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-03-202.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43485654. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/0baba8d6-544c-42cc-9ad0-96283d338d6c/texto (capturada em 2026-11-04T20:11:00Z, SHA-256 da fonte `18d0c4acf9ec9d9380b6242457541fed1c696d5c5fe56d23808c82abbc88fc04`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-03-202.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43485654. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a permissão outorgada à Fundação Antonio Barbara para explorar serviço de radiodifusão sonora em frequência modulada no Município de Cianorte, Estado do Paraná.
 

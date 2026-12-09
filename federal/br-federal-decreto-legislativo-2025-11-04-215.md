@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "42bef0018eadf0ca0971c82ed81bdeed5f8ca923567042e5a5e155934ba59263"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/0dcdcafb-d33e-4c02-8254-8c78db359d5f/texto (capturada em 2026-11-05T13:03:35Z, SHA-256 da fonte `21cc13b783684e81d1d207f9243a6491412e425045f2b6df8fe8b9683922f6cc`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-11-04-215.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41661163. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/0dcdcafb-d33e-4c02-8254-8c78db359d5f/texto (capturada em 2026-11-05T13:03:35Z, SHA-256 da fonte `21cc13b783684e81d1d207f9243a6491412e425045f2b6df8fe8b9683922f6cc`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-11-04-215.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41661163. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Fundação José Leite de Oliveira para executar serviço de radiodifusão comunitária no Município de São José de Piranhas, Estado da Paraíba.
 

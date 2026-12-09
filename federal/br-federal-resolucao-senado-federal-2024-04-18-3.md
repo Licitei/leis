@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "ec9f74c08687421ddcfb5d2f67a1623a30848a6a8472451291e4116284cf3b10"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/38341068/publicacao/38341551 (capturada em 2026-11-04T20:17:15Z, SHA-256 da fonte `bdc64660eb6c6101cf2825f86fde1efe282ccc6143b7d5cc1536f1a0498bbc1e`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2024-04-18-3.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/38341068. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/38341068/publicacao/38341551 (capturada em 2026-11-04T20:17:15Z, SHA-256 da fonte `bdc64660eb6c6101cf2825f86fde1efe282ccc6143b7d5cc1536f1a0498bbc1e`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2024-04-18-3.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/38341068. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Institui o Grupo Parlamentar Brasil-Japão
 

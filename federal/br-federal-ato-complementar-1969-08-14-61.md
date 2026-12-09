@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 5
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "1de628366fbde85d2f43b6fe83c233cb77f49602cc31bc5972535d94397e90ae"
-manifesto: "provas/especies-historicas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "ato-complementar-1965-1978"
 urn: "urn:lex:br:federal:ato.complementar:1969-08-14;61"
@@ -35,7 +35,7 @@ fonte_canal: "senado-sigen"
 
 <!-- nota-edicao:inicio -->
 
-> **Ato Complementar nº 61 de 14/08/1969 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/372531/publicacao/15641471 (capturada em 2026-11-04T19:34:52Z, SHA-256 `872e5abdd987b403bc24f875cffb61e69589326b93072d3c787d2e8066051e9e`). Snapshot: `provas/especies-historicas/fontes/br-federal-ato-complementar-1969-08-14-61.html.xz`. O acervo não certifica vigência.
+> **Ato Complementar nº 61 de 14/08/1969 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/372531/publicacao/15641471 (capturada em 2026-11-04T19:34:52Z, SHA-256 `872e5abdd987b403bc24f875cffb61e69589326b93072d3c787d2e8066051e9e`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/fontes/br-federal-ato-complementar-1969-08-14-61.html.xz`. O acervo não certifica vigência.
 >
 > Espécie: `ato-complementar` / série `ato-complementar-1965-1978`. Não misturar com lei complementar nem com emendas à CF/1988. Denominação e texto seguem a fonte, sem normalização editorial de natureza jurídica. Canal de captura: `senado-sigen` (normas.leg.br não indexa a maioria destas espécies históricas).
 >

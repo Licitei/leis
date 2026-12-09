@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "19c0474f759296e4ea07f3bed792c90950a454963ff870fdcfb9ac4611f44a97"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/38341098/publicacao/38341675 (capturada em 2026-11-04T20:17:18Z, SHA-256 da fonte `78504720325865a2910d52a3c64b553bed6ba3c603060ae6c3b328c0d93a0c73`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2024-04-18-2.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/38341098. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/38341098/publicacao/38341675 (capturada em 2026-11-04T20:17:18Z, SHA-256 da fonte `78504720325865a2910d52a3c64b553bed6ba3c603060ae6c3b328c0d93a0c73`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2024-04-18-2.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/38341098. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Institui o Grupo Parlamentar Brasil-Austrália.
 

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "20b954ae428f8f91799e6db8ea3ff01e213bc709f7d5138fb431f6bef2ff28ea"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/561097/publicacao/15773106 (capturada em 2026-11-04T19:49:09Z, SHA-256 da fonte `31ce8105f22d8cad061541923a9299a4c664c72a265474b159656a10caf5a610`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-1967-08-11-1.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561097. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/561097/publicacao/15773106 (capturada em 2026-11-04T19:49:09Z, SHA-256 da fonte `31ce8105f22d8cad061541923a9299a4c664c72a265474b159656a10caf5a610`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-1967-08-11-1.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561097. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: ADAPTA O REGIMENTO COMUM AS DISPOSIÇÕES DA CONSTITUIÇÃO DE 24 DE JANEIRO DE 1967. DE 24 DE JANEIRO DE 1967.
 

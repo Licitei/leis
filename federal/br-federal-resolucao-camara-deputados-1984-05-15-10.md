@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "e9cdff11f013468ccca4a00c1ff45b97938f473dc9a854078952f06724167811"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559413/publicacao/15645268 (capturada em 2026-11-04T20:32:53Z, SHA-256 da fonte `c5ae67e99fc192068dd25068aa76dc69638dab530a87a3757ed831fc690e2571`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-05-15-10.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559413. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559413/publicacao/15645268 (capturada em 2026-11-04T20:32:53Z, SHA-256 da fonte `c5ae67e99fc192068dd25068aa76dc69638dab530a87a3757ed831fc690e2571`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-05-15-10.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559413. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: CRIA O DEPARTAMENTO DE MATERIAL E PATRIMONIO E DA OUTRAS PROVIDENCIAS.
 

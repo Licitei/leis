@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "bd3fd309e296aa30b2a53fe6ad9b1789b1b9eaadbb8fc7330924b22a2e796531"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/34274966/publicacao/34276196 (capturada em 2026-11-04T20:23:44Z, SHA-256 da fonte `dc6aa005182a822f6fba81610a185ae7a06aeaee8cbbe61caaeb7f66109048c6`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2021-07-02-20.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/34274966. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/34274966/publicacao/34276196 (capturada em 2026-11-04T20:23:44Z, SHA-256 da fonte `dc6aa005182a822f6fba81610a185ae7a06aeaee8cbbe61caaeb7f66109048c6`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2021-07-02-20.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/34274966. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Denomina Sala Senador Marco Maciel a sala número dois da Ala Senador Nilo Coelho, no Senado Federal.
 

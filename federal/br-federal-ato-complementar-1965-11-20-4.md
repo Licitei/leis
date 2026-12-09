@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 5
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "17175711de7017e61474008ccc37881408125290f087ba5d9d73f6b443a740a6"
-manifesto: "provas/especies-historicas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "ato-complementar-1965-1978"
 urn: "urn:lex:br:federal:ato.complementar:1965-11-20;4"
@@ -35,7 +35,7 @@ fonte_canal: "senado-sigen"
 
 <!-- nota-edicao:inicio -->
 
-> **Ato Complementar nº 4 de 20/11/1965 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/372474/publicacao/15643119 (capturada em 2026-11-04T19:37:34Z, SHA-256 `f0c425ddfdddb46fe79ba556782d878ac4914c623348f83ad97442e5504352b6`). Snapshot: `provas/especies-historicas/fontes/br-federal-ato-complementar-1965-11-20-4.html.xz`. O acervo não certifica vigência.
+> **Ato Complementar nº 4 de 20/11/1965 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/372474/publicacao/15643119 (capturada em 2026-11-04T19:37:34Z, SHA-256 `f0c425ddfdddb46fe79ba556782d878ac4914c623348f83ad97442e5504352b6`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/fontes/br-federal-ato-complementar-1965-11-20-4.html.xz`. O acervo não certifica vigência.
 >
 > Espécie: `ato-complementar` / série `ato-complementar-1965-1978`. Não misturar com lei complementar nem com emendas à CF/1988. Denominação e texto seguem a fonte, sem normalização editorial de natureza jurídica. Canal de captura: `senado-sigen` (normas.leg.br não indexa a maioria destas espécies históricas).
 >

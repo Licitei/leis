@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "9406f9e902789cbf4c19d2f3441ab5f26e9fe0c3c69f5377c31175ad6a62d3df"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/3fd280b3-18b9-40e0-a047-034c6a5960eb/texto (capturada em 2026-11-05T13:02:54Z, SHA-256 da fonte `5b417cba55c7d4884d9b1061f64e063eff4d6608278d7ececb5e3a3c8c9c4eb7`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-01-231.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41796778. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/3fd280b3-18b9-40e0-a047-034c6a5960eb/texto (capturada em 2026-11-05T13:02:54Z, SHA-256 da fonte `5b417cba55c7d4884d9b1061f64e063eff4d6608278d7ececb5e3a3c8c9c4eb7`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-01-231.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41796778. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Comunitária dos Amigos de Pedras de Fogo para executar serviço de radiodifusão comunitária no Município de Pedras de Fogo, Estado da Paraíba.
 

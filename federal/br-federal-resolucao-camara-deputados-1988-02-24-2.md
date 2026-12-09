@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "438e70a172db24c15cd482eea69afbc40aa842d40e5047eb2ac85379821f2b5b"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559248/publicacao/15822457 (capturada em 2026-11-04T19:57:01Z, SHA-256 da fonte `3513f30c142ca9599ab96fadb2e78bf72597d569d2edf13ee730a10257d48d34`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1988-02-24-2.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559248. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559248/publicacao/15822457 (capturada em 2026-11-04T19:57:01Z, SHA-256 da fonte `3513f30c142ca9599ab96fadb2e78bf72597d569d2edf13ee730a10257d48d34`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1988-02-24-2.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559248. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: SUSTA A AÇÃO PENAL 294-8, CONTRA O DEPUTADO JOSE CARLOS BRANDÃO MONTEIRO.
 

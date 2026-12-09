@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "7dab0d1f0aac0492c307e8ebaedbec0fc400610b0a5af7f91a4e224d33d2a371"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560088/publicacao/15730793 (capturada em 2026-11-04T20:31:10Z, SHA-256 da fonte `6a6d64d21233de279d7b67d4db8fcb278c65e045aa3c54580adedcd627ff563c`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-09-24-49.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560088. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560088/publicacao/15730793 (capturada em 2026-11-04T20:31:10Z, SHA-256 da fonte `6a6d64d21233de279d7b67d4db8fcb278c65e045aa3c54580adedcd627ff563c`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-09-24-49.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560088. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: AUTORIZA O SENHOR DEPUTADO AECIO DE BORBA A PARTICIPAR DE MISSÃO CULTURAL NO EXTERIOR.
 

@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "06d684332ed791e8f83e193c6d481589d3faf19bd551460036311992d0a8f954"
-manifesto: "provas/mps-pre-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pre-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:1998-07-27;1599-47"
@@ -34,7 +34,7 @@ tipo_catalogo: "MPV-cs"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 1599, reedição 47 de 1998-07-27 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/ca8dfcad-c4f1-45d8-8a4b-2574155efcce/texto (capturada em 2026-11-04T20:43:52Z, SHA-256 `dbf8aa392b36ce72525c1d8bbd872a47aa6c4884615ff8da913e48b4b9a236f4`). Snapshot: `provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-07-27-1599-47.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 1599, reedição 47 de 1998-07-27 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/ca8dfcad-c4f1-45d8-8a4b-2574155efcce/texto (capturada em 2026-11-04T20:43:52Z, SHA-256 `dbf8aa392b36ce72525c1d8bbd872a47aa6c4884615ff8da913e48b4b9a236f4`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-07-27-1599-47.html.xz`. O acervo não certifica vigência.
 >
 > Série histórica pré-EC 32/2001 (issue #95). Tipo de catálogo: `MPV-cs`. Identidade `numero[-reedicao]` preservada; não fundir com a numeração contínua pós-11/09/2001 (#84).
 >

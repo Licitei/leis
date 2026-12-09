@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "6e8d1420c1aa339ca3fd95d22590b7d50aab4d4e9aac502b27d89dbd315d0def"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/41071485/publicacao/41073163 (capturada em 2026-11-04T19:55:35Z, SHA-256 da fonte `eaac9b494f72624b2939de071aa5da26c7383a749a520eac0878313eeff08682`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2025-06-23-13.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41071485. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/41071485/publicacao/41073163 (capturada em 2026-11-04T19:55:35Z, SHA-256 da fonte `eaac9b494f72624b2939de071aa5da26c7383a749a520eac0878313eeff08682`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2025-06-23-13.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41071485. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Altera a Resolução do Senado Federal nº 43, de 2001, para dispor sobre o acompanhamento e a transparência das operações de crédito interno dos Estados, do Distrito Federal e dos Municípios.
 

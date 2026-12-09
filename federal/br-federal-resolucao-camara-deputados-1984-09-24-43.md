@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "1496d754370946a50c63eaa29ec8a474c45785d74cd1cab35ec575bd8e3507a3"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560005/publicacao/15727051 (capturada em 2026-11-04T20:31:08Z, SHA-256 da fonte `1329004521326d805933b98cd71f144027a7c50234c8b2a53f09f125882c0fe5`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-09-24-43.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560005. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560005/publicacao/15727051 (capturada em 2026-11-04T20:31:08Z, SHA-256 da fonte `1329004521326d805933b98cd71f144027a7c50234c8b2a53f09f125882c0fe5`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-09-24-43.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560005. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: AUTORIZA OS SENHORES DEPUTADOS NELSON MORRO, ITALO CONTI, OLY FACHIN, PEDRO SAMPAIO, AMAURY MULLER, FABIANO BRAGA CORTES, ADHEMAR GHISI, HUGO MARDINI, VICTOR FACCIONI, JOÃO PAGANELLA E RENATO VIANNA, A PARTICIPAREM DE MISSÃO CULTURAL NO EXTERIOR.
 

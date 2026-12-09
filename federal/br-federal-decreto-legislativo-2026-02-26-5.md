@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "f23b1b013868666acbdfb6c764376aaa5e838ec06c0e02f2c3755da31e41eed3"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/7f05c20e-b026-4cbd-9766-f9494a2cc62e/texto (capturada em 2026-11-05T12:59:43Z, SHA-256 da fonte `50a09b77de63297b39c372dc28e830bd903c7c74867db455951d30dbe7671724`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-02-26-5.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/42842472. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/7f05c20e-b026-4cbd-9766-f9494a2cc62e/texto (capturada em 2026-11-05T12:59:43Z, SHA-256 da fonte `50a09b77de63297b39c372dc28e830bd903c7c74867db455951d30dbe7671724`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-02-26-5.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/42842472. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que outorga autorização à Associação Cultural Comunitária Jardim Viel e Adjacência para executar serviço de radiodifusão comunitária no Município de Sumaré, Estado de São Paulo.
 

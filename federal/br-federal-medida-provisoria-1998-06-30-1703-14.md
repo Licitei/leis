@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "9fc205824ff7cedd5083e0607aa346a6d4d60e7a34264eff3c7bebb2fef86072"
-manifesto: "provas/mps-pre-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pre-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:1998-06-30;1703-14"
@@ -34,7 +34,7 @@ tipo_catalogo: "MPV-cs"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 1703, reedição 14 de 1998-06-30 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/cc19cca1-2cd0-4261-9e1b-3718823e96e8/texto (capturada em 2026-11-04T20:44:07Z, SHA-256 `63f86086fd8e9cf2a02d0f3b26fbf2d784e1204bfc5210d7d4a79e260ec17b84`). Snapshot: `provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-06-30-1703-14.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 1703, reedição 14 de 1998-06-30 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/cc19cca1-2cd0-4261-9e1b-3718823e96e8/texto (capturada em 2026-11-04T20:44:07Z, SHA-256 `63f86086fd8e9cf2a02d0f3b26fbf2d784e1204bfc5210d7d4a79e260ec17b84`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-06-30-1703-14.html.xz`. O acervo não certifica vigência.
 >
 > Série histórica pré-EC 32/2001 (issue #95). Tipo de catálogo: `MPV-cs`. Identidade `numero[-reedicao]` preservada; não fundir com a numeração contínua pós-11/09/2001 (#84).
 >

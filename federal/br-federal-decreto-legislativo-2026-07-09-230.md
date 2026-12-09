@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "58016896b03a888f0948f2607471509d7b6b48fbc09e841c4e867093b68b1327"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/ac0a9d6f-28a7-4eb5-a753-ebe8ab9a1abd/texto (capturada em 2026-11-04T20:10:51Z, SHA-256 da fonte `a2c78b27b42479750ee2e70e82742eae0fa61242921177649408da70472b57ea`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-09-230.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43537984. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/ac0a9d6f-28a7-4eb5-a753-ebe8ab9a1abd/texto (capturada em 2026-11-04T20:10:51Z, SHA-256 da fonte `a2c78b27b42479750ee2e70e82742eae0fa61242921177649408da70472b57ea`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-09-230.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43537984. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que outorga autorização à Associação Comunitária, Cultural dos Sítios Bonita, Tamboril e São Félix para executar serviço de radiodifusão comunitária no Município de Assaré, Estado do Ceará.
 

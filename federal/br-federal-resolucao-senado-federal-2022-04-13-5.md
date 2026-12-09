@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "d8197c7b288863aebef4d159b85bf5e444bd4207eb0400a8fdbf33fc5b5fe2b0"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/35721246/publicacao/35721417 (capturada em 2026-11-04T20:22:36Z, SHA-256 da fonte `69ca2f66c1b9a35ed0139cafd049eb0b125fd597124775b96363cadbb082d903`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2022-04-13-5.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/35721246. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/35721246/publicacao/35721417 (capturada em 2026-11-04T20:22:36Z, SHA-256 da fonte `69ca2f66c1b9a35ed0139cafd049eb0b125fd597124775b96363cadbb082d903`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2022-04-13-5.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/35721246. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Institui, no âmbito da Comissão de Agricultura e Reforma Agrária (CRA), a Medalha Inovação no Campo.
 

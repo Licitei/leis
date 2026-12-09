@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "e868eda3a412ec842c27d8b4436d4bedad61d3f6bb86bccf744d7e7a3cb5cc62"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/e3a5c38a-850a-496f-97a0-f3d6bdeaa0d5/texto (capturada em 2026-11-05T12:55:59Z, SHA-256 da fonte `99ef8a6e27b2c0be67c0fb074362f417355e56e74c52b12088102d5a69deb5b0`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-116.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43385241. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/e3a5c38a-850a-496f-97a0-f3d6bdeaa0d5/texto (capturada em 2026-11-05T12:55:59Z, SHA-256 da fonte `99ef8a6e27b2c0be67c0fb074362f417355e56e74c52b12088102d5a69deb5b0`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-116.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43385241. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Comunitária de Rádio de São João do Piauí para executar serviço de radiodifusão comunitária no Município de São João do Piauí, Estado do Piauí.
 

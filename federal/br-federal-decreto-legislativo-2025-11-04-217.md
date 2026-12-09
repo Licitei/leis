@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "885edad93aad9b184a031d72487f84febac3a1e903f2be965cab3411c80c41b9"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/60210b60-5841-4a55-b4a5-9e3da9ead0cb/texto (capturada em 2026-11-05T13:03:44Z, SHA-256 da fonte `a193ebae05c7170663b683f046df4096ccb8fee7455743384379a8531cdc5c36`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-11-04-217.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41669510. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/60210b60-5841-4a55-b4a5-9e3da9ead0cb/texto (capturada em 2026-11-05T13:03:44Z, SHA-256 da fonte `a193ebae05c7170663b683f046df4096ccb8fee7455743384379a8531cdc5c36`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-11-04-217.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41669510. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Barreirense de Cultura e Comunicação Social para executar serviço de radiodifusão comunitária no Município de Novo Barreiro, Estado do Rio Grande do Sul.
 

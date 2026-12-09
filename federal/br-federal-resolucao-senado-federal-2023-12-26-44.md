@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "77e4264f7a533de4036cc09bbc6d677d8845154d6dcf51af8c0da474463a4781"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/38031421/publicacao/38038155 (capturada em 2026-11-04T20:17:42Z, SHA-256 da fonte `f18d53cf971022eb1c19734d37ca92379e77b2388cc2408a6eebdc52af174954`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2023-12-26-44.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/38031421. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/38031421/publicacao/38038155 (capturada em 2026-11-04T20:17:42Z, SHA-256 da fonte `f18d53cf971022eb1c19734d37ca92379e77b2388cc2408a6eebdc52af174954`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2023-12-26-44.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/38031421. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Estado do Piauí a contratar operação de crédito externo com o Banco Internacional para Reconstrução e Desenvolvimento (Bird), com garantia da República Federativa do Brasil, no valor de até US$ 50.000.000,00 (cinquenta milhões de dólares dos Estados Unidos da América).
 

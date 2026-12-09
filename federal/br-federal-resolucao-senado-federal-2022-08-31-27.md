@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "4b3b8b45fa4b39cfc12b8aadad7d2b7977418046bd714b8051d035469e6c55cd"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/36324413/publicacao/36325420 (capturada em 2026-11-04T20:21:38Z, SHA-256 da fonte `ed8b02863423fccda3197a2702133da111ea9e9109352a5b40fb663f9233bbc1`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2022-08-31-27.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/36324413. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/36324413/publicacao/36325420 (capturada em 2026-11-04T20:21:38Z, SHA-256 da fonte `ed8b02863423fccda3197a2702133da111ea9e9109352a5b40fb663f9233bbc1`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2022-08-31-27.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/36324413. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Município de Itapipoca (CE) a contratar operação de crédito externo com a Corporação Andina de Fomento (CAF), com garantia da República Federativa do Brasil, no valor de até US$ 50.000.000,00 (cinquenta milhões de dólares dos Estados Unidos da América).
 

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "2ea603003b6d91b779e070e77fa054a1d94cc9d89511675390a339ec0975d9f7"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559600/publicacao/15786642 (capturada em 2026-11-04T19:56:16Z, SHA-256 da fonte `5b8449381f1652807812a64dae6d10e3b04d0e95973afa51e15fd2eedc281f1f`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1989-10-03-19.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559600. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559600/publicacao/15786642 (capturada em 2026-11-04T19:56:16Z, SHA-256 da fonte `5b8449381f1652807812a64dae6d10e3b04d0e95973afa51e15fd2eedc281f1f`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1989-10-03-19.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559600. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: ALTERA PARA CATEGORIA DE TECNICO EM DOCUMENTAÇÃO E INFORMAÇÃO LEGISLATIVA A DENOMINAÇÃO DA CATEGORIA FUNCIONAL DE TECNICO EM PESQUISA LEGISLATIVA, E DA OUTRAS PROVIDENCIAS.
 

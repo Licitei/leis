@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "be7d66fd900d5dd514b8dab24b9d33c2da90efd77a0768abfab4bc086bc9c845"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560434/publicacao/15727000 (capturada em 2026-11-04T20:28:50Z, SHA-256 da fonte `a6e494a50e2692d15c3e73463a789d815bd9ec789d7b23d7ea40c75111c8ec8b`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-12-04-100.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560434. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560434/publicacao/15727000 (capturada em 2026-11-04T20:28:50Z, SHA-256 da fonte `a6e494a50e2692d15c3e73463a789d815bd9ec789d7b23d7ea40c75111c8ec8b`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-12-04-100.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560434. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: AUTORIZA O SENHOR OLY FACHIN A PARTICIPAR DE MISSÃO CULTURAL NO EXTERIOR.
 

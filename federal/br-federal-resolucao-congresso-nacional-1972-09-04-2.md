@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "54528d75958e69aa78af808d27a6a97e228bc8c04aff82aae3e0d3be388b0716"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/561131/publicacao/15717435 (capturada em 2026-11-04T19:48:58Z, SHA-256 da fonte `47757692c62e654d59d419054a239af7f239a1b5bc87643b3caae1e9fcd21448`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-1972-09-04-2.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561131. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/561131/publicacao/15717435 (capturada em 2026-11-04T19:48:58Z, SHA-256 da fonte `47757692c62e654d59d419054a239af7f239a1b5bc87643b3caae1e9fcd21448`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-1972-09-04-2.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561131. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: ALTERA O REGIMENTO COMUM (RESOLUÇÃO 1, DE 1970 - CN), NA PARTE RELATIVA A TRAMITAÇÃO DE PROJETO DE LEI ORÇAMENTARIA.
 

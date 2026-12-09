@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "1951b5e46b616c241e67f94bb7726fda2d115536377647029d54b72ffb80c81b"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/c559cb60-492a-4937-acc0-049373ae39ad/texto (capturada em 2026-11-04T20:09:51Z, SHA-256 da fonte `48cf01db55d0011d1967eebcb66a6eb11ee1aad82ac64a35eba9829292eaaa26`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-16-270.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43563870. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/c559cb60-492a-4937-acc0-049373ae39ad/texto (capturada em 2026-11-04T20:09:51Z, SHA-256 da fonte `48cf01db55d0011d1967eebcb66a6eb11ee1aad82ac64a35eba9829292eaaa26`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-16-270.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43563870. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Novo Horizonte dos Moradores do Bairro Santa Cruz e Adjacências para executar serviço de radiodifusão comunitária no Município de Palmas de Monte Alto, Estado da Bahia.
 

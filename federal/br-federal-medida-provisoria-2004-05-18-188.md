@@ -25,7 +25,7 @@ tabelas: 1
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "5d1feba4387c11d5e392a6e1756843ec2ec9fdcc75b86a681c6dfbb31b7e2389"
-manifesto: "provas/mps-pos-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pos-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:2004-05-18;188"
@@ -33,14 +33,14 @@ urn: "urn:lex:br:federal:medida.provisoria:2004-05-18;188"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 188 de 2004-05-18 — publicação original (normas.leg.br/Senado)** com anexos Câmara.** Fonte corpo: https://normas.leg.br/api/public/binario/72a179e2-8f60-47ac-816b-7d341e736880/texto (capturada em 2026-11-04T19:17:29Z, SHA-256 `a78934b746c0174eec67a463030a18b358bb42e4dee91c33a211e6d759067eea`). Snapshot: `provas/mps-pos-ec32/fontes/br-federal-medida-provisoria-2004-05-18-188.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 188 de 2004-05-18 — publicação original (normas.leg.br/Senado)** com anexos Câmara.** Fonte corpo: https://normas.leg.br/api/public/binario/72a179e2-8f60-47ac-816b-7d341e736880/texto (capturada em 2026-11-04T19:17:29Z, SHA-256 `a78934b746c0174eec67a463030a18b358bb42e4dee91c33a211e6d759067eea`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/fontes/br-federal-medida-provisoria-2004-05-18-188.html.xz`. O acervo não certifica vigência.
 >
 > Série pós-EC 32/2001 (numeração contínua sem reedição). Não fundir com MPs/reedições anteriores a 11/09/2001 (issue #95).
 >
 > Vínculos declarados na fonte (sem inferência de vigência): Medida Provisória nº 188/2004 : Lei nº 10.938 de 12/08/2004 (https://www.congressonacional.leg.br/materias/pesquisa/-/materia/67831)
 >
 > Anexos recuperados da Câmara dos Deputados (ficha LexML→norma-pe), convertidos de `.doc` via LibreOffice→HTML→Markdown, substituindo o placeholder oficial de anexo/tabela do HTML normas.leg.br:
-> - `https://www2.camara.leg.br/legin/fed/medpro/2004/medidaprovisoria-188-18-maio-2004-532316-anexo-pe.doc` (SHA-256 `a7095b322e5427756adf77c9659ecdb38441acd22261b4123b85428b44437264`, snapshot `provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2004-05-18-188.0.medidaprovisoria-188-18-maio-2004-532316-anexo-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/2004/medidaprovisoria-188-18-maio-2004-532316-anexo-pe.doc` (SHA-256 `a7095b322e5427756adf77c9659ecdb38441acd22261b4123b85428b44437264`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2004-05-18-188.0.medidaprovisoria-188-18-maio-2004-532316-anexo-pe.doc.xz`)
 >
 > Situação parlamentar, conversão em lei, rejeição ou perda de eficácia exigem evidência própria; ausência de arquivo ou tipo de catálogo não as substitui.
 

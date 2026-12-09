@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "accb71c29215cf4bb134af2f6f10dc8fc12ff3350bee863e5968f014db8af27f"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559678/publicacao/15723564 (capturada em 2026-11-04T19:57:47Z, SHA-256 da fonte `bae4127f4c186aac40af19c6f922259ca09488d855fd51fa0d5414e068fd57bb`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1986-05-21-23.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559678. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559678/publicacao/15723564 (capturada em 2026-11-04T19:57:47Z, SHA-256 da fonte `bae4127f4c186aac40af19c6f922259ca09488d855fd51fa0d5414e068fd57bb`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1986-05-21-23.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559678. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: APROVA O RELATORIO E AS CONCLUSÕES DA CPI DESTINADA A APURAR AS CAUSAS E CONSEQUENCIAS DA DIVIDA BRASILEIRA E O ACORDO FMI/BRASIL.
 

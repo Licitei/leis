@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "ff4761e81af583e5d028fd9da1a24943e0b0b25ddef49a661e55f2b61bc194ff"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/19de5c76-c84a-4349-9663-fab73bc7b494/texto (capturada em 2026-11-05T12:56:33Z, SHA-256 da fonte `1c740f59291d928b5b8f407a56695d626a9ccccc66232fcb742df8bf04ef198f`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-106.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43384259. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/19de5c76-c84a-4349-9663-fab73bc7b494/texto (capturada em 2026-11-05T12:56:33Z, SHA-256 da fonte `1c740f59291d928b5b8f407a56695d626a9ccccc66232fcb742df8bf04ef198f`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-106.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43384259. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Comunitária de Comunicação e Cultura de Paulínia para executar serviço de radiodifusão comunitária no Município de Paulínia, Estado de São Paulo.
 

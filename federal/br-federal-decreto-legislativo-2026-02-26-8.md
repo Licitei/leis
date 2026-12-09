@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "4483f53203407aaa94f2f1a7c4cead074bd7b41d612882ca420630937b6675fd"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/a8f22d31-f937-41a2-ae2b-3d80ba4c5ca7/texto (capturada em 2026-11-05T12:59:34Z, SHA-256 da fonte `93baef6e373d419f8288e4258f0813d12329249c37fb8b4430f2fbbc398baf4c`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-02-26-8.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/42842602. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/a8f22d31-f937-41a2-ae2b-3d80ba4c5ca7/texto (capturada em 2026-11-05T12:59:34Z, SHA-256 da fonte `93baef6e373d419f8288e4258f0813d12329249c37fb8b4430f2fbbc398baf4c`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-02-26-8.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/42842602. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que outorga permissão à Universidade Federal de Minas Gerais (UFMG) para explorar serviço de radiodifusão sonora em frequência modulada no Município de Montes Claros, Estado de Minas Gerais.
 

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "5e663c1a235e402b1890c3c0150ebe80b8fab1dd28cffb584c999bf0285fa829"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/6d81df7f-1851-4b38-a8d6-21f9743420c5/texto (capturada em 2026-11-05T13:03:16Z, SHA-256 da fonte `f87c6668ab958f14610dc21f6ccec9cb7846ff4073f9afaea1e3765a6d843bee`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-01-256.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41796328. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/6d81df7f-1851-4b38-a8d6-21f9743420c5/texto (capturada em 2026-11-05T13:03:16Z, SHA-256 da fonte `f87c6668ab958f14610dc21f6ccec9cb7846ff4073f9afaea1e3765a6d843bee`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-01-256.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41796328. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que outorga permissão à Difusora Natureza FM Ltda. para explorar serviço de radiodifusão sonora em frequência modulada no Município de Teodoro Sampaio, Estado de São Paulo.
 

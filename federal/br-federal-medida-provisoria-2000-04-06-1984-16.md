@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "ca3777604c47eccabb4dfe01bd64193562c0e2fd2b6a2af3e40f4990c8463693"
-manifesto: "provas/mps-pre-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pre-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:2000-04-06;1984-16"
@@ -34,12 +34,12 @@ tipo_catalogo: "MPV-cs"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 1984, reedição 16 de 2000-04-06 — publicação original com anexos Câmara.** Fonte: https://normas.leg.br/api/public/binario/2b9a5669-1fe1-4703-86bd-e986d8073a37/texto (capturada em 2026-11-04T19:21:27Z, SHA-256 `22e2ccd6e1dfe1bd8eee504e9ff9935b115b610b19d6b43911e3f1cb01ae182f`). Snapshot: `provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-2000-04-06-1984-16.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 1984, reedição 16 de 2000-04-06 — publicação original com anexos Câmara.** Fonte: https://normas.leg.br/api/public/binario/2b9a5669-1fe1-4703-86bd-e986d8073a37/texto (capturada em 2026-11-04T19:21:27Z, SHA-256 `22e2ccd6e1dfe1bd8eee504e9ff9935b115b610b19d6b43911e3f1cb01ae182f`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-2000-04-06-1984-16.html.xz`. O acervo não certifica vigência.
 >
 > Série histórica pré-EC 32/2001 (issue #95). Tipo de catálogo: `MPV-cs`. Identidade `numero[-reedicao]` preservada; não fundir com a numeração contínua pós-11/09/2001 (#84).
 >
 > Anexos recuperados da Câmara (LexML→norma-pe), `.doc`→HTML→Markdown, no lugar do placeholder oficial do HTML normas.leg.br:
-> - `https://www2.camara.leg.br/legin/fed/medpro/2000/medidaprovisoria-1984-16-6-abril-2000-373036-anexo1-pe.doc` (SHA-256 `4e9235b4713dc9405fd22bd345d49399df591db74d2602ca4babfcfdc5d5951d`, snapshot `provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-2000-04-06-1984-16.0.medidaprovisoria-1984-16-6-abril-2000-373036-anexo1-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/2000/medidaprovisoria-1984-16-6-abril-2000-373036-anexo1-pe.doc` (SHA-256 `4e9235b4713dc9405fd22bd345d49399df591db74d2602ca4babfcfdc5d5951d`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-2000-04-06-1984-16.0.medidaprovisoria-1984-16-6-abril-2000-373036-anexo1-pe.doc.xz`)
 >
 > Conversão/efeitos somente com evidência documentada; filtros #70 / rastreador #83.
 

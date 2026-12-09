@@ -1,6 +1,6 @@
 <!-- nota-edicao:inicio -->
 
-> **Lei Orgânica do Município de João Pessoa/PB (IBGE 2507507), recuperada do SAPL da Câmara Municipal (PDF consolidado rotulado 2025 no arquivo).** Fonte: http://sapl.joaopessoa.pb.leg.br/media/sapl/public/normajuridica/1990/14101/lei_organica.pdf. Captura em 2026-11-04T21:50:00Z. SHA-256 do PDF `f859ade2226d6f03c01c2e2816990b68851354ed6d51d5ce54106bd0072ad825`. Snapshot: `provas/nordeste-lei-14133/capitais/2507507/fontes/br-municipal-2507507-lei-organica-1990.pdf.xz`.
+> **Lei Orgânica do Município de João Pessoa/PB (IBGE 2507507), recuperada do SAPL da Câmara Municipal (PDF consolidado rotulado 2025 no arquivo).** Fonte: http://sapl.joaopessoa.pb.leg.br/media/sapl/public/normajuridica/1990/14101/lei_organica.pdf. Captura em 2026-11-04T21:50:00Z. SHA-256 do PDF `f859ade2226d6f03c01c2e2816990b68851354ed6d51d5ce54106bd0072ad825`. Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/nordeste-lei-14133/capitais/2507507/fontes/br-municipal-2507507-lei-organica-1990.pdf.xz`.
 >
 >
 >

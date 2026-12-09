@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "70e3ec595830efec95a186fa671c82e39b7ed601ebec332a647043e231365ad8"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/93bb36a4-13ca-4458-a685-6781ca634a8f/texto (capturada em 2026-11-04T20:11:31Z, SHA-256 da fonte `f94b1fee7050e196f9e5a49decfe6573699db6da2863606d509a74d3b79dea3c`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-03-199.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43485386. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/93bb36a4-13ca-4458-a685-6781ca634a8f/texto (capturada em 2026-11-04T20:11:31Z, SHA-256 da fonte `f94b1fee7050e196f9e5a49decfe6573699db6da2863606d509a74d3b79dea3c`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-03-199.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43485386. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a permissão outorgada à Rádio Thalento FM Ltda. para explorar serviço de radiodifusão sonora em frequência modulada no Município de Rio Azul, Estado do Paraná.
 

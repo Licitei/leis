@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "272bd14e48f800748fa1194d157eae79ca3a70276bc6bb2322fd0434ba89afdf"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559946/publicacao/15645493 (capturada em 2026-11-04T20:35:14Z, SHA-256 da fonte `e19144c964e29b420052fb68a28c32d3b9f4bf0574ddf02b4697a4101a8af86c`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1982-12-02-39.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559946. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559946/publicacao/15645493 (capturada em 2026-11-04T20:35:14Z, SHA-256 da fonte `e19144c964e29b420052fb68a28c32d3b9f4bf0574ddf02b4697a4101a8af86c`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1982-12-02-39.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559946. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: DA NOVA REGULAMENTAÇÃO AOS INSTITUTOS DE ELEVAÇÃO FUNCIONAL A QUE SE REFERE A LEI 5.645, DE 10 DE DEZEMBRO DE 1970.
 

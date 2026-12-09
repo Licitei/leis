@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "66697ae215c6829cb179d243db5c5c29e427a9ce54a22d90eeac63d204c9ca89"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/30691094/publicacao/30691806 (capturada em 2026-11-05T11:21:32Z, SHA-256 da fonte `1407eb670f4c02ad0297d62ab91e25555047b99607f992c02bf0d105102c00af`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2018-10-31-26.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/30691094. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/30691094/publicacao/30691806 (capturada em 2026-11-05T11:21:32Z, SHA-256 da fonte `1407eb670f4c02ad0297d62ab91e25555047b99607f992c02bf0d105102c00af`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2018-10-31-26.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/30691094. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Altera a Resolução do Senado Federal nº 2, de 1999, para incluir nova condição financeira para a operação de crédito referida em seu art. 1º.
 

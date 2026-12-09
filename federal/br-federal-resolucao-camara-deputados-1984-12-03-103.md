@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "132e34a0d993aac1a6640cd123eae8b8456e56586df6561828b3b2f2d82fb193"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560449/publicacao/15822438 (capturada em 2026-11-04T20:28:58Z, SHA-256 da fonte `77238adf0725aea0d54dd447cf972ce4ece112a598e539de46389225f211444a`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-12-03-103.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560449. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560449/publicacao/15822438 (capturada em 2026-11-04T20:28:58Z, SHA-256 da fonte `77238adf0725aea0d54dd447cf972ce4ece112a598e539de46389225f211444a`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-12-03-103.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560449. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: DISPÕE SOBRE A TRANSFORMAÇÃO DE ENCARGOS DE GABINETE E INCLUSÃO DE CATEGORIA FUNCIONAL NO GRUPO-ATIVIDADES DE APOIO LEGISLATIVO.
 

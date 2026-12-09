@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "401afb47f6fa0c5cd23b9b40c2dc17afe87ba652a2c9d101a409b188b2e955f0"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/561127/publicacao/15773506 (capturada em 2026-11-04T19:46:14Z, SHA-256 da fonte `1b62525026774c7d5a09f67890d58aa349923b04ebf677fcbe592857069847a1`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-2012-07-27-1.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561127. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/561127/publicacao/15773506 (capturada em 2026-11-04T19:46:14Z, SHA-256 da fonte `1b62525026774c7d5a09f67890d58aa349923b04ebf677fcbe592857069847a1`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-2012-07-27-1.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561127. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: DISPÕE SOBRE A COMPOSIÇÃO DAS COMISSÕES MISTAS DO CONGRESSO NACIONAL NA 54 LEGISLATURA.
 

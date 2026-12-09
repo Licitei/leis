@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "c55e299a88434c5f2e8b3d6d4d80cbd8175c7c87c12d3a813e25aa5dc32dd61e"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/32981723/publicacao/32984296 (capturada em 2026-11-04T20:24:42Z, SHA-256 da fonte `4314be1a265f743844d64f17ffa1feb9c23090ddcc06c0cf4b20cb4c7b7f6055`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2020-12-16-23.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/32981723. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/32981723/publicacao/32984296 (capturada em 2026-11-04T20:24:42Z, SHA-256 da fonte `4314be1a265f743844d64f17ffa1feb9c23090ddcc06c0cf4b20cb4c7b7f6055`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2020-12-16-23.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/32981723. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza a República Federativa do Brasil a contratar operação de crédito externo, no valor de até US$ 1.000.000.000,00 (um bilhão de dólares dos Estados Unidos da América), com o Banco Interamericano de Desenvolvimento (BID).
 

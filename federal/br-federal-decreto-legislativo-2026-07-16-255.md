@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "ce8e8ff6d73786167b044245f7974b80565e6f801e76c26eebe5f93bcaef240d"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/d87e4889-b71b-46f0-b177-d55202479911/texto (capturada em 2026-11-04T20:08:51Z, SHA-256 da fonte `b6410756e7e83b73e6d93a9d1468b46fab86d76c1af48fcb2df06398c52fe38e`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-16-255.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43563167. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/d87e4889-b71b-46f0-b177-d55202479911/texto (capturada em 2026-11-04T20:08:51Z, SHA-256 da fonte `b6410756e7e83b73e6d93a9d1468b46fab86d76c1af48fcb2df06398c52fe38e`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-16-255.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43563167. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Comunitária Apuaê de Sananduva para executar serviço de radiodifusão comunitária no Município de Sananduva, Estado do Rio Grande do Sul.
 

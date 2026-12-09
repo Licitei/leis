@@ -24,7 +24,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "a1ccb53c8dee07d719039f8c28861067e9b6f0bd779d66870d0dad5576f6fa14"
-manifesto: "provas/federal-decretos-8001-9000/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/manifesto.json"
 contrato_versao: 1
 ---
 
@@ -32,13 +32,13 @@ contrato_versao: 1
 
 <!-- nota-edicao:inicio -->
 
-> **Edição histórica — Câmara dos Deputados — LegIn.** Fonte: https://www2.camara.gov.br/legin/fed/decret/2014/decreto-8286-4-julho-2014-779037-publicacaooriginal-144558-pe.html (capturada em 2026-11-04T20:16:31Z, SHA-256 da fonte `bfeca4c0c957c5aae1e376ab59f219b9ee862985f99045786a80458b8806aba8`, SHA-256 do conteúdo sem script de proteção `bfeca4c0c957c5aae1e376ab59f219b9ee862985f99045786a80458b8806aba8`). Snapshot: `provas/federal-decretos-8001-9000/fontes/camara-D8286.htm.xz`. O acervo não certifica vigência.
+> **Edição histórica — Câmara dos Deputados — LegIn.** Fonte: https://www2.camara.gov.br/legin/fed/decret/2014/decreto-8286-4-julho-2014-779037-publicacaooriginal-144558-pe.html (capturada em 2026-11-04T20:16:31Z, SHA-256 da fonte `bfeca4c0c957c5aae1e376ab59f219b9ee862985f99045786a80458b8806aba8`, SHA-256 do conteúdo sem script de proteção `bfeca4c0c957c5aae1e376ab59f219b9ee862985f99045786a80458b8806aba8`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/fontes/camara-D8286.htm.xz`. O acervo não certifica vigência.
 >
 > Página oficial da Câmara (publicação original). Notas, remissões, tabelas e trechos riscados da região normativa foram preservados literalmente.
 >
 > Texto entre `~~` é redação superada, vetada ou revogada que a fonte oficial mantém riscada; não é dispositivo em vigor. A presença deste arquivo no acervo não indica vigência.
 >
-> Prova de cobertura fonte→Markdown e reconversão: `provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2014-07-04-8286.json`.
+> Prova de cobertura fonte→Markdown e reconversão: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2014-07-04-8286.json`.
 
 <!-- nota-edicao:fim -->
 

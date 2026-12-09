@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "474f9533c9b7237aa0fede256e41b6c7519948e4b183d834c523431ece0f2639"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/39810077/publicacao/39811329 (capturada em 2026-11-04T20:15:34Z, SHA-256 da fonte `ad75d0b771f14de7d471e73ab0fd35b8bd24c95ca6e3b881d116dc0510b1e4d3`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2024-11-05-32.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/39810077. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/39810077/publicacao/39811329 (capturada em 2026-11-04T20:15:34Z, SHA-256 da fonte `ad75d0b771f14de7d471e73ab0fd35b8bd24c95ca6e3b881d116dc0510b1e4d3`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2024-11-05-32.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/39810077. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Institui a Frente Parlamentar em Defesa da Polícia Penal.
 

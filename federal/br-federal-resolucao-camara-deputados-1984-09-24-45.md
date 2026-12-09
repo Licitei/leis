@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "2ceabc3c201df608a32a232b0127e74a4b1fddbb9625fc031f9564e1c3522d3d"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560033/publicacao/15822204 (capturada em 2026-11-04T20:31:32Z, SHA-256 da fonte `2e661649d9eed867428e5495a42662eaab5eba210e6c40dc263d25a4854a8757`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-09-24-45.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560033. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560033/publicacao/15822204 (capturada em 2026-11-04T20:31:32Z, SHA-256 da fonte `2e661649d9eed867428e5495a42662eaab5eba210e6c40dc263d25a4854a8757`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-09-24-45.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560033. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: INTRODUZ ALTERAÇÕES NA RESOLUÇÃO 20, DE 30 DE NOVEMBRO DE 1971.
 

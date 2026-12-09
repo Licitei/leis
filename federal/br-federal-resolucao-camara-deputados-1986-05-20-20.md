@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "c8585a5aa96fbbcd62fd22f5b25853642c2d02caeee77234d96e263decce449d"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559618/publicacao/15723811 (capturada em 2026-11-04T19:57:55Z, SHA-256 da fonte `2b9420e49bbaef55734222e162cfebc59cbb17f7641460b17decbfb258247b79`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1986-05-20-20.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559618. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559618/publicacao/15723811 (capturada em 2026-11-04T19:57:55Z, SHA-256 da fonte `2b9420e49bbaef55734222e162cfebc59cbb17f7641460b17decbfb258247b79`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1986-05-20-20.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559618. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: ALTERA A DENOMINAÇÃO DA CATEGORIA FUNCIONAL DE TECNICO DE ADMINISTRAÇÃO PARA ADMINISTRADOR.
 

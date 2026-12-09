@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 1
 efeitos_diferidos: "nao-aplicavel-sem-notas-na-edicao"
 sha256_markdown: "552a67626407ec99c65d21c5bd34ca0e02b03af805033f975b17f608b44ede6c"
-manifesto: "provas/lc-complementares-68/reconciliacao-identidades.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/lc-complementares-68/reconciliacao-identidades.json"
 contrato_versao: 1
 orgao_emissor: "Congresso Nacional"
 serie_historica: "lei-complementar-ao-ato-adicional"
@@ -40,7 +40,7 @@ Presidência da República Subchefia para Assuntos Jurídicos
 
 <!-- nota-edicao:inicio -->
 
-> **Edição Planalto — Lcp01-62.htm (lote lc-complementares-68, issue #68).** Fonte: https://www.planalto.gov.br/ccivil_03/leis/lcp/Lcp01-62.htm (capturada em 2026-11-04T15:52:00Z, SHA-256 `19990ded100459c1aafa874daf2bd83dd0f4ce7fe49260e0fc6397284a311237`, conteúdo sem script de proteção `dad2127888dc3ad6f269d29e37721b7fda836683032df18470176411efd13562`). Snapshot: `provas/lc-complementares-68/fontes/planalto-lcp01-62.htm.xz`. Registro Senado: https://legis.senado.leg.br/norma/30812083 (senadoId 30812083). O acervo não certifica vigência.
+> **Edição Planalto — Lcp01-62.htm (lote lc-complementares-68, issue #68).** Fonte: https://www.planalto.gov.br/ccivil_03/leis/lcp/Lcp01-62.htm (capturada em 2026-11-04T15:52:00Z, SHA-256 `19990ded100459c1aafa874daf2bd83dd0f4ce7fe49260e0fc6397284a311237`, conteúdo sem script de proteção `dad2127888dc3ad6f269d29e37721b7fda836683032df18470176411efd13562`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/lc-complementares-68/fontes/planalto-lcp01-62.htm.xz`. Registro Senado: https://legis.senado.leg.br/norma/30812083 (senadoId 30812083). O acervo não certifica vigência.
 >
 > Identidade distinta de `federal/br-federal-lei-complementar-1967-11-09-1.md` (LC 1/1967). Número igual com data diferente não autoriza fusão.
 >

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "b1f2a33c7de9c93a850673d32bf7d4ae46be860b02547014fd4d2ee54eeb8984"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/dbe50a52-0621-40d8-b212-6a172a759a4f/texto (capturada em 2026-11-05T12:58:25Z, SHA-256 da fonte `1636c454c30cba2a88e88b0ae3a9b5ceed6d52932900576247dd8776f750ad7a`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-05-04-22.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43240371. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/dbe50a52-0621-40d8-b212-6a172a759a4f/texto (capturada em 2026-11-05T12:58:25Z, SHA-256 da fonte `1636c454c30cba2a88e88b0ae3a9b5ceed6d52932900576247dd8776f750ad7a`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-05-04-22.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43240371. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a concessão outorgada à Caraíba Empreendimentos Culturais Ltda. para explorar serviço de radiodifusão sonora em onda média no Município de Senhor do Bonfim, Estado da Bahia.
 

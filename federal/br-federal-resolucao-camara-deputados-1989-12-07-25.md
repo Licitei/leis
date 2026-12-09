@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "aa748cccaa197187e795925cefdd32e9d46b48876d1b4731ad5793a9ca845cca"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559717/publicacao/15647115 (capturada em 2026-11-04T19:56:00Z, SHA-256 da fonte `2cb3a379f480248f5801a4dab7030ce53f7dd64111204ed0707ff3ac522db909`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1989-12-07-25.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559717. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559717/publicacao/15647115 (capturada em 2026-11-04T19:56:00Z, SHA-256 da fonte `2cb3a379f480248f5801a4dab7030ce53f7dd64111204ed0707ff3ac522db909`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1989-12-07-25.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559717. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: APLICA AOS SERVIDORES DA CAMARA DOS DEPUTADOS DISPOSIÇÕES DA MEDIDA PROVISORIA 106, DE 14 DE NOVEMBRO DE 1989, E DA OUTRAS PROVIDENCIAS.
 

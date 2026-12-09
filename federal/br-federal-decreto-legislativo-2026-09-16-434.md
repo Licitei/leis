@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "d548f1efa64ea5aed9cc5db198c6ec1bf39536d45bf1eb0b38a14ac928c05fbe"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/27d933f6-3bd9-46ef-9421-a74c571da1be/texto (capturada em 2026-11-04T19:50:25Z, SHA-256 da fonte `de41a67712d1380bbe22a708d466953dbfaacb2385bb741ff5c905a2cd950aed`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-09-16-434.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43926351. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/27d933f6-3bd9-46ef-9421-a74c571da1be/texto (capturada em 2026-11-04T19:50:25Z, SHA-256 da fonte `de41a67712d1380bbe22a708d466953dbfaacb2385bb741ff5c905a2cd950aed`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-09-16-434.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43926351. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a permissão outorgada ao Sistema Syria de Comunicações Ltda. para explorar serviço de radiodifusão sonora em frequência modulada no Município de Cafelândia, Estado do Paraná.
 

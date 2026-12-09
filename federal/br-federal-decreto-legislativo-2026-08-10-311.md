@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "f5a2b5033769f5573e2cd5b164048cc3db13834b83148ae433e6d7f9d6478fcd"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/4e10c4ce-7190-431b-98d6-76094bd0b428/texto (capturada em 2026-11-04T20:08:08Z, SHA-256 da fonte `39a867c47ec8a4922cc6be0cf5a9afa7e6c9e89ce7121ec8eb21640ef9560723`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-10-311.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43664304. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/4e10c4ce-7190-431b-98d6-76094bd0b428/texto (capturada em 2026-11-04T20:08:08Z, SHA-256 da fonte `39a867c47ec8a4922cc6be0cf5a9afa7e6c9e89ce7121ec8eb21640ef9560723`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-10-311.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43664304. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação da Comunidade de Janaíba de Radiodifusão para executar serviço de radiodifusão comunitária no Município de Verdelândia, Estado de Minas Gerais.
 

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "e0dd516d32e15fdb0abe48cb365e4b53094004c2993b3aedea6f2b5aabd67283"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/31849425/publicacao/31849634 (capturada em 2026-11-04T20:25:52Z, SHA-256 da fonte `04a9dc0e709e463295ea6c259254139e01801c37636857c9272c45c38b71791d`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2019-12-17-43.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/31849425. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/31849425/publicacao/31849634 (capturada em 2026-11-04T20:25:52Z, SHA-256 da fonte `04a9dc0e709e463295ea6c259254139e01801c37636857c9272c45c38b71791d`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2019-12-17-43.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/31849425. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Institui, no âmbito do Senado Federal, a Frente Parlamentar de apoio ao Mercado de Varejo e E-commerce.
 

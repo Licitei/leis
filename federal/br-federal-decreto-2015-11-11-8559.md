@@ -24,7 +24,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "0d3a5053f3d3382bfb73b9e9b9962a8ce4163c36b4ab63b870f0d02d2cb7b170"
-manifesto: "provas/federal-decretos-8001-9000/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/manifesto.json"
 contrato_versao: 1
 ---
 
@@ -32,13 +32,13 @@ contrato_versao: 1
 
 <!-- nota-edicao:inicio -->
 
-> **Edição histórica — Câmara dos Deputados — LegIn.** Fonte: https://www2.camara.gov.br/legin/fed/decret/2015/decreto-8559-11-novembro-2015-781879-publicacaooriginal-148621-pe.html (capturada em 2026-11-04T20:23:52Z, SHA-256 da fonte `68acfb63128f18eccd994cc91aa18ec963302a038a65c8ec5db6213af1bbf446`, SHA-256 do conteúdo sem script de proteção `68acfb63128f18eccd994cc91aa18ec963302a038a65c8ec5db6213af1bbf446`). Snapshot: `provas/federal-decretos-8001-9000/fontes/camara-D8559.htm.xz`. O acervo não certifica vigência.
+> **Edição histórica — Câmara dos Deputados — LegIn.** Fonte: https://www2.camara.gov.br/legin/fed/decret/2015/decreto-8559-11-novembro-2015-781879-publicacaooriginal-148621-pe.html (capturada em 2026-11-04T20:23:52Z, SHA-256 da fonte `68acfb63128f18eccd994cc91aa18ec963302a038a65c8ec5db6213af1bbf446`, SHA-256 do conteúdo sem script de proteção `68acfb63128f18eccd994cc91aa18ec963302a038a65c8ec5db6213af1bbf446`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/fontes/camara-D8559.htm.xz`. O acervo não certifica vigência.
 >
 > Página oficial da Câmara (publicação original). Notas, remissões, tabelas e trechos riscados da região normativa foram preservados literalmente.
 >
 > Texto entre `~~` é redação superada, vetada ou revogada que a fonte oficial mantém riscada; não é dispositivo em vigor. A presença deste arquivo no acervo não indica vigência.
 >
-> Prova de cobertura fonte→Markdown e reconversão: `provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2015-11-11-8559.json`.
+> Prova de cobertura fonte→Markdown e reconversão: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2015-11-11-8559.json`.
 
 <!-- nota-edicao:fim -->
 

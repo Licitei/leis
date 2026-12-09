@@ -1,6 +1,6 @@
 <!-- nota-edicao:inicio -->
 
-> **Decreto estadual SC nº 30, de 17 de fevereiro de 2023, recuperado do portal oficial ALESC (Legislação / Decretos do Executivo).** Fonte: https://leis.alesc.sc.gov.br/ato-normativo/52345. Captura em 2026-11-04T21:30:00Z. SHA-256 do HTML `4ba3d81b9813e58e24727f34597fcf4f0129352f14eed81766b5ec2a5637b8e1`. Snapshot: `provas/sul-sudeste-14133/SC/fontes/alesc-decreto-30-2023.html.xz`.
+> **Decreto estadual SC nº 30, de 17 de fevereiro de 2023, recuperado do portal oficial ALESC (Legislação / Decretos do Executivo).** Fonte: https://leis.alesc.sc.gov.br/ato-normativo/52345. Captura em 2026-11-04T21:30:00Z. SHA-256 do HTML `4ba3d81b9813e58e24727f34597fcf4f0129352f14eed81766b5ec2a5637b8e1`. Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/sul-sudeste-14133/SC/fontes/alesc-decreto-30-2023.html.xz`.
 >
 > **Caráter: específico/temático (contratação direta / dispensa eletrônica)** — NÃO é regulamento geral da Lei 14.133. Ementa literal: regulamenta o processo de contratação direta e institui o Sistema de Dispensa Eletrônica. Não certifica vigência. O portal ALESC informa que os textos têm caráter informativo e não substituem as publicações dos Diários Oficiais.
 

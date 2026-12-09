@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "f490c3d2fc782cc8d3babee6d65d2b2db196ec63d3305fbef4fef762d66b106b"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/39940993/publicacao/39942851 (capturada em 2026-11-04T20:15:00Z, SHA-256 da fonte `7add5067f82dcc23bd84716d2257f5098f0b1662a64a204ceaabbc423c184ddd`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2024-12-12-38.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/39940993. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/39940993/publicacao/39942851 (capturada em 2026-11-04T20:15:00Z, SHA-256 da fonte `7add5067f82dcc23bd84716d2257f5098f0b1662a64a204ceaabbc423c184ddd`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2024-12-12-38.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/39940993. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Município de Porto Alegre, no Estado do Rio Grande do Sul, a contratar operação de crédito externo com o Banco Internacional para Reconstrução e Desenvolvimento (Bird), com garantia da República Federativa do Brasil, no valor de até € 77.760.000,00 (setenta e sete milhões, setecentos e sessenta mil euros), de principal.
 

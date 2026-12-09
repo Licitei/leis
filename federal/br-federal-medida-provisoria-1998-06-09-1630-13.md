@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "1b50bb5b2f20d73d5c1e694bfcbca33eeeec6d67a49246d88fed1a58001d0d9e"
-manifesto: "provas/mps-pre-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pre-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:1998-06-09;1630-13"
@@ -34,7 +34,7 @@ tipo_catalogo: "MPV-cs"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 1630, reedição 13 de 1998-06-09 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/bfa2a076-bffb-4f55-995f-753ce14de57c/texto (capturada em 2026-11-04T20:44:59Z, SHA-256 `47234dd8f28af2bb047117b94962667f38746dcfc11ff17fcade0914110cc943`). Snapshot: `provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-06-09-1630-13.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 1630, reedição 13 de 1998-06-09 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/bfa2a076-bffb-4f55-995f-753ce14de57c/texto (capturada em 2026-11-04T20:44:59Z, SHA-256 `47234dd8f28af2bb047117b94962667f38746dcfc11ff17fcade0914110cc943`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-06-09-1630-13.html.xz`. O acervo não certifica vigência.
 >
 > Série histórica pré-EC 32/2001 (issue #95). Tipo de catálogo: `MPV-cs`. Identidade `numero[-reedicao]` preservada; não fundir com a numeração contínua pós-11/09/2001 (#84).
 >

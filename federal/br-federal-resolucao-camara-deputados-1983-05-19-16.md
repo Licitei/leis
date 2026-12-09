@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "f0f84ff506bf5ad8a6a0134367387b398cdd3047c2c0963af1aa98196fb80397"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559535/publicacao/15822437 (capturada em 2026-11-04T20:34:33Z, SHA-256 da fonte `4940d2550382a19f542ec56bd4276aa2add8268b39c05b816992f329bc306659`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1983-05-19-16.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559535. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559535/publicacao/15822437 (capturada em 2026-11-04T20:34:33Z, SHA-256 da fonte `4940d2550382a19f542ec56bd4276aa2add8268b39c05b816992f329bc306659`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1983-05-19-16.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559535. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: ACRESCENTA DISPOSITIVOS AOS ARTIGOS 23 E 28 DO REGIMENTO INTERNO DA CAMARA DOS DEPUTADOS, PARA INSTITUIR A COMISSÃO PERMANENTE DE ESPORTE E TURISMO.
 

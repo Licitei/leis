@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "9b48e921c0e67bf4ea1ef86e15f8be4a499c0326677ffeab1bc8a0a702fd4152"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560259/publicacao/15822401 (capturada em 2026-11-04T20:30:22Z, SHA-256 da fonte `96af725d1eab65eefe25e5e02400b2deec173b48f0e38d84a543b2926c7c2a10`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-10-30-69.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560259. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560259/publicacao/15822401 (capturada em 2026-11-04T20:30:22Z, SHA-256 da fonte `96af725d1eab65eefe25e5e02400b2deec173b48f0e38d84a543b2926c7c2a10`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-10-30-69.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560259. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: AUTORIZA O SENHOR DE DEPUTADO JOACIL PEREIRA A PARTICIPAR DE MISSÃO CULTURAL NO EXTERIOR.
 

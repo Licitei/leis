@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "9cc8f2cc752e55e1c5187169afb3a1dcf2c6d693387b11ce2832a55e033f3dc5"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/960b4295-5d65-4d80-b451-8f8760625082/texto (capturada em 2026-11-05T13:02:56Z, SHA-256 da fonte `82cb6d00c61b726a93065eac23d81014ce8371862468e6cd7afdc4fe0a826330`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-01-252.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41797030. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/960b4295-5d65-4d80-b451-8f8760625082/texto (capturada em 2026-11-05T13:02:56Z, SHA-256 da fonte `82cb6d00c61b726a93065eac23d81014ce8371862468e6cd7afdc4fe0a826330`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-01-252.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41797030. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Pró Cidadania - APC para executar serviço de radiodifusão comunitária no Município de Guaxupé, Estado de Minas Gerais.
 

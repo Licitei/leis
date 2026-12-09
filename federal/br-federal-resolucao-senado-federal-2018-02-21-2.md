@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "2941e67eceb395d33f7fdb8f517ca4d77670d5445fe09ca35258f8f3aee310db"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/26359220/publicacao/26359256 (capturada em 2026-11-05T11:22:37Z, SHA-256 da fonte `1bd1033051b7a973c4e60487dbcb1292de894e11db3f6ab40197154bc36d5912`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2018-02-21-2.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/26359220. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/26359220/publicacao/26359256 (capturada em 2026-11-05T11:22:37Z, SHA-256 da fonte `1bd1033051b7a973c4e60487dbcb1292de894e11db3f6ab40197154bc36d5912`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2018-02-21-2.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/26359220. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Distrito Federal a contratar operação de crédito externo, com garantia da República Federativa do Brasil, com o Banco Interamericano de Desenvolvimento (BID), no valor de até US$ 100.000.000,00 (cem milhões de dólares dos Estados Unidos da América).
 

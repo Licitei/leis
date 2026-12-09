@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "8bec0729776242b89037eaaef4e5702a78baeaa2e8697c76f45a6e8cf6823c60"
-manifesto: "provas/historico-constitucional/matriz-lote.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/historico-constitucional/matriz-lote.json"
 contrato_versao: 1
 serie_historica: "constituicao-1967"
 urn: "urn:lex:br:federal:constituicao:1967-01-24;1967"
@@ -33,7 +33,7 @@ urn: "urn:lex:br:federal:constituicao:1967-01-24;1967"
 
 <!-- nota-edicao:inicio -->
 
-> **Edição histórica — Constituição do Brasil (1967).** Fonte: https://www2.camara.leg.br/legin/fed/consti/1960-1969/constituicao-1967-24-janeiro-1967-365194-publicacaooriginal-1-pl.html (capturada em 2026-11-04T19:14:53Z, SHA-256 `1e531265c7b7f6d212a3ebcfb6242a4353a153e6d3773dc7dd9dfe1ba5e30264`). Snapshot: `provas/historico-constitucional/fontes/camara-br-federal-constituicao-1967-01-24.html.xz`. O acervo não certifica vigência.
+> **Edição histórica — Constituição do Brasil (1967).** Fonte: https://www2.camara.leg.br/legin/fed/consti/1960-1969/constituicao-1967-24-janeiro-1967-365194-publicacaooriginal-1-pl.html (capturada em 2026-11-04T19:14:53Z, SHA-256 `1e531265c7b7f6d212a3ebcfb6242a4353a153e6d3773dc7dd9dfe1ba5e30264`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/historico-constitucional/fontes/camara-br-federal-constituicao-1967-01-24.html.xz`. O acervo não certifica vigência.
 >
 > Série: `constituicao-1967`. Identidade `br-federal-constituicao-1967-01-24`. Não apresentar este diploma como Constituição atual por ausência de filtro de edição/série.
 >
@@ -41,7 +41,7 @@ urn: "urn:lex:br:federal:constituicao:1967-01-24;1967"
 >
 > Edição original de 24/01/1967. Não substituir por consolidação posterior nem pela redação dada pela EC 1/1969.
 >
-> Provas: `provas/historico-constitucional/`. Dependências de filtro/metadados: issue #70; rastreador nacional: #83.
+> Provas: `https://github.com/Licitei/leis/tree/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/historico-constitucional/`. Dependências de filtro/metadados: issue #70; rastreador nacional: #83.
 
 <!-- nota-edicao:fim -->
 

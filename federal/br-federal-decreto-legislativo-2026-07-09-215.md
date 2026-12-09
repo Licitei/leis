@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "8f76d49731bd359a57781072c58be9b92b3192d8b00c349345bebd4ff81d6e13"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/6d5a9bb8-012d-45ab-9c10-da62dbc7c9b4/texto (capturada em 2026-11-04T20:10:21Z, SHA-256 da fonte `51f4f467658df754562ad9fad354cc8171550e93758d149ed84b165b9101de4d`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-09-215.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43537279. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/6d5a9bb8-012d-45ab-9c10-da62dbc7c9b4/texto (capturada em 2026-11-04T20:10:21Z, SHA-256 da fonte `51f4f467658df754562ad9fad354cc8171550e93758d149ed84b165b9101de4d`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-09-215.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43537279. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação de Radiodifusão Comunitária de Sombrio para executar serviço de radiodifusão comunitária no Município de Sombrio, Estado de Santa Catarina.
 

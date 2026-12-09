@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "adb939435ea268252d10877bf5406aed6471f28fd87014b6ec7eb4ab9e21d855"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/41434881/publicacao/41445205 (capturada em 2026-11-04T19:54:54Z, SHA-256 da fonte `f19e3167ff7c5838b92728b8406f27bd6219a6c8101c23205bd6481dd4d2d1f1`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2025-09-11-27.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41434881. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/41434881/publicacao/41445205 (capturada em 2026-11-04T19:54:54Z, SHA-256 da fonte `f19e3167ff7c5838b92728b8406f27bd6219a6c8101c23205bd6481dd4d2d1f1`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2025-09-11-27.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41434881. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Estado do Espírito Santo a contratar operação de crédito externo com o Banco Internacional para Reconstrução e Desenvolvimento (Bird), com garantia da União, no valor de US$ 162.400.000,00 (cento e sessenta e dois milhões e quatrocentos mil dólares dos Estados Unidos da América).
 

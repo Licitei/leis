@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "05942e1fda3c1e2538fb0bf68ff6a3a2715a9aee7281f3a6172a843a2c39408f"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/31624625/publicacao/31624696 (capturada em 2026-11-05T11:19:45Z, SHA-256 da fonte `15fd2e2d87796c829bf5e629df35a9e7330a5f4f987a73cd6118c5ee9881f532`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2019-10-29-26.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/31624625. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/31624625/publicacao/31624696 (capturada em 2026-11-05T11:19:45Z, SHA-256 da fonte `15fd2e2d87796c829bf5e629df35a9e7330a5f4f987a73cd6118c5ee9881f532`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2019-10-29-26.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/31624625. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza a República Federativa do Brasil a contratar operação de crédito externo, no valor total de até US$ 195.000.000,00 (cento e noventa e cinco milhões de dólares dos Estados Unidos da América), com o Banco Interamericano de Desenvolvimento (BID).
 

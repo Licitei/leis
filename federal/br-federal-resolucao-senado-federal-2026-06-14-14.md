@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "fb21441a83549a1bbd7279af19ffb8af9ca690b822bfa9d5c29fc76ff518ada1"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/43410176/publicacao/43410365 (capturada em 2026-11-04T19:53:38Z, SHA-256 da fonte `8f3e3b6f746785b8ebdba5124c90cda217652006f416658b4eccc79e29030592`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2026-06-14-14.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43410176. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/43410176/publicacao/43410365 (capturada em 2026-11-04T19:53:38Z, SHA-256 da fonte `8f3e3b6f746785b8ebdba5124c90cda217652006f416658b4eccc79e29030592`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2026-06-14-14.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43410176. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Município de Fortaleza, Estado do Ceará, a contratar operação de crédito externo com a Corporação Andina de Fomento (CAF), no valor de US$ 150.000.000,00 (cento e cinquenta milhões de dólares dos Estados Unidos da América).
 

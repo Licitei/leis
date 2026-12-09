@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "5d1c16508fe865acda59d59673e0908bbca9f9511c76a6be67e174793c3c0da6"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://normas.leg.br/api/public/binario/6771c81e-ec31-4101-afc7-9fdc923cd7fa/texto (capturada em 2026-11-04T20:19:37Z, SHA-256 da fonte `d552b4ccea3972792deff8af5abc4c896fd82dc05dacaa50da44bc97a7716443`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2023-06-07-14.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/37139388. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://normas.leg.br/api/public/binario/6771c81e-ec31-4101-afc7-9fdc923cd7fa/texto (capturada em 2026-11-04T20:19:37Z, SHA-256 da fonte `d552b4ccea3972792deff8af5abc4c896fd82dc05dacaa50da44bc97a7716443`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2023-06-07-14.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/37139388. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Altera o Regimento Interno do Senado Federal e a Resolução nº 3, de 2009, para criar a Comissão de Comunicação e Direito Digital e a Comissão de Esporte, transformar a Comissão Senado do Futuro em Comissão de Defesa da Democracia e redefinir as competências e a denominação da Comissão de Ciência, Tecnologia, Inovação, Comunicação e Informática e da Comissão de Educação, Cultura e Esporte.
 

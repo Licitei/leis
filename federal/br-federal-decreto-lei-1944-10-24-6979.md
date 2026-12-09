@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "0182a654efac452b2d4b65df61b697f46784e37fb3f851692f2165293a22cc84"
-manifesto: "provas/decretos-leis-lacunas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "decreto-lei"
 urn: "urn:lex:br:federal:decreto.lei:1944-10-24;6979"
@@ -34,7 +34,7 @@ tipo_catalogo: "DEL"
 
 <!-- nota-edicao:inicio -->
 
-> **Decreto-Lei nº 6979 de 1944-10-24 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/0a1a40e6-431a-45a2-9346-c97fd4a319aa/texto (capturada em 2026-11-04T19:32:55Z, SHA-256 `5a0c5a6385277c2ffdb6152f1f4bb4c3c87ea565a7635fd36444b5aeb83d586d`). Snapshot: `provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1944-10-24-6979.html.xz`. O acervo não certifica vigência.
+> **Decreto-Lei nº 6979 de 1944-10-24 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/0a1a40e6-431a-45a2-9346-c97fd4a319aa/texto (capturada em 2026-11-04T19:32:55Z, SHA-256 `5a0c5a6385277c2ffdb6152f1f4bb4c3c87ea565a7635fd36444b5aeb83d586d`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1944-10-24-6979.html.xz`. O acervo não certifica vigência.
 >
 > Tipo de catálogo Senado: `DEL`. Subtipo `DEL-mpv` (se aplicável) é preservado; vínculos de conversão em MPV exigem evidência própria, sem fusão de documentos.
 >

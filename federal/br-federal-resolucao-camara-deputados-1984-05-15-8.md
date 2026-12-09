@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "0fd92e00d71e861409e730fc2b19323c392c70d11717420ba6749674d04513c8"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559370/publicacao/15821992 (capturada em 2026-11-04T20:32:49Z, SHA-256 da fonte `fe3d8bce3da77c4a7a2033b5817109920514ecb18938fedc1770b046dfe190e8`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-05-15-8.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559370. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559370/publicacao/15821992 (capturada em 2026-11-04T20:32:49Z, SHA-256 da fonte `fe3d8bce3da77c4a7a2033b5817109920514ecb18938fedc1770b046dfe190e8`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-05-15-8.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559370. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: AUTORIZA O SENHOR DEPUTADO JESSE FREIRE A PARTICIPAR DE MISSÃO CULTURAL NO EXTERIOR.
 

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "471f85e8f0c32b50cf203d480cf5524486ee10c5a97940bbda28d1de934a09a3"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/42926235/publicacao/42926889 (capturada em 2026-11-04T19:54:06Z, SHA-256 da fonte `6a3b6fa42e7b62a286030580d6f7c2d0846a7d686746fa139e698397ab57a2a3`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2026-03-20-2.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/42926235. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/42926235/publicacao/42926889 (capturada em 2026-11-04T19:54:06Z, SHA-256 da fonte `6a3b6fa42e7b62a286030580d6f7c2d0846a7d686746fa139e698397ab57a2a3`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2026-03-20-2.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/42926235. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Institui a Frente Parlamentar pela Paz Mundial.
 

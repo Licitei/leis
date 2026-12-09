@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "b272cae90499a6c693e0277237d24c4a0d14f8e34aef028bf766654ddb40f6e6"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/1427f6e7-e0cd-4868-85e3-22a18661b605/texto (capturada em 2026-11-05T12:57:48Z, SHA-256 da fonte `abd907c7b8d7242e03d98a61669b4d0cb5bfa2cd81887a4a4354cb13804694df`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-05-21-54.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43315566. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/1427f6e7-e0cd-4868-85e3-22a18661b605/texto (capturada em 2026-11-05T12:57:48Z, SHA-256 da fonte `abd907c7b8d7242e03d98a61669b4d0cb5bfa2cd81887a4a4354cb13804694df`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-05-21-54.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43315566. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a permissão outorgada à Rádio Revanche FM Ltda. para explorar serviço de radiodifusão sonora em frequência modulada no Município de Valinhos, Estado de São Paulo.
 

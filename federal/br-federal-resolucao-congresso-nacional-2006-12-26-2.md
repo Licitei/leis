@@ -28,7 +28,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "03909e9da0870e0d170d7a47b9f7caa5ef74e9a98a699815449b4e58e6d4ba6a"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 anexo_fonte_alternativa_url: "https://legis.senado.leg.br/norma/561147/publicacao/36751146"
 anexo_fonte_alternativa_sha256: "9c6ac09a908339a4e89be36aac43c0a608a45095ac2ffe3f22f572bede5173cd"
@@ -37,7 +37,7 @@ anexo_bloqueio_senado: "PDF ANX Senado HTTP 200 com 0 bytes; peça recuperada em
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/50a83e2f-62d0-41e9-98a4-d1723c1b473d/texto (capturada em 2026-11-04T19:46:32Z, SHA-256 da fonte `80deb90aabb7c628eb0ac3087b07be0b79a9a5607be41f450fe2b6ffa41d9072`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-2006-12-26-2.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561147. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/50a83e2f-62d0-41e9-98a4-d1723c1b473d/texto (capturada em 2026-11-04T19:46:32Z, SHA-256 da fonte `80deb90aabb7c628eb0ac3087b07be0b79a9a5607be41f450fe2b6ffa41d9072`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-2006-12-26-2.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561147. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: RATIFICA O ESTATUTO DO FORUM PARLAMENTAR IBERO-AMERICANO.
 

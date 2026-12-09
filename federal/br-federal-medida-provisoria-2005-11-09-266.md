@@ -25,7 +25,7 @@ tabelas: 9
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "6c732df5bbeaa30475c02cbb03029dce2771b6e544439aec78f5f3ad7a9f3f2e"
-manifesto: "provas/mps-pos-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pos-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:2005-11-09;266"
@@ -33,15 +33,15 @@ urn: "urn:lex:br:federal:medida.provisoria:2005-11-09;266"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 266 de 2005-11-09 — publicação original (normas.leg.br/Senado)** com anexos Câmara.** Fonte corpo: https://normas.leg.br/api/public/binario/84c9e800-a34e-419e-b794-0da1b78c3cb0/texto (capturada em 2026-11-04T19:17:57Z, SHA-256 `4dda33cd359665a397e7e03b756e70e5359e15adce1d1b57e830b4edf6981caa`). Snapshot: `provas/mps-pos-ec32/fontes/br-federal-medida-provisoria-2005-11-09-266.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 266 de 2005-11-09 — publicação original (normas.leg.br/Senado)** com anexos Câmara.** Fonte corpo: https://normas.leg.br/api/public/binario/84c9e800-a34e-419e-b794-0da1b78c3cb0/texto (capturada em 2026-11-04T19:17:57Z, SHA-256 `4dda33cd359665a397e7e03b756e70e5359e15adce1d1b57e830b4edf6981caa`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/fontes/br-federal-medida-provisoria-2005-11-09-266.html.xz`. O acervo não certifica vigência.
 >
 > Série pós-EC 32/2001 (numeração contínua sem reedição). Não fundir com MPs/reedições anteriores a 11/09/2001 (issue #95).
 >
 > Vínculos declarados na fonte (sem inferência de vigência): Medida Provisória nº 266/2005 : Lei nº 11.271 de 26/01/2006 (https://www.congressonacional.leg.br/materias/pesquisa/-/materia/75852)
 >
 > Anexos recuperados da Câmara dos Deputados (ficha LexML→norma-pe), convertidos de `.doc` via LibreOffice→HTML→Markdown, substituindo o placeholder oficial de anexo/tabela do HTML normas.leg.br:
-> - `https://www2.camara.leg.br/legin/fed/medpro/2005/medidaprovisoria-266-9-novembro-2005-539139-anexoi-pe.doc` (SHA-256 `e842d32c40de9e72944f3c825c15f1bda43b30b725828e4460e1f19898b7065f`, snapshot `provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2005-11-09-266.0.medidaprovisoria-266-9-novembro-2005-539139-anexoi-pe.doc.xz`)
-> - `https://www2.camara.leg.br/legin/fed/medpro/2005/medidaprovisoria-266-9-novembro-2005-539139-anexoii-pe.doc` (SHA-256 `c3aac2151800d7fc8e597254448564c4288a09c0fed588557d5e418ece63dd6b`, snapshot `provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2005-11-09-266.1.medidaprovisoria-266-9-novembro-2005-539139-anexoii-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/2005/medidaprovisoria-266-9-novembro-2005-539139-anexoi-pe.doc` (SHA-256 `e842d32c40de9e72944f3c825c15f1bda43b30b725828e4460e1f19898b7065f`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2005-11-09-266.0.medidaprovisoria-266-9-novembro-2005-539139-anexoi-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/2005/medidaprovisoria-266-9-novembro-2005-539139-anexoii-pe.doc` (SHA-256 `c3aac2151800d7fc8e597254448564c4288a09c0fed588557d5e418ece63dd6b`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2005-11-09-266.1.medidaprovisoria-266-9-novembro-2005-539139-anexoii-pe.doc.xz`)
 >
 > Situação parlamentar, conversão em lei, rejeição ou perda de eficácia exigem evidência própria; ausência de arquivo ou tipo de catálogo não as substitui.
 

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "7a609d5c161e9dbdffb8196982af42629820ce0d53a20c48efd390c4eab77eed"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/9a1de405-d701-49cf-a448-c377052da5dd/texto (capturada em 2026-11-04T20:09:28Z, SHA-256 da fonte `6f6b642fe2c63665f78c2bc389384f757adafc6454633ac72d9c42c880d93dc4`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-16-259.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43563315. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/9a1de405-d701-49cf-a448-c377052da5dd/texto (capturada em 2026-11-04T20:09:28Z, SHA-256 da fonte `6f6b642fe2c63665f78c2bc389384f757adafc6454633ac72d9c42c880d93dc4`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-16-259.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43563315. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada ao Conselho Comunitário do Arraial D´Ajuda para executar serviço de radiodifusão comunitária no Município de Porto Seguro, Estado da Bahia.
 

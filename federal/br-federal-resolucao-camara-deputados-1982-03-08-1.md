@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "fc9e111571274dd3ef90d0f3c1c320d237336afa67d8c2bdfd6cc7947937d252"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559225/publicacao/15782540 (capturada em 2026-11-04T20:36:44Z, SHA-256 da fonte `9262581a8b9e682b2bd831f631ccde1e27edac7bcb8f5d106ed48aa2f8d42b43`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1982-03-08-1.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559225. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559225/publicacao/15782540 (capturada em 2026-11-04T20:36:44Z, SHA-256 da fonte `9262581a8b9e682b2bd831f631ccde1e27edac7bcb8f5d106ed48aa2f8d42b43`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1982-03-08-1.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559225. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: DISPÕE SOBRE O DEPARTAMENTO DE PESSOAL, ALTERANDO A RESOLUÇÃO 20, DE 1971, E DA OUTRAS PROVIDENCIAS.
 

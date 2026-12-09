@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "bbdfaf1523fa5e84e5cb4594f4c299801727b289bfdae7ac84308798713fc268"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/561160/publicacao/15807564 (capturada em 2026-11-04T19:47:02Z, SHA-256 da fonte `0163e6b692d8e571b8ca292ea7780b3a50b4f25e9920e409d617f9a7638367ea`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-1999-10-27-3.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561160. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/561160/publicacao/15807564 (capturada em 2026-11-04T19:47:02Z, SHA-256 da fonte `0163e6b692d8e571b8ca292ea7780b3a50b4f25e9920e409d617f9a7638367ea`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-1999-10-27-3.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561160. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: ESTABELECE, A TITULO EXCEPCIONAL, REGRAS PARA A APRECIAÇÃO DO PROJETO DE LEI ORÇAMENTARIA ANUAL PARA O EXERCICIO FINANCEIRO DE 2000.
 

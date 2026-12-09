@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "11b20a769f21da640b19f8cef2540f8dbf3d52dca7eed0eedb2b9fba6ec9f7d9"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559732/publicacao/15732921 (capturada em 2026-11-04T20:35:43Z, SHA-256 da fonte `8a1a2a15263688f16d4c057c164af19fb6ed3159ce558fac7d0aad780d3464a9`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1982-05-26-26.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559732. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559732/publicacao/15732921 (capturada em 2026-11-04T20:35:43Z, SHA-256 da fonte `8a1a2a15263688f16d4c057c164af19fb6ed3159ce558fac7d0aad780d3464a9`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1982-05-26-26.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559732. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: NEGA LICENÇA PARA PROSSEGUIMENTO DE AÇÃO PENAL CONTRA A DEPUTADA CRISTINA TAVARES.
 

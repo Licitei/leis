@@ -1,6 +1,6 @@
 <!-- nota-edicao:inicio -->
 
-> **Constituição do Estado do Piauí recuperada de fonte oficial (ALEPI — SAPL).** Fonte: https://sapl.al.pi.leg.br/ta/42/text. Captura em 2026-11-04T21:24:56Z. SHA-256 do conteúdo `3546bb25dd6bd25fd0422381c98b505ca65fbbf2e15c6b6ebe78d69f91605d42`. Snapshot: `provas/constituicoes-estaduais/PI/fontes/alepi-sapl-ta-42-constituicao-1989.html.xz`.
+> **Constituição do Estado do Piauí recuperada de fonte oficial (ALEPI — SAPL).** Fonte: https://sapl.al.pi.leg.br/ta/42/text. Captura em 2026-11-04T21:24:56Z. SHA-256 do conteúdo `3546bb25dd6bd25fd0422381c98b505ca65fbbf2e15c6b6ebe78d69f91605d42`. Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/constituicoes-estaduais/PI/fontes/alepi-sapl-ta-42-constituicao-1989.html.xz`.
 >
 > Edição: compilada-informada-pela-fonte. Trechos riscados (`<s>`/`<strike>`) convertidos para `~~…~~` quando presentes no HTML. Não certifica vigência. Lista autônoma de emendas constitucionais estaduais aplicadas permanece pendente de inventário próprio. HTML compilado SAPL ta/42 (norma/6763). PDF original ~46 MiB permanece capturável via collect retomável; esta edição usa o texto atual HTML da Assembleia.
 

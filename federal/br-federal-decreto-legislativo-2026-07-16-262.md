@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "851f3845c3abc422eae846dcd2ba3a38bb38ab371c8452e3296729c564fddb3c"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/5ae035fe-ab46-4a1f-9e52-e36177dfac72/texto (capturada em 2026-11-04T20:08:56Z, SHA-256 da fonte `98b238b9c417624aaec7ac61d7de401041f9f3c9f6938992ee69a6575b1b5589`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-16-262.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43564096. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/5ae035fe-ab46-4a1f-9e52-e36177dfac72/texto (capturada em 2026-11-04T20:08:56Z, SHA-256 da fonte `98b238b9c417624aaec7ac61d7de401041f9f3c9f6938992ee69a6575b1b5589`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-16-262.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43564096. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Cultural e Comunitária de Celso Ramos para executar serviço de radiodifusão comunitária no Município de Celso Ramos, Estado de Santa Catarina.
 

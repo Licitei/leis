@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "1d3d97a243cbdb308c7fcfe5771f6369f7a0a019f1f45a07cb299d92e11c6340"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/5162393b-286e-4e2c-b8ba-f5dc92b1aae9/texto (capturada em 2026-11-04T19:50:32Z, SHA-256 da fonte `448fdd8ceaa63774b6712c9541af2017b696b12f81b29384ab480952595e21ea`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-09-16-399.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43924172. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/5162393b-286e-4e2c-b8ba-f5dc92b1aae9/texto (capturada em 2026-11-04T19:50:32Z, SHA-256 da fonte `448fdd8ceaa63774b6712c9541af2017b696b12f81b29384ab480952595e21ea`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-09-16-399.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43924172. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que outorga autorização à Associação Cultural Maraial para executar serviço de radiodifusão comunitária no Município de Maraial, Estado de Pernambuco.
 

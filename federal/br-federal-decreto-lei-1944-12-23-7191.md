@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "be549bfb0cb9d4c12833ff780fd5873e84d4cc4ff1b9d801b0d5c5cf5e2a569a"
-manifesto: "provas/decretos-leis-lacunas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "decreto-lei"
 urn: "urn:lex:br:federal:decreto.lei:1944-12-23;7191"
@@ -34,7 +34,7 @@ tipo_catalogo: "DEL"
 
 <!-- nota-edicao:inicio -->
 
-> **Decreto-Lei nº 7191 de 1944-12-23 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/ab9486a0-eb98-4724-b1c6-3560a3f9b7be/texto (capturada em 2026-11-04T19:32:51Z, SHA-256 `e1b93772642681f0ae6e79e6f1215e8f715d675e35a25b12d1c0647fe42136d7`). Snapshot: `provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1944-12-23-7191.html.xz`. O acervo não certifica vigência.
+> **Decreto-Lei nº 7191 de 1944-12-23 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/ab9486a0-eb98-4724-b1c6-3560a3f9b7be/texto (capturada em 2026-11-04T19:32:51Z, SHA-256 `e1b93772642681f0ae6e79e6f1215e8f715d675e35a25b12d1c0647fe42136d7`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1944-12-23-7191.html.xz`. O acervo não certifica vigência.
 >
 > Tipo de catálogo Senado: `DEL`. Subtipo `DEL-mpv` (se aplicável) é preservado; vínculos de conversão em MPV exigem evidência própria, sem fusão de documentos.
 >

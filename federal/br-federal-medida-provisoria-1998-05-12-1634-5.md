@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "e0f2933e31fd33ea37b9cc912b9a072214c826d55a1d9bd27c28985e7d8f9cae"
-manifesto: "provas/mps-pre-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pre-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:1998-05-12;1634-5"
@@ -34,7 +34,7 @@ tipo_catalogo: "MPV-cs"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 1634, reedição 5 de 1998-05-12 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/1ac922ef-cbaf-43bd-8e93-9e52d35d0b0a/texto (capturada em 2026-11-04T20:45:33Z, SHA-256 `b881c06ae7b62d9122f98bc972e03bb486cee3df10ae332a36143dd1b1463458`). Snapshot: `provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-05-12-1634-5.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 1634, reedição 5 de 1998-05-12 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/1ac922ef-cbaf-43bd-8e93-9e52d35d0b0a/texto (capturada em 2026-11-04T20:45:33Z, SHA-256 `b881c06ae7b62d9122f98bc972e03bb486cee3df10ae332a36143dd1b1463458`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-05-12-1634-5.html.xz`. O acervo não certifica vigência.
 >
 > Série histórica pré-EC 32/2001 (issue #95). Tipo de catálogo: `MPV-cs`. Identidade `numero[-reedicao]` preservada; não fundir com a numeração contínua pós-11/09/2001 (#84).
 >

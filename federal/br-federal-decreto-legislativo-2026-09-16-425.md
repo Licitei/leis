@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "393dfa558ed7ebdbf9cba61caa95d85b852be3e0db99a3eab7b0282819de9181"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/eda653d8-79f0-472e-b185-508f580736d7/texto (capturada em 2026-11-04T19:49:31Z, SHA-256 da fonte `427d19b606369ddc7ae4571cbfa17888f60b31a1dfa2901aed7340a706aa4342`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-09-16-425.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43926801. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/eda653d8-79f0-472e-b185-508f580736d7/texto (capturada em 2026-11-04T19:49:31Z, SHA-256 da fonte `427d19b606369ddc7ae4571cbfa17888f60b31a1dfa2901aed7340a706aa4342`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-09-16-425.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43926801. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a permissão outorgada à Moriá FM Ltda. para explorar serviço de radiodifusão sonora em frequência modulada no Município de Floraí, Estado do Paraná.
 

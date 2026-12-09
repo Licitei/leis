@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "8beba3dbfd8131234707213c02df2e40519f61e7214e699c079c5d613a7841b0"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559559/publicacao/15737588 (capturada em 2026-11-04T19:56:23Z, SHA-256 da fonte `69ac562934d736fc0b727e3eecc5961ec5f5ce88ae41b30f20968735e6521a96`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1989-09-21-17.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559559. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559559/publicacao/15737588 (capturada em 2026-11-04T19:56:23Z, SHA-256 da fonte `69ac562934d736fc0b727e3eecc5961ec5f5ce88ae41b30f20968735e6521a96`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1989-09-21-17.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559559. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: APROVA O REGIMENTO INTERNO DA CAMARA DOS DEPUTADOS.
 

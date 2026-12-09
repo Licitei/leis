@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 5
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "26a408653bc205ad44ea3564362feaf93a3056955a3b50d3e1df6dcf86d11717"
-manifesto: "provas/especies-historicas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "ato-complementar-1965-1978"
 urn: "urn:lex:br:federal:ato.complementar:1966-07-18;16"
@@ -35,7 +35,7 @@ fonte_canal: "senado-sigen"
 
 <!-- nota-edicao:inicio -->
 
-> **Ato Complementar nº 16 de 18/07/1966 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/372486/publicacao/15773433 (capturada em 2026-11-04T19:37:02Z, SHA-256 `e71a9af16bdf090135df0af9e00dc893efc00f37cfba016459bb12eaf3f87e57`). Snapshot: `provas/especies-historicas/fontes/br-federal-ato-complementar-1966-07-18-16.html.xz`. O acervo não certifica vigência.
+> **Ato Complementar nº 16 de 18/07/1966 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/372486/publicacao/15773433 (capturada em 2026-11-04T19:37:02Z, SHA-256 `e71a9af16bdf090135df0af9e00dc893efc00f37cfba016459bb12eaf3f87e57`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/fontes/br-federal-ato-complementar-1966-07-18-16.html.xz`. O acervo não certifica vigência.
 >
 > Espécie: `ato-complementar` / série `ato-complementar-1965-1978`. Não misturar com lei complementar nem com emendas à CF/1988. Denominação e texto seguem a fonte, sem normalização editorial de natureza jurídica. Canal de captura: `senado-sigen` (normas.leg.br não indexa a maioria destas espécies históricas).
 >

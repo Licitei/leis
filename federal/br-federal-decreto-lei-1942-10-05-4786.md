@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "cf01c1489600958337720ab97d0d73b29023c15fdcad6b1c5399a5eda031ca02"
-manifesto: "provas/decretos-leis-lacunas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "decreto-lei"
 urn: "urn:lex:br:federal:decreto.lei:1942-10-05;4786"
@@ -34,7 +34,7 @@ tipo_catalogo: "DEL"
 
 <!-- nota-edicao:inicio -->
 
-> **Decreto-Lei nº 4786 de 1942-10-05 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/24df4e06-8a98-4272-8101-c399c365c8ab/texto (capturada em 2026-11-04T20:46:03Z, SHA-256 `c0401fc7dfb770b662db51c6519f6e9c851efeaf48f1648b5eadc47f8b6a96e7`). Snapshot: `provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1942-10-05-4786.html.xz`. O acervo não certifica vigência.
+> **Decreto-Lei nº 4786 de 1942-10-05 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/24df4e06-8a98-4272-8101-c399c365c8ab/texto (capturada em 2026-11-04T20:46:03Z, SHA-256 `c0401fc7dfb770b662db51c6519f6e9c851efeaf48f1648b5eadc47f8b6a96e7`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1942-10-05-4786.html.xz`. O acervo não certifica vigência.
 >
 > Tipo de catálogo Senado: `DEL`. Subtipo `DEL-mpv` (se aplicável) é preservado; vínculos de conversão em MPV exigem evidência própria, sem fusão de documentos.
 >

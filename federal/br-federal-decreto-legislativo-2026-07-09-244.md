@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "67ad6659cd8e6b1295dd85f1a26e70ab0789068a2a3aaad52294db713fc82a96"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/4af7a905-cd5f-44bc-a844-37c3d39a032a/texto (capturada em 2026-11-04T20:10:55Z, SHA-256 da fonte `6003b8fa5a71d6ea7339bfcf529749537459eb428feba87b0efb1ea501210c24`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-09-244.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43537838. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/4af7a905-cd5f-44bc-a844-37c3d39a032a/texto (capturada em 2026-11-04T20:10:55Z, SHA-256 da fonte `6003b8fa5a71d6ea7339bfcf529749537459eb428feba87b0efb1ea501210c24`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-09-244.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43537838. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a permissão outorgada ao Sistema Imagem de Comunicação Ltda. para explorar serviço de radiodifusão sonora em frequência modulada no Município de São José do Rio Preto, Estado de São Paulo.
 

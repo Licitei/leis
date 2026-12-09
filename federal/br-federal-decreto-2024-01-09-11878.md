@@ -35,13 +35,13 @@ Presidência da República Casa Civil Secretaria Especial para Assuntos Jurídic
 
 <!-- nota-edicao:inicio -->
 
-> **Edição consolidada — Presidência da República — Planalto (lote atualizacao-planalto-licitacao, issue #93).** Fonte: https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/decreto/d11878.htm (capturada em 2026-11-04T19:07:11Z, SHA-256 da fonte `35c40b57c682d12eff0ff5537814dc2e4250cfad20aafbc7e23777d8d05fc276`, SHA-256 do conteúdo sem script de proteção `b3f68cae175f429e885e4a82f78dc7c7c80dc27f14bbdae172d68b9a7248f564`). Snapshot: `provas/atualizacao-planalto-licitacao/fontes/planalto-d11878.htm.xz`. O acervo não certifica vigência.
+> **Edição consolidada — Presidência da República — Planalto (lote atualizacao-planalto-licitacao, issue #93).** Fonte: https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/decreto/d11878.htm (capturada em 2026-11-04T19:07:11Z, SHA-256 da fonte `35c40b57c682d12eff0ff5537814dc2e4250cfad20aafbc7e23777d8d05fc276`, SHA-256 do conteúdo sem script de proteção `b3f68cae175f429e885e4a82f78dc7c7c80dc27f14bbdae172d68b9a7248f564`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/atualizacao-planalto-licitacao/fontes/planalto-d11878.htm.xz`. O acervo não certifica vigência.
 >
 > Texto entre `~~` é redação superada, vetada ou revogada que a fonte oficial mantém riscada; não é dispositivo em vigor. Notas de alteração da fonte foram preservadas.
 >
-> A edição anterior deste caminho está preservada como edição histórica em `federal/edicoes/br-federal-decreto-2024-01-09-11878-historica.md` (autenticada também por SHA-256 em `provas/atualizacao-planalto-licitacao/baseline-edicao-anterior.json`); não foi apagada silenciosamente.
+> A edição anterior deste caminho está preservada como edição histórica em `federal/edicoes/br-federal-decreto-2024-01-09-11878-historica.md` (autenticada também por SHA-256 em `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/atualizacao-planalto-licitacao/baseline-edicao-anterior.json`); não foi apagada silenciosamente.
 >
-> Prova: `provas/atualizacao-planalto-licitacao/reconciliacao-br-federal-decreto-2024-01-09-11878.json`. Contrato: `metadados/CONTRATO-atualizacao-planalto-licitacao.md`.
+> Prova: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/atualizacao-planalto-licitacao/reconciliacao-br-federal-decreto-2024-01-09-11878.json`. Contrato: `metadados/CONTRATO-atualizacao-planalto-licitacao.md`.
 >
 > 1 imagem(ns) institucional(is) do cabeçalho foram omitidas (brasão/logotipo sem texto jurídico).
 

@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 5
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "4982b67066ae9467b759cac77a67914e27e95d606476052dbc5505027b9e4698"
-manifesto: "provas/especies-historicas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "lei-constitucional-1938-1946"
 urn: "urn:lex:br:federal:lei.constitucional:1945-05-26;10"
@@ -35,7 +35,7 @@ fonte_canal: "senado-sigen"
 
 <!-- nota-edicao:inicio -->
 
-> **Lei Constitucional nº 10 de 26/05/1945 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/572922/publicacao/15808649 (capturada em 2026-11-04T19:31:28Z, SHA-256 `230a9cb3ac84ddb07f28b530e18fcf644b5644a414030bc73194c54cb3162ad7`). Snapshot: `provas/especies-historicas/fontes/br-federal-lei-constitucional-1945-05-26-10.html.xz`. O acervo não certifica vigência.
+> **Lei Constitucional nº 10 de 26/05/1945 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/572922/publicacao/15808649 (capturada em 2026-11-04T19:31:28Z, SHA-256 `230a9cb3ac84ddb07f28b530e18fcf644b5644a414030bc73194c54cb3162ad7`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/fontes/br-federal-lei-constitucional-1945-05-26-10.html.xz`. O acervo não certifica vigência.
 >
 > Espécie: `lei-constitucional` / série `lei-constitucional-1938-1946`. Não misturar com lei complementar nem com emendas à CF/1988. Denominação e texto seguem a fonte, sem normalização editorial de natureza jurídica. Canal de captura: `senado-sigen` (normas.leg.br não indexa a maioria destas espécies históricas).
 >

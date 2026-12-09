@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "c8295ee518abc330ab7314fe03993f37d106eb5fbd38c121de92cfe20a883665"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/c5480e2f-4113-493c-9833-f95917bb4e84/texto (capturada em 2026-11-05T12:57:00Z, SHA-256 da fonte `2646b750f92206c9f4b7a9c4a85c333ce7969a042cddfa84c7d5296c59c17058`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-143.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43382463. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/c5480e2f-4113-493c-9833-f95917bb4e84/texto (capturada em 2026-11-05T12:57:00Z, SHA-256 da fonte `2646b750f92206c9f4b7a9c4a85c333ce7969a042cddfa84c7d5296c59c17058`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-143.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43382463. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a concessão outorgada à Rádio Costa Azul Ltda. para explorar serviço de radiodifusão sonora em onda média, posteriormente adaptado para o serviço de radiodifusão sonora em frequência modulada, no Município de Ubatuba, Estado de São Paulo.
 

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "df6596c7f9347ee82c80cf5226e4ba3c719d8aa883de994a2232ff590f771d3e"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559790/publicacao/15727089 (capturada em 2026-11-04T19:18:44Z, SHA-256 da fonte `cd70a26ac4cd21d033aef63fe31ec2d42bbc2b1cde8a5f5e7f2a51b6536d8a19`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1990-10-18-29.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559790. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559790/publicacao/15727089 (capturada em 2026-11-04T19:18:44Z, SHA-256 da fonte `cd70a26ac4cd21d033aef63fe31ec2d42bbc2b1cde8a5f5e7f2a51b6536d8a19`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1990-10-18-29.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559790. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: CRIA O GRUPO PARLAMENTAR BRASIL-ESTADOS UNIDOS.
 

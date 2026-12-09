@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "8816125062669ced60256239e3fa2fa00cdf620efe85265dfc666d29cb22e492"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/17709892/publicacao/17709901 (capturada em 2026-11-05T11:23:25Z, SHA-256 da fonte `a7ec3e7d4698d179f5d644afdcfe3d6d1a989f2da973efdc033bea04782ffdf6`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2017-06-21-9.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/17709892. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/17709892/publicacao/17709901 (capturada em 2026-11-05T11:23:25Z, SHA-256 da fonte `a7ec3e7d4698d179f5d644afdcfe3d6d1a989f2da973efdc033bea04782ffdf6`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2017-06-21-9.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/17709892. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Acrescenta art. 9º-A à Resolução do Senado Federal nº 48, de 2007, para dispor sobre o intralimite de concessão de garantias pela União às operações de crédito interno e externo dos Estados, do Distrito Federal e dos Municípios.
 

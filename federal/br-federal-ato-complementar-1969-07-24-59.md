@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 5
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "a92f636b25aa56f878f391991ff8b15a0e1ed25cff995a9fcfd07eb8afdf194b"
-manifesto: "provas/especies-historicas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "ato-complementar-1965-1978"
 urn: "urn:lex:br:federal:ato.complementar:1969-07-24;59"
@@ -35,7 +35,7 @@ fonte_canal: "senado-sigen"
 
 <!-- nota-edicao:inicio -->
 
-> **Ato Complementar nº 59 de 24/07/1969 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/372529/publicacao/15642830 (capturada em 2026-11-04T19:34:58Z, SHA-256 `2242a59cd979bc9ef8d3d01dc76091adf28159af50443af86df059cf5019499c`). Snapshot: `provas/especies-historicas/fontes/br-federal-ato-complementar-1969-07-24-59.html.xz`. O acervo não certifica vigência.
+> **Ato Complementar nº 59 de 24/07/1969 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/372529/publicacao/15642830 (capturada em 2026-11-04T19:34:58Z, SHA-256 `2242a59cd979bc9ef8d3d01dc76091adf28159af50443af86df059cf5019499c`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/fontes/br-federal-ato-complementar-1969-07-24-59.html.xz`. O acervo não certifica vigência.
 >
 > Espécie: `ato-complementar` / série `ato-complementar-1965-1978`. Não misturar com lei complementar nem com emendas à CF/1988. Denominação e texto seguem a fonte, sem normalização editorial de natureza jurídica. Canal de captura: `senado-sigen` (normas.leg.br não indexa a maioria destas espécies históricas).
 >

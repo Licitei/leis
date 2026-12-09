@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "3a31d3f1491720976024527cffb3e72c54f562b0185e44704bab8e8692d97864"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560076/publicacao/15733187 (capturada em 2026-11-04T19:58:50Z, SHA-256 da fonte `752e3692501d5065c1a67361947a255f16a3cca6e622fb006cd2d206994aeb7e`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1985-11-05-48.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560076. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560076/publicacao/15733187 (capturada em 2026-11-04T19:58:50Z, SHA-256 da fonte `752e3692501d5065c1a67361947a255f16a3cca6e622fb006cd2d206994aeb7e`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1985-11-05-48.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560076. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: AUTORIZA O SENHOR DEPUTADO DASO COIMBRA A PARTICIPAR DE MISSÃO CULTURAL NO EXTERIOR.
 

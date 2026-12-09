@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "c2a955160af5122c465638fb68911ff5e8b770e4e6abec8dda05dcd9fd823767"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/d7aaf8be-9e64-492c-b593-9cb1c72b61bd/texto (capturada em 2026-11-05T13:02:59Z, SHA-256 da fonte `3556048118e2f217e18c190235ad1f2ff8aa6904500215bfe283439c3b65a1ef`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-01-259.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41797210. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/d7aaf8be-9e64-492c-b593-9cb1c72b61bd/texto (capturada em 2026-11-05T13:02:59Z, SHA-256 da fonte `3556048118e2f217e18c190235ad1f2ff8aa6904500215bfe283439c3b65a1ef`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-01-259.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41797210. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Comunitária para o Desenvolvimento de Carmópolis de Minas para executar serviço de radiodifusão comunitária no Município de Carmópolis de Minas, Estado de Minas Gerais.
 

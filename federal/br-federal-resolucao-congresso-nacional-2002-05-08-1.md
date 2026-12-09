@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "de9ea8c93b47973ff553eb4d97108564ae69b75dd0d77867b731da01c70c6f68"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/93091fef-cd28-48c9-a43a-d2dd0ffa1faf/texto (capturada em 2026-11-04T19:46:49Z, SHA-256 da fonte `b15d3f4b4954b8602654f472a9966ce2f082ec9a8d6ce8261e2b733067a8f9e6`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-2002-05-08-1.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561120. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/93091fef-cd28-48c9-a43a-d2dd0ffa1faf/texto (capturada em 2026-11-04T19:46:49Z, SHA-256 da fonte `b15d3f4b4954b8602654f472a9966ce2f082ec9a8d6ce8261e2b733067a8f9e6`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-2002-05-08-1.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561120. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: DISPÕE SOBRE A APRECIAÇÃO, PELO CONGRESSO NACIONAL, DAS MEDIDAS PROVISORIAS A QUE SE REFERE O ARTIGO 62 DA CONSTITUIÇÃO FEDERAL, E DA OUTRAS PROVIDENCIAS.
 

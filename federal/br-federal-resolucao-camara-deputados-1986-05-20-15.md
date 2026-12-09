@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "87cd117a0b54406f7b9c0fc9da23b87decd5e89fc6503898de08ec820287697e"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559518/publicacao/15731006 (capturada em 2026-11-04T19:58:00Z, SHA-256 da fonte `dd612623b420a8620a60bc513cdbc293dbd75aefe7617945c3a9103a27a89294`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1986-05-20-15.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559518. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559518/publicacao/15731006 (capturada em 2026-11-04T19:58:00Z, SHA-256 da fonte `dd612623b420a8620a60bc513cdbc293dbd75aefe7617945c3a9103a27a89294`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1986-05-20-15.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559518. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: AUTORIZA O SENHOR DEPUTADO DELSON SCARANO A PARTICIPAR DE MISSÃO CULTURAL NO EXTERIOR.
 

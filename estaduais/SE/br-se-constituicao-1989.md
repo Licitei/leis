@@ -1,6 +1,6 @@
 <!-- nota-edicao:inicio -->
 
-> **Constituição do Estado de Sergipe recuperada de fonte oficial (ALESE — Aleselegis).** Fonte: https://aleselegis.al.se.leg.br/Arquivo/Documents/legislacao/html/CE11989.html. Captura em 2026-11-04T20:18:13Z. SHA-256 do conteúdo `b362acc580fa6526d31e369470e5eb6c74e92e632f3ddf43505b4fca585ca982`. Snapshot: `provas/constituicoes-estaduais/SE/fontes/alese-constituicao-1989.html.xz`.
+> **Constituição do Estado de Sergipe recuperada de fonte oficial (ALESE — Aleselegis).** Fonte: https://aleselegis.al.se.leg.br/Arquivo/Documents/legislacao/html/CE11989.html. Captura em 2026-11-04T20:18:13Z. SHA-256 do conteúdo `b362acc580fa6526d31e369470e5eb6c74e92e632f3ddf43505b4fca585ca982`. Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/constituicoes-estaduais/SE/fontes/alese-constituicao-1989.html.xz`.
 >
 > Edição: compilada-informada-pela-fonte. Trechos riscados (`<s>`/`<strike>`) convertidos para `~~…~~` quando presentes no HTML. Não certifica vigência. Lista autônoma de emendas constitucionais estaduais aplicadas permanece pendente de inventário próprio.
 

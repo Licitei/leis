@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "f7ea7a74a286bc4c151ea0e242c9f56f73c927273c8d536402b7814c695d5f1f"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560385/publicacao/15735499 (capturada em 2026-11-04T20:29:20Z, SHA-256 da fonte `7d1749513d4ef144619c8b1f4d584afaabb5383b25d7cc76539928c93185ef16`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-11-21-90.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560385. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560385/publicacao/15735499 (capturada em 2026-11-04T20:29:20Z, SHA-256 da fonte `7d1749513d4ef144619c8b1f4d584afaabb5383b25d7cc76539928c93185ef16`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-11-21-90.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560385. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: AUTORIZA O SENHOR DEPUTADO SIEGFRIED HEUSER A PARTICIPAR DE MISSÃO CULTURAL NO EXTERIOR.
 

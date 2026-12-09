@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "81e8a0e4e5f296c5dc84d7f9cb2febec5578fa276be2c648b65112bab94323cd"
-manifesto: "provas/mps-pre-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pre-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:1998-05-28;1614-19"
@@ -34,7 +34,7 @@ tipo_catalogo: "MPV-cs"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 1614, reedição 19 de 1998-05-28 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/1cef9747-0ba4-4f40-be71-2f9adcadc7b5/texto (capturada em 2026-11-04T20:45:13Z, SHA-256 `1a918bfb74658442db6df9c182731b7795b0f0a58e26ea23f9033e824921995c`). Snapshot: `provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-05-28-1614-19.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 1614, reedição 19 de 1998-05-28 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/1cef9747-0ba4-4f40-be71-2f9adcadc7b5/texto (capturada em 2026-11-04T20:45:13Z, SHA-256 `1a918bfb74658442db6df9c182731b7795b0f0a58e26ea23f9033e824921995c`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-05-28-1614-19.html.xz`. O acervo não certifica vigência.
 >
 > Série histórica pré-EC 32/2001 (issue #95). Tipo de catálogo: `MPV-cs`. Identidade `numero[-reedicao]` preservada; não fundir com a numeração contínua pós-11/09/2001 (#84).
 >

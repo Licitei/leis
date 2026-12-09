@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "54f86880a6e3d8aae4ecfe40fe5ea1a5c09884bcc3edede39cd7f1ccd833d479"
-manifesto: "provas/mps-pre-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pre-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:1998-08-25;1662-3"
@@ -34,7 +34,7 @@ tipo_catalogo: "MPV-cs"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 1662, reedição 3 de 1998-08-25 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/7fd2c414-5a34-4abc-8451-186232447a3c/texto (capturada em 2026-11-04T20:43:30Z, SHA-256 `6d248c7ba7a7435181b3c834a187691de64236f99612096446b16f19b8965a9f`). Snapshot: `provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-08-25-1662-3.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 1662, reedição 3 de 1998-08-25 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/7fd2c414-5a34-4abc-8451-186232447a3c/texto (capturada em 2026-11-04T20:43:30Z, SHA-256 `6d248c7ba7a7435181b3c834a187691de64236f99612096446b16f19b8965a9f`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-08-25-1662-3.html.xz`. O acervo não certifica vigência.
 >
 > Série histórica pré-EC 32/2001 (issue #95). Tipo de catálogo: `MPV-cs`. Identidade `numero[-reedicao]` preservada; não fundir com a numeração contínua pós-11/09/2001 (#84).
 >

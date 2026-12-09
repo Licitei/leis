@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "af2804c234ea1afe0cc07afcc16ebb3f67bd02e1f28833aaaecd45a97ae252ce"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/9fea0ea9-19bb-4f76-b657-3aa71aae75aa/texto (capturada em 2026-11-04T20:09:52Z, SHA-256 da fonte `7f2c85040001eb11ba40c55e7688f22b20bbc7921107a7e838e2a61148cdfea8`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-16-289.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43564216. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/9fea0ea9-19bb-4f76-b657-3aa71aae75aa/texto (capturada em 2026-11-04T20:09:52Z, SHA-256 da fonte `7f2c85040001eb11ba40c55e7688f22b20bbc7921107a7e838e2a61148cdfea8`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-16-289.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43564216. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Comunitária e Cultural Projeto Vida para executar serviço de radiodifusão comunitária no Município de Igaratinga, Estado de Minas Gerais.
 

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "c3f706a60f4a6f8b325bb5399c235771764522796b80acb78b59ef5ce9812d8b"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/12ea86f8-82a2-426b-b579-a780c5d03712/texto (capturada em 2026-11-05T13:01:04Z, SHA-256 da fonte `efc8eec7221cfd4c0f2d5650a2995b4feb0c7a9db60fe7442159399ccb56fbbe`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-23-296.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41882604. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/12ea86f8-82a2-426b-b579-a780c5d03712/texto (capturada em 2026-11-05T13:01:04Z, SHA-256 da fonte `efc8eec7221cfd4c0f2d5650a2995b4feb0c7a9db60fe7442159399ccb56fbbe`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-23-296.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41882604. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Assistencial Soteropolitana para executar serviço de radiodifusão comunitária no Município de Salvador, Estado da Bahia.
 

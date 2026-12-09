@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "acd6d2339414a88b7f0998a412d98addea8b7624c49e9fc61a7f708b8488264e"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/e17a165f-c45c-47a1-abca-820378eb0d62/texto (capturada em 2026-11-05T12:58:23Z, SHA-256 da fonte `ff80a1855be4de82b6603cf44c094db5f12a7cb582dc413de53087dbd2424a31`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-05-04-42.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43240689. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/e17a165f-c45c-47a1-abca-820378eb0d62/texto (capturada em 2026-11-05T12:58:23Z, SHA-256 da fonte `ff80a1855be4de82b6603cf44c094db5f12a7cb582dc413de53087dbd2424a31`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-05-04-42.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43240689. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que outorga autorização à Associação Cultural Nordestina Asa Branca para executar serviço de radiodifusão comunitária no Município de Porto Nacional, Estado do Tocantins.
 

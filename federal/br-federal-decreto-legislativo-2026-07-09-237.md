@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "26f95ca1f55b2b9be9c930d5c07c6dc60d2b375e4c498e15ac075aa45766522f"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/d52dfd89-62c9-44a6-b212-4581d3d4aa0c/texto (capturada em 2026-11-04T20:10:15Z, SHA-256 da fonte `258933cfda7520169d49c2fe15d53a3abdee75e657bdf4221e84285fa1617d58`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-09-237.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43538080. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/d52dfd89-62c9-44a6-b212-4581d3d4aa0c/texto (capturada em 2026-11-04T20:10:15Z, SHA-256 da fonte `258933cfda7520169d49c2fe15d53a3abdee75e657bdf4221e84285fa1617d58`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-09-237.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43538080. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a permissão outorgada à Rádio Tingui Ltda., atualmente denominada Rádio Continental de Curitiba Ltda., para explorar serviço de radiodifusão sonora em frequência modulada no Município de Curitiba, Estado do Paraná.
 

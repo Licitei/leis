@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "ab60c16b66de8566d9c67ca58e3f0e078c0c923034c915d4c98c5e3aa4271cdc"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://normas.leg.br/api/public/binario/09ac99ec-50e0-4594-b22f-a9add7c4b72f/texto (capturada em 2026-11-04T20:24:20Z, SHA-256 da fonte `9524ca35c578d5daced38b0527bd92895d420c93636a6118db553cd759b2bdec`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2021-03-12-6.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/33329888. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://normas.leg.br/api/public/binario/09ac99ec-50e0-4594-b22f-a9add7c4b72f/texto (capturada em 2026-11-04T20:24:20Z, SHA-256 da fonte `9524ca35c578d5daced38b0527bd92895d420c93636a6118db553cd759b2bdec`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2021-03-12-6.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/33329888. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Altera o Regimento Interno do Senado Federal para criar a Comissão de Segurança Pública.
 

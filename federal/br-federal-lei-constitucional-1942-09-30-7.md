@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 5
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "828e9a160d44961eeeb8dbb68d29554f3d10bb49dd49e9ad8da00319a43c2895"
-manifesto: "provas/especies-historicas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "lei-constitucional-1938-1946"
 urn: "urn:lex:br:federal:lei.constitucional:1942-09-30;7"
@@ -35,7 +35,7 @@ fonte_canal: "senado-sigen"
 
 <!-- nota-edicao:inicio -->
 
-> **Lei Constitucional nº 7 de 30/09/1942 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/572919/publicacao/15713742 (capturada em 2026-11-04T19:31:37Z, SHA-256 `6c26097cc41d4c960c8d30c79a53163050b317910013ae6e71cf6f3cfb7dd316`). Snapshot: `provas/especies-historicas/fontes/br-federal-lei-constitucional-1942-09-30-7.html.xz`. O acervo não certifica vigência.
+> **Lei Constitucional nº 7 de 30/09/1942 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/572919/publicacao/15713742 (capturada em 2026-11-04T19:31:37Z, SHA-256 `6c26097cc41d4c960c8d30c79a53163050b317910013ae6e71cf6f3cfb7dd316`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/fontes/br-federal-lei-constitucional-1942-09-30-7.html.xz`. O acervo não certifica vigência.
 >
 > Espécie: `lei-constitucional` / série `lei-constitucional-1938-1946`. Não misturar com lei complementar nem com emendas à CF/1988. Denominação e texto seguem a fonte, sem normalização editorial de natureza jurídica. Canal de captura: `senado-sigen` (normas.leg.br não indexa a maioria destas espécies históricas).
 >

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "5a7e8bd2d666a77f92b317ad4d0bfd3ba66ab9d33e4c72738b20d56290e47e3f"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559433/publicacao/15724433 (capturada em 2026-11-04T20:34:47Z, SHA-256 da fonte `9f93791d06e4a56dd25bd267ddc1bceef159001b3596f51c2e36a9addeef6296`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1983-04-27-11.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559433. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559433/publicacao/15724433 (capturada em 2026-11-04T20:34:47Z, SHA-256 da fonte `9f93791d06e4a56dd25bd267ddc1bceef159001b3596f51c2e36a9addeef6296`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1983-04-27-11.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559433. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: AUTORIZA O SENHOR DEPUTADO JOÃO HERCULINO A PARTICIPAR DE MISSÃO CULTURAL NO EXTERIOR.
 

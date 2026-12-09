@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "1de2eae51fb6eda74c54d518206f587c54d06c7c1f4ed31e309c4d94407b7954"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/26318059/publicacao/26318155 (capturada em 2026-11-05T11:22:51Z, SHA-256 da fonte `f9273852fe32574a02ada110070de7820f5b14093dbf5c4398df5770f14cf21f`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2017-12-11-27.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/26318059. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/26318059/publicacao/26318155 (capturada em 2026-11-05T11:22:51Z, SHA-256 da fonte `f9273852fe32574a02ada110070de7820f5b14093dbf5c4398df5770f14cf21f`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2017-12-11-27.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/26318059. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Institui a Comenda do Mérito Futebolístico Associação Chapecoense de Futebol, a ser conferida pelo Senado Federal a pessoas jurídicas e a atletas, dirigentes e demais profissionais que tenham se destacado em competições esportivas ou na promoção do futebol.
 

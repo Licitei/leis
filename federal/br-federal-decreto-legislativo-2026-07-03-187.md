@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "4080db29376fed5c3339fb5b1f43cea4a482607785cdbd5ccb792d719869d240"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/5e77d7e4-8512-4077-b7a3-d51593946bc5/texto (capturada em 2026-11-04T20:11:26Z, SHA-256 da fonte `1f1d62c29dcd09c014a34068371d033fd4d7c6298b201328609c773608256045`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-03-187.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43485869. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/5e77d7e4-8512-4077-b7a3-d51593946bc5/texto (capturada em 2026-11-04T20:11:26Z, SHA-256 da fonte `1f1d62c29dcd09c014a34068371d033fd4d7c6298b201328609c773608256045`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-03-187.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43485869. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Comunitária Ação e Cidadania para o Desenvolvimento Social, Cultural e Artístico para executar serviço de radiodifusão comunitária no Município de Iaçu, Estado da Bahia.
 

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "c2e521d62036e6d714fdfdb459a0fb07a499ad68ff948b245220250e82513fcf"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/38031451/publicacao/38037044 (capturada em 2026-11-04T20:18:06Z, SHA-256 da fonte `e67759ae3c2951cd633d98b46310f15a9efb4539a64bca7ef77b3ee756b2c5cc`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2023-12-26-45.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/38031451. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/38031451/publicacao/38037044 (capturada em 2026-11-04T20:18:06Z, SHA-256 da fonte `e67759ae3c2951cd633d98b46310f15a9efb4539a64bca7ef77b3ee756b2c5cc`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2023-12-26-45.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/38031451. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Estado do Rio Grande do Sul a contratar operação de crédito externo com o Banco Interamericano de Desenvolvimento (BID), com garantia da República Federativa do Brasil, no valor de até US$ 500.000.000,00 (quinhentos milhões de dólares dos Estados Unidos da América).
 

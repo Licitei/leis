@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "ae27e9c8c28d54d8a227e593c39daa58c9b4df850d5dcbaa3e3b9d58059c6fdc"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/e979d1ae-f392-49af-bca8-5b5ebf7b779c/texto (capturada em 2026-11-04T20:07:01Z, SHA-256 da fonte `ef1c398c773d4b4fb20150f5c432237ea828dd2461691ca26e2269db7443ca80`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-24-364.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43700568. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/e979d1ae-f392-49af-bca8-5b5ebf7b779c/texto (capturada em 2026-11-04T20:07:01Z, SHA-256 da fonte `ef1c398c773d4b4fb20150f5c432237ea828dd2461691ca26e2269db7443ca80`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-24-364.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43700568. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Cultural Comunitária de Pedreiras para executar serviço de radiodifusão comunitária no Município de Pedreiras, Estado do Maranhão.
 

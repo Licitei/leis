@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "f5edd4a80cbe59fd214a2afbba74ab200ab153d5b3698eaaa1cd525eef6eec9f"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/1048f12c-be9b-49ef-85f1-516cc38d1e4e/texto (capturada em 2026-11-05T13:01:49Z, SHA-256 da fonte `8eb626b3ca550c510de3b94aa12651271ccca2ba230bf9a7299c420e31b9bfdf`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-08-280.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41818218. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/1048f12c-be9b-49ef-85f1-516cc38d1e4e/texto (capturada em 2026-11-05T13:01:49Z, SHA-256 da fonte `8eb626b3ca550c510de3b94aa12651271ccca2ba230bf9a7299c420e31b9bfdf`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-08-280.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41818218. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Comunitária de Comunicação e Cultura Nossa Missão para executar serviço de radiodifusão comunitária no Município de Passos, Estado de Minas Gerais.
 

@@ -24,7 +24,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "af4968e773eae48fa467737ed7efa7a167ce36fb06b37288e045c758d10641dc"
-manifesto: "provas/federal-decretos-8001-9000/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/manifesto.json"
 contrato_versao: 1
 ---
 
@@ -32,13 +32,13 @@ contrato_versao: 1
 
 <!-- nota-edicao:inicio -->
 
-> **Edição histórica — Câmara dos Deputados — LegIn.** Fonte: https://www2.camara.gov.br/legin/fed/decret/2015/decreto-8596-18-dezembro-2015-782128-publicacaooriginal-148996-pe.html (capturada em 2026-11-04T20:24:33Z, SHA-256 da fonte `516eb4cd14fbfc0a9c6d59408355e0603407c85bde4dc23fc9cb02eec6111987`, SHA-256 do conteúdo sem script de proteção `516eb4cd14fbfc0a9c6d59408355e0603407c85bde4dc23fc9cb02eec6111987`). Snapshot: `provas/federal-decretos-8001-9000/fontes/camara-D8596.htm.xz`. O acervo não certifica vigência.
+> **Edição histórica — Câmara dos Deputados — LegIn.** Fonte: https://www2.camara.gov.br/legin/fed/decret/2015/decreto-8596-18-dezembro-2015-782128-publicacaooriginal-148996-pe.html (capturada em 2026-11-04T20:24:33Z, SHA-256 da fonte `516eb4cd14fbfc0a9c6d59408355e0603407c85bde4dc23fc9cb02eec6111987`, SHA-256 do conteúdo sem script de proteção `516eb4cd14fbfc0a9c6d59408355e0603407c85bde4dc23fc9cb02eec6111987`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/fontes/camara-D8596.htm.xz`. O acervo não certifica vigência.
 >
 > Página oficial da Câmara (publicação original). Notas, remissões, tabelas e trechos riscados da região normativa foram preservados literalmente.
 >
 > Texto entre `~~` é redação superada, vetada ou revogada que a fonte oficial mantém riscada; não é dispositivo em vigor. A presença deste arquivo no acervo não indica vigência.
 >
-> Prova de cobertura fonte→Markdown e reconversão: `provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2015-12-18-8596.json`.
+> Prova de cobertura fonte→Markdown e reconversão: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2015-12-18-8596.json`.
 
 <!-- nota-edicao:fim -->
 

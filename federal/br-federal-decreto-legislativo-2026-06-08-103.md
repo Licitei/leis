@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "92982d12dc4109f579fb57583ddbf26cd09614e35b39d4b4e999e926ad8ad131"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/d90f2ecc-dc06-4ce1-9dd5-7752e8847728/texto (capturada em 2026-11-04T20:13:44Z, SHA-256 da fonte `c2fc59e9adb9b902b5fabe73baa3e0ddf5785382038a98cccf0a611f9c2131e6`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-103.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43384606. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/d90f2ecc-dc06-4ce1-9dd5-7752e8847728/texto (capturada em 2026-11-04T20:13:44Z, SHA-256 da fonte `c2fc59e9adb9b902b5fabe73baa3e0ddf5785382038a98cccf0a611f9c2131e6`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-103.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43384606. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada ao Instituto de Radiodifusão de Desenvolvimento Comunitário de Mucambo para executar serviço de radiodifusão comunitária no Município de Mucambo, Estado do Ceará.
 

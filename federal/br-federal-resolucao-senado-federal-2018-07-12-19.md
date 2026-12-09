@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "4d45a25306929b7313139e0fa6b11c2c253d48eeb198200f6b27c6d919e77e5b"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/27440315/publicacao/27440551 (capturada em 2026-11-05T11:21:51Z, SHA-256 da fonte `e685bdfc596d9b4976ca3ec990a243356541cf88527439e88577ae9d713147a1`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2018-07-12-19.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/27440315. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/27440315/publicacao/27440551 (capturada em 2026-11-05T11:21:51Z, SHA-256 da fonte `e685bdfc596d9b4976ca3ec990a243356541cf88527439e88577ae9d713147a1`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2018-07-12-19.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/27440315. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza a concessão de garantia da República Federativa do Brasil à operação de crédito externo a ser contratada pela Financiadora de Estudos e Projetos (Finep) com o Banco Interamericano de Desenvolvimento (BID), no valor de até US$ 600.000.000,00 (seiscentos milhões de dólares dos Estados Unidos da América).
 

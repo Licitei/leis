@@ -24,7 +24,7 @@ tabelas: 1
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "f0f1ac7d90ec08251771d5807d1fe606e42bf18d82de00f9ca17330363e38087"
-manifesto: "provas/federal-decretos-8001-9000/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/manifesto.json"
 contrato_versao: 1
 ---
 
@@ -32,13 +32,13 @@ contrato_versao: 1
 
 <!-- nota-edicao:inicio -->
 
-> **Edição histórica — Câmara dos Deputados — LegIn.** Fonte: https://www2.camara.gov.br/legin/fed/decret/2016/decreto-8656-29-janeiro-2016-782316-publicacaooriginal-149338-pe.html (capturada em 2026-11-04T20:25:15Z, SHA-256 da fonte `f4d54b14b349da03ef210596aa80411f65a2eb3eeeabf4639ed923f4e5a8d43c`, SHA-256 do conteúdo sem script de proteção `f4d54b14b349da03ef210596aa80411f65a2eb3eeeabf4639ed923f4e5a8d43c`). Snapshot: `provas/federal-decretos-8001-9000/fontes/camara-D8656.htm.xz`. O acervo não certifica vigência.
+> **Edição histórica — Câmara dos Deputados — LegIn.** Fonte: https://www2.camara.gov.br/legin/fed/decret/2016/decreto-8656-29-janeiro-2016-782316-publicacaooriginal-149338-pe.html (capturada em 2026-11-04T20:25:15Z, SHA-256 da fonte `f4d54b14b349da03ef210596aa80411f65a2eb3eeeabf4639ed923f4e5a8d43c`, SHA-256 do conteúdo sem script de proteção `f4d54b14b349da03ef210596aa80411f65a2eb3eeeabf4639ed923f4e5a8d43c`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/fontes/camara-D8656.htm.xz`. O acervo não certifica vigência.
 >
 > Página oficial da Câmara (publicação original). Notas, remissões, tabelas e trechos riscados da região normativa foram preservados literalmente.
 >
 > Texto entre `~~` é redação superada, vetada ou revogada que a fonte oficial mantém riscada; não é dispositivo em vigor. A presença deste arquivo no acervo não indica vigência.
 >
-> Prova de cobertura fonte→Markdown e reconversão: `provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2016-01-29-8656.json`.
+> Prova de cobertura fonte→Markdown e reconversão: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2016-01-29-8656.json`.
 >
 > 1 tabela(s) da fonte foram convertidas para Markdown/`<table>` no corpo.
 

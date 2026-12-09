@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 5
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "ebceac6c106e1e34c44087146d34b7031500e7f3ab89808b716537b5cffa6d54"
-manifesto: "provas/especies-historicas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "ato-complementar-1965-1978"
 urn: "urn:lex:br:federal:ato.complementar:1967-03-13;36"
@@ -35,7 +35,7 @@ fonte_canal: "senado-sigen"
 
 <!-- nota-edicao:inicio -->
 
-> **Ato Complementar nº 36 de 13/03/1967 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/372506/publicacao/15642736 (capturada em 2026-11-04T19:36:06Z, SHA-256 `580dc02324b96e7b4688c4854e25ae9a133fcff2da9acc6fdb20239a95db9f58`). Snapshot: `provas/especies-historicas/fontes/br-federal-ato-complementar-1967-03-13-36.html.xz`. O acervo não certifica vigência.
+> **Ato Complementar nº 36 de 13/03/1967 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/372506/publicacao/15642736 (capturada em 2026-11-04T19:36:06Z, SHA-256 `580dc02324b96e7b4688c4854e25ae9a133fcff2da9acc6fdb20239a95db9f58`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/fontes/br-federal-ato-complementar-1967-03-13-36.html.xz`. O acervo não certifica vigência.
 >
 > Espécie: `ato-complementar` / série `ato-complementar-1965-1978`. Não misturar com lei complementar nem com emendas à CF/1988. Denominação e texto seguem a fonte, sem normalização editorial de natureza jurídica. Canal de captura: `senado-sigen` (normas.leg.br não indexa a maioria destas espécies históricas).
 >

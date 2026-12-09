@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "a5ed76c0a50e549390f8b1bc2e53bfb8c1a0aab989703fa28e28158ad0c0a831"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/6bccbc4b-de14-4995-97be-1405bfa8ed0f/texto (capturada em 2026-11-05T13:02:16Z, SHA-256 da fonte `304bba706fc43cdb1bba59c61cf45c9e7c02d66734a6a4c9122acfa9807023df`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-01-237.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41796994. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/6bccbc4b-de14-4995-97be-1405bfa8ed0f/texto (capturada em 2026-11-05T13:02:16Z, SHA-256 da fonte `304bba706fc43cdb1bba59c61cf45c9e7c02d66734a6a4c9122acfa9807023df`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-01-237.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41796994. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que outorga autorização à Associação Coloniense de Radiodifusão Comunitária para executar serviço de radiodifusão comunitária no Município de Colônia do Piauí, Estado do Piauí.
 

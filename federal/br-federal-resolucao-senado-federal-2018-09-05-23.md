@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "d98eea7d5abdcf566fa468f8815c6890d6a1562461180af8849fb9d410adc61e"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/27471556/publicacao/27472482 (capturada em 2026-11-05T11:21:44Z, SHA-256 da fonte `e00a96812bab5b4fb2686e8073e3377ef502b2f31317e90af1eacb882d9d17ea`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2018-09-05-23.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/27471556. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/27471556/publicacao/27472482 (capturada em 2026-11-05T11:21:44Z, SHA-256 da fonte `e00a96812bab5b4fb2686e8073e3377ef502b2f31317e90af1eacb882d9d17ea`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2018-09-05-23.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/27471556. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Município de Porto Alegre (RS) a contratar operação de crédito externo, com garantia da República Federativa do Brasil, com o Banco Interamericano de Desenvolvimento (BID), no valor de até US$ 80.800.000,00 (oitenta milhões e oitocentos mil dólares dos Estados Unidos da América).
 

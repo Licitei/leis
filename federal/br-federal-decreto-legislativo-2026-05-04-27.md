@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "1ebeb60aa270d6fdf1757d3fd4e8b5ad040bd6c80f701548a5ac31b297b61a9b"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/7c0c72db-83f5-4355-926d-0586d6b9c64a/texto (capturada em 2026-11-05T12:58:50Z, SHA-256 da fonte `7f1b18aa32b372d47b5acf6a2624668b2e568a80e5ae9028ede0c2eaaf00da3a`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-05-04-27.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43247986. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/7c0c72db-83f5-4355-926d-0586d6b9c64a/texto (capturada em 2026-11-05T12:58:50Z, SHA-256 da fonte `7f1b18aa32b372d47b5acf6a2624668b2e568a80e5ae9028ede0c2eaaf00da3a`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-05-04-27.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43247986. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que outorga autorização à Associação Comunitária Imprensa FM para executar serviço de radiodifusão comunitária no Município de Aracaju, Estado de Sergipe.
 

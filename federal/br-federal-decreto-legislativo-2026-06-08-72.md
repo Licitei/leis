@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "c409d529da4171ea66263e62339f2c0c2280ce3a12e721aa883bf0d987948f0d"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/4bcb776a-87f4-4bee-abe0-6fb11d41658c/texto (capturada em 2026-11-05T12:56:58Z, SHA-256 da fonte `e724889b517c4d6140736f629bc0d072d3db35a09bdc04f1ac8e2b5d53102b21`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-72.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43382932. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/4bcb776a-87f4-4bee-abe0-6fb11d41658c/texto (capturada em 2026-11-05T12:56:58Z, SHA-256 da fonte `e724889b517c4d6140736f629bc0d072d3db35a09bdc04f1ac8e2b5d53102b21`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-72.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43382932. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação e Movimento Comunitário Rádio Paz Serrana FM para executar serviço de radiodifusão comunitária no Município de Lages, Estado de Santa Catarina.
 

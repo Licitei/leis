@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "a265ebce0427433b2705fc793ccef887ec496b97e48175b8134377c24ac85fd9"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/fa625018-b716-4b19-b0ea-1340129465dc/texto (capturada em 2026-11-04T20:06:49Z, SHA-256 da fonte `29eba0f8dee00c2a757c84e4491fa181a2595d5ba356373f2d0353576a31225b`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-24-367.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43700717. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/fa625018-b716-4b19-b0ea-1340129465dc/texto (capturada em 2026-11-04T20:06:49Z, SHA-256 da fonte `29eba0f8dee00c2a757c84e4491fa181a2595d5ba356373f2d0353576a31225b`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-24-367.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43700717. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a permissão outorgada à Moriá FM Ltda. para explorar serviço de radiodifusão sonora em frequência modulada no Município de Iguaraçu, Estado do Paraná.
 

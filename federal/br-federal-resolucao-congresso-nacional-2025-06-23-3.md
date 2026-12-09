@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "064db4cd152ca7b6a81a98a9064c88ce6fdc1cea2d0ce9d1becd5edabe7470f8"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/41071435/publicacao/41072559 (capturada em 2026-11-04T19:45:42Z, SHA-256 da fonte `3017aae5ee5e859d15d70165f82974242b675cfb84287e3c38ab4b57d76862a7`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-2025-06-23-3.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41071435. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/41071435/publicacao/41072559 (capturada em 2026-11-04T19:45:42Z, SHA-256 da fonte `3017aae5ee5e859d15d70165f82974242b675cfb84287e3c38ab4b57d76862a7`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-2025-06-23-3.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41071435. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Altera a Resolução nº 1, de 1970 - CN (Regimento Comum do Congresso Nacional), para instituir a Liderança da Oposição no Congresso Nacional.
 

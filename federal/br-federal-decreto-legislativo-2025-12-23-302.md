@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "3278a2f231ca34efef66e46eb9e0a6592ad6e41f2c693706d7c98daa434e264a"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/9e6c93c4-3ee1-4dac-8b9b-8b1a7a5637bf/texto (capturada em 2026-11-05T13:01:06Z, SHA-256 da fonte `854f1ec8d85560e8cfeb906499806bb5a75226a70776e014b97c8be1c6da20d0`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-23-302.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41882894. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/9e6c93c4-3ee1-4dac-8b9b-8b1a7a5637bf/texto (capturada em 2026-11-05T13:01:06Z, SHA-256 da fonte `854f1ec8d85560e8cfeb906499806bb5a75226a70776e014b97c8be1c6da20d0`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-23-302.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41882894. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que outorga permissão ao Município de Catanduva para explorar serviço de radiodifusão sonora em frequência modulada no Município de Catanduva, Estado de São Paulo.
 

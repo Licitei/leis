@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "8e5d5dda484eb62d948653f3e554a8e214758a971a81520a373cb56861eac5e5"
-manifesto: "provas/decretos-leis-lacunas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "decreto-lei"
 urn: "urn:lex:br:federal:decreto.lei:1942-12-19;5120"
@@ -34,7 +34,7 @@ tipo_catalogo: "DEL"
 
 <!-- nota-edicao:inicio -->
 
-> **Decreto-Lei nº 5120 de 1942-12-19 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/f65e85cd-b9df-4416-83c8-a5d3dc8eec07/texto (capturada em 2026-11-04T20:45:59Z, SHA-256 `b0a69539b8885c1e08623f829ec61b8a72a41bbbb545227d2908b3be391e423a`). Snapshot: `provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1942-12-19-5120.html.xz`. O acervo não certifica vigência.
+> **Decreto-Lei nº 5120 de 1942-12-19 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/f65e85cd-b9df-4416-83c8-a5d3dc8eec07/texto (capturada em 2026-11-04T20:45:59Z, SHA-256 `b0a69539b8885c1e08623f829ec61b8a72a41bbbb545227d2908b3be391e423a`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1942-12-19-5120.html.xz`. O acervo não certifica vigência.
 >
 > Tipo de catálogo Senado: `DEL`. Subtipo `DEL-mpv` (se aplicável) é preservado; vínculos de conversão em MPV exigem evidência própria, sem fusão de documentos.
 >
