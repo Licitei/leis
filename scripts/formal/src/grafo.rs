@@ -139,9 +139,6 @@ fn hash64(s: &str) -> String {
 }
 
 struct FonteNorma {
-    path: PathBuf,
-    texto: String,
-    norma: estrutura::Norma,
     norma_id: String,
     edicao_id: String,
     edicao_tipo: String,
@@ -156,7 +153,8 @@ fn base_id(base: &str) -> String {
         .to_string()
 }
 
-static RE_ART_SEM_PONTO: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?m)^Art (\d)").unwrap());
+static RE_ART_SEM_PONTO: LazyLock<Regex> =
+    LazyLock::new(|| crate::compilar_regex(r"(?m)^Art (\d)"));
 
 pub(crate) fn normalizar_fonte_para_grafo(texto: &str) -> std::borrow::Cow<'_, str> {
     RE_ART_SEM_PONTO.replace_all(texto, "Art. $1")
@@ -195,9 +193,6 @@ fn carregar_fonte(path: &Path) -> Option<FonteNorma> {
     let linhas = mapa_linhas(&texto, &norma);
     let regra = vigencia_padrao(&texto, &norma.meta, Some(norma_id.clone()));
     Some(FonteNorma {
-        path: path.into(),
-        texto,
-        norma,
         norma_id,
         edicao_id,
         edicao_tipo,
@@ -251,8 +246,9 @@ pub fn fontes_piloto(root: &Path) -> BTreeMap<String, Vec<PathBuf>> {
 }
 
 static NOME_FEDERAL: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"^br-federal-(.+?)-(\d{4})-(\d{2})-(\d{2})-([^.]+?)(?:-consolidada|-planalto)?$")
-        .unwrap()
+    crate::compilar_regex(
+        r"^br-federal-(.+?)-(\d{4})-(\d{2})-(\d{2})-([^.]+?)(?:-consolidada|-planalto)?$",
+    )
 });
 
 struct AtoResolvido {
@@ -262,11 +258,10 @@ struct AtoResolvido {
 }
 
 static RE_NORMA_CITADA_META: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(concat!(
+    crate::compilar_regex(concat!(
         r"(?i)(Lei\s+Complementar|Lei|Decreto-Lei|Decreto|Medida\s+Provis[óo]ria|Emenda\s+Constitucional)",
         r"\s+n[º°o.]?\s*([\d.]+)(?:\s*,\s*de\s*([^,;]+))?"
     ))
-    .unwrap()
 });
 
 fn percorrer_json(v: &serde_json::Value, out: &mut HashMap<(String, String, u32), DataJuridica>) {
@@ -287,8 +282,7 @@ fn percorrer_json(v: &serde_json::Value, out: &mut HashMap<(String, String, u32)
                         let ano = c.get(3).and_then(|x| {
                             x.as_str()
                                 .split(|ch: char| !ch.is_ascii_digit())
-                                .filter(|p| p.len() == 4)
-                                .last()
+                                .rfind(|p| p.len() == 4)
                                 .and_then(|p| p.parse::<u32>().ok())
                         });
                         if let Some(ano) = ano {
@@ -341,15 +335,17 @@ fn publicacoes_em_metadados(root: &Path) -> HashMap<(String, String, u32), DataJ
     out
 }
 
+type IndicePorNumero = HashMap<(String, String), Vec<(u32, String, PathBuf)>>;
+
 struct IndiceAtos {
-    por_numero: HashMap<(String, String), Vec<(u32, String, PathBuf)>>,
+    por_numero: IndicePorNumero,
     publicacoes: HashMap<(String, String, u32), DataJuridica>,
     cache: HashMap<PathBuf, Option<AtoResolvido>>,
 }
 
 impl IndiceAtos {
     fn novo(root: &Path) -> Self {
-        let mut por_numero: HashMap<(String, String), Vec<(u32, String, PathBuf)>> = HashMap::new();
+        let mut por_numero: IndicePorNumero = HashMap::new();
         let dir = root.join("federal");
         if let Ok(rd) = fs::read_dir(dir) {
             for e in rd.flatten() {
@@ -444,7 +440,6 @@ impl Clone for AtoResolvido {
 
 #[derive(Clone)]
 struct Evento {
-    caminho: String,
     estado: EstadoDispositivo,
     redacao: Option<String>,
     inicio: DataJuridica,
@@ -499,7 +494,6 @@ struct LinhaMp {
     desfecho: DesfechoMp,
     fonte: String,
     fonte_tramitacoes: String,
-    evidencia: String,
 }
 
 #[derive(Debug, Deserialize)]
@@ -507,11 +501,9 @@ struct DesfechoMp {
     tipo: String,
     data_encerramento: Option<String>,
     ato_declaratorio: Option<String>,
-    data_ato_declaratorio: Option<String>,
     lei_numero: Option<String>,
     lei_data: Option<String>,
     data: Option<String>,
-    estimado: Option<bool>,
 }
 
 const MPS_JSONL: &str = include_str!("../dados/mps.jsonl");
@@ -520,7 +512,7 @@ static MPS: LazyLock<Vec<LinhaMp>> = LazyLock::new(|| {
     MPS_JSONL
         .lines()
         .filter(|l| !l.trim().is_empty())
-        .map(|l| serde_json::from_str(l).unwrap())
+        .filter_map(|l| serde_json::from_str(l).ok())
         .collect()
 });
 
@@ -577,7 +569,9 @@ fn coletar_eventos(
     let mut divergencias = Vec::new();
     let mut ordem = 0usize;
     let mut vistos = HashSet::new();
-    let primeira = fontes.first().expect("pelo menos uma fonte");
+    let Some(primeira) = fontes.first() else {
+        return (por_cam, divergencias);
+    };
     let original_data = primeira.regra.inicio.clone();
     let norma_id = primeira.norma_id.clone();
 
@@ -601,7 +595,9 @@ fn coletar_eventos(
                 operacionais.sort_by_key(|n| n.ato.as_ref().and_then(|a| a.ano).unwrap_or(0));
                 let mut empurrou = false;
                 for nota in operacionais {
-                    let ato_c = nota.ato.clone().unwrap();
+                    let Some(ato_c) = nota.ato.clone() else {
+                        continue;
+                    };
                     let (ato_ref, mut inicio, mut efeitos, achou, regra_resolvida) =
                         match indice.resolver_opt(&ato_c.tipo, &ato_c.numero, ato_c.ano) {
                             Some(r) => {
@@ -683,7 +679,6 @@ fn coletar_eventos(
                     };
                     if nota.operacao == OperacaoAnotacao::Revogacao && !ln.texto.is_empty() {
                         let anterior = Evento {
-                            caminho: cam.clone(),
                             estado: EstadoDispositivo::Vigente,
                             redacao: Some(ln.texto.clone()),
                             inicio: original_data.clone(),
@@ -718,7 +713,6 @@ fn coletar_eventos(
                     );
                     if vistos.insert(chave) {
                         por_cam.entry(cam.clone()).or_default().push(Evento {
-                            caminho: cam.clone(),
                             estado,
                             redacao,
                             inicio: inicio.clone(),
@@ -770,7 +764,6 @@ fn coletar_eventos(
                                         );
                                         if vistos.insert(chave) {
                                             por_cam.entry(cam.clone()).or_default().push(Evento {
-                                                caminho: cam.clone(),
                                                 estado: estado_inst,
                                                 redacao: redacao_inst,
                                                 inicio: inicio.clone(),
@@ -803,7 +796,6 @@ fn coletar_eventos(
                         let mut ato_cad = ato_ref.clone();
                         ato_cad.tipo_ato = origem_fim.into();
                         por_cam.entry(cam.clone()).or_default().push(Evento {
-                            caminho: cam.clone(),
                             estado: EstadoDispositivo::CaducadoMp,
                             redacao: None,
                             inicio: DataJuridica::exata(
@@ -845,7 +837,6 @@ fn coletar_eventos(
                         );
                         if vistos.insert(chave) {
                             por_cam.entry(cam.clone()).or_default().push(Evento {
-                                caminho: cam.clone(),
                                 estado,
                                 redacao,
                                 inicio: original_data.clone(),
@@ -976,7 +967,7 @@ impl ResolverOpt for IndiceAtos {
 }
 
 static RE_ROTULO_PAR: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"(?i)^(?:par[áa]grafo\s+[úu]nico|§\s*\d+(?:º|°)?)\.?\s*").unwrap()
+    crate::compilar_regex(r"(?i)^(?:par[áa]grafo\s+[úu]nico|§\s*\d+(?:º|°)?)\.?\s*")
 });
 
 fn sem_rotulo_paragrafo(s: &str) -> String {
@@ -1217,19 +1208,17 @@ fn construir_versoes(
 }
 
 static RE_LEI_NOMEADA: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"(?i)\bLei\s+n[º°o.]?\s*([\d.]+)\s*,\s*de\s*([^;,]+)").unwrap());
+    LazyLock::new(|| crate::compilar_regex(r"(?i)\bLei\s+n[º°o.]?\s*([\d.]+)\s*,\s*de\s*([^;,]+)"));
 static RE_FAIXA_ARTS_LEI: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(concat!(
+    crate::compilar_regex(concat!(
         r"(?i)arts\.\s*(\d+)\s*a\s*(\d+)(?:-[A-Z])?\s+da\s+Lei\s+n[º°o.]?\s*([\d.]+)",
         r"\s*,\s*de\s*([^;,]+)"
     ))
-    .unwrap()
 });
 
 fn ano_no_texto(s: &str) -> Option<u32> {
     s.split(|c: char| !c.is_ascii_digit())
-        .filter(|x| x.len() == 4)
-        .last()
+        .rfind(|x| x.len() == 4)
         .and_then(|x| x.parse().ok())
 }
 
@@ -1309,7 +1298,7 @@ fn coletar_revogacoes_diferidas(
     out
 }
 
-fn aplicar_revogacoes_diferidas(versoes: &mut Vec<VersaoDispositivo>) {
+fn aplicar_revogacoes_diferidas(versoes: &mut [VersaoDispositivo]) {
     let mut faixas = Vec::new();
     for inc in versoes.iter() {
         let Some(red) = inc.redacao.as_deref() else {
@@ -1692,13 +1681,11 @@ pub fn carregar_ou_construir_normas(
 }
 
 fn cabe(v: &VersaoDispositivo, z: i64) -> bool {
-    let ini_ok = v.vigencia_inicio.dia.is_none_or(|i| z >= i);
-    let fim_ok = v
-        .vigencia_fim
-        .as_ref()
-        .and_then(|f| f.dia)
-        .is_none_or(|f| z < f);
-    ini_ok && fim_ok
+    let fim = v.vigencia_fim.as_ref().and_then(|f| f.dia);
+    match v.vigencia_inicio.dia {
+        Some(ini) => nucleo::em_intervalo_half_open(ini, fim, z),
+        None => fim.is_none_or(|f| z < f),
+    }
 }
 
 fn revogacao_explicita_anterior(v: &VersaoDispositivo, z: i64) -> bool {

@@ -1,21 +1,24 @@
-
 use crate::estrutura::Norma;
 use regex::Regex;
 use std::collections::HashSet;
 use std::sync::LazyLock;
 
 static RE_REAIS: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"R\$\s*([\d.]+(?:[ \u{a0}\u{202f}]\d{3}\b)*)(?:,(\d+))?\s*\(([^()]{3,250})\)").unwrap()
+    crate::compilar_regex(
+        r"R\$\s*([\d.]+(?:[ \u{a0}\u{202f}]\d{3}\b)*)(?:,(\d+))?\s*\(([^()]{3,250})\)",
+    )
 });
 static RE_PCT: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"\b(\d{1,3})(?:,(\d+))?\s*%\s*\(([^()]{3,120})\)(?P<unidade>(?i:\s+por\s+cento\b))?").unwrap()
+    crate::compilar_regex(
+        r"\b(\d{1,3})(?:,(\d+))?\s*%\s*\(([^()]{3,120})\)(?P<unidade>(?i:\s+por\s+cento\b))?",
+    )
 });
 static RE_VIRGULA_ESPACADA: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"\b(\d{1,3}),\s+$").unwrap());
+    LazyLock::new(|| crate::compilar_regex(r"\b(\d{1,3}),\s+$"));
 static RE_PERCENTUAL_ANTERIOR: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"(?i)\d\s*%\s*(?:e|a|até|[-–—]|,)\s*$").unwrap());
+    LazyLock::new(|| crate::compilar_regex(r"(?i)\d\s*%\s*(?:e|a|até|[-–—]|,)\s*$"));
 static RE_MEIA_FRACAO: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"(?i)(?:\b(\d{1,3})\s+(?:e\s+)?)?\b1\s*/\s*$").unwrap());
+    LazyLock::new(|| crate::compilar_regex(r"(?i)(?:\b(\d{1,3})\s+(?:e\s+)?)?\b1\s*/\s*$"));
 
 fn palavra(w: &str) -> Option<i64> {
     Some(match w {
@@ -114,7 +117,15 @@ fn numero(tokens: &[&str]) -> Option<i64> {
         } else if viu_zero || (10..20).contains(&ultima) {
             return None;
         }
-        let ordem = |x: i64| if x >= 100 { 3 } else if x >= 10 { 2 } else { 1 };
+        let ordem = |x: i64| {
+            if x >= 100 {
+                3
+            } else if x >= 10 {
+                2
+            } else {
+                1
+            }
+        };
         if ultima != i64::MAX && ordem(v) >= ordem(ultima) {
             return None;
         }
@@ -148,19 +159,30 @@ impl Decimal {
         let unidades = if inteiro == 0 {
             fracao
         } else {
-            inteiro.checked_mul(10i64.checked_pow(escala)?)?.checked_add(fracao)?
+            inteiro
+                .checked_mul(10i64.checked_pow(escala)?)?
+                .checked_add(fracao)?
         };
         Some(Self { unidades, escala })
     }
 
     fn ler(inteiro: i64, fracao: &str) -> Option<Self> {
         let fracao = fracao.trim_end_matches('0');
-        Self::novo(inteiro, if fracao.is_empty() { 0 } else { fracao.parse().ok()? }, fracao.len() as u32)
+        Self::novo(
+            inteiro,
+            if fracao.is_empty() {
+                0
+            } else {
+                fracao.parse().ok()?
+            },
+            fracao.len() as u32,
+        )
     }
 
     #[cfg(test)]
     fn em_centesimos(self) -> Option<i64> {
-        self.unidades.checked_mul(10i64.checked_pow(2u32.checked_sub(self.escala)?)?)
+        self.unidades
+            .checked_mul(10i64.checked_pow(2u32.checked_sub(self.escala)?)?)
     }
 
     pub fn formatar(self, reais: bool) -> String {
@@ -170,7 +192,7 @@ impl Decimal {
         let (inteiro, fracao) = preenchido.split_at(preenchido.len() - escala);
         let fracao = format!("{fracao:0<2}");
         if reais {
-            let inteiro = inteiro.parse::<i64>().expect("parte inteira decimal");
+            let inteiro = inteiro.parse::<i64>().unwrap_or(0);
             let agrupado = crate::nucleo::formatar_reais(inteiro * 100);
             format!("{},{fracao}", agrupado.trim_end_matches(",00"))
         } else {
@@ -218,11 +240,14 @@ fn reais_extenso(s: &str) -> Option<(Decimal, Option<Decimal>, bool)> {
         }
         (_, Some(pc)) if matches!(&t[pc + 1..], [] | ["de", "real"]) => {
             let antes = &t[..pc];
-            let corte = (0..antes.len()).rev().filter(|&k| antes[k] == "e").find_map(|k| {
-                let esquerda = &antes[..k];
-                let (r, c) = (numero(esquerda)?, numero(&antes[k + 1..])?);
-                (tem_escala(esquerda) && r > 0 && c < 100).then_some((r, c))
-            });
+            let corte = (0..antes.len())
+                .rev()
+                .filter(|&k| antes[k] == "e")
+                .find_map(|k| {
+                    let esquerda = &antes[..k];
+                    let (r, c) = (numero(esquerda)?, numero(&antes[k + 1..])?);
+                    (tem_escala(esquerda) && r > 0 && c < 100).then_some((r, c))
+                });
             let centavos = numero(antes).and_then(|c| Decimal::novo(0, c, 2));
             match corte {
                 Some((r, c)) => (r, c, 2, centavos),
@@ -232,7 +257,11 @@ fn reais_extenso(s: &str) -> Option<(Decimal, Option<Decimal>, bool)> {
         _ => return None,
     };
     r.checked_mul(100)?;
-    Some((Decimal::novo(r, c, escala)?, alternativa, pos_real.is_none() && r > 0))
+    Some((
+        Decimal::novo(r, c, escala)?,
+        alternativa,
+        pos_real.is_none() && r > 0,
+    ))
 }
 
 fn aparar_pontuacao<'a, 's>(t: &'a [&'s str]) -> &'a [&'s str] {
@@ -256,13 +285,14 @@ fn casas_decimais(dec: &[&str]) -> Option<(i64, u32)> {
     if i >= dec.len() {
         return (zeros > 0).then_some((0, zeros));
     }
-    let digitos_isolados = dec[i..].iter().filter(|&&w| w != ",").try_fold(
-        (0i64, zeros),
-        |(valor, casas), w| {
-            let digito = palavra(w).filter(|&d| d < 10)?;
-            Some((valor.checked_mul(10)?.checked_add(digito)?, casas + 1))
-        },
-    );
+    let digitos_isolados =
+        dec[i..]
+            .iter()
+            .filter(|&&w| w != ",")
+            .try_fold((0i64, zeros), |(valor, casas), w| {
+                let digito = palavra(w).filter(|&d| d < 10)?;
+                Some((valor.checked_mul(10)?.checked_add(digito)?, casas + 1))
+            });
     if digitos_isolados.is_some() {
         return digitos_isolados;
     }
@@ -274,21 +304,30 @@ fn pct_extenso(s: &str, unidade_fora: bool) -> Option<Decimal> {
     let t = tokens(s);
     let t: Vec<&str> = t.iter().map(String::as_str).collect();
     let t = aparar_pontuacao(&t);
-    let (p, fim) = (0..t.len()).find_map(|p| match &t[p..] {
-        ["por", "cento", ..] => Some((p, p + 2)),
-        ["porcento", ..] => Some((p, p + 1)),
-        _ => None,
-    }).or_else(|| unidade_fora.then_some((t.len(), t.len())))?;
+    let (p, fim) = (0..t.len())
+        .find_map(|p| match &t[p..] {
+            ["por", "cento", ..] => Some((p, p + 2)),
+            ["porcento", ..] => Some((p, p + 1)),
+            _ => None,
+        })
+        .or_else(|| unidade_fora.then_some((t.len(), t.len())))?;
     let corpo = &t[..p];
-    let virgula = corpo.iter().position(|w| matches!(*w, "vírgula" | "virgula"));
+    let virgula = corpo
+        .iter()
+        .position(|w| matches!(*w, "vírgula" | "virgula"));
     let resto = &t[fim..];
     let (inteiro, (fracao, escala)) = match (virgula, resto) {
         (None, ["vírgula" | "virgula", dec @ ..]) => (numero(corpo)?, casas_decimais(dec)?),
         (_, resto) if resto.iter().any(|w| *w != ",") => return None,
         (Some(v), _) => (numero(&corpo[..v])?, casas_decimais(&corpo[v + 1..])?),
-        (None, _) if matches!(corpo, [.., "e", "meio" | "meios"]) => (numero(&corpo[..corpo.len() - 2])?, (5, 1)),
+        (None, _) if matches!(corpo, [.., "e", "meio" | "meios"]) => {
+            (numero(&corpo[..corpo.len() - 2])?, (5, 1))
+        }
         (None, _) => {
-            if let Some(p) = corpo.iter().position(|w| matches!(*w, "inteiro" | "inteiros")) {
+            if let Some(p) = corpo
+                .iter()
+                .position(|w| matches!(*w, "inteiro" | "inteiros"))
+            {
                 let restante = corpo[p + 1..].strip_prefix(&["e"])?;
                 // "um inteiro e setenta e três décimos" só é coerente lido como
                 // centésimos: dez ou mais décimos excederiam a unidade já dita.
@@ -309,20 +348,27 @@ fn pct_extenso(s: &str, unidade_fora: bool) -> Option<Decimal> {
 
 fn extenso_numerico(s: &str, unidades: &[&str]) -> bool {
     let t = tokens(s);
-    t.iter().enumerate().any(|(i, w)| {
-        palavra(w).is_some() && !(w == "cento" && i > 0 && t[i - 1] == "por")
-    })
+    t.iter()
+        .enumerate()
+        .any(|(i, w)| palavra(w).is_some() && !(w == "cento" && i > 0 && t[i - 1] == "por"))
         && t.iter().all(|w| {
-            palavra(w).is_some() || escala_de(w).is_some() || unidades.contains(&w.as_str())
+            palavra(w).is_some()
+                || escala_de(w).is_some()
+                || unidades.contains(&w.as_str())
                 || matches!(w.as_str(), "e" | "de" | "," | "vírgula" | "virgula")
         })
 }
 
 fn mil_repetido(s: &str, algarismos: Decimal) -> bool {
     let mut t = tokens(s);
-    let Some(i) = t.iter().rposition(|w| w == "mil") else { return false };
+    let Some(i) = t.iter().rposition(|w| w == "mil") else {
+        return false;
+    };
     if !t[..i].iter().any(|w| w == "mil")
-        || !matches!(t.get(i + 1).map(String::as_str), Some("de" | "real" | "reais"))
+        || !matches!(
+            t.get(i + 1).map(String::as_str),
+            Some("de" | "real" | "reais")
+        )
     {
         return false;
     }
@@ -342,7 +388,12 @@ pub struct Divergencia {
 }
 
 pub fn analisar(n: &Norma) -> Vec<Divergencia> {
-    let inativos: HashSet<_> = n.dispositivos.iter().filter(|d| d.revogado || d.vetado).map(|d| d.linha).collect();
+    let inativos: HashSet<_> = n
+        .dispositivos
+        .iter()
+        .filter(|d| d.revogado || d.vetado)
+        .map(|d| d.linha)
+        .collect();
     let mut out = Vec::new();
     for (i0, s) in n.corpo.iter().enumerate() {
         let linha = i0 + 1;
@@ -351,8 +402,13 @@ pub fn analisar(n: &Norma) -> Vec<Divergencia> {
         }
         let redacao_historica = n.linhas_riscadas.contains(&linha) || inativos.contains(&linha);
         for c in RE_REAIS.captures_iter(s) {
-            let m = c.get(0).unwrap();
-            if m.start() > 0 && s[..m.start()].chars().next_back().is_some_and(|ch| ch.is_alphabetic()) {
+            let Some(m) = c.get(0) else { continue };
+            if m.start() > 0
+                && s[..m.start()]
+                    .chars()
+                    .next_back()
+                    .is_some_and(|ch| ch.is_alphabetic())
+            {
                 continue;
             }
             let bruto = c[1].trim_end_matches('.');
@@ -360,34 +416,72 @@ pub fn analisar(n: &Norma) -> Vec<Divergencia> {
                 (None, Some((a, b))) if b.len() == 2 => (a, Some(b)),
                 _ => (bruto, None),
             };
-            let Ok(inteiro) = bruto.replace(['.', ' ', '\u{a0}', '\u{202f}'], "").parse::<i64>() else { continue };
+            let Ok(inteiro) = bruto
+                .replace(['.', ' ', '\u{a0}', '\u{202f}'], "")
+                .parse::<i64>()
+            else {
+                continue;
+            };
             if inteiro.checked_mul(100).is_none() {
                 continue;
             }
-            let fracao = cent_ponto.or_else(|| c.get(2).map(|m| m.as_str())).unwrap_or("");
-            let Some(num) = Decimal::ler(inteiro, fracao) else { continue };
+            let fracao = cent_ponto
+                .or_else(|| c.get(2).map(|m| m.as_str()))
+                .unwrap_or("");
+            let Some(num) = Decimal::ler(inteiro, fracao) else {
+                continue;
+            };
             let (extenso, motivo) = match reais_extenso(&c[3]) {
-                Some((ext, alternativa, sem_reais)) if ext != num && alternativa != Some(num) => (Some(ext), sem_reais.then_some("unidade-reais-omitida")),
+                Some((ext, alternativa, sem_reais)) if ext != num && alternativa != Some(num) => {
+                    (Some(ext), sem_reais.then_some("unidade-reais-omitida"))
+                }
                 Some((ext, None, true)) if ext == num => (None, Some("unidade-reais-omitida")),
                 None if extenso_numerico(&c[3], &["real", "reais", "centavo", "centavos"])
-                    && tokens(&c[3]).iter().any(|w| matches!(w.as_str(), "real" | "reais" | "centavo" | "centavos"))
-                    => (None, Some(if mil_repetido(&c[3], num) { "mil-repetido" } else { "extenso-malformado" })),
+                    && tokens(&c[3]).iter().any(|w| {
+                        matches!(w.as_str(), "real" | "reais" | "centavo" | "centavos")
+                    }) =>
+                {
+                    (
+                        None,
+                        Some(if mil_repetido(&c[3], num) {
+                            "mil-repetido"
+                        } else {
+                            "extenso-malformado"
+                        }),
+                    )
+                }
                 _ => continue,
             };
-            out.push(Divergencia { linha, trecho: c[0].to_string(), algarismos: num, extenso, motivo, tipo: "reais", redacao_historica });
+            out.push(Divergencia {
+                linha,
+                trecho: c[0].to_string(),
+                algarismos: num,
+                extenso,
+                motivo,
+                tipo: "reais",
+                redacao_historica,
+            });
         }
         for c in RE_PCT.captures_iter(s) {
-            let prefixo = &s[..c.get(0).unwrap().start()];
+            let Some(m0) = c.get(0) else { continue };
+            let prefixo = &s[..m0.start()];
             let antes = prefixo.chars().last();
             let antes_sem_espaco = prefixo.trim_end();
             let denominador = antes_sem_espaco.strip_suffix('/').is_some_and(|s| {
-                s.trim_end().chars().next_back().is_some_and(|ch| ch.is_ascii_digit())
+                s.trim_end()
+                    .chars()
+                    .next_back()
+                    .is_some_and(|ch| ch.is_ascii_digit())
             });
-            let apos_ponto_e_virgula = prefixo.strip_suffix(';').is_some_and(|p| {
-                p.ends_with(|ch: char| ch.is_ascii_digit())
-            });
-            if apos_ponto_e_virgula || antes.is_some_and(|ch| ch.is_ascii_digit() || ch == ',' || ch == '.')
-                || antes_sem_espaco.chars().next_back().is_some_and(|ch| ch.is_ascii_digit())
+            let apos_ponto_e_virgula = prefixo
+                .strip_suffix(';')
+                .is_some_and(|p| p.ends_with(|ch: char| ch.is_ascii_digit()));
+            if apos_ponto_e_virgula
+                || antes.is_some_and(|ch| ch.is_ascii_digit() || ch == ',' || ch == '.')
+                || antes_sem_espaco
+                    .chars()
+                    .next_back()
+                    .is_some_and(|ch| ch.is_ascii_digit())
             {
                 continue;
             }
@@ -395,33 +489,61 @@ pub fn analisar(n: &Norma) -> Vec<Divergencia> {
                 if &c[1] != "2" || c.get(2).is_some() {
                     continue;
                 }
-                let Some(fracao) = RE_MEIA_FRACAO.captures(prefixo) else { continue };
-                let inteiro = fracao.get(1).and_then(|m| m.as_str().parse::<i64>().ok()).unwrap_or(0);
+                let Some(fracao) = RE_MEIA_FRACAO.captures(prefixo) else {
+                    continue;
+                };
+                let inteiro = fracao
+                    .get(1)
+                    .and_then(|m| m.as_str().parse::<i64>().ok())
+                    .unwrap_or(0);
                 Decimal::novo(inteiro, 5, 1)
             } else {
-                let Ok(inteiro) = c[1].parse::<i64>() else { continue };
+                let Ok(inteiro) = c[1].parse::<i64>() else {
+                    continue;
+                };
                 Decimal::ler(inteiro, c.get(2).map(|m| m.as_str()).unwrap_or(""))
             };
             let Some(num) = num else { continue };
             let ext_interno = pct_extenso(&c[3], false);
-            let extenso = ext_interno.or_else(|| c.name("unidade").and_then(|_| pct_extenso(&c[3], true)));
+            let extenso =
+                ext_interno.or_else(|| c.name("unidade").and_then(|_| pct_extenso(&c[3], true)));
             if let Some(ext) = extenso {
-                let bate_decimal_espacado = c.get(2).is_none() && prefixo.trim_end().ends_with(',')
-                    && RE_VIRGULA_ESPACADA.captures(prefixo)
-                        .and_then(|p| Decimal::ler(p[1].parse().ok()?, &c[1])) == Some(ext);
+                let bate_decimal_espacado = c.get(2).is_none()
+                    && prefixo.trim_end().ends_with(',')
+                    && RE_VIRGULA_ESPACADA
+                        .captures(prefixo)
+                        .and_then(|p| Decimal::ler(p[1].parse().ok()?, &c[1]))
+                        == Some(ext);
                 if ext != num && !bate_decimal_espacado {
                     let trecho = if ext_interno.is_some() {
-                        &s[c.get(0).unwrap().start()..c.get(3).unwrap().end() + 1]
+                        c.get(3).map_or(&c[0], |m3| &s[m0.start()..m3.end() + 1])
                     } else {
                         &c[0]
                     };
-                    out.push(Divergencia { linha, trecho: trecho.to_string(), algarismos: num, extenso: Some(ext), motivo: None, tipo: "percentual", redacao_historica });
+                    out.push(Divergencia {
+                        linha,
+                        trecho: trecho.to_string(),
+                        algarismos: num,
+                        extenso: Some(ext),
+                        motivo: None,
+                        tipo: "percentual",
+                        redacao_historica,
+                    });
                 }
             } else if !RE_PERCENTUAL_ANTERIOR.is_match(prefixo)
-                && (c.name("unidade").is_some() || c[3].trim_end().to_lowercase().ends_with("por cento"))
+                && (c.name("unidade").is_some()
+                    || c[3].trim_end().to_lowercase().ends_with("por cento"))
                 && extenso_numerico(&c[3], &["por", "cento", "porcento"])
             {
-                out.push(Divergencia { linha, trecho: c[0].to_string(), algarismos: num, extenso: None, motivo: Some("extenso-malformado"), tipo: "percentual", redacao_historica });
+                out.push(Divergencia {
+                    linha,
+                    trecho: c[0].to_string(),
+                    algarismos: num,
+                    extenso: None,
+                    motivo: Some("extenso-malformado"),
+                    tipo: "percentual",
+                    redacao_historica,
+                });
             }
         }
     }
@@ -452,17 +574,29 @@ mod tests {
         assert_eq!(pct_extenso("dez vírgula cinco por cento"), Some(1050));
         assert_eq!(pct_extenso("dois inteiros"), None);
         assert_eq!(pct_extenso("quarenta e sessenta por cento"), None);
-        assert_eq!(pct_extenso("noventa e três vírgula e cinco por cento"), Some(9350));
-        assert_eq!(reais_extenso("setecentos e vinte mil e um centavo"), Some(72_000_001));
+        assert_eq!(
+            pct_extenso("noventa e três vírgula e cinco por cento"),
+            Some(9350)
+        );
+        assert_eq!(
+            reais_extenso("setecentos e vinte mil e um centavo"),
+            Some(72_000_001)
+        );
         assert_eq!(reais_extenso("cento e cinquenta centavos"), Some(150));
-        assert_eq!(reais_extenso("cem reais e cinquenta centavos por mês"), None);
+        assert_eq!(
+            reais_extenso("cem reais e cinquenta centavos por mês"),
+            None
+        );
         assert_eq!(reais_extenso("doze e cinco reais"), None);
         assert_eq!(reais_extenso("dez e cinco reais"), None);
         assert_eq!(reais_extenso("zero mil reais"), None);
         assert_eq!(reais_extenso("zero reais"), Some(0));
         assert_eq!(reais_extenso("vinte e cinco reais"), Some(2_500));
         assert_eq!(pct_extenso("dez vírgula zero cinco por cento"), Some(1_005));
-        assert_eq!(pct_extenso("um vírgula duzentos e cinquenta por cento"), Some(125));
+        assert_eq!(
+            pct_extenso("um vírgula duzentos e cinquenta por cento"),
+            Some(125)
+        );
         assert_eq!(
             reais_extenso("cento e cinquenta e cinco milhões, quatorze mil, quatrocentos e quarenta e oito reais"),
             Some(15_501_444_800)
@@ -483,7 +617,10 @@ mod tests {
     #[test]
     fn centavos_e_casa_decimal() {
         assert!(analisar(&parse("R$ 1,50 (cento e cinquenta centavos)")).is_empty());
-        assert!(analisar(&parse("R$ 1.206,00 (cem reais e cinquenta centavos por mês)")).is_empty());
+        assert!(analisar(&parse(
+            "R$ 1.206,00 (cem reais e cinquenta centavos por mês)"
+        ))
+        .is_empty());
         let d = analisar(&parse("R$ 1.234,5 (mil reais)"));
         assert_eq!(d.len(), 1, "{d:?}");
         assert!(analisar(&parse("NCr$ 1.000,00 (um real)")).is_empty());
@@ -496,14 +633,23 @@ mod tests {
         assert_eq!(d[0].extenso.unwrap().em_centesimos(), Some(111_000_000));
         let d = analisar(&parse("12,5 % (dois e meio por cento)"));
         assert_eq!(d[0].extenso.unwrap().em_centesimos(), Some(250));
-        assert!(analisar(&parse("quando têm 1 1/2% ( um e meio por cento) sôbre os bens arrecadados")).is_empty());
+        assert!(analisar(&parse(
+            "quando têm 1 1/2% ( um e meio por cento) sôbre os bens arrecadados"
+        ))
+        .is_empty());
         assert!(analisar(&parse("c) para 6 1/2 % (seis e meio por cento)")).is_empty());
         let d = analisar(&parse("d) para 6 1/2 % (seis por cento)"));
-        assert_eq!((d[0].trecho.as_str(), d[0].algarismos.em_centesimos()), ("2 % (seis por cento)", Some(650)));
+        assert_eq!(
+            (d[0].trecho.as_str(), d[0].algarismos.em_centesimos()),
+            ("2 % (seis por cento)", Some(650))
+        );
         assert_eq!(pct_extenso("dois vírgula cinco e meio por cento"), None);
         assert_eq!(pct_extenso("doze porcento"), Some(1200));
         assert_eq!(pct_extenso("dois e meios por cento"), Some(250));
-        assert_eq!(pct_extenso("cento e dez por cento vírgula zero seis"), Some(11_006));
+        assert_eq!(
+            pct_extenso("cento e dez por cento vírgula zero seis"),
+            Some(11_006)
+        );
     }
 
     #[test]
@@ -540,7 +686,11 @@ mod tests {
         ] {
             let d = analisar(&parse(trecho));
             assert_eq!(d.len(), 1, "{trecho}");
-            assert_eq!(d[0].extenso.unwrap().em_centesimos(), Some(lido), "{trecho}");
+            assert_eq!(
+                d[0].extenso.unwrap().em_centesimos(),
+                Some(lido),
+                "{trecho}"
+            );
         }
         let d = analisar(&parse("0,002% (um milésimo por cento) e R$ 0,0093 (noventa e quatro décimos de milésimos de real) e 31% (trinta) por cento"));
         assert_eq!(d.len(), 3, "{d:?}");
@@ -579,30 +729,56 @@ mod tests {
     fn distingue_glossas_e_casas_decimais_no_acervo() {
         let raiz = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
         for (arquivo, trecho) in [
-            ("federal/br-federal-decreto-1969-08-27-65065.md", "50% (quinze e cinqüenta por cento)"),
-            ("federal/br-federal-decreto-1950-07-24-28412.md", "8% (cinco oito por cento)"),
-            ("estaduais/MG/br-mg-lei-1967-05-26-4477.md", "60% (quarenta e sessenta por cento)"),
-            ("estaduais/BA/br-ba-norma-109884.md", "0,10354% (zero vírgula dez mil trezentos e cinqüenta e quatro por cento)"),
-            ("estaduais/MG/br-mg-decreto-2000-06-14-41123.md", "11,3866% (onze vírgula três, oito, seis, seis por cento)"),
-            ("federal/br-federal-decreto-2026-04-15-12930.md", "R$ 1,20 (um real e vinte centavos de real)"),
+            (
+                "federal/br-federal-decreto-1969-08-27-65065.md",
+                "50% (quinze e cinqüenta por cento)",
+            ),
+            (
+                "federal/br-federal-decreto-1950-07-24-28412.md",
+                "8% (cinco oito por cento)",
+            ),
+            (
+                "estaduais/MG/br-mg-lei-1967-05-26-4477.md",
+                "60% (quarenta e sessenta por cento)",
+            ),
+            (
+                "estaduais/BA/br-ba-norma-109884.md",
+                "0,10354% (zero vírgula dez mil trezentos e cinqüenta e quatro por cento)",
+            ),
+            (
+                "estaduais/MG/br-mg-decreto-2000-06-14-41123.md",
+                "11,3866% (onze vírgula três, oito, seis, seis por cento)",
+            ),
+            (
+                "federal/br-federal-decreto-2026-04-15-12930.md",
+                "R$ 1,20 (um real e vinte centavos de real)",
+            ),
         ] {
             let texto = std::fs::read_to_string(raiz.join(arquivo)).unwrap();
             assert!(texto.contains(trecho), "{arquivo}: {trecho}");
-            assert!(analisar(&parse(&texto)).iter().all(|d| d.trecho != trecho), "{arquivo}: {trecho}");
+            assert!(
+                analisar(&parse(&texto)).iter().all(|d| d.trecho != trecho),
+                "{arquivo}: {trecho}"
+            );
         }
     }
 
     #[test]
     fn repeticao_de_mil_com_leitura_recuperavel_no_acervo() {
-        let texto = include_str!("../../../federal/br-federal-medida-provisoria-2000-11-09-2054-3.md");
-        assert!(analisar(&parse(texto)).iter().any(|d| d.motivo == Some("mil-repetido")));
+        let texto =
+            include_str!("../../../federal/br-federal-medida-provisoria-2000-11-09-2054-3.md");
+        assert!(analisar(&parse(texto))
+            .iter()
+            .any(|d| d.motivo == Some("mil-repetido")));
     }
 
     #[test]
     fn ponto_e_virgula_nao_captura_apenas_os_centesimos() {
         let texto = include_str!("../../../estaduais/BA/br-ba-norma-116975.md");
         assert!(texto.contains("0;31% (trinta e um centésimos por cento)"));
-        assert!(analisar(&parse(texto)).iter().all(|d| d.trecho != "31% (trinta e um centésimos por cento)"));
+        assert!(analisar(&parse(texto))
+            .iter()
+            .all(|d| d.trecho != "31% (trinta e um centésimos por cento)"));
     }
 
     #[test]
@@ -610,7 +786,9 @@ mod tests {
         let linha = "II – FC Variável 2: frequência mensal maior ou igual a 85% (oitenta e seis por cento) e menor que 90% (noventa por cento); e";
         assert!(!analisar(&parse(linha))[0].redacao_historica);
         assert!(analisar(&parse(&format!("~~{linha}~~")))[0].redacao_historica);
-        let texto = include_str!("../../../municipais/3550308/br-municipal-3550308-lei-2009-09-11-14977.md");
+        let texto = include_str!(
+            "../../../municipais/3550308/br-municipal-3550308-lei-2009-09-11-14977.md"
+        );
         let achados = analisar(&parse(texto));
         assert!(achados.iter().any(|d| d.redacao_historica
             && d.trecho == "3,103% (três inteiros e cento e três centésimos por cento)"));

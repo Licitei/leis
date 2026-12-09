@@ -16,7 +16,7 @@ a mesma lista está em [`results/erros-confirmados.csv`](results/erros-confirmad
 
 ## Como cada tipo é sustentado
 
-- **SMT**: fórmula SMT-LIB gerada com Z3 e revalidada no cvc5 (certificado).
+- **SMT**: fórmula SMT-LIB 2 (QF_LIA) emitida pelo Rust e certificada no cvc5 (certificado).
 - **regex+Kani**: regex + calendário com prova Kani da validade de datas; sem certificado por achado.
 - **regex**: regex/parser + testes + conferência manual na fonte oficial; sem certificado.
 

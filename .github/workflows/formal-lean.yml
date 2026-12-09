@@ -1,19 +1,18 @@
-name: Certificados Lean
+name: Provas semânticas em Lean
 on:
   pull_request:
     paths:
       - '.github/workflows/formal-lean.yml'
-      - 'scripts/formal/**'
+      - 'scripts/formal/lean/**'
+      - 'scripts/formal/verificar_ponte_lean.py'
       - 'federal/**'
-      - 'estaduais/**'
-      - 'municipais/**'
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
-  piloto:
+  lean:
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@ea165f8d65b6e75b540449e92b4886f43607fa02
       - name: Instalar Elan 4.2.4
@@ -26,25 +25,8 @@ jobs:
           tar -xzf "$elan_archive" -C "$RUNNER_TEMP" elan-init
           "$RUNNER_TEMP/elan-init" -y --default-toolchain none --no-modify-path
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - name: Instalar Rust 1.96.0
-        run: rustup toolchain install 1.96.0 --profile minimal
-      - name: Construir o exportador sem Z3
-        env:
-          CARGO_TARGET_DIR: ${{ runner.temp }}/formal-target
-        run: cargo +1.96.0 build --locked --manifest-path scripts/formal/Cargo.toml --no-default-features
-      - name: Conferir o exemplo e auditar os axiomas
+      - name: Compilar módulos semânticos e auditar axiomas
         working-directory: scripts/formal/lean
         run: lake build
-      - name: Exportar o piloto e comparar as quebras com a varredura Rust
-        run: |
-          python3 scripts/formal/piloto_lean.py "$RUNNER_TEMP/formal-target/debug/formal" "$RUNNER_TEMP/certificados-lean" --golden scripts/formal/avaliacao/verificados.jsonl --grafo "$RUNNER_TEMP/grafo-piloto"
-      - name: Verificar as provas do piloto e auditar os axiomas
-        working-directory: ${{ runner.temp }}/certificados-lean
-        run: lake build
-      - name: Verificar os certificados de aplicação dos PLs
-        working-directory: ${{ runner.temp }}/certificados-lean/pl
-        run: lake build
-      - uses: actions/upload-artifact@11d5960a326750d5838078e36cf38b85af677262
-        with:
-          name: certificados-lean
-          path: ${{ runner.temp }}/certificados-lean
+      - name: Conferir trava de ponte contra o acervo federal
+        run: python3 scripts/formal/verificar_ponte_lean.py
