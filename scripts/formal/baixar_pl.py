@@ -13,7 +13,7 @@ import zipfile
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-UA = "leis-formal/0.1 (+https://devin.ai)"
+UA = "leis-formal/0.1 (+https://github.com/Licitei/leis)"
 ULTIMO = {}
 
 class HtmlTexto(html.parser.HTMLParser):
@@ -169,8 +169,12 @@ def pontuacao_texto(t):
     corpo = tipo + " " + desc
     if any(x in corpo for x in ["emenda", "requerimento", "ata", "ofício", "oficio", "carta", "plano de trabalho", "listagem", "audiência", "audiencia", "ato "]):
         return -1
+    if "texto final" in corpo or "texto aprovado" in corpo:
+        return 130
     if "substitutivo" in corpo:
-        return 100
+        return 120
+    if "relatório legislativo" in corpo or "relatorio legislativo" in corpo:
+        return 110
     if "projeto de lei" in corpo or "proposta de emenda" in corpo or "medida provisória" in corpo or "medida provisoria" in corpo:
         return 90
     if "avulso inicial" in corpo:
@@ -179,7 +183,20 @@ def pontuacao_texto(t):
         return 40
     return 1
 
-def senado(sigla, numero, ano, intervalo):
+def escolher_texto(candidatos, versao):
+    if versao not in {"original", "ultima"}:
+        for _, _, t in candidatos:
+            if str(t.get("CodigoTexto", "")) == versao:
+                return t
+        raise SystemExit(f"versão {versao} não encontrada entre os textos públicos da matéria")
+    if versao == "original":
+        iniciais = [x for x in candidatos if any(y in ((x[2].get("DescricaoTipoTexto") or "") + " " + (x[2].get("DescricaoTexto") or "")).lower() for y in ["projeto de lei", "proposta de emenda", "medida provisória", "medida provisoria", "avulso inicial"])]
+        if not iniciais:
+            raise SystemExit("não foi encontrado o texto original da proposição")
+        return sorted(iniciais, key=lambda x: (x[1], -x[0]))[0][2]
+    return sorted(candidatos, key=lambda x: (x[0], x[1]), reverse=True)[0][2]
+
+def senado(sigla, numero, ano, intervalo, versao):
     base = "https://legis.senado.leg.br/dadosabertos"
     det = json_url(f"{base}/materia/{sigla}/{numero}/{ano}.json", intervalo)
     materia = det.get("DetalheMateria", {}).get("Materia", {})
@@ -194,7 +211,7 @@ def senado(sigla, numero, ano, intervalo):
     candidatos = [x for x in candidatos if x[0] > 0 and x[2].get("UrlTexto")]
     if not candidatos:
         raise SystemExit(f"{sigla} {numero}/{ano} sem texto público no Senado")
-    _, _, escolhido = sorted(candidatos, key=lambda x: (x[0], x[1]), reverse=True)[0]
+    escolhido = escolher_texto(candidatos, versao)
     meta = {"casa": "senado", "identificacao": ident, "textos": itens, "escolhido": escolhido}
     return escolhido["UrlTexto"], meta
 
@@ -222,21 +239,18 @@ def main():
     ap.add_argument("--casa", choices=["senado", "camara", "auto"], default="auto")
     ap.add_argument("--cache", default=str(Path.home()/".cache/ci-tmp/leis-formal/pl"))
     ap.add_argument("--intervalo", type=float, default=1.0)
+    ap.add_argument("--versao", default="ultima", help="original, ultima ou CodigoTexto do Senado")
     ap.add_argument("--forcar", action="store_true")
     args = ap.parse_args()
     sigla, numero, ano = parse_proposicao(args.proposicao)
     destino = Path(args.cache).expanduser()/f"{sigla.lower()}-{numero}-{ano}"
-    txt_final = destino/"inteiro-teor.txt"
-    if txt_final.is_file() and not args.forcar:
-        print(txt_final)
-        return
     erros = []
     casas = [args.casa] if args.casa != "auto" else ["senado", "camara"]
     url = meta = casa = None
     for c in casas:
         try:
             if c == "senado":
-                url, meta = senado(sigla, numero, ano, args.intervalo)
+                url, meta = senado(sigla, numero, ano, args.intervalo, args.versao)
             else:
                 url, meta = camara(sigla, numero, ano, args.intervalo)
             casa = c
@@ -245,6 +259,14 @@ def main():
             erros.append(str(e))
     if not url:
         raise SystemExit("; ".join(erros))
+    escolhido = (meta or {}).get("escolhido", {})
+    versao_id = str(escolhido.get("CodigoTexto") or ("camara" if casa == "camara" else args.versao))
+    destino = destino/"versoes"/versao_id
+    txt_final = destino/"inteiro-teor.txt"
+    meta_final = destino/"metadados.json"
+    if txt_final.is_file() and meta_final.is_file() and not args.forcar:
+        print(txt_final)
+        return
     dados, tipo, final = baixar(url, intervalo=args.intervalo)
     ext = extensao(tipo, final, dados)
     bruto = destino/f"inteiro-teor{ext}"
@@ -253,8 +275,24 @@ def main():
     texto = normalizar_texto(converter(dados, tipo, bruto.name, bruto))
     txt_final.write_text(texto, encoding="utf-8")
     meta = meta or {}
-    meta.update({"proposicao": f"{sigla} {numero}/{ano}", "casa_escolhida": casa, "url": url, "url_final": final, "content_type": tipo, "arquivo_bruto": bruto.name, "arquivo_texto": txt_final.name, "bytes": len(dados), "caracteres": len(texto)})
-    (destino/"metadados.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    meta.update({
+        "proposicao": f"{sigla} {numero}/{ano}",
+        "casa_escolhida": casa,
+        "versao_solicitada": args.versao,
+        "versao_id": versao_id,
+        "versao_data": escolhido.get("DataTexto"),
+        "versao_url": escolhido.get("UrlTexto") or url,
+        "versao_tipo": escolhido.get("DescricaoTipoTexto"),
+        "versao_descricao": escolhido.get("DescricaoTexto"),
+        "url": url,
+        "url_final": final,
+        "content_type": tipo,
+        "arquivo_bruto": bruto.name,
+        "arquivo_texto": txt_final.name,
+        "bytes": len(dados),
+        "caracteres": len(texto),
+    })
+    meta_final.write_text(json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(txt_final)
 
 if __name__ == "__main__":
