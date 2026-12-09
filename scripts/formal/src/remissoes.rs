@@ -48,82 +48,77 @@ fn parte() -> String {
 }
 
 static RE_ABS: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(&format!(
+    crate::compilar_regex(&format!(
         r"{}(?:{}\s+d[oa]\s+)?\b(?i:art(?:igo|\.))\s*(?P<art>\d{{1,3}}(?:\.\d{{3}})+|\d+){ORD}(?:[-–](?P<arts>[A-Z]{{1,2}})\b)?{}",
         ali_inc(),
         parte(),
         alvo_re()
     ))
-    .unwrap()
 });
 static RE_POS: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(&format!(
+    crate::compilar_regex(&format!(
         r"\b(?i:art(?:igo|\.))\s*(?P<art>\d{{1,3}}(?:\.\d{{3}})+|\d+){ORD}(?:[-–](?P<arts>[A-Z]{{1,2}})\b)?\s*,\s*(?:{}|(?i:inciso)\s+(?P<inc>{ROMANO_COM_SUFIXO})){}?",
         parte(),
         alvo_re()
-    )).unwrap()
+    ))
 });
 static RE_ARTS: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(&format!(
+    crate::compilar_regex(&format!(
         r"\b(?i:arts\.)\s*(?P<lista>(?:(?:\d{{1,3}}(?:\.\d{{3}})+|\d+){ORD}(?:-[A-Z]{{1,2}})?\s*(?:,|e|a|até)\s*)+(?:\d{{1,3}}(?:\.\d{{3}})+|\d+){ORD}(?:-[A-Z]{{1,2}})?){}",
         alvo_re()
     ))
-    .unwrap()
 });
 static RE_REL: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(&format!(
+    crate::compilar_regex(&format!(
         r"{}{}\s+(?i:d[eê]ste\s+artigo)\b",
         ali_inc(),
         parte()
     ))
-    .unwrap()
 });
 static RE_INC_REL: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(&format!(
+    crate::compilar_regex(&format!(
         r"\b{}\s+(?i:d[eê]ste\s+artigo)\b",
         lista_incisos()
     ))
-    .unwrap()
 });
 static RE_RUBRICA_ORCAMENTARIA: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"^(?:ANULAÇÃO|SUPLEMENTAÇÃO|CANCELAMENTO)\b.*\bDOTAÇ(?:ÃO|ÕES) ORÇAMENTÁRIA")
-        .unwrap()
+    crate::compilar_regex(
+        r"^(?:ANULAÇÃO|SUPLEMENTAÇÃO|CANCELAMENTO)\b.*\bDOTAÇ(?:ÃO|ÕES) ORÇAMENTÁRIA",
+    )
 });
 static RE_CIT: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(&format!(
+    crate::compilar_regex(&format!(
         r"\b(?P<xt>{TIPOS})(?P<fed>\s+(?i:federal))?\s+{MARCA_NUMERO}(?P<xn>{NUMERO_NORMA}){}",
         data_re()
     ))
-    .unwrap()
 });
 static RE_DATA: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(&format!(
+    crate::compilar_regex(&format!(
         r"\b(\d{{1,2}}){ORD}\s+de\s+(\p{{L}}+)\s+de\s+(\d{{4}})\b"
     ))
-    .unwrap()
 });
 static RE_NUMERO_TRUNCADO: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"^(?:[.,]\s*\d|[-–]\w)").unwrap());
+    LazyLock::new(|| crate::compilar_regex(r"^(?:[.,]\s*\d|[-–]\w)"));
 static RE_ESFERA_LOCAL: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(concat!(
+    crate::compilar_regex(concat!(
         r"(?i)^,?\s*(?:(?:decretad[ao] e )?promulgad[ao] pela assembl[ée]ia legislativa\s+|",
         r"d[oa] gov[êe]rno\s+|amb[oa]s\s+)?d[aeo]\s+(?:estado|munic[íi]pio|municipalidade|distrito\s+federal)\b"
-    )).unwrap()
+    ))
 });
 static RE_CONSTITUICAO_LOCAL: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"(?i)^\s+(?:estadual\b|d[eo]\s+estado\b)").unwrap());
-static RE_ITEM_ENUMERADO: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"(?i)^\s*(?:[ivxlcdm]+|\d+|[a-z])(?:\s*[-–—]|[.)])\s+").unwrap());
+    LazyLock::new(|| crate::compilar_regex(r"(?i)^\s+(?:estadual\b|d[eo]\s+estado\b)"));
+static RE_ITEM_ENUMERADO: LazyLock<Regex> = LazyLock::new(|| {
+    crate::compilar_regex(r"(?i)^\s*(?:[ivxlcdm]+|\d+|[a-z])(?:\s*[-–—]|[.)])\s+")
+});
 static RE_INICIO_ESTRUTURAL: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"(?i)^\s*(?:art(?:igo)?\s*\.?|§|par[áa]grafo)").unwrap());
-static RE_REVOGACAO: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?i)revog").unwrap());
+    LazyLock::new(|| crate::compilar_regex(r"(?i)^\s*(?:art(?:igo)?\s*\.?|§|par[áa]grafo)"));
+static RE_REVOGACAO: LazyLock<Regex> = LazyLock::new(|| crate::compilar_regex(r"(?i)revog"));
 static RE_REDACAO_HISTORICA: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"(?i)^reda[çc][ãa]o\s+(?:original|anterior)\s*:").unwrap());
+    LazyLock::new(|| crate::compilar_regex(r"(?i)^reda[çc][ãa]o\s+(?:original|anterior)\s*:"));
 static RE_REDACAO_POSTERIOR: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(
+    crate::compilar_regex(
         r"(?i)\(\s*(?:reda[çc][ãa]o dada|inclu[íi]d[oa]|acrescentad[oa]|inserid[oa])\s+pel[oa]\b",
     )
-    .unwrap()
 });
 
 #[derive(Debug)]
@@ -134,13 +129,12 @@ pub struct DataImpossivel {
 }
 
 static RE_ITEM: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(&format!(
+    crate::compilar_regex(&format!(
         r"(\d{{1,3}}(?:\.\d{{3}})+|\d+){ORD}(?:[-–]([A-Z]{{1,2}}))?"
     ))
-    .unwrap()
 });
 static RE_ITEM_INC: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"([IVXLCDM]+)(?:[-–]([A-Z]))?").unwrap());
+    LazyLock::new(|| crate::compilar_regex(r"([IVXLCDM]+)(?:[-–]([A-Z]))?"));
 
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum Escopo {
@@ -285,10 +279,9 @@ fn ano_citado(a: &str) -> Option<AnoCitado> {
 
 fn prefixo_de_numero(s: &str, start: usize) -> bool {
     let pre = s[..start].trim_end();
-    if pre.is_empty() {
+    let Some(last) = pre.chars().next_back() else {
         return false;
-    }
-    let last = pre.chars().next_back().unwrap();
+    };
     if last.is_ascii_digit() || matches!(last, '-' | '–' | '—' | '/' | '.') {
         return true;
     }
@@ -540,12 +533,17 @@ pub fn extrair(n: &Norma) -> (Vec<Remissao>, Vec<Citacao>, Vec<DataImpossivel>) 
     let mut disp: Vec<_> = n.dispositivos.iter().collect();
     disp.sort_by_key(|d| d.linha);
     let (mut atual, mut idx) = (None, 0);
-    for i in 1..=n.corpo.len() {
+    for (i, slot) in por_linha
+        .iter_mut()
+        .enumerate()
+        .take(n.corpo.len() + 1)
+        .skip(1)
+    {
         while idx < disp.len() && disp[idx].linha == i {
             atual = Some(disp[idx].caminho.as_str());
             idx += 1;
         }
-        por_linha[i] = atual;
+        *slot = atual;
     }
 
     let (mut rems, mut cits, mut datas) = (Vec::new(), Vec::new(), Vec::new());
@@ -559,7 +557,10 @@ pub fn extrair(n: &Norma) -> (Vec<Remissao>, Vec<Citacao>, Vec<DataImpossivel>) 
             if !(ANO_MIN as u32..ANO_MAX as u32).contains(&a) || data_valida(a, m, d) {
                 continue;
             }
-            let start = c.get(0).unwrap().start();
+            let Some(m0) = c.get(0) else {
+                continue;
+            };
+            let start = m0.start();
             if prefixo_de_numero(s, start) {
                 continue;
             }
@@ -617,7 +618,10 @@ pub fn extrair(n: &Norma) -> (Vec<Remissao>, Vec<Citacao>, Vec<DataImpossivel>) 
                 let Some(subs) = sub_caminhos(&c) else {
                     continue;
                 };
-                let prefixo = &s[..c.get(0).unwrap().start()];
+                let Some(m0) = c.get(0) else {
+                    continue;
+                };
+                let prefixo = &s[..m0.start()];
                 let externa_anteposta = posposta.then(|| norma_antes_do_artigo(prefixo)).flatten();
                 let (escopo, ext) = if let Some(ext) = externa_anteposta {
                     (Escopo::Externo, Some(ext))
@@ -664,8 +668,13 @@ pub fn extrair(n: &Norma) -> (Vec<Remissao>, Vec<Citacao>, Vec<DataImpossivel>) 
                     continue;
                 }
                 let lista = &c["lista"];
-                let Some((escopo, ext)) = alvo(&c, s, false) else { continue };
-                let qualificador = c.name("self").or_else(|| c.name("anexo")).map(|m| m.as_str().to_lowercase());
+                let Some((escopo, ext)) = alvo(&c, s, false) else {
+                    continue;
+                };
+                let qualificador = c
+                    .name("self")
+                    .or_else(|| c.name("anexo"))
+                    .map(|m| m.as_str().to_lowercase());
                 for (it, composta, faixa) in artigos_da_lista(lista) {
                     rems.push(Remissao {
                         linha: i,
@@ -715,7 +724,10 @@ pub fn extrair(n: &Norma) -> (Vec<Remissao>, Vec<Citacao>, Vec<DataImpossivel>) 
         }
 
         for c in RE_CIT.captures_iter(s) {
-            let prefixo = s[..c.get(0).unwrap().start()].trim_end();
+            let Some(m0) = c.get(0) else {
+                continue;
+            };
+            let prefixo = s[..m0.start()].trim_end();
             let mp_orgao = c["xt"].eq_ignore_ascii_case("MP")
                 && (prefixo.ends_with('/')
                     || prefixo
@@ -742,7 +754,7 @@ pub fn extrair(n: &Norma) -> (Vec<Remissao>, Vec<Citacao>, Vec<DataImpossivel>) 
                 .is_empty();
             let no_cabecalho = origem.is_none() && no_inicio_da_linha;
             let data_sem_virgula = c.name("aa").is_some() && c.name("virgula").is_none();
-            let esfera_local = RE_ESFERA_LOCAL.is_match(&s[c.get(0).unwrap().end()..]);
+            let esfera_local = RE_ESFERA_LOCAL.is_match(&s[m0.end()..]);
             let data_sem_de = c.name("aa").is_some() && c.name("de").is_none();
             let ext = externa(&c);
             let ano_no_numero = ext.numero != normalizar_numero(&c["xn"]);
@@ -774,8 +786,11 @@ fn artigos_da_lista(lista: &str) -> Vec<(String, bool, bool)> {
     let mut itens: Vec<(String, bool, bool)> = Vec::new();
     let mut anterior = None;
     for m in RE_ITEM.captures_iter(lista) {
+        let Some(m0) = m.get(0) else {
+            continue;
+        };
         let n = sem_milhar(&m[1]);
-        let faixa = m.get(0).unwrap().range();
+        let faixa = m0.range();
         let sufixo = m.get(2).map(|m| m.as_str());
         let mut composta = false;
         let mut em_faixa = false;
@@ -1020,9 +1035,18 @@ mod tests {
     fn expande_os_intervalos_no_meio_da_lista() {
         let (rems, _, _) = extrair(&parse("arts. 68 a 71 e 100, 101 e 104 desta Lei"));
         let alvos: Vec<_> = rems.iter().map(|r| r.alvo.as_str()).collect();
-        assert_eq!(alvos, ["art:68", "art:69", "art:70", "art:71", "art:100", "art:101", "art:104"]);
-        assert_eq!(artigos_da_lista("1 até 60"), [("1".into(), true, true), ("60".into(), true, true)]);
-        assert_eq!(artigos_da_lista("1-A a 4"), [("1-A".into(), false, false), ("4".into(), false, false)]);
+        assert_eq!(
+            alvos,
+            ["art:68", "art:69", "art:70", "art:71", "art:100", "art:101", "art:104"]
+        );
+        assert_eq!(
+            artigos_da_lista("1 até 60"),
+            [("1".into(), true, true), ("60".into(), true, true)]
+        );
+        assert_eq!(
+            artigos_da_lista("1-A a 4"),
+            [("1-A".into(), false, false), ("4".into(), false, false)]
+        );
     }
 
     #[test]

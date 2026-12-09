@@ -50,11 +50,11 @@ READMES = [RAIZ / "README.md", RAIZ / "README.en.md", RAIZ / "scripts/formal/REA
 VEREDITOS = ("confirmado", "falso-positivo", "erro-de-captura", "inconclusivo")
 MARCADOR = re.compile(r"<!-- n:([\w.\-]+) -->(.*?)<!-- /n -->", re.S)
 
-# Como cada tipo de achado é sustentado. "SMT": fórmula SMT-LIB gerada com Z3 e
-# revalidada no cvc5. "Kani": a validade de data do calendário usado pela
-# regex tem prova Kani (experimental, ver scripts/formal/EXPERIMENTOS.md).
-# "regex": parser e expressões regulares, com testes e conferência manual
-# na fonte oficial (dourado).
+# Como cada tipo de achado é sustentado. "SMT": fórmula SMT-LIB 2 (QF_LIA)
+# emitida diretamente pelo Rust e certificada no cvc5. "Kani": a validade de
+# data do calendário usado pela regex tem prova Kani (experimental, ver
+# scripts/formal/EXPERIMENTOS.md). "regex": parser e expressões regulares,
+# com testes e conferência manual na fonte oficial (dourado).
 METODO = {
     "condicao-impossivel": "SMT",
     "faixas-lacuna": "SMT",
@@ -64,7 +64,7 @@ METODO = {
     "data-impossivel": "regex+Kani",
 }
 METODO_DESCRICAO = {
-    "SMT": "fórmula SMT-LIB gerada com Z3 e revalidada no cvc5 (certificado)",
+    "SMT": "fórmula SMT-LIB 2 (QF_LIA) emitida pelo Rust e certificada no cvc5 (certificado)",
     "regex+Kani": "regex + calendário com prova Kani da validade de datas; sem certificado por achado",
     "regex": "regex/parser + testes + conferência manual na fonte oficial; sem certificado",
 }

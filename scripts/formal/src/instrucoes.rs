@@ -60,19 +60,21 @@ fn ruido_pdf(t: &str) -> bool {
 }
 
 static RE_LINK_MD: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"\[([^\]]+)\]\([^)]+\)").unwrap());
+    LazyLock::new(|| crate::compilar_regex(r"\[([^\]]+)\]\([^)]+\)"));
 
 static RE_INICIO_ART: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r#"^["“”]?\s*(?:Art\.|Ar\.|Artigo)\s*(?:\d|\.)"#).unwrap());
+    LazyLock::new(|| crate::compilar_regex(r#"^["“”]?\s*(?:Art\.|Ar\.|Artigo)\s*(?:\d|\.)"#));
 static RE_INICIO_PAR: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r#"^["“”]?\s*(?:§\s*\d|Par[áa]grafo\s+[úÚ]nico)"#).unwrap());
+    LazyLock::new(|| crate::compilar_regex(r#"^["“”]?\s*(?:§\s*\d|Par[áa]grafo\s+[úÚ]nico)"#));
 static RE_PAR_REMISSIVO: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r#"^["“”]?\s*(?:§\s*\d+(?:º|°)?(?:[-–][A-Z])?|Par[áa]grafo\s+[úÚ]nico)\.?\s+(?:d[oa]\s+(?:art\.|artigo\b|Lei\b|Código\b|Decreto\b)|deste\s+artigo\b|desta\s+Lei\b)"#).unwrap()
+    crate::compilar_regex(
+        r#"^["“”]?\s*(?:§\s*\d+(?:º|°)?(?:[-–][A-Z])?|Par[áa]grafo\s+[úÚ]nico)\.?\s+(?:d[oa]\s+(?:art\.|artigo\b|Lei\b|Código\b|Decreto\b)|deste\s+artigo\b|desta\s+Lei\b)"#,
+    )
 });
 static RE_INICIO_INC: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r#"^["“”]?\s*[IVXLC]{1,8}\s*[-–—]\s*"#).unwrap());
+    LazyLock::new(|| crate::compilar_regex(r#"^["“”]?\s*[IVXLC]{1,8}\s*[-–—]\s*"#));
 static RE_INICIO_ALI: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r#"^["“”]?\s*[a-z][).]\s+"#).unwrap());
+    LazyLock::new(|| crate::compilar_regex(r#"^["“”]?\s*[a-z][).]\s+"#));
 
 fn inicio_estrutural(t: &str) -> bool {
     RE_INICIO_ART.is_match(t)
@@ -119,38 +121,36 @@ pub fn juntar_linhas(texto: &str) -> Vec<String> {
 }
 
 static RE_COMANDO: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(concat!(
+    crate::compilar_regex(concat!(
         r"(?i)(?:^|\s)(?P<artigo>Art\.\s*\d+º)?.*?\b(?P<tipo>Lei\s+Complementar|Lei|Decreto-Lei|Decreto|Medida\s+Provis[óo]ria|Emenda\s+Constitucional)",
         r"\s+n[º°o.]?\s*(?P<num>[\d.]+)(?:\s*,\s*de\s+(?P<data>[^,]+?))?\s*,?\s+passa\s+a\s+vigorar\s+(?P<modo>[^:]*):"
     ))
-    .unwrap()
 });
 static RE_ART_PL: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r#"(?i)^\s*Art\.\s*(\d+)(?:º|°)?"#).unwrap());
+    LazyLock::new(|| crate::compilar_regex(r#"(?i)^\s*Art\.\s*(\d+)(?:º|°)?"#));
 static RE_NOVO_BLOCO_ART: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r#"^["“”]\s*(?:Art\.|Ar\.)\s*(?:\d|\.)"#).unwrap());
+    LazyLock::new(|| crate::compilar_regex(r#"^["“”]\s*(?:Art\.|Ar\.)\s*(?:\d|\.)"#));
 
 fn novo_bloco_art(s: &str) -> bool {
     RE_NOVO_BLOCO_ART.is_match(s) || (RE_ART_BLOCO.is_match(s) && s.contains("...."))
 }
 static RE_ART_BLOCO: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(
+    crate::compilar_regex(
         r#"^["“”]?\s*(?:Art\.|Ar\.)\s*(\d{1,3}(?:\.\d{3})+|\d+)(?:º|°)?(?:[-–]\s*([A-Z]{1,2}))?\.?\s*(.*)$"#,
     )
-    .unwrap()
 });
 static RE_ART_SEM_NUMERO: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r#"^["“”]?\s*Art\.\s*\.\s*"#).unwrap());
+    LazyLock::new(|| crate::compilar_regex(r#"^["“”]?\s*Art\.\s*\.\s*"#));
 static RE_PAR_BLOCO: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r#"^["“”]?\s*§\s*(\d+)(?:º|°)?(?:[-–]([A-Z]))?\.?\s*(.*)$"#).unwrap()
+    crate::compilar_regex(r#"^["“”]?\s*§\s*(\d+)(?:º|°)?(?:[-–]([A-Z]))?\.?\s*(.*)$"#)
 });
 static RE_PARU_BLOCO: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r#"^["“”]?\s*Par[áa]grafo\s+[úÚ]nico\.?\s*(.*)$"#).unwrap());
+    LazyLock::new(|| crate::compilar_regex(r#"^["“”]?\s*Par[áa]grafo\s+[úÚ]nico\.?\s*(.*)$"#));
 static RE_INC_BLOCO: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r#"^["“”]?\s*([IVXLC]+)(?:[-–]([A-Z]))?\s*[-–—]\s*(.*)$"#).unwrap()
+    crate::compilar_regex(r#"^["“”]?\s*([IVXLC]+)(?:[-–]([A-Z]))?\s*[-–—]\s*(.*)$"#)
 });
 static RE_ALI_BLOCO: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r#"^["“”]?\s*([a-z])(?:[-–]([A-Z]))?[).]\s*(.*)$"#).unwrap());
+    LazyLock::new(|| crate::compilar_regex(r#"^["“”]?\s*([a-z])(?:[-–]([A-Z]))?[).]\s*(.*)$"#));
 
 #[derive(Default)]
 struct CursorBloco {
@@ -322,19 +322,19 @@ fn operacao_modo(modo: &str) -> OperacaoInstrucao {
 }
 
 static RE_REVOGA_ALVO: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(concat!(
+    crate::compilar_regex(concat!(
         r"(?i)(?P<tipo>Lei\s+Complementar|Decreto-Lei|Medida\s+Provis[óo]ria|Emenda\s+Constitucional|Lei|Decreto)",
         r"\s+n[º°o.]?\s*(?P<num>[\d.]+)(?:\s*,\s*de\s+(?P<data>[^,\.;]+))?"
     ))
-    .unwrap()
 });
 static RE_ART_REV: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"(?i)\bart(?:igo)?\.?\s*(\d{1,3}(?:\.\d{3})+|\d+)(?:º|°)?(?:[-–]([A-Z]{1,2}))?")
-        .unwrap()
+    crate::compilar_regex(
+        r"(?i)\bart(?:igo)?\.?\s*(\d{1,3}(?:\.\d{3})+|\d+)(?:º|°)?(?:[-–]([A-Z]{1,2}))?",
+    )
 });
 
 static RE_NORMA_ID: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"^br-federal-(.+)-(\d{4})-(\d{2})-(\d{2})-(\d+(?:-\d+)?)$").unwrap()
+    crate::compilar_regex(r"^br-federal-(.+)-(\d{4})-(\d{2})-(\d{2})-(\d+(?:-\d+)?)$")
 });
 
 pub fn alvo_casa_norma_id(norma_id: &str, alvo: &NormaAlvo) -> bool {
@@ -351,14 +351,13 @@ pub fn alvo_casa_norma_id(norma_id: &str, alvo: &NormaAlvo) -> bool {
 }
 
 static RE_DISPO_QUALIFICADO: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(concat!(
+    crate::compilar_regex(concat!(
         r"(?i)(?P<mod>par[áa]grafo\s+[úu]nico|§\s*\d+(?:º|°)?(?:[-–][A-Z])?|inciso\s+[IVXLCDM]+|al[íi]nea\s+[a-z])",
         r"\s+do\s+(?:caput\s+do\s+)?art\.?\s*(?P<num>\d{1,3}(?:\.\d{3})+|\d+)(?:º|°)?(?:[-–](?P<suf>[A-Z]{1,2}))?"
     ))
-    .unwrap()
 });
 static RE_VERBO_REVOGA: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"(?i)\b(?:ficam\s+revogados|fica\s+revogad[ao]|revogam-se|revoga-se)\b").unwrap()
+    crate::compilar_regex(r"(?i)\b(?:ficam\s+revogados|fica\s+revogad[ao]|revogam-se|revoga-se)\b")
 });
 
 fn caminho_revogado(prefixo: &str) -> Vec<String> {
@@ -402,25 +401,34 @@ fn caminho_revogado(prefixo: &str) -> Vec<String> {
 }
 
 static RE_ART_TOKEN_LISTA: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"(\d{1,3}(?:\.\d{3})+|\d+)(?:º|°)?(?:[-–]([A-Z]{1,2}))?").unwrap()
+    crate::compilar_regex(r"(\d{1,3}(?:\.\d{3})+|\d+)(?:º|°)?(?:[-–]([A-Z]{1,2}))?")
 });
 static RE_ROMANO_TOKEN_LISTA: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"\b([IVXLCDM]{1,8})\b").unwrap());
+    LazyLock::new(|| crate::compilar_regex(r"\b([IVXLCDM]{1,8})\b"));
 static RE_NUMERO_TOKEN_LISTA: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"\b(\d{1,2})\s*(?:º|°)?").unwrap());
+    LazyLock::new(|| crate::compilar_regex(r"\b(\d{1,2})\s*(?:º|°)?"));
 
 fn separador_e_faixa(sep: &str) -> bool {
     let x = sep.trim().to_lowercase();
-    x == "a" || x == "ao" || x == "até" || x == "ate" || x.ends_with(" ao") || x.ends_with(" a") || x.ends_with(" até")
+    x == "a"
+        || x == "ao"
+        || x == "até"
+        || x == "ate"
+        || x.ends_with(" ao")
+        || x.ends_with(" a")
+        || x.ends_with(" até")
 }
 
 fn expandir_artigos_expr(expr: &str) -> Vec<String> {
     let mut out = Vec::new();
     let mut anterior: Option<(u32, Option<String>, usize)> = None;
     for c in RE_ART_TOKEN_LISTA.captures_iter(expr) {
+        let Some(m0) = c.get(0) else {
+            continue;
+        };
         let n = sem_milhar(&c[1]);
         let suf = c.get(2).map(|m| m.as_str().to_string());
-        let pos = c.get(0).unwrap().start();
+        let pos = m0.start();
         let mut incluir = true;
         if let Some((p, ps, fim)) = anterior {
             if suf.is_none() && ps.is_none() && n > p && separador_e_faixa(&expr[fim..pos]) {
@@ -438,7 +446,7 @@ fn expandir_artigos_expr(expr: &str) -> Vec<String> {
         }
         incluir = false;
         let _ = incluir;
-        anterior = Some((n, suf, c.get(0).unwrap().end()));
+        anterior = Some((n, suf, m0.end()));
     }
     out
 }
@@ -447,10 +455,13 @@ fn expandir_romanos_lista(texto: &str) -> Vec<u32> {
     let mut out = Vec::new();
     let mut anterior: Option<(u32, usize)> = None;
     for c in RE_ROMANO_TOKEN_LISTA.captures_iter(texto) {
+        let Some(m0) = c.get(0) else {
+            continue;
+        };
         let Some(n) = romano(&c[1]) else {
             continue;
         };
-        let pos = c.get(0).unwrap().start();
+        let pos = m0.start();
         if let Some((p, fim)) = anterior {
             if n > p && separador_e_faixa(&texto[fim..pos]) {
                 out.extend(p + 1..n);
@@ -459,7 +470,7 @@ fn expandir_romanos_lista(texto: &str) -> Vec<u32> {
         if !out.contains(&n) {
             out.push(n);
         }
-        anterior = Some((n, c.get(0).unwrap().end()));
+        anterior = Some((n, m0.end()));
     }
     out
 }
@@ -468,10 +479,13 @@ fn expandir_numeros_lista(texto: &str) -> Vec<u32> {
     let mut out = Vec::new();
     let mut anterior: Option<(u32, usize)> = None;
     for c in RE_NUMERO_TOKEN_LISTA.captures_iter(texto) {
+        let Some(m0) = c.get(0) else {
+            continue;
+        };
         let Ok(n) = c[1].parse::<u32>() else {
             continue;
         };
-        let pos = c.get(0).unwrap().start();
+        let pos = m0.start();
         if let Some((p, fim)) = anterior {
             if n > p && separador_e_faixa(&texto[fim..pos]) {
                 out.extend(p + 1..n);
@@ -480,7 +494,7 @@ fn expandir_numeros_lista(texto: &str) -> Vec<u32> {
         if !out.contains(&n) {
             out.push(n);
         }
-        anterior = Some((n, c.get(0).unwrap().end()));
+        anterior = Some((n, m0.end()));
     }
     out
 }
@@ -535,7 +549,8 @@ fn caminhos_segmento_revogado(segmento: &str) -> Vec<String> {
             out.push(format!("{base}/par:{p}"));
             adicionou = true;
         }
-        let inc_sob_par = pos_par.is_some_and(|pp| pos_inc.is_some_and(|pi| pp < pi)) && pars.len() == 1;
+        let inc_sob_par =
+            pos_par.is_some_and(|pp| pos_inc.is_some_and(|pi| pp < pi)) && pars.len() == 1;
         let mut caminhos_inc = Vec::new();
         for i in &incs {
             if inc_sob_par {
@@ -566,7 +581,7 @@ fn caminhos_segmento_revogado(segmento: &str) -> Vec<String> {
 
 fn caminhos_revogados_multilinha(prefixo: &str) -> Vec<String> {
     let lower = prefixo.to_lowercase();
-    let Some(pos) = lower.rfind("art.") .or_else(|| lower.rfind("arts.")) else {
+    let Some(pos) = lower.rfind("art.").or_else(|| lower.rfind("arts.")) else {
         return Vec::new();
     };
     let mut lista = &prefixo[pos..];
@@ -669,7 +684,10 @@ fn revogacoes_multilinha(
         if lower.starts_with("justificação") || RE_ART_PL.is_match(x) {
             break;
         }
-        if RE_INICIO_INC.is_match(x) || lower.starts_with("parágrafo único") || lower.starts_with("paragrafo unico") {
+        if RE_INICIO_INC.is_match(x)
+            || lower.starts_with("parágrafo único")
+            || lower.starts_with("paragrafo unico")
+        {
             itens.push(x.clone());
         } else if let Some(ult) = itens.last_mut() {
             ult.push(' ');
@@ -682,7 +700,9 @@ fn revogacoes_multilinha(
         let ordem = ordem_base + out.len() + 1;
         if let Some(x) = instrucao_agrupamentos(&item, inicio + 1, ordem, artigo_pl.clone()) {
             out.push(x);
-        } else if let Some(x) = instrucao_revogacao_item(&item, inicio + 1, ordem, artigo_pl.clone()) {
+        } else if let Some(x) =
+            instrucao_revogacao_item(&item, inicio + 1, ordem, artigo_pl.clone())
+        {
             out.push(x);
         }
     }
@@ -769,7 +789,10 @@ pub fn extrair(texto: &str) -> Vec<Instrucao> {
             let dispositivos = parse_bloco(&bloco, i + 2);
             let mut artigos_renumera = Vec::new();
             if operacao == OperacaoInstrucao::NovaRedacao {
-                for d in dispositivos.iter().filter(|d| d.caminho.ends_with("/par:1")) {
+                for d in dispositivos
+                    .iter()
+                    .filter(|d| d.caminho.ends_with("/par:1"))
+                {
                     if let Some(art) = d.caminho.split('/').next() {
                         let unico = format!("{art}/par:unico");
                         if !dispositivos.iter().any(|x| x.caminho == unico)
@@ -1100,20 +1123,55 @@ mod tests {
     fn revogacao_multilinha_expande_normas_dispositivos_faixas_e_agrupamentos() {
         let t = "Art. 20. Revogam-se:\nI - a Lei nº 8.971, de 29 de dezembro de 1994;\nVII - os arts. 447, § 1º e incisos I, II, III e IV; 610; 639; 733; 734, §§ 1º, 2º e 3º; 760, incisos I e II e §§ 1º e 2º, todos da Lei nº 13.105, de 16 de março de 2015 (Código de Processo Civil);\nX - os arts. 181 e 182 do Decreto-Lei nº 2.848, de 7 de dezembro de 1940 (Código Penal); e\nXI - os arts. 1.039 ao 1.041; 1.783-A, §§ 4º ao 5; e 2.042, todos da Lei nº 10.406, de 10 de janeiro de 2002 (Código Civil).\nParágrafo único. Ficam suprimidos todos os agrupamentos de artigos do Livro IV da Parte Especial da Lei nº 10.406, de 10 de janeiro de 2002 (Código Civil), existentes até a vigência desta Lei, sejam Títulos, Subtítulos, Capítulos ou Seções, passando o referido Livro IV a vigorar com os agrupamentos constantes do art. 1º desta Lei.\nJUSTIFICAÇÃO";
         let ins = extrair(t);
-        assert!(ins.iter().any(|x| x.alvo.numero == "8971" && x.dispositivos.iter().any(|d| d.caminho == "integral")), "{ins:?}");
-        let cpc = ins.iter().find(|x| x.alvo.numero == "13105").unwrap_or_else(|| panic!("{ins:?}"));
-        let cams: Vec<_> = cpc.dispositivos.iter().map(|d| d.caminho.as_str()).collect();
-        for esperado in ["art:447/par:1", "art:447/par:1/inc:1", "art:610", "art:734/par:3", "art:760/inc:2", "art:760/par:2"] {
+        assert!(
+            ins.iter().any(|x| x.alvo.numero == "8971"
+                && x.dispositivos.iter().any(|d| d.caminho == "integral")),
+            "{ins:?}"
+        );
+        let cpc = ins
+            .iter()
+            .find(|x| x.alvo.numero == "13105")
+            .unwrap_or_else(|| panic!("{ins:?}"));
+        let cams: Vec<_> = cpc
+            .dispositivos
+            .iter()
+            .map(|d| d.caminho.as_str())
+            .collect();
+        for esperado in [
+            "art:447/par:1",
+            "art:447/par:1/inc:1",
+            "art:610",
+            "art:734/par:3",
+            "art:760/inc:2",
+            "art:760/par:2",
+        ] {
             assert!(cams.contains(&esperado), "{esperado} ausente em {cams:?}");
         }
-        let cp = ins.iter().find(|x| x.alvo.numero == "2848").unwrap_or_else(|| panic!("{ins:?}"));
+        let cp = ins
+            .iter()
+            .find(|x| x.alvo.numero == "2848")
+            .unwrap_or_else(|| panic!("{ins:?}"));
         assert_eq!(cp.alvo.tipo, "decreto-lei", "{cp:?}");
-        let cc = ins.iter().filter(|x| x.alvo.numero == "10406" && x.operacao == OperacaoInstrucao::Revogacao).last().unwrap_or_else(|| panic!("{ins:?}"));
+        let cc = ins
+            .iter()
+            .rfind(|x| x.alvo.numero == "10406" && x.operacao == OperacaoInstrucao::Revogacao)
+            .unwrap_or_else(|| panic!("{ins:?}"));
         let cams: Vec<_> = cc.dispositivos.iter().map(|d| d.caminho.as_str()).collect();
-        for esperado in ["art:1039", "art:1040", "art:1041", "art:1783-A/par:4", "art:1783-A/par:5", "art:2042"] {
+        for esperado in [
+            "art:1039",
+            "art:1040",
+            "art:1041",
+            "art:1783-A/par:4",
+            "art:1783-A/par:5",
+            "art:2042",
+        ] {
             assert!(cams.contains(&esperado), "{esperado} ausente em {cams:?}");
         }
-        assert!(ins.iter().any(|x| x.operacao == OperacaoInstrucao::ReorganizacaoAgrupamentos), "{ins:?}");
+        assert!(
+            ins.iter()
+                .any(|x| x.operacao == OperacaoInstrucao::ReorganizacaoAgrupamentos),
+            "{ins:?}"
+        );
     }
 
     #[test]

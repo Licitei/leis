@@ -1,10 +1,8 @@
-#![allow(dead_code)]
-
 pub const ANO_MIN: i64 = 1500;
 pub const ANO_MAX: i64 = 2200;
 
 pub fn bissexto(a: u32) -> bool {
-    (a % 4 == 0 && a % 100 != 0) || a % 400 == 0
+    (a.is_multiple_of(4) && !a.is_multiple_of(100)) || a.is_multiple_of(400)
 }
 
 pub fn dias_no_mes(a: u32, m: u32) -> u32 {
@@ -40,7 +38,15 @@ pub fn civil(z: i64) -> (i64, i64, i64) {
     let mp = (5 * doy + 2) / 153;
     let d = doy - (153 * mp + 2) / 5 + 1;
     let m = if mp < 10 { mp + 3 } else { mp - 9 };
-    (if m <= 2 { yoe + era * 400 + 1 } else { yoe + era * 400 }, m, d)
+    (
+        if m <= 2 {
+            yoe + era * 400 + 1
+        } else {
+            yoe + era * 400
+        },
+        m,
+        d,
+    )
 }
 
 fn valor_romano(c: u8) -> Option<u32> {
@@ -64,9 +70,19 @@ pub fn para_romano_buf(mut n: u32, buf: &mut [u8; ROMANO_BUF]) -> usize {
         return 0;
     }
     const T: [(u32, &[u8]); 13] = [
-        (1000, b"M"), (900, b"CM"), (500, b"D"), (400, b"CD"), (100, b"C"),
-        (90, b"XC"), (50, b"L"), (40, b"XL"), (10, b"X"), (9, b"IX"),
-        (5, b"V"), (4, b"IV"), (1, b"I"),
+        (1000, b"M"),
+        (900, b"CM"),
+        (500, b"D"),
+        (400, b"CD"),
+        (100, b"C"),
+        (90, b"XC"),
+        (50, b"L"),
+        (40, b"XL"),
+        (10, b"X"),
+        (9, b"IX"),
+        (5, b"V"),
+        (4, b"IV"),
+        (1, b"I"),
     ];
     let mut k = 0;
     for (v, r) in T {
@@ -91,7 +107,11 @@ pub fn romano_bytes(s: &[u8]) -> Option<u32> {
     while i > 0 {
         i -= 1;
         let v = valor_romano(s[i])? as i64;
-        if v < prev { total -= v } else { total += v }
+        if v < prev {
+            total -= v
+        } else {
+            total += v
+        }
         if v > prev {
             prev = v;
         }
@@ -128,15 +148,69 @@ pub fn mais_restritivo(a: Lado, b: Lado, inferior: bool) -> Lado {
 pub fn satisfaz(x: i64, l: Lado, inferior: bool) -> bool {
     match l {
         None => true,
-        Some((v, true)) => if inferior { x >= v } else { x <= v },
-        Some((v, false)) => if inferior { x > v } else { x < v },
+        Some((v, true)) => {
+            if inferior {
+                x >= v
+            } else {
+                x <= v
+            }
+        }
+        Some((v, false)) => {
+            if inferior {
+                x > v
+            } else {
+                x < v
+            }
+        }
     }
+}
+
+pub fn satisfaz_intervalo(x: i64, min: Lado, max: Lado) -> bool {
+    satisfaz(x, min, true) && satisfaz(x, max, false)
+}
+
+pub fn intervalo_vazio(min: Lado, max: Lado) -> bool {
+    match (min, max) {
+        (Some((a, inc_a)), Some((b, inc_b))) => {
+            let lo = i128::from(a) + i128::from(!inc_a);
+            let hi = i128::from(b) - i128::from(!inc_b);
+            lo > hi
+        }
+        _ => false,
+    }
+}
+
+pub fn intervalo_intersecao(
+    min_a: Lado,
+    max_a: Lado,
+    min_b: Lado,
+    max_b: Lado,
+) -> Option<(i64, i64)> {
+    let (lo, inclusivo_lo) = mais_restritivo(min_a, min_b, true)?;
+    let (hi, inclusivo_hi) = mais_restritivo(max_a, max_b, false)?;
+    let lo = lo.checked_add(i64::from(!inclusivo_lo))?;
+    let hi = hi.checked_sub(i64::from(!inclusivo_hi))?;
+    (lo <= hi).then_some((lo, hi))
+}
+
+pub fn intervalo_buraco(max_a: Lado, min_b: Lado) -> Option<(i64, i64)> {
+    let lo = match max_a {
+        Some((v, true)) => v.checked_add(1)?,
+        Some((v, false)) => v,
+        None => return None,
+    };
+    let hi = match min_b {
+        Some((v, true)) => v.checked_sub(1)?,
+        Some((v, false)) => v,
+        None => return None,
+    };
+    (lo <= hi).then_some((lo, hi))
 }
 
 pub fn formatar_reais(v: i64) -> String {
     let mut digitos = [0; 29];
     let inicio = reais_bytes(v, &mut digitos);
-    String::from_utf8(digitos[inicio..].to_vec()).expect("valor formatado em ASCII")
+    digitos[inicio..].iter().map(|&b| char::from(b)).collect()
 }
 
 fn reais_bytes(v: i64, saida: &mut [u8; 29]) -> usize {
@@ -187,18 +261,10 @@ pub fn somar_meses(a: i64, m: i64, d: i64, meses: i64) -> (i64, i64, i64) {
     }
 }
 
-pub fn somar_anos(a: i64, m: i64, d: i64, anos: i64) -> (i64, i64, i64) {
-    somar_meses(a, m, d, anos * 12)
-}
-
 pub fn somar_meses_dia(z: i64, meses: i64) -> i64 {
     let (a, m, d) = civil(z);
     let (a, m, d) = somar_meses(a, m, d, meses);
     dias(a, m, d)
-}
-
-pub fn somar_anos_dia(z: i64, anos: i64) -> i64 {
-    somar_meses_dia(z, anos * 12)
 }
 
 pub fn inicio_apos_meses_dia(z: i64, meses: i64) -> i64 {
@@ -278,7 +344,58 @@ mod provas {
         let b: Lado = kani::any();
         let x: i64 = kani::any();
         let c = mais_restritivo(a, b, inferior);
-        assert_eq!(satisfaz(x, c, inferior), satisfaz(x, a, inferior) && satisfaz(x, b, inferior));
+        assert_eq!(
+            satisfaz(x, c, inferior),
+            satisfaz(x, a, inferior) && satisfaz(x, b, inferior)
+        );
+    }
+
+    #[kani::proof]
+    #[kani::solver(cadical)]
+    fn intervalo_vazio_correto() {
+        let min: Lado = kani::any();
+        let max: Lado = kani::any();
+        let x: i64 = kani::any();
+        if intervalo_vazio(min, max) {
+            assert!(!satisfaz_intervalo(x, min, max));
+        } else if let (Some((a, inc_a)), Some(_)) = (min, max) {
+            let lo = i128::from(a) + i128::from(!inc_a);
+            if let Ok(w) = i64::try_from(lo) {
+                assert!(satisfaz_intervalo(w, min, max));
+            }
+        }
+    }
+
+    #[kani::proof]
+    #[kani::solver(cadical)]
+    fn intersecao_intervalos_exata() {
+        let min_a: Lado = kani::any();
+        let max_a: Lado = kani::any();
+        let min_b: Lado = kani::any();
+        let max_b: Lado = kani::any();
+        let x: i64 = kani::any();
+        if let Some((lo, hi)) = intervalo_intersecao(min_a, max_a, min_b, max_b) {
+            assert!(lo <= hi);
+            assert_eq!(
+                (lo..=hi).contains(&x),
+                satisfaz_intervalo(x, min_a, max_a) && satisfaz_intervalo(x, min_b, max_b)
+            );
+        }
+    }
+
+    #[kani::proof]
+    #[kani::solver(cadical)]
+    fn buraco_intervalos_exato() {
+        let max_a: Lado = kani::any();
+        let min_b: Lado = kani::any();
+        let x: i64 = kani::any();
+        if let Some((lo, hi)) = intervalo_buraco(max_a, min_b) {
+            assert!(lo <= hi);
+            assert_eq!(
+                (lo..=hi).contains(&x),
+                !satisfaz(x, max_a, false) && !satisfaz(x, min_b, true)
+            );
+        }
     }
 
     #[kani::proof]
@@ -390,7 +507,9 @@ mod provas {
         kani::assume((-100..=100).contains(&b0));
         kani::assume((-100..=100).contains(&b1));
         kani::assume(a0 < a1 && b0 == a1 && b0 < b1);
-        assert!(!(em_intervalo_half_open(a0, Some(a1), z) && em_intervalo_half_open(b0, Some(b1), z)));
+        assert!(
+            !(em_intervalo_half_open(a0, Some(a1), z) && em_intervalo_half_open(b0, Some(b1), z))
+        );
     }
 
     #[kani::proof]
@@ -432,8 +551,8 @@ mod tests {
         for len in 1..=6u32 {
             for mut code in 0..base.pow(len) {
                 let mut s = [0u8; 6];
-                for i in 0..len as usize {
-                    s[i] = L[(code % base) as usize];
+                for slot in s.iter_mut().take(len as usize) {
+                    *slot = L[(code % base) as usize];
                     code /= base;
                 }
                 if let Some(n) = romano_bytes(&s[..len as usize]) {
@@ -465,12 +584,50 @@ mod tests {
         assert_eq!(civil(dias(1982, 12, 31)), (1982, 12, 31));
         assert_eq!(somar_meses(2021, 1, 31, 1), (2021, 3, 1));
         assert_eq!(somar_meses_dia(dias(2021, 1, 31), 1), dias(2021, 3, 1));
-        assert_eq!(inicio_apos_meses_dia(dias(2021, 1, 31), 1), dias(2021, 3, 2));
+        assert_eq!(
+            inicio_apos_meses_dia(dias(2021, 1, 31), 1),
+            dias(2021, 3, 2)
+        );
         assert!(em_intervalo_half_open(10, Some(20), 10));
         assert!(!em_intervalo_half_open(10, Some(20), 20));
         assert_eq!(formatar_reais(1_300_000_000), "R$ 13.000.000,00");
         assert_eq!(formatar_reais(i64::MIN), "-R$ 92.233.720.368.547.758,08");
         assert_eq!(formatar_reais(i64::MAX), "R$ 92.233.720.368.547.758,07");
         assert_eq!(formatar_reais(-1), "-R$ 0,01");
+    }
+
+    #[test]
+    fn intervalos_nucleo_fronteiras() {
+        assert!(intervalo_vazio(Some((10, false)), Some((10, true))));
+        assert!(intervalo_vazio(Some((10, false)), Some((11, false))));
+        assert!(!intervalo_vazio(Some((10, true)), Some((10, true))));
+        assert!(intervalo_vazio(
+            Some((i64::MAX, false)),
+            Some((i64::MAX, true))
+        ));
+        assert!(intervalo_vazio(
+            Some((i64::MIN, true)),
+            Some((i64::MIN, false))
+        ));
+        assert_eq!(
+            intervalo_intersecao(
+                Some((1, true)),
+                Some((10, true)),
+                Some((5, false)),
+                Some((20, true))
+            ),
+            Some((6, 10))
+        );
+        assert_eq!(
+            intervalo_intersecao(Some((i64::MAX, false)), None, None, Some((i64::MAX, true))),
+            None
+        );
+        assert_eq!(
+            intervalo_buraco(Some((10, true)), Some((20, false))),
+            Some((11, 20))
+        );
+        assert_eq!(intervalo_buraco(Some((10, true)), Some((10, false))), None);
+        assert!(satisfaz_intervalo(6, Some((5, false)), Some((10, true))));
+        assert!(!satisfaz_intervalo(5, Some((5, false)), Some((10, true))));
     }
 }

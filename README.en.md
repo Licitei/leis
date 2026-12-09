@@ -19,8 +19,8 @@ The checker in [`scripts/formal`](scripts/formal/) is a Rust program that scans 
 | `citacao-data` | citation of an act with the wrong date | regex + tests + manual check |
 | `data-impossivel` | a date that does not exist (April 31) | regex + tests + manual check |
 | `extenso-divergente` | digits that disagree with the amount written in words | regex + tests + manual check |
-| `condicao-impossivel` | a condition no value can satisfy | SMT-LIB certificate (Z3), re-checked with cvc5 |
-| `faixas-*` | sibling value ranges with a gap or an overlap | SMT-LIB certificate with a witness value, re-checked with cvc5 |
+| `condicao-impossivel` | a condition no value can satisfy | SMT-LIB 2 (`QF_LIA`) certificate emitted by Rust, validated with cvc5 |
+| `faixas-*` | sibling value ranges with a gap or an overlap | SMT-LIB 2 (`QF_LIA`) certificate with a witness value, validated with cvc5 |
 
 Only conditions and ranges carry a certificate. Everything else is regex/parser output confirmed by hand against the official source. Lean and Kani pilots are experimental and documented separately in [scripts/formal/EXPERIMENTOS.md](scripts/formal/EXPERIMENTOS.md).
 
