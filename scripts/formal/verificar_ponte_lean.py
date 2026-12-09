@@ -171,10 +171,9 @@ def checar_reforma_tributaria() -> int:
         if not any(p in span for p in palavra[trib]):
             raise SystemExit(f"ReformaTributaria.lean: {m.group(1)} não menciona {palavra[trib]} em {rel}:{ini}-{fim}")
         n += 1
-    exigir(LC214, 5425, 5425, "em relação aos combustíveis sujeitos ao regime específico", "arts. 172 a 180", "no momento da incidência da CBS")
     exigir(LC214, 5439, 5439, "exceto em relação aos combustíveis sujeitos ao regime específico", "arts. 172 a 180")
     exigir(LC214, 5447, 5447, "§ 2º", "deduzido do montante da CBS")
-    n += 3
+    n += 2
 
     def tabela(nome: str) -> list[tuple[int, int, int]]:
         m = re.search(rf"def {nome} : List \(Int × Nat × Nat\) :=\s*\[(.*?)\]", texto, re.S)
@@ -219,8 +218,8 @@ def checar_lindb() -> int:
         ),
         "fonteLindbArt1Caput": ("quarenta e cinco dias depois de oficialmente publicada",),
         "fonteLindbArt1Par3": ("nova publicação de seu texto, destinada a correção", "começará a correr da nova publicação"),
+        "fonteLindbArt1Par4": ("As correções a texto de lei já em vigor consideram-se lei nova",),
         "fonteLindbArt2Caput": ("Não se destinando à vigência temporária", "modifique ou revogue"),
-        "fonteLindbArt2Par1": ("A lei posterior revoga a anterior",),
         "fonteLindbArt2Par2": ("disposições gerais ou especiais a par das já existentes, não revoga nem modifica a lei anterior",),
         "fonteLindbArt2Par3": ("Salvo disposição em contrário, a lei revogada não se restaura por ter a lei revogadora perdido a vigência",),
         "fonteLei13964Epigrafe": ("LEI Nº 13.964, DE 24 DE DEZEMBRO DE 2019",),

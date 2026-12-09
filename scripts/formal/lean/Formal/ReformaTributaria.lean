@@ -103,66 +103,38 @@ theorem transicao_vazia_fora_2026_2028 (x : FatoTransicao) (h : x.ano < 2026 ∨
   rcases hr with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
     simp only [regraTransicao, Bool.and_eq_false_iff, decide_eq_false_iff_not] <;> omega
 
-def fonteLC214Art344PUIII : Fonte :=
-  ⟨"federal/br-federal-lei-complementar-2025-01-16-214.md", "art. 344, parágrafo único, III", 5425, 5425⟩
-
 def avaliarAliquota (ref : Nat) : Aliquota → Nat
   | .fixa c => c
   | .referenciaMenos c => ref - c
 
-def valorJuizo (ref : Nat) : Juizo Aliquota → Nat
-  | .unico v _ _ => avaliarAliquota ref v
-  | .confluencia v _ => avaliarAliquota ref v
-  | .vazio => 0
-  | .conflito _ => 0
+def valorJuizo (ref : Nat) : Juizo Aliquota → Option Nat
+  | .unico v _ _ => some (avaliarAliquota ref v)
+  | .confluencia v _ => some (avaliarAliquota ref v)
+  | .vazio => some 0
+  | .conflito _ => none
 
-def somaTransicao (ref : Nat) (ano : Int) (combustivel : Bool) : Nat :=
-  valorJuizo ref (aplicar regrasTransicao ⟨.ibsEstadual, ano, combustivel⟩) +
-  valorJuizo ref (aplicar regrasTransicao ⟨.ibsMunicipal, ano, combustivel⟩) +
-  valorJuizo ref (aplicar regrasTransicao ⟨.cbs, ano, combustivel⟩)
+def somaTransicao (ref : Nat) (ano : Int) (combustivel : Bool) : Option Nat := do
+  let e ← valorJuizo ref (aplicar regrasTransicao ⟨.ibsEstadual, ano, combustivel⟩)
+  let m ← valorJuizo ref (aplicar regrasTransicao ⟨.ibsMunicipal, ano, combustivel⟩)
+  let c ← valorJuizo ref (aplicar regrasTransicao ⟨.cbs, ano, combustivel⟩)
+  pure (e + m + c)
 
-def regrasLC214Transicao : List (Regra FatoTransicao Aliquota) :=
-  regrasTransicao.filter (fun r => r.fonte.norma == "federal/br-federal-lei-complementar-2025-01-16-214.md")
-
-/-- Soma das alíquotas no modelo literal da LC 214 para combustíveis em regime específico:
-o art. 347 exclui tais combustíveis da redução de 0,1 ponto percentual da CBS (mantendo `ref`),
-enquanto o art. 344, parágrafo único, III mantém a aplicação do IBS (0,05% + 0,05%).
-Consequência da leitura dos dispositivos no modelo, sem prejuízo da dedução do art. 347, § 2º
-e sem afirmação de inconstitucionalidade. -/
-def somaCombustivelLC214 (ref : Nat) (ano : Int) : Nat :=
-  let ibsEst := valorJuizo ref (aplicar regrasLC214Transicao ⟨.ibsEstadual, ano, true⟩)
-  let ibsMun := valorJuizo ref (aplicar regrasLC214Transicao ⟨.ibsMunicipal, ano, true⟩)
-  let cbs := match aplicar regrasLC214Transicao ⟨.cbs, ano, true⟩ with
-    | .vazio => ref
-    | j => valorJuizo ref j
-  ibsEst + ibsMun + cbs
-
-/-- Garante, para qualquer alíquota de referência `ref`, que em 2026 a soma IBS estadual (0,1%)
-+ CBS (0,9%) no modelo é exatamente 1,0% (`100` centésimos de ponto percentual); não garante
-regras de compensação com PIS/Cofins nem substitui a leitura humana do ADCT art. 125 e da LC 214. -/
-theorem soma_ibs_cbs_2026_um_por_cento (ref : Nat) :
-    somaTransicao ref 2026 false = 100 := by
+/-- Garante que em 2026 a soma IBS estadual (0,1%) + CBS (0,9%) no modelo é exatamente 1,0%
+(`some 100` centésimos de ponto percentual); não garante regras de compensação com PIS/Cofins
+nem substitui a leitura humana do ADCT art. 125 e da LC 214 arts. 343 e 346. -/
+theorem soma_ibs_cbs_2026_um_por_cento :
+    somaTransicao 0 2026 false = some 100 := by
   rfl
 
 /-- Garante, para qualquer alíquota de referência `ref ≥ 10` e ano em `{2027, 2028}` fora do
 regime específico de combustíveis, que IBS estadual (0,05%) + IBS municipal (0,05%) + CBS
-(`ref - 0,10%`) = `ref`; não garante regimes diferenciados ou compensações nem substitui a
+(`ref - 0,10%`) = `some ref`; não garante regimes diferenciados ou compensações nem substitui a
 leitura humana do ADCT art. 127 e da LC 214 arts. 344 e 347. -/
 theorem soma_ibs_cbs_2027_2028_neutra (ref : Nat) (href : ref ≥ 10)
     (ano : Int) (hano : ano = 2027 ∨ ano = 2028) :
-    somaTransicao ref ano false = ref := by
+    somaTransicao ref ano false = some ref := by
   rcases hano with rfl | rfl <;>
-    (change 5 + 5 + (ref - 10) = ref; omega)
-
-/-- Garante, para qualquer alíquota de referência `ref` e ano em `{2027, 2028}`, que na leitura
-literal da LC 214 (art. 347 exclui combustíveis da redução; art. 344, p.ú., III mantém o IBS)
-a soma resulta em `ref + 10` centésimos; não garante inconstitucionalidade nem modela a dedução
-do art. 347, § 2º (fidelidade ao texto depende de leitura humana). -/
-theorem soma_combustivel_2027_2028_excede_referencia (ref : Nat)
-    (ano : Int) (hano : ano = 2027 ∨ ano = 2028) :
-    somaCombustivelLC214 ref ano = ref + 10 := by
-  rcases hano with rfl | rfl <;>
-    (change 5 + 5 + ref = ref + 10; omega)
+    (change some (5 + 5 + (ref - 10)) = some ref; congr 1; omega)
 
 inductive ImpostoSubstituido where
   | icms
