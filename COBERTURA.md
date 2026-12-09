@@ -6,6 +6,9 @@ Contagem dos arquivos `.md` em `federal/`, `estaduais/` e `municipais/`, as mesm
 normas que a varredura do verificador lê. A presença de um arquivo não certifica
 integralidade nem vigência.
 
+**Índice:** `results/normas.jsonl.gz` tem uma linha de metadados por arquivo (tipo, número,
+data, título, URN, fonte, sha256); gere com `python3 scripts/acervo/indice.py`.
+
 ## Por esfera
 
 | Esfera | Normas |
