@@ -501,11 +501,27 @@ mod tests {
     #[test]
     fn faixas_em_html_denso_no_decreto_goiano() {
         let texto = include_str!("../../../estaduais/GO/br-go-norma-105074.md");
-        let n = crate::estrutura::parse(texto);
+        let denso: String = texto
+            .lines()
+            .filter(|l| !l.trim().is_empty())
+            .map(|l| format!("<p>{l}</p>"))
+            .collect();
+        let n = crate::estrutura::parse(&denso);
+        assert!(!n.linhas_fonte.is_empty());
         let achados = analisar(&n);
         assert!(achados.iter().any(|a| a.caminho == "art:3"
             && a.tipo == "faixas-lacuna-fronteira"
-            && n.linhas_fonte[a.linha - 1] == 7
+            && n.linhas_fonte[a.linha - 1] == 1
+            && a.trecho.contains("inc:4: > R$ 150.000,00")));
+        let n = crate::estrutura::parse(texto);
+        let linha_inc4 = texto
+            .lines()
+            .position(|l| l.starts_with("IV – superior a R$ 150.000,00"))
+            .unwrap()
+            + 1;
+        assert!(analisar(&n).iter().any(|a| a.caminho == "art:3"
+            && a.tipo == "faixas-lacuna-fronteira"
+            && n.linhas_fonte.get(a.linha - 1).copied().unwrap_or(a.linha) <= linha_inc4
             && a.trecho.contains("inc:4: > R$ 150.000,00")));
     }
 

@@ -159,7 +159,12 @@ fn trecho_compativel(a: &str, b: &str) -> bool {
     if na.is_empty() || nb.is_empty() {
         return false;
     }
-    na.starts_with(&nb) || nb.starts_with(&na) || prefixo_comum(&na, &nb) >= 30
+    if na.starts_with(&nb) || nb.starts_with(&na) || prefixo_comum(&na, &nb) >= 30 {
+        return true;
+    }
+    let ja: String = na.chars().filter(|c| *c != ' ').collect();
+    let jb: String = nb.chars().filter(|c| *c != ' ').collect();
+    ja.starts_with(&jb) || jb.starts_with(&ja)
 }
 
 fn limites_de_faixas(trecho: &str) -> BTreeSet<String> {
@@ -1087,6 +1092,18 @@ mod tests {
         let a = "R$ 16.597.795,04 (dezesseis milhões, quinhentos e nove e sete mil, setecentos";
         let b = "R$ 16.597.795,04 (dezesseis milhões, quinhentos e nove e sete mil…";
         assert!(trecho_compativel(a, b));
+    }
+
+    #[test]
+    fn trecho_compativel_ignora_espacos() {
+        assert!(trecho_compativel(
+            "Lei Federal nº 14.133, de 1º de abril de 2023",
+            "Lei Federal nº14.133, de 1º de abril de 2023"
+        ));
+        assert!(!trecho_compativel(
+            "Lei Federal nº 14.133, de 1º de abril de 2023",
+            "Lei Federal nº 14.134, de 1º de abril de 2023"
+        ));
     }
 
     #[test]

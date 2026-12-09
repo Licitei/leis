@@ -882,9 +882,15 @@ mod tests {
         let n = parse("“\n\nArt. 10.....................................................................\n” (Vide Decreto nº 10.468) (Vigência)\nArt. 2º Vigente.");
         assert!(n.sombra.contains("art:10") && n.caminhos[0].contains("art:2"));
         assert!(RE_ALTERACAO.is_match("Art. 2º Ao artigo 3º do Decreto nº 47.491, de 24-12-59, é acrescentado o seguinte:"));
-        let n = parse(include_str!("../../../estaduais/SP/br-sp-norma-178582.md"));
+        let texto = include_str!("../../../estaduais/SP/br-sp-norma-178582.md");
+        let n = parse(texto);
         assert!(n.caminhos[0].contains("art:2/inc:2"));
-        assert!(n.linhas_citadas.contains(&19));
+        let citada = texto
+            .lines()
+            .position(|l| l.starts_with("“Artigo 2º - Para fins"))
+            .unwrap()
+            + 1;
+        assert!(n.linhas_citadas.contains(&citada));
         let n = parse(include_str!("../../../federal/br-federal-lei-2012-11-30-12734.md"));
         assert!(n.sombra.contains("art:48/inc:2") && !n.caminhos[0].contains("art:48"));
     }

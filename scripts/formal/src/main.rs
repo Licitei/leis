@@ -298,6 +298,28 @@ fn paragrafo_renumerado(caminhos: &HashSet<String>, alvo: &str, quebra: &str) ->
     caminhos.contains(&format!("{art}/{outro}{}", &alvo[quebra.len()..]))
 }
 
+fn paragrafo_unico_renumerado_no_alvo(caminhos: &HashSet<String>, alvo: &str) -> bool {
+    let trocado = if alvo.contains("/par:unico") {
+        alvo.replacen("/par:unico", "/par:1", 1)
+    } else if alvo.contains("/par:1/") || alvo.ends_with("/par:1") {
+        alvo.replacen("/par:1", "/par:unico", 1)
+    } else {
+        return false;
+    };
+    caminhos.contains(&trocado)
+}
+
+fn ancestral_extinto(i: &Info, quebra: &str) -> bool {
+    quebra.match_indices('/').any(|(fim, _)| {
+        i.segmentos.iter().any(|s| {
+            matches!(
+                s.estados.get(&quebra[..fim]),
+                Some(EstadoDispositivo::Revogado | EstadoDispositivo::Vetado)
+            )
+        })
+    })
+}
+
 fn filhos(caminhos: &HashSet<String>, pai: &str, nivel: &str) -> Vec<String> {
     let pre = format!("{pai}/{nivel}:");
     let mut v: Vec<String> = caminhos
@@ -1543,9 +1565,18 @@ fn main() {
                             continue;
                         }
                         let mut conf = confianca(a, caminhos, &r.alvo, &q);
-                        if paragrafo_renumerado(caminhos, &r.alvo, &q) {
+                        if paragrafo_renumerado(caminhos, &r.alvo, &q)
+                            || paragrafo_unico_renumerado_no_alvo(caminhos, &r.alvo)
+                        {
                             conta("paragrafo_renumerado".into());
                             conf = "baixa";
+                        }
+                        if ancestral_extinto(a, &q) {
+                            conta("ext_ancestral_extinto".into());
+                            conf = "baixa";
+                        }
+                        if r.faixa && conf == "alta" {
+                            conf = "media";
                         }
                         if a.edicao != "consolidada" && conf == "alta" {
                             conf = "media";
@@ -2093,6 +2124,22 @@ mod tests {
     }
 
     #[test]
+    fn externa_rebaixa_ancestral_extinto_e_paragrafo_renumerado() {
+        let lei = norma_do_acervo("federal/br-federal-lei-1991-07-24-8212.md");
+        assert!(ancestral_extinto(&lei, "art:55/inc:2"));
+        assert!(!ancestral_extinto(&lei, "art:56/par:9"));
+        let lc = norma_do_acervo("federal/edicoes/br-federal-lei-2021-04-01-14133-consolidada.md");
+        assert!(paragrafo_unico_renumerado_no_alvo(
+            lc.caminhos(),
+            "art:79/par:unico/inc:3"
+        ));
+        assert!(!paragrafo_unico_renumerado_no_alvo(
+            lc.caminhos(),
+            "art:79/par:unico/inc:99"
+        ));
+    }
+
+    #[test]
     fn lote2_remissao_usa_segmento_e_considera_renumeracao() {
         let n = norma_do_acervo("federal/br-federal-decreto-1991-01-18-12.md");
         assert_eq!(
@@ -2229,7 +2276,15 @@ mod tests {
         let real = norma_do_acervo("federal/br-federal-decreto-1971-04-25-68540.md");
         assert_eq!(real.data_cabecalho.as_deref(), Some("1971-04-26"));
         let outro = norma_do_acervo("federal/br-federal-decreto-1971-04-26-68546.md");
-        let republicado = outro.cits.iter().find(|c| c.linha == 21).unwrap();
+        let linha = include_str!("../../../federal/br-federal-decreto-1971-04-26-68546.md")
+            .lines()
+            .enumerate()
+            .skip(1)
+            .find(|(_, l)| l.starts_with("DECRETO Nº 68.540"))
+            .unwrap()
+            .0
+            + 1;
+        let republicado = outro.cits.iter().find(|c| c.linha == linha).unwrap();
         assert!(republicado.no_inicio_da_linha && !republicado.no_cabecalho);
     }
 
