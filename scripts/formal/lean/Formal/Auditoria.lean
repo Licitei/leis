@@ -14,6 +14,11 @@ elab "#auditar_axiomas" : command => do
     fun acc axiomas => axiomas.foldl NameSet.insert acc
   let lista := usados.toArray.qsort Name.lt
   let proibidos := lista.filter fun ax => !permitidos.contains ax
-  logInfo m!"{env.mainModule}: {teoremas.size} teorema(s), axiomas {lista.toList}"
+  let declarados ← teoremas.foldlM (init := (0 : Nat)) fun acc nome => do
+    if !nome.isInternal && (← Lean.findDeclarationRanges? nome).isSome then
+      pure (acc + 1)
+    else
+      pure acc
+  logInfo m!"{env.mainModule}: {declarados} teorema(s) declarado(s) ({teoremas.size} thmInfo auditados), axiomas {lista.toList}"
   unless proibidos.isEmpty do
     throwError m!"axiomas não permitidos: {proibidos.toList}"

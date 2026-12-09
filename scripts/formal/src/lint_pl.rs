@@ -988,8 +988,24 @@ fn copiar_base_lean(saida: &Path, raiz: &str) -> io::Result<()> {
             include_str!("../lean/Formal/Auditoria.lean"),
         ),
         (
+            "Formal/Nucleo.lean",
+            include_str!("../lean/Formal/Nucleo.lean"),
+        ),
+        (
+            "Formal/Parametros14133.lean",
+            include_str!("../lean/Formal/Parametros14133.lean"),
+        ),
+        (
             "Formal/Constituicao.lean",
             include_str!("../lean/Formal/Constituicao.lean"),
+        ),
+        (
+            "Formal/Licitacoes.lean",
+            include_str!("../lean/Formal/Licitacoes.lean"),
+        ),
+        (
+            "Formal/DispensaMEEPP.lean",
+            include_str!("../lean/Formal/DispensaMEEPP.lean"),
         ),
         (
             "Formal/PatchPL.lean",

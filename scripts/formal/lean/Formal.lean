@@ -1,6 +1,10 @@
 import Formal.Basico
 import Formal.Auditoria
+import Formal.Nucleo
+import Formal.Parametros14133
 import Formal.Constituicao
+import Formal.Licitacoes
+import Formal.DispensaMEEPP
 import Formal.PatchPL
 
 namespace Formal.Exemplo

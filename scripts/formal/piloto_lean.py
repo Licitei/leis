@@ -167,7 +167,11 @@ BASE_LEAN = [
     "lakefile.toml",
     "Formal/Basico.lean",
     "Formal/Auditoria.lean",
+    "Formal/Nucleo.lean",
+    "Formal/Parametros14133.lean",
     "Formal/Constituicao.lean",
+    "Formal/Licitacoes.lean",
+    "Formal/DispensaMEEPP.lean",
     "Formal/PatchPL.lean",
 ]
 
@@ -260,6 +264,11 @@ def main():
     print(f"{len(normas)} normas, {len(certificados)} remissões, {obtidos.total()} quebras iguais ao Rust")
     grafo = args.grafo.resolve() if args.grafo else saida.parent / "grafo-piloto"
     pilotar_pls(formal, saida, grafo)
+    subprocess.run(
+        ["python3", REPO / "scripts/formal/verificar_ponte_lean.py"],
+        cwd=REPO,
+        check=True,
+    )
 
 
 if __name__ == "__main__":
