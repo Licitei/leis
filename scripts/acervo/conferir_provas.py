@@ -26,9 +26,10 @@ from pathlib import Path
 RAIZES_PADRAO = ("federal", "estaduais", "municipais")
 COMMIT = "4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6"
 PERMALINK = f"https://github.com/Licitei/leis/{{}}/{COMMIT}/"
-# Não casa dentro de URL nem de outro nome (`.../provas/`, `xprovas/`); o ponto
-# final de frase não entra no caminho.
-CAMINHO = re.compile(r"(?<![\w/.-])((?:\.\./)*)(provas/[\w./-]*[\w/-])")
+# Não casa dentro de URL nem de outro nome (`.../provas/`, `?u=provas/`,
+# `xprovas/`); o ponto final de frase não entra no caminho. Sem `../` o caminho é
+# relativo à raiz; com `../`, à pasta do .md (link Markdown).
+CAMINHO = re.compile(r"(?<![\w/.=?&#%:-])((?:\.\./)*)(provas/[\w./-]*[\w/-])")
 
 
 def arquivos_md(raizes: list[Path]):
@@ -41,16 +42,20 @@ def arquivos_md(raizes: list[Path]):
                     yield Path(dirpath, nome)
 
 
-def mortos(texto: str, base: Path) -> list[str]:
-    """Caminhos `provas/...` citados em `texto` que não existem sob `base`."""
-    return [m[2] for m in CAMINHO.finditer(texto) if not (base / m[2]).exists()]
+def existe(m: re.Match, md: Path, base: Path) -> bool:
+    return (md.parent / m[1] / m[2] if m[1] else base / m[2]).exists()
+
+
+def mortos(md: Path, base: Path) -> list[str]:
+    """Caminhos `provas/...` citados em `md` que não existem."""
+    return [m[0] for m in CAMINHO.finditer(md.read_text(encoding="utf-8")) if not existe(m, md, base)]
 
 
 def conferir(raizes: list[Path], base: Path = Path(".")) -> int:
     arquivos = ruins = 0
     for caminho in arquivos_md(raizes):
         arquivos += 1
-        achados = mortos(caminho.read_text(encoding="utf-8"), base)
+        achados = mortos(caminho, base)
         if achados:
             ruins += 1
             for p in sorted(set(achados)):
@@ -69,11 +74,11 @@ def reescrever(raizes: list[Path], no_commit: dict[str, str], base: Path = Path(
 
     def troca(m: re.Match) -> str:
         p = m[2]
-        if (base / p).exists():
+        if existe(m, caminho, base):
             return m[0]
         tipo = no_commit.get(p.rstrip("/"))
         if tipo is None:
-            sem_fonte.add(p)
+            sem_fonte.add(m[0])
             return m[0]
         return PERMALINK.format(tipo) + p
 
@@ -111,12 +116,14 @@ def testar() -> int:
             "Snapshot: `provas/morto/f.html.xz`. Pasta: `provas/morto/`.\n"
             "Vivo: provas/vivo/a.xz. ![fig](../provas/vivo/a.xz)\n"
             "Sumido: `provas/sumido.pdf`; elipse provas/…/x.\n"
-            f"Já: https://github.com/Licitei/leis/blob/{COMMIT}/provas/morto/f.html.xz\n",
+            f"Já: https://github.com/Licitei/leis/blob/{COMMIT}/provas/morto/f.html.xz\n"
+            "Query: https://ex.test/?u=provas/morto/m.json ![fundo](../../provas/vivo/a.xz)\n",
             encoding="utf-8",
         )
         casos = {
-            "mortos": (sorted(mortos(md.read_text(), base)),
-                       ["provas/morto/", "provas/morto/f.html.xz", "provas/morto/m.json", "provas/sumido.pdf"]),
+            "mortos": (sorted(mortos(md, base)),
+                       ["../../provas/vivo/a.xz", "provas/morto/", "provas/morto/f.html.xz",
+                        "provas/morto/m.json", "provas/sumido.pdf"]),
             "conferir falha": (conferir([acervo], base), 1),
         }
         arvore = {"provas/morto/m.json": "blob", "provas/morto/f.html.xz": "blob", "provas/morto": "tree"}
@@ -124,10 +131,12 @@ def testar() -> int:
         uma = md.read_text()
         reescrever([acervo], arvore, base)
         casos["idempotente"] = (md.read_text(), uma)
-        casos["sobra só o sem fonte"] = (mortos(uma, base), ["provas/sumido.pdf"])
+        casos["sobra só os sem fonte"] = (mortos(md, base), ["provas/sumido.pdf", "../../provas/vivo/a.xz"])
+        casos["query intacta"] = ("?u=provas/morto/m.json" in uma, True)
         casos["permalink de pasta"] = (f"tree/{COMMIT}/provas/morto/`" in uma, True)
         casos["vivo relativo"] = ("![fig](../provas/vivo/a.xz)" in uma and "Vivo: provas/vivo/a.xz." in uma, True)
         (base / "provas/sumido.pdf").write_text("")
+        md.write_text(uma.replace("../../provas", "../provas"), encoding="utf-8")
         casos["conferir passa"] = (conferir([acervo], base), 0)
         for nome, (obtido, esperado) in casos.items():
             if obtido != esperado:
