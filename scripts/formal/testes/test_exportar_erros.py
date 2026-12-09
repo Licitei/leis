@@ -74,19 +74,20 @@ class Marcadores(unittest.TestCase):
 
 
 class ErrosMd(unittest.TestCase):
-    def test_sem_status_nao_ha_coluna(self):
+    def test_sem_status_fica_nao_informada(self):
         c = ex.contar(REGISTROS, ACERVO, {})
-        md = ex.gerar_erros_md(c, ex.linhas_csv(REGISTROS, {}), {"data": "2026-01-01"})
-        self.assertNotIn("Status da norma", md)
+        md = ex.gerar_erros_md(c, ex.linhas_csv(REGISTROS, {}))
+        self.assertIn("| `nao-informada` | 2 |", md)
         self.assertNotIn("regex+Kani", md)
         self.assertIn("`erro-de-captura` (1 registros)", md)
 
-    def test_com_status_ha_coluna(self):
-        status = {"federal/n0.md": "vigente"}
+    def test_status_na_coluna_e_na_contagem(self):
+        status = {"federal/n0.md": "revogada"}
         c = ex.contar(REGISTROS, ACERVO, status)
-        md = ex.gerar_erros_md(c, ex.linhas_csv(REGISTROS, status), {"data": "2026-01-01"})
+        md = ex.gerar_erros_md(c, ex.linhas_csv(REGISTROS, status))
         self.assertIn("Status da norma |", md)
-        self.assertIn("| vigente |", md)
+        self.assertIn("| regex | revogada |", md)
+        self.assertEqual(c["erros_confirmados"]["status_norma"], {"nao-informada": 1, "revogada": 1})
 
     def test_csv_mantem_coluna_de_status(self):
         self.assertIn("status_norma", ex.gerar_csv(ex.linhas_csv(REGISTROS, {})).splitlines()[0])
