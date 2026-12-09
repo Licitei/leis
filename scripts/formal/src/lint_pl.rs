@@ -4,7 +4,12 @@ use crate::grafo::{EstadoDispositivo, Grafo, VersaoDispositivo};
 use crate::instrucoes::{alvo_casa_norma_id, extrair, Instrucao, OperacaoInstrucao};
 use crate::remissoes::{self, AnoCitado, Escopo};
 use serde::{Deserialize, Serialize};
-use std::collections::{BTreeMap, HashMap, HashSet};
+use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
+use std::fmt::Write as FmtWrite;
+use std::fs;
+use std::fs::File;
+use std::io::{self, BufWriter, Write as IoWrite};
+use std::path::Path;
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct AchadoPl {
@@ -12,6 +17,8 @@ pub struct AchadoPl {
     pub severidade: String,
     pub explicacao: String,
     pub sugestao: Option<String>,
+    #[serde(skip)]
+    pub alvo_remissao: Option<String>,
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
@@ -49,7 +56,20 @@ fn achado(
         severidade: severidade.into(),
         explicacao: explicacao.into(),
         sugestao,
+        alvo_remissao: None,
     }
+}
+
+fn achado_remissao(
+    codigo: &str,
+    severidade: &str,
+    explicacao: impl Into<String>,
+    sugestao: Option<String>,
+    alvo: &str,
+) -> AchadoPl {
+    let mut a = achado(codigo, severidade, explicacao, sugestao);
+    a.alvo_remissao = Some(alvo.into());
+    a
 }
 
 fn sufixo_art(rotulo: &str) -> Option<(u32, &str)> {
@@ -176,11 +196,12 @@ fn checar_remissoes(
     for r in rems {
         if matches!(r.escopo, Escopo::Proprio | Escopo::Relativo) && !vigentes.contains_key(&r.alvo)
         {
-            out.push(achado(
+            out.push(achado_remissao(
                 "pl-remissao-interna-quebrada",
                 "erro",
                 format!("o texto novo remete para {} na norma-alvo, mas esse dispositivo não vigora após a aplicação do PL", r.alvo),
                 None,
+                &r.alvo,
             ));
         }
         if r.escopo == Escopo::Externo {
@@ -504,6 +525,393 @@ fn remissoes_ausentes(vigentes: &BTreeMap<String, VersaoDispositivo>) -> HashSet
         .collect()
 }
 
+fn remissoes_internas(vigentes: &BTreeMap<String, VersaoDispositivo>) -> BTreeSet<String> {
+    let corpo = vigentes
+        .values()
+        .filter_map(|v| v.redacao.as_deref())
+        .collect::<Vec<_>>()
+        .join("\n\n");
+    if corpo.trim().is_empty() {
+        return BTreeSet::new();
+    }
+    let n = estrutura::parse(&corpo);
+    let (rems, _, _) = remissoes::extrair(&n);
+    rems.into_iter()
+        .filter(|r| matches!(r.escopo, Escopo::Proprio | Escopo::Relativo))
+        .map(|r| r.alvo)
+        .collect()
+}
+
+fn literal_lean(texto: &str) -> String {
+    let mut s = String::from("\"");
+    for c in texto.chars() {
+        match c {
+            '"' => s.push_str("\\\""),
+            '\\' => s.push_str("\\\\"),
+            '\n' => s.push_str("\\n"),
+            '\r' => s.push_str("\\r"),
+            '\t' => s.push_str("\\t"),
+            c if c.is_control() => write!(s, "\\u{:04x}", u32::from(c)).unwrap(),
+            c => s.push(c),
+        }
+    }
+    s.push('"');
+    s
+}
+
+fn raiz_artigo(caminho: &str) -> &str {
+    caminho.split('/').next().unwrap_or(caminho)
+}
+
+fn operacao_lean(op: &OperacaoInstrucao) -> &'static str {
+    match op {
+        OperacaoInstrucao::NovaRedacao => ".novaRedacao",
+        OperacaoInstrucao::Acrescimo => ".acrescimo",
+        OperacaoInstrucao::Revogacao => ".revogacao",
+        OperacaoInstrucao::RenumeracaoImplicita => ".renumeracaoImplicita",
+        OperacaoInstrucao::SubstituicaoTrecho => ".substituicaoTrecho",
+    }
+}
+
+fn dispositivo_entra_no_modelo(instr: &Instrucao, d: &crate::instrucoes::DispositivoInstrucao) -> bool {
+    !d.reticencias && !(d.vetado && instr.operacao == OperacaoInstrucao::Acrescimo)
+}
+
+fn modulo_pl(arquivo: &str) -> String {
+    let nome = Path::new(arquivo)
+        .file_stem()
+        .unwrap_or_default()
+        .to_string_lossy();
+    let limpo: String = nome
+        .chars()
+        .take(100)
+        .map(|c| if c.is_ascii_alphanumeric() { c } else { '_' })
+        .collect();
+    format!("PL_{limpo}")
+}
+
+fn lista_nat(xs: &[usize]) -> String {
+    format!(
+        "[{}]",
+        xs.iter()
+            .map(|x| x.to_string())
+            .collect::<Vec<_>>()
+            .join(", ")
+    )
+}
+
+fn no_lean(caminho: &str, ids: &BTreeMap<String, usize>) -> io::Result<String> {
+    let id = ids.get(caminho).ok_or_else(|| {
+        io::Error::new(
+            io::ErrorKind::InvalidData,
+            format!("caminho sem id Lean: {caminho}"),
+        )
+    })?;
+    let raiz = raiz_artigo(caminho);
+    let artigo = ids.get(raiz).ok_or_else(|| {
+        io::Error::new(
+            io::ErrorKind::InvalidData,
+            format!("raiz sem id Lean: {raiz}"),
+        )
+    })?;
+    Ok(format!("⟨{id}, {artigo}⟩"))
+}
+
+fn copiar_base_lean(saida: &Path, raiz: &str) -> io::Result<()> {
+    fs::create_dir_all(saida.join("Formal"))?;
+    for (arquivo, texto) in [
+        ("lean-toolchain", include_str!("../lean/lean-toolchain")),
+        ("lakefile.toml", include_str!("../lean/lakefile.toml")),
+        (
+            "Formal/Basico.lean",
+            include_str!("../lean/Formal/Basico.lean"),
+        ),
+        (
+            "Formal/Auditoria.lean",
+            include_str!("../lean/Formal/Auditoria.lean"),
+        ),
+        (
+            "Formal/Constituicao.lean",
+            include_str!("../lean/Formal/Constituicao.lean"),
+        ),
+        (
+            "Formal/PatchPL.lean",
+            include_str!("../lean/Formal/PatchPL.lean"),
+        ),
+        ("Formal.lean", raiz),
+    ] {
+        fs::write(saida.join(arquivo), texto)?;
+    }
+    Ok(())
+}
+
+pub fn exportar_lean(
+    texto_pl: &str,
+    relatorio: &RelatorioLint,
+    grafo: &Grafo,
+    z: i64,
+    arquivo: &str,
+    saida: &Path,
+) -> io::Result<()> {
+    let instrucoes = extrair(texto_pl);
+    let mut alvos = BTreeSet::new();
+    let mut filtradas = Vec::new();
+    for instr in &instrucoes {
+        let Some(alvo) = resolver_alvo(grafo, instr) else {
+            continue;
+        };
+        alvos.insert(alvo.clone());
+        filtradas.push((alvo, instr));
+    }
+    if alvos.len() != 1 {
+        return Err(io::Error::new(
+            io::ErrorKind::InvalidInput,
+            format!("o certificado Lean piloto exige exatamente uma norma-alvo resolvida; encontradas {}", alvos.len()),
+        ));
+    }
+    let alvo = alvos.iter().next().unwrap().clone();
+    let instrucoes: Vec<&Instrucao> = filtradas
+        .into_iter()
+        .filter_map(|(a, i)| (a == alvo).then_some(i))
+        .collect();
+    if instrucoes.is_empty() {
+        return Err(io::Error::new(
+            io::ErrorKind::InvalidInput,
+            "o certificado Lean piloto exige ao menos uma instrução resolvida",
+        ));
+    }
+    if instrucoes
+        .iter()
+        .any(|i| i.dispositivos.iter().any(|d| d.reticencias))
+    {
+        return Err(io::Error::new(
+            io::ErrorKind::InvalidInput,
+            "o certificado Lean piloto ainda não representa reticências preservadas no bloco",
+        ));
+    }
+    let (vigentes_iniciais, historicos) = grafo.snapshot(&alvo, z);
+    let mut vigentes = vigentes_iniciais.clone();
+    let mut repetidos = HashSet::new();
+    for instr in &instrucoes {
+        let mut novos = HashSet::new();
+        let _ = aplicar_instrucao(
+            instr,
+            &mut vigentes,
+            &historicos,
+            &mut novos,
+            &mut repetidos,
+        );
+    }
+    let remissoes_finais = remissoes_internas(&vigentes);
+    let remissoes_reportadas: BTreeSet<String> = relatorio
+        .resultados
+        .iter()
+        .flat_map(|r| r.achados.iter())
+        .filter(|a| a.codigo == "pl-remissao-interna-quebrada")
+        .filter_map(|a| a.alvo_remissao.clone())
+        .collect();
+
+    let mut caminhos = BTreeSet::new();
+    caminhos.extend(vigentes_iniciais.keys().cloned());
+    caminhos.extend(historicos.iter().cloned());
+    caminhos.extend(remissoes_finais.iter().cloned());
+    caminhos.extend(remissoes_reportadas.iter().cloned());
+    for instr in &instrucoes {
+        for d in &instr.dispositivos {
+            if d.caminho != "integral" && dispositivo_entra_no_modelo(instr, d) {
+                caminhos.insert(d.caminho.clone());
+                if instr.operacao == OperacaoInstrucao::RenumeracaoImplicita {
+                    caminhos.insert(d.caminho.replace("/par:unico", "/par:1"));
+                }
+            }
+        }
+    }
+    let bases: Vec<String> = caminhos
+        .iter()
+        .map(|c| raiz_artigo(c).to_string())
+        .collect();
+    caminhos.extend(bases);
+    let ids: BTreeMap<String, usize> = caminhos
+        .into_iter()
+        .enumerate()
+        .map(|(i, c)| (c, i))
+        .collect();
+
+    let mut vivos = Vec::new();
+    for cam in vigentes_iniciais.keys() {
+        vivos.push(no_lean(cam, &ids)?);
+    }
+    let mut instrucoes_lean = Vec::new();
+    for instr in &instrucoes {
+        let integral = instr.dispositivos.iter().any(|d| d.caminho == "integral");
+        let mut dispositivos = Vec::new();
+        if !integral {
+            for d in &instr.dispositivos {
+                if dispositivo_entra_no_modelo(instr, d) {
+                    dispositivos.push(no_lean(&d.caminho, &ids)?);
+                    if instr.operacao == OperacaoInstrucao::RenumeracaoImplicita {
+                        dispositivos.push(no_lean(&d.caminho.replace("/par:unico", "/par:1"), &ids)?);
+                    }
+                }
+            }
+        }
+        instrucoes_lean.push(format!(
+            "⟨{}, {}, [{}]⟩",
+            operacao_lean(&instr.operacao),
+            integral,
+            dispositivos.join(", ")
+        ));
+    }
+    let rem_ids: Vec<usize> = remissoes_finais
+        .iter()
+        .map(|c| *ids.get(c).unwrap())
+        .collect();
+    let achados_rem: Vec<usize> = remissoes_reportadas
+        .iter()
+        .map(|c| *ids.get(c).unwrap())
+        .collect();
+    let mut historico_ids: Vec<usize> = historicos
+        .iter()
+        .filter_map(|c| ids.get(c).copied())
+        .collect();
+    historico_ids.sort_unstable();
+
+    let lower = texto_pl.to_lowercase();
+    let tem_vigencia = lower.contains("entra em vigor");
+    let revogacao_generica = lower.contains("revog")
+        && (lower.contains("disposições em contrário")
+            || lower.contains("disposicoes em contrario"));
+    let bloco_sem_nr = lower.contains("passa a vigorar") && !lower.contains("(nr)");
+
+    let codigos: HashSet<&str> = relatorio
+        .resultados
+        .iter()
+        .flat_map(|r| r.achados.iter().map(|a| a.codigo.as_str()))
+        .collect();
+    let erro_colisao = codigos.contains("pl-acrescimo-colisao");
+    let erro_pre = erro_colisao || codigos.contains("pl-alvo-inexistente");
+    let erro_remissao = remissoes_finais.iter().any(|c| {
+        !vigentes.contains_key(c) && remissoes_reportadas.contains(c)
+    });
+    let erro_reuso = codigos.contains("pl-reuso-numero-revogado");
+    let erro_tecnica = codigos.contains("pl-tecnica-lc95");
+    let conhecidos = [
+        "pl-acrescimo-colisao",
+        "pl-alvo-inexistente",
+        "pl-remissao-interna-quebrada",
+        "pl-reuso-numero-revogado",
+        "pl-tecnica-lc95",
+        "pl-dispositivo-vetado-no-bloco",
+    ];
+    if codigos.iter().any(|c| !conhecidos.contains(c)) {
+        return Err(io::Error::new(
+            io::ErrorKind::InvalidInput,
+            "o certificado Lean piloto não cobre os achados presentes neste PL",
+        ));
+    }
+
+    let modulo = modulo_pl(arquivo);
+    let mut fonte = String::new();
+    writeln!(
+        fonte,
+        "import Formal.PatchPL\nimport Formal.Auditoria\n\nnamespace Formal.Projetos.{modulo}\nopen Formal.PatchPL\n\nset_option maxRecDepth 4096\nset_option maxHeartbeats 4000000\n"
+    )
+    .unwrap();
+    writeln!(fonte, "def modelo : ModeloPL := {{").unwrap();
+    writeln!(fonte, "  totalIds := {}", ids.len()).unwrap();
+    writeln!(fonte, "  vigentesIniciais := [{}]", vivos.join(", ")).unwrap();
+    writeln!(fonte, "  historicos := {}", lista_nat(&historico_ids)).unwrap();
+    writeln!(fonte, "  instrucoes := [{}]", instrucoes_lean.join(", ")).unwrap();
+    writeln!(fonte, "  remissoesFinais := {}", lista_nat(&rem_ids)).unwrap();
+    writeln!(fonte, "  achadosRemissao := {}", lista_nat(&achados_rem)).unwrap();
+    writeln!(fonte, "  temClausulaVigencia := {tem_vigencia}").unwrap();
+    writeln!(fonte, "  temRevogacaoGenerica := {revogacao_generica}").unwrap();
+    writeln!(fonte, "  temBlocoNovoSemNR := {bloco_sem_nr}").unwrap();
+    writeln!(fonte, "}}\n").unwrap();
+    writeln!(
+        fonte,
+        "theorem integridade_referencial_com_achados : integridadeReferencialComAchadosPL modelo := by decide +kernel\n"
+    )
+    .unwrap();
+    if erro_pre {
+        writeln!(
+            fonte,
+            "theorem violacao_precondicoes : ¬ precondicoesCumpridasPL modelo := by decide +kernel"
+        )
+        .unwrap();
+    }
+    if erro_colisao {
+        writeln!(
+            fonte,
+            "theorem violacao_designacao_unica : ¬ designacaoUnicaPosPL modelo := by decide +kernel"
+        )
+        .unwrap();
+    }
+    if erro_reuso {
+        writeln!(
+            fonte,
+            "theorem violacao_nao_reuso_lc95_art12iiic : ¬ semReusoNumeroRevogadoVetadoLC95Art12IIIc modelo := by decide +kernel"
+        )
+        .unwrap();
+    }
+    if erro_remissao {
+        writeln!(
+            fonte,
+            "theorem violacao_integridade_referencial : ¬ integridadeReferencialEstritaPL modelo := by decide +kernel"
+        )
+        .unwrap();
+    }
+    if erro_tecnica {
+        writeln!(
+            fonte,
+            "theorem violacao_tecnica_lc95 : ¬ tecnicaLc95SemErroPL modelo := by decide +kernel"
+        )
+        .unwrap();
+    }
+    if erro_pre || erro_remissao || erro_reuso || erro_tecnica {
+        writeln!(
+            fonte,
+            "theorem aplicacao_violada : ¬ aplicacaoCorretaPL modelo := by decide +kernel"
+        )
+        .unwrap();
+    } else {
+        writeln!(
+            fonte,
+            "theorem aplicacao_correta : aplicacaoCorretaPL modelo := by decide +kernel"
+        )
+        .unwrap();
+    }
+    writeln!(fonte, "\n#auditar_axiomas\n\nend Formal.Projetos.{modulo}").unwrap();
+
+    fs::create_dir_all(saida.join("Formal/Projetos"))?;
+    fs::write(saida.join(format!("Formal/Projetos/{modulo}.lean")), fonte)?;
+    copiar_base_lean(saida, &format!("import Formal.Projetos.{modulo}\n"))?;
+    let mut catalogo = BufWriter::new(File::create(saida.join("modelo-pl.jsonl"))?);
+    for (caminho, id) in &ids {
+        writeln!(
+            catalogo,
+            "{}",
+            serde_json::json!({"id": id, "caminho": caminho})
+        )?;
+    }
+    writeln!(
+        catalogo,
+        "{}",
+        serde_json::json!({
+            "arquivo": arquivo,
+            "alvo": alvo,
+            "modulo": format!("Formal.Projetos.{modulo}"),
+            "dispositivos_iniciais": vigentes_iniciais.len(),
+            "instrucoes": instrucoes.len(),
+            "remissoes_finais": rem_ids.len(),
+            "achados_remissao": achados_rem.len(),
+            "literal_alvo": literal_lean(&alvo),
+        })
+    )?;
+    catalogo.flush()?;
+    Ok(())
+}
+
 fn checar_tecnica_lc95(texto: &str) -> Vec<AchadoPl> {
     let lower = texto.to_lowercase();
     let mut out = Vec::new();
@@ -622,11 +1030,12 @@ pub fn lint(texto_pl: &str, grafo: &Grafo, z: i64, arquivo: &str) -> RelatorioLi
             {
                 continue;
             }
-            achados.push(achado(
+            achados.push(achado_remissao(
                 "pl-remissao-interna-quebrada",
                 "erro",
                 format!("após aplicar esta instrução a todo o texto vigente, passa a faltar o dispositivo remetido {alvo}"),
                 None,
+                alvo,
             ));
         }
         if !matches!(instr.operacao, OperacaoInstrucao::Revogacao) {

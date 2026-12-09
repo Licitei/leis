@@ -3,6 +3,7 @@ from collections import Counter
 import json
 from pathlib import Path
 import re
+import shutil
 import subprocess
 from tempfile import TemporaryDirectory
 
@@ -126,11 +127,107 @@ def conferir_confirmados(certificados, golden):
             print(f"golden {numero} → {iguais[0]['teorema']}")
 
 
+PLS = {
+    "scripts/formal/testes/pl/pl-01-acrescimo-colisao.txt": [
+        "integridade_referencial_com_achados",
+        "violacao_precondicoes",
+        "violacao_designacao_unica",
+        "aplicacao_violada",
+    ],
+    "scripts/formal/testes/pl/pl-02-alvo-inexistente.txt": [
+        "integridade_referencial_com_achados",
+        "violacao_precondicoes",
+        "aplicacao_violada",
+    ],
+    "scripts/formal/testes/pl/pl-03-remissao-quebrada.txt": [
+        "integridade_referencial_com_achados",
+        "violacao_integridade_referencial",
+        "aplicacao_violada",
+    ],
+    "scripts/formal/testes/pl/pl-04-revoga-remetido.txt": [
+        "integridade_referencial_com_achados",
+        "violacao_integridade_referencial",
+        "aplicacao_violada",
+    ],
+    "scripts/formal/testes/pl/pl-05-tecnica-lc95.txt": [
+        "integridade_referencial_com_achados",
+        "violacao_tecnica_lc95",
+        "aplicacao_violada",
+    ],
+    "scripts/formal/testes/pl/piloto/pl-4315-2025.txt": [
+        "integridade_referencial_com_achados",
+        "aplicacao_correta",
+    ],
+}
+BASE_LEAN = [
+    "lean-toolchain",
+    "lakefile.toml",
+    "Formal/Basico.lean",
+    "Formal/Auditoria.lean",
+    "Formal/Constituicao.lean",
+    "Formal/PatchPL.lean",
+]
+
+
+def modulo_pl(path):
+    return "PL_" + "".join(c if c.isascii() and c.isalnum() else "_" for c in path.stem)[:100]
+
+
+def pilotar_pls(formal, saida, grafo):
+    agregado = saida / "pl"
+    modulos = []
+    with TemporaryDirectory(prefix="certificados-pl-", dir=saida.parent) as temp:
+        for numero, (nome, teoremas) in enumerate(sorted(PLS.items())):
+            pl = REPO / nome
+            individual = Path(temp) / f"pl-{numero}"
+            subprocess.run(
+                [
+                    formal,
+                    "lint-pl",
+                    pl,
+                    "--em",
+                    "2025-12-01",
+                    "--raiz",
+                    REPO,
+                    "--grafo",
+                    grafo,
+                    "--jsonl",
+                    individual / "resultado.jsonl",
+                    "--lean",
+                    individual / "projeto",
+                ],
+                cwd=REPO,
+                stdout=subprocess.DEVNULL,
+                check=True,
+            )
+            modulo = modulo_pl(pl)
+            fonte = individual / "projeto" / "Formal" / "Projetos" / f"{modulo}.lean"
+            texto = fonte.read_text(encoding="utf-8")
+            faltando = [t for t in teoremas if f"theorem {t} :" not in texto]
+            if faltando:
+                raise SystemExit(f"{nome}: teoremas ausentes no certificado: {faltando}")
+            destino = agregado / "Formal" / "Projetos" / fonte.name
+            destino.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(fonte, destino)
+            shutil.copyfile(individual / "projeto" / "modelo-pl.jsonl", agregado / f"{modulo}.jsonl")
+            if not modulos:
+                for relativo in BASE_LEAN:
+                    alvo = agregado / relativo
+                    alvo.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copyfile(individual / "projeto" / relativo, alvo)
+            modulos.append(f"Formal.Projetos.{modulo}")
+    (agregado / "Formal.lean").write_text(
+        "".join(f"import {modulo}\n" for modulo in modulos), encoding="utf-8"
+    )
+    print(f"{len(modulos)} PLs certificados em {agregado}")
+
+
 def main():
     parser = argparse.ArgumentParser(description="Gera o piloto Lean e confere a correspondência com a varredura Rust.")
     parser.add_argument("formal", type=Path)
     parser.add_argument("saida", type=Path)
     parser.add_argument("--golden", type=Path)
+    parser.add_argument("--grafo", type=Path)
     args = parser.parse_args()
     formal = args.formal.resolve(strict=True)
     saida = args.saida.resolve()
@@ -158,6 +255,8 @@ def main():
         )
     conferir_confirmados(certificados, registros(args.golden) if args.golden else None)
     print(f"{len(normas)} normas, {len(certificados)} remissões, {obtidos.total()} quebras iguais ao Rust")
+    grafo = args.grafo.resolve() if args.grafo else saida.parent / "grafo-piloto"
+    pilotar_pls(formal, saida, grafo)
 
 
 if __name__ == "__main__":

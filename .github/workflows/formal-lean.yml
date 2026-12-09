@@ -37,9 +37,12 @@ jobs:
         run: lake build
       - name: Exportar o piloto e comparar as quebras com a varredura Rust
         run: |
-          python3 scripts/formal/piloto_lean.py "$RUNNER_TEMP/formal-target/debug/formal" "$RUNNER_TEMP/certificados-lean" --golden scripts/formal/avaliacao/verificados.jsonl
+          python3 scripts/formal/piloto_lean.py "$RUNNER_TEMP/formal-target/debug/formal" "$RUNNER_TEMP/certificados-lean" --golden scripts/formal/avaliacao/verificados.jsonl --grafo "$RUNNER_TEMP/grafo-piloto"
       - name: Verificar as provas do piloto e auditar os axiomas
         working-directory: ${{ runner.temp }}/certificados-lean
+        run: lake build
+      - name: Verificar os certificados de aplicação dos PLs
+        working-directory: ${{ runner.temp }}/certificados-lean/pl
         run: lake build
       - uses: actions/upload-artifact@11d5960a326750d5838078e36cf38b85af677262
         with:

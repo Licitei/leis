@@ -126,6 +126,103 @@ a varredura Rust e registra ID do caso dourado, linha, alvo e eventual
 deslocamento. A auditoria inclui teoremas privados e segue dependências
 transitivas.
 
+### Domínio semântico da CF/88
+
+`Formal/Constituicao.lean` é um piloto de regras substantivas, não uma
+formalização completa da Constituição. Os nomes das definições indicam o
+dispositivo modelado. O módulo representa:
+
+- o quórum qualificado de presença e a maioria simples do art. 47, a
+  maioria absoluta usada pelo art. 69, os dois terços dos arts. 51, I, e
+  86 e os três quintos em dois turnos em cada Casa exigidos pelo art. 60,
+  § 2º;
+- o prazo de 60 dias prorrogável uma vez da medida provisória, a
+  suspensão desse prazo durante o recesso e o trancamento da pauta após
+  45 dias, conforme o art. 62, §§ 3º, 4º, 6º e 7º;
+- os 15 dias úteis da sanção ou veto presidencial e da sanção tácita do
+  art. 66, §§ 1º e 3º, com um calendário que desconta sábados e domingos,
+  mas não feriados nem suspensões regimentais;
+- as idades mínimas do art. 14, § 3º, VI, e a vedação material das
+  cláusulas pétreas do art. 60, § 4º, como predicado sobre propostas de
+  emenda.
+
+Os teoremas provam consequências aritméticas e fatos fixos desse modelo:
+três quintos e dois terços implicam maioria absoluta; uma PEC aprovada
+nos quatro turnos do art. 60, § 2º, também atinge maioria absoluta em
+cada turno; o prazo de MP é postergado pelo recesso e o trancamento é
+monotônico na data de publicação; o prazo da sanção tácita é monotônico
+na data de recebimento. As datas usam o mesmo dia serial do núcleo Rust.
+Para a MP 1.166/2023, publicada em 23/3/2023, o modelo fixa 20/7/2023
+como último dia de eficácia e 21/7/2023 como primeiro dia fora da
+vigência, em consonância com o ADC 50/2023. Para a MP 1.167/2023,
+publicada em 31/3/2023, fixa 28/7/2023 e 29/7/2023, em consonância com
+o ADC 51/2023. Essas igualdades são decidas pelo kernel.
+
+O recesso é um número de dias fornecido ao modelo; o módulo não extrai
+do calendário legislativo quando houve recesso. Os teoremas de quórum
+tratam apenas da aritmética de votos declarada na entrada, sem modelar
+quórum de instalação de sessão, deliberação em turno suplementar,
+matérias reservadas, maioria qualificada especial ou impedimentos de
+votação. As idades são requisitos mínimos abstratos e não uma decisão
+sobre a data exata de aferição da elegibilidade.
+
+### Aplicação certificada de patches de PL
+
+`formal lint-pl ... --lean DIR` exporta um projeto Lean independente para
+um PL com uma única norma-alvo resolvida. O módulo gerado contém o
+instantâneo vigente da norma na data-base, os caminhos históricos
+revogados ou vetados, as instruções extraídas, as remissões internas do
+texto final reconstruído e os alvos de remissões efetivamente achados
+pelo lint. Os caminhos do acervo são traduzidos para inteiros, e
+`modelo-pl.jsonl` guarda a correspondência.
+
+`Formal/PatchPL.lean` reaplica as instruções dentro do kernel. Para a
+renumeração implícita de parágrafo único, o exportador emite o par de
+caminhos antigo e novo. Em seguida, cada projeto prova ou refuta, por
+`decide +kernel`:
+
+- `precondicoesCumpridasPL`: cada nova redação atinge dispositivo
+  existente, ou subdispositivo coberto pela substituição do artigo
+  inteiro; cada acréscimo usa caminho livre; cada revogação atinge
+  dispositivo vivo;
+- `semReusoNumeroRevogadoVetadoLC95Art12IIIc`: nenhum acréscimo reutiliza
+  número presente no histórico inicial de revogados ou vetados nem número
+  revogado por instrução anterior do próprio PL;
+- `tecnicaLc95SemErroPL`: há cláusula de vigência, não há revogação
+  genérica e não há bloco de nova redação sem `(NR)` no texto do PL;
+- `estadoConsistente`: a máscara de bits final corresponde à lista de
+  dispositivos vivos;
+- `designacaoUnicaPosPL`: a lista final é ordenada e não tem caminhos
+  repetidos entre dispositivos vivos;
+- `integridadeReferencialEstritaPL`: toda remissão interna do texto final
+  resolve em dispositivo vivo;
+- `integridadeReferencialComAchadosPL`: toda remissão interna do texto
+  final resolve ou aparece como alvo estruturado de um achado
+  `pl-remissao-interna-quebrada` emitido pelo lint;
+- `aplicacaoCorretaPL`: a conjunção das propriedades positivas acima.
+
+O piloto cobre os cinco PLs sintéticos de `testes/pl/` e o inteiro teor
+do PL 4315/2025. Os casos inválidos geram teoremas negativos da violação
+esperada e da violação da aplicação correta; o PL 4315/2025 gera o
+teorema positivo `aplicacao_correta`. `piloto_lean.py` confere se os
+teoremas esperados existem, agrega os módulos em `certificados-lean/pl`
+e a CI executa `lake build` nesse projeto. A compilação falha se uma
+prova esperada for falsa, se a aplicação Lean não sustentar as remissões
+e invariantes exportados ou se o lint deixar de reportar uma remissão
+final quebrada.
+
+A prova certifica a consequência do modelo exportado, não a correção da
+extração. Permanecem na base confiável o parser de instruções, o grafo
+Rust, a data-base, os metadados do corpus, a classificação dos achados,
+as heurísticas que reconhecem cláusula de vigência, revogação genérica e
+`(NR)`, e a tradução de caminhos para inteiros. O piloto exige uma única
+norma-alvo resolvida, rejeita blocos com reticências preservadas e rejeita
+achados ainda não representados no modelo.
+O kernel Lean, o elaborador que produz os termos e os três axiomas
+permitidos pela auditoria (`propext`, `Quot.sound` e `Classical.choice`)
+também integram a base confiável. Nenhum certificado usa
+`native_decide`.
+
 ## Extração e limites
 
 - **Estrutura.** O parser mantém a linha original, inclusive após remover

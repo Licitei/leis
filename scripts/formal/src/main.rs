@@ -635,6 +635,7 @@ enum Cli {
         grafo: PathBuf,
         md: Option<PathBuf>,
         jsonl: Option<PathBuf>,
+        lean: Option<PathBuf>,
     },
 }
 
@@ -643,7 +644,9 @@ fn uso() -> &'static str {
      varre DIR (padrão: federal estaduais municipais, a partir do diretório atual)\n\
      e grava os achados em SAÍDA.jsonl. O diretório pai da saída é criado se faltar.\n\
      uso: formal lean SAÍDA-DIR NORMA.md [NORMA.md ...]\n\
-     exporta as remissões internas como um projeto Lean em SAÍDA-DIR."
+     exporta as remissões internas como um projeto Lean em SAÍDA-DIR.\n\
+     uso: formal lint-pl <arquivo-do-PL> --em AAAA-MM-DD [--raiz DIR] [--grafo DIR] [--md SAIDA] [--jsonl SAIDA] [--lean DIR]\n\
+     exporta também o modelo certificado do PL quando --lean é informado."
 }
 
 fn grafo_padrao() -> PathBuf {
@@ -698,7 +701,7 @@ fn interpretar_texto(args: &[String]) -> Result<Cli, (i32, String)> {
 }
 
 fn interpretar_lint(args: &[String]) -> Result<Cli, (i32, String)> {
-    let em = valor_flag(args, "--em").ok_or_else(|| (2, "uso: formal lint-pl <arquivo-do-PL> --em AAAA-MM-DD [--raiz DIR] [--grafo DIR] [--md SAIDA] [--jsonl SAIDA]".into()))?;
+    let em = valor_flag(args, "--em").ok_or_else(|| (2, "uso: formal lint-pl <arquivo-do-PL> --em AAAA-MM-DD [--raiz DIR] [--grafo DIR] [--md SAIDA] [--jsonl SAIDA] [--lean DIR]".into()))?;
     if vigencia::parse_iso(&em).is_none() {
         return Err((2, format!("data inválida em --em: {em}")));
     }
@@ -725,6 +728,7 @@ fn interpretar_lint(args: &[String]) -> Result<Cli, (i32, String)> {
             .unwrap_or_else(grafo_padrao),
         md: valor_flag(args, "--md").map(PathBuf::from),
         jsonl: valor_flag(args, "--jsonl").map(PathBuf::from),
+        lean: valor_flag(args, "--lean").map(PathBuf::from),
     })
 }
 
@@ -921,6 +925,7 @@ fn comando_lint(
     cache: &Path,
     md: Option<&Path>,
     jsonl_out: Option<&Path>,
+    lean_out: Option<&Path>,
 ) {
     let z = vigencia::parse_iso(em).unwrap();
     let texto = match std::fs::read_to_string(arquivo) {
@@ -951,6 +956,15 @@ fn comando_lint(
         }
         if let Err(e) = std::fs::write(p, &jsonl) {
             eprintln!("não foi possível gravar {}: {e}", p.display());
+            std::process::exit(1);
+        }
+    }
+    if let Some(p) = lean_out {
+        if let Err(e) = lint_pl::exportar_lean(&texto, &rel, &g, z, &arquivo.to_string_lossy(), p) {
+            eprintln!(
+                "não foi possível exportar o certificado Lean em {}: {e}",
+                p.display()
+            );
             std::process::exit(1);
         }
     }
@@ -996,6 +1010,7 @@ fn main() {
             grafo,
             md,
             jsonl,
+            lean,
         } => {
             comando_lint(
                 &arquivo,
@@ -1004,6 +1019,7 @@ fn main() {
                 &grafo,
                 md.as_deref(),
                 jsonl.as_deref(),
+                lean.as_deref(),
             );
             return;
         }
