@@ -391,6 +391,14 @@ fn linha_html_densa(linha: &str) -> bool {
 }
 
 pub fn parse(texto: &str) -> Norma {
+    parse_com(texto, false)
+}
+
+pub fn parse_normativo(texto: &str) -> Norma {
+    parse_com(texto, true)
+}
+
+fn parse_com(texto: &str, exigir_artigo_em_alteracao: bool) -> Norma {
     let (meta, corpo) = separar_front(texto);
     let corpo = tirar_nota(&corpo);
     let (corpo, linhas_fonte) = separar_blocos_html(&corpo);
@@ -514,7 +522,11 @@ pub fn parse(texto: &str) -> Norma {
                 n.incertos.insert(b);
             }
         }
-        if cur.art.is_some() && texto.contains(':') && RE_ALTERACAO.is_match(sem_anotacoes_finais(&texto)) {
+        if cur.art.is_some()
+            && texto.contains(':')
+            && (!exigir_artigo_em_alteracao || artigo(&texto).is_some())
+            && RE_ALTERACAO.is_match(sem_anotacoes_finais(&texto))
+        {
             em_alteracao = true;
         }
         n.corpo.push(s);
@@ -599,6 +611,30 @@ mod tests {
         assert!(fecha_citacao(linha, '“'));
         assert!(!fecha_citacao("a palavra d’", '“'));
         assert!(fecha_citacao("Art. 2º citado.’", '‘'));
+    }
+
+    #[test]
+    fn incisos_de_paragrafo_final_do_artigo_974_do_codigo_civil() {
+        let raiz = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+        let texto = std::fs::read_to_string(raiz.join("federal/br-federal-lei-2002-01-10-10406.md")).unwrap();
+        let n = parse_normativo(&texto);
+        for caminho in [
+            "art:974/par:3",
+            "art:974/par:3/inc:1",
+            "art:974/par:3/inc:2",
+            "art:974/par:3/inc:3",
+        ] {
+            assert!(n.caminhos[0].contains(caminho), "falta {caminho}");
+        }
+    }
+
+    #[test]
+    fn art_1636_sem_ponto_apos_art_no_codigo_civil() {
+        let raiz = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+        let texto = std::fs::read_to_string(raiz.join("federal/br-federal-lei-2002-01-10-10406.md")).unwrap();
+        let normalizado = crate::grafo::normalizar_fonte_para_grafo(&texto);
+        let n = parse(&normalizado);
+        assert!(n.caminhos[0].contains("art:1636"));
     }
 
     #[test]

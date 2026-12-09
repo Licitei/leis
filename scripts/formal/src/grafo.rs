@@ -156,9 +156,17 @@ fn base_id(base: &str) -> String {
         .to_string()
 }
 
+static RE_ART_SEM_PONTO: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"(?m)^Art (\d)").unwrap());
+
+pub(crate) fn normalizar_fonte_para_grafo(texto: &str) -> std::borrow::Cow<'_, str> {
+    RE_ART_SEM_PONTO.replace_all(texto, "Art. $1")
+}
+
 fn carregar_fonte(path: &Path) -> Option<FonteNorma> {
     let texto = fs::read_to_string(path).ok()?;
-    let norma = estrutura::parse(&texto);
+    let normalizado = normalizar_fonte_para_grafo(&texto);
+    let norma = estrutura::parse_normativo(&normalizado);
     let base = path.file_stem()?.to_string_lossy().to_string();
     let norma_id = norma
         .meta
@@ -373,7 +381,12 @@ impl IndiceAtos {
         }
     }
 
-    fn resolver(&mut self, tipo: &str, numero: &str, ano: Option<u32>) -> Option<AtoResolvido> {
+    fn localizar(
+        &self,
+        tipo: &str,
+        numero: &str,
+        ano: Option<u32>,
+    ) -> Option<(u32, String, PathBuf)> {
         let numero = numero.replace('.', "");
         let cand = self.por_numero.get(&(tipo.into(), numero.clone()))?.clone();
         let escolhido = if let Some(a) = ano {
@@ -385,7 +398,12 @@ impl IndiceAtos {
         } else {
             None
         }?;
-        let (ano_real, data, path) = escolhido.clone();
+        Some(escolhido.clone())
+    }
+
+    fn resolver(&mut self, tipo: &str, numero: &str, ano: Option<u32>) -> Option<AtoResolvido> {
+        let numero = numero.replace('.', "");
+        let (ano_real, data, path) = self.localizar(tipo, &numero, ano)?;
         if let Some(x) = self.cache.get(&path) {
             return x.clone();
         }
@@ -476,8 +494,18 @@ fn data_ano_ou_desconhecida(ano: Option<u32>, origem: &str, bruto: &str) -> Data
 }
 
 const CADUCIDADES_MP: &[(&str, u32, (i64, i64, i64), &str)] = &[
-    ("1166", 2023, (2023, 7, 21), "ADC nº 50/2023: vigência encerrada em 20/7/2023"),
-    ("1167", 2023, (2023, 7, 29), "ADC nº 51/2023: vigência encerrada em 28/7/2023"),
+    (
+        "1166",
+        2023,
+        (2023, 7, 21),
+        "ADC nº 50/2023: vigência encerrada em 20/7/2023",
+    ),
+    (
+        "1167",
+        2023,
+        (2023, 7, 29),
+        "ADC nº 51/2023: vigência encerrada em 28/7/2023",
+    ),
 ];
 
 fn caducidade_mp(ato: &crate::anotacoes::AtoCitado) -> Option<(i64, &'static str)> {
@@ -1323,13 +1351,64 @@ fn fonte_cache(path: &Path) -> Option<FonteGrafo> {
     })
 }
 
-pub fn construir_piloto(root: &Path) -> std::io::Result<Grafo> {
-    let pilotos = fontes_piloto(root);
-    let mut indice = IndiceAtos::novo(root);
+fn fontes_da_norma(root: &Path, norma_id: &str) -> Vec<PathBuf> {
+    let mut out = Vec::new();
+    let principal = root.join("federal").join(format!("{norma_id}.md"));
+    if principal.is_file() {
+        out.push(principal);
+    }
+    let edicoes = root.join("federal").join("edicoes");
+    if let Ok(rd) = fs::read_dir(edicoes) {
+        let mut extras: Vec<PathBuf> = rd
+            .flatten()
+            .map(|e| e.path())
+            .filter(|p| {
+                p.is_file()
+                    && p.extension().is_some_and(|x| x == "md")
+                    && p.file_stem()
+                        .and_then(|x| x.to_str())
+                        .is_some_and(|x| base_id(x) == norma_id)
+            })
+            .collect();
+        extras.sort();
+        out.extend(extras);
+    }
+    out
+}
+
+pub fn ids_alvos(root: &Path, instrucoes: &[instrucoes::Instrucao]) -> Vec<String> {
+    let indice = IndiceAtos::novo(root);
+    let mut out = Vec::new();
+    for instr in instrucoes {
+        let mut id = instr.alvo.norma_id.clone().filter(|x| {
+            root.join("federal").join(format!("{x}.md")).is_file()
+                || !fontes_da_norma(root, x).is_empty()
+        });
+        if id.is_none() {
+            id = indice
+                .localizar(&instr.alvo.tipo, &instr.alvo.numero, instr.alvo.ano)
+                .and_then(|(_, _, p)| p.file_stem().map(|x| x.to_string_lossy().to_string()));
+        }
+        if let Some(id) = id {
+            if !out.contains(&id) {
+                out.push(id);
+            }
+        }
+    }
+    out.sort();
+    out
+}
+
+fn construir_normas_com_indice(
+    root: &Path,
+    normas: &[String],
+    indice: &mut IndiceAtos,
+) -> std::io::Result<Grafo> {
     let mut versoes = Vec::new();
     let mut divergencias = Vec::new();
     let mut metas = Vec::new();
-    for (norma_id, paths) in pilotos {
+    for norma_id in normas {
+        let paths = fontes_da_norma(root, norma_id);
         let fontes: Vec<_> = paths.iter().filter_map(|p| carregar_fonte(p)).collect();
         if fontes.is_empty() {
             continue;
@@ -1339,9 +1418,9 @@ pub fn construir_piloto(root: &Path) -> std::io::Result<Grafo> {
                 metas.push(f);
             }
         }
-        let (eventos, mut divs) = coletar_eventos(&fontes, &mut indice);
+        let (eventos, mut divs) = coletar_eventos(&fontes, indice);
         divergencias.append(&mut divs);
-        versoes.extend(construir_versoes(&norma_id, eventos));
+        versoes.extend(construir_versoes(norma_id, eventos));
     }
     aplicar_revogacoes_diferidas(&mut versoes);
     Ok(Grafo {
@@ -1349,6 +1428,17 @@ pub fn construir_piloto(root: &Path) -> std::io::Result<Grafo> {
         divergencias,
         fontes: metas,
     })
+}
+
+pub fn construir_normas(root: &Path, normas: &[String]) -> std::io::Result<Grafo> {
+    let mut indice = IndiceAtos::novo(root);
+    construir_normas_com_indice(root, normas, &mut indice)
+}
+
+pub fn construir_piloto(root: &Path) -> std::io::Result<Grafo> {
+    let pilotos = fontes_piloto(root);
+    let normas: Vec<String> = pilotos.keys().cloned().collect();
+    construir_normas(root, &normas)
 }
 
 fn escrever_jsonl<T: Serialize>(path: &Path, itens: &[T]) -> std::io::Result<()> {
@@ -1377,7 +1467,7 @@ fn ler_jsonl<T: for<'de> Deserialize<'de>>(path: &Path) -> std::io::Result<Vec<T
 
 pub fn gravar(grafo: &Grafo, dir: &Path) -> std::io::Result<()> {
     fs::create_dir_all(dir)?;
-    fs::write(dir.join("formato-v2"), b"2\n")?;
+    fs::write(dir.join("formato-v3"), b"3\n")?;
     escrever_jsonl(&dir.join("grafo-versoes.jsonl"), &grafo.versoes)?;
     escrever_jsonl(&dir.join("grafo-divergencias.jsonl"), &grafo.divergencias)?;
     escrever_jsonl(&dir.join("grafo-fontes.jsonl"), &grafo.fontes)?;
@@ -1385,7 +1475,7 @@ pub fn gravar(grafo: &Grafo, dir: &Path) -> std::io::Result<()> {
 }
 
 pub fn carregar(dir: &Path) -> std::io::Result<Grafo> {
-    if !dir.join("formato-v2").is_file() {
+    if !dir.join("formato-v3").is_file() {
         return Err(std::io::Error::other("cache de formato anterior"));
     }
     Ok(Grafo {
@@ -1413,6 +1503,78 @@ pub fn carregar_ou_construir(root: &Path, dir: &Path) -> std::io::Result<Grafo> 
     Ok(g)
 }
 
+fn absorver(destino: &mut Grafo, origem: Grafo) {
+    destino.versoes.extend(origem.versoes);
+    destino.divergencias.extend(origem.divergencias);
+    destino.fontes.extend(origem.fontes);
+}
+
+fn grafo_da_norma(g: &Grafo, norma: &str) -> Grafo {
+    Grafo {
+        versoes: g
+            .versoes
+            .iter()
+            .filter(|v| v.norma_id == norma)
+            .cloned()
+            .collect(),
+        divergencias: g
+            .divergencias
+            .iter()
+            .filter(|d| d.norma_id == norma)
+            .cloned()
+            .collect(),
+        fontes: g.fontes.clone(),
+    }
+}
+
+pub fn carregar_ou_construir_normas(
+    root: &Path,
+    dir: &Path,
+    normas: &[String],
+) -> std::io::Result<Grafo> {
+    let mut out = Grafo {
+        versoes: Vec::new(),
+        divergencias: Vec::new(),
+        fontes: Vec::new(),
+    };
+    if let Ok(g) = carregar(dir) {
+        if fontes_frescas(&g) {
+            absorver(&mut out, g);
+        }
+    }
+    let presentes: HashSet<String> = out.versoes.iter().map(|v| v.norma_id.clone()).collect();
+    let mut faltam = Vec::new();
+    for norma in normas {
+        if presentes.contains(norma) {
+            continue;
+        }
+        let nd = dir.join("normas").join(norma);
+        let mut ok = false;
+        if let Ok(g) = carregar(&nd) {
+            if fontes_frescas(&g) {
+                absorver(&mut out, g);
+                ok = true;
+            }
+        }
+        if !ok {
+            faltam.push(norma.clone());
+        }
+    }
+    if !faltam.is_empty() {
+        let construido = construir_normas(root, &faltam)?;
+        for norma in &faltam {
+            let parcial = grafo_da_norma(&construido, norma);
+            if !parcial.versoes.is_empty() {
+                let _ = gravar(&parcial, &dir.join("normas").join(norma));
+                absorver(&mut out, parcial);
+            }
+        }
+    }
+    out.fontes.sort_by(|a, b| a.path.cmp(&b.path));
+    out.fontes.dedup_by(|a, b| a.path == b.path);
+    Ok(out)
+}
+
 fn cabe(v: &VersaoDispositivo, z: i64) -> bool {
     let ini_ok = v.vigencia_inicio.dia.is_none_or(|i| z >= i);
     let fim_ok = v
@@ -1432,7 +1594,7 @@ fn prioridade_consulta(v: &VersaoDispositivo) -> (u8, u8, i64) {
     (
         prioridade_fonte(&v.fonte),
         conf,
-        -(v.vigencia_inicio.dia.unwrap_or(i64::MIN)),
+        v.vigencia_inicio.dia.unwrap_or(i64::MIN).saturating_neg(),
     )
 }
 
@@ -1647,5 +1809,39 @@ mod tests {
             caminho_consulta("Art. 79, parágrafo único"),
             "art:79/par:unico"
         );
+    }
+
+    #[test]
+    fn snapshot_com_data_desconhecida_nao_transborda() {
+        let g = Grafo {
+            versoes: vec![VersaoDispositivo {
+                versao_id: "v".into(),
+                norma_id: "n".into(),
+                dispositivo_id: "n#art:1".into(),
+                caminho: "art:1".into(),
+                estado: EstadoDispositivo::Vigente,
+                redacao: Some("Art. 1º Teste.".into()),
+                redacao_hash: None,
+                vigencia_inicio: DataJuridica::desconhecida("teste"),
+                vigencia_fim: None,
+                efeitos_inicio: None,
+                ato_origem: RefAto {
+                    norma_id: "n".into(),
+                    rotulo: "teste".into(),
+                    dispositivo: None,
+                    tipo_ato: "original".into(),
+                },
+                ato_termino: None,
+                renumerado_de: None,
+                fonte: FonteEvidencia::TextoOriginal,
+                edicao_origem: "teste".into(),
+                confianca: Confianca::Baixa,
+                linha_fonte: 1,
+            }],
+            divergencias: Vec::new(),
+            fontes: Vec::new(),
+        };
+        let (vigentes, _) = g.snapshot("n", nucleo::dias(2025, 12, 1));
+        assert!(vigentes.contains_key("art:1"));
     }
 }

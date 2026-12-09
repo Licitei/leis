@@ -184,14 +184,14 @@ fn checar_remissoes(
     let corpo = instr
         .dispositivos
         .iter()
-        .filter(|d| !d.reticencias)
+        .filter(|d| !d.caminho.starts_with("art:sem-numero-"))
         .map(|d| texto_base(&d.caminho, &d.texto))
         .collect::<Vec<_>>()
         .join("\n\n");
     if corpo.trim().is_empty() {
         return out;
     }
-    let n = estrutura::parse(&corpo);
+    let n = estrutura::parse_normativo(&corpo);
     let (rems, _, _) = remissoes::extrair(&n);
     for r in rems {
         if matches!(r.escopo, Escopo::Proprio | Escopo::Relativo) && !vigentes.contains_key(&r.alvo)
@@ -243,7 +243,7 @@ fn checar_remissoes(
 fn checar_extenso(instr: &Instrucao) -> Vec<AchadoPl> {
     let mut out = Vec::new();
     for d in &instr.dispositivos {
-        let n = estrutura::parse(&d.texto);
+        let n = estrutura::parse_normativo(&d.texto);
         for x in extenso::analisar(&n) {
             out.push(achado(
                 "pl-extenso-divergente",
@@ -267,7 +267,7 @@ fn checar_condicoes(instr: &Instrucao) -> Vec<AchadoPl> {
         .map(|d| d.texto.clone())
         .collect::<Vec<_>>()
         .join("\n\n");
-    let n = estrutura::parse(&corpo);
+    let n = estrutura::parse_normativo(&corpo);
     crate::condicoes::analisar(&n)
         .into_iter()
         .map(|a| {
@@ -311,6 +311,39 @@ fn aplicar_instrucao(
         ));
         return out;
     }
+    if instr.operacao == OperacaoInstrucao::NovaRedacao {
+        let artigos: HashSet<String> = instr
+            .dispositivos
+            .iter()
+            .filter_map(|d| d.caminho.split('/').next().map(str::to_string))
+            .collect();
+        for art in artigos {
+            let unico = format!("{art}/par:unico");
+            let par1 = format!("{art}/par:1");
+            let usa_par1 = instr
+                .dispositivos
+                .iter()
+                .any(|d| d.caminho == par1 || d.caminho.starts_with(&format!("{par1}/")));
+            let usa_unico = instr
+                .dispositivos
+                .iter()
+                .any(|d| d.caminho == unico || d.caminho.starts_with(&format!("{unico}/")));
+            if usa_par1
+                && !usa_unico
+                && vigentes.contains_key(&unico)
+                && !vigentes.contains_key(&par1)
+            {
+                if let Some(mut antiga) = vigentes.remove(&unico) {
+                    antiga.caminho = par1.clone();
+                    antiga.dispositivo_id = format!("#{par1}");
+                    if let Some(r) = antiga.redacao.as_mut() {
+                        *r = r.replacen("Parágrafo único.", "§ 1º", 1);
+                    }
+                    vigentes.insert(par1, antiga);
+                }
+            }
+        }
+    }
     for d in &instr.dispositivos {
         if !repetidos.insert(d.caminho.clone()) {
             out.push(achado(
@@ -322,6 +355,20 @@ fn aplicar_instrucao(
                 ),
                 None,
             ));
+        }
+        if d.caminho.starts_with("art:sem-numero-") {
+            if !d.caminho.contains('/') {
+                out.push(achado(
+                    "pl-dispositivo-sem-numeracao",
+                    "erro",
+                    format!(
+                        "{} não tem número no texto do PL; a instrução não pode ser aplicada à árvore vigente",
+                        d.caminho
+                    ),
+                    Some("complete a designação do artigo antes da sanção".into()),
+                ));
+            }
+            continue;
         }
         if d.reticencias {
             if !vigentes.contains_key(&d.caminho) {
@@ -395,12 +442,15 @@ fn aplicar_instrucao(
             OperacaoInstrucao::NovaRedacao => {
                 let raiz = d.caminho.split('/').next().unwrap_or(&d.caminho);
                 let substituicao_de_artigo_inteiro = raiz != d.caminho
-                    && instr
-                        .dispositivos
-                        .iter()
-                        .any(|x| x.caminho == raiz && !x.reticencias)
+                    && instr.dispositivos.iter().any(|x| x.caminho == raiz)
                     && vigentes.contains_key(raiz);
-                if !vigentes.contains_key(&d.caminho) && !substituicao_de_artigo_inteiro {
+                let insercao_sufixada = raiz == d.caminho
+                    && raiz.strip_prefix("art:").is_some_and(|r| r.contains('-'))
+                    && !historicos.contains(&d.caminho);
+                if !vigentes.contains_key(&d.caminho)
+                    && !substituicao_de_artigo_inteiro
+                    && !insercao_sufixada
+                {
                     out.push(achado(
                         "pl-alvo-inexistente",
                         "erro",
@@ -411,15 +461,38 @@ fn aplicar_instrucao(
                         None,
                     ));
                 } else {
-                    if !d.caminho.contains('/') {
+                    if insercao_sufixada && !vigentes.contains_key(&d.caminho) {
+                        if let Some(x) = lacuna_numeracao(&d.caminho, vigentes, novos) {
+                            out.push(achado(
+                                "pl-numeracao-lacuna",
+                                "erro",
+                                x,
+                                Some(
+                                    "renumerar o acréscimo na sequência da LC 95/1998, art. 12, III, b"
+                                        .into(),
+                                ),
+                            ));
+                        }
+                    }
+                    if !d.caminho.contains('/') && !d.reticencias {
                         let prefixo = format!("{}/", d.caminho);
+                        let ha_omissao_no_artigo = instr.dispositivos.iter().any(|x| {
+                            (x.caminho == d.caminho || x.caminho.starts_with(&prefixo))
+                                && (x.reticencias || x.reticencias_apos)
+                        });
                         let antigos: Vec<String> = vigentes
                             .keys()
                             .filter(|c| **c == d.caminho || c.starts_with(&prefixo))
                             .cloned()
                             .collect();
                         for antigo in antigos {
-                            if antigo != d.caminho {
+                            let preservado = instr.dispositivos.iter().any(|x| {
+                                x.reticencias
+                                    && x.caminho.contains('/')
+                                    && (antigo == x.caminho
+                                        || antigo.starts_with(&format!("{}/", x.caminho)))
+                            });
+                            if antigo != d.caminho && !preservado && !ha_omissao_no_artigo {
                                 vigentes.remove(&antigo);
                             }
                         }
@@ -507,16 +580,54 @@ fn aplicar_instrucao(
     out
 }
 
+fn ordem_caminho(cam: &str) -> (u32, u32, Vec<(u8, u32, String)>) {
+    let mut partes = cam.split('/');
+    let art = partes.next().unwrap_or_default().trim_start_matches("art:");
+    let (numero_txt, sufixo) = art.split_once('-').unwrap_or((art, ""));
+    let numero = numero_txt.parse().unwrap_or(0);
+    let ordem_sufixo = if sufixo.is_empty() {
+        0
+    } else {
+        sufixo
+            .bytes()
+            .fold(0u32, |acc, b| acc * 26 + u32::from(b - b'A' + 1))
+    };
+    let resto = partes
+        .map(|p| {
+            let (tipo, rotulo) = p.split_once(':').unwrap_or((p, ""));
+            let nivel = match tipo {
+                "inc" => 1,
+                "par" => 2,
+                "ali" => 3,
+                "item" => 4,
+                _ => 9,
+            };
+            let base = rotulo.split('-').next().unwrap_or(rotulo);
+            (
+                nivel,
+                base.parse().unwrap_or(0),
+                rotulo.to_ascii_lowercase(),
+            )
+        })
+        .collect();
+    (numero, ordem_sufixo, resto)
+}
+
+fn redacoes_em_ordem<'a>(vigentes: &'a BTreeMap<String, VersaoDispositivo>) -> Vec<&'a str> {
+    let mut itens: Vec<_> = vigentes.iter().collect();
+    itens.sort_by_key(|(caminho, _)| ordem_caminho(caminho));
+    itens
+        .into_iter()
+        .filter_map(|(_, v)| v.redacao.as_deref())
+        .collect()
+}
+
 fn remissoes_ausentes(vigentes: &BTreeMap<String, VersaoDispositivo>) -> HashSet<String> {
-    let corpo = vigentes
-        .values()
-        .filter_map(|v| v.redacao.as_deref())
-        .collect::<Vec<_>>()
-        .join("\n\n");
+    let corpo = redacoes_em_ordem(vigentes).join("\n\n");
     if corpo.trim().is_empty() {
         return HashSet::new();
     }
-    let n = estrutura::parse(&corpo);
+    let n = estrutura::parse_normativo(&corpo);
     let (rems, _, _) = remissoes::extrair(&n);
     rems.into_iter()
         .filter(|r| matches!(r.escopo, Escopo::Proprio | Escopo::Relativo))
@@ -974,7 +1085,7 @@ fn status(achados: &[AchadoPl]) -> &'static str {
 pub fn lint(texto_pl: &str, grafo: &Grafo, z: i64, arquivo: &str) -> RelatorioLint {
     let instrucoes = extrair(texto_pl);
     let mut resultados = Vec::new();
-    let mut repetidos = HashSet::new();
+    let mut repetidos: HashMap<String, HashSet<String>> = HashMap::new();
     let mut bases: HashMap<
         String,
         (
@@ -1016,8 +1127,9 @@ pub fn lint(texto_pl: &str, grafo: &Grafo, z: i64, arquivo: &str) -> RelatorioLi
             (vigentes, historicos, ausentes)
         });
         let mut novos = HashSet::new();
+        let repetidos_alvo = repetidos.entry(alvo_id.clone()).or_default();
         let mut achados =
-            aplicar_instrucao(instr, &mut base.0, &base.1, &mut novos, &mut repetidos);
+            aplicar_instrucao(instr, &mut base.0, &base.1, &mut novos, repetidos_alvo);
         let ausentes_agora = if matches!(instr.operacao, OperacaoInstrucao::RenumeracaoImplicita) {
             base.2.clone()
         } else {
@@ -1205,7 +1317,10 @@ mod tests {
     #[test]
     fn lacuna_de_sufixo_de_artigo_na_raiz() {
         let vigentes = mapa(&["art:76", "art:76-A"]);
-        assert_eq!(lacuna_numeracao("art:76-B", &vigentes, &HashSet::new()), None);
+        assert_eq!(
+            lacuna_numeracao("art:76-B", &vigentes, &HashSet::new()),
+            None
+        );
         let r = lacuna_numeracao("art:76-C", &vigentes, &HashSet::new());
         assert!(r.unwrap().contains("art:76-B"));
     }
@@ -1216,6 +1331,226 @@ mod tests {
             divergencias: vec![],
             fontes: vec![],
         }
+    }
+
+    fn versao_norma(norma: &str, caminho: &str, redacao: &str) -> VersaoDispositivo {
+        let mut v = versao(caminho, redacao);
+        v.norma_id = norma.into();
+        v.dispositivo_id = format!("{norma}#{caminho}");
+        v.ato_origem.norma_id = norma.into();
+        v
+    }
+
+    fn grafo_civil(caminhos: &[&str]) -> Grafo {
+        Grafo {
+            versoes: caminhos
+                .iter()
+                .map(|c| versao_norma("br-federal-lei-2002-01-10-10406", c, "Texto vigente."))
+                .collect(),
+            divergencias: vec![],
+            fontes: vec![],
+        }
+    }
+
+    #[test]
+    fn reticencias_em_paragrafo_sobrevivem_a_substituicao_do_caput() {
+        let pl = "Art. 2º A Lei nº 10.406, de 10 de janeiro de 2002, passa a vigorar com a seguinte redação:\n“Art. 39. O ausente que regressa ou o herdeiro ausente por ocasião da abertura da sucessão definitiva terão direito somente sobre os bens existentes no estado em que se acharem.\nParágrafo único. .....................................................................”\nArt. 3º Esta Lei entra em vigor na data de sua publicação.";
+        let r = lint(
+            pl,
+            &grafo_civil(&["art:39", "art:39/par:unico"]),
+            crate::nucleo::dias(2025, 12, 1),
+            "fixture-pl",
+        );
+        assert!(
+            !r.resultados[0]
+                .achados
+                .iter()
+                .any(|a| a.codigo == "pl-alvo-inexistente"),
+            "{:#?}",
+            r.resultados
+        );
+    }
+
+    #[test]
+    fn artigo_sufixado_em_revisao_ampla_nao_e_alvo_inexistente() {
+        let pl = "Art. 2º A Lei nº 10.406, de 10 de janeiro de 2002, passa a vigorar com a seguinte redação:\n“Art. 4º-A. A deficiência física ou psíquica da pessoa, por si só, não afeta sua capacidade civil.”\nArt. 3º Esta Lei entra em vigor na data de sua publicação.";
+        let r = lint(
+            pl,
+            &grafo_civil(&["art:4"]),
+            crate::nucleo::dias(2025, 12, 1),
+            "fixture-pl",
+        );
+        assert!(
+            !r.resultados[0]
+                .achados
+                .iter()
+                .any(|a| a.codigo == "pl-alvo-inexistente"),
+            "{:#?}",
+            r.resultados
+        );
+    }
+
+    #[test]
+    fn artigo_sem_numero_gera_erro_especifico_sem_duplicata() {
+        let pl = "Art. 2º A Lei nº 10.406, de 10 de janeiro de 2002, passa a vigorar com a seguinte redação:\n“Art. 2.027. A partilha sucessória é anulável.\nParágrafo único. Texto.”\n“Art. . Salvo disposição legal em sentido contrário, a validade depende de assinatura qualificada.”\n“Art. . Este Capítulo estabelece normas gerais.”\nArt. 3º Esta Lei entra em vigor na data de sua publicação.";
+        let r = lint(
+            pl,
+            &grafo_civil(&["art:2027", "art:2027/par:unico"]),
+            crate::nucleo::dias(2025, 12, 1),
+            "fixture-pl",
+        );
+        let achados = &r.resultados[0].achados;
+        assert!(
+            achados
+                .iter()
+                .any(|a| a.codigo == "pl-dispositivo-sem-numeracao"),
+            "{achados:#?}"
+        );
+        assert!(
+            !achados.iter().any(|a| a.codigo == "pl-numeracao-duplicata"),
+            "{achados:#?}"
+        );
+    }
+
+    #[test]
+    fn remissao_do_caput_nao_desliza_para_artigo_sufixado() {
+        let pl = "Art. 2º A Lei nº 10.406, de 10 de janeiro de 2002, passa a vigorar com a seguinte redação:\n“Art. 1.473. .......................................................................:\n........................................................................................\nXII - o direito real do promitente comprador;\nXIII – o direito aquisitivo oriundo da propriedade resolúvel.\n§ 3º Os direitos de garantia instituídos nas hipóteses dos incisos XII e XIII do caput deste artigo sub-rogam-se na propriedade plena.”\n“Art. 1.473-A. O credor hipotecário de direito real do promitente comprador tem legitimidade.”\n“Art. 1.473-B. Poderá o credor exercer o direito à adjudicação compulsória.”\nArt. 3º Esta Lei entra em vigor na data de sua publicação.";
+        let r = lint(
+            pl,
+            &grafo_civil(&["art:1473", "art:1473/par:1", "art:1473/par:2"]),
+            crate::nucleo::dias(2025, 12, 1),
+            "fixture-pl",
+        );
+        assert!(
+            !r.resultados.iter().any(|x| x.achados.iter().any(|a| {
+                a.codigo == "pl-remissao-interna-quebrada" && a.explicacao.contains("art:1473-B")
+            })),
+            "{:#?}",
+            r.resultados
+        );
+    }
+
+    #[test]
+    fn dispositivo_sem_numero_nao_arrasta_remissoes_para_o_artigo_anterior() {
+        let pl = "Art. 2º A Lei nº 10.406, de 10 de janeiro de 2002, passa a vigorar com a seguinte redação:\n“Art. 2.027. A partilha sucessória é anulável pelos vícios e defeitos que invalidam, em geral, os negócios jurídicos.\nParágrafo único. Extingue-se em um ano o direito de anular a partilha sucessória.”\n“Art. . As plataformas digitais de grande alcance estão sujeitas a auditorias.\n§ 3º Cada auditoria deve produzir relatório fundamentado e por escrito, que inclua:\nVIII - quando o resultado da auditoria não for positivo, recomendações operacionais.\n§ 4° As plataformas digitais de grande alcance devem adotar as medidas necessárias para garantir o cumprimento das recomendações previstas no inciso VIII do § 3º deste artigo.\n§ 6° As entidades responsáveis pela auditoria independente devem assegurar confidencialidade.\n§ 7º Os relatórios referidos nos §§ 4º e 6º deste artigo devem ser acompanhados de versões não confidenciais.”\nArt. 3º Esta Lei entra em vigor na data de sua publicação.";
+        let r = lint(
+            pl,
+            &grafo_civil(&["art:2027", "art:2027/par:unico"]),
+            crate::nucleo::dias(2025, 12, 1),
+            "fixture-pl",
+        );
+        assert!(
+            !r.resultados.iter().any(|x| x.achados.iter().any(|a| {
+                a.codigo == "pl-remissao-interna-quebrada" && a.explicacao.contains("art:2027/")
+            })),
+            "{:#?}",
+            r.resultados
+        );
+    }
+
+    #[test]
+    fn paragrafos_sob_caput_omitido_conservam_o_artigo_das_remissoes() {
+        let pl = "Art. 2º A Lei nº 10.406, de 10 de janeiro de 2002, passa a vigorar com a seguinte redação:\n“Art. 55. Aos associados de uma mesma categoria deverão ser assegurados pelo estatuto direitos iguais.\nParágrafo único. Admite-se peso diverso, ressalvado o disposto no\n§ 1º do art. 59 deste Código.”\n“Art. 59. ..................................................................................:\n§ 1º Para as deliberações a que se referem os incisos I e II deste artigo, os votos de todos os associados terão o mesmo peso.\n§ 2º Para as deliberações a que se referem os incisos I e II deste artigo, é exigida deliberação da assembleia.”\nArt. 3º Esta Lei entra em vigor na data de sua publicação.";
+        let g = Grafo {
+            versoes: vec![
+                versao_norma(
+                    "br-federal-lei-2002-01-10-10406",
+                    "art:55",
+                    "Art. 55. Os associados devem ter iguais direitos.",
+                ),
+                versao_norma(
+                    "br-federal-lei-2002-01-10-10406",
+                    "art:59",
+                    "Art. 59. Compete privativamente à assembleia geral:",
+                ),
+                versao_norma(
+                    "br-federal-lei-2002-01-10-10406",
+                    "art:59/inc:1",
+                    "I - destituir os administradores;",
+                ),
+                versao_norma(
+                    "br-federal-lei-2002-01-10-10406",
+                    "art:59/inc:2",
+                    "II - alterar o estatuto.",
+                ),
+                versao_norma(
+                    "br-federal-lei-2002-01-10-10406",
+                    "art:59/par:1",
+                    "§ 1º Texto vigente.",
+                ),
+                versao_norma(
+                    "br-federal-lei-2002-01-10-10406",
+                    "art:59/par:2",
+                    "§ 2º Texto vigente.",
+                ),
+            ],
+            divergencias: vec![],
+            fontes: vec![],
+        };
+        let r = lint(
+            pl,
+            &g,
+            crate::nucleo::dias(2025, 12, 1),
+            "fixture-pl",
+        );
+        assert!(
+            !r.resultados.iter().any(|x| x.achados.iter().any(|a| {
+                a.codigo == "pl-remissao-interna-quebrada" && a.explicacao.contains("art:55/")
+            })),
+            "{:#?}",
+            r.resultados
+        );
+    }
+
+    #[test]
+    fn paragrafo_unico_vira_paragrafo_1_quando_o_pl_acrescenta_outros() {
+        let pl = "Art. 2º A Lei nº 10.406, de 10 de janeiro de 2002, passa a vigorar com a seguinte redação:\n“Art. 1.080-A. ..........................................................................\n§ 1º ..................................................................................\n§ 2º A reunião poderá ser híbrida, com parte presencial realizada na sede social.\n§ 3º A faculdade prevista no § 2º deste artigo deverá ser exercida pelos sócios.”\nArt. 3º Esta Lei entra em vigor na data de sua publicação.";
+        let r = lint(
+            pl,
+            &grafo_civil(&["art:1080-A", "art:1080-A/par:unico"]),
+            crate::nucleo::dias(2025, 12, 1),
+            "fixture-pl",
+        );
+        assert!(
+            !r.resultados
+                .iter()
+                .any(|x| x.achados.iter().any(|a| matches!(
+                    a.codigo.as_str(),
+                    "pl-alvo-inexistente" | "pl-numeracao-duplicata"
+                ))),
+            "{:#?}",
+            r.resultados
+        );
+    }
+
+    #[test]
+    fn mesmo_dispositivo_em_normas_diferentes_nao_e_duplicata() {
+        let pl = "Art. 1º A Lei nº 10.406, de 10 de janeiro de 2002, passa a vigorar com a seguinte redação:\n“Art. 53. Texto civil.” (NR)\nArt. 2º A Lei nº 13.105, de 16 de março de 2015, passa a vigorar com a seguinte redação:\n“Art. 53. Texto processual.” (NR)\nArt. 3º Esta Lei entra em vigor na data de sua publicação.";
+        let g = Grafo {
+            versoes: vec![
+                versao_norma(
+                    "br-federal-lei-2002-01-10-10406",
+                    "art:53",
+                    "Texto vigente.",
+                ),
+                versao_norma(
+                    "br-federal-lei-2015-03-16-13105",
+                    "art:53",
+                    "Texto vigente.",
+                ),
+            ],
+            divergencias: vec![],
+            fontes: vec![],
+        };
+        let r = lint(pl, &g, crate::nucleo::dias(2025, 12, 1), "fixture-pl");
+        assert!(
+            !r.resultados.iter().any(|x| x
+                .achados
+                .iter()
+                .any(|a| a.codigo == "pl-numeracao-duplicata")),
+            "{:#?}",
+            r.resultados
+        );
     }
 
     #[test]

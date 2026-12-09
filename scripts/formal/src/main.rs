@@ -935,7 +935,15 @@ fn comando_lint(
             std::process::exit(1);
         }
     };
-    let g = carregar_grafo(raiz, cache);
+    let instrucoes_pl = instrucoes::extrair(&texto);
+    let alvos = grafo::ids_alvos(raiz, &instrucoes_pl);
+    let g = match grafo::carregar_ou_construir_normas(raiz, cache, &alvos) {
+        Ok(g) => g,
+        Err(e) => {
+            eprintln!("não foi possível carregar/construir o grafo em {}: {e}", cache.display());
+            std::process::exit(1);
+        }
+    };
     let rel = lint_pl::lint(&texto, &g, z, &arquivo.to_string_lossy());
     let markdown = lint_pl::markdown(&rel);
     let jsonl = lint_pl::jsonl(&rel);

@@ -31,6 +31,7 @@ pub struct DispositivoInstrucao {
     pub texto: String,
     pub linha: usize,
     pub reticencias: bool,
+    pub reticencias_apos: bool,
     pub vetado: bool,
 }
 
@@ -52,6 +53,7 @@ fn ruido_pdf(t: &str) -> bool {
         || x.contains("Para verificar a assinatura, acesse")
         || x.starts_with("Assinado eletronicamente")
         || (x.starts_with("*CD") && x.ends_with('*'))
+        || x.starts_with("SF/")
         || x.chars().all(|c| c.is_ascii_digit())
         || (x.starts_with("PL n.") && x.len() < 30)
 }
@@ -60,9 +62,12 @@ static RE_LINK_MD: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"\[([^\]]+)\]\([^)]+\)").unwrap());
 
 static RE_INICIO_ART: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r#"^["“”]?\s*(?:Art\.|Artigo)\s*\d"#).unwrap());
+    LazyLock::new(|| Regex::new(r#"^["“”]?\s*(?:Art\.|Artigo)\s*(?:\d|\.)"#).unwrap());
 static RE_INICIO_PAR: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r#"^["“”]?\s*(?:§\s*\d|Par[áa]grafo\s+[úu]nico)"#).unwrap());
+    LazyLock::new(|| Regex::new(r#"^["“”]?\s*(?:§\s*\d|Par[áa]grafo\s+[úÚ]nico)"#).unwrap());
+static RE_PAR_REMISSIVO: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r#"^["“”]?\s*(?:§\s*\d+(?:º|°)?(?:[-–][A-Z])?|Par[áa]grafo\s+[úÚ]nico)\.?\s+(?:d[oa]\s+(?:art\.|artigo\b|Lei\b|Código\b|Decreto\b)|deste\s+artigo\b|desta\s+Lei\b)"#).unwrap()
+});
 static RE_INICIO_INC: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r#"^["“”]?\s*[IVXLC]{1,8}\s*[-–—]\s*"#).unwrap());
 static RE_INICIO_ALI: LazyLock<Regex> =
@@ -70,9 +75,13 @@ static RE_INICIO_ALI: LazyLock<Regex> =
 
 fn inicio_estrutural(t: &str) -> bool {
     RE_INICIO_ART.is_match(t)
-        || RE_INICIO_PAR.is_match(t)
+        || (RE_INICIO_PAR.is_match(t) && !RE_PAR_REMISSIVO.is_match(t))
         || RE_INICIO_INC.is_match(t)
         || RE_INICIO_ALI.is_match(t)
+}
+
+fn linha_so_reticencias(t: &str) -> bool {
+    t.matches("....").count() > 0 && t.chars().all(|c| c == '.' || c.is_whitespace())
 }
 
 pub fn juntar_linhas(texto: &str) -> Vec<String> {
@@ -84,7 +93,13 @@ pub fn juntar_linhas(texto: &str) -> Vec<String> {
         if ruido_pdf(t) {
             continue;
         }
-        if inicio_estrutural(t) {
+        if linha_so_reticencias(t) {
+            if !atual.trim().is_empty() {
+                out.push(atual.trim().to_string());
+            }
+            out.push(t.to_string());
+            atual.clear();
+        } else if inicio_estrutural(t) {
             if !atual.trim().is_empty() {
                 out.push(atual.trim().to_string());
             }
@@ -112,18 +127,24 @@ static RE_COMANDO: LazyLock<Regex> = LazyLock::new(|| {
 static RE_ART_PL: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r#"(?i)^\s*Art\.\s*(\d+)(?:º|°)?"#).unwrap());
 static RE_NOVO_BLOCO_ART: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r#"^["“”]\s*Art\.\s*\d"#).unwrap());
+    LazyLock::new(|| Regex::new(r#"^["“”]\s*Art\.\s*(?:\d|\.)"#).unwrap());
+
+fn novo_bloco_art(s: &str) -> bool {
+    RE_NOVO_BLOCO_ART.is_match(s) || (RE_ART_BLOCO.is_match(s) && s.contains("...."))
+}
 static RE_ART_BLOCO: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(
-        r#"^["“”]?\s*Art\.\s*(\d{1,3}(?:\.\d{3})+|\d+)(?:º|°)?(?:[-–]([A-Z]{1,2}))?\.?\s*(.*)$"#,
+        r#"^["“”]?\s*Art\.\s*(\d{1,3}(?:\.\d{3})+|\d+)(?:º|°)?(?:[-–]\s*([A-Z]{1,2}))?\.?\s*(.*)$"#,
     )
     .unwrap()
 });
+static RE_ART_SEM_NUMERO: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r#"^["“”]?\s*Art\.\s*\.\s*"#).unwrap());
 static RE_PAR_BLOCO: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(r#"^["“”]?\s*§\s*(\d+)(?:º|°)?(?:[-–]([A-Z]))?\.?\s*(.*)$"#).unwrap()
 });
 static RE_PARU_BLOCO: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r#"(?i)^["“”]?\s*Par[áa]grafo\s+[úu]nico\.?\s*(.*)$"#).unwrap());
+    LazyLock::new(|| Regex::new(r#"^["“”]?\s*Par[áa]grafo\s+[úÚ]nico\.?\s*(.*)$"#).unwrap());
 static RE_INC_BLOCO: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(r#"^["“”]?\s*([IVXLC]+)(?:[-–]([A-Z]))?\s*[-–—]\s*(.*)$"#).unwrap()
 });
@@ -135,6 +156,7 @@ struct CursorBloco {
     art: Option<String>,
     par: Option<String>,
     inc: Option<String>,
+    sem_numero: usize,
 }
 
 impl CursorBloco {
@@ -149,11 +171,21 @@ impl CursorBloco {
     fn ler(&mut self, s: &str) -> Option<String> {
         if let Some(c) = RE_ART_BLOCO.captures(s) {
             let a = chave(sem_milhar(&c[1]), c.get(2).map(|m| m.as_str()));
+            let sem_numero = self.sem_numero;
             *self = CursorBloco {
                 art: Some(a.clone()),
                 par: None,
                 inc: None,
+                sem_numero,
             };
+            return Some(format!("art:{a}"));
+        }
+        if RE_ART_SEM_NUMERO.is_match(s) {
+            self.sem_numero += 1;
+            let a = format!("sem-numero-{}", self.sem_numero);
+            self.art = Some(a.clone());
+            self.par = None;
+            self.inc = None;
             return Some(format!("art:{a}"));
         }
         self.art.as_ref()?;
@@ -216,7 +248,13 @@ pub fn parse_bloco(linhas: &[String], linha_base: usize) -> Vec<DispositivoInstr
     let mut out: Vec<DispositivoInstrucao> = Vec::new();
     for (j, bruta) in linhas.iter().enumerate() {
         let s = limpar_citado(bruta);
-        if s.is_empty() || s.chars().all(|c| c == '.' || c.is_whitespace()) {
+        if s.is_empty() {
+            continue;
+        }
+        if linha_so_reticencias(&s) {
+            if let Some(ult) = out.last_mut() {
+                ult.reticencias_apos = true;
+            }
             continue;
         }
         let reticencias = s.matches("....").count() > 0;
@@ -227,6 +265,7 @@ pub fn parse_bloco(linhas: &[String], linha_base: usize) -> Vec<DispositivoInstr
                 texto: s,
                 linha: linha_base + j,
                 reticencias,
+                reticencias_apos: false,
                 vetado,
             });
         } else if let Some(ult) = out.last_mut() {
@@ -383,6 +422,7 @@ fn revogacoes_na_linha(ln: &str, linha: usize, ordem_base: usize) -> Vec<Instruc
                 texto: String::new(),
                 linha,
                 reticencias: false,
+                reticencias_apos: false,
                 vetado: false,
             })
             .collect::<Vec<_>>();
@@ -422,7 +462,7 @@ pub fn extrair(texto: &str) -> Vec<Instrucao> {
                 bloco.push(b);
                 j += 1;
                 if fecha {
-                    if j < linhas.len() && RE_NOVO_BLOCO_ART.is_match(&linhas[j]) {
+                    if j < linhas.len() && novo_bloco_art(&linhas[j]) {
                         continue;
                     }
                     break;
@@ -469,6 +509,7 @@ pub fn extrair(texto: &str) -> Vec<Instrucao> {
                             texto: "renumeração implícita para § 1º".into(),
                             linha: i + 1,
                             reticencias: false,
+                            reticencias_apos: false,
                             vetado: false,
                         }],
                         linha: i + 1,
@@ -608,6 +649,122 @@ mod tests {
                     && x.dispositivos.iter().any(|d| d.caminho == "integral")
             }),
             "{ins:?}"
+        );
+    }
+
+    #[test]
+    fn artigo_sem_aspa_de_abertura_com_reticencias_continua_o_bloco() {
+        let t = "Art. 2º A Lei nº 10.406, de 10 de janeiro de 2002, passa a vigorar com a seguinte redação:\n“Art. 532. Estipulado o pagamento.\nParágrafo único. Texto.”\nArt. 533. ..................................................................................\nII - é anulável a troca.”\n“Art. 538. Considera-se doação.”\nArt. 3º Esta Lei entra em vigor na data de sua publicação.";
+        let ins = extrair(t);
+        let cams: Vec<_> = ins[0]
+            .dispositivos
+            .iter()
+            .map(|d| d.caminho.as_str())
+            .collect();
+        assert!(cams.contains(&"art:532"), "{cams:?}");
+        assert!(cams.contains(&"art:533"), "{cams:?}");
+        assert!(cams.contains(&"art:533/inc:2"), "{cams:?}");
+        assert!(cams.contains(&"art:538"), "{cams:?}");
+    }
+
+    #[test]
+    fn paragrafo_minusculo_em_continuacao_nao_abre_dispositivo() {
+        let t = "Art. 2º A Lei nº 10.406, de 10 de janeiro de 2002, passa a vigorar com a seguinte redação:\n“Art. 1.363. ...............................................................................\n§ 1° O fiduciante responde pelos encargos, observado o\nparágrafo único do art. 1.368-B.\n§ 2° Caso o credor não consolide a propriedade.”\nArt. 3º Esta Lei entra em vigor na data de sua publicação.";
+        let ins = extrair(t);
+        let cams: Vec<_> = ins[0]
+            .dispositivos
+            .iter()
+            .map(|d| d.caminho.as_str())
+            .collect();
+        assert!(cams.contains(&"art:1363/par:1"), "{cams:?}");
+        assert!(cams.contains(&"art:1363/par:2"), "{cams:?}");
+        assert!(!cams.contains(&"art:1363/par:unico"), "{cams:?}");
+    }
+
+    #[test]
+    fn paragrafo_numerado_em_remissao_continua_o_texto_anterior() {
+        let t = "Art. 2º A Lei nº 10.406, de 10 de janeiro de 2002, passa a vigorar com a seguinte redação:\n“Art. 55. Aos associados de uma mesma categoria deverão ser assegurados\npelo estatuto direitos iguais.\nParágrafo único. Admite-se peso diverso, ressalvado o disposto no\n§ 1º do art. 59 deste Código.”\n“Art. 59. ..................................................................................:\n§ 1º Para as deliberações a que se referem os incisos I e II deste artigo, os votos terão o mesmo peso.”\nArt. 3º Esta Lei entra em vigor na data de sua publicação.";
+        let ins = extrair(t);
+        let d = &ins[0].dispositivos;
+        assert!(!d.iter().any(|x| x.caminho == "art:55/par:1"), "{d:?}");
+        let paru = d
+            .iter()
+            .find(|x| x.caminho == "art:55/par:unico")
+            .unwrap_or_else(|| panic!("{d:?}"));
+        assert!(paru.texto.contains("§ 1º do art. 59"), "{paru:?}");
+        assert!(d.iter().any(|x| x.caminho == "art:59/par:1"), "{d:?}");
+    }
+
+    #[test]
+    fn reticencias_sozinhas_nao_contaminam_o_dispositivo_anterior() {
+        let t = "Art. 2º A Lei nº 10.406, de 10 de janeiro de 2002, passa a vigorar com a seguinte redação:\n“Art. 1.548. É nulo o casamento contraído:\nI-A - por quem ainda não atingiu a idade núbil;\n..........................................................................................\nIII - por pessoas mencionadas no inciso II do art. 3º deste Código.”\nArt. 3º Esta Lei entra em vigor na data de sua publicação.";
+        let ins = extrair(t);
+        let d = &ins[0].dispositivos;
+        let inc = d
+            .iter()
+            .find(|x| x.caminho == "art:1548/inc:1-A")
+            .unwrap_or_else(|| panic!("{d:?}"));
+        assert!(!inc.reticencias, "{inc:?}");
+        assert!(inc.reticencias_apos, "{inc:?}");
+        assert!(d.iter().any(|x| x.caminho == "art:1548/inc:3"), "{d:?}");
+    }
+
+    #[test]
+    fn sufixo_de_artigo_com_espaco_apos_o_traco_e_preservado() {
+        let t = "Art. 2º A Lei nº 10.406, de 10 de janeiro de 2002, passa a vigorar com a seguinte redação:\n“Art. 771. Sob pena de perder o direito à indenização, o segurado.\nParágrafo único. Texto.”\n“Art. 771- B. A provocação dolosa de sinistro gera a perda do direito à indenização.”\nArt. 3º Esta Lei entra em vigor na data de sua publicação.";
+        let ins = extrair(t);
+        let cams: Vec<_> = ins[0]
+            .dispositivos
+            .iter()
+            .map(|d| d.caminho.as_str())
+            .collect();
+        assert!(cams.contains(&"art:771"), "{cams:?}");
+        assert!(cams.contains(&"art:771-B"), "{cams:?}");
+        assert_eq!(cams.iter().filter(|x| **x == "art:771").count(), 1);
+    }
+
+    #[test]
+    fn paragrafo_unico_com_maiuscula_no_art_394_e_estrutural() {
+        let t = "Art. 2º A Lei nº 10.406, de 10 de janeiro de 2002, passa a vigorar com a seguinte redação:\n“Art. 394. Considera-se em mora o devedor que não efetuar o pagamento e o credor que não o receber no tempo, lugar e forma que a lei ou a convenção estabelecer.\nParágrafo Único. Nas obrigações negativas, o devedor incorre em mora desde o dia em que executou o ato em que devia se abster.”\nArt. 3º Esta Lei entra em vigor na data de sua publicação.";
+        let ins = extrair(t);
+        let cams: Vec<_> = ins[0]
+            .dispositivos
+            .iter()
+            .map(|d| d.caminho.as_str())
+            .collect();
+        assert!(cams.contains(&"art:394/par:unico"), "{cams:?}");
+    }
+
+    #[test]
+    fn artigos_sem_numero_no_e_notariado_viram_limites_sinteticos() {
+        let t = "Art. 2º A Lei nº 10.406, de 10 de janeiro de 2002, passa a vigorar com a seguinte redação:\n“Art. 2.027. A partilha sucessória é anulável.\nParágrafo único. Texto.”\n“Art. . Salvo disposição legal em sentido contrário, a validade depende de assinatura qualificada.”\n“Art. . Este Capítulo estabelece normas gerais.\nParágrafo único. Texto notarial.”\nArt. 3º Esta Lei entra em vigor na data de sua publicação.";
+        let ins = extrair(t);
+        let cams: Vec<_> = ins[0]
+            .dispositivos
+            .iter()
+            .map(|d| d.caminho.as_str())
+            .collect();
+        assert!(cams.contains(&"art:2027"), "{cams:?}");
+        assert!(cams.contains(&"art:sem-numero-1"), "{cams:?}");
+        assert!(cams.contains(&"art:sem-numero-2"), "{cams:?}");
+        assert!(cams.contains(&"art:sem-numero-2/par:unico"), "{cams:?}");
+        assert_eq!(
+            cams.iter().filter(|x| **x == "art:2027/par:unico").count(),
+            1,
+            "{cams:?}"
+        );
+    }
+
+    #[test]
+    fn ruido_de_paginacao_do_senado_nao_contamina_o_bloco() {
+        let t = "Art. 2º A Lei nº 10.406, de 10 de janeiro de 2002, passa a vigorar com a seguinte redação:\n“Art. 4º Texto antes\nSF/25318.37245-03\nda quebra.”\nArt. 3º Esta Lei entra em vigor na data de sua publicação.";
+        let ins = extrair(t);
+        assert_eq!(ins.len(), 1, "{ins:?}");
+        assert_eq!(ins[0].dispositivos.len(), 1, "{ins:?}");
+        assert!(
+            !ins[0].dispositivos[0].texto.contains("SF/25318"),
+            "{:?}",
+            ins[0].dispositivos[0].texto
         );
     }
 

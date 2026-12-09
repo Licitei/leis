@@ -339,9 +339,21 @@ títulos e as regras de clareza e ordem lógica dependentes de interpretação.
   completa. No `lint-pl`, um bloco que substitui o caput substitui o
   artigo inteiro e remove os subdispositivos omitidos. Renumeração
   implícita auxilia a instrução original e não duplica o diagnóstico.
+  O lint resolve os identificadores das normas-alvo e carrega ou
+  constrói no cache apenas as normas necessárias. Artigos do PL sem
+  número (`Art. .`) entram como dispositivos sintéticos e não são
+  aplicados à árvore vigente. Listas multilinha de revogação, como um
+  inciso que enumera dezenas de dispositivos de outra lei, ainda ficam
+  fora da gramática quando o comando inicial não nomeia a norma-alvo.
   `testes/pl/conferir.py <binário-formal> <cache-do-grafo> [diretório-de-saída]`
   compara os fixtures com o grafo previamente materializado na
   data-base de 1º de dezembro de 2025.
+- `baixar_pl.py` recebe sigla, número, ano e casa, consulta as APIs
+  abertas da Câmara ou do Senado com espera por hospedeiro e novas
+  tentativas, baixa o inteiro teor e converte PDF, DOCX ou HTML para
+  texto em `~/.cache/ci-tmp/leis-formal/pl/<sigla-numero-ano>/`. A
+  conversão preserva quebras de linha e rótulos estruturais, mas não
+  reconstrói numeração omitida na fonte.
 - `medir_precisao.py` reconstrói o caput da Lei 14.133/2021 a partir
   da edição original e dos blocos que expressamente a alteram. A
   consolidada é o gabarito independente. Veto e caput grafado apenas
