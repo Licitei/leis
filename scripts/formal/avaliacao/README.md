@@ -1,6 +1,6 @@
 # Conjunto dourado de avaliação
 
-`verificados.jsonl` é um conjunto dourado com 739 achados conferidos manualmente contra fontes oficiais. Cada registro guarda, entre outros campos:
+`verificados.jsonl` é um conjunto dourado com 742 achados conferidos manualmente contra fontes oficiais. Cada registro guarda, entre outros campos:
 
 - `id`: número do caso **dentro do tipo**. Os lotes de revisão numeraram seus casos a partir de zero, então o mesmo `id` aparece em tipos diferentes; a referência estável é `tipo:id` (a mesma da linha de base). O avaliador recusa um dourado com `tipo:id` repetido;
 - `tipo`: o tipo de achado emitido pelo scanner;
@@ -33,7 +33,18 @@ Um achado da varredura nunca cobre dois registros dourados: uma vez consumido, p
 
 ## Tetos de confiança por tipo
 
-Alguns tipos têm a confiança limitada por construção: `faixas-lacuna-fronteira` e `faixas-sobreposicao-fronteira` são sempre emitidos em `media`, porque uma lacuna ou sobreposição menor que R$ 1,00 ou 1 dia é quase sempre diferença de redação (ver `fronteira` em `condicoes.rs`). `remissao-nao-vigente` é sempre emitido em `baixa`: a vigência da redação citante frequentemente depende de fallback e cláusulas de transição podem preservar expressamente o regime revogado. `conflito-constitucional` tem teto `media`: é uma expressão regular sobre a cópia local, e só a conferência na fonte oficial mostra se a norma ainda vigora com aquele texto (ver [`../CONSTITUICAO.md`](../CONSTITUICAO.md)). Um `confirmado` desses tipos encontrado no respectivo teto conta como coberto, não como rebaixado. Para todos os outros tipos o teto é `alta`.
+Alguns tipos têm a confiança limitada por construção: `faixas-lacuna-fronteira` e `faixas-sobreposicao-fronteira` são sempre emitidos em `media`, porque uma lacuna ou sobreposição menor que R$ 1,00 ou 1 dia é quase sempre diferença de redação (ver `fronteira` em `condicoes.rs`). `conflito-constitucional` tem teto `media`: é uma expressão regular sobre a cópia local, e só a conferência na fonte oficial mostra se a norma ainda vigora com aquele texto (ver [`../CONSTITUICAO.md`](../CONSTITUICAO.md)). Um `confirmado` desses tipos encontrado no respectivo teto conta como coberto, não como rebaixado. Para todos os outros tipos o teto é `alta`.
+
+`remissao-nao-vigente` tem teto `alta` desde que o scanner passou a promover o achado quando duas condições valem ao mesmo tempo:
+
+1. o dispositivo-alvo está marcado no texto do acervo como revogado por nota explícita na própria linha (“(Revogado pela Lei nº X, de ...)” ou equivalente), e é essa versão revogada que vale na data de referência (`Grafo::revogacao_por_nota`); versões que só existem pela instrução de alteração do ato revogador não bastam;
+2. a data de início da revogação, tirada da nota e resolvida pelo índice de atos com `vigencia.rs` (ou lida literalmente na nota quando o ato não está no acervo), é exata e estritamente anterior à data da redação remetente. Datas estimadas pela sanção, só com ano ou de fallback não promovem.
+
+Usa-se a data em que a revogação passa a valer, não a data de assinatura do ato revogador: com vacatio, a assinatura anterior à redação remetente não prova que o alvo já estava revogado. As supressões continuam as mesmas (texto riscado, redação anterior/posterior, cláusulas de transição e de escolha de regime, cláusula revogatória). Fora dessas condições o achado continua em `baixa`, e o achado promovido traz o campo `revogacao_por_nota` com o ato, a norma resolvida e a data usada.
+
+Um `confirmado` de `remissao-nao-vigente` que, por construção, não atende às duas condições leva `confianca_minima: "baixa"` no dourado; o avaliador aceita esse valor apenas para este tipo. Sem esse campo, um confirmado deste tipo abaixo de `alta` conta como rebaixado.
+
+Na varredura de 9 de dezembro de 2026 o tipo tem 5 achados (3 chaves), todos da LDO 2020 (Lei nº 13.898/2019, art. 152) remetendo aos incisos I e II do § 14 do art. 166 da Constituição, revogados pela EC nº 100/2019. Os três foram conferidos no Planalto e estão no dourado como confirmados com `confianca_minima: "baixa"`: a nota do alvo é explícita, mas a vigência da EC 100 vem do índice como estimada pela promulgação, então o achado não sobe para `alta`. O tipo depende do grafo-piloto, que cobre poucas normas, o que explica o volume pequeno.
 
 O avaliador informa:
 

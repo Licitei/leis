@@ -131,7 +131,6 @@ fn teto_confianca(tipo: &str) -> &'static str {
         "faixas-lacuna-fronteira" | "faixas-sobreposicao-fronteira" | "conflito-constitucional" => {
             "media"
         }
-        "remissao-nao-vigente" => "baixa",
         _ => "alta",
     }
 }
@@ -306,6 +305,15 @@ fn verificados_unicos(vals: &[Value]) -> Result<(Vec<Verificado>, usize), String
         let confianca_minima = match v.get("confianca_minima") {
             None => teto_confianca(&chave.0),
             Some(valor) if veredito == "confirmado" && valor.as_str() == Some("media") => "media",
+            // Remissão a alvo revogado sem nota explícita com data exata
+            // anterior à redação remetente sai em baixa por construção.
+            Some(valor)
+                if veredito == "confirmado"
+                    && chave.0 == "remissao-nao-vigente"
+                    && valor.as_str() == Some("baixa") =>
+            {
+                "baixa"
+            }
             Some(_) => {
                 return Err(format!(
                     "{}:{id}: confiança mínima inválida no dourado",
@@ -1404,6 +1412,12 @@ mod tests {
                 "baixa",
             ),
             scan_json(
+                "remissao-nao-vigente",
+                "federal/x.md",
+                "art. 66 da Lei nº 8.666",
+                "baixa",
+            ),
+            scan_json(
                 "conflito-constitucional",
                 "federal/x.md",
                 "compulsoriamente, aos setenta anos de idade",
@@ -1431,22 +1445,33 @@ mod tests {
                 "Lei nº 1.234, de 5 de março de 1990",
                 "confirmado",
             ),
+            {
+                let mut g = gold_json(
+                    13,
+                    "remissao-nao-vigente",
+                    "federal/x.md",
+                    "art. 65 da Lei nº 8.666",
+                    "confirmado",
+                );
+                g["confianca_minima"] = json!("baixa");
+                g
+            },
             gold_json(
-                13,
+                14,
                 "remissao-nao-vigente",
                 "federal/x.md",
-                "art. 65 da Lei nº 8.666",
+                "art. 66 da Lei nº 8.666",
                 "confirmado",
             ),
             gold_json(
-                14,
+                15,
                 "conflito-constitucional",
                 "federal/x.md",
                 "compulsoriamente, aos setenta anos de idade",
                 "confirmado",
             ),
             gold_json(
-                15,
+                16,
                 "conflito-constitucional",
                 "federal/x.md",
                 "vedada a reeleição",
@@ -1469,15 +1494,20 @@ mod tests {
         assert_eq!(
             caso_remissao.estado,
             Estado::Alta,
-            "remissao-nao-vigente em baixa está no teto"
+            "remissao-nao-vigente com confianca_minima baixa é coberta em baixa"
         );
-        let caso_conflito = rel.casos.iter().find(|c| c.verificado.id == "14").unwrap();
+        let sem_minima = rel.casos.iter().find(|c| c.verificado.id == "14").unwrap();
+        assert!(
+            matches!(&sem_minima.estado, Estado::Rebaixado(_)),
+            "remissao-nao-vigente sem confianca_minima tem teto alta"
+        );
+        let caso_conflito = rel.casos.iter().find(|c| c.verificado.id == "15").unwrap();
         assert_eq!(
             caso_conflito.estado,
             Estado::Alta,
             "conflito-constitucional em media está no teto"
         );
-        let caso_conflito_baixa = rel.casos.iter().find(|c| c.verificado.id == "15").unwrap();
+        let caso_conflito_baixa = rel.casos.iter().find(|c| c.verificado.id == "16").unwrap();
         assert!(
             matches!(&caso_conflito_baixa.estado, Estado::Rebaixado(_)),
             "conflito-constitucional em baixa fica abaixo do teto"

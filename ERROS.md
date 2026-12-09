@@ -9,8 +9,8 @@ a mesma lista está em [`results/erros-confirmados.csv`](results/erros-confirmad
 
 ## O que cada contagem significa
 
-- **739 registros** no dourado: 618 confirmados, 77 falsos positivos, 42 erros de captura (o erro está na cópia local, não na fonte) e 2 inconclusivos.
-- **618 registros confirmados** correspondem a **609 casos únicos** pela chave (tipo, arquivo, trecho). O `avaliar` conta casos únicos: é ele que reporta "confirmados presentes no checkout: 609" quando todas as normas estão no checkout.
+- **742 registros** no dourado: 621 confirmados, 77 falsos positivos, 42 erros de captura (o erro está na cópia local, não na fonte) e 2 inconclusivos.
+- **621 registros confirmados** correspondem a **612 casos únicos** pela chave (tipo, arquivo, trecho). O `avaliar` conta casos únicos: é ele que reporta "confirmados presentes no checkout: 612" quando todas as normas estão no checkout.
 - A tabela de precisão mede só o dourado, uma amostra revisada; não é a precisão sobre todos os
   achados da varredura.
 
@@ -36,21 +36,22 @@ a mesma lista está em [`results/erros-confirmados.csv`](results/erros-confirmad
 | `faixas-sobreposicao-fronteira` | SMT | 0 | 2 | 0 | 0 | 2 | 0% |
 | `interna-deslocada` | regex | 14 | 9 | 0 | 0 | 23 | 61% |
 | `interna-inexistente` | regex | 68 | 30 | 0 | 0 | 98 | 69% |
-| **total** | | **618** | **77** | **42** | **2** | **739** | |
+| `remissao-nao-vigente` | regex | 3 | 0 | 0 | 0 | 3 | 100% |
+| **total** | | **621** | **77** | **42** | **2** | **742** | |
 
 A última coluna exclui erro de captura e inconclusivo: o erro de captura não diz se a regra
 acertou sobre a lei, só que a cópia local estava errada. Tipos sem registro decidido ficam vazios.
 
 ## Proveniência
 
-Cobertura dos campos nos 618 registros confirmados:
+Cobertura dos campos nos 621 registros confirmados:
 
 | Campo | Preenchido |
 |---|---:|
-| `fonte_url` | 617 |
-| `evidencia` | 618 |
+| `fonte_url` | 621 |
+| `evidencia` | 621 |
 | `introduzido_por` | 231 |
-| `corrigido_depois` | 318 |
+| `corrigido_depois` | 321 |
 | `origem` | 211 |
 
 `introduzido_por` e `corrigido_depois` só são preenchidos a partir da fonte: de uma nota
@@ -673,7 +674,10 @@ fonte não permite saber.
 | interna-inexistente:116 | `interna-inexistente` | municipal | [br-municipal-5218805-norma-115531](municipais/5218805/br-municipal-5218805-norma-115531.md) | § 2º do art. 3º desta Lei | [fonte](https://legisla.casacivil.go.gov.br/pesquisa_legislacao/115531) | Lei nº 7.855/2026 | não |  | regex |  |
 | interna-inexistente:117 | `interna-inexistente` | municipal | [br-municipal-5218805-norma-115923](municipais/5218805/br-municipal-5218805-norma-115923.md) | art. 30 desta Lei | [fonte](https://legisla.casacivil.go.gov.br/pesquisa_legislacao/115923) | Lei Complementar nº 6.274/2013 | não |  | regex |  |
 | interna-inexistente:118 | `interna-inexistente` | municipal | [br-municipal-5218805-norma-115923](municipais/5218805/br-municipal-5218805-norma-115923.md) | inciso IX do Art. 3 desta Lei | [fonte](https://legisla.casacivil.go.gov.br/pesquisa_legislacao/115923) | Lei Complementar nº 6.148/2012 | não |  | regex |  |
-| interna-deslocada:721 | `interna-deslocada` | estadual | [br-go-norma-104724](estaduais/GO/br-go-norma-104724.md) | alínea “e” do inciso III do art. 2º desta Lei |  | LEI Nº 21.219, DE 29 DE DEZEMBRO DE 2021 |  |  | regex |  |
+| interna-deslocada:721 | `interna-deslocada` | estadual | [br-go-norma-104724](estaduais/GO/br-go-norma-104724.md) | alínea “e” do inciso III do art. 2º desta Lei | [fonte](https://legisla.casacivil.go.gov.br/pesquisa_legislacao/104724) | LEI Nº 21.219, DE 29 DE DEZEMBRO DE 2021 |  |  | regex |  |
+| remissao-nao-vigente:1 | `remissao-nao-vigente` | federal | [br-federal-lei-2019-11-11-13898](federal/br-federal-lei-2019-11-11-13898.md) | incisos I e II do § 14 do art. 166 da Constituição | [fonte](https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2019/lei/l13898.htm) |  | não |  | regex |  |
+| remissao-nao-vigente:2 | `remissao-nao-vigente` | federal | [br-federal-lei-2019-11-11-13898](federal/br-federal-lei-2019-11-11-13898.md) | inciso I do § 14 do art. 166 da Constituição | [fonte](https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2019/lei/l13898.htm) |  | não |  | regex |  |
+| remissao-nao-vigente:3 | `remissao-nao-vigente` | federal | [br-federal-lei-2019-11-11-13898](federal/br-federal-lei-2019-11-11-13898.md) | inciso II do § 14 do art. 166 da Constituição | [fonte](https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2019/lei/l13898.htm) |  | não |  | regex |  |
 | conflito-constitucional:0 | `conflito-constitucional` | estadual | [br-am-constituicao-1989](estaduais/AM/br-am-constituicao-1989.md) | compulsoriamente, aos setenta anos de idade | [fonte](https://sapl.al.am.leg.br/media/sapl/public/normajuridica/2018/10048/constituicao_atualizada_-_compilada_ate_a_ec_137.pdf) |  | não |  | regex |  |
 | conflito-constitucional:1 | `conflito-constitucional` | municipal | [br-municipal-2304400-lei-organica](municipais/2304400/br-municipal-2304400-lei-organica.md) | compulsoriamente, aos 70 (setenta) anos de idade | [fonte](https://legislacao.pgm.fortaleza.ce.gov.br/index.php/Lei_Org%C3%A2nica_do_Munic%C3%ADpio) |  | não |  | regex |  |
 | conflito-constitucional:4 | `conflito-constitucional` | estadual | [br-rj-constituicao-1989](estaduais/RJ/br-rj-constituicao-1989.md) | São estáveis, após dois anos de efetivo exercício | [fonte](https://www2.alerj.rj.gov.br/biblioteca/assets/documentos/pdf/constituicoes/rio_de_janeiro/constituicao_1989/Constituicao_1989.pdf) |  | não |  | regex |  |

@@ -474,10 +474,10 @@
     }
   },
   "dourado": {
-    "registros": 739,
-    "registros_unicos": 727,
+    "registros": 742,
+    "registros_unicos": 730,
     "por_veredito": {
-      "confirmado": 618,
+      "confirmado": 621,
       "falso-positivo": 77,
       "erro-de-captura": 42,
       "inconclusivo": 2
@@ -590,12 +590,21 @@
         "total": 98,
         "confirmados_unicos": 68,
         "metodo": "regex"
+      },
+      "remissao-nao-vigente": {
+        "confirmado": 3,
+        "falso-positivo": 0,
+        "erro-de-captura": 0,
+        "inconclusivo": 0,
+        "total": 3,
+        "confirmados_unicos": 3,
+        "metodo": "regex"
       }
     }
   },
   "erros_confirmados": {
-    "registros": 618,
-    "unicos": 609,
+    "registros": 621,
+    "unicos": 612,
     "por_tipo": {
       "citacao-data": 170,
       "condicao-impossivel": 1,
@@ -604,31 +613,32 @@
       "extenso-divergente": 202,
       "faixas-lacuna-fronteira": 15,
       "interna-deslocada": 14,
-      "interna-inexistente": 68
+      "interna-inexistente": 68,
+      "remissao-nao-vigente": 3
     },
     "por_esfera": {
       "estadual": 292,
-      "federal": 283,
+      "federal": 286,
       "municipal": 43
     },
     "por_metodo": {
       "SMT": 16,
-      "regex": 463,
+      "regex": 466,
       "regex+Kani": 139
     },
     "por_origem": {
       "lei": 211,
-      "sem origem": 407
+      "sem origem": 410
     },
     "cobertura_campos": {
-      "fonte_url": 617,
-      "evidencia": 618,
+      "fonte_url": 621,
+      "evidencia": 621,
       "introduzido_por": 231,
-      "corrigido_depois": 318,
+      "corrigido_depois": 321,
       "origem": 211
     },
     "status_norma": {
-      "sem status": 618
+      "sem status": 621
     }
   }
 }
