@@ -564,6 +564,10 @@ fn rebaixar_riscada(conf: &'static str, riscada: bool) -> &'static str {
     }
 }
 
+fn captura_de_mp_reeditada(n: &Info) -> bool {
+    n.esfera == "federal" && n.tipo == "medida-provisoria" && n.data.as_str() >= "1998-12-01" && n.data.as_str() <= "2000-12-31"
+}
+
 fn reedicao_mp<'a>(candidatos: &'a [&Info], e: &Externa) -> Option<&'a [&'a Info]> {
     let data_exata = e.data.as_deref().filter(|d| candidatos.iter().any(|n| n.data == *d));
     let mut compativeis = candidatos.iter().enumerate().filter(|(_, n)| {
@@ -1274,11 +1278,19 @@ fn main() {
             }
             #[cfg(feature = "solver")]
             for c in &n.condicoes {
-                let conf = match c.tipo {
-                    "condicao-impossivel" | "faixas-lacuna" | "faixas-sobreposicao" => "alta",
-                    _ => "media",
+                let captura = matches!(c.tipo, "faixas-lacuna" | "faixas-sobreposicao") && captura_de_mp_reeditada(n);
+                let conf = if captura {
+                    "media"
+                } else {
+                    match c.tipo {
+                        "condicao-impossivel" | "faixas-lacuna" | "faixas-sobreposicao" => "alta",
+                        _ => "media",
+                    }
                 };
                 let mut v = base(c.tipo, conf);
+                if captura {
+                    v["origem_provavel"] = json!("captura");
+                }
                 v["linha"] = json!(linha_fonte(c.linha));
                 v["caminho"] = json!(c.caminho);
                 v["trecho"] = json!(c.trecho);
@@ -1290,8 +1302,12 @@ fn main() {
                 out.push(v);
             }
             for d in &n.extensos {
-                let conf = if d.redacao_historica || matches!(d.motivo, Some("unidade-reais-omitida" | "mil-repetido")) { "media" } else { "alta" };
+                let captura = captura_de_mp_reeditada(n);
+                let conf = if captura || d.redacao_historica || matches!(d.motivo, Some("unidade-reais-omitida" | "mil-repetido")) { "media" } else { "alta" };
                 let mut v = base("extenso-divergente", conf);
+                if captura {
+                    v["origem_provavel"] = json!("captura");
+                }
                 v["linha"] = json!(linha_fonte(d.linha));
                 v["trecho"] = json!(d.trecho);
                 v["grandeza"] = json!(d.tipo);

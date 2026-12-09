@@ -3,7 +3,7 @@
     "extenso-divergente:121"
   ],
   "criterio": "catraca: falha se um confirmado fora de `confirmados_fora_de_alta` sai de alta (ou do teto do tipo), se falsos positivos em alta crescem no total ou por tipo, ou se erros de captura em alta crescem; reduções são sempre aceitas",
-  "erro_de_captura_em_alta": 33,
+  "erro_de_captura_em_alta": 13,
   "falso_positivo_em_alta": 0,
   "por_tipo": {},
   "versao": 2

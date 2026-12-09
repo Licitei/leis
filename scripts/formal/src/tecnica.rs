@@ -446,6 +446,7 @@ fn numeracao(n: &Norma, out: &mut Vec<Achado>) {
         return;
     };
     if ha_retificacao(n, antes.linha, depois.linha)
+        || reinicio_de_paragrafo_no_miolo(n, antes.linha, depois.linha)
         || (antes.linha + 1..depois.linha).any(|i| rotulo_quebrado(linha(n, i), falta))
     {
         return;
@@ -465,6 +466,28 @@ fn numeracao(n: &Norma, out: &mut Vec<Achado>) {
 
 static RE_ART_EMBUTIDO: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"(?i)[.!;]\s*art(?:igo|\.)\s*\d").unwrap());
+static RE_PAR_NUMERADO: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"^\s*§\s*(\d+)\s*(?:\.?[º°]|ª)?\b").unwrap());
+
+fn reinicio_de_paragrafo_no_miolo(n: &Norma, a: usize, b: usize) -> bool {
+    let mut maiores = 0u32;
+    for i in a + 1..b {
+        if n.linhas_citadas.contains(&i) {
+            continue;
+        }
+        let Some(cap) = RE_PAR_NUMERADO.captures(linha(n, i)) else {
+            continue;
+        };
+        let Ok(num) = cap[1].parse::<u32>() else {
+            continue;
+        };
+        if num == 1 && maiores > 1 {
+            return true;
+        }
+        maiores = maiores.max(num);
+    }
+    false
+}
 
 fn divisor_entre(n: &Norma, a: usize, b: usize) -> bool {
     let (lo, hi) = if a < b { (a, b) } else { (b, a) };
@@ -1084,6 +1107,12 @@ Art. 5º Texto vigente da quinta disposição, para fechar a série.
             let t = format!("Art. 1º Texto.\nArt. 2º Texto.\n{linha}\nArt. 4º Texto.\nArt. 5º Texto.");
             assert!(!tem(&achar(&t, "original", "2002-01-10"), "numeracao-lacuna"));
         }
+    }
+
+    #[test]
+    fn reinicio_de_paragrafo_indica_rotulo_de_artigo_perdido() {
+        let t = include_str!("../../../federal/br-federal-medida-provisoria-1999-07-28-1910-8.md");
+        assert!(!tem(&achar(t, "original", "1999-07-28"), "numeracao-lacuna"));
     }
 
     #[test]

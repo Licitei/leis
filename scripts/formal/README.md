@@ -277,6 +277,20 @@ também integram a base confiável. Nenhum certificado usa
   inteiro da lacuna ou interseção, com limites estritos ajustados
   em um ponto para dentro do intervalo. Z3 confirma esse ponto antes da
   emissão. Menos de R$ 1,00 ou até um dia recebe confiança média.
+- **Designação duplicada.** Artigos vigentes repetidos com conteúdo
+  distinto saem em alta; repetições com o mesmo prefixo textual permanecem
+  em baixa porque indicam duplicação da conversão. A promoção decorreu de
+  amostra manual de 20 casos com 20 confirmados. `numeracao-lacuna`
+  permanece em média: a reamostra de 20 encontrou rótulos de artigo
+  embutidos ou perdidos na transcrição, abaixo do limiar de publicação.
+- **Origem provável de captura.** Divergências por extenso e faixas em
+  medidas provisórias federais de 1999–2000, incluindo reedições, saem em
+  confiança média com `origem_provavel: "captura"`. Esse bloco do acervo
+  concentra transcrições republicadas com perda sistemática de dígitos e
+  quebras; a marcação evita apresentar esses artefatos como erro da lei.
+  Datas impossíveis e divergências de citação permanecem como erro
+  potencial da norma porque o mesmo bloco também contém casos confirmados
+  na fonte oficial.
 - **Extenso.** Grupos de até 999 e escalas usam ordem decrescente.
   Zero vale isoladamente e 10 a 19 encerram o grupo. A leitura aceita
   escalas compostas históricas e reconhece o ponto decimal em
@@ -299,6 +313,9 @@ Os achados mecânicos da LC 95/1998 citam o dispositivo em `fundamento`.
 - `designacao-duplicada` aponta dois artigos vigentes com a mesma
   designação e sem nota de redação (art. 10, I). O parser não trata
   reinícios de parágrafos, incisos ou alíneas sob rubricas como duplicatas.
+  Fica em `media`: numa amostra independente de 30 (semente 2026), 21 se
+  sustentaram; os demais eram reinício em disposições transitórias, decreto
+  citado lido como artigo próprio, colagem ou número trocado com o vizinho.
 - `numeracao-lacuna` aponta um artigo faltante na edição original.
   Veto e revogação mantêm a designação ocupada. Acréscimos usam
   sufixos (art. 12, III, b e c). Retificações, rótulos danificados,

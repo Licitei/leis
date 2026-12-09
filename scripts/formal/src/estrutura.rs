@@ -269,9 +269,11 @@ fn item_de_alteracao(s: &str) -> bool {
 }
 
 fn primeira_palavra(s: &str) -> Option<String> {
-    let palavra: String = s.trim_start_matches(|c: char| !c.is_alphanumeric())
-        .chars().take_while(|c| c.is_alphanumeric()).flat_map(char::to_lowercase).collect();
-    (!palavra.is_empty()).then_some(palavra)
+    let palavras: Vec<String> = s.split_whitespace().take(2).filter_map(|p| {
+        let p: String = p.trim_matches(|c: char| !c.is_alphanumeric() && c != '-').chars().flat_map(char::to_lowercase).collect();
+        (!p.is_empty()).then_some(p)
+    }).collect();
+    (!palavras.is_empty()).then_some(palavras.join(" "))
 }
 
 fn palavra_final(prefixo: &str) -> String {
@@ -630,11 +632,12 @@ fn parse_com(texto: &str, exigir_artigo_em_alteracao: bool) -> Norma {
         }
         let introduz_em_nivel_superior =
             !(RE_INC.is_match(&texto) || RE_ALI.is_match(&texto)) || item_de_alteracao(&texto);
+        let fim = sem_anotacoes_finais(&texto);
         if cur.art.is_some()
             && texto.contains(':')
             && (!exigir_artigo_em_alteracao || artigo(&texto).is_some())
             && introduz_em_nivel_superior
-            && RE_ALTERACAO.is_match(sem_anotacoes_finais(&texto))
+            && (RE_ALTERACAO.is_match(fim) || RE_ALTERACAO_MULTIPLA.is_match(fim))
         {
             em_alteracao = true;
         }
@@ -996,5 +999,15 @@ mod tests {
     fn redacao_intercalada_preserva_alinea_do_acervo_paulista() {
         let n = acervo("municipais/3550308/br-municipal-3550308-lei-1977-11-21-8645.md");
         assert!(n.caminhos[0].contains("art:17/par:2/inc:2/ali:c"), "{:?}", n.caminhos[0].iter().filter(|c| c.starts_with("art:17")).collect::<Vec<_>>());
+    }
+
+    #[test]
+    fn redacoes_plurais_ficam_na_sombra_e_lista_de_paragrafo_nao_volta_ao_caput() {
+        let n = acervo("estaduais/BA/br-ba-norma-110334.md");
+        assert!(n.sombra.contains("art:3/par:2"), "{:?}", n.sombra);
+        assert!(!n.caminhos[0].contains("art:3/par:2"));
+        let n = acervo("municipais/3550308/br-municipal-3550308-lei-2016-03-22-16402.md");
+        assert!(n.caminhos[0].contains("art:149/par:3/inc:3"));
+        assert!(!n.caminhos[0].contains("art:149/inc:3"));
     }
 }
