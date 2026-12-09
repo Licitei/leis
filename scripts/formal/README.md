@@ -285,7 +285,10 @@ módulo e teorema foi classificado em três categorias:
 | `Formal/PatchPL.lean` (`ExemplosInternos`) | 3 | 30 | 0 | 3 | 0 | 3 fixtures sintéticos do motor de patch sobre IDs inteiros. |
 | `Formal.Projetos.PL_*` (gerado por `src/lint_pl.rs`, 6 PLs) | 18 | 36 | 0 | 18 | 0 | **100% descoberto pelo Rust** (`lint_pl.rs`); `tecnicaLc95SemErroPL` é busca de 6 subcadeias em linhas pré-filtradas pelo Rust. |
 | `Formal/Constituicao.lean` (piloto anterior) | 27 | 68 | 13 | 0 | 14 | Semântica aritmética/calendário real em 13 teoremas, mas 14 são tautologias/decorativos e **nenhum** descobre ou refuta contradição normativa no acervo. |
-| `Formal/Licitacoes.lean` (novo neste PR) | 18 | 209 | 18 | 0 | 0 | **Achados derivados e refutados pelo kernel Lean** (`decide +kernel` / `omega`) sobre a Lei nº 14.133/2021, sem Rust nem LLM; apenas `[propext, Quot.sound]`. |
+| `Formal/Nucleo.lean` (novo neste PR) | 17 | 115 | 17 | 0 | 0 | Núcleo jurídico reutilizável (calendário unificado, motor de regras Nível 2 com conflito explícito, camada operacional Nível 3 com políticas nomeadas e relógio bitemporal de 3 ponteiros); `[propext, Classical.choice, Quot.sound]`. |
+| `Formal/Parametros14133.lean` (novo neste PR) | 6 | 81 | 6 | 0 | 0 | Cadeia bitemporal oficial do art. 182 (Lei 14.133 + Decretos 10.922 a 12.807) e eficácia diferida da LC 238/2026 (2026/2027/2028); apenas `[propext, Quot.sound]`. |
+| `Formal/Licitacoes.lean` (novo neste PR) | 22 | 231 | 22 | 0 | 0 | **Achados derivados e refutados pelo kernel Lean** (`decide +kernel` / `omega`) sobre a Lei nº 14.133/2021, agora conectados ao motor Nível 2/Nível 3 de `Formal/Nucleo.lean` com provas de sensibilidade entre políticas e avaliador de calendário arts. 55/164/183; `[propext, Classical.choice, Quot.sound]`. |
+| `Formal/DispensaMEEPP.lean` (novo neste PR) | 8 | 84 | 8 | 0 | 0 | Segundo cliente independente do núcleo cruzando Lei 14.133 (arts. 4º, 75, 189, 193) × LC 123/2006 (arts. 3º, 44, 48, 49) × LC 238/2026 (arts. 8º, 10) × Decreto 12.807/2025; apenas `[propext, Quot.sound]`. |
 
 #### Classificação teorema a teorema (piloto anterior)
 
@@ -367,18 +370,100 @@ módulo e teorema foi classificado em três categorias:
    `N teorema(s) declarado(s) (M thmInfo auditados)` mantendo a auditoria de
    axiomas sobre todos os `M` constantes.
 
-### Domínio semântico da Lei nº 14.133/2021 (`Formal/Licitacoes.lean`)
+### Arquitetura semântica em camadas (`Nucleo`, `Parametros14133`, `Licitacoes`, `DispensaMEEPP`)
 
-`Formal/Licitacoes.lean` formaliza um recorte pequeno e real de
-`federal/edicoes/br-federal-lei-2021-04-01-14133-consolidada.md` sem strings,
-sem booleanos de rótulo e sem importar resultados do Rust ou de LLM. Todos os
-18 teoremas declarados são categoria **(a)** e compilam usando apenas
-`[propext, Quot.sound]` (sem `Classical.choice` e sem `native_decide`).
+Para superar o limite de formalizações jurídicas pontuais sem cair na armadilha
+de embutir escolhas interpretativas silenciosas no modelo literal, o pacote Lean
+passou a se organizar em três níveis explícitos (alinhados à taxonomia de
+formalização de domínios informais):
 
-#### O que o modelo codifica e o que o kernel deriva ou refuta
+- **Nível 1 (estrutural):** `Formal/Basico.lean`, `Formal.Normas.*`,
+  `Formal/PatchPL.lean` e `Formal.Projetos.PL_*` — integridade de árvores,
+  remissões e aplicação de patches de PL.
+- **Nível 2 (proposições literais com conflito explícito):**
+  `Formal/Nucleo.lean` separa a codificação literal de cada norma
+  (`Regra α β`, com `id`, `fonte : Fonte` contendo caminho e linhas no acervo, e
+  `forca : ForcaNormativa`) da sua avaliação (`aplicar`). Inspirado em
+  *Input/Output logic* e no cálculo de defaults do Catala, o tipo `Juizo β`
+  distingue quatro estados de primeira classe: `.vazio` (lacuna), `.unico`,
+  `.confluencia` (várias regras concordando no mesmo valor) e `.conflito`
+  (antinomia normativa explícita). Conflitos **nunca** derivam `False` nem são
+  suprimidos pela ordem da lista:
+  `aplicar_conflito_se_valores_distintos` prova universalmente que quaisquer
+  duas regras aplicáveis com conclusões distintas produzem `.conflito` contendo
+  ambas as fontes, independentemente de ordem ou força.
+- **Nível 3 (semântica operacional com políticas explícitas e provas de
+  sensibilidade):** toda escolha discricionária ou doutrinária só entra por uma
+  `Politica β` nomeada e vinculada a uma `Fonte` explícita, aplicada via
+  `operacional : Politica β → Juizo β → Resultado β`.
+  `operacional_invariancia_entre_politicas_sem_indeterminacao` prova que nenhuma
+  política consegue alterar casos `.unico` ou `.confluencia`, enquanto
+  `operacional_politica_neutra_expoe_indeterminacao` garante que
+  `politicaNeutra` recusa escolhas silenciosas sobre lacunas e conflitos. Isso
+  permite provar teoremas de **equivalência e sensibilidade entre políticas**
+  (estilo AWS Cedar): caracterizar exatamente em quais entradas duas teses
+  jurídicas divergem e em quais concordam.
+- **Relógio bitemporal de 3 ponteiros e calendário unificado:**
+  `VersaoParametro α` registra separadamente `publicacao` (tempo de
+  conhecimento), `vigenciaInicio` (início de vigência), `efeitosInicio` (início
+  de produção de efeitos) e `vigenciaFim` (termo exclusivo), consultados por
+  `consultarParametro` no par `(diaFato, diaConsulta)`, com provas universais de
+  invisibilidade antes da publicação e inaplicabilidade fora da janela de
+  efeitos. O calendário unificado (`diasNucleo`, `avancarDiasUteis`,
+  `recuarDiasUteis`, `somarMesesArt183Par3`, `somarMesesLei810`) prova
+  monotonicidade universal e a divergência literal
+  (`divergencia_contagem_meses_lei810_vs_art183par3`) entre o art. 183, § 3º, da
+  Lei nº 14.133/2021 (último dia do mês: `28/02/2025` e `29/02/2024`) e o
+  art. 3º da Lei nº 810/1949 (primeiro dia subsequente: `01/03`).
+
+Ao todo, os quatro módulos semânticos adicionados neste PR reúnem **53 teoremas
+declarados (511 `thmInfo` auditados)**, todos categoria **(a)**, sem
+`native_decide`, sem `sorry` e sem importar resultados do Rust ou de LLM.
+
+#### Cadeia bitemporal do art. 182 e eficácia da LC nº 238/2026 (`Formal/Parametros14133.lean`)
+
+`Formal/Parametros14133.lean` (6 teoremas declarados, apenas `[propext, Quot.sound]`)
+modela em centavos inteiros exatos a série completa de atualizações anuais da
+Lei nº 14.133/2021 (texto original + Decretos nº 10.922/2021, 11.317/2022,
+11.871/2023, 12.343/2024 e 12.807/2025) e os tetos da LC nº 123/2006 com o
+escalonamento temporal da LC nº 238/2026:
+
+- `cadeia_art182_sem_lacuna_nem_conflito_2021_2026`: prova universal para todo
+  `diaFato` entre `2021-04-01` e `2026-12-31` (com consulta a partir de
+  `2025-12-29`) de que a série de decretos particiona o período sem lacuna nem
+  sobreposição (`Juizo.unico`).
+- `virada_2025_2026_e_bitemporalidade_decreto_12807`: demonstra o relógio
+  bitemporal de 3 ponteiros na virada 2025→2026 — para fato em `2026-01-01`, a
+  consulta em `2026-06-01` retorna o Decreto nº 12.807/2025, mas a consulta em
+  `2025-12-28` (véspera da publicação) retorna `.vazio`.
+- `arredondamento_ipcae_quebra_proporcao_2_para_1`: prova que o arredondamento
+  acumulado do IPCA-E em centavos quebrou a proporção exata 2:1 entre art. 75, I
+  e art. 75, II a partir de 2023 — no Decreto nº 12.807/2025, `2 × art. 75, II`
+  (`R$ 130.984,22`) excede `art. 75, I` (`R$ 130.984,20`) em 2 centavos (e em 3
+  centavos no Decreto nº 12.343/2024).
+- `metade_art75II_decreto_12807_impar_em_centavos`: prova que `art. 75, II` no
+  Decreto nº 12.807/2025 (`6.549.211` centavos = `R$ 65.492,11`) é **ímpar**, de
+  modo que a "metade do definido no inciso II do caput do art. 75" instituída
+  pela LC nº 238/2026 produz meio centavo (`R$ 32.746,055`), separando
+  truncamento (`R$ 32.746,05`) e arredondamento para cima (`R$ 32.746,06`).
+- `lc238_2026_vigente_sem_efeitos_em_2026` e
+  `descompasso_temporal_lc238_2027_vs_2028`: embora a LC nº 238/2026 entre em
+  vigor em `21/10/2026`, seu art. 10 diferencia vigência e efeitos — em 2026
+  permanecem o teto fixo de `R$ 80.000,00` (art. 48, I) e o teto de receita do
+  MEI de `R$ 81.000,00`; em `2027` (art. 10, II), a licitação exclusiva do
+  art. 48, I sobe ao teto do art. 75, I (`R$ 130.984,20` já pela tabela de 2026)
+  enquanto a receita anual máxima do MEI continua em `R$ 81.000,00`, só subindo
+  para `R$ 140.000,00` em `01/01/2028` (art. 10, I).
+
+#### Domínio semântico da Lei nº 14.133/2021 (`Formal/Licitacoes.lean`)
+
+`Formal/Licitacoes.lean` (22 teoremas declarados, todos categoria **(a)**,
+`[propext, Classical.choice, Quot.sound]`) formaliza os prazos de licitação,
+o regime sancionatório e a ponte Nível 2 → Nível 3 + calendário operacional de
+`federal/edicoes/br-federal-lei-2021-04-01-14133-consolidada.md`:
 
 1. **Prazos mínimos de propostas/lances e janela de impugnação (arts. 6º, 28,
-   29, 30, 31, 33, 35, 36 § 1º, 39, 46, 55 e 164)**:
+   29, 30, 31, 33, 35, 36 § 1º, 39, 46, 55, 164 e 183):**
    - Tipos algébricos para modalidade (`ModalidadeArt28`), objeto
      (`ObjetoLicitacao`), critério de julgamento (`CriterioJulgamentoArt33`),
      regime de execução (`RegimeExecucaoArt46`) e cláusulas do art. 55
@@ -389,7 +474,7 @@ sem booleanos de rótulo e sem importar resultados do Rust ou de LLM. Todos os
      da enumeração dentro do kernel).
    - `regraArt55` codifica cada uma das 8 cláusulas do art. 55 literalmente e de
      forma independente, sem injetar regra de precedência não escrita no texto.
-   - **Consistência universal**: `art55_cobertura_total_sem_lacuna` prova que
+   - **Consistência universal:** `art55_cobertura_total_sem_lacuna` prova que
      toda licitação admissível recebe ao menos um prazo;
      `art55_univoco_para_pregao_leilao_concurso` prova que pregão, leilão e
      concurso têm prazo único e livre de conflito;
@@ -398,7 +483,7 @@ sem booleanos de rótulo e sem importar resultados do Rust ou de LLM. Todos os
      estritamente acima do corte de 3 dias úteis da impugnação (art. 164), com
      margem mínima exata de 1 dia útil (`8 / 2 = 4`, pregão de bem comum por
      menor preço).
-   - **Antinomias normativas derivadas pelo kernel (não detectadas pelo Rust)**:
+   - **Antinomias normativas derivadas pelo kernel (não detectadas pelo Rust):**
      `art55_refuta_unicidade_em_concorrencia` refuta a unicidade de prazo no
      art. 55; quatro teoremas exibem testemunhas admissíveis concretas dos 4
      pares de cláusulas conflitantes:
@@ -420,18 +505,40 @@ sem booleanos de rótulo e sem importar resultados do Rust ou de LLM. Todos os
        caracterização exata de todas as 7 configurações admissíveis em conflito
        no espaço inteiro (os 4 pares acima, contando também `maiorDesconto` e
        `melhorTecnicaOuArtistico`).
-   - **Refutação de falso conflito**: `art55_confluencia_incIId_incIV_sem_conflito`
+   - **Refutação de falso conflito:** `art55_confluencia_incIId_incIV_sem_conflito`
      mostra que em serviço especial com técnica e preço duas cláusulas disparam
      (`II, d` e `IV`), mas ambas prescrevem 35 dias úteis — sem antinomia (há 6
      confluências desse tipo nas 41 combinações admissíveis).
+   - **Integração Nível 2 / Nível 3, sensibilidade entre políticas e calendário
+     executável (arts. 55, 164 e 183):**
+     - `art55_nucleo_conflito_equiv_prazosDistintos` prova a equivalência
+       exata, para toda licitação admissível, entre o `Juizo.conflito` de
+       `regrasArt55` no motor `Formal.Nucleo` e `(prazosDistintosArt55 l).length > 1`.
+     - `politicaMaiorPrazoArt55` (adota o maior prazo em prol da
+       competitividade) e `politicaLexSpecialisCriterioArt55` (prioriza o
+       inciso IV pelo critério de julgamento) tornam explícitas duas teses
+       doutrinárias externas à letra da lei; `art55_politicas_concordam_sem_conflito`
+       prova invariância fora dos conflitos e
+       `art55_sensibilidade_politicas_divergencia_exata` prova que as duas
+       políticas divergem **exatamente** em 2 das 41 combinações admissíveis
+       (`obraOuServicoEspecialEngenharia` + `contratacaoIntegrada` com
+       `tecnicaEPreco` ou `melhorTecnicaOuArtistico`, onde uma dá **60** e a
+       outra **35** dias úteis).
+     - `decidirCalendarioAberturaArt55Art183` e
+       `art55_testemunha_divergencia_politicas_e_calendario_art183` computam
+       dentro do kernel a data mínima de abertura (art. 183, caput e III) e a
+       data-limite de impugnação (art. 164, 3 dias úteis antes), confirmando que
+       `politicaNeutra` decide o calendário quando o prazo é unívoco (pregão de
+       bem comum publicado em `06/04/2026` → abertura em `16/04/2026`, limite de
+       impugnação em `13/04/2026`) e recusa decisão silenciosa nos conflitos.
 
 2. **Infrações, sanções, competência, defesa prévia, recursos e reabilitação
-   (arts. 155, 156 §§ 2º–7º, 157, 158, 163 III, 166 e 167)**:
+   (arts. 155, 156 §§ 2º–7º, 157, 158, 163 III, 166 e 167):**
    - `AtoSancionatorio` e `atoSancionatorioValido` reúnem cabimento (art. 156,
      §§ 2º–5º), multa em centavos inteiros (0,5% a 30%, § 3º), prazo e comissão
      de no mínimo 2 servidores estáveis (art. 158), e competência exclusiva com
      análise jurídica prévia (§ 6º).
-   - **Consistência e refutação de falso alarme**:
+   - **Consistência e refutação de falso alarme:**
      `art156_toda_infracao_tem_sancao_e_restritivas_exclusivas` prova cobertura
      total das 12 infrações e exclusão mútua entre impedimento e inidoneidade;
      `art156_refutacao_conflito_fronteira_36_meses` refuta um falso alarme de
@@ -443,7 +550,7 @@ sem booleanos de rótulo e sem importar resultados do Rust ou de LLM. Todos os
      inidoneidade, análise jurídica prévia, comissão `≥ 2`, prazo entre 36 e 72
      meses e vedação a agente comum.
    - **Lacunas e impossibilidades derivadas pelo kernel (não detectadas pelo
-     Rust)**:
+     Rust):**
      - `art156par2_lacuna_escalonamento_inexecucao_parcial`: embora o art. 156,
        § 2º, ressalve `"quando não se justificar a imposição de penalidade mais
        grave"`, nem o § 4º (impedimento: II–VII) nem o § 5º (inidoneidade:
@@ -469,37 +576,114 @@ sem booleanos de rótulo e sem importar resultados do Rust ou de LLM. Todos os
        centavos (artefato aritmético de discretização em centavos, não defeito
        jurídico prático).
 
-#### Ponte texto → formalização (elo fraco assumido)
+#### Interação entre normas: dispensa e tratamento ME/EPP/MEI (`Formal/DispensaMEEPP.lean`)
 
-A tradução do texto legal em português para tipos e predicados Lean foi feita
-manualmente a partir de `federal/edicoes/br-federal-lei-2021-04-01-14133-consolidada.md`
-e conferida contra as linhas literais abaixo e por busca global no arquivo para
-verificar ausência de regras de precedência ou exceções omitidas sobre art. 55,
-advertência e arts. 155–167. **Essa tradução é o elo fraco**: o kernel prova
-consequências lógicas do modelo Lean, nunca que o modelo capturou fielmente a
-norma ou sua interpretação jurisprudencial.
+`Formal/DispensaMEEPP.lean` (8 teoremas declarados, apenas `[propext, Quot.sound]`)
+é o segundo cliente independente de `Formal/Nucleo.lean` e
+`Formal/Parametros14133.lean`, formalizando o cruzamento entre a Lei nº
+14.133/2021 (arts. 4º, 75, 189 e 193), a LC nº 123/2006 (arts. 3º, 44, 48 e 49),
+a LC nº 238/2026 (arts. 8º e 10) e o Decreto nº 12.807/2025:
 
-| Dispositivo (Lei nº 14.133/2021) | Linhas no acervo | Definição Lean em `Formal/Licitacoes.lean` |
-|---|---:|---|
-| Art. 6º, XIII, XIV, XXI, XXXII, XXXIII, XXXVIII–XLI | L172–L322 | `ObjetoLicitacao`, `RegimeExecucaoArt46`, `licitacaoAdmissivelBool` |
-| Arts. 28, 29 (caput e p.ú.), 30, 31 | L782–L812 | `ModalidadeArt28`, `licitacaoAdmissivelBool` |
-| Arts. 33, 35 (p.ú.), 36 (§ 1º, I–IV), 39 (§ 1º, I, "a") | L884–L956 | `CriterioJulgamentoArt33`, `licitacaoAdmissivelBool` |
-| Art. 46 (I–VII) | L1102–L1116 | `RegimeExecucaoArt46`, `licitacaoAdmissivelBool` |
-| Art. 55, I–IV e § 2º | L1266–L1290 | `ClausulaArt55`, `regraArt55`, `prazosDistintosArt55`, `art55par2_sus_preserva_impugnacao_art164` |
-| Art. 155, I–XII | L2754–L2778 | `InfracaoArt155`, `infracaoGrupoIIaVII`, `infracaoGrupoVIIIaXII` |
-| Art. 156, I–IV e §§ 2º–7º | L2780–L2816 | `SancaoArt156`, `sancaoCabivelArt156`, `abrangenciaArt156`, `prazoSancaoValidoArt156`, `multaValidaArt156Par3`, `competenciaInidoneidadeArt156Par6`, `AtoSancionatorio` |
-| Arts. 157 e 158 | L2822–L2824 | `prazoDefesaArt157`, `ritoDefesaArt158`, `defesaPreviaPrevistaArts157_158`, `atoSancionatorioValido` |
-| Art. 163, III | L2854–L2860 | `reabilitacaoAntecipadaPossivelArt163` |
-| Art. 164 | L2872 | Corte de 3 dias úteis em `art55par2_sus_preserva_impugnacao_art164` |
-| Arts. 166 e 167 | L2906–L2910 | `prazoRecursoArt166`, `prazoReconsideracaoArt167`, `impugnacaoPrevistaArts166_167` |
+- `fronteira_estrita_art75I_vs_art48I_lc238`: prova universalmente que o valor
+  exato do teto do art. 75, I (`R$ 130.984,20` no Decreto nº 12.807/2025) **não**
+  é dispensável pelo art. 75, I (desigualdade estrita `"inferior a"`), mas
+  **entra** na licitação exclusiva de ME/EPP do art. 48, I na redação da LC nº
+  238/2026 (`"até o valor definido no art. 75, caput, inciso I"`, desigualdade
+  inclusiva `≤`).
+- `colisao_deontica_art48I_vs_art48IV_lc238`: prova via
+  `Nucleo.aplicar_conflito_se_valores_distintos` que, para todo item até a
+  metade do art. 75, II, a redação da LC nº 238/2026 dispara simultaneamente
+  norma obrigatória (`"deverá"` licitação exclusiva a ME/EPP, art. 48, I) e
+  facultativa (`"poderá"` licitação exclusiva a MEI, art. 48, IV), produzindo
+  `Juizo.conflito` com ambas as fontes preservadas.
+- `sensibilidade_meio_centavo_art48IV_decreto12807` e
+  `sensibilidade_politicas_art48_concordam_acima_teto_mei`: exibe a testemunha
+  de 1 centavo `R$ 32.746,06` (`3.274.606` centavos), em que truncar a metade
+  ímpar do art. 75, II produz `.unico .exclusivaMEEPP` (invariante entre
+  políticas), enquanto arredondar para cima abre o conflito entre
+  `politicaOpcaoMEIArt48IV` e `politicaAberturaMEEPPArt48I`; e prova
+  universalmente que acima do teto do MEI (até `t.art75I`) as duas políticas
+  concordam.
+- `assimetria_art4par1_item_vs_licitacao_e_plurianual_art4par3`: demonstra a
+  assimetria do art. 4º, § 1º, I vs II da Lei nº 14.133/2021 (limite de
+  `R$ 4.800.000,00` aferido por **item** em bens/serviços gerais, mas pela
+  **licitação inteira** em obras/engenharia) combinada com a anualização de
+  contratos plurianuais do § 3º (`R$ 9.000.000,00` em 24 meses → `R$ 4.500.000,00/ano`, elegível).
+- `empate_ficto_pregao_implica_geral_e_testemunha_divergencia`: prova
+  universalmente em aritmética inteira exata (sem frações) que o empate ficto de
+  5% no pregão (LC 123, art. 44, § 2º) implica o de 10% nas demais modalidades
+  (art. 44, § 1º), exibindo testemunha na zona de 8%.
+- `art75_consorcio_dobra_teto_e_par7_escapa_somatorio`: prova universalmente a
+  dobra do teto para consórcios públicos e agências executivas (art. 75, § 2º) e
+  que a manutenção de veículos até o teto do § 7º escapa do somatório anual de
+  gastos acumulados do mesmo ramo.
+- `art49IV_remissao_congelada_lei8666_sensibilidade_art189`: mostra que a
+  remissão literal da LC nº 123/2006, art. 49, IV, aos revogados arts. 24 e 25
+  da Lei nº 8.666/1993 (revogada em `30/12/2023` pelo art. 193, II, da Lei nº
+  14.133/2021, redação da LC nº 198/2023) deixa lacuna literal (`.vazio`) para
+  dispensas do art. 75, I e II; `politicaNeutra` expõe `.indeterminado .vazio`,
+  enquanto `politicaRemissaoArt189Lei14133` preenche a lacuna invocando
+  explicitamente a `Fonte` do art. 189 da Lei nº 14.133/2021.
 
-Ficam deliberadamente fora do modelo (e portanto da prova): diálogo competitivo
-(prazo próprio da fase competitiva no art. 32, § 1º, VIII), contratação direta
-(arts. 74–75), modificação de edital (art. 55, § 1º), regulamentos infralegais
-(ex.: Decreto nº 12.304/2024), programa de integridade na reabilitação (art. 163,
-parágrafo único) e critérios doutrinários/jurisprudenciais de resolução das
-antinomias do art. 55 (como adoção do maior prazo ou *lex specialis*), que não
-constam do texto literal da lei.
+#### Trava mecânica de ponte (`verificar_ponte_lean.py`) e elo fraco assumido
+
+A tradução do texto legal em português para tipos e predicados Lean continua
+sendo **o elo fraco assumido** da pilha: o kernel Lean prova consequências
+lógicas do modelo, nunca que a modelagem capturou todas as nuances semânticas ou
+jurisprudenciais da prosa legal. Para reduzir erros de transcrição e deslocamento
+de linhas sem fingir que isso fecha o abismo semântico,
+`scripts/formal/verificar_ponte_lean.py` (também executado por
+`piloto_lean.py`) confere automaticamente contra os arquivos Markdown oficiais
+em `federal/`:
+
+```sh
+python3 scripts/formal/verificar_ponte_lean.py
+```
+
+O verificador checa atualmente:
+
+- todas as **31 `Fonte`s** declaradas em `Parametros14133.lean`,
+  `Licitacoes.lean` e `DispensaMEEPP.lean` (existência do arquivo, faixa de
+  linhas válida e não vazia, além dos prazos numéricos `"N (... dias úteis)"` em
+  cada cláusula de `regrasArt55`);
+- todos os **50 valores monetários** em centavos das 6 tabelas do art. 182
+  (Lei nº 14.133/2021 + Decretos nº 10.922/2021 a 12.807/2025), convertidos para
+  `"R$ X.XXX,XX"` e conferidos no span exato de cada decreto/artigo;
+- **12 âncoras literais** de valores, datas de eficácia e remissões da LC nº
+  123/2006, LC nº 238/2026, Lei nº 14.133/2021 (art. 189) e Decreto nº
+  12.807/2025.
+
+Honestidade sobre o alcance da trava: ela garante que coordenadas, prazos
+numéricos e valores monetários em Lean batem literalmente com o texto oficial no
+acervo; **não** prova a fidelidade semântica integral da tradução de frases em
+português para predicados Lean, que permanece auditada por revisão humana sobre a
+tabela abaixo.
+
+| Norma e dispositivo | Arquivo e linhas no acervo | Definições Lean |
+|---|---|---|
+| Lei nº 810/1949, arts. 2º e 3º | `federal/br-federal-lei-1949-09-06-810.md` L9–L11 | `Nucleo.somarMesesLei810`, `divergencia_contagem_meses_lei810_vs_art183par3` |
+| Lei nº 14.133/2021, art. 4º (§§ 1º–3º) | `federal/edicoes/br-federal-lei-2021-04-01-14133-consolidada.md` L124–L134 | `DispensaMEEPP.valorAferidoArt4`, `elegivelBeneficioLC123Art4` |
+| Lei nº 14.133/2021, art. 6º (XIII, XIV, XXI, XXII, XXXII–XLI) | `federal/edicoes/br-federal-lei-2021-04-01-14133-consolidada.md` L172–L322 | `Licitacoes.ObjetoLicitacao`, `RegimeExecucaoArt46`, `Parametros14133.tabelaLei14133Original` |
+| Lei nº 14.133/2021, arts. 28–31, 33, 35, 36 (§ 1º), 37 (§ 2º), 39, 46 | `federal/edicoes/br-federal-lei-2021-04-01-14133-consolidada.md` L782–L1116 | `Licitacoes.ModalidadeArt28`, `CriterioJulgamentoArt33`, `licitacaoAdmissivelBool`, `tabelaLei14133Original.art37Par2` |
+| Lei nº 14.133/2021, art. 55 (I–IV e § 2º) | `federal/edicoes/br-federal-lei-2021-04-01-14133-consolidada.md` L1266–L1290 | `Licitacoes.ClausulaArt55`, `regraArt55`, `regrasArt55`, `juizoPrazoArt55`, `decidirPrazoArt55` |
+| Lei nº 14.133/2021, arts. 70 (III), 75 (I, II, IV "c", §§ 2º e 7º), 95 (§ 2º) | `federal/edicoes/br-federal-lei-2021-04-01-14133-consolidada.md` L1512, L1620–L1712, L2206 | `Parametros14133.tabelaLei14133Original`, `DispensaMEEPP.tetoDispensaArt75`, `dispensavelPorValorArt75` |
+| Lei nº 14.133/2021, arts. 155–158, 163 (III), 164, 166–167 | `federal/edicoes/br-federal-lei-2021-04-01-14133-consolidada.md` L2754–L2910 | `Licitacoes.AtoSancionatorio`, `atoSancionatorioValido`, `defesaPreviaPrevistaArts157_158`, `reabilitacaoAntecipadaPossivelArt163`, `impugnacaoPrevistaArts166_167` |
+| Lei nº 14.133/2021, arts. 182, 183 (§§ 1º–3º), 189, 193 (II) | `federal/edicoes/br-federal-lei-2021-04-01-14133-consolidada.md` L3204–L3222, L3272, L3316–L3322 | `Nucleo.somarMesesArt183Par3`, `Licitacoes.decidirCalendarioAberturaArt55Art183`, `Parametros14133.versoesArt182`, `DispensaMEEPP.dataRevogacaoLei8666`, `politicaRemissaoArt189Lei14133` |
+| Decretos nº 10.922/2021, 11.317/2022, 11.871/2023, 12.343/2024 e 12.807/2025 | `federal/br-federal-decreto-2021-12-30-10922.md` L45–L52 até `2025-12-29-12807.md` L33, L49–L57 | `Parametros14133.tabelaDecreto10922`..`tabelaDecreto12807`, `versoesArt182` |
+| LC nº 123/2006, arts. 3º (I–II), 18-A (§ 1º), 44 (§§ 1º–2º), 48 (I), 49 (IV) | `federal/edicoes/br-federal-lei-complementar-2006-12-14-123-planalto.md` L164–L168, L1096, L1950–L1954, L1986, L2016 | `Parametros14133.tetoReceitaMECentavos`, `tetoReceitaEPPCentavos`, `versoesTetoReceitaMEI`, `versoesRegimeLC48I`, `DispensaMEEPP.empateFictoArt44`, `regraArt49IVLiteral` |
+| LC nº 238/2026, arts. 1º, 8º e 10 (I–II) | `federal/br-federal-lei-complementar-2026-10-21-238.md` L56, L116–L120, L134–L138 | `Parametros14133.versoesTetoReceitaMEI`, `versoesRegimeLC48I`, `DispensaMEEPP.regraLC48I_LC238`, `regraLC48IV_LC238` |
+
+Ficam deliberadamente fora do modelo (e portanto das provas): diálogo
+competitivo (prazo próprio da fase competitiva no art. 32, § 1º, VIII),
+inexigibilidade (art. 74), hipóteses não valorativas de dispensa (art. 75,
+III–XVIII), modificação de edital (art. 55, § 1º), regulamentos infralegais
+(ex.: Decreto nº 12.304/2024), cota reservada de 25% (LC 123, art. 48, III),
+programa de integridade na reabilitação (art. 163, parágrafo único) e
+feriados locais (recebidos como parâmetro explícito `feriado : Int → Bool`).
+Critérios doutrinários ou jurisprudenciais de resolução de antinomias e lacunas
+**não** são omitidos nem embutidos silenciosamente: só entram como valores
+explícitos de `Politica` no Nível 3, sempre auditáveis por teoremas de
+sensibilidade contra `politicaNeutra`.
 
 ## Extração e limites
 

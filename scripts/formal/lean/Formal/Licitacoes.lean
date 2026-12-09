@@ -1,8 +1,11 @@
 import Init.Omega
 import Lean.Elab.Tactic.Decide
 import Formal.Auditoria
+import Formal.Nucleo
 
 namespace Formal.Licitacoes
+
+open Formal.Nucleo
 
 inductive ModalidadeArt28 where
   | pregao
@@ -591,6 +594,175 @@ theorem art156_ato_infracao_grave_exige_ritos_e_competencia :
       exact ⟨⟨by decide, by decide⟩, by decide⟩
     · intro _
       exact ⟨rfl, trivial⟩
+
+def fonteLei14133 (dispositivo : String) (ini fim : Nat) : Fonte :=
+  ⟨"federal/edicoes/br-federal-lei-2021-04-01-14133-consolidada.md", dispositivo, ini, fim⟩
+
+def clausulaRegraArt55 (id : String) (disp : String) (ini fim : Nat)
+    (cl : ClausulaArt55) (dias : Nat) : Regra Licitacao Nat := {
+  id := id
+  fonte := fonteLei14133 disp ini fim
+  forca := .estrita
+  aplica := fun l => (regraArt55 cl l).isSome
+  conclusao := fun _ => dias
+}
+
+def regrasArt55 : List (Regra Licitacao Nat) := [
+  clausulaRegraArt55 "art55-I-a" "art. 55, I, a (8 dias úteis)" 1270 1270 .incIa 8,
+  clausulaRegraArt55 "art55-I-b" "art. 55, I, b (15 dias úteis)" 1272 1272 .incIb 15,
+  clausulaRegraArt55 "art55-II-a" "art. 55, II, a (10 dias úteis)" 1276 1276 .incIIa 10,
+  clausulaRegraArt55 "art55-II-b" "art. 55, II, b (25 dias úteis)" 1278 1278 .incIIb 25,
+  clausulaRegraArt55 "art55-II-c" "art. 55, II, c (60 dias úteis)" 1280 1280 .incIIc 60,
+  clausulaRegraArt55 "art55-II-d" "art. 55, II, d (35 dias úteis)" 1282 1282 .incIId 35,
+  clausulaRegraArt55 "art55-III" "art. 55, III (15 dias úteis)" 1284 1284 .incIII 15,
+  clausulaRegraArt55 "art55-IV" "art. 55, IV (35 dias úteis)" 1286 1286 .incIV 35
+]
+
+def juizoPrazoArt55 (l : Licitacao) : Juizo Nat :=
+  aplicar regrasArt55 l
+
+def maiorValorNat : List Nat → Option Nat
+  | [] => none
+  | x :: xs =>
+    match maiorValorNat xs with
+    | none => some x
+    | some m => some (if x ≥ m then x else m)
+
+def politicaMaiorPrazoArt55 : Politica Nat := {
+  nome := "maior-prazo-competitividade"
+  fundamento := ⟨"doutrina-tcu", "principio-competitividade-maior-prazo-art55", 0, 0⟩
+  resolverConflito := fun ds => maiorValorNat (ds.map (fun d => d.2.2))
+  preencherLacuna := none
+}
+
+def resolverLexSpecialisCriterio (ds : List (String × Fonte × Nat)) : Option Nat :=
+  match ds.find? (fun d => d.1 == "art55-IV") with
+  | some d => some d.2.2
+  | none =>
+    match ds.find? (fun d => d.1 == "art55-II-c") with
+    | some d => some d.2.2
+    | none =>
+      match ds.find? (fun d => d.1 == "art55-II-d") with
+      | some d => some d.2.2
+      | none => maiorValorNat (ds.map (fun d => d.2.2))
+
+def politicaLexSpecialisCriterioArt55 : Politica Nat := {
+  nome := "lex-specialis-criterio-inciso-IV"
+  fundamento := ⟨"doutrina", "especialidade-do-criterio-inciso-IV-sobre-objeto", 0, 0⟩
+  resolverConflito := resolverLexSpecialisCriterio
+  preencherLacuna := none
+}
+
+def decidirPrazoArt55 (pol : Politica Nat) (l : Licitacao) : Resultado Nat :=
+  operacional pol (juizoPrazoArt55 l)
+
+structure CalendarioEdital where
+  diasUteisMinimos : Nat
+  dataMinimaAbertura : Int
+  dataLimiteImpugnacaoArt164 : Int
+  deriving DecidableEq
+
+def decidirCalendarioAberturaArt55Art183
+    (pol : Politica Nat) (feriado : Int → Bool) (dataPublicacao : Int) (l : Licitacao) :
+    Resultado CalendarioEdital :=
+  match decidirPrazoArt55 pol l with
+  | .determinado dias fontes polAplicada =>
+    let abertura := avancarDiasUteis feriado dataPublicacao dias
+    let limiteImpugnacao := recuarDiasUteis feriado abertura 3
+    .determinado ⟨dias, abertura, limiteImpugnacao⟩ fontes polAplicada
+  | .indeterminado j =>
+    .indeterminado (match j with
+      | .vazio => .vazio
+      | .unico d id f =>
+        let ab := avancarDiasUteis feriado dataPublicacao d
+        .unico ⟨d, ab, recuarDiasUteis feriado ab 3⟩ id f
+      | .confluencia d rs =>
+        let ab := avancarDiasUteis feriado dataPublicacao d
+        .confluencia ⟨d, ab, recuarDiasUteis feriado ab 3⟩ rs
+      | .conflito ds =>
+        .conflito (ds.map fun (id, f, d) =>
+          let ab := avancarDiasUteis feriado dataPublicacao d
+          (id, f, ⟨d, ab, recuarDiasUteis feriado ab 3⟩)))
+
+def juizoEhConflito : Juizo α → Bool
+  | .conflito _ => true
+  | _ => false
+
+def resultadoValor : Resultado α → Option α
+  | .determinado v _ _ => some v
+  | .indeterminado _ => none
+
+theorem art55_nucleo_conflito_equiv_prazosDistintos (l : Licitacao)
+    (h : licitacaoAdmissivel l) :
+    juizoEhConflito (juizoPrazoArt55 l) = true ↔ (prazosDistintosArt55 l).length > 1 := by
+  have hall : todasLicitacoes.all
+      (fun x => !licitacaoAdmissivelBool x ||
+        (juizoEhConflito (juizoPrazoArt55 x) == decide ((prazosDistintosArt55 x).length > 1))) = true := by
+    decide +kernel
+  have hl := forall_licitacao_of_all _ hall l
+  simp only [licitacaoAdmissivel] at h
+  simp [h] at hl
+  rw [hl, decide_eq_true_eq]
+
+theorem art55_politicas_concordam_sem_conflito (l : Licitacao)
+    (h : licitacaoAdmissivel l) (hnc : juizoEhConflito (juizoPrazoArt55 l) = false) :
+    decidirPrazoArt55 politicaMaiorPrazoArt55 l =
+      decidirPrazoArt55 politicaLexSpecialisCriterioArt55 l := by
+  have hne : juizoPrazoArt55 l ≠ .vazio := by
+    intro hv
+    have hall : todasLicitacoes.all
+        (fun x => !licitacaoAdmissivelBool x ||
+          match juizoPrazoArt55 x with | .vazio => false | _ => true) = true := by
+      decide +kernel
+    have hl := forall_licitacao_of_all _ hall l
+    simp only [licitacaoAdmissivel] at h
+    simp [h, hv] at hl
+  unfold decidirPrazoArt55
+  cases hj : juizoPrazoArt55 l with
+  | vazio => exact absurd hj hne
+  | unico v id f => exact operacional_invariancia_entre_politicas_sem_indeterminacao _ _ _ (Or.inl ⟨v, id, f, rfl⟩)
+  | confluencia v rs => exact operacional_invariancia_entre_politicas_sem_indeterminacao _ _ _ (Or.inr ⟨v, rs, rfl⟩)
+  | conflito ds => rw [hj] at hnc; simp [juizoEhConflito] at hnc
+
+theorem art55_sensibilidade_politicas_divergencia_exata (l : Licitacao)
+    (h : licitacaoAdmissivel l) :
+    (resultadoValor (decidirPrazoArt55 politicaMaiorPrazoArt55 l) ≠
+      resultadoValor (decidirPrazoArt55 politicaLexSpecialisCriterioArt55 l)) ↔
+    (l.objeto = .obraOuServicoEspecialEngenharia ∧
+      l.regime = .contratacaoIntegrada ∧
+      (l.criterio = .tecnicaEPreco ∨ l.criterio = .melhorTecnicaOuArtistico)) := by
+  have hall : todasLicitacoes.all
+      (fun x => !licitacaoAdmissivelBool x ||
+        (decide (resultadoValor (decidirPrazoArt55 politicaMaiorPrazoArt55 x) ≠
+          resultadoValor (decidirPrazoArt55 politicaLexSpecialisCriterioArt55 x)) ==
+         (decide (x.objeto = .obraOuServicoEspecialEngenharia) &&
+          decide (x.regime = .contratacaoIntegrada) &&
+          (decide (x.criterio = .tecnicaEPreco) || decide (x.criterio = .melhorTecnicaOuArtistico))))) = true := by
+    decide +kernel
+  have hl := forall_licitacao_of_all _ hall l
+  simp only [licitacaoAdmissivel] at h
+  simp only [h, Bool.not_true, Bool.false_or, beq_iff_eq] at hl
+  have hiff : decide (resultadoValor (decidirPrazoArt55 politicaMaiorPrazoArt55 l) ≠
+      resultadoValor (decidirPrazoArt55 politicaLexSpecialisCriterioArt55 l)) = true ↔
+      (decide (l.objeto = .obraOuServicoEspecialEngenharia) &&
+        decide (l.regime = .contratacaoIntegrada) &&
+        (decide (l.criterio = .tecnicaEPreco) ||
+          decide (l.criterio = .melhorTecnicaOuArtistico))) = true := by
+    rw [hl]
+  simpa [Bool.and_eq_true, Bool.or_eq_true, decide_eq_true_eq, and_assoc] using hiff
+
+theorem art55_testemunha_divergencia_politicas_e_calendario_art183 :
+    resultadoValor (decidirPrazoArt55 politicaMaiorPrazoArt55 licObraIntegradaTecnicaEPreco) = some 60 ∧
+    resultadoValor (decidirPrazoArt55 politicaLexSpecialisCriterioArt55 licObraIntegradaTecnicaEPreco) = some 35 ∧
+    resultadoValor (decidirPrazoArt55 (politicaNeutra Nat) licObraIntegradaTecnicaEPreco) = none ∧
+    resultadoValor (decidirCalendarioAberturaArt55Art183
+      (politicaNeutra Nat) (fun _ => false) (diasNucleo 2026 4 6)
+      ⟨.pregao, .bemComum, .menorPreco, .naoAplicavel⟩) =
+      some ⟨8, diasNucleo 2026 4 16, diasNucleo 2026 4 13⟩ ∧
+    resultadoValor (decidirCalendarioAberturaArt55Art183
+      (politicaNeutra Nat) (fun _ => false) (diasNucleo 2026 4 6)
+      licObraIntegradaTecnicaEPreco) = none := by
+  decide +kernel
 
 #auditar_axiomas
 
