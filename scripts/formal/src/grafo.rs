@@ -494,18 +494,8 @@ fn data_ano_ou_desconhecida(ano: Option<u32>, origem: &str, bruto: &str) -> Data
 }
 
 const CADUCIDADES_MP: &[(&str, u32, (i64, i64, i64), &str)] = &[
-    (
-        "1166",
-        2023,
-        (2023, 7, 21),
-        "ADC nº 50/2023: vigência encerrada em 20/7/2023",
-    ),
-    (
-        "1167",
-        2023,
-        (2023, 7, 29),
-        "ADC nº 51/2023: vigência encerrada em 28/7/2023",
-    ),
+    ("1166", 2023, (2023, 7, 21), "Ato Declaratório do Presidente da Mesa do Congresso Nacional nº 50/2023: vigência encerrada em 20/7/2023"),
+    ("1167", 2023, (2023, 7, 29), "Ato Declaratório do Presidente da Mesa do Congresso Nacional nº 51/2023: vigência encerrada em 28/7/2023"),
 ];
 
 fn caducidade_mp(ato: &crate::anotacoes::AtoCitado) -> Option<(i64, &'static str)> {
@@ -758,7 +748,7 @@ fn coletar_eventos(
                                 redacao: None,
                                 inicio: DataJuridica::exata(
                                     z,
-                                    "caducidade-mp-adc",
+                                    "caducidade-mp-ato-mesa",
                                     Some(fonte_cad.into()),
                                     Some(ato_c.bruto.clone()),
                                 ),
@@ -1049,7 +1039,7 @@ fn construir_versoes(
                 && x.caminho == cam
                 && x.vigencia_fim
                     .as_ref()
-                    .is_some_and(|f| f.dia == Some(z) && f.origem == "caducidade-mp-adc")
+                    .is_some_and(|f| f.dia == Some(z) && f.origem == "caducidade-mp-ato-mesa")
             {
                 x.vigencia_fim = None;
                 x.ato_termino = None;

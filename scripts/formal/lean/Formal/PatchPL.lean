@@ -1,4 +1,5 @@
 import Lean.Elab.Tactic.Decide
+import Formal.Auditoria
 
 namespace Formal.PatchPL
 
@@ -27,9 +28,7 @@ structure ModeloPL where
   instrucoes : List InstrucaoPL
   remissoesFinais : List Nat
   achadosRemissao : List Nat
-  temClausulaVigencia : Bool
-  temRevogacaoGenerica : Bool
-  temBlocoNovoSemNR : Bool
+  trechosTecnica : List String
 
 def bit (id : Nat) : Nat :=
   Nat.shiftLeft 1 id
@@ -124,11 +123,19 @@ def precondicaoDispositivo (e : EstadoPL) (i : InstrucaoPL) (d : NoDispositivo) 
   | .novaRedacao => contemEstado e d.id || cobertaPorArtigoInteiro e i d
   | .acrescimo => !contemEstado e d.id
   | .revogacao => contemEstado e d.id
-  | .renumeracaoImplicita | .substituicaoTrecho => true
+  | .renumeracaoImplicita => true
+  | .substituicaoTrecho => contemEstado e d.id
+
+def precondicaoRenumeracao (e : EstadoPL) : List NoDispositivo → Bool
+  | [] => true
+  | [_] => false
+  | antigo :: _ :: rest =>
+    contemEstado e antigo.id && precondicaoRenumeracao e rest
 
 def precondicaoInstrucao (e : EstadoPL) (i : InstrucaoPL) : Bool :=
   if i.integral && i.operacao == .revogacao then e.vivos != [] else
-    i.dispositivos.all fun d => precondicaoDispositivo e i d
+    if i.operacao == .renumeracaoImplicita then precondicaoRenumeracao e i.dispositivos else
+      i.dispositivos.all fun d => precondicaoDispositivo e i d
 
 def precondicoesAoLongo (total : Nat) : List InstrucaoPL → EstadoPL → Bool
   | [], _ => true
@@ -164,11 +171,11 @@ def integridadeReferencialEstritaPL (m : ModeloPL) : Prop :=
 instance (m : ModeloPL) : Decidable (integridadeReferencialEstritaPL m) :=
   inferInstanceAs (Decidable (_ = true))
 
-def integridadeReferencialComAchadosPL (m : ModeloPL) : Prop :=
+def coberturaAchadosRemissaoPL (m : ModeloPL) : Prop :=
   m.remissoesFinais.all (fun id =>
     contemEstado (estadoFinal m) id || m.achadosRemissao.any (fun x => Nat.beq x id)) = true
 
-instance (m : ModeloPL) : Decidable (integridadeReferencialComAchadosPL m) :=
+instance (m : ModeloPL) : Decidable (coberturaAchadosRemissaoPL m) :=
   inferInstanceAs (Decidable (_ = true))
 
 def contemHistorico (historicos : List Nat) (id : Nat) : Bool :=
@@ -200,11 +207,28 @@ def semReusoNumeroRevogadoVetadoLC95Art12IIIc (m : ModeloPL) : Prop :=
 instance (m : ModeloPL) : Decidable (semReusoNumeroRevogadoVetadoLC95Art12IIIc m) :=
   inferInstanceAs (Decidable (_ = true))
 
-def tecnicaLc95SemErroPL (m : ModeloPL) : Prop :=
-  (m.temClausulaVigencia && !m.temRevogacaoGenerica && !m.temBlocoNovoSemNR) = true
+def prefixoListaChar : List Char → List Char → Bool
+  | [], _ => true
+  | _ :: _, [] => false
+  | a :: restA, b :: restB => a == b && prefixoListaChar restA restB
 
-instance (m : ModeloPL) : Decidable (tecnicaLc95SemErroPL m) :=
-  inferInstanceAs (Decidable (_ = true))
+def contemSubListaChar (padrao : List Char) : List Char → Bool
+  | [] => padrao.isEmpty
+  | c :: rest => prefixoListaChar padrao (c :: rest) || contemSubListaChar padrao rest
+
+def contemSubstr (texto padrao : String) : Bool :=
+  contemSubListaChar padrao.toList texto.toList
+
+def tecnicaLc95SemErroPL (m : ModeloPL) : Prop :=
+  let texto := String.join m.trechosTecnica
+  (contemSubstr texto "entra em vigor" &&
+    !(contemSubstr texto "revog" &&
+      (contemSubstr texto "disposições em contrário" || contemSubstr texto "disposicoes em contrario")) &&
+    !(contemSubstr texto "passa a vigorar" && !contemSubstr texto "(nr)")) = true
+
+instance (m : ModeloPL) : Decidable (tecnicaLc95SemErroPL m) := by
+  unfold tecnicaLc95SemErroPL
+  infer_instance
 
 def estadoConsistente (e : EstadoPL) : Prop :=
   mascaraDeLista e.vivos = e.mascara
@@ -233,9 +257,7 @@ def renumeracaoAplicada : ModeloPL := {
   instrucoes := [⟨.renumeracaoImplicita, false, [⟨1, 0⟩, ⟨2, 0⟩]⟩]
   remissoesFinais := [2]
   achadosRemissao := []
-  temClausulaVigencia := true
-  temRevogacaoGenerica := false
-  temBlocoNovoSemNR := false
+  trechosTecnica := ["entra em vigor na data de sua publicação"]
 }
 
 theorem renumeracao_aplicada_corretamente : aplicacaoCorretaPL renumeracaoAplicada := by
@@ -248,13 +270,11 @@ def renumeracaoSemOrigem : ModeloPL := {
   instrucoes := [⟨.renumeracaoImplicita, false, [⟨1, 0⟩, ⟨2, 0⟩]⟩]
   remissoesFinais := []
   achadosRemissao := []
-  temClausulaVigencia := true
-  temRevogacaoGenerica := false
-  temBlocoNovoSemNR := false
+  trechosTecnica := ["entra em vigor na data de sua publicação"]
 }
 
-theorem renumeracao_sem_origem_nao_insere :
-    (estadoFinal renumeracaoSemOrigem).vivos = [⟨0, 0⟩] := by
+theorem renumeracao_sem_origem_viola_precondicoes :
+    ¬ precondicoesCumpridasPL renumeracaoSemOrigem := by
   decide +kernel
 
 def reusoAposRevogacao : ModeloPL := {
@@ -267,9 +287,7 @@ def reusoAposRevogacao : ModeloPL := {
   ]
   remissoesFinais := []
   achadosRemissao := []
-  temClausulaVigencia := true
-  temRevogacaoGenerica := false
-  temBlocoNovoSemNR := false
+  trechosTecnica := ["entra em vigor na data de sua publicação"]
 }
 
 theorem reuso_apos_revogacao_vedado :
@@ -277,5 +295,7 @@ theorem reuso_apos_revogacao_vedado :
   decide +kernel
 
 end ExemplosInternos
+
+#auditar_axiomas
 
 end Formal.PatchPL

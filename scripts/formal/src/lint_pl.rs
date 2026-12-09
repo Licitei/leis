@@ -888,11 +888,20 @@ pub fn exportar_lean(
     historico_ids.sort_unstable();
 
     let lower = texto_pl.to_lowercase();
-    let tem_vigencia = lower.contains("entra em vigor");
-    let revogacao_generica = lower.contains("revog")
-        && (lower.contains("disposições em contrário")
-            || lower.contains("disposicoes em contrario"));
-    let bloco_sem_nr = lower.contains("passa a vigorar") && !lower.contains("(nr)");
+    let chaves_tecnica = [
+        "entra em vigor",
+        "revog",
+        "disposições em contrário",
+        "disposicoes em contrario",
+        "passa a vigorar",
+        "(nr)",
+    ];
+    let mut trechos_tecnica: Vec<&str> = Vec::new();
+    for linha in lower.lines() {
+        if chaves_tecnica.iter().any(|c| linha.contains(c)) {
+            trechos_tecnica.push(linha);
+        }
+    }
 
     let codigos: HashSet<&str> = relatorio
         .resultados
@@ -935,13 +944,20 @@ pub fn exportar_lean(
     writeln!(fonte, "  instrucoes := [{}]", instrucoes_lean.join(", ")).unwrap();
     writeln!(fonte, "  remissoesFinais := {}", lista_nat(&rem_ids)).unwrap();
     writeln!(fonte, "  achadosRemissao := {}", lista_nat(&achados_rem)).unwrap();
-    writeln!(fonte, "  temClausulaVigencia := {tem_vigencia}").unwrap();
-    writeln!(fonte, "  temRevogacaoGenerica := {revogacao_generica}").unwrap();
-    writeln!(fonte, "  temBlocoNovoSemNR := {bloco_sem_nr}").unwrap();
+    writeln!(
+        fonte,
+        "  trechosTecnica := [{}]",
+        trechos_tecnica
+            .iter()
+            .map(|t| literal_lean(t))
+            .collect::<Vec<_>>()
+            .join(", ")
+    )
+    .unwrap();
     writeln!(fonte, "}}\n").unwrap();
     writeln!(
         fonte,
-        "theorem integridade_referencial_com_achados : integridadeReferencialComAchadosPL modelo := by decide +kernel\n"
+        "theorem cobertura_achados_remissao : coberturaAchadosRemissaoPL modelo := by decide +kernel\n"
     )
     .unwrap();
     if erro_pre {
@@ -1016,7 +1032,7 @@ pub fn exportar_lean(
             "instrucoes": instrucoes.len(),
             "remissoes_finais": rem_ids.len(),
             "achados_remissao": achados_rem.len(),
-            "literal_alvo": literal_lean(&alvo),
+            "literal_alvo": alvo,
         })
     )?;
     catalogo.flush()?;

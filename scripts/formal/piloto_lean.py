@@ -129,33 +129,33 @@ def conferir_confirmados(certificados, golden):
 
 PLS = {
     "scripts/formal/testes/pl/pl-01-acrescimo-colisao.txt": [
-        "integridade_referencial_com_achados",
+        "cobertura_achados_remissao",
         "violacao_precondicoes",
         "violacao_designacao_unica",
         "aplicacao_violada",
     ],
     "scripts/formal/testes/pl/pl-02-alvo-inexistente.txt": [
-        "integridade_referencial_com_achados",
+        "cobertura_achados_remissao",
         "violacao_precondicoes",
         "aplicacao_violada",
     ],
     "scripts/formal/testes/pl/pl-03-remissao-quebrada.txt": [
-        "integridade_referencial_com_achados",
+        "cobertura_achados_remissao",
         "violacao_integridade_referencial",
         "aplicacao_violada",
     ],
     "scripts/formal/testes/pl/pl-04-revoga-remetido.txt": [
-        "integridade_referencial_com_achados",
+        "cobertura_achados_remissao",
         "violacao_integridade_referencial",
         "aplicacao_violada",
     ],
     "scripts/formal/testes/pl/pl-05-tecnica-lc95.txt": [
-        "integridade_referencial_com_achados",
+        "cobertura_achados_remissao",
         "violacao_tecnica_lc95",
         "aplicacao_violada",
     ],
     "scripts/formal/testes/pl/piloto/pl-4315-2025.txt": [
-        "integridade_referencial_com_achados",
+        "cobertura_achados_remissao",
         "aplicacao_correta",
     ],
 }
