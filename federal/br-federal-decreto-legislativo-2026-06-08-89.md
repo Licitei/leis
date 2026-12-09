@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "4273f18ac38175a2b1bbb0ed07ab6fc39794962fbd01a9ee4ca294f117488efe"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/43383974/publicacao/43668469 (capturada em 2026-11-04T20:13:07Z, SHA-256 da fonte `18c31454a7bc0ba223b4feafea7582123c7b5285ad95c3c4402fcde0c1dddf27`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-89.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43383974. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/43383974/publicacao/43668469 (capturada em 2026-11-04T20:13:07Z, SHA-256 da fonte `18c31454a7bc0ba223b4feafea7582123c7b5285ad95c3c4402fcde0c1dddf27`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-89.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43383974. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que outorga permissão à Rádio Difusora de Macapá para explorar serviço de radiodifusão sonora em onda média no Município de Macapá, Estado do Amapá.
 

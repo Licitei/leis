@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "5be1d87f17201c8eb3cd3dfe1eb674010be906120419ba5dd4e4a3fc762b0bf9"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/17691308/publicacao/17691317 (capturada em 2026-11-05T11:23:38Z, SHA-256 da fonte `03566e6efe03f415f315ceb0b38e77b62206b4e223b2b90da4ced2c867956c95`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2017-05-15-5.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/17691308. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/17691308/publicacao/17691317 (capturada em 2026-11-05T11:23:38Z, SHA-256 da fonte `03566e6efe03f415f315ceb0b38e77b62206b4e223b2b90da4ced2c867956c95`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2017-05-15-5.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/17691308. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Institui o Grupo Parlamentar Brasil-Coreia do Sul.
 

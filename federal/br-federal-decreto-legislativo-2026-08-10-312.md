@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "72b162e3a61dafb38dfa3622cf6586cec4685ce1e76ca097ce4db3a570b5abde"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/1a732d72-ddd2-4047-a679-7d0fa25b0761/texto (capturada em 2026-11-04T20:08:33Z, SHA-256 da fonte `1ad8f62681dec14137abd3f3b0a361cc12048f5cabf9505de5094de5fbc38d9a`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-10-312.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43664341. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/1a732d72-ddd2-4047-a679-7d0fa25b0761/texto (capturada em 2026-11-04T20:08:33Z, SHA-256 da fonte `1ad8f62681dec14137abd3f3b0a361cc12048f5cabf9505de5094de5fbc38d9a`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-10-312.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43664341. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação de Radiodifusão Comunitária de Angical para executar serviço de radiodifusão comunitária no Município de Angical, Estado da Bahia.
 

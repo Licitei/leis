@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "30b68460a480f902059714eddfce4abce35cc83b09bd4ec09db458033288b2a1"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559676/publicacao/15822178 (capturada em 2026-11-04T20:31:59Z, SHA-256 da fonte `aaabdf35adbde49d5a2a2b02f88268c7f8fa80398a1695e5abb150f8bdeee02d`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-05-24-23.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559676. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559676/publicacao/15822178 (capturada em 2026-11-04T20:31:59Z, SHA-256 da fonte `aaabdf35adbde49d5a2a2b02f88268c7f8fa80398a1695e5abb150f8bdeee02d`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-05-24-23.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559676. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: AUTORIZA OS SENHORES DEPUTADOS OSCAR ALVES, HAROLDO SANFORD, AMAURY MULLER, JESSE FREIRE, ANTONIO CAMARA, JOSE SARNEY FILHO, ELIZABETE MENDES DE OLIVEIRA, ARTHUR VIRGILIO DO CARMO NETO, JUNIA MARISE, LEORNE BELEM, ROBERTO FREIRE E HELIO DUQUE A PARTICIPAREM DE MISSÃO CULTURAL NO EXTERIOR.
 

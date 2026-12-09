@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "7f3e7e5361a0925c77269ad69666185185a839cddf6139d182d2fd80341d6b1d"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/f05b67ca-8775-4b01-9d68-3858fc6ef443/texto (capturada em 2026-11-05T13:02:43Z, SHA-256 da fonte `b9f8ab3b4d5d7a071e65bd2bcae67a0e392cd0c5e585b9e1d11689a5e884ead8`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-01-232.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41796814. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/f05b67ca-8775-4b01-9d68-3858fc6ef443/texto (capturada em 2026-11-05T13:02:43Z, SHA-256 da fonte `b9f8ab3b4d5d7a071e65bd2bcae67a0e392cd0c5e585b9e1d11689a5e884ead8`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-01-232.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41796814. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Comunitária Serrazulense para executar serviço de radiodifusão comunitária no Município de Serra Azul, Estado de São Paulo.
 

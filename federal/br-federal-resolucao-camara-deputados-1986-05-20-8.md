@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "67f2786feddc04b9eb6af32d13488d2cb0f1f371fd0327a94e4c17677d62a02a"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559372/publicacao/15723792 (capturada em 2026-11-04T19:58:23Z, SHA-256 da fonte `424a4e642161b00c85b84fc42864204204f93b89c1d424afa23a6bd4d1481cab`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1986-05-20-8.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559372. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559372/publicacao/15723792 (capturada em 2026-11-04T19:58:23Z, SHA-256 da fonte `424a4e642161b00c85b84fc42864204204f93b89c1d424afa23a6bd4d1481cab`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1986-05-20-8.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559372. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: AUTORIZA OS SENHORES DEPUTADOS SIMÃO SESSIM, WILMAR PALIS, CARLOS PEÇANHA, UBALDO BAREM, AMADEU GEARA, PRISCO VIANA, EMILIO HADDAD, SANTINHO FURTADO, MARIO ASSAD, LUIZ SEFAIR, JOSE FREJAT, JORGE MALULY NETO, JORGE ARBAGE, LEORNE BELEM, HUGO MARDINI, BRABO DE CARVALHO, ARY KFFURY, NOSSER ALMEIDA, AMAURY MULLER, FUED DIB, HELIO DUQUE, HAROLDO SANFORD, JAIRO AZI, DJALMA BOM, NADYR ROSSETTI, A PARTICIPAREM DE MISSÃO CULTURAL NO EXTERIOR.
 

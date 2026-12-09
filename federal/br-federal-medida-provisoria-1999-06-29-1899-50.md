@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "a89bc293804f3e41d58e88f11d3113dd7db0600353b38e2905e821bd94e48934"
-manifesto: "provas/mps-pre-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pre-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:1999-06-29;1899-50"
@@ -34,12 +34,12 @@ tipo_catalogo: "MPV-cs"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 1899, reedição 50 de 1999-06-29 — publicação original com anexos Câmara.** Fonte: https://normas.leg.br/api/public/binario/e24817c0-39df-449b-8526-863b3968e124/texto (capturada em 2026-11-04T19:31:38Z, SHA-256 `4adf860a1a31373b05ccffe0397814279d5448dc2dcd9eecaf22d4e146e284f3`). Snapshot: `provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1999-06-29-1899-50.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 1899, reedição 50 de 1999-06-29 — publicação original com anexos Câmara.** Fonte: https://normas.leg.br/api/public/binario/e24817c0-39df-449b-8526-863b3968e124/texto (capturada em 2026-11-04T19:31:38Z, SHA-256 `4adf860a1a31373b05ccffe0397814279d5448dc2dcd9eecaf22d4e146e284f3`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1999-06-29-1899-50.html.xz`. O acervo não certifica vigência.
 >
 > Série histórica pré-EC 32/2001 (issue #95). Tipo de catálogo: `MPV-cs`. Identidade `numero[-reedicao]` preservada; não fundir com a numeração contínua pós-11/09/2001 (#84).
 >
 > Anexos recuperados da Câmara (LexML→norma-pe), `.doc`→HTML→Markdown, no lugar do placeholder oficial do HTML normas.leg.br:
-> - `https://www2.camara.leg.br/legin/fed/medpro/1999/medidaprovisoria-1899-50-29-junho-1999-376960-anexo1-pe.doc` (SHA-256 `6ace0f01510b249a952ad6af41c6e7451153fbf33c1eff80a6047e229270f7b8`, snapshot `provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-1999-06-29-1899-50.0.medidaprovisoria-1899-50-29-junho-1999-376960-anexo1-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/1999/medidaprovisoria-1899-50-29-junho-1999-376960-anexo1-pe.doc` (SHA-256 `6ace0f01510b249a952ad6af41c6e7451153fbf33c1eff80a6047e229270f7b8`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-1999-06-29-1899-50.0.medidaprovisoria-1899-50-29-junho-1999-376960-anexo1-pe.doc.xz`)
 >
 > Conversão/efeitos somente com evidência documentada; filtros #70 / rastreador #83.
 

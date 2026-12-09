@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "a85b669f9e20ed8fd1c14854231cbdb418cc6bc0a5d12df8b076be19511bd569"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/462bc5ed-9547-4d14-8183-248898d1293b/texto (capturada em 2026-11-04T20:08:46Z, SHA-256 da fonte `1006c112dbc575dec427f215d3648b66a914ac9322bfdea7ea322056ceed3741`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-10-318.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43664448. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/462bc5ed-9547-4d14-8183-248898d1293b/texto (capturada em 2026-11-04T20:08:46Z, SHA-256 da fonte `1006c112dbc575dec427f215d3648b66a914ac9322bfdea7ea322056ceed3741`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-10-318.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43664448. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a permissão outorgada à Fundação Claret para explorar serviço de radiodifusão sonora em frequência modulada no Município de Batatais, Estado de São Paulo.
 

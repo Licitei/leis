@@ -1,6 +1,6 @@
 <!-- nota-edicao:inicio -->
 
-> **Lei Orgânica do Município de Natal/RN (IBGE 2408102), recuperada do SAPL da Câmara Municipal de Natal (versão consolidada atualizada).** Fonte: http://sapl.natal.rn.leg.br/media/sapl/public/normajuridica/1990/193/lei_organica_atualizada.pdf. Captura em 2026-11-04T21:45:00Z. SHA-256 do PDF `41c3a5e75035541559086faa1ade980903177a90162fe5834247179d3b15e44d`. Snapshot: `provas/nordeste-lei-14133/capitais/2408102/fontes/br-municipal-2408102-lei-organica-1990.pdf.xz`.
+> **Lei Orgânica do Município de Natal/RN (IBGE 2408102), recuperada do SAPL da Câmara Municipal de Natal (versão consolidada atualizada).** Fonte: http://sapl.natal.rn.leg.br/media/sapl/public/normajuridica/1990/193/lei_organica_atualizada.pdf. Captura em 2026-11-04T21:45:00Z. SHA-256 do PDF `41c3a5e75035541559086faa1ade980903177a90162fe5834247179d3b15e44d`. Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/nordeste-lei-14133/capitais/2408102/fontes/br-municipal-2408102-lei-organica-1990.pdf.xz`.
 >
 >
 >

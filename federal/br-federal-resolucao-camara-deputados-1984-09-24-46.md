@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "f9156d56abdeb6a0b7007151e1b43c770bf88f7a97f30a71dc3ea13a1976bcc2"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560047/publicacao/15727080 (capturada em 2026-11-04T20:31:20Z, SHA-256 da fonte `77551afea8416c0a34226b0ac7f626ead8ffc92d44311a44e6babfaeb8ab614a`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-09-24-46.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560047. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560047/publicacao/15727080 (capturada em 2026-11-04T20:31:20Z, SHA-256 da fonte `77551afea8416c0a34226b0ac7f626ead8ffc92d44311a44e6babfaeb8ab614a`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-09-24-46.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560047. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: AUTORIZA O SENHOR DEPUTADO PAULINO CICERO DE VASCONCELLOS A PARTICIPAR DE MISSÃO CULTURAL NO EXTERIOR.
 

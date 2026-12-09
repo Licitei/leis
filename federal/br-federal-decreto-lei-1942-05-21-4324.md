@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "2f9be376fd397e872190813db579ccfa3b2b8fa13818c676f417403d9a166516"
-manifesto: "provas/decretos-leis-lacunas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "decreto-lei"
 urn: "urn:lex:br:federal:decreto.lei:1942-05-21;4324"
@@ -34,7 +34,7 @@ tipo_catalogo: "DEL"
 
 <!-- nota-edicao:inicio -->
 
-> **Decreto-Lei nº 4324 de 1942-05-21 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/d249bcad-57b9-4232-999e-94cb9885f4ff/texto (capturada em 2026-11-04T20:46:08Z, SHA-256 `5ca7666ddc61bd78b459009e03d79ad863db564b143d6fbfd20a5b374a04ff9a`). Snapshot: `provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1942-05-21-4324.html.xz`. O acervo não certifica vigência.
+> **Decreto-Lei nº 4324 de 1942-05-21 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/d249bcad-57b9-4232-999e-94cb9885f4ff/texto (capturada em 2026-11-04T20:46:08Z, SHA-256 `5ca7666ddc61bd78b459009e03d79ad863db564b143d6fbfd20a5b374a04ff9a`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1942-05-21-4324.html.xz`. O acervo não certifica vigência.
 >
 > Tipo de catálogo Senado: `DEL`. Subtipo `DEL-mpv` (se aplicável) é preservado; vínculos de conversão em MPV exigem evidência própria, sem fusão de documentos.
 >

@@ -25,7 +25,7 @@ tabelas: 2
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "4c8499960420db9d190c7c5898166ddde9603de65de50bfaa084dee0c1d64572"
-manifesto: "provas/mps-pos-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pos-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:2004-01-22;162"
@@ -33,15 +33,15 @@ urn: "urn:lex:br:federal:medida.provisoria:2004-01-22;162"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 162 de 2004-01-22 — publicação original (normas.leg.br/Senado)** com anexos Câmara.** Fonte corpo: https://normas.leg.br/api/public/binario/feb68e89-15fb-4c1e-9f48-a7bcb606d085/texto (capturada em 2026-11-04T19:17:24Z, SHA-256 `63827ed0e6939be07e1c30c454dbd00595d7aaa9a23e435709768ea21b71b5ce`). Snapshot: `provas/mps-pos-ec32/fontes/br-federal-medida-provisoria-2004-01-22-162.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 162 de 2004-01-22 — publicação original (normas.leg.br/Senado)** com anexos Câmara.** Fonte corpo: https://normas.leg.br/api/public/binario/feb68e89-15fb-4c1e-9f48-a7bcb606d085/texto (capturada em 2026-11-04T19:17:24Z, SHA-256 `63827ed0e6939be07e1c30c454dbd00595d7aaa9a23e435709768ea21b71b5ce`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/fontes/br-federal-medida-provisoria-2004-01-22-162.html.xz`. O acervo não certifica vigência.
 >
 > Série pós-EC 32/2001 (numeração contínua sem reedição). Não fundir com MPs/reedições anteriores a 11/09/2001 (issue #95).
 >
 > Vínculos declarados na fonte (sem inferência de vigência): Medida Provisória nº 162/2004 : Lei nº 10.857 de 07/04/2004 (https://www.congressonacional.leg.br/materias/pesquisa/-/materia/65489)
 >
 > Anexos recuperados da Câmara dos Deputados (ficha LexML→norma-pe), convertidos de `.doc` via LibreOffice→HTML→Markdown, substituindo o placeholder oficial de anexo/tabela do HTML normas.leg.br:
-> - `https://www2.camara.leg.br/legin/fed/medpro/2004/medidaprovisoria-162-22-janeiro-2004-498169-anexo1-pe.doc` (SHA-256 `c189ba886b08e1fe492ab0f5dd137a15c488ea2748aae6f3d13044b51dc42a6a`, snapshot `provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2004-01-22-162.0.medidaprovisoria-162-22-janeiro-2004-498169-anexo1-pe.doc.xz`)
-> - `https://www2.camara.leg.br/legin/fed/medpro/2004/medidaprovisoria-162-22-janeiro-2004-498169-anexo2-pe.doc` (SHA-256 `33f514c921157325a6d4370501a3c06d88431235dffa7d98b435111b752ab349`, snapshot `provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2004-01-22-162.1.medidaprovisoria-162-22-janeiro-2004-498169-anexo2-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/2004/medidaprovisoria-162-22-janeiro-2004-498169-anexo1-pe.doc` (SHA-256 `c189ba886b08e1fe492ab0f5dd137a15c488ea2748aae6f3d13044b51dc42a6a`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2004-01-22-162.0.medidaprovisoria-162-22-janeiro-2004-498169-anexo1-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/2004/medidaprovisoria-162-22-janeiro-2004-498169-anexo2-pe.doc` (SHA-256 `33f514c921157325a6d4370501a3c06d88431235dffa7d98b435111b752ab349`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2004-01-22-162.1.medidaprovisoria-162-22-janeiro-2004-498169-anexo2-pe.doc.xz`)
 >
 > Situação parlamentar, conversão em lei, rejeição ou perda de eficácia exigem evidência própria; ausência de arquivo ou tipo de catálogo não as substitui.
 

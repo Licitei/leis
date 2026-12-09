@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "dc47587ea1754be0ae72018d233617d0d5b81d4472d1ff0442e84b3073b84555"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560359/publicacao/15733765 (capturada em 2026-11-04T20:29:18Z, SHA-256 da fonte `f59967bc374b1c19163408a2971ee6bd111b4075e550c9da2d4dd5c2570697d4`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-11-21-85.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560359. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560359/publicacao/15733765 (capturada em 2026-11-04T20:29:18Z, SHA-256 da fonte `f59967bc374b1c19163408a2971ee6bd111b4075e550c9da2d4dd5c2570697d4`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-11-21-85.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560359. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: AUTORIZA O SENHOR DEPUTADO HERMES ZANETTI A PARTICIPAR DE MISSÃO CULTURAL NO EXTERIOR.
 

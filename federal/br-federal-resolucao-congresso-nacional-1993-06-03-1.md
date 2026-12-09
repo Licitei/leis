@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "15181a1405803d040c2bec7849f4e13104f6397533fde7b68855615a396119b2"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/561111/publicacao/15655313 (capturada em 2026-11-04T19:47:40Z, SHA-256 da fonte `9ff63ad6f38d31c4bc3a4ee7dabb1e60bfdc71f0d40fb61ca56125d7ef9f534e`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-1993-06-03-1.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561111. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/561111/publicacao/15655313 (capturada em 2026-11-04T19:47:40Z, SHA-256 da fonte `9ff63ad6f38d31c4bc3a4ee7dabb1e60bfdc71f0d40fb61ca56125d7ef9f534e`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-1993-06-03-1.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561111. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: ALTERA A RESOLUÇÃO 1, DE 1991-CN, QUE DISPÕE SOBRE A COMISSÃO MISTA PERMANENTE A QUE SE REFERE O PARAGRAFO 1 DO ARTIGO 166 DA CONSTITUIÇÃO FEDERAL.
 

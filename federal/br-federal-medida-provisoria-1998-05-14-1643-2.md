@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "b0ab698b8e8f45496c87501b6a996fdc720a62949c514d44ddead8e4ee904879"
-manifesto: "provas/mps-pre-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pre-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:1998-05-14;1643-2"
@@ -34,7 +34,7 @@ tipo_catalogo: "MPV-cs"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 1643, reedição 2 de 1998-05-14 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/19c6d87d-dfda-41f1-aa70-73375bdbfa92/texto (capturada em 2026-11-04T20:45:21Z, SHA-256 `2e652d352aed1c442e94c5937434476239854e78b935d2a3ddf53a6be68b4db5`). Snapshot: `provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-05-14-1643-2.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 1643, reedição 2 de 1998-05-14 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/19c6d87d-dfda-41f1-aa70-73375bdbfa92/texto (capturada em 2026-11-04T20:45:21Z, SHA-256 `2e652d352aed1c442e94c5937434476239854e78b935d2a3ddf53a6be68b4db5`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-05-14-1643-2.html.xz`. O acervo não certifica vigência.
 >
 > Série histórica pré-EC 32/2001 (issue #95). Tipo de catálogo: `MPV-cs`. Identidade `numero[-reedicao]` preservada; não fundir com a numeração contínua pós-11/09/2001 (#84).
 >

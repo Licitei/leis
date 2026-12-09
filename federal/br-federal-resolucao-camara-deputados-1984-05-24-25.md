@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "f85df987366bafb912c1e6d31c4d55410bfd6860dea706cbeccdd1d94e8e6c1a"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559714/publicacao/15737527 (capturada em 2026-11-04T20:31:57Z, SHA-256 da fonte `1fd22ef6fa4af931ff845968c72cf216dea7c313aab801409cbbdd009a09ee74`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-05-24-25.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559714. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559714/publicacao/15737527 (capturada em 2026-11-04T20:31:57Z, SHA-256 da fonte `1fd22ef6fa4af931ff845968c72cf216dea7c313aab801409cbbdd009a09ee74`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-05-24-25.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559714. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: AUTORIZA O SENHOR DEPUTADO HELIO DANTAS A PARTICIPAR DE MISSÃO CULTURAL NO EXTERIOR.
 

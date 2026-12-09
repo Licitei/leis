@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "2174f3bb34251ae408706a775d2ebea8b2197d08706a0dbe998016efd90fd864"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/f116cfda-fabf-47f0-aeb9-1a3c5bf73973/texto (capturada em 2026-11-05T12:57:20Z, SHA-256 da fonte `e64f77e25c26c4798cede83cdbb1926ebfb215d420b7674f0a6d07c959dce1f5`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-79.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43383220. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/f116cfda-fabf-47f0-aeb9-1a3c5bf73973/texto (capturada em 2026-11-05T12:57:20Z, SHA-256 da fonte `e64f77e25c26c4798cede83cdbb1926ebfb215d420b7674f0a6d07c959dce1f5`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-79.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43383220. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que outorga permissão à Fundação Cultural Aparecida do Carmo da Silva para explorar serviço de radiodifusão sonora em frequência modulada no Município de Jacutinga, Estado de Minas Gerais.
 

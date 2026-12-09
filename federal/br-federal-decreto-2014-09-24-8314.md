@@ -24,7 +24,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "af20ee6be1ea285db4152f648064aa4f25430d2b4fb81515d26258938e82ff84"
-manifesto: "provas/federal-decretos-8001-9000/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/manifesto.json"
 contrato_versao: 1
 ---
 
@@ -32,13 +32,13 @@ contrato_versao: 1
 
 <!-- nota-edicao:inicio -->
 
-> **Edição histórica — Câmara dos Deputados — LegIn.** Fonte: https://www2.camara.gov.br/legin/fed/decret/2014/decreto-8314-24-setembro-2014-779375-publicacaooriginal-145044-pe.html (capturada em 2026-11-04T20:17:31Z, SHA-256 da fonte `93b2764a8ffa759f4899d29d2b5a447f236430a72b0991a223bfd56cc185b8da`, SHA-256 do conteúdo sem script de proteção `93b2764a8ffa759f4899d29d2b5a447f236430a72b0991a223bfd56cc185b8da`). Snapshot: `provas/federal-decretos-8001-9000/fontes/camara-D8314.htm.xz`. O acervo não certifica vigência.
+> **Edição histórica — Câmara dos Deputados — LegIn.** Fonte: https://www2.camara.gov.br/legin/fed/decret/2014/decreto-8314-24-setembro-2014-779375-publicacaooriginal-145044-pe.html (capturada em 2026-11-04T20:17:31Z, SHA-256 da fonte `93b2764a8ffa759f4899d29d2b5a447f236430a72b0991a223bfd56cc185b8da`, SHA-256 do conteúdo sem script de proteção `93b2764a8ffa759f4899d29d2b5a447f236430a72b0991a223bfd56cc185b8da`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/fontes/camara-D8314.htm.xz`. O acervo não certifica vigência.
 >
 > Página oficial da Câmara (publicação original). Notas, remissões, tabelas e trechos riscados da região normativa foram preservados literalmente.
 >
 > Texto entre `~~` é redação superada, vetada ou revogada que a fonte oficial mantém riscada; não é dispositivo em vigor. A presença deste arquivo no acervo não indica vigência.
 >
-> Prova de cobertura fonte→Markdown e reconversão: `provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2014-09-24-8314.json`.
+> Prova de cobertura fonte→Markdown e reconversão: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2014-09-24-8314.json`.
 
 <!-- nota-edicao:fim -->
 

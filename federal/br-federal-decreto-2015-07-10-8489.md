@@ -24,7 +24,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "1c39a604fc0a7212e7d12317a04dc81d4bb3ca2d3246f77f0df0798fbccf8a1f"
-manifesto: "provas/federal-decretos-8001-9000/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/manifesto.json"
 contrato_versao: 1
 ---
 
@@ -32,13 +32,13 @@ contrato_versao: 1
 
 <!-- nota-edicao:inicio -->
 
-> **Edição histórica — Câmara dos Deputados — LegIn.** Fonte: https://www2.camara.gov.br/legin/fed/decret/2015/decreto-8489-10-julho-2015-781225-publicacaooriginal-147544-pe.html (capturada em 2026-11-04T20:22:34Z, SHA-256 da fonte `5cd0be54af25d73ee90facb08d52cba39cc2181acd32ac75aaecc4fe39e146f8`, SHA-256 do conteúdo sem script de proteção `5cd0be54af25d73ee90facb08d52cba39cc2181acd32ac75aaecc4fe39e146f8`). Snapshot: `provas/federal-decretos-8001-9000/fontes/camara-D8489.htm.xz`. O acervo não certifica vigência.
+> **Edição histórica — Câmara dos Deputados — LegIn.** Fonte: https://www2.camara.gov.br/legin/fed/decret/2015/decreto-8489-10-julho-2015-781225-publicacaooriginal-147544-pe.html (capturada em 2026-11-04T20:22:34Z, SHA-256 da fonte `5cd0be54af25d73ee90facb08d52cba39cc2181acd32ac75aaecc4fe39e146f8`, SHA-256 do conteúdo sem script de proteção `5cd0be54af25d73ee90facb08d52cba39cc2181acd32ac75aaecc4fe39e146f8`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/fontes/camara-D8489.htm.xz`. O acervo não certifica vigência.
 >
 > Página oficial da Câmara (publicação original). Notas, remissões, tabelas e trechos riscados da região normativa foram preservados literalmente.
 >
 > Texto entre `~~` é redação superada, vetada ou revogada que a fonte oficial mantém riscada; não é dispositivo em vigor. A presença deste arquivo no acervo não indica vigência.
 >
-> Prova de cobertura fonte→Markdown e reconversão: `provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2015-07-10-8489.json`.
+> Prova de cobertura fonte→Markdown e reconversão: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2015-07-10-8489.json`.
 
 <!-- nota-edicao:fim -->
 

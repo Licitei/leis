@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "73f06173dcc230cbfaa1390485cc8f4be33d77a8eda4486a2bdf3a2a15eafa08"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/5269fb9e-8c1a-44c9-af87-f5ec36b4fb03/texto (capturada em 2026-11-04T20:09:40Z, SHA-256 da fonte `2c863982b1737fcf730717067b94da45c5663e49fa397223994a2f7ee30117d0`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-16-284.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43563500. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/5269fb9e-8c1a-44c9-af87-f5ec36b4fb03/texto (capturada em 2026-11-04T20:09:40Z, SHA-256 da fonte `2c863982b1737fcf730717067b94da45c5663e49fa397223994a2f7ee30117d0`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-16-284.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43563500. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Beneficente de Ouricuri - A.B.O. para executar serviço de radiodifusão comunitária no Município de Ouricuri, Estado de Pernambuco.
 

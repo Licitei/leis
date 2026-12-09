@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "3f6f440892aaaddcf438202b9b0824f39019e61c9eaee242cad6960040555df7"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559555/publicacao/15822420 (capturada em 2026-11-04T20:34:30Z, SHA-256 da fonte `4d6f3ee93303e5424b09353fbb21ee3045fb6a6d1c0738337daf7e6f575e661c`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1983-06-01-17.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559555. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559555/publicacao/15822420 (capturada em 2026-11-04T20:34:30Z, SHA-256 da fonte `4d6f3ee93303e5424b09353fbb21ee3045fb6a6d1c0738337daf7e6f575e661c`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1983-06-01-17.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559555. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: DA NOVA REDAÇÃO AOS ARTIGOS 8 E 116 DA RESOLUÇÃO 30, DE 31 DE OUTUBRO DE 1972 - REGIMENTO INTERNO.
 

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "e4f194b38c11ec82fb80bdf1d01e81683ce28635c8f094c6898939a1ed5c6d1e"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559919/publicacao/15724214 (capturada em 2026-11-04T19:57:09Z, SHA-256 da fonte `b69432dde852faaaf06c1b6c846f6f0303a27b479f89891cac1a4e6ad3c61b43`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1986-11-25-37.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559919. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559919/publicacao/15724214 (capturada em 2026-11-04T19:57:09Z, SHA-256 da fonte `b69432dde852faaaf06c1b6c846f6f0303a27b479f89891cac1a4e6ad3c61b43`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1986-11-25-37.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559919. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: AUTORIZA O SENHOR DEPUTADO MARIO JURUNA A PARTICIPAR DE MISSÃO CULTURAL NO EXTERIOR (TRIPOLI - LIBIA).
 

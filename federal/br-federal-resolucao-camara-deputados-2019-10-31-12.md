@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "9ee0edfa875f0d600d27ae46e672771483a23546b19c4f10c9ffdd339a31f170"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://www2.camara.leg.br/legin/fed/rescad/2019/resolucaodacamaradosdeputados-12-31-outubro-2019-789331-publicacaooriginal-159310-pl.html (capturada em 2026-11-04T20:37:42Z, SHA-256 da fonte `fc08872573a61adecb4eb8e4b282182c2d51181a495425e3329a9699d345e33d`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-2019-10-31-12.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/None. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://www2.camara.leg.br/legin/fed/rescad/2019/resolucaodacamaradosdeputados-12-31-outubro-2019-789331-publicacaooriginal-159310-pl.html (capturada em 2026-11-04T20:37:42Z, SHA-256 da fonte `fc08872573a61adecb4eb8e4b282182c2d51181a495425e3329a9699d345e33d`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-2019-10-31-12.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/None. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Estabelece o processo legislativo digital no âmbito da Câmara dos Deputados, e dá outras providências. Faço saber que a CÂMARA DOS DEPUTADOS aprovou e eu promulgo a seguinte Resolução: Art. 1º Esta Resolução altera o Regimento Interno da Câmara dos D
 

@@ -1,6 +1,6 @@
 <!-- nota-edicao:inicio -->
 
-> **Anexo recuperado — Presidência da República — Planalto.** Fonte do anexo: https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/decreto/d12343.htm (capturada em 2026-11-03T17:50:53Z, SHA-256 da fonte `9dee00181e809c1a856e850413f02a191cc0f0f92d7be858aaf6b255bea570f7`, SHA-256 do conteúdo sem script de proteção `93f59afa69cf4dafb388a26b94ce508884fc4e3a92affc45b2ef02974d9ef581`). Snapshot: `provas/decretos-atualizacao-14133/fontes/planalto-d12343.htm.xz`. Prova de cobertura de todas as linhas: `provas/decretos-atualizacao-14133/cobertura-anexos.json`.
+> **Anexo recuperado — Presidência da República — Planalto.** Fonte do anexo: https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/decreto/d12343.htm (capturada em 2026-11-03T17:50:53Z, SHA-256 da fonte `9dee00181e809c1a856e850413f02a191cc0f0f92d7be858aaf6b255bea570f7`, SHA-256 do conteúdo sem script de proteção `93f59afa69cf4dafb388a26b94ce508884fc4e3a92affc45b2ef02974d9ef581`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-atualizacao-14133/fontes/planalto-d12343.htm.xz`. Prova de cobertura de todas as linhas: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-atualizacao-14133/cobertura-anexos.json`.
 >
 > Este texto não substitui o publicado no DOU de 31.12.2024.
 >

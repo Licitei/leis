@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "c9919ca375f3cada060422dde7acd6272dd68a76ac877953845710e06e8360da"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/31825707/publicacao/31825816 (capturada em 2026-11-04T20:26:06Z, SHA-256 da fonte `55cab29939f4cb433cfd60b2f1311e79744b8de323f9315f4110c318de18a530`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2019-12-12-41.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/31825707. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/31825707/publicacao/31825816 (capturada em 2026-11-04T20:26:06Z, SHA-256 da fonte `55cab29939f4cb433cfd60b2f1311e79744b8de323f9315f4110c318de18a530`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2019-12-12-41.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/31825707. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Estado do Ceará a contratar operação de crédito externo, com garantia da República Federativa do Brasil, com o Banco Internacional para Reconstrução e Desenvolvimento (Bird), no valor de até US$ 100.000.000,00 (cem milhões de dólares dos Estados Unidos da América).
 

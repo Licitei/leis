@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "19e5815ee61d574f147d394d5924d671f46b76730b029e77012a3154f3c0cf9c"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/7a75cbac-0abf-498d-8277-5e8f5c8b5f1a/texto (capturada em 2026-11-04T20:10:52Z, SHA-256 da fonte `8c4e646ef01746e38ec52d3b24126fa8ef2ad67e13a1d4f87a1829d703d31ece`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-09-235.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43538048. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/7a75cbac-0abf-498d-8277-5e8f5c8b5f1a/texto (capturada em 2026-11-04T20:10:52Z, SHA-256 da fonte `8c4e646ef01746e38ec52d3b24126fa8ef2ad67e13a1d4f87a1829d703d31ece`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-09-235.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43538048. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a concessão outorgada à Radiodifusão Assisense Ltda. para explorar serviço de radiodifusão sonora em onda média, posteriormente adaptado para o serviço de radiodifusão sonora em frequência modulada, no Município de São Francisco de Assis, Estado do Rio Grande do Sul.
 

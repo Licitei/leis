@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 5
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "f5b9c9b0dee35e9e380105c2fb83772d6fcafecb731ddafb4c09424ebac60dd3"
-manifesto: "provas/especies-historicas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "ato-complementar-1965-1978"
 urn: "urn:lex:br:federal:ato.complementar:1972-06-08;95"
@@ -35,7 +35,7 @@ fonte_canal: "senado-sigen"
 
 <!-- nota-edicao:inicio -->
 
-> **Ato Complementar nº 95 de 08/06/1972 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/372565/publicacao/15643460 (capturada em 2026-11-04T19:33:19Z, SHA-256 `660aa43d3b0f96a009815d18fa89a545e2c9b84f27e49b2bdcfb448f5f6f5631`). Snapshot: `provas/especies-historicas/fontes/br-federal-ato-complementar-1972-06-08-95.html.xz`. O acervo não certifica vigência.
+> **Ato Complementar nº 95 de 08/06/1972 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/372565/publicacao/15643460 (capturada em 2026-11-04T19:33:19Z, SHA-256 `660aa43d3b0f96a009815d18fa89a545e2c9b84f27e49b2bdcfb448f5f6f5631`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/fontes/br-federal-ato-complementar-1972-06-08-95.html.xz`. O acervo não certifica vigência.
 >
 > Espécie: `ato-complementar` / série `ato-complementar-1965-1978`. Não misturar com lei complementar nem com emendas à CF/1988. Denominação e texto seguem a fonte, sem normalização editorial de natureza jurídica. Canal de captura: `senado-sigen` (normas.leg.br não indexa a maioria destas espécies históricas).
 >

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "a26449e22fefa73716b92509d81e7f753e5fcae718d31c5305bce08a259c9fb1"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/38031481/publicacao/38038158 (capturada em 2026-11-04T20:17:36Z, SHA-256 da fonte `2529c67205f050a4fe3f9c9878e5c16a06cb8869ae6f7aabb1875fb21bd20be9`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2023-12-26-46.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/38031481. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/38031481/publicacao/38038158 (capturada em 2026-11-04T20:17:36Z, SHA-256 da fonte `2529c67205f050a4fe3f9c9878e5c16a06cb8869ae6f7aabb1875fb21bd20be9`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2023-12-26-46.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/38031481. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Estado do Acre a contratar operação de crédito externo com o Fundo Financeiro para o Desenvolvimento da Bacia do Prata (Fonplata), com garantia da República Federativa do Brasil, no valor de até US$ 39.000.000,00 (trinta e nove milhões de dólares dos Estados Unidos da América).
 

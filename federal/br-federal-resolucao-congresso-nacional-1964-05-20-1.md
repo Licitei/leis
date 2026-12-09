@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "e6a6b32515ffc3aec3062be2d1481e1410bdc13ce76695d512b87056f114f5b1"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/561096/publicacao/15717432 (capturada em 2026-11-04T19:49:11Z, SHA-256 da fonte `0f66f67983c96449c03d49b47ccb043776e34faa621216809915cea91e66de40`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-1964-05-20-1.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561096. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/561096/publicacao/15717432 (capturada em 2026-11-04T19:49:11Z, SHA-256 da fonte `0f66f67983c96449c03d49b47ccb043776e34faa621216809915cea91e66de40`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-1964-05-20-1.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561096. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: ADAPTA O REGIMENTO COMUM AS DISPOSIÇÕES DO ATO INSTITUCIONAL.
 

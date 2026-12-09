@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "2ca0b81077caf310a76c56bb2c4781ebc53b18d5e7bb6acc06abbcd696e4d681"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/cc1af193-26f5-4bc8-aa73-8e24eef36e7b/texto (capturada em 2026-11-04T20:06:40Z, SHA-256 da fonte `6cf17c30e94b233fa0ee27a3e4489f8345a5d862c60c4f70d35ea960dec898f8`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-24-377.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43701020. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/cc1af193-26f5-4bc8-aa73-8e24eef36e7b/texto (capturada em 2026-11-04T20:06:40Z, SHA-256 da fonte `6cf17c30e94b233fa0ee27a3e4489f8345a5d862c60c4f70d35ea960dec898f8`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-24-377.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43701020. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que outorga permissão ao Instituto Federal de Educação, Ciência e Tecnologia do Paraná para explorar serviço de radiodifusão sonora em frequência modulada no Município de Telêmaco Borba, Estado do Paraná.
 

@@ -24,7 +24,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "0cdb58fd98ca8b8a2a04bcb0cb78f68fcf3ccace7601724c81930726da20f0e1"
-manifesto: "provas/federal-decretos-8001-9000/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/manifesto.json"
 contrato_versao: 1
 ---
 
@@ -32,13 +32,13 @@ contrato_versao: 1
 
 <!-- nota-edicao:inicio -->
 
-> **Edição histórica — Câmara dos Deputados — LegIn.** Fonte: https://www2.camara.gov.br/legin/fed/decret/2015/decreto-8394-28-janeiro-2015-780092-publicacaooriginal-146006-pe.html (capturada em 2026-11-04T20:21:06Z, SHA-256 da fonte `f2af0460ae61ed7731ca8af203592cc6ed40dc8bdc8500383872fb57f98a4840`, SHA-256 do conteúdo sem script de proteção `f2af0460ae61ed7731ca8af203592cc6ed40dc8bdc8500383872fb57f98a4840`). Snapshot: `provas/federal-decretos-8001-9000/fontes/camara-D8394.htm.xz`. O acervo não certifica vigência.
+> **Edição histórica — Câmara dos Deputados — LegIn.** Fonte: https://www2.camara.gov.br/legin/fed/decret/2015/decreto-8394-28-janeiro-2015-780092-publicacaooriginal-146006-pe.html (capturada em 2026-11-04T20:21:06Z, SHA-256 da fonte `f2af0460ae61ed7731ca8af203592cc6ed40dc8bdc8500383872fb57f98a4840`, SHA-256 do conteúdo sem script de proteção `f2af0460ae61ed7731ca8af203592cc6ed40dc8bdc8500383872fb57f98a4840`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/fontes/camara-D8394.htm.xz`. O acervo não certifica vigência.
 >
 > Página oficial da Câmara (publicação original). Notas, remissões, tabelas e trechos riscados da região normativa foram preservados literalmente.
 >
 > Texto entre `~~` é redação superada, vetada ou revogada que a fonte oficial mantém riscada; não é dispositivo em vigor. A presença deste arquivo no acervo não indica vigência.
 >
-> Prova de cobertura fonte→Markdown e reconversão: `provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2015-01-28-8394.json`.
+> Prova de cobertura fonte→Markdown e reconversão: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2015-01-28-8394.json`.
 
 <!-- nota-edicao:fim -->
 

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "666d5737a14d2595a615a12c30c02168d2d2ff5a8fae2105d08d8c62c5cd8387"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/e444cb28-5169-4f66-b234-dd949c2332e5/texto (capturada em 2026-11-05T13:03:01Z, SHA-256 da fonte `4dfbfe8b321a86929e9e6720afadb8bc1645e7b963915686012643b0765b9d50`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-01-253.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41796184. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/e444cb28-5169-4f66-b234-dd949c2332e5/texto (capturada em 2026-11-05T13:03:01Z, SHA-256 da fonte `4dfbfe8b321a86929e9e6720afadb8bc1645e7b963915686012643b0765b9d50`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-01-253.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41796184. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Unidos Para Comunicação Boa Nova em Pancas para executar serviço de radiodifusão comunitária no Município de Pancas, Estado do Espírito Santo.
 

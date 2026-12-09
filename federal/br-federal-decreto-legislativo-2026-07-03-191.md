@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "ac019e7c1a8bab47d8fe6fcf3d2d484ca088d9a3fa5ea0bbfbfe47407ec388b3"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/c52933a7-bbd8-4fbb-94c5-b0ccded16eff/texto (capturada em 2026-11-04T20:11:44Z, SHA-256 da fonte `00ecdc9a10287a6dec80c018c5b6d787a256a271efce4415413c44dbe2db64f1`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-03-191.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43486235. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/c52933a7-bbd8-4fbb-94c5-b0ccded16eff/texto (capturada em 2026-11-04T20:11:44Z, SHA-256 da fonte `00ecdc9a10287a6dec80c018c5b6d787a256a271efce4415413c44dbe2db64f1`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-03-191.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43486235. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Comunitária de Desenvolvimento Artístico e Cultural de Nhamundá para executar serviço de radiodifusão comunitária no Município de Nhamundá, Estado do Amazonas.
 

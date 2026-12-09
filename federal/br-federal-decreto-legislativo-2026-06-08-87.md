@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "6bf932fc91a0d64aefb0d2702517171f0ad51cd62b33b77b267f4a2070c18282"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/a379ea4e-2e6e-464d-bc8e-4ceb801d9e24/texto (capturada em 2026-11-05T12:56:49Z, SHA-256 da fonte `56f5067693e2962173fe2733aed9b018b38b2e4aea449664dca596c3a147449d`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-87.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43383900. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/a379ea4e-2e6e-464d-bc8e-4ceb801d9e24/texto (capturada em 2026-11-05T12:56:49Z, SHA-256 da fonte `56f5067693e2962173fe2733aed9b018b38b2e4aea449664dca596c3a147449d`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-87.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43383900. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a permissão outorgada à Rádio Sociedade FM Cidade das Montanhas Ltda. para explorar serviço de radiodifusão sonora em frequência modulada no Município de Urussanga, Estado de Santa Catarina.
 

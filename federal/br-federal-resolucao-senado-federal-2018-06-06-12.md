@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "090e07cc855f39e9c728b2d9a9de47e3fbd16fc068d18fb6a3871e42ae0537fc"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/26925348/publicacao/26925432 (capturada em 2026-11-05T11:22:10Z, SHA-256 da fonte `c8952b96c074dbc46352ad01c5c0e4d2aee967e9cf712278da6a0e82b17ccff3`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2018-06-06-12.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/26925348. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/26925348/publicacao/26925432 (capturada em 2026-11-05T11:22:10Z, SHA-256 da fonte `c8952b96c074dbc46352ad01c5c0e4d2aee967e9cf712278da6a0e82b17ccff3`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2018-06-06-12.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/26925348. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Município de Maracanaú (CE) a contratar operação de crédito externo, com garantia da República Federativa do Brasil, com o Banco Interamericano de Desenvolvimento (BID), no valor de até US$ 31.784.500,00 (trinta e um milhões, setecentos e oitenta e quatro mil e quinhentos dólares dos Estados Unidos da América), de principal.
 

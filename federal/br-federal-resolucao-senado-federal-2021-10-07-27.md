@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "d72e0a43f162a8c010d2c651b5397a4420046d904538cd1737e3f708036c76ed"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/35034064/publicacao/35034261 (capturada em 2026-11-04T20:23:26Z, SHA-256 da fonte `b415b8ece88f9fcfbe3b156e287ceb814fc6c2d86e0ae5b592940955b1bec709`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2021-10-07-27.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/35034064. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/35034064/publicacao/35034261 (capturada em 2026-11-04T20:23:26Z, SHA-256 da fonte `b415b8ece88f9fcfbe3b156e287ceb814fc6c2d86e0ae5b592940955b1bec709`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2021-10-07-27.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/35034064. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Estado da Bahia a contratar operação de crédito externo, com garantia da República Federativa do Brasil, com o Banco Interamericano de Desenvolvimento (BID), no valor de até US$ 40.000.000,00 (quarenta milhões de dólares dos Estados Unidos da América).
 

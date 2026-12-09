@@ -24,7 +24,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "7f9d2540c02dec7867be5be3acbaa3fe37d813d14e2c2140c113b7d0b7e12610"
-manifesto: "provas/federal-decretos-8001-9000/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/manifesto.json"
 contrato_versao: 1
 ---
 
@@ -32,13 +32,13 @@ contrato_versao: 1
 
 <!-- nota-edicao:inicio -->
 
-> **Edição histórica — Câmara dos Deputados — LegIn.** Fonte: https://www2.camara.gov.br/legin/fed/decret/2015/decreto-8508-25-agosto-2015-781454-publicacaooriginal-147939-pe.html (capturada em 2026-11-04T20:22:47Z, SHA-256 da fonte `133b8b37e8167c6ced0972bfc878044e1880480d29f962fd5e44c11c27b559bf`, SHA-256 do conteúdo sem script de proteção `133b8b37e8167c6ced0972bfc878044e1880480d29f962fd5e44c11c27b559bf`). Snapshot: `provas/federal-decretos-8001-9000/fontes/camara-D8508.htm.xz`. O acervo não certifica vigência.
+> **Edição histórica — Câmara dos Deputados — LegIn.** Fonte: https://www2.camara.gov.br/legin/fed/decret/2015/decreto-8508-25-agosto-2015-781454-publicacaooriginal-147939-pe.html (capturada em 2026-11-04T20:22:47Z, SHA-256 da fonte `133b8b37e8167c6ced0972bfc878044e1880480d29f962fd5e44c11c27b559bf`, SHA-256 do conteúdo sem script de proteção `133b8b37e8167c6ced0972bfc878044e1880480d29f962fd5e44c11c27b559bf`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/fontes/camara-D8508.htm.xz`. O acervo não certifica vigência.
 >
 > Página oficial da Câmara (publicação original). Notas, remissões, tabelas e trechos riscados da região normativa foram preservados literalmente.
 >
 > Texto entre `~~` é redação superada, vetada ou revogada que a fonte oficial mantém riscada; não é dispositivo em vigor. A presença deste arquivo no acervo não indica vigência.
 >
-> Prova de cobertura fonte→Markdown e reconversão: `provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2015-08-25-8508.json`.
+> Prova de cobertura fonte→Markdown e reconversão: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2015-08-25-8508.json`.
 
 <!-- nota-edicao:fim -->
 

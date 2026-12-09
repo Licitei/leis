@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "0a57d276f7a037696bd785ade437127209c18f44dd569edc50a457717ac1989d"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/561136/publicacao/15718191 (capturada em 2026-11-04T19:48:08Z, SHA-256 da fonte `4262e4f38e61557efd08bb8a3fab6ad00ec2e81d69d8f7a9dcaa4f46a9dccc2c`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-1988-08-17-2.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561136. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/561136/publicacao/15718191 (capturada em 2026-11-04T19:48:08Z, SHA-256 da fonte `4262e4f38e61557efd08bb8a3fab6ad00ec2e81d69d8f7a9dcaa4f46a9dccc2c`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-1988-08-17-2.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561136. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: DISPÕE SOBRE A CRIAÇÃO DE COMISSÃO PARLAMENTAR MISTA DE INQUERITO DESTINADA A APURAR AS CAUSAS DA CRISE NO ESPORTE, ESPECIALMENTE NO FUTEBOL.
 

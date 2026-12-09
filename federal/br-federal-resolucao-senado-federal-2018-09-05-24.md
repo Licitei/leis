@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "61b26e12b9c5f8bcbddfe968d166cb92f616810280af82470871ca86b40c0d6e"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/27471586/publicacao/27471927 (capturada em 2026-11-05T11:21:40Z, SHA-256 da fonte `462739160967489a3dbe9db8be68bf55ddbd20c98685767c53537badea37edb7`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2018-09-05-24.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/27471586. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/27471586/publicacao/27471927 (capturada em 2026-11-05T11:21:40Z, SHA-256 da fonte `462739160967489a3dbe9db8be68bf55ddbd20c98685767c53537badea37edb7`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2018-09-05-24.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/27471586. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza a República Federativa do Brasil a celebrar acordo de reestruturação de seus créditos junto à República do Iraque, no valor de US$ 44.172.115,21 (quarenta e quatro milhões, cento e setenta e dois mil, cento e quinze dólares dos Estados Unidos da América e vinte e um centavos).
 

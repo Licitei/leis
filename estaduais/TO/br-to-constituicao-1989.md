@@ -1,6 +1,6 @@
 <!-- nota-edicao:inicio -->
 
-> **Constituição do Estado do Tocantins recuperada de fonte oficial (ALETO).** Fonte: https://www.al.to.leg.br/documento/visualizar?documento.codigo=66. Captura em 2026-11-04T20:18:31Z. SHA-256 do conteúdo `14d928f5a4e381facd9a6daf1f7423d29745d98db3b20d3777f83916e52dd10b`. Snapshot: `provas/constituicoes-estaduais/TO/fontes/aleto-constituicao-1989.pdf.xz`.
+> **Constituição do Estado do Tocantins recuperada de fonte oficial (ALETO).** Fonte: https://www.al.to.leg.br/documento/visualizar?documento.codigo=66. Captura em 2026-11-04T20:18:31Z. SHA-256 do conteúdo `14d928f5a4e381facd9a6daf1f7423d29745d98db3b20d3777f83916e52dd10b`. Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/constituicoes-estaduais/TO/fontes/aleto-constituicao-1989.pdf.xz`.
 >
 > Edição: compilada-informada-pela-fonte. Trechos riscados (`<s>`/`<strike>`) convertidos para `~~…~~` quando presentes no HTML. Não certifica vigência. Lista autônoma de emendas constitucionais estaduais aplicadas permanece pendente de inventário próprio.
 

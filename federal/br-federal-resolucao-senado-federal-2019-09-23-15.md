@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "b1cb6161df02f802ef8dd8b2a48291c371c281a2e655751e6ed8d28dd79d36cf"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/31432607/publicacao/31432650 (capturada em 2026-11-05T11:20:23Z, SHA-256 da fonte `7c395552cc3f0f96cfaa0dcb4fe9b82b4af880f689e9ff642288986a1c2266f8`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2019-09-23-15.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/31432607. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/31432607/publicacao/31432650 (capturada em 2026-11-05T11:20:23Z, SHA-256 da fonte `7c395552cc3f0f96cfaa0dcb4fe9b82b4af880f689e9ff642288986a1c2266f8`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2019-09-23-15.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/31432607. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Denomina "Jornalista João Cláudio Netto Estrella" espaço localizado nas dependências da Agência Senado.
 

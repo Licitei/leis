@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "a8c2997f508d4f2ac179d2b713947fdd91bd8a5d4967d42056c527a53594c1c8"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/88b400c6-fb15-44fb-93b1-c6a2c6c81386/texto (capturada em 2026-11-05T12:59:53Z, SHA-256 da fonte `5dc8277740fcbed37f06d0e1ad923816892138421d90e5ef6f15f233a594d774`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-23-303.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41882712. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/88b400c6-fb15-44fb-93b1-c6a2c6c81386/texto (capturada em 2026-11-05T12:59:53Z, SHA-256 da fonte `5dc8277740fcbed37f06d0e1ad923816892138421d90e5ef6f15f233a594d774`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-23-303.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41882712. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que outorga permissão à Empresa de Comunicação do Sul Ltda. para explorar serviço de radiodifusão sonora em frequência modulada no Município de São Lourenço do Sul, Estado do Rio Grande do Sul.
 

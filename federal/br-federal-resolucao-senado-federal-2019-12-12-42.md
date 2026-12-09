@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "96b59964bd11539e83674ef42042c6c2e3ec9dda76037372ba46b0ef26f2913e"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/31825737/publicacao/31825824 (capturada em 2026-11-04T20:26:04Z, SHA-256 da fonte `77729570a2d3646bcaed92b58e63c97bdfc8d0044af839cda5802bdb4a7dd947`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2019-12-12-42.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/31825737. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/31825737/publicacao/31825824 (capturada em 2026-11-04T20:26:04Z, SHA-256 da fonte `77729570a2d3646bcaed92b58e63c97bdfc8d0044af839cda5802bdb4a7dd947`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2019-12-12-42.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/31825737. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Estado do Paraná a contratar operação de crédito externo, com garantia da República Federativa do Brasil, com o Banco Interamericano de Desenvolvimento (BID), no valor de até US$ 118.370.000,00 (cento e dezoito milhões, trezentos e setenta mil dólares dos Estados Unidos da América).
 

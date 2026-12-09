@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "dc5537951715895c74eb2fcab8194185354de2ebfd3ea9eb79b5a342e3f85ee5"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/1e5a1e25-4a72-4de7-836d-02909c916ae1/texto (capturada em 2026-11-04T20:09:24Z, SHA-256 da fonte `9c50ca65532c3bcd7a81b0818829c27ecd3cc390e914729ab21f213bc738a6df`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-16-267.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43563648. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/1e5a1e25-4a72-4de7-836d-02909c916ae1/texto (capturada em 2026-11-04T20:09:24Z, SHA-256 da fonte `9c50ca65532c3bcd7a81b0818829c27ecd3cc390e914729ab21f213bc738a6df`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-16-267.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43563648. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação de Amigos Moradores do Bairro Centro - AMICENTRO para executar serviço de radiodifusão comunitária no Município de Salto do Jacuí, Estado do Rio Grande do Sul.
 

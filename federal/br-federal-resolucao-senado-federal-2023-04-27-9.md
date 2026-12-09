@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "b7e35bb72e4bc06453c1665f5abb79874d941b115baea4744611b4ffeb7cf836"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/37000451/publicacao/37001196 (capturada em 2026-11-04T20:19:56Z, SHA-256 da fonte `e98d5fde2d0ef5ae2da54cea5080d3503b767730c218d4f3d6293e58a849b76c`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2023-04-27-9.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/37000451. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/37000451/publicacao/37001196 (capturada em 2026-11-04T20:19:56Z, SHA-256 da fonte `e98d5fde2d0ef5ae2da54cea5080d3503b767730c218d4f3d6293e58a849b76c`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2023-04-27-9.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/37000451. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Município do Recife, no Estado de Pernambuco, a contratar operação de crédito externo com o Banco Interamericano de Desenvolvimento (BID), com garantia da República Federativa do Brasil, no valor de até US$ 260.000.000,00 (duzentos e sessenta milhões de dólares dos Estados Unidos da América).
 

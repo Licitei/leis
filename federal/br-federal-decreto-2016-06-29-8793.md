@@ -24,7 +24,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "e64ca1b4a52dc70fffa74b583ee3bc8124ea732c35080fb0850001e96cd652f8"
-manifesto: "provas/federal-decretos-8001-9000/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/manifesto.json"
 contrato_versao: 1
 ---
 
@@ -32,13 +32,13 @@ contrato_versao: 1
 
 <!-- nota-edicao:inicio -->
 
-> **Edição histórica — Câmara dos Deputados — LegIn.** Fonte: https://www2.camara.gov.br/legin/fed/decret/2016/decreto-8793-29-junho-2016-783289-publicacaooriginal-150681-pe.html (capturada em 2026-11-04T20:29:54Z, SHA-256 da fonte `d75eac71da2866929fbd2aab3939707f8cf8d3d7e2d52392a03e2500c75c7954`, SHA-256 do conteúdo sem script de proteção `d75eac71da2866929fbd2aab3939707f8cf8d3d7e2d52392a03e2500c75c7954`). Snapshot: `provas/federal-decretos-8001-9000/fontes/camara-D8793.htm.xz`. O acervo não certifica vigência.
+> **Edição histórica — Câmara dos Deputados — LegIn.** Fonte: https://www2.camara.gov.br/legin/fed/decret/2016/decreto-8793-29-junho-2016-783289-publicacaooriginal-150681-pe.html (capturada em 2026-11-04T20:29:54Z, SHA-256 da fonte `d75eac71da2866929fbd2aab3939707f8cf8d3d7e2d52392a03e2500c75c7954`, SHA-256 do conteúdo sem script de proteção `d75eac71da2866929fbd2aab3939707f8cf8d3d7e2d52392a03e2500c75c7954`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/fontes/camara-D8793.htm.xz`. O acervo não certifica vigência.
 >
 > Página oficial da Câmara (publicação original). Notas, remissões, tabelas e trechos riscados da região normativa foram preservados literalmente.
 >
 > Texto entre `~~` é redação superada, vetada ou revogada que a fonte oficial mantém riscada; não é dispositivo em vigor. A presença deste arquivo no acervo não indica vigência.
 >
-> Prova de cobertura fonte→Markdown e reconversão: `provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2016-06-29-8793.json`.
+> Prova de cobertura fonte→Markdown e reconversão: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2016-06-29-8793.json`.
 
 <!-- nota-edicao:fim -->
 

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "7e773920e7141a4b4ce3422a0554b87ecd198e2b37dc0bb898c60720db547aaa"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/35216515/publicacao/35217883 (capturada em 2026-11-04T20:22:58Z, SHA-256 da fonte `64f50cb1265fceed649dab85758dd18ddf6b9eeef89e125ca9ad5bd99a5345bf`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2021-12-02-37.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/35216515. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/35216515/publicacao/35217883 (capturada em 2026-11-04T20:22:58Z, SHA-256 da fonte `64f50cb1265fceed649dab85758dd18ddf6b9eeef89e125ca9ad5bd99a5345bf`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2021-12-02-37.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/35216515. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Município de Indaiatuba (SP) a contratar operação de crédito externo com o Fundo Financeiro para o Desenvolvimento da Bacia do Prata (Fonplata), com garantia da República Federativa do Brasil, no valor de até US$ 30.000.000,00 (trinta milhões de dólares dos Estados Unidos da América).
 

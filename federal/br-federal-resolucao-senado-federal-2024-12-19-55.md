@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "207e961ad3008e866ef8b85130ed87aa939762ab0f55ecac3d449f5a5d7fc8e5"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/39978845/publicacao/39980276 (capturada em 2026-11-04T20:14:23Z, SHA-256 da fonte `5229199d78e0e6aa3493bb16069e7881fb01c0fd8329b0dcb0a0a2e88bd4632f`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2024-12-19-55.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/39978845. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/39978845/publicacao/39980276 (capturada em 2026-11-04T20:14:23Z, SHA-256 da fonte `5229199d78e0e6aa3493bb16069e7881fb01c0fd8329b0dcb0a0a2e88bd4632f`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2024-12-19-55.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/39978845. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Institui a Frente Parlamentar de Apoio à Cibersegurança e à Defesa Cibernética.
 

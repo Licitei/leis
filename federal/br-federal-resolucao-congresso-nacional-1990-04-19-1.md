@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "806cfdc0f9dc9a7f3930e66425d571b6bd04f87d94666db74a7f4f98a082718b"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/561108/publicacao/15646440 (capturada em 2026-11-04T19:47:54Z, SHA-256 da fonte `57ca099aab284d8ab9ccae39630887d85451d860f1c5393df6fbc3b288cb836a`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-1990-04-19-1.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561108. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/561108/publicacao/15646440 (capturada em 2026-11-04T19:47:54Z, SHA-256 da fonte `57ca099aab284d8ab9ccae39630887d85451d860f1c5393df6fbc3b288cb836a`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-1990-04-19-1.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561108. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: DISPÕE SOBRE A CRIAÇÃO DA COMISSÃO PARLAMENTAR MISTA DE INQUERITO DESTINADA A INVESTIGAR O PROGRAMA AUTONOMO DE ENERGIA NUCLEAR.
 

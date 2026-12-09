@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "30386e635a70d9e849e8bcc8a6bd0344bd227b232bfc42cc111aadbe9c0cb16f"
-manifesto: "provas/mps-pre-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pre-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:1998-06-30;1701-11"
@@ -34,7 +34,7 @@ tipo_catalogo: "MPV-cs"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 1701, reedição 11 de 1998-06-30 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/78ce31d2-1c08-4949-b4ca-f86e3b9ea09d/texto (capturada em 2026-11-04T20:44:09Z, SHA-256 `0f49204841e42e3bee9dc2a954f4bb59482334a43b7335ceff25a5af231585a3`). Snapshot: `provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-06-30-1701-11.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 1701, reedição 11 de 1998-06-30 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/78ce31d2-1c08-4949-b4ca-f86e3b9ea09d/texto (capturada em 2026-11-04T20:44:09Z, SHA-256 `0f49204841e42e3bee9dc2a954f4bb59482334a43b7335ceff25a5af231585a3`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-06-30-1701-11.html.xz`. O acervo não certifica vigência.
 >
 > Série histórica pré-EC 32/2001 (issue #95). Tipo de catálogo: `MPV-cs`. Identidade `numero[-reedicao]` preservada; não fundir com a numeração contínua pós-11/09/2001 (#84).
 >

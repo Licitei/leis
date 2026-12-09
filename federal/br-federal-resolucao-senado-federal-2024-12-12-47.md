@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "782f6977c275648f6f2737bb8b2ae54e5cd54f697ce58704c375ff4a9ee71cb7"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/39941451/publicacao/39943297 (capturada em 2026-11-04T20:15:19Z, SHA-256 da fonte `b2846db00d505f3e9241cfd96887cd96cbf662962981ad319dbfa1c3f55e630f`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2024-12-12-47.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/39941451. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/39941451/publicacao/39943297 (capturada em 2026-11-04T20:15:19Z, SHA-256 da fonte `b2846db00d505f3e9241cfd96887cd96cbf662962981ad319dbfa1c3f55e630f`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2024-12-12-47.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/39941451. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza a contratação de operação de crédito externo entre o Município de Porto Alegre, no Estado do Rio Grande do Sul, e o Kreditanstalt für Wiederaufbau (KfW), com garantia da União, no valor de € 100.000.000,00 (cem milhões de euros).
 

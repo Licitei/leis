@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "55b0d31a204f89dee351f252d4072e4d5479b2d6dce0fb120bf810e122ae04d9"
-manifesto: "provas/mps-pre-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pre-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:1998-05-14;1639-41"
@@ -34,7 +34,7 @@ tipo_catalogo: "MPV-cs"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 1639, reedição 41 de 1998-05-14 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/57d0b1f9-89d6-421b-8608-62167b846bbd/texto (capturada em 2026-11-04T20:45:20Z, SHA-256 `740f91d0998db413c7ca1bf617a4899a4a5d7115d0b4d4899fd6bf2ca01d102c`). Snapshot: `provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-05-14-1639-41.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 1639, reedição 41 de 1998-05-14 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/57d0b1f9-89d6-421b-8608-62167b846bbd/texto (capturada em 2026-11-04T20:45:20Z, SHA-256 `740f91d0998db413c7ca1bf617a4899a4a5d7115d0b4d4899fd6bf2ca01d102c`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-05-14-1639-41.html.xz`. O acervo não certifica vigência.
 >
 > Série histórica pré-EC 32/2001 (issue #95). Tipo de catálogo: `MPV-cs`. Identidade `numero[-reedicao]` preservada; não fundir com a numeração contínua pós-11/09/2001 (#84).
 >

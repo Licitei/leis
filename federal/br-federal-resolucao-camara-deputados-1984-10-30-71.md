@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "00cd39a832a05ee69497d5ccdfda4390937779265cb4de57604244c61b149e58"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560273/publicacao/15822214 (capturada em 2026-11-04T20:30:19Z, SHA-256 da fonte `210073171b24e6f443b37e3c151e315c26cc1dfff50205b02addabfb72d45808`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-10-30-71.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560273. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560273/publicacao/15822214 (capturada em 2026-11-04T20:30:19Z, SHA-256 da fonte `210073171b24e6f443b37e3c151e315c26cc1dfff50205b02addabfb72d45808`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-10-30-71.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560273. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: AUTORIZA A SENHORA DEPUTADA MYRTHES BEVILACQUA A PARTICIPAR DE MISSÃO CULTURAL NO EXTERIOR.
 

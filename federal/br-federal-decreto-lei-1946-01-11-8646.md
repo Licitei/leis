@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "bac0d6b69fa02598afcc027834a9cd47b050fa4cbed6bb73b197a6ee470e1724"
-manifesto: "provas/decretos-leis-lacunas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "decreto-lei"
 urn: "urn:lex:br:federal:decreto.lei:1946-01-11;8646"
@@ -34,7 +34,7 @@ tipo_catalogo: "DEL"
 
 <!-- nota-edicao:inicio -->
 
-> **Decreto-Lei nº 8646 de 1946-01-11 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/49b4e2a0-9254-4e3e-8f8a-04657f81fe7c/texto (capturada em 2026-11-04T19:32:15Z, SHA-256 `99310b7f7fef2215371a0d9d0dc17c7c581bdb272afda5f68b20ee27671e3180`). Snapshot: `provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1946-01-11-8646.html.xz`. O acervo não certifica vigência.
+> **Decreto-Lei nº 8646 de 1946-01-11 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/49b4e2a0-9254-4e3e-8f8a-04657f81fe7c/texto (capturada em 2026-11-04T19:32:15Z, SHA-256 `99310b7f7fef2215371a0d9d0dc17c7c581bdb272afda5f68b20ee27671e3180`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1946-01-11-8646.html.xz`. O acervo não certifica vigência.
 >
 > Tipo de catálogo Senado: `DEL`. Subtipo `DEL-mpv` (se aplicável) é preservado; vínculos de conversão em MPV exigem evidência própria, sem fusão de documentos.
 >

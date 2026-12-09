@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "e15dcf18e06f6da1ab9fd2ca63c3d5dff4c43ad580ce76bed79808e594b94dd2"
-manifesto: "provas/decretos-leis-lacunas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "decreto-lei"
 urn: "urn:lex:br:federal:decreto.lei:1944-12-19;7170"
@@ -34,7 +34,7 @@ tipo_catalogo: "DEL"
 
 <!-- nota-edicao:inicio -->
 
-> **Decreto-Lei nº 7170 de 1944-12-19 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/85c26f1d-e73c-4e03-ba64-08f2226860f4/texto (capturada em 2026-11-04T19:32:52Z, SHA-256 `445d406ab2d9fc6458539c0efdc822d512f6a544542ae95572c4e8e3f12d6829`). Snapshot: `provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1944-12-19-7170.html.xz`. O acervo não certifica vigência.
+> **Decreto-Lei nº 7170 de 1944-12-19 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/85c26f1d-e73c-4e03-ba64-08f2226860f4/texto (capturada em 2026-11-04T19:32:52Z, SHA-256 `445d406ab2d9fc6458539c0efdc822d512f6a544542ae95572c4e8e3f12d6829`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1944-12-19-7170.html.xz`. O acervo não certifica vigência.
 >
 > Tipo de catálogo Senado: `DEL`. Subtipo `DEL-mpv` (se aplicável) é preservado; vínculos de conversão em MPV exigem evidência própria, sem fusão de documentos.
 >

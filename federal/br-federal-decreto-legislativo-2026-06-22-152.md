@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "3aed26ab4aa7ed13d47791723aae26bc85a400a5d2b6be12e79f033d0e0d4636"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/c8daa5d4-34ef-4c25-a1cb-e323f0c534d8/texto (capturada em 2026-11-04T20:12:14Z, SHA-256 da fonte `315f4db6c9a4c72c63f0df27c8bdb79c10a24ac719b8ed91a827e001061f76f1`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-22-152.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43446195. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/c8daa5d4-34ef-4c25-a1cb-e323f0c534d8/texto (capturada em 2026-11-04T20:12:14Z, SHA-256 da fonte `315f4db6c9a4c72c63f0df27c8bdb79c10a24ac719b8ed91a827e001061f76f1`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-22-152.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43446195. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Comunitária da Comunicação para o Desenvolvimento Social, Cultural e Artístico de Varzedo para executar serviço de radiodifusão comunitária no Município de Varzedo, Estado da Bahia.
 

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "60b1ff2a16a77c4233af9cf3cb108f352823981c3edff9d1d4a1afa8196b135d"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/26540413/publicacao/31222740 (capturada em 2026-11-05T11:22:29Z, SHA-256 da fonte `d5a26382a8f48f103cce84bf9a804dd9f6b6b76bf6319afb037b213a033f4fd1`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2018-04-17-4.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/26540413. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/26540413/publicacao/31222740 (capturada em 2026-11-05T11:22:29Z, SHA-256 da fonte `d5a26382a8f48f103cce84bf9a804dd9f6b6b76bf6319afb037b213a033f4fd1`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2018-04-17-4.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/26540413. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza a República Federativa do Brasil a contratar operação de crédito externo com o Banco Internacional para Reconstrução e Desenvolvimento (Bird) no valor de até US$ 250.000.000,00 (duzentos e cinquenta milhões de dólares dos Estados Unidos da América).
 

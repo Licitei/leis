@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "a2bfa667136e44d06acf6bd8e49409030d3b5a49cb484d7326e100a472aa842d"
-manifesto: "provas/mps-pre-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pre-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:1998-07-27;1640-5"
@@ -34,7 +34,7 @@ tipo_catalogo: "MPV-cs"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 1640, reedição 5 de 1998-07-27 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/024dca6f-90d4-43bf-a031-4a9d42754fee/texto (capturada em 2026-11-04T20:43:54Z, SHA-256 `811c890bf2c4b3d4a3179ab1564449d608f1e7476e1bdaf68cd6138ce53c0c23`). Snapshot: `provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-07-27-1640-5.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 1640, reedição 5 de 1998-07-27 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/024dca6f-90d4-43bf-a031-4a9d42754fee/texto (capturada em 2026-11-04T20:43:54Z, SHA-256 `811c890bf2c4b3d4a3179ab1564449d608f1e7476e1bdaf68cd6138ce53c0c23`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-07-27-1640-5.html.xz`. O acervo não certifica vigência.
 >
 > Série histórica pré-EC 32/2001 (issue #95). Tipo de catálogo: `MPV-cs`. Identidade `numero[-reedicao]` preservada; não fundir com a numeração contínua pós-11/09/2001 (#84).
 >

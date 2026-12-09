@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "de900c5364cac4c1a1143775a45bc606a688548353f7a3ab6b1aca3cf2b8eaf6"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/ae186828-e936-4b43-814f-6bbe127ea3ac/texto (capturada em 2026-11-04T19:49:58Z, SHA-256 da fonte `b2e47aaf60cbac99d625eadbd6865163e0e59c3fc9c7627eaefc62335f3e9438`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-09-16-412.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43927477. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/ae186828-e936-4b43-814f-6bbe127ea3ac/texto (capturada em 2026-11-04T19:49:58Z, SHA-256 da fonte `b2e47aaf60cbac99d625eadbd6865163e0e59c3fc9c7627eaefc62335f3e9438`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-09-16-412.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43927477. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a permissão outorgada à Go'el Ltda. para explorar serviço de radiodifusão sonora em frequência modulada no Município de Muzambinho, Estado de Minas Gerais.
 

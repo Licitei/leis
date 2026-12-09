@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "2f2b1bc27063a67be0b870143b4adb16863d98ab4b87c7373eb68f41a188fb27"
-manifesto: "provas/mps-pre-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pre-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:1998-06-30;1694-7"
@@ -34,7 +34,7 @@ tipo_catalogo: "MPV-cs"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 1694, reedição 7 de 1998-06-30 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/a3a8eaff-0740-43a4-ba02-3559fe1af1fa/texto (capturada em 2026-11-04T20:44:05Z, SHA-256 `65448726f220d8f05c2bf4e0e42914375902ccc80e141a54628625b28f2688f5`). Snapshot: `provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-06-30-1694-7.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 1694, reedição 7 de 1998-06-30 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/a3a8eaff-0740-43a4-ba02-3559fe1af1fa/texto (capturada em 2026-11-04T20:44:05Z, SHA-256 `65448726f220d8f05c2bf4e0e42914375902ccc80e141a54628625b28f2688f5`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-06-30-1694-7.html.xz`. O acervo não certifica vigência.
 >
 > Série histórica pré-EC 32/2001 (issue #95). Tipo de catálogo: `MPV-cs`. Identidade `numero[-reedicao]` preservada; não fundir com a numeração contínua pós-11/09/2001 (#84).
 >

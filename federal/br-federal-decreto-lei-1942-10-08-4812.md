@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "d361271c87c739715a433e9be58a2f00ee791372d34070df2d23249146858b32"
-manifesto: "provas/decretos-leis-lacunas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "decreto-lei"
 urn: "urn:lex:br:federal:decreto.lei:1942-10-08;4812"
@@ -34,7 +34,7 @@ tipo_catalogo: "DEL"
 
 <!-- nota-edicao:inicio -->
 
-> **Decreto-Lei nº 4812 de 1942-10-08 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/31028057-1cd4-455c-9deb-b07ffe6b6921/texto (capturada em 2026-11-04T20:46:02Z, SHA-256 `0cf8eb4e4b9a20a91a388cd709dfa9ba1ba96e2b4d1bde827a9c26c8fda937d1`). Snapshot: `provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1942-10-08-4812.html.xz`. O acervo não certifica vigência.
+> **Decreto-Lei nº 4812 de 1942-10-08 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/31028057-1cd4-455c-9deb-b07ffe6b6921/texto (capturada em 2026-11-04T20:46:02Z, SHA-256 `0cf8eb4e4b9a20a91a388cd709dfa9ba1ba96e2b4d1bde827a9c26c8fda937d1`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1942-10-08-4812.html.xz`. O acervo não certifica vigência.
 >
 > Tipo de catálogo Senado: `DEL`. Subtipo `DEL-mpv` (se aplicável) é preservado; vínculos de conversão em MPV exigem evidência própria, sem fusão de documentos.
 >

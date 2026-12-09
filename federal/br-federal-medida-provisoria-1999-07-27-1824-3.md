@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "818b6f85977d9b3c8086ce49dfe27732897f8d1e3400c44981b8d8c2caa72100"
-manifesto: "provas/mps-pre-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pre-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:1999-07-27;1824-3"
@@ -34,12 +34,12 @@ tipo_catalogo: "MPV-cs"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 1824, reedição 3 de 1999-07-27 — publicação original com anexos Câmara.** Fonte: https://normas.leg.br/api/public/binario/6a4efd3e-336a-46e9-93b4-4bc6d632a0ce/texto (capturada em 2026-11-04T19:31:34Z, SHA-256 `f9f8a18ba27285f9639e555877a867b2f4ea4f25d8815968c442183fa73ea49e`). Snapshot: `provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1999-07-27-1824-3.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 1824, reedição 3 de 1999-07-27 — publicação original com anexos Câmara.** Fonte: https://normas.leg.br/api/public/binario/6a4efd3e-336a-46e9-93b4-4bc6d632a0ce/texto (capturada em 2026-11-04T19:31:34Z, SHA-256 `f9f8a18ba27285f9639e555877a867b2f4ea4f25d8815968c442183fa73ea49e`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1999-07-27-1824-3.html.xz`. O acervo não certifica vigência.
 >
 > Série histórica pré-EC 32/2001 (issue #95). Tipo de catálogo: `MPV-cs`. Identidade `numero[-reedicao]` preservada; não fundir com a numeração contínua pós-11/09/2001 (#84).
 >
 > Anexos recuperados da Câmara (LexML→norma-pe), `.doc`→HTML→Markdown, no lugar do placeholder oficial do HTML normas.leg.br:
-> - `https://www2.camara.leg.br/legin/fed/medpro/1999/medidaprovisoria-1824-3-27-julho-1999-377529-anexo1-pe.doc` (SHA-256 `09510fe98836c2d7bae5e206b63c2c159c2590f6bdcb4286c75f2b16ef8da963`, snapshot `provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-1999-07-27-1824-3.0.medidaprovisoria-1824-3-27-julho-1999-377529-anexo1-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/1999/medidaprovisoria-1824-3-27-julho-1999-377529-anexo1-pe.doc` (SHA-256 `09510fe98836c2d7bae5e206b63c2c159c2590f6bdcb4286c75f2b16ef8da963`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-1999-07-27-1824-3.0.medidaprovisoria-1824-3-27-julho-1999-377529-anexo1-pe.doc.xz`)
 >
 > Conversão/efeitos somente com evidência documentada; filtros #70 / rastreador #83.
 

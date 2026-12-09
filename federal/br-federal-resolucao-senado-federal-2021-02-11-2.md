@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "62c3b80663c9e84ee0153b375cde663d08d101ff2c8469055a35d48d35b2499d"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/33230574/publicacao/33231028 (capturada em 2026-11-04T20:24:31Z, SHA-256 da fonte `1c8e7097a383fec68b1c2792c5348503e468bc27e8e051525044b435f31342b8`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2021-02-11-2.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/33230574. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/33230574/publicacao/33231028 (capturada em 2026-11-04T20:24:31Z, SHA-256 da fonte `1c8e7097a383fec68b1c2792c5348503e468bc27e8e051525044b435f31342b8`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2021-02-11-2.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/33230574. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza a República Federativa do Brasil a contratar operação de crédito externo, no valor total de até US$ 1.000.000.000,00 (um bilhão de dólares dos Estados Unidos da América), com o Banco Internacional para Reconstrução e Desenvolvimento (Bird).
 

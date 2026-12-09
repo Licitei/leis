@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "a0dc71134e029bdad00757d1641bde196300b5d7994a1554a43ac733e71776fb"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560113/publicacao/15645029 (capturada em 2026-11-04T20:31:05Z, SHA-256 da fonte `de0eea3a0c354abeb249f6e9868628defbf2b591e4bb2696a06c99c9ef61e383`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-09-24-51.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560113. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560113/publicacao/15645029 (capturada em 2026-11-04T20:31:05Z, SHA-256 da fonte `de0eea3a0c354abeb249f6e9868628defbf2b591e4bb2696a06c99c9ef61e383`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-09-24-51.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560113. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: ALTERA A RESOLUÇÃO 19, DE 1980, E DA OUTRAS PROVIDENCIAS.
 

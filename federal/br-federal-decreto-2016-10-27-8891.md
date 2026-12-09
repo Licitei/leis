@@ -24,7 +24,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "382e1afa60548b1117cd71b58f38b18c39e0db2c1531e58f5a1c0290a237c9f4"
-manifesto: "provas/federal-decretos-8001-9000/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/manifesto.json"
 contrato_versao: 1
 ---
 
@@ -32,13 +32,13 @@ contrato_versao: 1
 
 <!-- nota-edicao:inicio -->
 
-> **Edição histórica — Câmara dos Deputados — LegIn.** Fonte: https://www2.camara.gov.br/legin/fed/decret/2016/decreto-8891-27-outubro-2016-783853-publicacaooriginal-151335-pe.html (capturada em 2026-11-04T20:33:44Z, SHA-256 da fonte `f035658603828476f805c92639f7654e822e3278887af828641fb7e76c756915`, SHA-256 do conteúdo sem script de proteção `f035658603828476f805c92639f7654e822e3278887af828641fb7e76c756915`). Snapshot: `provas/federal-decretos-8001-9000/fontes/camara-D8891.htm.xz`. O acervo não certifica vigência.
+> **Edição histórica — Câmara dos Deputados — LegIn.** Fonte: https://www2.camara.gov.br/legin/fed/decret/2016/decreto-8891-27-outubro-2016-783853-publicacaooriginal-151335-pe.html (capturada em 2026-11-04T20:33:44Z, SHA-256 da fonte `f035658603828476f805c92639f7654e822e3278887af828641fb7e76c756915`, SHA-256 do conteúdo sem script de proteção `f035658603828476f805c92639f7654e822e3278887af828641fb7e76c756915`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/fontes/camara-D8891.htm.xz`. O acervo não certifica vigência.
 >
 > Página oficial da Câmara (publicação original). Notas, remissões, tabelas e trechos riscados da região normativa foram preservados literalmente.
 >
 > Texto entre `~~` é redação superada, vetada ou revogada que a fonte oficial mantém riscada; não é dispositivo em vigor. A presença deste arquivo no acervo não indica vigência.
 >
-> Prova de cobertura fonte→Markdown e reconversão: `provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2016-10-27-8891.json`.
+> Prova de cobertura fonte→Markdown e reconversão: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2016-10-27-8891.json`.
 
 <!-- nota-edicao:fim -->
 

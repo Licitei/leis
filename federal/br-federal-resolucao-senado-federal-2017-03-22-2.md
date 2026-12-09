@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "756cfd3c0acf4ad94aa7d276516015b1fc8e7e5a5f780de7cfad60babb9920ab"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/17664695/publicacao/17664704 (capturada em 2026-11-05T11:23:45Z, SHA-256 da fonte `4acc2db68f1d2fbdd749b3dcdeceb3f9db674cb9af19bb4782c5ef6a4b1721b2`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2017-03-22-2.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/17664695. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/17664695/publicacao/17664704 (capturada em 2026-11-05T11:23:45Z, SHA-256 da fonte `4acc2db68f1d2fbdd749b3dcdeceb3f9db674cb9af19bb4782c5ef6a4b1721b2`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2017-03-22-2.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/17664695. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Município de Salvador (BA) a contratar operação de crédito externo, com garantia da União, com o Banco Interamericano de Desenvolvimento (BID), no valor de até US$ 52.512.340,00 (cinquenta e dois milhões, quinhentos e doze mil, trezentos e quarenta dólares dos Estados Unidos da América).
 

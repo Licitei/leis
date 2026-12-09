@@ -25,7 +25,7 @@ tabelas: 4
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "a5c8a917c63998a2cca45b83bf6deb2c11c77269d12043b731e0401c710029ad"
-manifesto: "provas/mps-pos-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pos-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:2005-03-03;241"
@@ -33,15 +33,15 @@ urn: "urn:lex:br:federal:medida.provisoria:2005-03-03;241"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 241 de 2005-03-03 — publicação original (normas.leg.br/Senado)** com anexos Câmara.** Fonte corpo: https://normas.leg.br/api/public/binario/0e34d1a2-0ca9-473c-a6ca-4b119cbbe4ff/texto (capturada em 2026-11-04T19:17:47Z, SHA-256 `82d1ccbdd0169176c5fead801fb33fc4360285b8b67a6c697f0374ab3281e0ce`). Snapshot: `provas/mps-pos-ec32/fontes/br-federal-medida-provisoria-2005-03-03-241.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 241 de 2005-03-03 — publicação original (normas.leg.br/Senado)** com anexos Câmara.** Fonte corpo: https://normas.leg.br/api/public/binario/0e34d1a2-0ca9-473c-a6ca-4b119cbbe4ff/texto (capturada em 2026-11-04T19:17:47Z, SHA-256 `82d1ccbdd0169176c5fead801fb33fc4360285b8b67a6c697f0374ab3281e0ce`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/fontes/br-federal-medida-provisoria-2005-03-03-241.html.xz`. O acervo não certifica vigência.
 >
 > Série pós-EC 32/2001 (numeração contínua sem reedição). Não fundir com MPs/reedições anteriores a 11/09/2001 (issue #95).
 >
 > Vínculos declarados na fonte (sem inferência de vigência): Medida Provisória nº 241/2005 (https://www.congressonacional.leg.br/materias/pesquisa/-/materia/72625)
 >
 > Anexos recuperados da Câmara dos Deputados (ficha LexML→norma-pe), convertidos de `.doc` via LibreOffice→HTML→Markdown, substituindo o placeholder oficial de anexo/tabela do HTML normas.leg.br:
-> - `https://www2.camara.leg.br/legin/fed/medpro/2005/medidaprovisoria-241-3-marco-2005-536013-anexoi-pe.doc` (SHA-256 `f660e21e9270883218689d586889866cb26998f4196d22326c3f5e2ba288fb3a`, snapshot `provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2005-03-03-241.0.medidaprovisoria-241-3-marco-2005-536013-anexoi-pe.doc.xz`)
-> - `https://www2.camara.leg.br/legin/fed/medpro/2005/medidaprovisoria-241-3-marco-2005-536013-anexoii-pe.doc` (SHA-256 `bbf0263600d61a37763447c36232c6e7aa0573677d6e886a6d7b4f17008daddf`, snapshot `provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2005-03-03-241.1.medidaprovisoria-241-3-marco-2005-536013-anexoii-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/2005/medidaprovisoria-241-3-marco-2005-536013-anexoi-pe.doc` (SHA-256 `f660e21e9270883218689d586889866cb26998f4196d22326c3f5e2ba288fb3a`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2005-03-03-241.0.medidaprovisoria-241-3-marco-2005-536013-anexoi-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/2005/medidaprovisoria-241-3-marco-2005-536013-anexoii-pe.doc` (SHA-256 `bbf0263600d61a37763447c36232c6e7aa0573677d6e886a6d7b4f17008daddf`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2005-03-03-241.1.medidaprovisoria-241-3-marco-2005-536013-anexoii-pe.doc.xz`)
 >
 > Situação parlamentar, conversão em lei, rejeição ou perda de eficácia exigem evidência própria; ausência de arquivo ou tipo de catálogo não as substitui.
 

@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "d8ac66b06652592b8f6331e8f6f6d4379bf561c8edd2fc25ddbaebb910e49cba"
-manifesto: "provas/mps-pre-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pre-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:1998-07-29;1673-29"
@@ -34,7 +34,7 @@ tipo_catalogo: "MPV-cs"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 1673, reedição 29 de 1998-07-29 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/212dc018-5d22-40e8-b60a-7b90eb3dc107/texto (capturada em 2026-11-04T20:43:45Z, SHA-256 `0d91872f94fd42b41f6670a636915fc316d5145108ae936ef07d9ac9628dc53e`). Snapshot: `provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-07-29-1673-29.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 1673, reedição 29 de 1998-07-29 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/212dc018-5d22-40e8-b60a-7b90eb3dc107/texto (capturada em 2026-11-04T20:43:45Z, SHA-256 `0d91872f94fd42b41f6670a636915fc316d5145108ae936ef07d9ac9628dc53e`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-07-29-1673-29.html.xz`. O acervo não certifica vigência.
 >
 > Série histórica pré-EC 32/2001 (issue #95). Tipo de catálogo: `MPV-cs`. Identidade `numero[-reedicao]` preservada; não fundir com a numeração contínua pós-11/09/2001 (#84).
 >

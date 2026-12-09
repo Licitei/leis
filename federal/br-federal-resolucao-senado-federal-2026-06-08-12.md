@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "149f3a444841b85cb0802c6b7bcbb7d7ab7011137a34ddb1829d66b411dbe73d"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/43374502/publicacao/43377151 (capturada em 2026-11-04T19:53:41Z, SHA-256 da fonte `79dc6f28356db090ba26e0d5440e4835724948c84c00d3d22bd04cd624b8c979`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2026-06-08-12.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43374502. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/43374502/publicacao/43377151 (capturada em 2026-11-04T19:53:41Z, SHA-256 da fonte `79dc6f28356db090ba26e0d5440e4835724948c84c00d3d22bd04cd624b8c979`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2026-06-08-12.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43374502. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Dispõe sobre a criação do Grupo Parlamentar Brasil-Estônia.
 

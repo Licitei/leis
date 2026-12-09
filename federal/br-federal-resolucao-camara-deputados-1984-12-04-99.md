@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "16d6f2786a504ff8d7a0cb2e7e56ca3357c1d833cc35b1a01c95593cb127268a"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560429/publicacao/15822318 (capturada em 2026-11-04T20:28:53Z, SHA-256 da fonte `14639f2ddf2b2a156008a4ca4f3d73f2d9191cd5f929a35847172ce847e0380e`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-12-04-99.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560429. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560429/publicacao/15822318 (capturada em 2026-11-04T20:28:53Z, SHA-256 da fonte `14639f2ddf2b2a156008a4ca4f3d73f2d9191cd5f929a35847172ce847e0380e`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-12-04-99.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560429. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: CRIA FUNÇÕES NO GRUPO-DIREÇÃO E ASSISTENCIA INTERMEDIARIA DA CAMARA DOS DEPUTADOS.
 

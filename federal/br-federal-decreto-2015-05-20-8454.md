@@ -24,7 +24,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "2275058d98ee616abddfa23745bd14d5044eafb7c6e62ff53c179be33976ff06"
-manifesto: "provas/federal-decretos-8001-9000/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/manifesto.json"
 contrato_versao: 1
 ---
 
@@ -32,13 +32,13 @@ contrato_versao: 1
 
 <!-- nota-edicao:inicio -->
 
-> **Edição histórica — Câmara dos Deputados — LegIn.** Fonte: https://www2.camara.gov.br/legin/fed/decret/2015/decreto-8454-20-maio-2015-780836-publicacaooriginal-146994-pe.html (capturada em 2026-11-04T20:22:08Z, SHA-256 da fonte `79f1df150f9db9c94d7caa3aa9ba130c1683a270103fcd8beaff3804c11b5ccc`, SHA-256 do conteúdo sem script de proteção `79f1df150f9db9c94d7caa3aa9ba130c1683a270103fcd8beaff3804c11b5ccc`). Snapshot: `provas/federal-decretos-8001-9000/fontes/camara-D8454.htm.xz`. O acervo não certifica vigência.
+> **Edição histórica — Câmara dos Deputados — LegIn.** Fonte: https://www2.camara.gov.br/legin/fed/decret/2015/decreto-8454-20-maio-2015-780836-publicacaooriginal-146994-pe.html (capturada em 2026-11-04T20:22:08Z, SHA-256 da fonte `79f1df150f9db9c94d7caa3aa9ba130c1683a270103fcd8beaff3804c11b5ccc`, SHA-256 do conteúdo sem script de proteção `79f1df150f9db9c94d7caa3aa9ba130c1683a270103fcd8beaff3804c11b5ccc`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/fontes/camara-D8454.htm.xz`. O acervo não certifica vigência.
 >
 > Página oficial da Câmara (publicação original). Notas, remissões, tabelas e trechos riscados da região normativa foram preservados literalmente.
 >
 > Texto entre `~~` é redação superada, vetada ou revogada que a fonte oficial mantém riscada; não é dispositivo em vigor. A presença deste arquivo no acervo não indica vigência.
 >
-> Prova de cobertura fonte→Markdown e reconversão: `provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2015-05-20-8454.json`.
+> Prova de cobertura fonte→Markdown e reconversão: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2015-05-20-8454.json`.
 
 <!-- nota-edicao:fim -->
 

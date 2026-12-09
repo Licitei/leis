@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "436c034afe0307afd9d23cdf61af80b0d830138418009c7ccf003269b283367c"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/561166/publicacao/15765877 (capturada em 2026-11-04T19:48:37Z, SHA-256 da fonte `2afda1289d58305d49ca8a536723a470249a6dab3637c458b123b5c2bc8310cb`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-1983-10-20-4.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561166. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/561166/publicacao/15765877 (capturada em 2026-11-04T19:48:37Z, SHA-256 da fonte `2afda1289d58305d49ca8a536723a470249a6dab3637c458b123b5c2bc8310cb`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-1983-10-20-4.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561166. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: REJEITA O TEXTO DO DECRETO-LEI 2040, DE 30 DE JUNHO DE 1983.
 

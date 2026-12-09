@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "140208843dbc5ac6af6e685847a94fe124053752b401cc72c09464d139a18785"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/8dc43ccb-5426-4a60-aeea-999f893d92a1/texto (capturada em 2026-11-05T13:01:51Z, SHA-256 da fonte `b8bc32902ba31a8983cdb7c7c0186b161761919922e418cb5bbd5fefcf3a8b27`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-08-268.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41817414. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/8dc43ccb-5426-4a60-aeea-999f893d92a1/texto (capturada em 2026-11-05T13:01:51Z, SHA-256 da fonte `b8bc32902ba31a8983cdb7c7c0186b161761919922e418cb5bbd5fefcf3a8b27`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-08-268.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41817414. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Altera o Decreto nº 12.686, de 20 de outubro de 2025, que institui a Política Nacional de Educação Especial Inclusiva e a Rede Nacional de Educação Especial Inclusiva.
 

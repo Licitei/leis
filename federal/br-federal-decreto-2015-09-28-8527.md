@@ -24,7 +24,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "a0bc202e82a967de3c1ac91d07eb7d5af21d2ce1e452f8d134860eb1cc052212"
-manifesto: "provas/federal-decretos-8001-9000/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/manifesto.json"
 contrato_versao: 1
 ---
 
@@ -32,13 +32,13 @@ contrato_versao: 1
 
 <!-- nota-edicao:inicio -->
 
-> **Edição histórica — Câmara dos Deputados — LegIn.** Fonte: https://www2.camara.gov.br/legin/fed/decret/2015/decreto-8527-28-setembro-2015-781638-publicacaooriginal-148277-pe.html (capturada em 2026-11-04T20:23:04Z, SHA-256 da fonte `ae870ed3ba853200eaa9e34520c0c3046d002f8aaae66ceaa568d95781d586e8`, SHA-256 do conteúdo sem script de proteção `ae870ed3ba853200eaa9e34520c0c3046d002f8aaae66ceaa568d95781d586e8`). Snapshot: `provas/federal-decretos-8001-9000/fontes/camara-D8527.htm.xz`. O acervo não certifica vigência.
+> **Edição histórica — Câmara dos Deputados — LegIn.** Fonte: https://www2.camara.gov.br/legin/fed/decret/2015/decreto-8527-28-setembro-2015-781638-publicacaooriginal-148277-pe.html (capturada em 2026-11-04T20:23:04Z, SHA-256 da fonte `ae870ed3ba853200eaa9e34520c0c3046d002f8aaae66ceaa568d95781d586e8`, SHA-256 do conteúdo sem script de proteção `ae870ed3ba853200eaa9e34520c0c3046d002f8aaae66ceaa568d95781d586e8`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/fontes/camara-D8527.htm.xz`. O acervo não certifica vigência.
 >
 > Página oficial da Câmara (publicação original). Notas, remissões, tabelas e trechos riscados da região normativa foram preservados literalmente.
 >
 > Texto entre `~~` é redação superada, vetada ou revogada que a fonte oficial mantém riscada; não é dispositivo em vigor. A presença deste arquivo no acervo não indica vigência.
 >
-> Prova de cobertura fonte→Markdown e reconversão: `provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2015-09-28-8527.json`.
+> Prova de cobertura fonte→Markdown e reconversão: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2015-09-28-8527.json`.
 
 <!-- nota-edicao:fim -->
 

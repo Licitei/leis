@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "298024be2256c4ac4be344a40a091fe6434bce7d33444324f7eb95925802c800"
-manifesto: "provas/mps-pre-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pre-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:1998-06-29;1687-1"
@@ -34,7 +34,7 @@ tipo_catalogo: "MPV-cs"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 1687, reedição 1 de 1998-06-29 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/1cd074e3-55cf-4eb1-8423-3ec4ccfb0e89/texto (capturada em 2026-11-04T20:44:25Z, SHA-256 `c566f0a68226d88ae4e7c1d8b65e181aae46dcf124ae951ab0077c615a0db985`). Snapshot: `provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-06-29-1687-1.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 1687, reedição 1 de 1998-06-29 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/1cd074e3-55cf-4eb1-8423-3ec4ccfb0e89/texto (capturada em 2026-11-04T20:44:25Z, SHA-256 `c566f0a68226d88ae4e7c1d8b65e181aae46dcf124ae951ab0077c615a0db985`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-06-29-1687-1.html.xz`. O acervo não certifica vigência.
 >
 > Série histórica pré-EC 32/2001 (issue #95). Tipo de catálogo: `MPV-cs`. Identidade `numero[-reedicao]` preservada; não fundir com a numeração contínua pós-11/09/2001 (#84).
 >

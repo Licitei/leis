@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "3aa46d000146c1f12ea78bfeaa51d4c6c9b1e25a11f1811b9e6f46d962e20987"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://www2.camara.leg.br/legin/fed/rescad/2022/resolucaodacamaradosdeputados-37-15-dezembro-2022-793483-publicacaooriginal-166534-pl.html (capturada em 2026-11-04T20:37:46Z, SHA-256 da fonte `cd540b3cdc7224a4abbdd59ca3c62a1fd97772ff97c63f60ac1333356d7a8867`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-2022-12-15-37.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/None. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://www2.camara.leg.br/legin/fed/rescad/2022/resolucaodacamaradosdeputados-37-15-dezembro-2022-793483-publicacaooriginal-166534-pl.html (capturada em 2026-11-04T20:37:46Z, SHA-256 da fonte `cd540b3cdc7224a4abbdd59ca3c62a1fd97772ff97c63f60ac1333356d7a8867`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-2022-12-15-37.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/None. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Acrescenta §§ 6º-A e 6º-B ao art. 4º do Regimento Interno da Câmara dos Deputados, aprovado pela Resolução nº 17, de 21 de setembro de 1989, para disciplinar a posse de parlamentar por meio de videoconferência no caso de licença-gestante e em outros
 

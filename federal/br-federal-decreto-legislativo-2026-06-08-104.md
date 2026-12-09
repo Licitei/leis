@@ -28,7 +28,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "4d1439519cde4efbe7c0ab2cbc38a485661a5fe4ab66b0c8efd1769fb94d261f"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 status_publicacao: "publicado-corpo-parcial"
 corpo_status: "parcial-remissao-explicita"
@@ -38,7 +38,7 @@ remissoes_literais: ["O texto do Acordo acima citado está publicado no Diário 
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/4e7f394b-d3e3-492d-998a-46c4379053aa/texto (capturada em 2026-11-04T20:13:23Z, SHA-256 da fonte `2af710a99e3c756b90f07380403d1121a2706de7b4c0cd08cbdcda626a3902dc`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-104.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43374186. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/4e7f394b-d3e3-492d-998a-46c4379053aa/texto (capturada em 2026-11-04T20:13:23Z, SHA-256 da fonte `2af710a99e3c756b90f07380403d1121a2706de7b4c0cd08cbdcda626a3902dc`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-104.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43374186. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o texto do Acordo entre a República Federativa do Brasil e a República da Índia sobre Assistência Jurídica Mútua em Matéria Penal, assinado em Nova Délhi, em 25 de janeiro de 2020.
 

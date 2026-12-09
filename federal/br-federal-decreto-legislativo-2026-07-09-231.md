@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "4ebaaccafecac70645b4cc42caae6d0e1bffca7a489b1e882067abbd00d0746e"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/87a9d05a-26c8-4fc9-8981-9ee579d22dc1/texto (capturada em 2026-11-04T20:10:45Z, SHA-256 da fonte `02c91162b89c7b732e031e8eaabf8d85934d7f8281e20efa06dbacaea2a90399`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-09-231.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43538016. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/87a9d05a-26c8-4fc9-8981-9ee579d22dc1/texto (capturada em 2026-11-04T20:10:45Z, SHA-256 da fonte `02c91162b89c7b732e031e8eaabf8d85934d7f8281e20efa06dbacaea2a90399`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-09-231.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43538016. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada ao Clube de Mães e Idosos Maria Izabel de Medeiros para executar serviço de radiodifusão comunitária no Município de Natal, Estado do Rio Grande do Norte.
 

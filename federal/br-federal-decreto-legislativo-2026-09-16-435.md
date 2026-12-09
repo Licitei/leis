@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "0add8f4973d539820ffff3be841b8f5d336ea047e0f4724fef794bb0fd440ab2"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/f6a935ce-9331-4887-9f3b-77198a07cf47/texto (capturada em 2026-11-04T19:49:54Z, SHA-256 da fonte `3d7ab7d7d0a72326ea79275f3e416830af4430664f2e443afde6656aa97e555c`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-09-16-435.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43926388. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/f6a935ce-9331-4887-9f3b-77198a07cf47/texto (capturada em 2026-11-04T19:49:54Z, SHA-256 da fonte `3d7ab7d7d0a72326ea79275f3e416830af4430664f2e443afde6656aa97e555c`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-09-16-435.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43926388. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a concessão outorgada à Fundação Nossa Senhora do Rocio para explorar serviço de radiodifusão sonora em onda média, posteriormente adaptado para o serviço de radiodifusão sonora em frequência modulada, no Município de Curitiba, Estado do Paraná.
 

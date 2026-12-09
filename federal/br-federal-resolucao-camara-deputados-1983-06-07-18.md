@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "3091a120a7bc8f0418ffdeb761ec058f9313c408aeb3d40c704db4b33aadf5af"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559576/publicacao/15751212 (capturada em 2026-11-04T20:34:23Z, SHA-256 da fonte `3a56787313d9bc3bbd382f75425d6fb9be7a511821ab65a4ce2d6afd8eded9f7`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1983-06-07-18.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559576. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559576/publicacao/15751212 (capturada em 2026-11-04T20:34:23Z, SHA-256 da fonte `3a56787313d9bc3bbd382f75425d6fb9be7a511821ab65a4ce2d6afd8eded9f7`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1983-06-07-18.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559576. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: AUTORIZA A SENHORA DEPUTADA MYRTHES BEVILACQUA A PARTICIPAR DE MISSÃO CULTURAL NO EXTERIOR.
 

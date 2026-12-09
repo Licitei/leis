@@ -24,7 +24,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "4d155a3c0e03ad9a3d4e4d6196347f6a2411b1211ee25f41e86092faffb55cc6"
-manifesto: "provas/federal-decretos-8001-9000/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/manifesto.json"
 contrato_versao: 1
 ---
 
@@ -38,7 +38,7 @@ Subchefia para Assuntos Jurídicos
 
 <!-- nota-edicao:inicio -->
 
-> **Edição histórica — Presidência da República — Planalto.** Fonte: https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/decreto/D8300.htm (capturada em 2026-11-04T19:28:37Z, SHA-256 da fonte `6c9667bb904e20fecbce415358f2fe9d9ec33c4706830e18394c6ccbf3c4019b`, SHA-256 do conteúdo sem script de proteção `494495873b1db4fb7b7c4c356ab47733bea460cf0b598f42c4dac33b9cd95fb6`). Snapshot: `provas/federal-decretos-8001-9000/fontes/D8300.htm.xz`. O acervo não certifica vigência.
+> **Edição histórica — Presidência da República — Planalto.** Fonte: https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/decreto/D8300.htm (capturada em 2026-11-04T19:28:37Z, SHA-256 da fonte `6c9667bb904e20fecbce415358f2fe9d9ec33c4706830e18394c6ccbf3c4019b`, SHA-256 do conteúdo sem script de proteção `494495873b1db4fb7b7c4c356ab47733bea460cf0b598f42c4dac33b9cd95fb6`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/fontes/D8300.htm.xz`. O acervo não certifica vigência.
 >
 > Página oficial do Planalto. Notas, remissões, tabelas e trechos riscados da página foram preservados literalmente. Não é republicação isolada do DOU.
 >
@@ -46,7 +46,7 @@ Subchefia para Assuntos Jurídicos
 >
 > Este texto não substitui o publicado no DOU de 1º .9.2014
 >
-> Prova de cobertura fonte→Markdown e reconversão: `provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2014-08-29-8300.json`.
+> Prova de cobertura fonte→Markdown e reconversão: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2014-08-29-8300.json`.
 
 <!-- nota-edicao:fim -->
 

@@ -1,6 +1,6 @@
 <!-- nota-edicao:inicio -->
 
-> **Constituição do Estado de Alagoas recuperada de fonte oficial (ALEAL — SAPL).** Fonte: https://sapl.al.al.leg.br/media/sapl/public/normajuridica/1989/2/constituicao_de_alagoas_ate_emenda_52.pdf. Captura em 2026-11-04T20:18:57Z. SHA-256 do conteúdo `f5ff5cbbf71447f668910cb3e21886de8772c673ebf42606261c9d4a6ed8cdd3`. Snapshot: `provas/constituicoes-estaduais/AL/fontes/aleal-sapl-constituicao-1989.pdf.xz`.
+> **Constituição do Estado de Alagoas recuperada de fonte oficial (ALEAL — SAPL).** Fonte: https://sapl.al.al.leg.br/media/sapl/public/normajuridica/1989/2/constituicao_de_alagoas_ate_emenda_52.pdf. Captura em 2026-11-04T20:18:57Z. SHA-256 do conteúdo `f5ff5cbbf71447f668910cb3e21886de8772c673ebf42606261c9d4a6ed8cdd3`. Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/constituicoes-estaduais/AL/fontes/aleal-sapl-constituicao-1989.pdf.xz`.
 >
 > Edição: compilada-informada-pela-fonte. Trechos riscados (`<s>`/`<strike>`) convertidos para `~~…~~` quando presentes no HTML. Não certifica vigência. Lista autônoma de emendas constitucionais estaduais aplicadas permanece pendente de inventário próprio. PDF SAPL norma/2 (até emenda 52); detalhe https://sapl.al.al.leg.br/norma/2?display
 

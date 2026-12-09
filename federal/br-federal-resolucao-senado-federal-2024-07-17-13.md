@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "796dcaf59d59759c901f02d97a70af2867dfa54565df9ba0f4bb8addbbe2cc8d"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/38741995/publicacao/38744168 (capturada em 2026-11-04T20:16:36Z, SHA-256 da fonte `94b381568d8f2668b45986a10caa295da82e00c2edaa6c359560e91bfc495063`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2024-07-17-13.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/38741995. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/38741995/publicacao/38744168 (capturada em 2026-11-04T20:16:36Z, SHA-256 da fonte `94b381568d8f2668b45986a10caa295da82e00c2edaa6c359560e91bfc495063`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2024-07-17-13.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/38741995. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Institui a Frente Parlamentar Mista em Defesa da Pessoa Idosa.
 

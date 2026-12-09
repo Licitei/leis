@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "9283eb7e2a34ba36ac46e8e93f6b1d103fc196b199b8ecbbe88c3bf84afaf36b"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/42aa661c-46b1-4a4d-b5b1-b29b699c4d85/texto (capturada em 2026-11-04T19:51:19Z, SHA-256 da fonte `9b07aa953d513581b49fb2cbf9a4e5d014bceb7d51fd00f3ba9d084384d72632`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-24-351.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43700234. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/42aa661c-46b1-4a4d-b5b1-b29b699c4d85/texto (capturada em 2026-11-04T19:51:19Z, SHA-256 da fonte `9b07aa953d513581b49fb2cbf9a4e5d014bceb7d51fd00f3ba9d084384d72632`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-24-351.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43700234. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que outorga autorização à Associação Radiodifusão Comunitária de Barro Alto para executar serviço de radiodifusão comunitária no Município de Barro Alto, Estado da Bahia.
 

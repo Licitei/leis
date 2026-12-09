@@ -24,7 +24,7 @@ tabelas: 7
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "7593685cd2194209932d6ec2a6921c23700028b4cb5bbcf9f16e33919f676f1b"
-manifesto: "provas/federal-decretos-8001-9000/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/manifesto.json"
 contrato_versao: 1
 ---
 
@@ -38,7 +38,7 @@ Subchefia para Assuntos Jurídicos
 
 <!-- nota-edicao:inicio -->
 
-> **Edição histórica — Presidência da República — Planalto.** Fonte: https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/decreto/D8700.htm (capturada em 2026-11-04T19:28:37Z, SHA-256 da fonte `2d6616528c5070fde088c1d846693e28e5025cb8ed85e4af4525c31c9bd04a6a`, SHA-256 do conteúdo sem script de proteção `d7c10ff760acf4cc3b5db81c65185d033430880fc566e6fa639e492f304b1481`). Snapshot: `provas/federal-decretos-8001-9000/fontes/D8700.htm.xz`. O acervo não certifica vigência.
+> **Edição histórica — Presidência da República — Planalto.** Fonte: https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/decreto/D8700.htm (capturada em 2026-11-04T19:28:37Z, SHA-256 da fonte `2d6616528c5070fde088c1d846693e28e5025cb8ed85e4af4525c31c9bd04a6a`, SHA-256 do conteúdo sem script de proteção `d7c10ff760acf4cc3b5db81c65185d033430880fc566e6fa639e492f304b1481`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/fontes/D8700.htm.xz`. O acervo não certifica vigência.
 >
 > Página oficial do Planalto. Notas, remissões, tabelas e trechos riscados da página foram preservados literalmente. Não é republicação isolada do DOU.
 >
@@ -46,7 +46,7 @@ Subchefia para Assuntos Jurídicos
 >
 > Este texto não substitui o publicado no DOU de 30.3.2016 - Edição extra
 >
-> Prova de cobertura fonte→Markdown e reconversão: `provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2016-03-30-8700.json`.
+> Prova de cobertura fonte→Markdown e reconversão: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2016-03-30-8700.json`.
 >
 > 7 tabela(s) da fonte foram convertidas para Markdown/`<table>` no corpo.
 

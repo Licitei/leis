@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 5
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "bfa3877c60053c92817184b57f477dc3c02210b0d35675cb6f8f2040232e778f"
-manifesto: "provas/especies-historicas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "ato-complementar-1965-1978"
 urn: "urn:lex:br:federal:ato.complementar:1969-09-09;65"
@@ -35,7 +35,7 @@ fonte_canal: "senado-sigen"
 
 <!-- nota-edicao:inicio -->
 
-> **Ato Complementar nº 65 de 09/09/1969 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/372535/publicacao/15642238 (capturada em 2026-11-04T19:34:40Z, SHA-256 `fa4797c32d34f794d2f02f1dd0c778a7d07fe8975490998c322ddba08ec86307`). Snapshot: `provas/especies-historicas/fontes/br-federal-ato-complementar-1969-09-09-65.html.xz`. O acervo não certifica vigência.
+> **Ato Complementar nº 65 de 09/09/1969 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/372535/publicacao/15642238 (capturada em 2026-11-04T19:34:40Z, SHA-256 `fa4797c32d34f794d2f02f1dd0c778a7d07fe8975490998c322ddba08ec86307`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/fontes/br-federal-ato-complementar-1969-09-09-65.html.xz`. O acervo não certifica vigência.
 >
 > Espécie: `ato-complementar` / série `ato-complementar-1965-1978`. Não misturar com lei complementar nem com emendas à CF/1988. Denominação e texto seguem a fonte, sem normalização editorial de natureza jurídica. Canal de captura: `senado-sigen` (normas.leg.br não indexa a maioria destas espécies históricas).
 >

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "b49e70a2b3390bb305897ce1df9a256ef1faf7f49c64261e1a5b819c1373412c"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/349f5384-48c7-4474-970f-71563385b98a/texto (capturada em 2026-11-04T19:50:29Z, SHA-256 da fonte `ff5b9d73a4a57e47b8327075bbf2cacdd3282befbc2f1e2f6adf56c0ca08f3f3`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-09-16-418.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43924953. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/349f5384-48c7-4474-970f-71563385b98a/texto (capturada em 2026-11-04T19:50:29Z, SHA-256 da fonte `ff5b9d73a4a57e47b8327075bbf2cacdd3282befbc2f1e2f6adf56c0ca08f3f3`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-09-16-418.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43924953. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a permissão outorgada à Rádio Sudoeste FM Ltda. para explorar serviço de radiodifusão sonora em frequência modulada no Município de São Pedro da Aldeia, Estado do Rio de Janeiro.
 

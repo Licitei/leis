@@ -1,6 +1,6 @@
 <!-- nota-edicao:inicio -->
 
-> **Anexo recuperado — Presidência da República — Planalto.** Fonte do anexo: https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2022/decreto/d11317.htm (capturada em 2026-11-03T17:50:53Z, SHA-256 da fonte `82a4b7351aecc0e54f289bb97703fd1f61fb06b71fd9bf95a00dddabd19cd1f8`, SHA-256 do conteúdo sem script de proteção `a8e085243dec70002f06003ccc45e3b05cbf0ae7e2d03ab6637c10f3b3f384fe`). Snapshot: `provas/decretos-atualizacao-14133/fontes/planalto-d11317.htm.xz`. Prova de cobertura de todas as linhas: `provas/decretos-atualizacao-14133/cobertura-anexos.json`.
+> **Anexo recuperado — Presidência da República — Planalto.** Fonte do anexo: https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2022/decreto/d11317.htm (capturada em 2026-11-03T17:50:53Z, SHA-256 da fonte `82a4b7351aecc0e54f289bb97703fd1f61fb06b71fd9bf95a00dddabd19cd1f8`, SHA-256 do conteúdo sem script de proteção `a8e085243dec70002f06003ccc45e3b05cbf0ae7e2d03ab6637c10f3b3f384fe`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-atualizacao-14133/fontes/planalto-d11317.htm.xz`. Prova de cobertura de todas as linhas: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-atualizacao-14133/cobertura-anexos.json`.
 >
 > Este texto não substitui o publicado no DOU de 30.12.2022.
 >

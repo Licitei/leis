@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "209ccbdcb501ff0bc7a975946315767aeb697cc08b148b4aff5a0d6cc6e76f09"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/561125/publicacao/15814179 (capturada em 2026-11-04T19:46:25Z, SHA-256 da fonte `3c7d3235d1f17fa00165c2ce73953002d464b6074c4ebd86fab54f3bc80d2afd`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-2008-02-28-1.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561125. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/561125/publicacao/15814179 (capturada em 2026-11-04T19:46:25Z, SHA-256 da fonte `3c7d3235d1f17fa00165c2ce73953002d464b6074c4ebd86fab54f3bc80d2afd`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-2008-02-28-1.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561125. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: ALTERA A REDAÇÃO DO PARAGRAFO 2 DO ARTIGO 4 DA RESOLUÇÃO 1 DE 1970-CN (REGIMENTO COMUM), PARA AMPLIAR O NUMERO DE VICE-LIDERES DO GOVERNO NO CONGRESSO NACIONAL.
 

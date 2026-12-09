@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "4964c2efd1844749fc99fbb5d1c90536d55e24919594bcb7098c3e8bd2758894"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559736/publicacao/15724380 (capturada em 2026-11-04T19:57:34Z, SHA-256 da fonte `eee2adc1f79c762044f2c35a9f591021884a703686c0b1cd1aee8d5cfc0d973a`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1986-06-18-26.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559736. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559736/publicacao/15724380 (capturada em 2026-11-04T19:57:34Z, SHA-256 da fonte `eee2adc1f79c762044f2c35a9f591021884a703686c0b1cd1aee8d5cfc0d973a`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1986-06-18-26.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559736. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: CRIA A COMISSÃO PARLAMENTAR DE INQUERITO DESTINADA A APURAR AS CAUSAS E CONSEQUENCIAS DA NÃO CONSOLIDAÇÃO DO POLO PETROQUIMICO DO SUL.
 

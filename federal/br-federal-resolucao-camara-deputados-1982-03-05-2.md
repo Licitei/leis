@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "babc453ff80b0affb8aedfa33602ae48c99eaee2ddf17aa3c9c6edacb21c99bb"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559244/publicacao/15732112 (capturada em 2026-11-04T20:36:48Z, SHA-256 da fonte `54ac906893e5600fc575ef17aa6e951ca942c5b9ea381da4755a06d417ced6d3`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1982-03-05-2.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559244. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559244/publicacao/15732112 (capturada em 2026-11-04T20:36:48Z, SHA-256 da fonte `54ac906893e5600fc575ef17aa6e951ca942c5b9ea381da4755a06d417ced6d3`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1982-03-05-2.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559244. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: ESTENDE AOS OCUPANTES DO CARGO DE INSPETOR DE SEGURANÇA LEGISLATIVA A GRATIFICAÇÃO DE ATIVIDADE INSTITUIDA PELA LEI 6.325, DE 14 DE ABRIL DE 1976.
 

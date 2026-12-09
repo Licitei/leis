@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "a5c78f850a6fc6a3e485a6dcbc4226d39862c2b3776b6599b4215d1861bc6a35"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/32649014/publicacao/32649539 (capturada em 2026-11-04T20:25:11Z, SHA-256 da fonte `98e151587b6c2472e65c6bc6d24017d4656d99e12ff0faa6db1983acd73e2dbc`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2020-09-17-12.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/32649014. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/32649014/publicacao/32649539 (capturada em 2026-11-04T20:25:11Z, SHA-256 da fonte `98e151587b6c2472e65c6bc6d24017d4656d99e12ff0faa6db1983acd73e2dbc`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2020-09-17-12.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/32649014. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Estado do Espírito Santo a contratar operação de crédito externo, com garantia da República Federativa do Brasil, com o Banco Interamericano de Desenvolvimento (BID), no valor de até US$ 37.800.000,00 (trinta e sete milhões e oitocentos mil dólares dos Estados Unidos da América).
 

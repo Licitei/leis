@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "92c4bc1f646d46554fba4a3642618035a76e119ab696b0d53d18217a3335e542"
-manifesto: "provas/decretos-leis-lacunas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "decreto-lei"
 urn: "urn:lex:br:federal:decreto.lei:1941-05-16;3281"
@@ -34,7 +34,7 @@ tipo_catalogo: "DEL"
 
 <!-- nota-edicao:inicio -->
 
-> **Decreto-Lei nº 3281 de 1941-05-16 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/28189ab0-dc80-4335-9ea0-41622c41b98f/texto (capturada em 2026-11-04T20:46:26Z, SHA-256 `fe70daf1b511b0b00f2002799606dd37824f56998d00a7bfc1233820794f23b7`). Snapshot: `provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1941-05-16-3281.html.xz`. O acervo não certifica vigência.
+> **Decreto-Lei nº 3281 de 1941-05-16 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/28189ab0-dc80-4335-9ea0-41622c41b98f/texto (capturada em 2026-11-04T20:46:26Z, SHA-256 `fe70daf1b511b0b00f2002799606dd37824f56998d00a7bfc1233820794f23b7`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1941-05-16-3281.html.xz`. O acervo não certifica vigência.
 >
 > Tipo de catálogo Senado: `DEL`. Subtipo `DEL-mpv` (se aplicável) é preservado; vínculos de conversão em MPV exigem evidência própria, sem fusão de documentos.
 >

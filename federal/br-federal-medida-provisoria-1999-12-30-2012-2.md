@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "77d34ebe74b40cd132ae7ada9562141d47eb0ee4b54cde7745472ec81750a90d"
-manifesto: "provas/mps-pre-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pre-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:1999-12-30;2012-2"
@@ -34,14 +34,14 @@ tipo_catalogo: "MPV-cs"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 2012, reedição 2 de 1999-12-30 — publicação original com anexos Câmara.** Fonte: https://normas.leg.br/api/public/binario/c9b262bd-287c-46a0-a1e0-df6691ef4847/texto (capturada em 2026-11-04T19:31:06Z, SHA-256 `842ce90006f31cac5f85073b4a56ac5016613e9310793b5a809fd408f3884615`). Snapshot: `provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1999-12-30-2012-2.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 2012, reedição 2 de 1999-12-30 — publicação original com anexos Câmara.** Fonte: https://normas.leg.br/api/public/binario/c9b262bd-287c-46a0-a1e0-df6691ef4847/texto (capturada em 2026-11-04T19:31:06Z, SHA-256 `842ce90006f31cac5f85073b4a56ac5016613e9310793b5a809fd408f3884615`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1999-12-30-2012-2.html.xz`. O acervo não certifica vigência.
 >
 > Série histórica pré-EC 32/2001 (issue #95). Tipo de catálogo: `MPV-cs`. Identidade `numero[-reedicao]` preservada; não fundir com a numeração contínua pós-11/09/2001 (#84).
 >
 > Anexos recuperados da Câmara (LexML→norma-pe), `.doc`→HTML→Markdown, no lugar do placeholder oficial do HTML normas.leg.br:
-> - `https://www2.camara.leg.br/legin/fed/medpro/1999/medidaprovisoria-2012-2-30-dezembro-1999-370113-anexo1-pe.doc` (SHA-256 `9f0d8dd3f4578166961264bd8d2aecfc4610eed3c22844d2dbafed51d5b794fd`, snapshot `provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-1999-12-30-2012-2.0.medidaprovisoria-2012-2-30-dezembro-1999-370113-anexo1-pe.doc.xz`)
-> - `https://www2.camara.leg.br/legin/fed/medpro/1999/medidaprovisoria-2012-2-30-dezembro-1999-370113-anexo2-pe.doc` (SHA-256 `a53f023a0842ea7de0d6b72a8ae520d7da0d772420d50e7b3cbec43ac67d710d`, snapshot `provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-1999-12-30-2012-2.1.medidaprovisoria-2012-2-30-dezembro-1999-370113-anexo2-pe.doc.xz`)
-> - `https://www2.camara.leg.br/legin/fed/medpro/1999/medidaprovisoria-2012-2-30-dezembro-1999-370113-anexo3-pe.doc` (SHA-256 `76453616ca834c8f639fa105c8e8def381753b0e083405dfe3b2a19e25c59bc1`, snapshot `provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-1999-12-30-2012-2.2.medidaprovisoria-2012-2-30-dezembro-1999-370113-anexo3-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/1999/medidaprovisoria-2012-2-30-dezembro-1999-370113-anexo1-pe.doc` (SHA-256 `9f0d8dd3f4578166961264bd8d2aecfc4610eed3c22844d2dbafed51d5b794fd`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-1999-12-30-2012-2.0.medidaprovisoria-2012-2-30-dezembro-1999-370113-anexo1-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/1999/medidaprovisoria-2012-2-30-dezembro-1999-370113-anexo2-pe.doc` (SHA-256 `a53f023a0842ea7de0d6b72a8ae520d7da0d772420d50e7b3cbec43ac67d710d`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-1999-12-30-2012-2.1.medidaprovisoria-2012-2-30-dezembro-1999-370113-anexo2-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/1999/medidaprovisoria-2012-2-30-dezembro-1999-370113-anexo3-pe.doc` (SHA-256 `76453616ca834c8f639fa105c8e8def381753b0e083405dfe3b2a19e25c59bc1`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-1999-12-30-2012-2.2.medidaprovisoria-2012-2-30-dezembro-1999-370113-anexo3-pe.doc.xz`)
 >
 > Conversão/efeitos somente com evidência documentada; filtros #70 / rastreador #83.
 

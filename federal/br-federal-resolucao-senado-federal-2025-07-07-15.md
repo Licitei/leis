@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "af507a2900653e60d9436399f5eb5ce89e3794ffce7fb2b197caf3426aef9f30"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/41116838/publicacao/41117955 (capturada em 2026-11-04T19:55:30Z, SHA-256 da fonte `001d81c01fd12ede5c7689980d45435196833f2a52d5d3b1d8acdf37bb840d98`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2025-07-07-15.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41116838. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/41116838/publicacao/41117955 (capturada em 2026-11-04T19:55:30Z, SHA-256 da fonte `001d81c01fd12ede5c7689980d45435196833f2a52d5d3b1d8acdf37bb840d98`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2025-07-07-15.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41116838. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Institui a Frente Parlamentar da Economia do Mar - Setor Náutico.
 

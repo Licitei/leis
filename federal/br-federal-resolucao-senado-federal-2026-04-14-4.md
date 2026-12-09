@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "aecc7a223d5cd44f09fe8fa353403421d608c23d7263f15c8c83817174d5e5c0"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/43063785/publicacao/43054176 (capturada em 2026-11-04T19:54:04Z, SHA-256 da fonte `45880bc53fb076e88003252e60684815c96291f60e151f60948f4f292ef534a2`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2026-04-14-4.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43063785. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/43063785/publicacao/43054176 (capturada em 2026-11-04T19:54:04Z, SHA-256 da fonte `45880bc53fb076e88003252e60684815c96291f60e151f60948f4f292ef534a2`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2026-04-14-4.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43063785. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza a celebração de Acordo de Reescalonamento de Dívida e Iniciativa de Suspensão do Serviço da Dívida entre a República Federativa do Brasil e a República de Moçambique, no valor de US$ 143.004.618,06 (cento e quarenta e três milhões, quatro mil, seiscentos e dezoito dólares dos Estados Unidos da América e seis centavos).
 

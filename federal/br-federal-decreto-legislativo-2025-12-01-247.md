@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "a1f85cb4c3b8b726c26c7ff34474a19dcdfed550296d9ef1be0904cedc5f3c53"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/28a61de5-b159-455b-9e53-a02f980868d5/texto (capturada em 2026-11-05T13:03:12Z, SHA-256 da fonte `4b92c3c69bd70d38e5661e58cb6009277ab115b7b791c8e89a31f2ae390dcf13`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-01-247.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41797246. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/28a61de5-b159-455b-9e53-a02f980868d5/texto (capturada em 2026-11-05T13:03:12Z, SHA-256 da fonte `4b92c3c69bd70d38e5661e58cb6009277ab115b7b791c8e89a31f2ae390dcf13`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-01-247.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41797246. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que outorga autorização à Associação de Moradores de Cacaulândia para executar serviço de radiodifusão comunitária no Município de Cacaulândia, Estado de Rondônia.
 

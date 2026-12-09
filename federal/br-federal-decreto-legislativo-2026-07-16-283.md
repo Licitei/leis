@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "2da421025de9207400f740403bdbd0aceb75dd59d9a6d8520f46fee45e861b51"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/95683a12-8116-44b7-ac96-09b228a8f9fa/texto (capturada em 2026-11-04T20:09:19Z, SHA-256 da fonte `4d8d6316dd5d69e2ec897a25d0c674dc6ec9ff8aa75e20354640f19cb25494e6`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-16-283.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43563389. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/95683a12-8116-44b7-ac96-09b228a8f9fa/texto (capturada em 2026-11-04T20:09:19Z, SHA-256 da fonte `4d8d6316dd5d69e2ec897a25d0c674dc6ec9ff8aa75e20354640f19cb25494e6`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-16-283.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43563389. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que outorga autorização à Rádio Comunitária Dorense para executar serviço de radiodifusão comunitária no Município de Dores do Turvo, Estado de Minas Gerais.
 

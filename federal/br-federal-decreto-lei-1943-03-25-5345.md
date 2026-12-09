@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "13ec294ef9bed7fb58fc35f2dc48db5af2837ce5589e2bc91505e478536ece7f"
-manifesto: "provas/decretos-leis-lacunas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "decreto-lei"
 urn: "urn:lex:br:federal:decreto.lei:1943-03-25;5345"
@@ -34,7 +34,7 @@ tipo_catalogo: "DEL"
 
 <!-- nota-edicao:inicio -->
 
-> **Decreto-Lei nº 5345 de 1943-03-25 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/852a9f5b-9437-4a2e-bde3-67f505941dc7/texto (capturada em 2026-11-04T19:33:13Z, SHA-256 `144cbf08b426295df194547cb653308aa22cfc4f51d40893dc797850085c814e`). Snapshot: `provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1943-03-25-5345.html.xz`. O acervo não certifica vigência.
+> **Decreto-Lei nº 5345 de 1943-03-25 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/852a9f5b-9437-4a2e-bde3-67f505941dc7/texto (capturada em 2026-11-04T19:33:13Z, SHA-256 `144cbf08b426295df194547cb653308aa22cfc4f51d40893dc797850085c814e`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1943-03-25-5345.html.xz`. O acervo não certifica vigência.
 >
 > Tipo de catálogo Senado: `DEL`. Subtipo `DEL-mpv` (se aplicável) é preservado; vínculos de conversão em MPV exigem evidência própria, sem fusão de documentos.
 >

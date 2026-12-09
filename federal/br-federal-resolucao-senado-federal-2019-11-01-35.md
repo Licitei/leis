@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "8346ce59ebfb732165d28054850cf62a6e04deb675a5c3c9176fcd8c334c0a5f"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/31634613/publicacao/31634816 (capturada em 2026-11-04T20:26:19Z, SHA-256 da fonte `54f03166d1bdd15b0eefaa92a883a6492fbb7a3074526c3e8c6f17a753f7249e`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2019-11-01-35.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/31634613. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/31634613/publicacao/31634816 (capturada em 2026-11-04T20:26:19Z, SHA-256 da fonte `54f03166d1bdd15b0eefaa92a883a6492fbb7a3074526c3e8c6f17a753f7249e`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2019-11-01-35.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/31634613. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Institui o Grupo Parlamentar Brasil-Israel.
 

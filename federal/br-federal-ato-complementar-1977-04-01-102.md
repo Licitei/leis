@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 5
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "472183d88355aba8bf23933e56da02195c5c7ba25eb09fb87be002ce439713b6"
-manifesto: "provas/especies-historicas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "ato-complementar-1965-1978"
 urn: "urn:lex:br:federal:ato.complementar:1977-04-01;102"
@@ -35,7 +35,7 @@ fonte_canal: "senado-sigen"
 
 <!-- nota-edicao:inicio -->
 
-> **Ato Complementar nº 102 de 01/04/1977 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/372572/publicacao/15781042 (capturada em 2026-11-04T19:32:59Z, SHA-256 `66d2124ba4f069d9789df0d35dbc8166eada27150bd875b489a0b9cb2c99e146`). Snapshot: `provas/especies-historicas/fontes/br-federal-ato-complementar-1977-04-01-102.html.xz`. O acervo não certifica vigência.
+> **Ato Complementar nº 102 de 01/04/1977 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/372572/publicacao/15781042 (capturada em 2026-11-04T19:32:59Z, SHA-256 `66d2124ba4f069d9789df0d35dbc8166eada27150bd875b489a0b9cb2c99e146`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/fontes/br-federal-ato-complementar-1977-04-01-102.html.xz`. O acervo não certifica vigência.
 >
 > Espécie: `ato-complementar` / série `ato-complementar-1965-1978`. Não misturar com lei complementar nem com emendas à CF/1988. Denominação e texto seguem a fonte, sem normalização editorial de natureza jurídica. Canal de captura: `senado-sigen` (normas.leg.br não indexa a maioria destas espécies históricas).
 >

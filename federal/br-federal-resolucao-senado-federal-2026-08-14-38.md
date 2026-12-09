@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "062cc6cc6aa07f02cedce7898cc15712ee238a5a3b49909976a70949f0655935"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/43687304/publicacao/43687658 (capturada em 2026-11-04T19:52:42Z, SHA-256 da fonte `33a89b58aaf1cc236cdc823357102aee47476b33bbbd80c243122a377263c8e0`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2026-08-14-38.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43687304. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/43687304/publicacao/43687658 (capturada em 2026-11-04T19:52:42Z, SHA-256 da fonte `33a89b58aaf1cc236cdc823357102aee47476b33bbbd80c243122a377263c8e0`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2026-08-14-38.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43687304. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Município de Águas Lindas de Goiás, Estado de Goiás, a contratar operação de crédito externo com a Corporação Andina de Fomento (CAF), com garantia da União, no valor de US$ 50.000.000,00 (cinquenta milhões de dólares dos Estados Unidos da América).
 

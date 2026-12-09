@@ -24,7 +24,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "dc009f3807f8922062d389393a28bbeb935e9e026d9b7fe16d1cb99c99e0ad86"
-manifesto: "provas/federal-decretos-8001-9000/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/manifesto.json"
 contrato_versao: 1
 ---
 
@@ -32,13 +32,13 @@ contrato_versao: 1
 
 <!-- nota-edicao:inicio -->
 
-> **Edição histórica — Câmara dos Deputados — LegIn.** Fonte: https://www2.camara.gov.br/legin/fed/decret/2014/decreto-8216-28-marco-2014-778330-publicacaooriginal-143671-pe.html (capturada em 2026-11-04T20:15:36Z, SHA-256 da fonte `6ade8a52d07c638bb7cb232e319e32490acb85f4e456100ed4c768c94bf4ea25`, SHA-256 do conteúdo sem script de proteção `6ade8a52d07c638bb7cb232e319e32490acb85f4e456100ed4c768c94bf4ea25`). Snapshot: `provas/federal-decretos-8001-9000/fontes/camara-D8216.htm.xz`. O acervo não certifica vigência.
+> **Edição histórica — Câmara dos Deputados — LegIn.** Fonte: https://www2.camara.gov.br/legin/fed/decret/2014/decreto-8216-28-marco-2014-778330-publicacaooriginal-143671-pe.html (capturada em 2026-11-04T20:15:36Z, SHA-256 da fonte `6ade8a52d07c638bb7cb232e319e32490acb85f4e456100ed4c768c94bf4ea25`, SHA-256 do conteúdo sem script de proteção `6ade8a52d07c638bb7cb232e319e32490acb85f4e456100ed4c768c94bf4ea25`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/fontes/camara-D8216.htm.xz`. O acervo não certifica vigência.
 >
 > Página oficial da Câmara (publicação original). Notas, remissões, tabelas e trechos riscados da região normativa foram preservados literalmente.
 >
 > Texto entre `~~` é redação superada, vetada ou revogada que a fonte oficial mantém riscada; não é dispositivo em vigor. A presença deste arquivo no acervo não indica vigência.
 >
-> Prova de cobertura fonte→Markdown e reconversão: `provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2014-03-28-8216.json`.
+> Prova de cobertura fonte→Markdown e reconversão: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2014-03-28-8216.json`.
 
 <!-- nota-edicao:fim -->
 

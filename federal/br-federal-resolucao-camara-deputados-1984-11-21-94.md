@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "19114c1801ddc3164ba7fad6ca8088bed49f47210e6c7176ff809ddae454217c"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560404/publicacao/15736479 (capturada em 2026-11-04T20:29:25Z, SHA-256 da fonte `7a8aae3288b8d3f67cd4dcc5fdfa6fa46d7d70428bec84ff8d69408204444da0`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-11-21-94.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560404. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560404/publicacao/15736479 (capturada em 2026-11-04T20:29:25Z, SHA-256 da fonte `7a8aae3288b8d3f67cd4dcc5fdfa6fa46d7d70428bec84ff8d69408204444da0`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-11-21-94.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560404. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: APROVA O RELATORIO E AS CONCLUSÕES DA COMISSÃO PARLAMENTAR DE INQUERITO DESTINADA A EXAMINAR O ENVOLVIMENTO DE FIGURAS DA ADMINISTRAÇÃO FEDERAL, DIRETA E INDIRETA, NO FAVORECIMENTO A EMPRESA QUATRO RODAS HOTEIS DO NORDESTE S/A E SUAS COLIGADAS, DE FORMA A CAUSAR EVENTUAIS PREJUIZOS AO ERARIO PUBLICO.
 

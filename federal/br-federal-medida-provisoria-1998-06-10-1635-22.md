@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "36a6b754e5f78c115b59ef4e6354e96ddc070eff132a09e60bce625eef3bd8be"
-manifesto: "provas/mps-pre-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pre-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:1998-06-10;1635-22"
@@ -34,7 +34,7 @@ tipo_catalogo: "MPV-cs"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 1635, reedição 22 de 1998-06-10 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/588f5d09-8b1b-44ec-9947-0ad031f403a4/texto (capturada em 2026-11-04T20:44:56Z, SHA-256 `b560a890cd7f5dac4901e36a386faff097453f9d38315ceb87bdbbaef36f091a`). Snapshot: `provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-06-10-1635-22.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 1635, reedição 22 de 1998-06-10 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/588f5d09-8b1b-44ec-9947-0ad031f403a4/texto (capturada em 2026-11-04T20:44:56Z, SHA-256 `b560a890cd7f5dac4901e36a386faff097453f9d38315ceb87bdbbaef36f091a`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-06-10-1635-22.html.xz`. O acervo não certifica vigência.
 >
 > Série histórica pré-EC 32/2001 (issue #95). Tipo de catálogo: `MPV-cs`. Identidade `numero[-reedicao]` preservada; não fundir com a numeração contínua pós-11/09/2001 (#84).
 >

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "fcbff48492495661f60443c8b3d14a519eac4e556fa4e99d8a332c42d0043af3"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/43685957/publicacao/43688359 (capturada em 2026-11-04T19:52:45Z, SHA-256 da fonte `9f914d6806f0b15f7476fdd178f87d6dcbbee5170814a353f00c0d43a071d8bb`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2026-08-14-25.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43685957. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/43685957/publicacao/43688359 (capturada em 2026-11-04T19:52:45Z, SHA-256 da fonte `9f914d6806f0b15f7476fdd178f87d6dcbbee5170814a353f00c0d43a071d8bb`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2026-08-14-25.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43685957. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o Contrato de Reestruturação de Dívida firmado em 7 e 8 de julho de 2004 entre a República Federativa do Brasil e o Estado Plurinacional da Bolívia, no valor de US$ 50.828.244,64 (cinquenta milhões, oitocentos e vinte e oito mil, duzentos e quarenta e quatro dólares dos Estados Unidos da América e sessenta e quatro centavos), para reescalonamento da dívida oficial com o Brasil, e convalida os atos praticados.
 

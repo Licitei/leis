@@ -42,12 +42,16 @@ jobs:
       - uses: actions/checkout@ea165f8d65b6e75b540449e92b4886f43607fa02
       - name: Testes da checagem
         run: python3 scripts/acervo/conferir_caracteres.py --testar
+      - name: Testes da checagem de caminhos provas/
+        run: python3 scripts/acervo/conferir_provas.py --testar
       - name: Testes do cruzamento com o precedentes (fixtures; o cruzamento completo fica fora da CI)
         run: python3 -m unittest discover -s scripts/acervo -p 'test_*.py'
       - name: Tabela do PRECEDENTES.md igual ao resumo gerado
         run: python3 scripts/acervo/cruzar_precedentes.py --conferir-doc
       - name: Nenhum caractere de controle (C0 fora de \t \n \r, DEL, C1) nos .md
         run: python3 scripts/acervo/conferir_caracteres.py federal estaduais municipais
+      - name: Nenhum caminho relativo provas/ inexistente nos .md
+        run: python3 scripts/acervo/conferir_provas.py
       - name: Transcrições manuais presentes
         run: python3 scripts/acervo/conferir_transcricoes.py
       - name: Números públicos, ERROS.md e COBERTURA.md batem com a contagem gerada

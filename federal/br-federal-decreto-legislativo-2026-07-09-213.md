@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "b9e37a39f6d91774c135566a816f2db87d9c47e81a3574ff537aaea15f297e9d"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/8c403a0e-0ee2-4bf7-88dd-96e1f0b573f9/texto (capturada em 2026-11-04T20:10:12Z, SHA-256 da fonte `0e7a3346f24dc87f3468438ac5e577db403f0d419bf9c1cb2ca5053a30a5b641`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-09-213.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43537422. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/8c403a0e-0ee2-4bf7-88dd-96e1f0b573f9/texto (capturada em 2026-11-04T20:10:12Z, SHA-256 da fonte `0e7a3346f24dc87f3468438ac5e577db403f0d419bf9c1cb2ca5053a30a5b641`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-09-213.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43537422. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a concessão outorgada à Rádio Educadora de Dois Vizinhos Ltda. para explorar serviço de radiodifusão sonora em onda média, posteriormente adaptado para o serviço de radiodifusão sonora em frequência modulada, no Município de Dois Vizinhos, Estado do Paraná.
 

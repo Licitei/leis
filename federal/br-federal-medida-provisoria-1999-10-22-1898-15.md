@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "01c64c0093333f65b0ec62be826864a6491a19b3da3a935840b1fb946802413f"
-manifesto: "provas/mps-pre-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pre-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:1999-10-22;1898-15"
@@ -34,12 +34,12 @@ tipo_catalogo: "MPV-cs"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 1898, reedição 15 de 1999-10-22 — publicação original com anexos Câmara.** Fonte: https://normas.leg.br/api/public/binario/7d33f59d-aa30-4896-a5ba-f1e385d5318a/texto (capturada em 2026-11-04T19:31:17Z, SHA-256 `362ee03e58ceea0db48675b2c49e2bd8e1a76f77a4cb276aed5cbc8caeeb13cf`). Snapshot: `provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1999-10-22-1898-15.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 1898, reedição 15 de 1999-10-22 — publicação original com anexos Câmara.** Fonte: https://normas.leg.br/api/public/binario/7d33f59d-aa30-4896-a5ba-f1e385d5318a/texto (capturada em 2026-11-04T19:31:17Z, SHA-256 `362ee03e58ceea0db48675b2c49e2bd8e1a76f77a4cb276aed5cbc8caeeb13cf`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1999-10-22-1898-15.html.xz`. O acervo não certifica vigência.
 >
 > Série histórica pré-EC 32/2001 (issue #95). Tipo de catálogo: `MPV-cs`. Identidade `numero[-reedicao]` preservada; não fundir com a numeração contínua pós-11/09/2001 (#84).
 >
 > Anexos recuperados da Câmara (LexML→norma-pe), `.doc`→HTML→Markdown, no lugar do placeholder oficial do HTML normas.leg.br:
-> - `https://www2.camara.leg.br/legin/fed/medpro/1999/medidaprovisoria-1898-15-22-outubro-1999-369260-anexo1-pe.doc` (SHA-256 `1dc9a63960e1244717c58997f10ee05501ca8b0552c1fb79715a7b135bdd3974`, snapshot `provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-1999-10-22-1898-15.0.medidaprovisoria-1898-15-22-outubro-1999-369260-anexo1-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/1999/medidaprovisoria-1898-15-22-outubro-1999-369260-anexo1-pe.doc` (SHA-256 `1dc9a63960e1244717c58997f10ee05501ca8b0552c1fb79715a7b135bdd3974`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-1999-10-22-1898-15.0.medidaprovisoria-1898-15-22-outubro-1999-369260-anexo1-pe.doc.xz`)
 >
 > Conversão/efeitos somente com evidência documentada; filtros #70 / rastreador #83.
 

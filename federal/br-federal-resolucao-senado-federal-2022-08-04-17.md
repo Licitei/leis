@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "656ae7bf406c043083f432785030b6f6d1e5d636e9d7a3421679f7d44f8f7cde"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/36214202/publicacao/36217389 (capturada em 2026-11-04T20:21:59Z, SHA-256 da fonte `4534f7f395ac8901f7af169498f02a4361a647ee4547e25604f5936eced6f3a4`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2022-08-04-17.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/36214202. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/36214202/publicacao/36217389 (capturada em 2026-11-04T20:21:59Z, SHA-256 da fonte `4534f7f395ac8901f7af169498f02a4361a647ee4547e25604f5936eced6f3a4`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2022-08-04-17.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/36214202. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Estado do Paraná a contratar operação de crédito externo com o Banco Interamericano de Desenvolvimento (BID), com garantia da República Federativa do Brasil, no valor de até US$ 90.560.000,00 (noventa milhões, quinhentos e sessenta mil dólares dos Estados Unidos da América).
 

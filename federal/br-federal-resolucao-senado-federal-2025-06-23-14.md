@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "e893dc621b7d6bdd514b3fc5d27049bdd0d1d42cad608b65a98e515905392055"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/41071515/publicacao/41073717 (capturada em 2026-11-04T19:55:33Z, SHA-256 da fonte `f1107dc69b209d073d1fce3ea151c5ad9774827cae7a6db5a7f15680de00b701`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2025-06-23-14.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41071515. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/41071515/publicacao/41073717 (capturada em 2026-11-04T19:55:33Z, SHA-256 da fonte `f1107dc69b209d073d1fce3ea151c5ad9774827cae7a6db5a7f15680de00b701`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2025-06-23-14.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41071515. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Município de São José, Estado de Santa Catarina, a contratar operação de crédito externo com o Fundo Financeiro para o Desenvolvimento da Bacia do Prata (Fonplata), com garantia da União, no valor de US$ 43.200.000,00 (quarenta e três milhões e duzentos mil dólares dos Estados Unidos da América).
 

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "dbe3f6e7341ba6af3b92800b8d47958b98631d35a81ca37292e27b7de976e067"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/480845d2-13b6-48a3-ba8e-fee8aa13e904/texto (capturada em 2026-11-04T20:07:40Z, SHA-256 da fonte `3f61460555e5f5b4c7ca7209b9ddd6b8d96f4e77779db777ba2e630ce9521227`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-10-301.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43664156. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/480845d2-13b6-48a3-ba8e-fee8aa13e904/texto (capturada em 2026-11-04T20:07:40Z, SHA-256 da fonte `3f61460555e5f5b4c7ca7209b9ddd6b8d96f4e77779db777ba2e630ce9521227`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-10-301.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43664156. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que outorga autorização ao Conselho Comunitário de Desenvolvimento Social de Erechim (CODESE) para executar serviço de radiodifusão comunitária no Município de Erechim, Estado do Rio Grande do Sul.
 

@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "5d58f2f526774bc4839b701b6544df1b00a71b425fe5c05c6fd6c3d9b2b2747e"
-manifesto: "provas/decretos-leis-lacunas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "decreto-lei"
 urn: "urn:lex:br:federal:decreto.lei:1943-06-01;5536"
@@ -34,7 +34,7 @@ tipo_catalogo: "DEL"
 
 <!-- nota-edicao:inicio -->
 
-> **Decreto-Lei nº 5536 de 1943-06-01 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/a1e68120-d2f1-4c5b-a7e8-2634e86ee708/texto (capturada em 2026-11-04T19:33:10Z, SHA-256 `5d962f96061a94d2096fc435baf2f8786c7db13cc7b19eef1f1fe1934165ac70`). Snapshot: `provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1943-06-01-5536.html.xz`. O acervo não certifica vigência.
+> **Decreto-Lei nº 5536 de 1943-06-01 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/a1e68120-d2f1-4c5b-a7e8-2634e86ee708/texto (capturada em 2026-11-04T19:33:10Z, SHA-256 `5d962f96061a94d2096fc435baf2f8786c7db13cc7b19eef1f1fe1934165ac70`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1943-06-01-5536.html.xz`. O acervo não certifica vigência.
 >
 > Tipo de catálogo Senado: `DEL`. Subtipo `DEL-mpv` (se aplicável) é preservado; vínculos de conversão em MPV exigem evidência própria, sem fusão de documentos.
 >

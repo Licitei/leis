@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "b9055d10c01153f5b74ba5ce59741c81f2407bc9ac8a748fe84631f60646ae31"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/fe362f23-f742-4db9-800c-2831b4007120/texto (capturada em 2026-11-04T20:06:46Z, SHA-256 da fonte `0baca4917d9f704647395922cc8a9bc5975f69de99d192853f25ca665615e2b8`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-24-375.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43700813. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/fe362f23-f742-4db9-800c-2831b4007120/texto (capturada em 2026-11-04T20:06:46Z, SHA-256 da fonte `0baca4917d9f704647395922cc8a9bc5975f69de99d192853f25ca665615e2b8`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-24-375.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43700813. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada ao Conselho Comunitário dos Moradores e Amigos de Botumirim para executar serviço de radiodifusão comunitária no Município de Botumirim, Estado de Minas Gerais.
 

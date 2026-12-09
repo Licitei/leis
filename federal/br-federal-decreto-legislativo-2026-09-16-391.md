@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "dea6498aa95e31a280f5cc2aabed89161e70670b940b34c160d65e0439c668a6"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/d2950a6c-90cc-499e-8a3b-787076367eb8/texto (capturada em 2026-11-04T19:50:15Z, SHA-256 da fonte `443b0c59ce632f685424b06ba8b2bab8e5db2e72468f9e46a25c88cd59ac7046`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-09-16-391.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43925814. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/d2950a6c-90cc-499e-8a3b-787076367eb8/texto (capturada em 2026-11-04T19:50:15Z, SHA-256 da fonte `443b0c59ce632f685424b06ba8b2bab8e5db2e72468f9e46a25c88cd59ac7046`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-09-16-391.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43925814. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a permissão outorgada à Fundação Jalles Machado para explorar serviço de radiodifusão sonora em frequência modulada no Município de Goianésia, Estado de Goiás.
 

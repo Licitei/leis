@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "de6b14a8eeb43dcd2eb41c8d192400ada599970e424d856d7ad0548f838ea35e"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/32191995/publicacao/32193740 (capturada em 2026-11-04T20:25:46Z, SHA-256 da fonte `91aa53ef6f589a138762626d3011e319090a433efca96c3efbcd75233364a359`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2020-05-20-2.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/32191995. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/32191995/publicacao/32193740 (capturada em 2026-11-04T20:25:46Z, SHA-256 da fonte `91aa53ef6f589a138762626d3011e319090a433efca96c3efbcd75233364a359`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2020-05-20-2.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/32191995. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Estado do Paraná a contratar operação de crédito externo, com garantia da República Federativa do Brasil, com o Banco Interamericano de Desenvolvimento (BID), no valor de até US$ 50.000.000,00 (cinquenta milhões de dólares dos Estados Unidos da América).
 

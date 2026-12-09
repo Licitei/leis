@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "7ab88c5d44e805b1852f391fc2f3bdd33b26d3b48324b91b04ee02e33ce154ec"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/eddaa283-a441-4cf5-9406-2bfcb189fab8/texto (capturada em 2026-11-05T12:57:26Z, SHA-256 da fonte `85cdfaf7d00ead00e5dc7ebf735e9c42d83bca05d18394b82f39c5925efadb22`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-05-21-50.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43315455. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/eddaa283-a441-4cf5-9406-2bfcb189fab8/texto (capturada em 2026-11-05T12:57:26Z, SHA-256 da fonte `85cdfaf7d00ead00e5dc7ebf735e9c42d83bca05d18394b82f39c5925efadb22`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-05-21-50.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43315455. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a concessão outorgada à Rádio Videira Ltda. para explorar serviço de radiodifusão sonora em onda média, posteriormente adaptado para o serviço de radiodifusão sonora em frequência modulada, no Município de Videira, Estado de Santa Catarina.
 

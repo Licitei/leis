@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "738c622019be3193e088c887afb5eea415afb1f19c3be0ef0116e3667a4fd659"
-manifesto: "provas/historico-constitucional/matriz-lote.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/historico-constitucional/matriz-lote.json"
 contrato_versao: 1
 serie_historica: "constituicao-1967"
 urn: "urn:lex:br:federal:emenda.constitucional:1969-10-17;1"
@@ -34,7 +34,7 @@ texto_base_relacionado: "br-federal-constituicao-1967-01-24"
 
 <!-- nota-edicao:inicio -->
 
-> **Edição histórica — Emenda Constitucional nº 1, de 17 de outubro de 1969.** Fonte: https://normas.leg.br/api/public/binario/fdaa3f51-5e99-4090-8c2d-4efecf792750/texto (capturada em 2026-11-04T19:14:53Z, SHA-256 `3e8195bbb144242a745d6785493cbf60b33bc6d16f57d97c3cd74caefce5b6f9`). Snapshot: `provas/historico-constitucional/fontes/normas-br-federal-emenda-constitucional-1969-10-17-1.html.xz`. O acervo não certifica vigência.
+> **Edição histórica — Emenda Constitucional nº 1, de 17 de outubro de 1969.** Fonte: https://normas.leg.br/api/public/binario/fdaa3f51-5e99-4090-8c2d-4efecf792750/texto (capturada em 2026-11-04T19:14:53Z, SHA-256 `3e8195bbb144242a745d6785493cbf60b33bc6d16f57d97c3cd74caefce5b6f9`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/historico-constitucional/fontes/normas-br-federal-emenda-constitucional-1969-10-17-1.html.xz`. O acervo não certifica vigência.
 >
 > Série: `constituicao-1967`. Identidade `br-federal-emenda-constitucional-1969-10-17-1`. Não apresentar este diploma como Constituição atual por ausência de filtro de edição/série.
 >
@@ -44,7 +44,7 @@ texto_base_relacionado: "br-federal-constituicao-1967-01-24"
 >
 > Emenda à série cujo texto-base no acervo é `br-federal-constituicao-1967-01-24` (quando publicado).
 >
-> Provas: `provas/historico-constitucional/`. Dependências de filtro/metadados: issue #70; rastreador nacional: #83.
+> Provas: `https://github.com/Licitei/leis/tree/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/historico-constitucional/`. Dependências de filtro/metadados: issue #70; rastreador nacional: #83.
 
 <!-- nota-edicao:fim -->
 

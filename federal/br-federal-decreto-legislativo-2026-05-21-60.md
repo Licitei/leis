@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "7291082b7674bafe4d215dfe4bd9942abf7e85323ab9b0fdcbb4eac2d05c8263"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/b6c574b7-2659-4a6a-bb4b-983b0b20fbed/texto (capturada em 2026-11-05T12:58:00Z, SHA-256 da fonte `42945d7ce0db8fdacd09b805e7edb1cc80d4e91edeccc56ade63bbd80ffef53c`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-05-21-60.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43315733. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/b6c574b7-2659-4a6a-bb4b-983b0b20fbed/texto (capturada em 2026-11-05T12:58:00Z, SHA-256 da fonte `42945d7ce0db8fdacd09b805e7edb1cc80d4e91edeccc56ade63bbd80ffef53c`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-05-21-60.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43315733. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que outorga permissão à Fundação Aio de Educação e Assistência Social - FAES para explorar serviço de radiodifusão sonora em frequência modulada no Município de Timbaúba, Estado de Pernambuco.
 

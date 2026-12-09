@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "f2da221ba2f15199683329c51c3403a42fd9f82b9efe3b3a1fec5838ea912d79"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/a42608c6-2db6-47b3-a873-fbbb7cda96b4/texto (capturada em 2026-11-05T12:58:28Z, SHA-256 da fonte `d930a0d3ba4721c349b3aafe02fed252afd298c0f93368058fc8e55382e248de`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-05-04-30.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43248082. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/a42608c6-2db6-47b3-a873-fbbb7cda96b4/texto (capturada em 2026-11-05T12:58:28Z, SHA-256 da fonte `d930a0d3ba4721c349b3aafe02fed252afd298c0f93368058fc8e55382e248de`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-05-04-30.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43248082. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que outorga permissão ao Instituto Federal de Educação, Ciência e Tecnologia de Goiás para explorar serviço de radiodifusão sonora em frequência modulada no Município de Anápolis, Estado de Goiás.
 

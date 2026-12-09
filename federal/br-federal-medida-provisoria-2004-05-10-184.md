@@ -25,7 +25,7 @@ tabelas: 24
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "1dbf7d6db42aa9068ba9fa8d4228100f3e3dc264b60f96dc09cf09d6da2dc05f"
-manifesto: "provas/mps-pos-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pos-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:2004-05-10;184"
@@ -33,17 +33,17 @@ urn: "urn:lex:br:federal:medida.provisoria:2004-05-10;184"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 184 de 2004-05-10 — publicação original (normas.leg.br/Senado)** com anexos Câmara.** Fonte corpo: https://normas.leg.br/api/public/binario/f7a7ccfe-9a4f-4e31-86cc-33ba5a16d7a1/texto (capturada em 2026-11-04T19:17:27Z, SHA-256 `f0f0ece15520258f6b6dd4cefb57f478b8288f6009171a43da0fb10f68cb192a`). Snapshot: `provas/mps-pos-ec32/fontes/br-federal-medida-provisoria-2004-05-10-184.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 184 de 2004-05-10 — publicação original (normas.leg.br/Senado)** com anexos Câmara.** Fonte corpo: https://normas.leg.br/api/public/binario/f7a7ccfe-9a4f-4e31-86cc-33ba5a16d7a1/texto (capturada em 2026-11-04T19:17:27Z, SHA-256 `f0f0ece15520258f6b6dd4cefb57f478b8288f6009171a43da0fb10f68cb192a`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/fontes/br-federal-medida-provisoria-2004-05-10-184.html.xz`. O acervo não certifica vigência.
 >
 > Série pós-EC 32/2001 (numeração contínua sem reedição). Não fundir com MPs/reedições anteriores a 11/09/2001 (issue #95).
 >
 > Vínculos declarados na fonte (sem inferência de vigência): Medida Provisória nº 184/2004 : Lei nº 10.935 de 12/08/2004 (https://www.congressonacional.leg.br/materias/pesquisa/-/materia/67621)
 >
 > Anexos recuperados da Câmara dos Deputados (ficha LexML→norma-pe), convertidos de `.doc` via LibreOffice→HTML→Markdown, substituindo o placeholder oficial de anexo/tabela do HTML normas.leg.br:
-> - `https://www2.camara.leg.br/legin/fed/medpro/2004/medidaprovisoria-184-10-maio-2004-532209-anexoi-pe.doc` (SHA-256 `9458046b14d74a304e5c170759595b9a8faa718d430bd7093e6d5f766105e17e`, snapshot `provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2004-05-10-184.0.medidaprovisoria-184-10-maio-2004-532209-anexoi-pe.doc.xz`)
-> - `https://www2.camara.leg.br/legin/fed/medpro/2004/medidaprovisoria-184-10-maio-2004-532209-anexoii-pe.doc` (SHA-256 `3f0ed81077a2a86942b3267fe0b6b27051a63214779ed2ba12d02fc3b02038b5`, snapshot `provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2004-05-10-184.1.medidaprovisoria-184-10-maio-2004-532209-anexoii-pe.doc.xz`)
-> - `https://www2.camara.leg.br/legin/fed/medpro/2004/medidaprovisoria-184-10-maio-2004-532209-anexoiii-pe.doc` (SHA-256 `043d87e013458944ffa4ff8b82bfee81f8129e97446b0ae35d39740c7ab0244e`, snapshot `provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2004-05-10-184.2.medidaprovisoria-184-10-maio-2004-532209-anexoiii-pe.doc.xz`)
-> - `https://www2.camara.leg.br/legin/fed/medpro/2004/medidaprovisoria-184-10-maio-2004-532209-anexoiv-pe.doc` (SHA-256 `8c38321fa7344f33923a095b34e21cd7a0492cca498bd9d77ea4c2e1f50a5837`, snapshot `provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2004-05-10-184.3.medidaprovisoria-184-10-maio-2004-532209-anexoiv-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/2004/medidaprovisoria-184-10-maio-2004-532209-anexoi-pe.doc` (SHA-256 `9458046b14d74a304e5c170759595b9a8faa718d430bd7093e6d5f766105e17e`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2004-05-10-184.0.medidaprovisoria-184-10-maio-2004-532209-anexoi-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/2004/medidaprovisoria-184-10-maio-2004-532209-anexoii-pe.doc` (SHA-256 `3f0ed81077a2a86942b3267fe0b6b27051a63214779ed2ba12d02fc3b02038b5`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2004-05-10-184.1.medidaprovisoria-184-10-maio-2004-532209-anexoii-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/2004/medidaprovisoria-184-10-maio-2004-532209-anexoiii-pe.doc` (SHA-256 `043d87e013458944ffa4ff8b82bfee81f8129e97446b0ae35d39740c7ab0244e`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2004-05-10-184.2.medidaprovisoria-184-10-maio-2004-532209-anexoiii-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/2004/medidaprovisoria-184-10-maio-2004-532209-anexoiv-pe.doc` (SHA-256 `8c38321fa7344f33923a095b34e21cd7a0492cca498bd9d77ea4c2e1f50a5837`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2004-05-10-184.3.medidaprovisoria-184-10-maio-2004-532209-anexoiv-pe.doc.xz`)
 >
 > Situação parlamentar, conversão em lei, rejeição ou perda de eficácia exigem evidência própria; ausência de arquivo ou tipo de catálogo não as substitui.
 

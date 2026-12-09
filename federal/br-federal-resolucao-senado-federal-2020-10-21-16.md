@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "1e7591986ba2fa8e110e49867f73763b029733f2149059d7ec117b6679bf11df"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/32894496/publicacao/32894749 (capturada em 2026-11-04T20:24:55Z, SHA-256 da fonte `bac9ba2a1f8c98bf441057fd5ab515c4fe253822526663f0c1adc1937a0a76e3`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2020-10-21-16.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/32894496. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/32894496/publicacao/32894749 (capturada em 2026-11-04T20:24:55Z, SHA-256 da fonte `bac9ba2a1f8c98bf441057fd5ab515c4fe253822526663f0c1adc1937a0a76e3`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2020-10-21-16.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/32894496. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza a República Federativa do Brasil a conceder garantia à operação de crédito a ser contratada pelo Banco Nacional de Desenvolvimento Econômico e Social (BNDES), com o Banco Interamericano de Desenvolvimento (BID), no valor de até US$ 750.000.000,00 (setecentos e cinquenta milhões de dólares dos Estados Unidos da América).
 

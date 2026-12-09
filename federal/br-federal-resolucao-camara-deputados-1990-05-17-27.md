@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "294a62fc58f8db7064a46aa14e8c1e0281dc167198cd3c4cfd82f01488cc0975"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559756/publicacao/15726546 (capturada em 2026-11-04T19:55:54Z, SHA-256 da fonte `4a0bffce36471134d91881205e2ba0e8c136b3ced959d08c93dff0bc4a95af7d`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1990-05-17-27.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559756. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559756/publicacao/15726546 (capturada em 2026-11-04T19:55:54Z, SHA-256 da fonte `4a0bffce36471134d91881205e2ba0e8c136b3ced959d08c93dff0bc4a95af7d`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1990-05-17-27.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559756. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: INSTITUI O GRUPO PARLAMENTAR BRASIL-FRANÇA, E DETERMINA OUTRAS PROVIDENCIAS.
 

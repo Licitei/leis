@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "481f8207057250fa589bc6b8164603d771c374f85b1dfaacccfaa7e82719c240"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/7d43c8b5-3b59-4006-a45a-a8855fb3f4ff/texto (capturada em 2026-11-04T20:09:43Z, SHA-256 da fonte `f3b22e186f36a6a6a348fc122a4a5390478778f5d1c6570f6f7e35546dfdec27`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-16-253.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43563019. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/7d43c8b5-3b59-4006-a45a-a8855fb3f4ff/texto (capturada em 2026-11-04T20:09:43Z, SHA-256 da fonte `f3b22e186f36a6a6a348fc122a4a5390478778f5d1c6570f6f7e35546dfdec27`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-16-253.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43563019. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que outorga permissão à Universidade Estadual de Feira de Santana para executar serviço de radiodifusão sonora em frequência modulada no Município de Feira de Santana, Estado da Bahia.
 

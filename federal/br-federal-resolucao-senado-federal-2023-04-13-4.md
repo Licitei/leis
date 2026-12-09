@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "512148d6f8d7319820653cf96b5fa842d9032d470ed679b74bcf055c714aaf09"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/36999497/publicacao/37001235 (capturada em 2026-11-04T20:20:05Z, SHA-256 da fonte `b21c6c55f04e415848a9bdcc43d80c780bcb3f33688dcf156976dd06838273fb`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2023-04-13-4.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/36999497. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/36999497/publicacao/37001235 (capturada em 2026-11-04T20:20:05Z, SHA-256 da fonte `b21c6c55f04e415848a9bdcc43d80c780bcb3f33688dcf156976dd06838273fb`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2023-04-13-4.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/36999497. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Institui, no âmbito do Senado Federal, a Comenda Rei Pelé, destinada a homenagear esportistas e paraesportistas brasileiros de destaque.
 

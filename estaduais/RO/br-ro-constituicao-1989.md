@@ -1,6 +1,6 @@
 <!-- nota-edicao:inicio -->
 
-> **Constituição do Estado de Rondônia recuperada de fonte oficial (ALERO).** Fonte: https://www.al.ro.leg.br/downloads/constituicao-do-estado-de-rondonia. Captura em 2026-11-04T20:18:39Z. SHA-256 do conteúdo `4cafbde5037938c268aa369f2289d2e4f4b71bdb61f9d4aea6902f9e25158718`. Snapshot: `provas/constituicoes-estaduais/RO/fontes/alero-constituicao-1989.pdf.xz`.
+> **Constituição do Estado de Rondônia recuperada de fonte oficial (ALERO).** Fonte: https://www.al.ro.leg.br/downloads/constituicao-do-estado-de-rondonia. Captura em 2026-11-04T20:18:39Z. SHA-256 do conteúdo `4cafbde5037938c268aa369f2289d2e4f4b71bdb61f9d4aea6902f9e25158718`. Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/constituicoes-estaduais/RO/fontes/alero-constituicao-1989.pdf.xz`.
 >
 > Edição: compilada-informada-pela-fonte. Trechos riscados (`<s>`/`<strike>`) convertidos para `~~…~~` quando presentes no HTML. Não certifica vigência. Lista autônoma de emendas constitucionais estaduais aplicadas permanece pendente de inventário próprio.
 

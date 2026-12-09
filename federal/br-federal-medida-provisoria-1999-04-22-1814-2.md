@@ -25,7 +25,7 @@ tabelas: 1
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "3eae613b11a1093f6d6db991b8ea0ed875f5997ad7b595a0358dded0009924b1"
-manifesto: "provas/mps-pre-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pre-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:1999-04-22;1814-2"
@@ -34,12 +34,12 @@ tipo_catalogo: "MPV-cs"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 1814, reedição 2 de 1999-04-22 — publicação original com anexos Câmara.** Fonte: https://normas.leg.br/api/public/binario/42e63e9c-9ffe-4394-9545-7bd05ebafa57/texto (capturada em 2026-11-04T19:32:00Z, SHA-256 `a3928941a9b67072972edcd2395acdc8ff988f8570de0708e6a0d46868fa93ea`). Snapshot: `provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1999-04-22-1814-2.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 1814, reedição 2 de 1999-04-22 — publicação original com anexos Câmara.** Fonte: https://normas.leg.br/api/public/binario/42e63e9c-9ffe-4394-9545-7bd05ebafa57/texto (capturada em 2026-11-04T19:32:00Z, SHA-256 `a3928941a9b67072972edcd2395acdc8ff988f8570de0708e6a0d46868fa93ea`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1999-04-22-1814-2.html.xz`. O acervo não certifica vigência.
 >
 > Série histórica pré-EC 32/2001 (issue #95). Tipo de catálogo: `MPV-cs`. Identidade `numero[-reedicao]` preservada; não fundir com a numeração contínua pós-11/09/2001 (#84).
 >
 > Anexos recuperados da Câmara (LexML→norma-pe), `.doc`→HTML→Markdown, no lugar do placeholder oficial do HTML normas.leg.br:
-> - `https://www2.camara.leg.br/legin/fed/medpro/1999/medidaprovisoria-1814-2-22-abril-1999-377950-anexo1-pe.doc` (SHA-256 `4c9130b03a108a2e9aeaf75f4c7198e25510b7de0752c8fd5e471b4fc1f55682`, snapshot `provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-1999-04-22-1814-2.0.medidaprovisoria-1814-2-22-abril-1999-377950-anexo1-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/1999/medidaprovisoria-1814-2-22-abril-1999-377950-anexo1-pe.doc` (SHA-256 `4c9130b03a108a2e9aeaf75f4c7198e25510b7de0752c8fd5e471b4fc1f55682`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-1999-04-22-1814-2.0.medidaprovisoria-1814-2-22-abril-1999-377950-anexo1-pe.doc.xz`)
 >
 > Conversão/efeitos somente com evidência documentada; filtros #70 / rastreador #83.
 

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "fbe2c3a11f7c7053f9f19a4a7025fa77c331bf1c70fb0a448e42806dfea76bfb"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/d89255c4-2964-4f90-a0f6-78d8bf8b3064/texto (capturada em 2026-11-04T19:50:57Z, SHA-256 da fonte `a7dcd02bca179a58f6184939c85e2cf47c404d1505f84cf4a43ab8b6797b77c1`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-09-16-392.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43924030. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/d89255c4-2964-4f90-a0f6-78d8bf8b3064/texto (capturada em 2026-11-04T19:50:57Z, SHA-256 da fonte `a7dcd02bca179a58f6184939c85e2cf47c404d1505f84cf4a43ab8b6797b77c1`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-09-16-392.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43924030. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Comunitária de Radiodifusão de Santa Rita do Sapucaí para executar serviço de radiodifusão comunitária no Município de Santa Rita do Sapucaí, Estado de Minas Gerais.
 

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "1a1a218c172d2f86684eb74b91a50d1af4958f78ed4a3fd419a99a96e92bdd80"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/bb552f93-4d7b-4937-ab53-839797faebf7/texto (capturada em 2026-11-05T12:59:11Z, SHA-256 da fonte `38b061d826923c7bb976b7a0eaf0452c8191f1f1e3d8d916fa412abebb8e61f9`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-04-15-19.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43053389. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/bb552f93-4d7b-4937-ab53-839797faebf7/texto (capturada em 2026-11-05T12:59:11Z, SHA-256 da fonte `38b061d826923c7bb976b7a0eaf0452c8191f1f1e3d8d916fa412abebb8e61f9`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-04-15-19.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43053389. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Escolhe o Senhor Odair José da Cunha para o cargo de Ministro do Tribunal de Contas da União, nos termos do inciso II do § 2° do art. 73 da Constituição Federal e do inciso II do art. 105 da Lei n° 8.443, de 16 de julho de 1992.
 

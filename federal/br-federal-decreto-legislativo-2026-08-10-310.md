@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "38d9db51abcd1a7230a72620b5c9865e370c7d53f88bd3c8b05c2b12893c21e9"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/85bae68c-e326-4fc2-ae56-7c2699d3acf1/texto (capturada em 2026-11-04T20:07:28Z, SHA-256 da fonte `fc0eae68f88db807e973e55b17592120f3e7a81bed47d2622208165303df76fa`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-10-310.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43664267. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/85bae68c-e326-4fc2-ae56-7c2699d3acf1/texto (capturada em 2026-11-04T20:07:28Z, SHA-256 da fonte `fc0eae68f88db807e973e55b17592120f3e7a81bed47d2622208165303df76fa`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-10-310.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43664267. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que outorga permissão à Fundação Pedro Tavares Maia para explorar serviço de radiodifusão sonora em frequência modulada no Município de Santa Cruz do Capibaribe, Estado de Pernambuco.
 

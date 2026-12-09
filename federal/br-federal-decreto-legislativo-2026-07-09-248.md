@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "54b6e9457f6359ffa4071c7cc6e3da8176d5027ecc756b910f30a11491ee2b8b"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/d43afe19-2a6a-43f2-9d70-2b37a194d2e4/texto (capturada em 2026-11-04T20:10:39Z, SHA-256 da fonte `a1d14c087f4fd1eac9555a639d25808693d979520339701540d5e342c98d70cd`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-09-248.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43538336. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/d43afe19-2a6a-43f2-9d70-2b37a194d2e4/texto (capturada em 2026-11-04T20:10:39Z, SHA-256 da fonte `a1d14c087f4fd1eac9555a639d25808693d979520339701540d5e342c98d70cd`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-09-248.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43538336. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Comunitária de Comunicação e Cultura de Taguaí para executar serviço de radiodifusão comunitária no Município de Taguaí, Estado de São Paulo.
 

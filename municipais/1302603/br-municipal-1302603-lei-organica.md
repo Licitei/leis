@@ -1,6 +1,6 @@
 <!-- nota-edicao:inicio -->
 
-> **Lei Orgânica do Município de Manaus (LOMAN), texto atualizado até a Emenda à Loman n. 120, de 13.12.2024, publicado pela Câmara Municipal de Manaus.** Fonte portal CMM: https://www.cmm.am.gov.br/constitucional/lei-organica-do-municipio-de-manaus/ (HTML sem corpo integral; PDF flipbook). PDF sha256 `0c8a4abcc4e6c405c4eb3f5e7cfcb348ba8cb7da1a37630e56fc8e4c8f0b46a5` (4950490 bytes, 211 páginas). Extração pdftotext -layout (monopágina). Colação visual amostral p.5. Cabeçalhos repetidos LOMAN removidos; chrome SEMAD/DOM final descartado. Snapshot: `provas/norte-co-14133/AM-manaus-lo/fontes/cmm-loman-atualizada-emenda-120.txt.xz`. Não certifica vigência.
+> **Lei Orgânica do Município de Manaus (LOMAN), texto atualizado até a Emenda à Loman n. 120, de 13.12.2024, publicado pela Câmara Municipal de Manaus.** Fonte portal CMM: https://www.cmm.am.gov.br/constitucional/lei-organica-do-municipio-de-manaus/ (HTML sem corpo integral; PDF flipbook). PDF sha256 `0c8a4abcc4e6c405c4eb3f5e7cfcb348ba8cb7da1a37630e56fc8e4c8f0b46a5` (4950490 bytes, 211 páginas). Extração pdftotext -layout (monopágina). Colação visual amostral p.5. Cabeçalhos repetidos LOMAN removidos; chrome SEMAD/DOM final descartado. Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/norte-co-14133/AM-manaus-lo/fontes/cmm-loman-atualizada-emenda-120.txt.xz`. Não certifica vigência.
 > Não certifica vigência.
 
 <!-- nota-edicao:fim -->

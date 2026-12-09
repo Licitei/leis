@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "58c5e32aece38670b9b5a1fd1abf41964730786e240b83e20a615ce40b30937f"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/38031601/publicacao/38038170 (capturada em 2026-11-04T20:18:03Z, SHA-256 da fonte `7a50f46c45be0f895efd8b49f6a1d37e5c5fe696e3267aa92ffe38af471ac3be`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2023-12-26-50.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/38031601. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/38031601/publicacao/38038170 (capturada em 2026-11-04T20:18:03Z, SHA-256 da fonte `7a50f46c45be0f895efd8b49f6a1d37e5c5fe696e3267aa92ffe38af471ac3be`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2023-12-26-50.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/38031601. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Banco do Brasil S.A. a contratar operação de crédito externo com o Banco Internacional para Reconstrução e Desenvolvimento (Bird), com garantia da República Federativa do Brasil, no valor de até US$ 500.000.000,00 (quinhentos milhões de dólares dos Estados Unidos da América).
 

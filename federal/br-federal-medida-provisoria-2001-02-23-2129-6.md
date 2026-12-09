@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "bb0b5f9ae4ed18f7b4bd525103f06a878bcb90bb8b9533a6835fcfe05c058e85"
-manifesto: "provas/mps-pre-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pre-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:2001-02-23;2129-6"
@@ -34,7 +34,7 @@ tipo_catalogo: "MPV-cs"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 2129, reedição 6 de 2001-02-23 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/07a3cca8-f9af-4a52-ab63-36e441b768b8/texto (capturada em 2026-11-04T19:21:05Z, SHA-256 `28afeb5d5f768d8a4ff5f9fba988a9b2879f3c5fc35b14ccf53bb85f137f0c29`). Snapshot: `provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-2001-02-23-2129-6.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 2129, reedição 6 de 2001-02-23 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/07a3cca8-f9af-4a52-ab63-36e441b768b8/texto (capturada em 2026-11-04T19:21:05Z, SHA-256 `28afeb5d5f768d8a4ff5f9fba988a9b2879f3c5fc35b14ccf53bb85f137f0c29`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-2001-02-23-2129-6.html.xz`. O acervo não certifica vigência.
 >
 > Série histórica pré-EC 32/2001 (issue #95). Tipo de catálogo: `MPV-cs`. Identidade `numero[-reedicao]` preservada; não fundir com a numeração contínua pós-11/09/2001 (#84).
 >

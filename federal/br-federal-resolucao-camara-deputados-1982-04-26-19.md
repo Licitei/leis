@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "f019230ca9b81a1c210a0d77e5b42cb044dcdd45272f76e15b7570b5e934973a"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559595/publicacao/15735532 (capturada em 2026-11-04T20:36:01Z, SHA-256 da fonte `75080cf5354708552070880736f4bd70f02107069a3ec6adf8e6a3ac13a70d5e`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1982-04-26-19.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559595. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559595/publicacao/15735532 (capturada em 2026-11-04T20:36:01Z, SHA-256 da fonte `75080cf5354708552070880736f4bd70f02107069a3ec6adf8e6a3ac13a70d5e`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1982-04-26-19.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559595. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: AUTORIZA O SENHOR DEPUTADO PEDRO COLIN A PARTICIPAR DE MISSÃO CULTURAL NO EXTERIOR.
 

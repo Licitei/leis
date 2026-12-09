@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "5fa5494683e25e454c030bc8080680e543e298921c7d1769309ecc666caad9fd"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/042b9d67-479d-4a92-b57b-9a1a0033d5a7/texto (capturada em 2026-11-04T20:10:18Z, SHA-256 da fonte `cc517680d19aae90a21fb775c0b212ab3a73346fa77b1ad7db7ee2609d55a138`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-09-239.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43538144. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/042b9d67-479d-4a92-b57b-9a1a0033d5a7/texto (capturada em 2026-11-04T20:10:18Z, SHA-256 da fonte `cc517680d19aae90a21fb775c0b212ab3a73346fa77b1ad7db7ee2609d55a138`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-09-239.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43538144. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a concessão outorgada à Rede Panorama de Comunicações Ltda. para explorar serviço de radiodifusão sonora em onda média, posteriormente adaptado para o serviço de radiodifusão sonora em frequência modulada, no Município de Itapejara d'Oeste, Estado do Paraná.
 

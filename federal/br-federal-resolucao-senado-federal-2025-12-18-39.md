@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "ff7378452281fe1431f525d74cd2b941a215408ea92d270810f4746fb5df1f0a"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/41844902/publicacao/41848306 (capturada em 2026-11-04T19:54:31Z, SHA-256 da fonte `7146c4ae8a5f2d33dbfb74d3a71bcdc211ce5e02d61e0d3929521398cb5b206f`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2025-12-18-39.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41844902. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/41844902/publicacao/41848306 (capturada em 2026-11-04T19:54:31Z, SHA-256 da fonte `7146c4ae8a5f2d33dbfb74d3a71bcdc211ce5e02d61e0d3929521398cb5b206f`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2025-12-18-39.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41844902. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza a República Federativa do Brasil a contratar operação de crédito externo com o New Development Bank (NDB), no valor de US$ 320.003.000,00 (trezentos e vinte milhões e três mil dólares dos Estados Unidos da América).
 

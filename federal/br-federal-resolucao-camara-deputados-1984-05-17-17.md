@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "ea954648e56e250e0edb40582aec2025847e4fef044c17c1014ced969537a56b"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559556/publicacao/15729597 (capturada em 2026-11-04T20:32:25Z, SHA-256 da fonte `a6f8e3131963dd821ee6d6b5ffc8a4bb7c45a50e56ed015e42ce836dd77e9ed5`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-05-17-17.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559556. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559556/publicacao/15729597 (capturada em 2026-11-04T20:32:25Z, SHA-256 da fonte `a6f8e3131963dd821ee6d6b5ffc8a4bb7c45a50e56ed015e42ce836dd77e9ed5`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-05-17-17.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559556. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: CONFERE A SALA DE REUNIÕES DA COMISSÃO DE CONSTITUIÇÃO E JUSTIÇA A DENOMINAÇÃO DE SALA DJALMA MARINHO.
 

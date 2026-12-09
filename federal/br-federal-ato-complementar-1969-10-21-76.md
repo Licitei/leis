@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 5
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "592dfed9bb095ba23f9269ec21971bbaccfaa331e0d7b85046038c6b752a481c"
-manifesto: "provas/especies-historicas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "ato-complementar-1965-1978"
 urn: "urn:lex:br:federal:ato.complementar:1969-10-21;76"
@@ -35,7 +35,7 @@ fonte_canal: "senado-sigen"
 
 <!-- nota-edicao:inicio -->
 
-> **Ato Complementar nº 76 de 21/10/1969 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/372546/publicacao/15754396 (capturada em 2026-11-04T19:34:17Z, SHA-256 `e1ac2b144098a62d7af65aa3480b87ffef6446bc54c05edb9e14a6193cb41679`). Snapshot: `provas/especies-historicas/fontes/br-federal-ato-complementar-1969-10-21-76.html.xz`. O acervo não certifica vigência.
+> **Ato Complementar nº 76 de 21/10/1969 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/372546/publicacao/15754396 (capturada em 2026-11-04T19:34:17Z, SHA-256 `e1ac2b144098a62d7af65aa3480b87ffef6446bc54c05edb9e14a6193cb41679`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/fontes/br-federal-ato-complementar-1969-10-21-76.html.xz`. O acervo não certifica vigência.
 >
 > Espécie: `ato-complementar` / série `ato-complementar-1965-1978`. Não misturar com lei complementar nem com emendas à CF/1988. Denominação e texto seguem a fonte, sem normalização editorial de natureza jurídica. Canal de captura: `senado-sigen` (normas.leg.br não indexa a maioria destas espécies históricas).
 >

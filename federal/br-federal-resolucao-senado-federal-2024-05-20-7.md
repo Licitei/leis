@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "0b3d2f1f289e6199b61ad077cd131e0957676819daa6bc2a5913be40b0fbd67a"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/38523464/publicacao/38524265 (capturada em 2026-11-04T20:17:01Z, SHA-256 da fonte `b3a3513d396ce8245dfffb9eaab0cc3aa7de6922c73f30f6f4b641374ae9afa2`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2024-05-20-7.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/38523464. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/38523464/publicacao/38524265 (capturada em 2026-11-04T20:17:01Z, SHA-256 da fonte `b3a3513d396ce8245dfffb9eaab0cc3aa7de6922c73f30f6f4b641374ae9afa2`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2024-05-20-7.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/38523464. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Altera a Resolução nº 20, de 16 de novembro de 2004, para aumentar o montante da emissão e colocação de títulos, de forma a possibilitar a continuidade do Programa de Emissão de Títulos e de Administração de Passivos de Responsabilidade do Tesouro Nacional no Exterior.
 

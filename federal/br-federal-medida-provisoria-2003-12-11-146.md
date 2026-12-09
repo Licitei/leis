@@ -25,7 +25,7 @@ tabelas: 6
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "47b064fc9f1eccb66c8864471274c1fcbe9518367c25e8ab2d33c408f7e26cf6"
-manifesto: "provas/mps-pos-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pos-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:2003-12-11;146"
@@ -33,17 +33,17 @@ urn: "urn:lex:br:federal:medida.provisoria:2003-12-11;146"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 146 de 2003-12-11 — publicação original (normas.leg.br/Senado)** com anexos Câmara.** Fonte corpo: https://normas.leg.br/api/public/binario/bc18d629-ca14-4460-8db8-412050ce3f57/texto (capturada em 2026-11-04T19:17:20Z, SHA-256 `58dcca81396d501a1829dbb30962cc0998bef48d82f12840f34590d8b72f4a8a`). Snapshot: `provas/mps-pos-ec32/fontes/br-federal-medida-provisoria-2003-12-11-146.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 146 de 2003-12-11 — publicação original (normas.leg.br/Senado)** com anexos Câmara.** Fonte corpo: https://normas.leg.br/api/public/binario/bc18d629-ca14-4460-8db8-412050ce3f57/texto (capturada em 2026-11-04T19:17:20Z, SHA-256 `58dcca81396d501a1829dbb30962cc0998bef48d82f12840f34590d8b72f4a8a`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/fontes/br-federal-medida-provisoria-2003-12-11-146.html.xz`. O acervo não certifica vigência.
 >
 > Série pós-EC 32/2001 (numeração contínua sem reedição). Não fundir com MPs/reedições anteriores a 11/09/2001 (issue #95).
 >
 > Vínculos declarados na fonte (sem inferência de vigência): Medida Provisória nº 146/2003 (https://www.congressonacional.leg.br/materias/pesquisa/-/materia/64822)
 >
 > Anexos recuperados da Câmara dos Deputados (ficha LexML→norma-pe), convertidos de `.doc` via LibreOffice→HTML→Markdown, substituindo o placeholder oficial de anexo/tabela do HTML normas.leg.br:
-> - `https://www2.camara.leg.br/legin/fed/medpro/2003/medidaprovisoria-146-11-dezembro-2003-497435-anexo1-pe.doc` (SHA-256 `94ad3d47b10d1b28c7d32bd5d4fb6a257e404e62a33c0f76107342509d9b7c8a`, snapshot `provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2003-12-11-146.0.medidaprovisoria-146-11-dezembro-2003-497435-anexo1-pe.doc.xz`)
-> - `https://www2.camara.leg.br/legin/fed/medpro/2003/medidaprovisoria-146-11-dezembro-2003-497435-anexo2-pe.doc` (SHA-256 `968004f5e902acf138c34a9d838028eb629b84cf4465a4f7ff263a8b0d0b8ff8`, snapshot `provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2003-12-11-146.1.medidaprovisoria-146-11-dezembro-2003-497435-anexo2-pe.doc.xz`)
-> - `https://www2.camara.leg.br/legin/fed/medpro/2003/medidaprovisoria-146-11-dezembro-2003-497435-anexo3-pe.doc` (SHA-256 `6dd01758b3da655a6fd78e90fed182f60991e35d1cc7f1a0540c393762254a84`, snapshot `provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2003-12-11-146.2.medidaprovisoria-146-11-dezembro-2003-497435-anexo3-pe.doc.xz`)
-> - `https://www2.camara.leg.br/legin/fed/medpro/2003/medidaprovisoria-146-11-dezembro-2003-497435-anexo4-pe.doc` (SHA-256 `4295629aeb073865c4216cb8e21d1e9b47fa6a322d6ce456e1fe1db5a56e11d4`, snapshot `provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2003-12-11-146.3.medidaprovisoria-146-11-dezembro-2003-497435-anexo4-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/2003/medidaprovisoria-146-11-dezembro-2003-497435-anexo1-pe.doc` (SHA-256 `94ad3d47b10d1b28c7d32bd5d4fb6a257e404e62a33c0f76107342509d9b7c8a`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2003-12-11-146.0.medidaprovisoria-146-11-dezembro-2003-497435-anexo1-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/2003/medidaprovisoria-146-11-dezembro-2003-497435-anexo2-pe.doc` (SHA-256 `968004f5e902acf138c34a9d838028eb629b84cf4465a4f7ff263a8b0d0b8ff8`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2003-12-11-146.1.medidaprovisoria-146-11-dezembro-2003-497435-anexo2-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/2003/medidaprovisoria-146-11-dezembro-2003-497435-anexo3-pe.doc` (SHA-256 `6dd01758b3da655a6fd78e90fed182f60991e35d1cc7f1a0540c393762254a84`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2003-12-11-146.2.medidaprovisoria-146-11-dezembro-2003-497435-anexo3-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/2003/medidaprovisoria-146-11-dezembro-2003-497435-anexo4-pe.doc` (SHA-256 `4295629aeb073865c4216cb8e21d1e9b47fa6a322d6ce456e1fe1db5a56e11d4`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2003-12-11-146.3.medidaprovisoria-146-11-dezembro-2003-497435-anexo4-pe.doc.xz`)
 >
 > Situação parlamentar, conversão em lei, rejeição ou perda de eficácia exigem evidência própria; ausência de arquivo ou tipo de catálogo não as substitui.
 

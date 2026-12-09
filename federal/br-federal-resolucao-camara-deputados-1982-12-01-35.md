@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "6cf1a589968db71ee833a6dff8bced029e19bad614257a3d5825816ad941b91a"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559883/publicacao/15822210 (capturada em 2026-11-04T20:35:22Z, SHA-256 da fonte `b76adca9d54c935046e89af9851e0e2606006086b92c086a3373dc573c67b6a1`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1982-12-01-35.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559883. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559883/publicacao/15822210 (capturada em 2026-11-04T20:35:22Z, SHA-256 da fonte `b76adca9d54c935046e89af9851e0e2606006086b92c086a3373dc573c67b6a1`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1982-12-01-35.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559883. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: APROVA O RELATORIO E AS CONCLUSÕES DA COMISSÃO PARLAMENTAR DE INQUERITO DESTINADA A INVESTIGAR A SITUAÇÃO DO PATRIMONIO HISTORICO E ARTISTICO NACIONAL E AVALIAR A POLITICA DO GOVERNO FEDERAL PARA SUA DEFESA E CONSERVAÇÃO.
 

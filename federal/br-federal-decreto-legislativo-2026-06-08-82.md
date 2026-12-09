@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "fadd050d90d5e144f82a3194d6870444d41c2a8a09982e08bc6fd70fa350a359"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/1c19be82-f05f-4d9e-aa02-39ddd7198809/texto (capturada em 2026-11-04T20:13:18Z, SHA-256 da fonte `f76188ce6887cc54a56b8d7aef13b68f8d6a1ef8ba5e4566aab522fc9f8bfa21`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-82.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43383322. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/1c19be82-f05f-4d9e-aa02-39ddd7198809/texto (capturada em 2026-11-04T20:13:18Z, SHA-256 da fonte `f76188ce6887cc54a56b8d7aef13b68f8d6a1ef8ba5e4566aab522fc9f8bfa21`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-82.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43383322. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que outorga permissão ao Instituto Federal de Educação, Ciência e Tecnologia de Minas Gerais para explorar serviço de radiodifusão sonora em frequência modulada no Município de Governador Valadares, Estado de Minas Gerais.
 

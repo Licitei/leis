@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "000055981dd8edbcfe190b02a08cc1bd484f2133ed3709682d2bb7256057b611"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559557/publicacao/15645470 (capturada em 2026-11-04T20:27:54Z, SHA-256 da fonte `a1bda548b0406454886cdc456e801eeabee117c96e5b43913531e2358f103b6e`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1985-06-17-17.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559557. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559557/publicacao/15645470 (capturada em 2026-11-04T20:27:54Z, SHA-256 da fonte `a1bda548b0406454886cdc456e801eeabee117c96e5b43913531e2358f103b6e`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1985-06-17-17.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559557. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: DISPÕE SOBRE A LOTAÇÃO DE SERVIDORES NOS GABINETES DE LIDERES DE PARTIDO, E DA OUTRAS PROVIDENCIAS.
 

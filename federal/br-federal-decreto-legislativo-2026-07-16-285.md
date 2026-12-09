@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "688d8484a35f6ede55d59fc6a1a2fb3f2a5374e7547bc99a6fea10d2ce001900"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/a9fae7aa-ae32-4f8c-abcb-985b597b4185/texto (capturada em 2026-11-04T20:09:44Z, SHA-256 da fonte `a2dc92f9fdeb1b971efd8c9471b7910fa0e15934ccb80b3bc9d2dcde6d0f8c1f`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-16-285.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43563611. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/a9fae7aa-ae32-4f8c-abcb-985b597b4185/texto (capturada em 2026-11-04T20:09:44Z, SHA-256 da fonte `a2dc92f9fdeb1b971efd8c9471b7910fa0e15934ccb80b3bc9d2dcde6d0f8c1f`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-16-285.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43563611. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Alpestrense de Cultura e Comunicação Social para executar serviço de radiodifusão comunitária no Município de Alpestre, Estado do Rio Grande do Sul.
 

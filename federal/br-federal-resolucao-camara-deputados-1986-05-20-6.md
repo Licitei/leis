@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "02ec60551826603551fd27328d49ad049b9a6dd442b78e7af9a61261a219cd77"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559330/publicacao/15723900 (capturada em 2026-11-04T19:58:13Z, SHA-256 da fonte `573650fdebfff2d76922c6114793fe0fe521e6b3d1a168b0747d09c824c67ebd`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1986-05-20-6.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559330. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559330/publicacao/15723900 (capturada em 2026-11-04T19:58:13Z, SHA-256 da fonte `573650fdebfff2d76922c6114793fe0fe521e6b3d1a168b0747d09c824c67ebd`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1986-05-20-6.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559330. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: AUTORIZA O SENHOR DEPUTADO HERMES ZANETI A PARTICIPAR DE MISSÃO CULTURAL NO EXTERIOR.
 

@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "d5ada5d5a91129d937d7c44de403cde665db84f2dcf178c48307a80fc64597b8"
-manifesto: "provas/mps-pos-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pos-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:2015-07-30;686"
@@ -33,7 +33,7 @@ urn: "urn:lex:br:federal:medida.provisoria:2015-07-30;686"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 686 de 2015-07-30 — publicação original (normas.leg.br/Senado).** Fonte: https://normas.leg.br/api/public/binario/c74933eb-8b43-45d2-a30f-a69b00e75339/texto (capturada em 2026-11-04T19:19:27Z, SHA-256 `b0f4ca34aea7b10c1a95fbc22013f062b241d375d9a626985f9191b8902d15f4`). Snapshot: `provas/mps-pos-ec32/fontes/br-federal-medida-provisoria-2015-07-30-686.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 686 de 2015-07-30 — publicação original (normas.leg.br/Senado).** Fonte: https://normas.leg.br/api/public/binario/c74933eb-8b43-45d2-a30f-a69b00e75339/texto (capturada em 2026-11-04T19:19:27Z, SHA-256 `b0f4ca34aea7b10c1a95fbc22013f062b241d375d9a626985f9191b8902d15f4`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/fontes/br-federal-medida-provisoria-2015-07-30-686.html.xz`. O acervo não certifica vigência.
 >
 > Série pós-EC 32/2001 (numeração contínua sem reedição). Não fundir com MPs/reedições anteriores a 11/09/2001 (issue #95).
 >

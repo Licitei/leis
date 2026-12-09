@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "ed354870d7d5dd5451af48b98de95d333ca2c0da811715870161a8a8f244ea76"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/38654200/publicacao/38654616 (capturada em 2026-11-04T20:16:48Z, SHA-256 da fonte `dc1c0c0dd51d610e2eef42d2599a55e4c10f10a9737dd4e5f699fd63407d0393`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2024-06-27-10.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/38654200. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/38654200/publicacao/38654616 (capturada em 2026-11-04T20:16:48Z, SHA-256 da fonte `dc1c0c0dd51d610e2eef42d2599a55e4c10f10a9737dd4e5f699fd63407d0393`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2024-06-27-10.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/38654200. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Banco do Nordeste do Brasil (BNB) a contratar operação de crédito externo com o Banco Interamericano de Desenvolvimento (BID), com garantia da República Federativa do Brasil, no valor de até US$ 300.000.000,00 (trezentos milhões de dólares dos Estados Unidos da América).
 

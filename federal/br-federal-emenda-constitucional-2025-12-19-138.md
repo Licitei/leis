@@ -24,7 +24,7 @@ tabelas: 1
 imagens_omitidas: 1
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "ca89459cea56a1ee2218fc07f20f12d5d3632a1099dfa0be0f462096737c95bd"
-manifesto: "provas/emendas-cf1988/faixa-101-141/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/emendas-cf1988/faixa-101-141/manifesto.json"
 contrato_versao: 1
 ---
 
@@ -34,7 +34,7 @@ Presidência da República Casa Civil Secretaria Especial para Assuntos Jurídic
 
 <!-- nota-edicao:inicio -->
 
-> **Edição Planalto — texto autônomo da Emenda Constitucional nº 138.** Fonte: https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc138.htm (capturada em 2026-11-04T12:54:08Z, SHA-256 da fonte `bba36a82bb00110e9a3ecf3b96a80f51bb0dfe866834b024cca4e52417ecc333`, SHA-256 do conteúdo sem script de proteção `b5f3071edfac48e944e949d7c7dc52d4d29bdfa900dbca606f90ef44e92d0368`). Snapshot: `provas/emendas-cf1988/faixa-101-141/fontes/planalto-emc138.htm.xz`. O acervo não certifica vigência.
+> **Edição Planalto — texto autônomo da Emenda Constitucional nº 138.** Fonte: https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc138.htm (capturada em 2026-11-04T12:54:08Z, SHA-256 da fonte `bba36a82bb00110e9a3ecf3b96a80f51bb0dfe866834b024cca4e52417ecc333`, SHA-256 do conteúdo sem script de proteção `b5f3071edfac48e944e949d7c7dc52d4d29bdfa900dbca606f90ef44e92d0368`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/emendas-cf1988/faixa-101-141/fontes/planalto-emc138.htm.xz`. O acervo não certifica vigência.
 >
 > Texto autônomo do ato modificador (regras de transição, produção de efeitos, aplicação, revogações e dispositivos próprios), conforme publicado pelo Planalto — não é apenas a redação incorporada no corpo consolidado da Constituição/ADCT.
 >
@@ -46,7 +46,7 @@ Presidência da República Casa Civil Secretaria Especial para Assuntos Jurídic
 >
 > Este texto não substitui o publicado no DOU de 22.12.2025
 >
-> Prova de cobertura fonte→Markdown e reconversão: `provas/emendas-cf1988/faixa-101-141/reconciliacao-br-federal-emenda-constitucional-2025-12-19-138.json`.
+> Prova de cobertura fonte→Markdown e reconversão: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/emendas-cf1988/faixa-101-141/reconciliacao-br-federal-emenda-constitucional-2025-12-19-138.json`.
 >
 > 1 imagem(ns) institucional(is) do cabeçalho da página foram omitidas do Markdown (brasão/logotipo sem texto jurídico).
 >

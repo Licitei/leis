@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "af0896f38ef6f6bfc76c71f36a9e2f58c482edca8dc28d1b7f2ec92f1d6edb58"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/26247464/publicacao/26247473 (capturada em 2026-11-05T11:23:00Z, SHA-256 da fonte `5d4f4354b5083bc483d920b6ca6622905b3991f34c37759a91a4475ce3449474`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2017-10-04-20.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/26247464. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/26247464/publicacao/26247473 (capturada em 2026-11-05T11:23:00Z, SHA-256 da fonte `5d4f4354b5083bc483d920b6ca6622905b3991f34c37759a91a4475ce3449474`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2017-10-04-20.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/26247464. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Município de Fortaleza (CE) a contratar operação de crédito externo, com garantia da República Federativa do Brasil, com o Banco Interamericano de Desenvolvimento (BID), no valor de até US$ 65.475.000,00 (sessenta e cinco milhões, quatrocentos e setenta e cinco mil dólares dos Estados Unidos da América).
 

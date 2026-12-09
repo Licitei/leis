@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "890f98eb4151ddcc08d95d237fb5f5ffdb3e4c0765319918f9f3ea8c4f21649e"
-manifesto: "provas/mps-pre-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pre-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:2000-11-23;1961-29"
@@ -34,12 +34,12 @@ tipo_catalogo: "MPV-cs"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 1961, reedição 29 de 2000-11-23 — publicação original com anexos Câmara.** Fonte: https://normas.leg.br/api/public/binario/5b2d1089-a9ae-4e18-a4da-6237e963b830/texto (capturada em 2026-11-04T19:21:07Z, SHA-256 `0d39bb4000ead8c561ecca904b12703eed024550f2180ec535bbcaebad38b516`). Snapshot: `provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-2000-11-23-1961-29.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 1961, reedição 29 de 2000-11-23 — publicação original com anexos Câmara.** Fonte: https://normas.leg.br/api/public/binario/5b2d1089-a9ae-4e18-a4da-6237e963b830/texto (capturada em 2026-11-04T19:21:07Z, SHA-256 `0d39bb4000ead8c561ecca904b12703eed024550f2180ec535bbcaebad38b516`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-2000-11-23-1961-29.html.xz`. O acervo não certifica vigência.
 >
 > Série histórica pré-EC 32/2001 (issue #95). Tipo de catálogo: `MPV-cs`. Identidade `numero[-reedicao]` preservada; não fundir com a numeração contínua pós-11/09/2001 (#84).
 >
 > Anexos recuperados da Câmara (LexML→norma-pe), `.doc`→HTML→Markdown, no lugar do placeholder oficial do HTML normas.leg.br:
-> - `https://www2.camara.leg.br/legin/fed/medpro/2000/medidaprovisoria-1961-29-23-novembro-2000-361845-anexo1-pe.doc` (SHA-256 `f491d18a8719977b22a5677f0c10c2b6bb64244ae655317021aac135541a347e`, snapshot `provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-2000-11-23-1961-29.0.medidaprovisoria-1961-29-23-novembro-2000-361845-anexo1-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/2000/medidaprovisoria-1961-29-23-novembro-2000-361845-anexo1-pe.doc` (SHA-256 `f491d18a8719977b22a5677f0c10c2b6bb64244ae655317021aac135541a347e`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-2000-11-23-1961-29.0.medidaprovisoria-1961-29-23-novembro-2000-361845-anexo1-pe.doc.xz`)
 >
 > Conversão/efeitos somente com evidência documentada; filtros #70 / rastreador #83.
 

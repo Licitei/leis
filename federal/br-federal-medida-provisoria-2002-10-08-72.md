@@ -25,7 +25,7 @@ tabelas: 4
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "8720ff2b6d4638c140f4928e1990cc6d5d3668838f40806bf51520e2fafab71e"
-manifesto: "provas/mps-pos-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pos-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:2002-10-08;72"
@@ -33,15 +33,15 @@ urn: "urn:lex:br:federal:medida.provisoria:2002-10-08;72"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 72 de 2002-10-08 — publicação original (normas.leg.br/Senado)** com anexos Câmara.** Fonte corpo: https://normas.leg.br/api/public/binario/995d2a03-48a7-493b-b078-ea02b300efcb/texto (capturada em 2026-11-04T19:17:06Z, SHA-256 `0dc9b6e57c220500b836d9b4db94fc26508efb89c2277140ba96dabec2a8a57a`). Snapshot: `provas/mps-pos-ec32/fontes/br-federal-medida-provisoria-2002-10-08-72.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 72 de 2002-10-08 — publicação original (normas.leg.br/Senado)** com anexos Câmara.** Fonte corpo: https://normas.leg.br/api/public/binario/995d2a03-48a7-493b-b078-ea02b300efcb/texto (capturada em 2026-11-04T19:17:06Z, SHA-256 `0dc9b6e57c220500b836d9b4db94fc26508efb89c2277140ba96dabec2a8a57a`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/fontes/br-federal-medida-provisoria-2002-10-08-72.html.xz`. O acervo não certifica vigência.
 >
 > Série pós-EC 32/2001 (numeração contínua sem reedição). Não fundir com MPs/reedições anteriores a 11/09/2001 (issue #95).
 >
 > Vínculos declarados na fonte (sem inferência de vigência): Medida Provisória nº 72/2002 : Lei nº 10.580 de 03/12/2002 (https://www.congressonacional.leg.br/materias/pesquisa/-/materia/52521)
 >
 > Anexos recuperados da Câmara dos Deputados (ficha LexML→norma-pe), convertidos de `.doc` via LibreOffice→HTML→Markdown, substituindo o placeholder oficial de anexo/tabela do HTML normas.leg.br:
-> - `https://www2.camara.leg.br/legin/fed/medpro/2002/medidaprovisoria-72-8-outubro-2002-475060-anexo1-pe.doc` (SHA-256 `6c10aeb473b07cc7e89c303555063b0f804fbd85aa5f853b0087033ae0efcf5d`, snapshot `provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2002-10-08-72.0.medidaprovisoria-72-8-outubro-2002-475060-anexo1-pe.doc.xz`)
-> - `https://www2.camara.leg.br/legin/fed/medpro/2002/medidaprovisoria-72-8-outubro-2002-475060-anexo2-pe.doc` (SHA-256 `154cf744ec2a2c942f2967da82307def254f25058cb31a9f981fef31b44940bb`, snapshot `provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2002-10-08-72.1.medidaprovisoria-72-8-outubro-2002-475060-anexo2-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/2002/medidaprovisoria-72-8-outubro-2002-475060-anexo1-pe.doc` (SHA-256 `6c10aeb473b07cc7e89c303555063b0f804fbd85aa5f853b0087033ae0efcf5d`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2002-10-08-72.0.medidaprovisoria-72-8-outubro-2002-475060-anexo1-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/2002/medidaprovisoria-72-8-outubro-2002-475060-anexo2-pe.doc` (SHA-256 `154cf744ec2a2c942f2967da82307def254f25058cb31a9f981fef31b44940bb`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2002-10-08-72.1.medidaprovisoria-72-8-outubro-2002-475060-anexo2-pe.doc.xz`)
 >
 > Situação parlamentar, conversão em lei, rejeição ou perda de eficácia exigem evidência própria; ausência de arquivo ou tipo de catálogo não as substitui.
 

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "35f6bfdd01347d9c89026a698f9768eeb6500481fbd3ff827372049bf19fe52c"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/11e31d02-3709-4a53-83a7-fde95bcb471d/texto (capturada em 2026-11-04T20:12:54Z, SHA-256 da fonte `0c1869424349135dff1f555a67e4aef805673ef0a52d5dca1b56bb0a27cfa4f5`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-22-176.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43445269. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/11e31d02-3709-4a53-83a7-fde95bcb471d/texto (capturada em 2026-11-04T20:12:54Z, SHA-256 da fonte `0c1869424349135dff1f555a67e4aef805673ef0a52d5dca1b56bb0a27cfa4f5`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-22-176.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43445269. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a permissão outorgada à Sampaio & Martins Ltda., posteriormente denominada Rede Brasil Central de Comunicações Ltda., para explorar serviço de radiodifusão sonora em frequência modulada no Município de Itaúba, Estado de Mato Grosso.
 

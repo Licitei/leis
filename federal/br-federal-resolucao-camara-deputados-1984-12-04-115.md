@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "638c62438ccdbbeb1e9b045bf26e485fd469831ee45dfa128f8f4c9a8af9860d"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560506/publicacao/15822895 (capturada em 2026-11-04T20:28:38Z, SHA-256 da fonte `8d13022b3bb283fe5c87009799a3302bb422f910a4861339c2112b5dbd1490d1`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-12-04-115.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560506. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560506/publicacao/15822895 (capturada em 2026-11-04T20:28:38Z, SHA-256 da fonte `8d13022b3bb283fe5c87009799a3302bb422f910a4861339c2112b5dbd1490d1`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-12-04-115.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560506. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: CRIA O CENTRO DE PROCESSAMENTO DE DADOS DA CAMARA DOS DEPUTADOS.
 

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "a3c2f454ada5aab0f11ab630d7214f037ef0bcea805c0b52bf852e912c415405"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/45689008-7386-42e0-9b6d-383a8494b088/texto (capturada em 2026-11-05T12:56:42Z, SHA-256 da fonte `1fae2e349a4e6de29e5fa54e62a551382cad429207b8064b30856d511adab403`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-125.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43385688. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/45689008-7386-42e0-9b6d-383a8494b088/texto (capturada em 2026-11-05T12:56:42Z, SHA-256 da fonte `1fae2e349a4e6de29e5fa54e62a551382cad429207b8064b30856d511adab403`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-125.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43385688. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Comunitária da Ponte para o Desenvolvimento Social, Cultural e Artístico para executar serviço de radiodifusão comunitária no Município de Ponte Serrada, Estado de Santa Catarina.
 

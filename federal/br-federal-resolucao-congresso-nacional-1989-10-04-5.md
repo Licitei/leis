@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "46183a9774068db1aa3c3a94e05927f9980a3fcc63070edab5ed5a69e29ebe0f"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/561172/publicacao/15718196 (capturada em 2026-11-04T19:47:57Z, SHA-256 da fonte `d2ff51f0b98e1c6610e95f72553c5310424ce6628268a152b336888a891e3d4a`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-1989-10-04-5.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561172. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/561172/publicacao/15718196 (capturada em 2026-11-04T19:47:57Z, SHA-256 da fonte `d2ff51f0b98e1c6610e95f72553c5310424ce6628268a152b336888a891e3d4a`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-1989-10-04-5.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561172. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: CRIA COMISSÃO PARLAMENTAR MISTA DE INQUERITO DESTINADA A APURAR A FUGA DE CAPITAL E A EVASÃO DE DIVISAS DO BRASIL.
 

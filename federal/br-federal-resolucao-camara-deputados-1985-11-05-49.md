@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "c32bbdb1b09b54a3a0170adb40d522360bef1e7db4fd02b3595a86dfe7bb6772"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560089/publicacao/15723546 (capturada em 2026-11-04T19:58:47Z, SHA-256 da fonte `2afb9677be001649bc9208ad5ee7b96ccd45cbe54871e2bc9f8efbe4b52734c5`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1985-11-05-49.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560089. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560089/publicacao/15723546 (capturada em 2026-11-04T19:58:47Z, SHA-256 da fonte `2afb9677be001649bc9208ad5ee7b96ccd45cbe54871e2bc9f8efbe4b52734c5`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1985-11-05-49.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560089. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: AUTORIZA O SENHOR DEPUTADO FRANCISCO BENJAMIM A PARTICIPAR DE MISSÃO CULTURAL NO EXTERIOR.
 

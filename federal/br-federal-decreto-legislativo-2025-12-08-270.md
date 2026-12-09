@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "a8eece4dc927931e0ffba278e71f354ab4ddd4f0210a59d3b6b043f250b2e096"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/9bdee9dd-3998-499f-a435-e99758a21e9a/texto (capturada em 2026-11-05T13:01:38Z, SHA-256 da fonte `a7de70909dbc78a8448328aa94329b8a7fe707ca6dfe79105ddf2a3b08211460`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-08-270.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41817724. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/9bdee9dd-3998-499f-a435-e99758a21e9a/texto (capturada em 2026-11-05T13:01:38Z, SHA-256 da fonte `a7de70909dbc78a8448328aa94329b8a7fe707ca6dfe79105ddf2a3b08211460`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-08-270.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41817724. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Comunitária Radiodifusão Sintonia Carmo de Minas FM para executar serviço de radiodifusão comunitária no Município de Carmo de Minas, Estado de Minas Gerais.
 

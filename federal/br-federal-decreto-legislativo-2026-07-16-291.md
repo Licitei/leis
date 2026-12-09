@@ -28,7 +28,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "01b652ba46f24ff1a46f469c2b699c350e7145728e6d898eca695670fa939ea3"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 status_publicacao: "publicado-corpo-parcial"
 corpo_status: "parcial-remissao-explicita"
@@ -38,7 +38,7 @@ remissoes_literais: ["O texto do Acordo acima citado está publicado no Diário 
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/06bf9642-9512-4368-a296-e310e6cf9b2c/texto (capturada em 2026-11-04T20:09:41Z, SHA-256 da fonte `298099718857eb2cfc47e4c96511279176f67bc15831ca196e69ffaefb75297c`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-16-291.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43563130. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/06bf9642-9512-4368-a296-e310e6cf9b2c/texto (capturada em 2026-11-04T20:09:41Z, SHA-256 da fonte `298099718857eb2cfc47e4c96511279176f67bc15831ca196e69ffaefb75297c`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-16-291.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43563130. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o texto do Acordo de Coprodução Cinematográfica entre o Governo da República Federativa do Brasil e o Governo da República Popular da China, celebrado em Pequim, em 1º de setembro de 2017.
 

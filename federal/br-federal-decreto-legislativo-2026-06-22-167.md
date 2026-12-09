@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "ddef1a88ca9edd73baddc7850913d6ca32004bb45998023b7a75a89002496731"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/0fb27423-f5cb-44db-9515-6f88b0a155ee/texto (capturada em 2026-11-04T20:12:45Z, SHA-256 da fonte `29a5a92e8eea8de46cc5c7704928ffde34538c57a03ee97b433bfe290d9d2d43`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-22-167.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43445754. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/0fb27423-f5cb-44db-9515-6f88b0a155ee/texto (capturada em 2026-11-04T20:12:45Z, SHA-256 da fonte `29a5a92e8eea8de46cc5c7704928ffde34538c57a03ee97b433bfe290d9d2d43`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-22-167.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43445754. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a concessão outorgada à Rádio Clube de Indaial Ltda. para explorar serviço de radiodifusão sonora em onda média, posteriormente adaptado para o serviço de radiodifusão sonora em frequência modulada, no Município de Indaial, Estado de Santa Catarina.
 

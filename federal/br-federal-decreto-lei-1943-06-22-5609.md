@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "7a9eebeed5db3c87427a8311e7590ddf58d1deba3c19e8507c6e86854f7b4603"
-manifesto: "provas/decretos-leis-lacunas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "decreto-lei"
 urn: "urn:lex:br:federal:decreto.lei:1943-06-22;5609"
@@ -34,7 +34,7 @@ tipo_catalogo: "DEL"
 
 <!-- nota-edicao:inicio -->
 
-> **Decreto-Lei nº 5609 de 1943-06-22 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/37a082ad-5b46-4cc1-bac9-c3537ab67211/texto (capturada em 2026-11-04T19:33:07Z, SHA-256 `d7b5ada261ac417cecbbda4b54c2ab513f4d0c993f36351aefda07c443bb2bd4`). Snapshot: `provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1943-06-22-5609.html.xz`. O acervo não certifica vigência.
+> **Decreto-Lei nº 5609 de 1943-06-22 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/37a082ad-5b46-4cc1-bac9-c3537ab67211/texto (capturada em 2026-11-04T19:33:07Z, SHA-256 `d7b5ada261ac417cecbbda4b54c2ab513f4d0c993f36351aefda07c443bb2bd4`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1943-06-22-5609.html.xz`. O acervo não certifica vigência.
 >
 > Tipo de catálogo Senado: `DEL`. Subtipo `DEL-mpv` (se aplicável) é preservado; vínculos de conversão em MPV exigem evidência própria, sem fusão de documentos.
 >

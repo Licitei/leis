@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "e934c8d0e04cbd70f5029a7d45d02bea5ac98117c3e5581d397075dead876b92"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/511b26da-6a60-4ea2-bb31-8443660f36d3/texto (capturada em 2026-11-04T19:47:05Z, SHA-256 da fonte `20da36d2b56ed409480c9c05110567b9e16a9e6efc161aa57bed6b998726c55b`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-1999-08-12-2.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561144. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/511b26da-6a60-4ea2-bb31-8443660f36d3/texto (capturada em 2026-11-04T19:47:05Z, SHA-256 da fonte `20da36d2b56ed409480c9c05110567b9e16a9e6efc161aa57bed6b998726c55b`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-1999-08-12-2.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561144. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: INSTITUI O DIPLOMA DO MERITO EDUCATIVO DARCY RIBEIRO E DA OUTRAS PROVIDENCIAS.
 

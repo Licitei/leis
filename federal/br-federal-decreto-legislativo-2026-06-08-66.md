@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "e3299697da3261d6867f05692d453abcd68994f22209195cf562211d3a5599df"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/216f3e4b-6999-47b4-b74e-bcab49b96a71/texto (capturada em 2026-11-05T12:55:53Z, SHA-256 da fonte `d3d134ff1cec6087815892143c3a63b67cf6bcd6a16f076aec5499fd86297cfb`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-66.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43382355. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/216f3e4b-6999-47b4-b74e-bcab49b96a71/texto (capturada em 2026-11-05T12:55:53Z, SHA-256 da fonte `d3d134ff1cec6087815892143c3a63b67cf6bcd6a16f076aec5499fd86297cfb`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-66.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43382355. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Comunitária Regional da Mata para Desenvolvimento Social, Cultural e Artístico para executar serviço de radiodifusão comunitária no Município de Rolim de Moura, Estado de Rondônia.
 

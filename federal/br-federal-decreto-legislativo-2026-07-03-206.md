@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "addba7192435d0d54f6ae1600637df92d116d42c8c91712c236e694006f7b90d"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/270cae27-65aa-4f6b-b826-2a6ae535535a/texto (capturada em 2026-11-04T20:11:47Z, SHA-256 da fonte `26895953ca1a245492ab84a0f90b99d324b011b7e74e5cdf8c025d4aa5502310`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-03-206.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43484729. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/270cae27-65aa-4f6b-b826-2a6ae535535a/texto (capturada em 2026-11-04T20:11:47Z, SHA-256 da fonte `26895953ca1a245492ab84a0f90b99d324b011b7e74e5cdf8c025d4aa5502310`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-03-206.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43484729. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que outorga autorização à Associação União de Moradores de Corte de Pedra - AUMCP para executar serviço de radiodifusão comunitária no Município de Presidente Tancredo Neves, Estado da Bahia.
 

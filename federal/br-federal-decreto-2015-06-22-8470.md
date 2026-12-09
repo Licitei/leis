@@ -24,7 +24,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "a8a4ed4dea01bef60bf72e2dbf56bb5a96bdeade0707f24d03729d4f59863b90"
-manifesto: "provas/federal-decretos-8001-9000/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/manifesto.json"
 contrato_versao: 1
 ---
 
@@ -32,13 +32,13 @@ contrato_versao: 1
 
 <!-- nota-edicao:inicio -->
 
-> **Edição histórica — Câmara dos Deputados — LegIn.** Fonte: https://www2.camara.gov.br/legin/fed/decret/2015/decreto-8470-22-junho-2015-781035-publicacaooriginal-147292-pe.html (capturada em 2026-11-04T20:22:17Z, SHA-256 da fonte `b7b51d7f26bd2494bf9ddb1683ea97f1f2d2b2e31185e1594c3f13691e2659be`, SHA-256 do conteúdo sem script de proteção `b7b51d7f26bd2494bf9ddb1683ea97f1f2d2b2e31185e1594c3f13691e2659be`). Snapshot: `provas/federal-decretos-8001-9000/fontes/camara-D8470.htm.xz`. O acervo não certifica vigência.
+> **Edição histórica — Câmara dos Deputados — LegIn.** Fonte: https://www2.camara.gov.br/legin/fed/decret/2015/decreto-8470-22-junho-2015-781035-publicacaooriginal-147292-pe.html (capturada em 2026-11-04T20:22:17Z, SHA-256 da fonte `b7b51d7f26bd2494bf9ddb1683ea97f1f2d2b2e31185e1594c3f13691e2659be`, SHA-256 do conteúdo sem script de proteção `b7b51d7f26bd2494bf9ddb1683ea97f1f2d2b2e31185e1594c3f13691e2659be`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/fontes/camara-D8470.htm.xz`. O acervo não certifica vigência.
 >
 > Página oficial da Câmara (publicação original). Notas, remissões, tabelas e trechos riscados da região normativa foram preservados literalmente.
 >
 > Texto entre `~~` é redação superada, vetada ou revogada que a fonte oficial mantém riscada; não é dispositivo em vigor. A presença deste arquivo no acervo não indica vigência.
 >
-> Prova de cobertura fonte→Markdown e reconversão: `provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2015-06-22-8470.json`.
+> Prova de cobertura fonte→Markdown e reconversão: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2015-06-22-8470.json`.
 
 <!-- nota-edicao:fim -->
 

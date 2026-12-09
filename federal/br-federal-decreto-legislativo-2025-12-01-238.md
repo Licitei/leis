@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "cefba653c55af58488f2a0fd19bfe31819fbd7aa1623d782c7819ff46b9bdb40"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/ea4b5131-db57-4213-9cf1-26def9dca803/texto (capturada em 2026-11-05T13:03:04Z, SHA-256 da fonte `65233a76c8b5b70842d33cadc656b026e878fe35c0bd750ce7cd7c7cc18e1840`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-01-238.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41796112. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/ea4b5131-db57-4213-9cf1-26def9dca803/texto (capturada em 2026-11-05T13:03:04Z, SHA-256 da fonte `65233a76c8b5b70842d33cadc656b026e878fe35c0bd750ce7cd7c7cc18e1840`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-01-238.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41796112. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que outorga autorização à Associação Cultural de Radiodifusão Comunitária Campomaiorense para executar serviço de radiodifusão comunitária no Município de Campo Maior, Estado do Piauí.
 

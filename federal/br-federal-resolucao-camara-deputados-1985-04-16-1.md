@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "b01ed0308d31df02d9be28a2864186195d4fda47bda9969d956b5ede6d40e98a"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559228/publicacao/15737382 (capturada em 2026-11-04T20:28:19Z, SHA-256 da fonte `6d494433c204495edf72d76400d0c98a3daaa9d3b2645b10d534f3abeac500e6`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1985-04-16-1.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559228. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559228/publicacao/15737382 (capturada em 2026-11-04T20:28:19Z, SHA-256 da fonte `6d494433c204495edf72d76400d0c98a3daaa9d3b2645b10d534f3abeac500e6`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1985-04-16-1.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559228. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: AUTORIZA O SENHOR DEPUTADO AECIO DE BORBA A PARTICIPAR DE MISSÃO CULTURAL NO EXTERIOR.
 

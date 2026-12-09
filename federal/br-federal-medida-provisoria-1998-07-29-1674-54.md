@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "6330ff0fc4a1d0d3a0e3607b8ea898cea981a257cde2ad62ecb52030079bdb4a"
-manifesto: "provas/mps-pre-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pre-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:1998-07-29;1674-54"
@@ -34,7 +34,7 @@ tipo_catalogo: "MPV-cs"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 1674, reedição 54 de 1998-07-29 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/a986c5d3-b658-42cb-b7c8-a23317f41b6f/texto (capturada em 2026-11-04T20:43:50Z, SHA-256 `7df2e13aa59c71d75318b5a9227c3fa8a0f9cd4a83b9fe858425345b1c16e491`). Snapshot: `provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-07-29-1674-54.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 1674, reedição 54 de 1998-07-29 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/a986c5d3-b658-42cb-b7c8-a23317f41b6f/texto (capturada em 2026-11-04T20:43:50Z, SHA-256 `7df2e13aa59c71d75318b5a9227c3fa8a0f9cd4a83b9fe858425345b1c16e491`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-07-29-1674-54.html.xz`. O acervo não certifica vigência.
 >
 > Série histórica pré-EC 32/2001 (issue #95). Tipo de catálogo: `MPV-cs`. Identidade `numero[-reedicao]` preservada; não fundir com a numeração contínua pós-11/09/2001 (#84).
 >

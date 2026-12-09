@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "6e1dc78fc00d832b736d6c8a92f0cd93481733ff480b3cc96ab0945514b8564f"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/562469/publicacao/15639802 (capturada em 2026-11-05T11:24:04Z, SHA-256 da fonte `33fca38877cd59c20a7f874a1740d2926bb2473e5cf32bd8714f000dbfb0d860`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2016-09-14-40.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/562469. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/562469/publicacao/15639802 (capturada em 2026-11-05T11:24:04Z, SHA-256 da fonte `33fca38877cd59c20a7f874a1740d2926bb2473e5cf32bd8714f000dbfb0d860`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2016-09-14-40.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/562469. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: AUTORIZA A UNIÃO A CELEBRAR ACORDO DE REESTRUTURAÇÃO DE DÍVIDA ENTRE A REPÚBLICA FEDERATIVA DO BRASIL E A REPÚBLICA UNIDA DA TANZÂNIA, NO VALOR CONSOLIDADO DE US$ 236.996.036,19 (DUZENTOS E TRINTA E SEIS MILHÕES, NOVECENTOS E NOVENTA E SEIS MIL E TRINTA E SEIS DÓLARES DOS ESTADOS UNIDOS DA AMÉRICA E DEZENOVE CENTAVOS), PARA O REESCALONAMENTO DA DÍVIDA OFICIAL TANZANIANA COM O BRASIL.
 

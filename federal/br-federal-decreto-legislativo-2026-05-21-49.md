@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "a902d564ac63a3ffef7df9a6f8584b21a0c076b6dac4f538b38ed1cd4b72c7a4"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/43315418/publicacao/43668463 (capturada em 2026-11-05T12:58:02Z, SHA-256 da fonte `ad6390c6ab290ad37309a8f7f5801ab70e8620444d0704fea3248c981ffc4e0f`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-05-21-49.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43315418. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/43315418/publicacao/43668463 (capturada em 2026-11-05T12:58:02Z, SHA-256 da fonte `ad6390c6ab290ad37309a8f7f5801ab70e8620444d0704fea3248c981ffc4e0f`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-05-21-49.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43315418. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a permissão outorgada à Aurora Comunicações Ltda. para explorar serviço de radiodifusão sonora em frequência modulada no Município de Bonito, Estado de Mato Grosso do Sul.
 

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "ed83f1ff7cb428a5dfa59bbd220c332f3023b0d139062eefe9b89e82593685ac"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/43445402/publicacao/43668425 (capturada em 2026-11-04T20:12:09Z, SHA-256 da fonte `61af8c74d7f46b1dc084aa709b18131807e66778d89be97303393906e8d3a549`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-22-175.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43445402. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/43445402/publicacao/43668425 (capturada em 2026-11-04T20:12:09Z, SHA-256 da fonte `61af8c74d7f46b1dc084aa709b18131807e66778d89be97303393906e8d3a549`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-22-175.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43445402. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a permissão outorgada à Nascente Comunicações Ltda. para explorar serviço de radiodifusão sonora em frequência modulada no Município de Mongaguá, Estado de São Paulo.
 

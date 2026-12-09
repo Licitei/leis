@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "96df0c640d16cf25053d74d053661bf74dfe5bbdf4c771473ec641287670df18"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559268/publicacao/15822141 (capturada em 2026-11-04T20:28:14Z, SHA-256 da fonte `1adb731f4776313973ab7c8c15d33788b02574849e1addddcc78566d91e70871`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1985-05-13-3.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559268. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559268/publicacao/15822141 (capturada em 2026-11-04T20:28:14Z, SHA-256 da fonte `1adb731f4776313973ab7c8c15d33788b02574849e1addddcc78566d91e70871`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1985-05-13-3.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559268. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: APROVA O RELATORIO E AS CONCLUSÕES DA COMISSÃO PARLAMENTAR DE INQUERITO DESTINADA A INVESTIGAR EM TODA A SUA PLENITUDE E CONSEQUENCIAS AS ATIVIDADES DO GRUPO CAPEMI.
 

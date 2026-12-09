@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "3a5833f8dba2b86713eec51a7e479da8179ebe08178b9900960c342affddae7d"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559713/publicacao/15723985 (capturada em 2026-11-04T20:34:10Z, SHA-256 da fonte `b2f5dd77b575ef5a65f78832fe262ea41b3f995460751d448dae1721d84641c1`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1983-08-23-25.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559713. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559713/publicacao/15723985 (capturada em 2026-11-04T20:34:10Z, SHA-256 da fonte `b2f5dd77b575ef5a65f78832fe262ea41b3f995460751d448dae1721d84641c1`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1983-08-23-25.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559713. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: AUTORIZA O SENHOR DEPUTADO RICARDO FIUZA A PARTICIPAR DE MISSÃO CULTURAL NO EXTERIOR.
 

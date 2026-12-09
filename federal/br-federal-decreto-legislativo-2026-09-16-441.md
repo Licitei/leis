@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "15b8b7f650b20f2a388541fdc5b57b7dc882f584063c57dc4c709896f3d75578"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/c215e794-0bdb-4b61-8446-ce64b98c8a05/texto (capturada em 2026-11-04T19:49:48Z, SHA-256 da fonte `070a076409bdb23283d8459d49a5ccc04ce061aab0a711913aaca27ef67fca2d`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-09-16-441.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43926684. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/c215e794-0bdb-4b61-8446-ce64b98c8a05/texto (capturada em 2026-11-04T19:49:48Z, SHA-256 da fonte `070a076409bdb23283d8459d49a5ccc04ce061aab0a711913aaca27ef67fca2d`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-09-16-441.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43926684. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a permissão outorgada à Fundação Universidade do Oeste de Santa Catarina - FUNOESC para explorar serviço de radiodifusão sonora em frequência modulada no Município de Joaçaba, Estado de Santa Catarina.
 

@@ -28,7 +28,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "3db90dbac1680c190d3774d5a32994ed6d4bee72f120d84232616f9cc7a6c3a8"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 status_publicacao: "publicado-corpo-parcial"
 corpo_status: "parcial-remissao-explicita"
@@ -38,7 +38,7 @@ remissoes_literais: ["O texto da Convenção acima citada está publicado no Di�
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/09d1b271-acf3-4c5b-a4a0-9c1340927a6e/texto (capturada em 2026-11-04T19:51:02Z, SHA-256 da fonte `473222165a2fa00e2d9396260426110a891472aff9b16c47602d12ab7338cee5`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-09-04-385.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43755266. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/09d1b271-acf3-4c5b-a4a0-9c1340927a6e/texto (capturada em 2026-11-04T19:51:02Z, SHA-256 da fonte `473222165a2fa00e2d9396260426110a891472aff9b16c47602d12ab7338cee5`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-09-04-385.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43755266. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o texto da Convenção Multilateral de Segurança Social da Comunidade de Países de Língua Portuguesa - CPLP, assinada em Díli, Timor-Leste, em 24 de julho de 2015.
 

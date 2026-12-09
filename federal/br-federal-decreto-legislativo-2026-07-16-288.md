@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "3722a8391dd6487f9df4a5b4142fbc8e102de6d4b0d3be8f552c0d107a5f2d46"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/aca487be-614f-460b-89c2-889e8a697bbc/texto (capturada em 2026-11-04T20:09:37Z, SHA-256 da fonte `e521bffd20ac40b23d0d37a86a40b7655bf5355d895a6387a93c9ad20c7d28e5`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-16-288.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43563833. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/aca487be-614f-460b-89c2-889e8a697bbc/texto (capturada em 2026-11-04T20:09:37Z, SHA-256 da fonte `e521bffd20ac40b23d0d37a86a40b7655bf5355d895a6387a93c9ad20c7d28e5`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-16-288.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43563833. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Comunitária Beneficente Cultural e Social Borboremense para executar serviço de radiodifusão comunitária no Município de Borborema, Estado de São Paulo.
 

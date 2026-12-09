@@ -1,6 +1,6 @@
 <!-- nota-edicao:inicio -->
 
-> **Constituição do Estado do Ceará recuperada de fonte oficial (ALECE).** Fonte: https://www.al.ce.gov.br/storage/anexos/nDJ4WT3YVIIA58c5qAWpKdo70gJjXgtZPtY1ccsG.pdf. Captura em 2026-11-04T20:18:52Z. SHA-256 do conteúdo `5f30b2df5f4007899268e4a12675dbd95ec72e6de8e957af89a9b25e5374fc4a`. Snapshot: `provas/constituicoes-estaduais/CE/fontes/alece-constituicao-1989.pdf.xz`.
+> **Constituição do Estado do Ceará recuperada de fonte oficial (ALECE).** Fonte: https://www.al.ce.gov.br/storage/anexos/nDJ4WT3YVIIA58c5qAWpKdo70gJjXgtZPtY1ccsG.pdf. Captura em 2026-11-04T20:18:52Z. SHA-256 do conteúdo `5f30b2df5f4007899268e4a12675dbd95ec72e6de8e957af89a9b25e5374fc4a`. Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/constituicoes-estaduais/CE/fontes/alece-constituicao-1989.pdf.xz`.
 >
 > Edição: compilada-informada-pela-fonte. Trechos riscados (`<s>`/`<strike>`) convertidos para `~~…~~` quando presentes no HTML. Não certifica vigência. Lista autônoma de emendas constitucionais estaduais aplicadas permanece pendente de inventário próprio. PDF ALECE atualizado até EC nº 135/2025.
 

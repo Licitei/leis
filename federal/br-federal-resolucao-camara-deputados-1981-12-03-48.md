@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "e7c8f1bb1d5fdd7afec56de76e9a574b3be4d5286aeec157a55cb6cd6c16cc93"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560073/publicacao/15727111 (capturada em 2026-11-04T20:37:11Z, SHA-256 da fonte `42bf65b00fcadd2d8094fa567b68c882e55821848d1a1fb2dcf87c57cf7d71db`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1981-12-03-48.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560073. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560073/publicacao/15727111 (capturada em 2026-11-04T20:37:11Z, SHA-256 da fonte `42bf65b00fcadd2d8094fa567b68c882e55821848d1a1fb2dcf87c57cf7d71db`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1981-12-03-48.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560073. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: AUTORIZA O SENHOR DEPUTADO LUIZ CHECHINEL A PARTICIPAR DE MISSÃO CULTURAL NO EXTERIOR.
 

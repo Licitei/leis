@@ -24,7 +24,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "1b67387e256881a22870a3fcc0d6c212087510a7e19316779a4116eacc965459"
-manifesto: "provas/emendas-cf1988/serie-1-141/manifesto-frontmatter.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/emendas-cf1988/serie-1-141/manifesto-frontmatter.json"
 contrato_versao: 1
 metadados_origem: "faixa-001-050"
 ---

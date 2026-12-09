@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "ee76c8c0c5b99aaec52fd644daca485f36310f916fb3e4b7f9eb888afee58efb"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/561146/publicacao/15760374 (capturada em 2026-11-04T19:46:42Z, SHA-256 da fonte `985b52a58c80c87a3df02fad88e3a6447af597e4babc423a78d255324e6aa750`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-2003-11-13-2.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561146. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/561146/publicacao/15760374 (capturada em 2026-11-04T19:46:42Z, SHA-256 da fonte `985b52a58c80c87a3df02fad88e3a6447af597e4babc423a78d255324e6aa750`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-2003-11-13-2.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561146. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: DA NOVA REDAÇÃO AO ARTIGO 25 DA RESOLUÇÃO 1, DE 2001, DO CONGRESSO NACIONAL.
 

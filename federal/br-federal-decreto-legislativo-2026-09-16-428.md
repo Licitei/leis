@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "9aaac1b0c7c0207caa26a6d24f3265eb783d6df24b6435903cd5e2b2a7258291"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/160175ad-1a2c-417d-8455-3726938e7062/texto (capturada em 2026-11-04T19:50:53Z, SHA-256 da fonte `1906b5d0a8915fef43a511c2d2b2c19d213da5927ca457c23f34b9c683d5dddf`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-09-16-428.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43926838. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/160175ad-1a2c-417d-8455-3726938e7062/texto (capturada em 2026-11-04T19:50:53Z, SHA-256 da fonte `1906b5d0a8915fef43a511c2d2b2c19d213da5927ca457c23f34b9c683d5dddf`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-09-16-428.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43926838. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a concessão outorgada à Rádio Brotas Ltda. para explorar serviço de radiodifusão sonora em onda média, posteriormente adaptado para o serviço de radiodifusão sonora em frequência modulada, no Município de Piraí do Sul, Estado do Paraná.
 

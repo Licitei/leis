@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "0e49f2b9cb08ae41ea5a4c4258ed9a6c54e2d239ba828c07310745b88203817b"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/6ccf411a-3733-4050-8a10-838251998697/texto (capturada em 2026-11-04T20:11:39Z, SHA-256 da fonte `d1c59305bd1f184abe6a5c32be14ec8b103716acba8b7ad7fa8b878b6400a846`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-03-208.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43484655. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/6ccf411a-3733-4050-8a10-838251998697/texto (capturada em 2026-11-04T20:11:39Z, SHA-256 da fonte `d1c59305bd1f184abe6a5c32be14ec8b103716acba8b7ad7fa8b878b6400a846`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-03-208.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43484655. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a permissão outorgada à Rádio FM Itabaiana Ltda. para explorar serviço de radiodifusão sonora em frequência modulada no Município de Itabaiana, Estado de Sergipe.
 

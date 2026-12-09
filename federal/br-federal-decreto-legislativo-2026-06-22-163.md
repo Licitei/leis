@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "c0729cefb020d83c01a0aa4bc24d1a99b38e3bea02ed3e4bf372a9ff64096cec"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/4fd3b62f-039b-49dd-9cb3-a4e97cdf0a0f/texto (capturada em 2026-11-04T20:12:15Z, SHA-256 da fonte `febef7f89bb361af560bbafebe3ad006a60ac356db72f12f0dbbfd1e31099e3d`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-22-163.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43445865. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/4fd3b62f-039b-49dd-9cb3-a4e97cdf0a0f/texto (capturada em 2026-11-04T20:12:15Z, SHA-256 da fonte `febef7f89bb361af560bbafebe3ad006a60ac356db72f12f0dbbfd1e31099e3d`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-22-163.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43445865. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação de Difusão Comunitária Barraconense para executar serviço de radiodifusão comunitária no Município de Barracão, Estado do Rio Grande do Sul.
 

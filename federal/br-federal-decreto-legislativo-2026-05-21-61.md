@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "d1520abef42b5e1cbda356770c61e94296145d2ac836bf2ffea00ff92fd07cff"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/87f80160-70c8-4771-b0b9-27874b7b7c66/texto (capturada em 2026-11-05T12:57:35Z, SHA-256 da fonte `b06ba38b614ebb8b16538a7ba99de3e335c04712454586b0d2898994478b4b7b`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-05-21-61.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43315770. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/87f80160-70c8-4771-b0b9-27874b7b7c66/texto (capturada em 2026-11-05T12:57:35Z, SHA-256 da fonte `b06ba38b614ebb8b16538a7ba99de3e335c04712454586b0d2898994478b4b7b`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-05-21-61.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43315770. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que outorga autorização à Associação de Desenvolvimento Cultural e Social do Bairro Renascença (ADECOBRE) para executar serviço de radiodifusão comunitária no Município de Teresina, Estado do Piauí.
 

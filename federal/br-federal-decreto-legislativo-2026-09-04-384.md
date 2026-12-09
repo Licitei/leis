@@ -28,7 +28,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "b07da9b192509cf7f6386f7c226c8d9da9530184e1adab63c2de63c520b8d58b"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 status_publicacao: "publicado-corpo-parcial"
 corpo_status: "parcial-remissao-explicita"
@@ -38,7 +38,7 @@ remissoes_literais: ["O texto da Decisão acima citado está publicado no Diári
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/85eeaf1c-c829-4e92-9202-de8911744d92/texto (capturada em 2026-11-04T19:51:04Z, SHA-256 da fonte `5d9c782547a38dcbe2bdb0db4d1894e430496bf18208aab7be6ebeb8e87cd4f8`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-09-04-384.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43755216. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/85eeaf1c-c829-4e92-9202-de8911744d92/texto (capturada em 2026-11-04T19:51:04Z, SHA-256 da fonte `5d9c782547a38dcbe2bdb0db4d1894e430496bf18208aab7be6ebeb8e87cd4f8`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-09-04-384.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43755216. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o texto da Decisão do Conselho do Mercado Comum nº 07/2019, aprovada em Santa Fé, em 16 de julho de 2019.
 

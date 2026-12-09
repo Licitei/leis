@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "e105ea558862dccd669506eaa0520deeef92864fb88536ce54f4539c9282d398"
-manifesto: "provas/decretos-leis-lacunas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "decreto-lei"
 urn: "urn:lex:br:federal:decreto.lei:1946-05-24;9290"
@@ -34,7 +34,7 @@ tipo_catalogo: "DEL"
 
 <!-- nota-edicao:inicio -->
 
-> **Decreto-Lei nº 9290 de 1946-05-24 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/fbea45b0-3369-443d-bdf9-afbca66400b6/texto (capturada em 2026-11-04T19:22:22Z, SHA-256 `cff03e2b7d65d6856523011c48584dfc2305945a5d85f349cc4211c14edba93f`). Snapshot: `provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1946-05-24-9290.html.xz`. O acervo não certifica vigência.
+> **Decreto-Lei nº 9290 de 1946-05-24 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/fbea45b0-3369-443d-bdf9-afbca66400b6/texto (capturada em 2026-11-04T19:22:22Z, SHA-256 `cff03e2b7d65d6856523011c48584dfc2305945a5d85f349cc4211c14edba93f`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1946-05-24-9290.html.xz`. O acervo não certifica vigência.
 >
 > Tipo de catálogo Senado: `DEL`. Subtipo `DEL-mpv` (se aplicável) é preservado; vínculos de conversão em MPV exigem evidência própria, sem fusão de documentos.
 >

@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "6c3285d3fd9f6a75e428d479ac7ebc3e92a2417487e936f79c9a829f990da503"
-manifesto: "provas/decretos-leis-lacunas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "decreto-lei"
 urn: "urn:lex:br:federal:decreto.lei:1944-03-28;6378"
@@ -34,7 +34,7 @@ tipo_catalogo: "DEL"
 
 <!-- nota-edicao:inicio -->
 
-> **Decreto-Lei nº 6378 de 1944-03-28 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/613b86cd-1702-4ac5-9086-cb39277be10f/texto (capturada em 2026-11-04T19:33:00Z, SHA-256 `885545f76b0aef707faf8b9e799cc95f0334c25aa98f39c9aea026f351fee9cd`). Snapshot: `provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1944-03-28-6378.html.xz`. O acervo não certifica vigência.
+> **Decreto-Lei nº 6378 de 1944-03-28 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/613b86cd-1702-4ac5-9086-cb39277be10f/texto (capturada em 2026-11-04T19:33:00Z, SHA-256 `885545f76b0aef707faf8b9e799cc95f0334c25aa98f39c9aea026f351fee9cd`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1944-03-28-6378.html.xz`. O acervo não certifica vigência.
 >
 > Tipo de catálogo Senado: `DEL`. Subtipo `DEL-mpv` (se aplicável) é preservado; vínculos de conversão em MPV exigem evidência própria, sem fusão de documentos.
 >

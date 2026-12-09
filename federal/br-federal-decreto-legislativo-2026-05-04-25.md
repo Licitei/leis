@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "bb5e9d22854e71ba943127ecf575640dbbf1e7e8ca9758d6f82458ee367bb356"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/8377c842-27c6-4845-a95c-84d830f8e68e/texto (capturada em 2026-11-05T12:59:03Z, SHA-256 da fonte `8b3c4080a7135d5d171b0ddab9c3c979201d327d5fdddcca89fe9c4b3ff8834d`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-05-04-25.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43247922. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/8377c842-27c6-4845-a95c-84d830f8e68e/texto (capturada em 2026-11-05T12:59:03Z, SHA-256 da fonte `8b3c4080a7135d5d171b0ddab9c3c979201d327d5fdddcca89fe9c4b3ff8834d`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-05-04-25.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43247922. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Comunitária Dom Oscar Romero para executar serviço de radiodifusão comunitária no Município de Santa Luzia, Estado do Maranhão.
 

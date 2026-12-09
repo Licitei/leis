@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "210b54f6009ce90d17f762e01c8d9a1aff066f48a8e59720d3c19e2e48432441"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/43687578/publicacao/43688011 (capturada em 2026-11-04T19:52:33Z, SHA-256 da fonte `d7ce84d3c6ca63c579662d7ddf6a9297c79bf1bcfe4de5b801e40c3e093fb34e`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2026-08-14-42.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43687578. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/43687578/publicacao/43688011 (capturada em 2026-11-04T19:52:33Z, SHA-256 da fonte `d7ce84d3c6ca63c579662d7ddf6a9297c79bf1bcfe4de5b801e40c3e093fb34e`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2026-08-14-42.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43687578. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Estado do Pará a contratar, nos termos do art. 52, incisos V, VII e VIII, da Constituição Federal, operação de crédito externo por contingência, com o Banco Interamericano de Desenvolvimento (BID), com garantia da União, no valor de até US$ 15.000.000,00 (quinze milhões de dólares dos Estados Unidos da América), de principal.
 

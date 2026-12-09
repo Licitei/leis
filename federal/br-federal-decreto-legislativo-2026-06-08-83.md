@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "d13077b0072c7e3bfba4e4b7634fea7896ef53384ece49197293e30458078c5d"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/9759e11b-1941-49a9-b24c-7f99ab645c07/texto (capturada em 2026-11-05T12:57:18Z, SHA-256 da fonte `21fd0be87d8a0889a8ef51bd479db542116d1745f97cff4bee67fc9ad84ea357`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-83.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43383359. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/9759e11b-1941-49a9-b24c-7f99ab645c07/texto (capturada em 2026-11-05T12:57:18Z, SHA-256 da fonte `21fd0be87d8a0889a8ef51bd479db542116d1745f97cff4bee67fc9ad84ea357`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-83.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43383359. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a permissão outorgada originalmente à Rádio Globo Capital Ltda., posteriormente transferida para a Rádio Globo de Brasília Ltda., atualmente denominada Rádio Excelsior S.A., para explorar serviço de radiodifusão sonora em frequência modulada em Brasília, Distrito Federal.
 

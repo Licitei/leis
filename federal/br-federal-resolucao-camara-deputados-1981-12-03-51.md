@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "006a4dc78fd940f21abe4f022c4e5f37055a388b7d836eeb5e980a8d9baf453b"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560112/publicacao/15727015 (capturada em 2026-11-04T20:37:08Z, SHA-256 da fonte `ae437478a0c036b0dfb406e88c5697ef8e45f0b07bb05420c416e2d14351eb2e`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1981-12-03-51.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560112. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560112/publicacao/15727015 (capturada em 2026-11-04T20:37:08Z, SHA-256 da fonte `ae437478a0c036b0dfb406e88c5697ef8e45f0b07bb05420c416e2d14351eb2e`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1981-12-03-51.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560112. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: AUTORIZA O SENHOR DEPUTADO RAYMUNDO DINIZ A PARTICIPAR DE MISSÃO CULTURAL NO EXTERIOR.
 

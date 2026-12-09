@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "d206bff413b94437f8f30c27412c30edcdc0d1f2e90c14a757b864a88daed20b"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://www2.camara.leg.br/legin/fed/rescad/2024/resolucaodacamaradosdeputados-11-12-junho-2024-795774-publicacaooriginal-172082-pl.html (capturada em 2026-11-04T20:37:55Z, SHA-256 da fonte `813b9f85e5f01d9e2efa8af1a0a0b7c8f679c0174816e064155e89da2e27e088`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-2024-06-12-11.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/None. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://www2.camara.leg.br/legin/fed/rescad/2024/resolucaodacamaradosdeputados-11-12-junho-2024-795774-publicacaooriginal-172082-pl.html (capturada em 2026-11-04T20:37:55Z, SHA-256 da fonte `813b9f85e5f01d9e2efa8af1a0a0b7c8f679c0174816e064155e89da2e27e088`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-2024-06-12-11.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/None. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Altera o Regimento Interno da Câmara dos Deputados, aprovado pela Resolução nº 17, de 21 de setembro de 1989, para dispor sobre medida cautelar de suspensão do exercício do mandato parlamentar. Faço saber que a CÂMARA DOS DEPUTADOS aprovou e eu p
 

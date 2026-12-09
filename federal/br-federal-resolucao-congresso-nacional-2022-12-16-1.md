@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "c073d1ff6b5647b5677dc3de11460fc4cfe782b26144ea4e610e5074f1afb578"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/36606999/publicacao/36609213 (capturada em 2026-11-04T19:45:51Z, SHA-256 da fonte `7ad9ea33eacb3af5562f18a69434a6338d8dae27ad97e37e989db4e975b8f624`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-2022-12-16-1.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/36606999. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/36606999/publicacao/36609213 (capturada em 2026-11-04T19:45:51Z, SHA-256 da fonte `7ad9ea33eacb3af5562f18a69434a6338d8dae27ad97e37e989db4e975b8f624`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-2022-12-16-1.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/36606999. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Altera as disposições da Resolução nº 01/2006-CN, para ampliar a transparência da sistemática de apresentação das emendas de relator-geral, estabelecendo critérios de proporcionalidade e impessoalidade na aprovação e execução dessas emendas.
 

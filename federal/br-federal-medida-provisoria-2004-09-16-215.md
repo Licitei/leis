@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "f709c8cd7670086b8dc8e5c5b6d00c99189dd94879eb9954b3b368b7aeaf11fc"
-manifesto: "provas/mps-pos-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pos-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:2004-09-16;215"
@@ -33,7 +33,7 @@ urn: "urn:lex:br:federal:medida.provisoria:2004-09-16;215"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 215 de 2004-09-16 — publicação original (normas.leg.br/Senado).** Fonte: https://normas.leg.br/api/public/binario/cbf13b72-46ab-47b9-a3dc-223269f87ea0/texto (capturada em 2026-11-04T19:17:37Z, SHA-256 `ec54d8b6b8382e90e42940150eae2d8c24201001a7402c3606145e7e097910cb`). Snapshot: `provas/mps-pos-ec32/fontes/br-federal-medida-provisoria-2004-09-16-215.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 215 de 2004-09-16 — publicação original (normas.leg.br/Senado).** Fonte: https://normas.leg.br/api/public/binario/cbf13b72-46ab-47b9-a3dc-223269f87ea0/texto (capturada em 2026-11-04T19:17:37Z, SHA-256 `ec54d8b6b8382e90e42940150eae2d8c24201001a7402c3606145e7e097910cb`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/fontes/br-federal-medida-provisoria-2004-09-16-215.html.xz`. O acervo não certifica vigência.
 >
 > Série pós-EC 32/2001 (numeração contínua sem reedição). Não fundir com MPs/reedições anteriores a 11/09/2001 (issue #95).
 >

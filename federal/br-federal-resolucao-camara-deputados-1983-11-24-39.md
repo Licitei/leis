@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "3b5e24a1641b7d83499430cd5e32993d1de3465fcb4a5c884021b5ae479f1bda"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559947/publicacao/15725743 (capturada em 2026-11-04T20:33:12Z, SHA-256 da fonte `b11f8292c0c8d2be7a0c65939132a5b9b354c71d3cb2bb34a2996e641039cac8`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1983-11-24-39.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559947. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559947/publicacao/15725743 (capturada em 2026-11-04T20:33:12Z, SHA-256 da fonte `b11f8292c0c8d2be7a0c65939132a5b9b354c71d3cb2bb34a2996e641039cac8`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1983-11-24-39.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559947. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: AUTORIZA O SENHOR DEPUTADO MATHEUS SCHMIDT A PARTICIPAR DE MISSÃO CULTURAL NO EXTERIOR.
 

@@ -25,7 +25,7 @@ tabelas: 1
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "785f2f4c97c8a6f833499397fbee0810efdfdb56a3c234bc24dc297492eaf139"
-manifesto: "provas/mps-pos-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pos-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:2004-04-07;180"
@@ -33,14 +33,14 @@ urn: "urn:lex:br:federal:medida.provisoria:2004-04-07;180"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 180 de 2004-04-07 — publicação original (normas.leg.br/Senado)** com anexos Câmara.** Fonte corpo: https://normas.leg.br/api/public/binario/0928346b-97bc-4246-815a-aabddf4c619c/texto (capturada em 2026-11-04T19:17:27Z, SHA-256 `0e16b5505a42f832e359f81e90777912d9f19b7b1bbcb93baa22f6f20ed8a4ec`). Snapshot: `provas/mps-pos-ec32/fontes/br-federal-medida-provisoria-2004-04-07-180.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 180 de 2004-04-07 — publicação original (normas.leg.br/Senado)** com anexos Câmara.** Fonte corpo: https://normas.leg.br/api/public/binario/0928346b-97bc-4246-815a-aabddf4c619c/texto (capturada em 2026-11-04T19:17:27Z, SHA-256 `0e16b5505a42f832e359f81e90777912d9f19b7b1bbcb93baa22f6f20ed8a4ec`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/fontes/br-federal-medida-provisoria-2004-04-07-180.html.xz`. O acervo não certifica vigência.
 >
 > Série pós-EC 32/2001 (numeração contínua sem reedição). Não fundir com MPs/reedições anteriores a 11/09/2001 (issue #95).
 >
 > Vínculos declarados na fonte (sem inferência de vigência): Medida Provisória nº 180/2004 : Lei nº 10.879 de 09/06/2004 (https://www.congressonacional.leg.br/materias/pesquisa/-/materia/67095)
 >
 > Anexos recuperados da Câmara dos Deputados (ficha LexML→norma-pe), convertidos de `.doc` via LibreOffice→HTML→Markdown, substituindo o placeholder oficial de anexo/tabela do HTML normas.leg.br:
-> - `https://www2.camara.leg.br/legin/fed/medpro/2004/medidaprovisoria-180-7-abril-2004-531663-anexo-pe.doc` (SHA-256 `7c8a9bb2c655b1b37c86c067ee36f1225bf8b27b2dd97e41b0d9172a0d2763ba`, snapshot `provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2004-04-07-180.0.medidaprovisoria-180-7-abril-2004-531663-anexo-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/2004/medidaprovisoria-180-7-abril-2004-531663-anexo-pe.doc` (SHA-256 `7c8a9bb2c655b1b37c86c067ee36f1225bf8b27b2dd97e41b0d9172a0d2763ba`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2004-04-07-180.0.medidaprovisoria-180-7-abril-2004-531663-anexo-pe.doc.xz`)
 >
 > Situação parlamentar, conversão em lei, rejeição ou perda de eficácia exigem evidência própria; ausência de arquivo ou tipo de catálogo não as substitui.
 

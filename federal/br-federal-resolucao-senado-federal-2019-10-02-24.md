@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "aa0d04b576da543bc22caf48c9ad0bb510b710cfe338e7933f42fa098826847c"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://normas.leg.br/api/public/binario/41f866e1-b2e6-4400-8602-58d71ff115f4/texto (capturada em 2026-11-05T11:19:58Z, SHA-256 da fonte `7379d7259658e7eaa583f893dce2087a84db32a9838025e985de4b026d0d50fb`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2019-10-02-24.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/31531567. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://normas.leg.br/api/public/binario/41f866e1-b2e6-4400-8602-58d71ff115f4/texto (capturada em 2026-11-05T11:19:58Z, SHA-256 da fonte `7379d7259658e7eaa583f893dce2087a84db32a9838025e985de4b026d0d50fb`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2019-10-02-24.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/31531567. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza a concessão de garantia da República Federativa do Brasil à operação de crédito externo a ser contratada pela Companhia de Saneamento Básico do Estado de São Paulo (Sabesp) com o Banco Internacional para Reconstrução e Desenvolvimento (Bird) no valor de até US$ 250.000.000,00 (duzentos e cinquenta milhões de dólares dos Estados Unidos da América).
 

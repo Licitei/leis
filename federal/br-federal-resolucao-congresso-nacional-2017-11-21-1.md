@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "925c30fda68c04f08aec23533a2f89376405d53809d67ae068dd9a9772ad39f4"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/26287427/publicacao/26287487 (capturada em 2026-11-04T19:45:56Z, SHA-256 da fonte `c57068419b631de29e2421c856fa485ebde0c213693a8aed12a4e1f284463890`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-2017-11-21-1.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/26287427. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/26287427/publicacao/26287487 (capturada em 2026-11-04T19:45:56Z, SHA-256 da fonte `c57068419b631de29e2421c856fa485ebde0c213693a8aed12a4e1f284463890`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-2017-11-21-1.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/26287427. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Altera a redação do § 2º do art. 4º da Resolução nº 1, de 1970 - CN (Regimento Comum), para ampliar o número de vice-líderes do Governo no Congresso Nacional.
 

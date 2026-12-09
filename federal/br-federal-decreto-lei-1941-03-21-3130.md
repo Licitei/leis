@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "16c4a46ef4d3998d966da4cdfdc78809d785fc6970637ecc46768aed6af20781"
-manifesto: "provas/decretos-leis-lacunas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "decreto-lei"
 urn: "urn:lex:br:federal:decreto.lei:1941-03-21;3130"
@@ -34,7 +34,7 @@ tipo_catalogo: "DEL"
 
 <!-- nota-edicao:inicio -->
 
-> **Decreto-Lei nº 3130 de 1941-03-21 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/e853e1c2-39b6-484d-8446-55439a9bcacc/texto (capturada em 2026-11-04T20:46:31Z, SHA-256 `86669fa5ea1885711621d86598aebfa1994273a47cde84480d2bf362c2ce94a3`). Snapshot: `provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1941-03-21-3130.html.xz`. O acervo não certifica vigência.
+> **Decreto-Lei nº 3130 de 1941-03-21 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/e853e1c2-39b6-484d-8446-55439a9bcacc/texto (capturada em 2026-11-04T20:46:31Z, SHA-256 `86669fa5ea1885711621d86598aebfa1994273a47cde84480d2bf362c2ce94a3`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1941-03-21-3130.html.xz`. O acervo não certifica vigência.
 >
 > Tipo de catálogo Senado: `DEL`. Subtipo `DEL-mpv` (se aplicável) é preservado; vínculos de conversão em MPV exigem evidência própria, sem fusão de documentos.
 >

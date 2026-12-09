@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "2abbae67f28be856e8070225e8103d578234f1aff0ddc703ee90ccff954c010c"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/38031361/publicacao/38038152 (capturada em 2026-11-04T20:18:10Z, SHA-256 da fonte `9e4ce542b3da45f029497d6e4f4c9707558a80ab73dd8f5e4d68b97c4517609a`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2023-12-26-42.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/38031361. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/38031361/publicacao/38038152 (capturada em 2026-11-04T20:18:10Z, SHA-256 da fonte `9e4ce542b3da45f029497d6e4f4c9707558a80ab73dd8f5e4d68b97c4517609a`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2023-12-26-42.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/38031361. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Estado de São Paulo a contratar operação de crédito externo com o Banco Interamericano de Desenvolvimento (BID), com garantia da República Federativa do Brasil, no valor de até US$ 164.237.344,00 (cento e sessenta e quatro milhões, duzentos e trinta e sete mil, trezentos e quarenta e quatro dólares dos Estados Unidos da América).
 

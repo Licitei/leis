@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "f05c4beb36f9d1b06aca072c12a516d24b8dc9ff4a8bb386ce50d7a40033c50e"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/33474034/publicacao/33479695 (capturada em 2026-11-04T20:24:00Z, SHA-256 da fonte `bfd3d4793e255402f2b0434efbad3dac449c5b0a3d6479a914c6896abb8789fc`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2021-04-14-14.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/33474034. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/33474034/publicacao/33479695 (capturada em 2026-11-04T20:24:00Z, SHA-256 da fonte `bfd3d4793e255402f2b0434efbad3dac449c5b0a3d6479a914c6896abb8789fc`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2021-04-14-14.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/33474034. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Cria a Frente Parlamentar pelo Desarmamento.
 

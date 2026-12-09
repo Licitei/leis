@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "6f61e04ac2c101117413942d036b8a323cfb98dcf74237868db830b4ae3c002f"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560075/publicacao/15727049 (capturada em 2026-11-04T20:31:23Z, SHA-256 da fonte `263744fd654ccd1e54e4a9328c287dbd497249c218445e00c7fc750324206a37`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-09-24-48.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560075. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560075/publicacao/15727049 (capturada em 2026-11-04T20:31:23Z, SHA-256 da fonte `263744fd654ccd1e54e4a9328c287dbd497249c218445e00c7fc750324206a37`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-09-24-48.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560075. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: AUTORIZA O SENHOR DEPUTADO JOÃO BATISTA FAGUNDES A PARTICIPAR DE MISSÃO CULTURAL NO EXTERIOR.
 

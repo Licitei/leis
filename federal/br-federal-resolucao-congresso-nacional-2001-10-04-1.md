@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "f0fe58813eeb749033eed74c0e89f033a4e3e90edaa2336ee767022f7a0bf36c"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/561119/publicacao/15760519 (capturada em 2026-11-04T19:46:51Z, SHA-256 da fonte `e45ddd24db28741a400a7ec8865864ac7d0383f4bc25edfcf234ae7b0fe689c2`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-2001-10-04-1.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561119. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/561119/publicacao/15760519 (capturada em 2026-11-04T19:46:51Z, SHA-256 da fonte `e45ddd24db28741a400a7ec8865864ac7d0383f4bc25edfcf234ae7b0fe689c2`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-2001-10-04-1.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561119. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: DISPÕE SOBRE A COMISSÃO MISTA PERMANENTE A QUE SE REFERE O PARAGRAFO 1 DO ARTIGO 166 DA CONSTITUIÇÃO E SOBRE A TRAMITAÇÃO DAS MATERIAS A QUE SE REFERE O MESMO ARTIGO.
 

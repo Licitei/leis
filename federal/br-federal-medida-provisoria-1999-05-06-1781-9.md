@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "8502277ee1d34f7b3c30c7253db4fde63d81cc05b35118352c4bb5c6424c64e8"
-manifesto: "provas/mps-pre-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pre-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:1999-05-06;1781-9"
@@ -34,12 +34,12 @@ tipo_catalogo: "MPV-cs"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 1781, reedição 9 de 1999-05-06 — publicação original com anexos Câmara.** Fonte: https://normas.leg.br/api/public/binario/0a82f804-8203-4695-bea0-8af6b4737454/texto (capturada em 2026-11-04T19:32:00Z, SHA-256 `a0d3939003216c66d0bf945359042e0523f2ab0a2d2b4c364d72d14601ed6b32`). Snapshot: `provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1999-05-06-1781-9.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 1781, reedição 9 de 1999-05-06 — publicação original com anexos Câmara.** Fonte: https://normas.leg.br/api/public/binario/0a82f804-8203-4695-bea0-8af6b4737454/texto (capturada em 2026-11-04T19:32:00Z, SHA-256 `a0d3939003216c66d0bf945359042e0523f2ab0a2d2b4c364d72d14601ed6b32`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1999-05-06-1781-9.html.xz`. O acervo não certifica vigência.
 >
 > Série histórica pré-EC 32/2001 (issue #95). Tipo de catálogo: `MPV-cs`. Identidade `numero[-reedicao]` preservada; não fundir com a numeração contínua pós-11/09/2001 (#84).
 >
 > Anexos recuperados da Câmara (LexML→norma-pe), `.doc`→HTML→Markdown, no lugar do placeholder oficial do HTML normas.leg.br:
-> - `https://www2.camara.leg.br/legin/fed/medpro/1999/medidaprovisoria-1781-9-6-maio-1999-375727-anexo-pe.doc` (SHA-256 `04244081061f7acf60e38627a8f500069bd5450323a50789cba878174184732f`, snapshot `provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-1999-05-06-1781-9.0.medidaprovisoria-1781-9-6-maio-1999-375727-anexo-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/1999/medidaprovisoria-1781-9-6-maio-1999-375727-anexo-pe.doc` (SHA-256 `04244081061f7acf60e38627a8f500069bd5450323a50789cba878174184732f`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-1999-05-06-1781-9.0.medidaprovisoria-1781-9-6-maio-1999-375727-anexo-pe.doc.xz`)
 >
 > Conversão/efeitos somente com evidência documentada; filtros #70 / rastreador #83.
 

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "e8cb2be81207409cb613c4d19445d3ecd0feac8b61a6c51baaad350ea22100c5"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/c28f76da-6f85-45db-bb18-7fcd65669b6b/texto (capturada em 2026-11-05T12:57:11Z, SHA-256 da fonte `6460b32029aa1c47c5bbd96a17684ee5455ebb505435810e827007c819cc3080`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-69.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43381864. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/c28f76da-6f85-45db-bb18-7fcd65669b6b/texto (capturada em 2026-11-05T12:57:11Z, SHA-256 da fonte `6460b32029aa1c47c5bbd96a17684ee5455ebb505435810e827007c819cc3080`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-69.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43381864. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação da Rádio Comunitária Bom Conselho para executar serviço de radiodifusão comunitária no Município de São João da Fronteira, Estado do Piauí.
 

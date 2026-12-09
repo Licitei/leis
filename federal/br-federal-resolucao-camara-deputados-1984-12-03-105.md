@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "9734d19f59811b022c8c18fcb1c9ece1d5951450c98e8e6a254fd95950f0c791"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560459/publicacao/15727349 (capturada em 2026-11-04T20:28:55Z, SHA-256 da fonte `271f2e0c43a0ce8ce15a984b9365e2702087a7ca5799269f4e17accea9f4d35f`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-12-03-105.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560459. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560459/publicacao/15727349 (capturada em 2026-11-04T20:28:55Z, SHA-256 da fonte `271f2e0c43a0ce8ce15a984b9365e2702087a7ca5799269f4e17accea9f4d35f`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-12-03-105.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560459. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: DENOMINA 'SALA HEITOR ALENCAR FURTADO', O RECINTO DA COMISSÃO DE SERVIÇO PUBLICO DA CAMARA DOS DEPUTADOS.
 

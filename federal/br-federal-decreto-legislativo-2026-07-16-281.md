@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "aa90b4281a3d768a5c4af590b73c95da0f70f38435d728e7407aff5efa6f743d"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/08cb587f-9456-469d-b90d-f5ee7129c644/texto (capturada em 2026-11-04T20:09:54Z, SHA-256 da fonte `7d4dcb1864093e3840b1f39f72079d74bd0458cedebcc680d17b842000f1c6ad`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-16-281.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43563352. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/08cb587f-9456-469d-b90d-f5ee7129c644/texto (capturada em 2026-11-04T20:09:54Z, SHA-256 da fonte `7d4dcb1864093e3840b1f39f72079d74bd0458cedebcc680d17b842000f1c6ad`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-16-281.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43563352. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Comunitária de Radiodifusão Cultural de Caldas Novas para executar serviço de radiodifusão comunitária no Município de Caldas Novas, Estado de Goiás.
 

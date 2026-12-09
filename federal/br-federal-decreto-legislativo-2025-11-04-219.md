@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "377a7b17727bceaf13ef6aa31b045e797f8fa7fc982f14432015e23b76c44b99"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/49b31a8f-5021-4f77-951c-e095cbfa9a0d/texto (capturada em 2026-11-05T13:03:41Z, SHA-256 da fonte `5b88f8890021276dc72af63fa620176aa7d515929e470b627697014d95c2beef`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-11-04-219.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41669724. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/49b31a8f-5021-4f77-951c-e095cbfa9a0d/texto (capturada em 2026-11-05T13:03:41Z, SHA-256 da fonte `5b88f8890021276dc72af63fa620176aa7d515929e470b627697014d95c2beef`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-11-04-219.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41669724. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Palmarense Rádio Comunitária para executar serviço de radiodifusão comunitária no Município de Palmares do Sul, Estado do Rio Grande do Sul.
 

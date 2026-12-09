@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "fa3b88983c76a6dbfe1faf0dedf4a161357430854c97da29dbc91be962c7c456"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/32617886/publicacao/32618711 (capturada em 2026-11-04T20:25:14Z, SHA-256 da fonte `3bdf62de898a02228251b3e9e990006cd6d311d03e5dbc54e0792fdc124f898a`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2020-09-02-9.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/32617886. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/32617886/publicacao/32618711 (capturada em 2026-11-04T20:25:14Z, SHA-256 da fonte `3bdf62de898a02228251b3e9e990006cd6d311d03e5dbc54e0792fdc124f898a`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2020-09-02-9.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/32617886. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Município de Guarulhos (SP), a contratar operação de crédito externo, com garantia da República Federativa do Brasil, junto à Corporação Andina de Fomento (CAF), no valor de até US$ 96.000.000,00 (noventa e seis milhões de dólares dos Estados Unidos da América).
 

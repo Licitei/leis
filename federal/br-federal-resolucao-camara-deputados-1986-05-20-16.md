@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "786bbb0de95ec9830b7be7051e0e0ab5bae3a6d917ee9ade1b0236bddef1283e"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559538/publicacao/15723802 (capturada em 2026-11-04T19:58:15Z, SHA-256 da fonte `66a2849f720cf8a180bcc529d6bb08c365748bff3d5ab11760205b775a8a6065`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1986-05-20-16.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559538. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559538/publicacao/15723802 (capturada em 2026-11-04T19:58:15Z, SHA-256 da fonte `66a2849f720cf8a180bcc529d6bb08c365748bff3d5ab11760205b775a8a6065`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1986-05-20-16.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559538. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: AUTORIZA O SENHOR DEPUTADO DEL BOSCO AMARAL A PARTICIPAR DE MISSÃO CULTURAL NO EXTERIOR.
 

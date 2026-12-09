@@ -1,6 +1,6 @@
 <!-- nota-edicao:inicio -->
 
-> **Lei Orgânica do Distrito Federal recuperada do SINJ/DF (texto compilado).** Fonte: https://www.sinj.df.gov.br/sinj/Norma/66634/Lei_Org_nica__08_06_1993.html. Captura em 2026-11-04T18:57:00Z. SHA-256 da página HTML `8bf4534dbe69805d9d694516000b073dd1eb567db5fade6acc3c6c15dae855b2`. Snapshot: `provas/constituicoes-estaduais/DF/fontes/sinj-lei-organica-df-66634.html.xz`.
+> **Lei Orgânica do Distrito Federal recuperada do SINJ/DF (texto compilado).** Fonte: https://www.sinj.df.gov.br/sinj/Norma/66634/Lei_Org_nica__08_06_1993.html. Captura em 2026-11-04T18:57:00Z. SHA-256 da página HTML `8bf4534dbe69805d9d694516000b073dd1eb567db5fade6acc3c6c15dae855b2`. Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/constituicoes-estaduais/DF/fontes/sinj-lei-organica-df-66634.html.xz`.
 >
 > Edição compilada exibida pelo SINJ, com trechos superados em `<s>` convertidos para `~~…~~`. Não certifica vigência. Lista de emendas aplicadas e mapa completo de alterações permanecem parciais nesta entrega; remissões “Legislação Correlata” do portal foram omitidas do corpo quando anteriores ao título. O DF não tem município; esta é a norma de topo do ente (issue #86), distinta das Leis Orgânicas municipais (issue #101).
 

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "8c5636593f6443e1d8474c802535dc8044cbc7fd57f615fa7ac4ca994123ebe5"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/61ea18e3-0a5f-4a93-a385-7144f5f2f9bd/texto (capturada em 2026-11-04T19:50:27Z, SHA-256 da fonte `642995d29b4bab8a0a45f39a08ecf3cdc0c18f53534df31867236c46ffb035df`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-09-16-411.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43927399. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/61ea18e3-0a5f-4a93-a385-7144f5f2f9bd/texto (capturada em 2026-11-04T19:50:27Z, SHA-256 da fonte `642995d29b4bab8a0a45f39a08ecf3cdc0c18f53534df31867236c46ffb035df`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-09-16-411.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43927399. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada ao Centro Social Comunitário Joel Canela de Oliveira para executar serviço de radiodifusão comunitária no Município de Felipe Guerra, Estado do Rio Grande do Norte.
 

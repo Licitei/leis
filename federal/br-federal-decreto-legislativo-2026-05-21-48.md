@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "c04d129162d253767e14772f2c4b906431d7fbe1470f6fe58b718f14e72b2793"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/7207b56e-75c4-4f8d-8c19-7a678c943379/texto (capturada em 2026-11-05T12:57:37Z, SHA-256 da fonte `95ee62a53b60282c16f00fcc78ab96753f78c67a71950e42321c98fed721382d`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-05-21-48.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43315381. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/7207b56e-75c4-4f8d-8c19-7a678c943379/texto (capturada em 2026-11-05T12:57:37Z, SHA-256 da fonte `95ee62a53b60282c16f00fcc78ab96753f78c67a71950e42321c98fed721382d`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-05-21-48.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43315381. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Comunitária de Radiodifusão Phoenix FM Novo Cruzeiro para o Desenvolvimento Artístico e Cultural para executar serviço de radiodifusão comunitária no Município de Novo Cruzeiro, Estado de Minas Gerais.
 

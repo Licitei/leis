@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "d2ded892934a9fa4cad8ed480bad24a606ff5f2ef2d9a8fff594fab7bee3d7d0"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/763ae69f-38f6-4343-8628-d664f4b8f52a/texto (capturada em 2026-11-05T13:01:36Z, SHA-256 da fonte `59a138492453f947e22129a0b270c2f340298ec60caa8e02ca2641b40a985c85`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-08-281.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41818258. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/763ae69f-38f6-4343-8628-d664f4b8f52a/texto (capturada em 2026-11-05T13:01:36Z, SHA-256 da fonte `59a138492453f947e22129a0b270c2f340298ec60caa8e02ca2641b40a985c85`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-08-281.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41818258. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Comunitária Educativa de Piedade para executar serviço de radiodifusão comunitária no Município de Piedade, Estado de São Paulo.
 

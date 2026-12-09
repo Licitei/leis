@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "c2f04a1c26104a53b4fc36cf8c4c17c93568cdf54a93b845c755f93792751f43"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/4b184018-4d92-46c1-9c3d-2a001a0b2674/texto (capturada em 2026-11-05T12:59:06Z, SHA-256 da fonte `34ddec5e72c0605c8eeaf5a41dfc110e40322734c8658213684e09a2765d2b9b`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-05-04-29.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43248050. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/4b184018-4d92-46c1-9c3d-2a001a0b2674/texto (capturada em 2026-11-05T12:59:06Z, SHA-256 da fonte `34ddec5e72c0605c8eeaf5a41dfc110e40322734c8658213684e09a2765d2b9b`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-05-04-29.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43248050. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que outorga autorização à Associação de Radiodifusão Comunitária Boa Vista FM de São Sebastião da Boa Vista do Marajó para executar serviço de radiodifusão comunitária no Município de São Sebastião da Boa Vista, Estado do Pará.
 

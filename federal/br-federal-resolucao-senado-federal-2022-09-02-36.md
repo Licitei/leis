@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "4bb8a7f5d7d1dc37be7fa94b648972da0e0d8f8637fdf5aea6962bb11844d26c"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/36329709/publicacao/36333948 (capturada em 2026-11-04T20:21:02Z, SHA-256 da fonte `4c8715b1d47d0f33b7560bd82b2dc12f50091fe2ad1374b90d27a59f4e883537`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2022-09-02-36.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/36329709. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/36329709/publicacao/36333948 (capturada em 2026-11-04T20:21:02Z, SHA-256 da fonte `4c8715b1d47d0f33b7560bd82b2dc12f50091fe2ad1374b90d27a59f4e883537`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2022-09-02-36.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/36329709. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Município de Sorocaba (SP) a contratar operação de crédito externo com o Fundo Financeiro para o Desenvolvimento da Bacia do Prata (Fonplata), com garantia da República Federativa do Brasil, no valor de até US$ 16.000.000,00 (dezesseis milhões de dólares dos Estados Unidos da América).
 

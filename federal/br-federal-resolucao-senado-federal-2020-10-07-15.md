@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "89633562d1bf48152b19eb95289f47f9b7519d2480060f23987191df8c803694"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/32904888/publicacao/32922588 (capturada em 2026-11-04T20:25:01Z, SHA-256 da fonte `ea2667723232eb1fe410ae662d3e9e59f72d12c493719b244c09a8481c06ba90`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2020-10-07-15.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/32904888. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/32904888/publicacao/32922588 (capturada em 2026-11-04T20:25:01Z, SHA-256 da fonte `ea2667723232eb1fe410ae662d3e9e59f72d12c493719b244c09a8481c06ba90`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2020-10-07-15.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/32904888. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Institui o Prêmio Chico Mendes do Senado Federal, a ser conferido anualmente a matérias jornalísticas que tratem da preservação do meio ambiente.
 

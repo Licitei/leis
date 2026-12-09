@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "5eb876d1513cc6273545b8d540fc41eca8e1f7875e7c229e2ebe4b54437d459f"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/f33f164f-3824-47b2-bb5e-04cc7ac3b967/texto (capturada em 2026-11-04T19:49:35Z, SHA-256 da fonte `23b792a48f6b4bb1e02d1f45ff9d3ea85e50e511bdb0ba5bc45400b61f6c56b8`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-09-16-417.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43926992. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/f33f164f-3824-47b2-bb5e-04cc7ac3b967/texto (capturada em 2026-11-04T19:49:35Z, SHA-256 da fonte `23b792a48f6b4bb1e02d1f45ff9d3ea85e50e511bdb0ba5bc45400b61f6c56b8`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-09-16-417.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43926992. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Organização Fraterna para Promoção Humana para executar serviço de radiodifusão comunitária no Município de Itatiaia, Estado do Rio de Janeiro.
 

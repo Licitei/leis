@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "b594cbf578df38b06641de1a8bd057b05e4a0c82c8158390a1bd1905f219f41c"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/a7560aa1-55c7-4643-9da7-f00ba91fc8c5/texto (capturada em 2026-11-04T20:09:25Z, SHA-256 da fonte `8bddfbb6d0e38b2182698193c71f15232e50b25375f04173b622464f5fd5a807`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-16-266.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43563574. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/a7560aa1-55c7-4643-9da7-f00ba91fc8c5/texto (capturada em 2026-11-04T20:09:25Z, SHA-256 da fonte `8bddfbb6d0e38b2182698193c71f15232e50b25375f04173b622464f5fd5a807`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-16-266.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43563574. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Comunitária de Desenvolvimento Artístico, Cultural, Informativo e Social de Nova Canaã do Norte para executar serviço de radiodifusão comunitária no Município de Nova Canaã do Norte, Estado de Mato Grosso.
 

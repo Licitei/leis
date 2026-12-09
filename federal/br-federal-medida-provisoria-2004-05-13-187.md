@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "73b35d1d16570688fdec07cbabfa4cab4b55a9ab966e2400e106e79aea0fd260"
-manifesto: "provas/mps-pos-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pos-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:2004-05-13;187"
@@ -33,14 +33,14 @@ urn: "urn:lex:br:federal:medida.provisoria:2004-05-13;187"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 187 de 2004-05-13 — publicação original (normas.leg.br/Senado)** com anexos Câmara.** Fonte corpo: https://normas.leg.br/api/public/binario/ba23d562-77dd-4545-aee6-ab0f7d7e62ce/texto (capturada em 2026-11-04T19:17:28Z, SHA-256 `c2ed309d37a50301829740c6cb3f4f583c424d8c475d989ce5a57f9b940ed707`). Snapshot: `provas/mps-pos-ec32/fontes/br-federal-medida-provisoria-2004-05-13-187.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 187 de 2004-05-13 — publicação original (normas.leg.br/Senado)** com anexos Câmara.** Fonte corpo: https://normas.leg.br/api/public/binario/ba23d562-77dd-4545-aee6-ab0f7d7e62ce/texto (capturada em 2026-11-04T19:17:28Z, SHA-256 `c2ed309d37a50301829740c6cb3f4f583c424d8c475d989ce5a57f9b940ed707`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/fontes/br-federal-medida-provisoria-2004-05-13-187.html.xz`. O acervo não certifica vigência.
 >
 > Série pós-EC 32/2001 (numeração contínua sem reedição). Não fundir com MPs/reedições anteriores a 11/09/2001 (issue #95).
 >
 > Vínculos declarados na fonte (sem inferência de vigência): Medida Provisória nº 187/2004 : Lei nº 10.937 de 12/08/2004 (https://www.congressonacional.leg.br/materias/pesquisa/-/materia/67746)
 >
 > Anexos recuperados da Câmara dos Deputados (ficha LexML→norma-pe), convertidos de `.doc` via LibreOffice→HTML→Markdown, substituindo o placeholder oficial de anexo/tabela do HTML normas.leg.br:
-> - `https://www2.camara.leg.br/legin/fed/medpro/2004/medidaprovisoria-187-13-maio-2004-532286-anexo-pe.doc` (SHA-256 `731feece6c8c49ba720f2c5d6be9d9f4e17d3e7c99a8facb55d90beaf70476bb`, snapshot `provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2004-05-13-187.0.medidaprovisoria-187-13-maio-2004-532286-anexo-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/2004/medidaprovisoria-187-13-maio-2004-532286-anexo-pe.doc` (SHA-256 `731feece6c8c49ba720f2c5d6be9d9f4e17d3e7c99a8facb55d90beaf70476bb`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2004-05-13-187.0.medidaprovisoria-187-13-maio-2004-532286-anexo-pe.doc.xz`)
 >
 > Situação parlamentar, conversão em lei, rejeição ou perda de eficácia exigem evidência própria; ausência de arquivo ou tipo de catálogo não as substitui.
 

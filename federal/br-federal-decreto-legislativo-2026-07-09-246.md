@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "224f287c0a2a4cb3d1753f69593f799f0331be653300edc31957457581ba2d9f"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/e8997292-d658-4d61-8bea-607f9dc7b61b/texto (capturada em 2026-11-04T20:10:43Z, SHA-256 da fonte `d34e491a919232acaa77c0f52f5d7b8bbc61429728be1369666d8e7635fc4a9b`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-09-246.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43538272. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/e8997292-d658-4d61-8bea-607f9dc7b61b/texto (capturada em 2026-11-04T20:10:43Z, SHA-256 da fonte `d34e491a919232acaa77c0f52f5d7b8bbc61429728be1369666d8e7635fc4a9b`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-09-246.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43538272. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a permissão outorgada à FM Mundial Ltda. para explorar serviço de radiodifusão sonora em frequência modulada no Município de Jundiaí, Estado de São Paulo.
 

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "aafdfac54eb5185a8aefdf57a6c4e386201ebca3eaf9c6529d3448f264cd9767"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/7150daed-e9c4-4ae3-affd-6fcf9c6f1c3e/texto (capturada em 2026-11-04T20:10:46Z, SHA-256 da fonte `22654b9d3ad0f01fba1b973a1cffb56176efab5cfef9453eb13c4b33aafce938`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-09-247.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43538304. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/7150daed-e9c4-4ae3-affd-6fcf9c6f1c3e/texto (capturada em 2026-11-04T20:10:46Z, SHA-256 da fonte `22654b9d3ad0f01fba1b973a1cffb56176efab5cfef9453eb13c4b33aafce938`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-09-247.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43538304. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a permissão outorgada à Rádio Jornal de Itatiba FM Ltda., atualmente denominada Rádio Terra FM Ltda., para explorar serviço de radiodifusão sonora em frequência modulada no Município de Itatiba, Estado de São Paulo.
 

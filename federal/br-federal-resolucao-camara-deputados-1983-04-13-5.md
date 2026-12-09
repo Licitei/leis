@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "6f31f50cb02d50adf7ae8071a024b65ce7bf7ef3b4b265f84af687d801e8e69e"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559306/publicacao/15724370 (capturada em 2026-11-04T20:34:59Z, SHA-256 da fonte `7fcb8db4caa38dae7a65663f67d561bd8789ff2ea90a1f47bbd7b0cc37a3ee8c`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1983-04-13-5.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559306. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559306/publicacao/15724370 (capturada em 2026-11-04T20:34:59Z, SHA-256 da fonte `7fcb8db4caa38dae7a65663f67d561bd8789ff2ea90a1f47bbd7b0cc37a3ee8c`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1983-04-13-5.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559306. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: APROVA O RELATORIO E AS CONCLUSÕES DA COMISSÃO PARLAMENTAR DE INQUERITO, DESTINADA A APURAR AS RAZÕES DETERMINANTES DAS CONSTANTES E CRESCENTES MAJORAÇÕES DAS TARIFAS DE AGUA, ESGOTO, LUZ, TELEFONE E TRANSPORTE COLETIVO URBANO.
 

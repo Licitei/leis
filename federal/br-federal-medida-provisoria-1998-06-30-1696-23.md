@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "8b576399072c2044987d666ec2bb41eb9eeddefbdcf516c6f24f5bf1f1934a8c"
-manifesto: "provas/mps-pre-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pre-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:1998-06-30;1696-23"
@@ -34,7 +34,7 @@ tipo_catalogo: "MPV-cs"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 1696, reedição 23 de 1998-06-30 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/c9e3a359-a872-41ed-ac25-d1c14def57e0/texto (capturada em 2026-11-04T20:44:04Z, SHA-256 `f5bcb3db0d24face35be58e467c481d7cbbcb082396a12fca9018087e6fb5d95`). Snapshot: `provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-06-30-1696-23.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 1696, reedição 23 de 1998-06-30 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/c9e3a359-a872-41ed-ac25-d1c14def57e0/texto (capturada em 2026-11-04T20:44:04Z, SHA-256 `f5bcb3db0d24face35be58e467c481d7cbbcb082396a12fca9018087e6fb5d95`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-06-30-1696-23.html.xz`. O acervo não certifica vigência.
 >
 > Série histórica pré-EC 32/2001 (issue #95). Tipo de catálogo: `MPV-cs`. Identidade `numero[-reedicao]` preservada; não fundir com a numeração contínua pós-11/09/2001 (#84).
 >

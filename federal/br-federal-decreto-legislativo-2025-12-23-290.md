@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "9a0f86c6dcf681bc346d4d9631e53e1ada4884407e359100ce2939262498bb01"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/f410d60d-d6da-4bf8-89f9-bfd8661c0b9d/texto (capturada em 2026-11-05T12:59:57Z, SHA-256 da fonte `1b4715a7a199dadc9bcc642696d49a234148060e9f044952386739e5db1cc6e6`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-23-290.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41882254. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/f410d60d-d6da-4bf8-89f9-bfd8661c0b9d/texto (capturada em 2026-11-05T12:59:57Z, SHA-256 da fonte `1b4715a7a199dadc9bcc642696d49a234148060e9f044952386739e5db1cc6e6`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-23-290.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41882254. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Cultural Novos Caminhos de Munhoz de Mello para executar serviço de radiodifusão comunitária no Município de Munhoz de Mello, Estado do Paraná.
 

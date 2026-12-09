@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "ed8d7c45c391be5c04136de086c3f78aecdc0651125f3d1156bf5111d9c4cf99"
-manifesto: "provas/mps-pre-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pre-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:1998-05-12;1636-5"
@@ -34,7 +34,7 @@ tipo_catalogo: "MPV-cs"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 1636, reedição 5 de 1998-05-12 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/b0fca40a-96f5-4873-b9d1-245e6bf2e2c3/texto (capturada em 2026-11-04T20:45:24Z, SHA-256 `276d5e573d6ca20b4eb6dccefde52b81d0541219e4efedd46800ea4d83eab21c`). Snapshot: `provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-05-12-1636-5.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 1636, reedição 5 de 1998-05-12 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/b0fca40a-96f5-4873-b9d1-245e6bf2e2c3/texto (capturada em 2026-11-04T20:45:24Z, SHA-256 `276d5e573d6ca20b4eb6dccefde52b81d0541219e4efedd46800ea4d83eab21c`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-05-12-1636-5.html.xz`. O acervo não certifica vigência.
 >
 > Série histórica pré-EC 32/2001 (issue #95). Tipo de catálogo: `MPV-cs`. Identidade `numero[-reedicao]` preservada; não fundir com a numeração contínua pós-11/09/2001 (#84).
 >

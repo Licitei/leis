@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "a7618d41e36734dfc84a36f4221927ac79887771cd8f797673810d32f6b27f9e"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/17699842/publicacao/17699851 (capturada em 2026-11-05T11:23:31Z, SHA-256 da fonte `7af94a803626a88ecc7057f597fef19a3e7c17159ab108edec006bf5837ed7ce`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2017-05-31-8.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/17699842. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/17699842/publicacao/17699851 (capturada em 2026-11-05T11:23:31Z, SHA-256 da fonte `7af94a803626a88ecc7057f597fef19a3e7c17159ab108edec006bf5837ed7ce`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2017-05-31-8.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/17699842. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Altera a Resolução do Senado Federal nº 7, de 2017, para flexibilizar o cronograma de liberação e a contrapartida dos recursos de que trata a autorização para contratação de operação de crédito externo entre o Município de Manaus (AM) e o Banco Interamericano de Desenvolvimento (BID).
 

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "b6c5454ebd8c76f1f6fedb052a8dbced1f065e06d9d394d50d88c620070be925"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/c76d976d-8019-4b3c-a200-409dd9d724c4/texto (capturada em 2026-11-04T20:12:51Z, SHA-256 da fonte `12f05ecc2de3c2317937155aac397dd947cc6f0345253122e854d34f1a38ef6f`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-22-164.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43445828. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/c76d976d-8019-4b3c-a200-409dd9d724c4/texto (capturada em 2026-11-04T20:12:51Z, SHA-256 da fonte `12f05ecc2de3c2317937155aac397dd947cc6f0345253122e854d34f1a38ef6f`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-22-164.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43445828. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Cultural de Radiodifusão Comunitária de São Gonçalo do Rio Abaixo para executar serviço de radiodifusão comunitária no Município de São Gonçalo do Rio Abaixo, Estado de Minas Gerais.
 

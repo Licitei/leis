@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "eb05888457ecb94e6f70cb847875fcd24d5c9856a6d62da71643767a0887e0d5"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559388/publicacao/15724225 (capturada em 2026-11-04T20:36:23Z, SHA-256 da fonte `0162fd6ce1900fda15c1d0c9aeca0a314a363a7c9a754f961e4b273f9c94232a`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1982-04-22-9.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559388. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559388/publicacao/15724225 (capturada em 2026-11-04T20:36:23Z, SHA-256 da fonte `0162fd6ce1900fda15c1d0c9aeca0a314a363a7c9a754f961e4b273f9c94232a`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1982-04-22-9.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559388. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: AUTORIZA O SENHOR DEPUTADO ANTONIO MORIMOTO A PARTICIPAR DE MISSÃO CULTURAL NO EXTERIOR.
 

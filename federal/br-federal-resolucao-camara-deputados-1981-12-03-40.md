@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "e088bce5d3346ac4717b166d707557c8e8ea30697392c3df6729c3c8d289e922"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559960/publicacao/15735608 (capturada em 2026-11-04T20:37:02Z, SHA-256 da fonte `098257f02fea63231fc4814c645556672a0271a93fe22881fc38298865e24fd1`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1981-12-03-40.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559960. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559960/publicacao/15735608 (capturada em 2026-11-04T20:37:02Z, SHA-256 da fonte `098257f02fea63231fc4814c645556672a0271a93fe22881fc38298865e24fd1`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1981-12-03-40.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559960. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: NEGA LICENÇA PARA O PROSSEGUIMENTO DE RECURSO EXTRAORDINARIO CRIMINAL CONTRA O DEPUTADO MOACIR LOPES.
 

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "d11bcc90386dafaa6c0a5403a3bf5d464b7037666443269de677f45dfaf8be92"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/e708fe26-1274-4907-9b9f-71a400d6321b/texto (capturada em 2026-11-04T20:06:42Z, SHA-256 da fonte `07c7b92ab57ad5f513e45503e26c2851f5802390dcf1241a006a67744e95c22c`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-24-357.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43699865. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/e708fe26-1274-4907-9b9f-71a400d6321b/texto (capturada em 2026-11-04T20:06:42Z, SHA-256 da fonte `07c7b92ab57ad5f513e45503e26c2851f5802390dcf1241a006a67744e95c22c`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-24-357.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43699865. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a permissão outorgada à Rede Centro Oeste de Rádio e Televisão Ltda. para explorar serviço de radiodifusão sonora em frequência modulada no Município de Campo Grande, Estado de Mato Grosso do Sul.
 

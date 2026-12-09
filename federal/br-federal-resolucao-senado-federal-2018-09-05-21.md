@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "d4537977cf3b2537f24846719b5cc2a6e99bc15d021b82120cc6444f9e1a916e"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/27471688/publicacao/27472409 (capturada em 2026-11-05T11:21:49Z, SHA-256 da fonte `3f43e5aa4217abf1c1d41a46204f3c43654a7b239812d47f329646151519746d`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2018-09-05-21.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/27471688. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/27471688/publicacao/27472409 (capturada em 2026-11-05T11:21:49Z, SHA-256 da fonte `3f43e5aa4217abf1c1d41a46204f3c43654a7b239812d47f329646151519746d`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2018-09-05-21.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/27471688. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Município de Itajaí (SC) a contratar operação de crédito externo, com garantia da República Federativa do Brasil, com o Fundo Financeiro para o Desenvolvimento da Bacia do Prata (Fonplata), no valor de até US$ 62.500.000,00 (sessenta e dois milhões e quinhentos mil dólares dos Estados Unidos da América).
 

@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "448f5a1b098cf0105f365a5e0f84ac3c1e08d03fa2e281bed74cf1b112832ac3"
-manifesto: "provas/mps-pre-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pre-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:1999-01-13;1767-44"
@@ -34,12 +34,12 @@ tipo_catalogo: "MPV-cs"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 1767, reedição 44 de 1999-01-13 — publicação original com anexos Câmara.** Fonte: https://normas.leg.br/api/public/binario/f9f51309-fae6-4e87-8a47-23d8af1c6614/texto (capturada em 2026-11-04T20:43:25Z, SHA-256 `c20777d516197fc410137ad4c85d798ca58a2041266d9cb1c1598ade1332d2d4`). Snapshot: `provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1999-01-13-1767-44.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 1767, reedição 44 de 1999-01-13 — publicação original com anexos Câmara.** Fonte: https://normas.leg.br/api/public/binario/f9f51309-fae6-4e87-8a47-23d8af1c6614/texto (capturada em 2026-11-04T20:43:25Z, SHA-256 `c20777d516197fc410137ad4c85d798ca58a2041266d9cb1c1598ade1332d2d4`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1999-01-13-1767-44.html.xz`. O acervo não certifica vigência.
 >
 > Série histórica pré-EC 32/2001 (issue #95). Tipo de catálogo: `MPV-cs`. Identidade `numero[-reedicao]` preservada; não fundir com a numeração contínua pós-11/09/2001 (#84).
 >
 > Anexos recuperados da Câmara (LexML→norma-pe), `.doc`→HTML→Markdown, no lugar do placeholder oficial do HTML normas.leg.br:
-> - `https://www2.camara.leg.br/legin/fed/medpro/1999/medidaprovisoria-1767-44-13-janeiro-1999-369409-anexo1-pe.doc` (SHA-256 `eb15baa5556d0879e8192f46dd8033a799edad9150aac3597ca5899920e56b4a`, snapshot `provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-1999-01-13-1767-44.0.medidaprovisoria-1767-44-13-janeiro-1999-369409-anexo1-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/1999/medidaprovisoria-1767-44-13-janeiro-1999-369409-anexo1-pe.doc` (SHA-256 `eb15baa5556d0879e8192f46dd8033a799edad9150aac3597ca5899920e56b4a`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-1999-01-13-1767-44.0.medidaprovisoria-1767-44-13-janeiro-1999-369409-anexo1-pe.doc.xz`)
 >
 > Conversão/efeitos somente com evidência documentada; filtros #70 / rastreador #83.
 

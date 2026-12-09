@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "ee6fe98b5a2a4aedd13404f20b648088a03e654d24c8a44da6c134379236221f"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/78f8c965-67dd-413b-a605-123cecdf68c6/texto (capturada em 2026-11-05T12:56:47Z, SHA-256 da fonte `1b86d5a8c795521e4f95d986fe3bcb6fae84b8e7003ff042529c80a879242140`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-90.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43384041. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/78f8c965-67dd-413b-a605-123cecdf68c6/texto (capturada em 2026-11-05T12:56:47Z, SHA-256 da fonte `1b86d5a8c795521e4f95d986fe3bcb6fae84b8e7003ff042529c80a879242140`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-90.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43384041. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a permissão outorgada à Fundação Nova Campo Largo Rádio e Televisão Educativa para explorar serviço de radiodifusão sonora em frequência modulada no Município de Lapa, Estado do Paraná.
 

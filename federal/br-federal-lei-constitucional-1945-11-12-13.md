@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 5
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "acbc3a087acdc886cc6cb5d636227b121086b65f8a72c84b8965609ce17cb1c1"
-manifesto: "provas/especies-historicas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "lei-constitucional-1938-1946"
 urn: "urn:lex:br:federal:lei.constitucional:1945-11-12;13"
@@ -35,7 +35,7 @@ fonte_canal: "senado-sigen"
 
 <!-- nota-edicao:inicio -->
 
-> **Lei Constitucional nº 13 de 12/11/1945 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/572925/publicacao/15713353 (capturada em 2026-11-04T19:31:20Z, SHA-256 `af936a50ea4c693f65269c46fcfb522416fd218c4b8a40b5466ee693a44b4e9d`). Snapshot: `provas/especies-historicas/fontes/br-federal-lei-constitucional-1945-11-12-13.html.xz`. O acervo não certifica vigência.
+> **Lei Constitucional nº 13 de 12/11/1945 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/572925/publicacao/15713353 (capturada em 2026-11-04T19:31:20Z, SHA-256 `af936a50ea4c693f65269c46fcfb522416fd218c4b8a40b5466ee693a44b4e9d`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/fontes/br-federal-lei-constitucional-1945-11-12-13.html.xz`. O acervo não certifica vigência.
 >
 > Espécie: `lei-constitucional` / série `lei-constitucional-1938-1946`. Não misturar com lei complementar nem com emendas à CF/1988. Denominação e texto seguem a fonte, sem normalização editorial de natureza jurídica. Canal de captura: `senado-sigen` (normas.leg.br não indexa a maioria destas espécies históricas).
 >

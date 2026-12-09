@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "70fce32e90ba4258327191058563541811164f95bcd3d6b32713ca9542732b41"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/2a4716ab-b420-4fbe-8388-e76f1b3eeb58/texto (capturada em 2026-11-05T13:02:39Z, SHA-256 da fonte `18c255b0c30b175c9ae974850167aa9a220cb9c524253d96b195391e759b1d56`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-01-236.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41796076. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/2a4716ab-b420-4fbe-8388-e76f1b3eeb58/texto (capturada em 2026-11-05T13:02:39Z, SHA-256 da fonte `18c255b0c30b175c9ae974850167aa9a220cb9c524253d96b195391e759b1d56`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-01-236.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41796076. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que outorga autorização à Associação de Desenvolvimento Comunitário Cultural e Social de Água Branca (ADECAB) para executar serviço de radiodifusão comunitária no Município de Água Branca, Estado do Piauí.
 

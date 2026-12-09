@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "0d287da25d4af16577d6a02beb2bdbf77e1c8583ba74e732e9d07c85ddb0638e"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/561110/publicacao/15812199 (capturada em 2026-11-04T19:47:45Z, SHA-256 da fonte `c9bb01133f03d7a52b3f97985d624c224fa1c6a9a888a323756edf5b84613dd1`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-1992-07-30-1.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561110. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/561110/publicacao/15812199 (capturada em 2026-11-04T19:47:45Z, SHA-256 da fonte `c9bb01133f03d7a52b3f97985d624c224fa1c6a9a888a323756edf5b84613dd1`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-1992-07-30-1.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561110. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: DELEGA AO PRESIDENTE DA REPUBLICA PODERES PARA LEGISLAR SOBRE REVISÃO E INSTITUIÇÃO DE GRATIFICAÇÕES DE ATIVIDADE DOS SERVIDORES DO PODER EXECUTIVO, CIVIS E MILITARES, COM O FIM ESPECIFICO DE ASSEGURAR A ISONOMIA PREVISTA NO PARAGRAFO 1 DO ARTIGO 3 DA CONSTITUIÇÃO FEDERAL, E DÁ OUTRAS PROVIDÊNCIAS.
 

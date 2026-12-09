@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "a244853d69a0f91317c428e3b7e13f1345f5bbd546f82ef87d984b642b6bbd53"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/35120213/publicacao/35120489 (capturada em 2026-11-04T20:23:16Z, SHA-256 da fonte `e019df8a3159275dcede15d6227fc0655964e7951fdb4429ded888fa48dd9dd3`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2021-11-05-31.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/35120213. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/35120213/publicacao/35120489 (capturada em 2026-11-04T20:23:16Z, SHA-256 da fonte `e019df8a3159275dcede15d6227fc0655964e7951fdb4429ded888fa48dd9dd3`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2021-11-05-31.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/35120213. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Institui a Frente Parlamentar Observatório da Pandemia de Covid-19.
 

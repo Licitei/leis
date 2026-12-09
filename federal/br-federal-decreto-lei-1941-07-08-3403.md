@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "ee5aa68daf4e201a4bbce23fa0025e43d90acfe44746b0397ed837fff177416a"
-manifesto: "provas/decretos-leis-lacunas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "decreto-lei"
 urn: "urn:lex:br:federal:decreto.lei:1941-07-08;3403"
@@ -34,7 +34,7 @@ tipo_catalogo: "DEL"
 
 <!-- nota-edicao:inicio -->
 
-> **Decreto-Lei nº 3403 de 1941-07-08 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/cd8b9220-e47a-4907-b028-71db34183ca0/texto (capturada em 2026-11-04T20:46:23Z, SHA-256 `197b9cb0794887a06abfd2248012b3c53d7a152621dfa13ee4e42ea33210b106`). Snapshot: `provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1941-07-08-3403.html.xz`. O acervo não certifica vigência.
+> **Decreto-Lei nº 3403 de 1941-07-08 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/cd8b9220-e47a-4907-b028-71db34183ca0/texto (capturada em 2026-11-04T20:46:23Z, SHA-256 `197b9cb0794887a06abfd2248012b3c53d7a152621dfa13ee4e42ea33210b106`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1941-07-08-3403.html.xz`. O acervo não certifica vigência.
 >
 > Tipo de catálogo Senado: `DEL`. Subtipo `DEL-mpv` (se aplicável) é preservado; vínculos de conversão em MPV exigem evidência própria, sem fusão de documentos.
 >

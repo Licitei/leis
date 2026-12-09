@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "241d37033bb751bcbb8a1692feee86305e80f4e870f4bdf7b3ca989e7d723da6"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/17709927/publicacao/17709936 (capturada em 2026-11-05T11:23:27Z, SHA-256 da fonte `f4940207bde64cd71d3504a33b5b251900ad3c1a9967dc373997a3d24066b42c`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2017-06-21-10.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/17709927. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/17709927/publicacao/17709936 (capturada em 2026-11-05T11:23:27Z, SHA-256 da fonte `f4940207bde64cd71d3504a33b5b251900ad3c1a9967dc373997a3d24066b42c`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2017-06-21-10.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/17709927. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Disciplina o tratamento a ser dispensado às renegociações de dívidas previstas na Lei Complementar nº 156, de 28 de dezembro de 2016, e na Lei Complementar nº 159, de 19 de maio de 2017, no que tange às contratações das operações de crédito e das concessões de garantia pela União previstas nas Resoluções do Senado Federal nº 40 e nº 43, de 2001, e nº 48, de 2007.
 

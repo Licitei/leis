@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "fde4fcdf1d1adc76bb87ccfc6eece7725875de3bd1779fee0a799513ab20257f"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/31634583/publicacao/31634840 (capturada em 2026-11-04T20:26:32Z, SHA-256 da fonte `cb0151323cd2886780f18d367e75b5f21b5355cf5089c6fb18febdf029b82c84`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2019-11-01-38.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/31634583. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/31634583/publicacao/31634840 (capturada em 2026-11-04T20:26:32Z, SHA-256 da fonte `cb0151323cd2886780f18d367e75b5f21b5355cf5089c6fb18febdf029b82c84`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2019-11-01-38.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/31634583. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Fixa o limite de R$ 22.500.000.000,00 (vinte e dois bilhões e quinhentos milhões de reais), a vigorar no exercício financeiro de 2019, para o montante total das garantias da União a serem concedidas nas operações de crédito que especifica.
 

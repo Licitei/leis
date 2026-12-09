@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "d2c59ecb285f0ee767d8bd984ef500105a6d65948ba73525c8f1bcb195bb45e2"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/c0ee94dd-9d5a-4057-b714-cb13a8fe14fe/texto (capturada em 2026-11-04T20:08:23Z, SHA-256 da fonte `ce65ab41fed6f0db7f061a9782fbf9677a0ae67b378e727d41137de7325f54fa`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-10-325.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43664899. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/c0ee94dd-9d5a-4057-b714-cb13a8fe14fe/texto (capturada em 2026-11-04T20:08:23Z, SHA-256 da fonte `ce65ab41fed6f0db7f061a9782fbf9677a0ae67b378e727d41137de7325f54fa`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-10-325.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43664899. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a concessão outorgada à Sociedade Barrabugrense de Comunicação Ltda. para explorar serviço de radiodifusão sonora em onda média, posteriormente adaptado para o serviço de radiodifusão sonora em frequência modulada, no Município de Barra do Bugres, Estado de Mato Grosso.
 

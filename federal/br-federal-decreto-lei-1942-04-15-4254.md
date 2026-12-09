@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "342b124a56961cae16e8d84278a84b8eebdcd14f5931d9fe8afc43f67a8b9317"
-manifesto: "provas/decretos-leis-lacunas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "decreto-lei"
 urn: "urn:lex:br:federal:decreto.lei:1942-04-15;4254"
@@ -34,7 +34,7 @@ tipo_catalogo: "DEL"
 
 <!-- nota-edicao:inicio -->
 
-> **Decreto-Lei nº 4254 de 1942-04-15 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/bc7bbbf5-0e18-407a-ae02-cfd8855255ce/texto (capturada em 2026-11-04T20:46:13Z, SHA-256 `f3565d39ebb7e632dab30d4a5a73e4edf806c3d741aec1f1533d397f4dfc74a3`). Snapshot: `provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1942-04-15-4254.html.xz`. O acervo não certifica vigência.
+> **Decreto-Lei nº 4254 de 1942-04-15 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/bc7bbbf5-0e18-407a-ae02-cfd8855255ce/texto (capturada em 2026-11-04T20:46:13Z, SHA-256 `f3565d39ebb7e632dab30d4a5a73e4edf806c3d741aec1f1533d397f4dfc74a3`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1942-04-15-4254.html.xz`. O acervo não certifica vigência.
 >
 > Tipo de catálogo Senado: `DEL`. Subtipo `DEL-mpv` (se aplicável) é preservado; vínculos de conversão em MPV exigem evidência própria, sem fusão de documentos.
 >

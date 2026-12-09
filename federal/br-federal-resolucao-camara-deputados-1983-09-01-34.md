@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "cd9a38b410355ad1bdeb9343deae96859b050d37ad2dabee7fc2c110dfbcdbfd"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559869/publicacao/15733090 (capturada em 2026-11-04T20:33:44Z, SHA-256 da fonte `075da73450d4c34723ca82d6b8e4d532b686f005463c8caa288af304ce228602`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1983-09-01-34.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559869. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559869/publicacao/15733090 (capturada em 2026-11-04T20:33:44Z, SHA-256 da fonte `075da73450d4c34723ca82d6b8e4d532b686f005463c8caa288af304ce228602`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1983-09-01-34.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559869. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: AUTORIZA O SENHOR DEPUTADO PAES DE ANDRADE A PARTICIPAR DE MISSÃO CULTURAL NO EXTERIOR.
 

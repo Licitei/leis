@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "2b6785abc994ed62d048f46f68b0887e63879865d654e07c73967ba5b7c066c1"
-manifesto: "provas/mps-pre-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pre-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:1998-07-29;1684-44"
@@ -34,7 +34,7 @@ tipo_catalogo: "MPV-cs"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 1684, reedição 44 de 1998-07-29 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/eca9f194-ef98-4daa-8a49-bd0139faeac1/texto (capturada em 2026-11-04T20:43:44Z, SHA-256 `149cfa89f37c51ddd8f2da0fb39faa668f01c1d1aca1e2a313ca22eabcb8b18e`). Snapshot: `provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-07-29-1684-44.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 1684, reedição 44 de 1998-07-29 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/eca9f194-ef98-4daa-8a49-bd0139faeac1/texto (capturada em 2026-11-04T20:43:44Z, SHA-256 `149cfa89f37c51ddd8f2da0fb39faa668f01c1d1aca1e2a313ca22eabcb8b18e`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-07-29-1684-44.html.xz`. O acervo não certifica vigência.
 >
 > Série histórica pré-EC 32/2001 (issue #95). Tipo de catálogo: `MPV-cs`. Identidade `numero[-reedicao]` preservada; não fundir com a numeração contínua pós-11/09/2001 (#84).
 >

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "b690dd6df8986ab7c5ad84f64f4a4545da3184e353ed203b163d007eb44bb038"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/71f2b10d-34be-4c49-ba6b-832f114b9221/texto (capturada em 2026-11-04T20:06:44Z, SHA-256 da fonte `e7e8e4d4ae521dc39e53877e4ac0174516a73f3aeaa379b404f0f139cbffce4d`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-24-382.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43701245. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/71f2b10d-34be-4c49-ba6b-832f114b9221/texto (capturada em 2026-11-04T20:06:44Z, SHA-256 da fonte `e7e8e4d4ae521dc39e53877e4ac0174516a73f3aeaa379b404f0f139cbffce4d`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-24-382.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43701245. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a permissão outorgada à Rádio Regional Ltda. para explorar serviço de radiodifusão sonora em frequência modulada no Município de Santo Amaro da Imperatriz, Estado de Santa Catarina.
 

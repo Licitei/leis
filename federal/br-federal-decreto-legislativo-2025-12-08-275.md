@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "0d279920a4154042c4611ba3ac7baf0d85c6335dc857774df49f5a405783432e"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/a20d4a31-a59a-409b-9e7e-f295837cf178/texto (capturada em 2026-11-05T13:02:15Z, SHA-256 da fonte `95a2b254bf203f89ae8826312afe8f262c4965226b52b100fb71d8e6ba625278`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-08-275.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41818097. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/a20d4a31-a59a-409b-9e7e-f295837cf178/texto (capturada em 2026-11-05T13:02:15Z, SHA-256 da fonte `95a2b254bf203f89ae8826312afe8f262c4965226b52b100fb71d8e6ba625278`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-08-275.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41818097. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Cultural, Educativa e Desportiva de Bonfinópolis de Minas para executar serviço de radiodifusão comunitária no Município de Bonfinópolis de Minas, Estado de Minas Gerais.
 

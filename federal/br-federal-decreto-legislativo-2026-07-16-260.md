@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "4a470014eda30b998801e7f8b29f9692036528174be351e823960bdedcd75166"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/fc9472b8-4055-4cb3-ab1e-4c51fb414fc7/texto (capturada em 2026-11-04T20:08:48Z, SHA-256 da fonte `6941ad0921cb7b73c5314c73f323e4ff3678656a343c7ceade4b35a4c95a1d19`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-16-260.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43564022. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/fc9472b8-4055-4cb3-ab1e-4c51fb414fc7/texto (capturada em 2026-11-04T20:08:48Z, SHA-256 da fonte `6941ad0921cb7b73c5314c73f323e4ff3678656a343c7ceade4b35a4c95a1d19`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-16-260.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43564022. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Comunitária de Comunicação e Cultura de São José de Mipibu para executar serviço de radiodifusão comunitária no Município de São José de Mipibu, Estado do Rio Grande do Norte.
 

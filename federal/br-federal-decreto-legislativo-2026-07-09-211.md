@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "c85e87637d5bafcfc4aa5b692af791bb26d644f70a7290ed47f01e04d90e88c5"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/e6d0e8bb-bac0-4e37-84ef-56313df03dce/texto (capturada em 2026-11-04T20:10:16Z, SHA-256 da fonte `a59e40db1d10f014abce09f32fcbff4e9b5fd9069db10330f092baea2475563f`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-09-211.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43537197. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/e6d0e8bb-bac0-4e37-84ef-56313df03dce/texto (capturada em 2026-11-04T20:10:16Z, SHA-256 da fonte `a59e40db1d10f014abce09f32fcbff4e9b5fd9069db10330f092baea2475563f`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-09-211.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43537197. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Beneficente Artística Comunitária Ana Nunes do Rêgo para executar serviço de radiodifusão comunitária no Município de Portalegre, Estado do Rio Grande do Norte.
 

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "f4be618b511d30ecf91f83ec2dc7b34c69ab4243d3727674dc607542829c0f0a"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/38430878/publicacao/38431681 (capturada em 2026-11-04T20:17:11Z, SHA-256 da fonte `a49dc24525f07b8edd71c221c7ed5f8a15a446bceba3501eff78dfac247dbaab`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2024-05-02-4.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/38430878. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/38430878/publicacao/38431681 (capturada em 2026-11-04T20:17:11Z, SHA-256 da fonte `a49dc24525f07b8edd71c221c7ed5f8a15a446bceba3501eff78dfac247dbaab`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2024-05-02-4.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/38430878. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Município de Campina Grande, situado no Estado da Paraíba, a contratar operação de crédito externo com o Fundo Financeiro para o Desenvolvimento da Bacia do Prata (Fonplata), com garantia da República Federativa do Brasil, no valor de US$ 52.000.000,00 (cinquenta e dois milhões de dólares dos Estados Unidos da América).
 

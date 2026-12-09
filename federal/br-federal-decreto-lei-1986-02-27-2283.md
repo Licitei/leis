@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "ff58dd141833b369900a70de56f550d118fef2b09f9cbadd33c8d73baf5bd9c1"
-manifesto: "provas/decretos-leis-lacunas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "decreto-lei"
 urn: "urn:lex:br:federal:decreto.lei:1986-02-27;2283"
@@ -34,7 +34,7 @@ tipo_catalogo: "DEL"
 
 <!-- nota-edicao:inicio -->
 
-> **Decreto-Lei nº 2283 de 1986-02-27 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/61dde84c-41c6-42ba-84c2-3130f8b4f2ae/texto (capturada em 2026-11-04T19:21:41Z, SHA-256 `e3693872a3b22f503b59b0180f19f408b9dfb7922eb7173b30954d22b8cdcb6e`). Snapshot: `provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1986-02-27-2283.html.xz`. O acervo não certifica vigência.
+> **Decreto-Lei nº 2283 de 1986-02-27 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/61dde84c-41c6-42ba-84c2-3130f8b4f2ae/texto (capturada em 2026-11-04T19:21:41Z, SHA-256 `e3693872a3b22f503b59b0180f19f408b9dfb7922eb7173b30954d22b8cdcb6e`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1986-02-27-2283.html.xz`. O acervo não certifica vigência.
 >
 > Tipo de catálogo Senado: `DEL`. Subtipo `DEL-mpv` (se aplicável) é preservado; vínculos de conversão em MPV exigem evidência própria, sem fusão de documentos.
 >

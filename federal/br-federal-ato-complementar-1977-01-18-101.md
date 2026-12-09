@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 5
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "590a30157e2babb8fa90858f89f5fc781e41c58a3abc54daaa203332359dbcaf"
-manifesto: "provas/especies-historicas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "ato-complementar-1965-1978"
 urn: "urn:lex:br:federal:ato.complementar:1977-01-18;101"
@@ -35,7 +35,7 @@ fonte_canal: "senado-sigen"
 
 <!-- nota-edicao:inicio -->
 
-> **Ato Complementar nº 101 de 18/01/1977 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/372571/publicacao/15643384 (capturada em 2026-11-04T19:33:02Z, SHA-256 `743ab2017b1aebec2369989ca408451974f2106988bdf1d4ca2f2571f7a22080`). Snapshot: `provas/especies-historicas/fontes/br-federal-ato-complementar-1977-01-18-101.html.xz`. O acervo não certifica vigência.
+> **Ato Complementar nº 101 de 18/01/1977 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/372571/publicacao/15643384 (capturada em 2026-11-04T19:33:02Z, SHA-256 `743ab2017b1aebec2369989ca408451974f2106988bdf1d4ca2f2571f7a22080`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/fontes/br-federal-ato-complementar-1977-01-18-101.html.xz`. O acervo não certifica vigência.
 >
 > Espécie: `ato-complementar` / série `ato-complementar-1965-1978`. Não misturar com lei complementar nem com emendas à CF/1988. Denominação e texto seguem a fonte, sem normalização editorial de natureza jurídica. Canal de captura: `senado-sigen` (normas.leg.br não indexa a maioria destas espécies históricas).
 >

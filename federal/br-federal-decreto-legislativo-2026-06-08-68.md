@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "b8fa3816387d3e0b2de4bcc5a10615700a2b4b4ce66739c8ddbed846ab9c4582"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/7ef2659b-e0bd-4e0b-bd42-2a557f06e45e/texto (capturada em 2026-11-04T20:13:28Z, SHA-256 da fonte `e3f523ab8ef94f0452f7f25f0a13a0111c962c55eb88f6b6a71d797287a6a0fa`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-68.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43382546. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/7ef2659b-e0bd-4e0b-bd42-2a557f06e45e/texto (capturada em 2026-11-04T20:13:28Z, SHA-256 da fonte `e3f523ab8ef94f0452f7f25f0a13a0111c962c55eb88f6b6a71d797287a6a0fa`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-68.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43382546. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Rádio Comunitária Nativa FM de Tabuleiro do Norte para executar serviço de radiodifusão comunitária no Município de Tabuleiro do Norte, Estado do Ceará.
 

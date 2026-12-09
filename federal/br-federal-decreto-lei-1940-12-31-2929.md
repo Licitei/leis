@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "a6b33ae4fd6c8bd8b9cb0b53d50d8d6a8e57463b6857913e619eba8c9665d95c"
-manifesto: "provas/decretos-leis-lacunas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "decreto-lei"
 urn: "urn:lex:br:federal:decreto.lei:1940-12-31;2929"
@@ -34,7 +34,7 @@ tipo_catalogo: "DEL"
 
 <!-- nota-edicao:inicio -->
 
-> **Decreto-Lei nº 2929 de 1940-12-31 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/701a699b-aa78-49be-b752-50eeb8d66bf9/texto (capturada em 2026-11-04T20:46:36Z, SHA-256 `dcbbe9c5a3d9d08f5f598d27d3f2a99823f26e320f948ce970fdff33a2d8ec6c`). Snapshot: `provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1940-12-31-2929.html.xz`. O acervo não certifica vigência.
+> **Decreto-Lei nº 2929 de 1940-12-31 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/701a699b-aa78-49be-b752-50eeb8d66bf9/texto (capturada em 2026-11-04T20:46:36Z, SHA-256 `dcbbe9c5a3d9d08f5f598d27d3f2a99823f26e320f948ce970fdff33a2d8ec6c`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1940-12-31-2929.html.xz`. O acervo não certifica vigência.
 >
 > Tipo de catálogo Senado: `DEL`. Subtipo `DEL-mpv` (se aplicável) é preservado; vínculos de conversão em MPV exigem evidência própria, sem fusão de documentos.
 >

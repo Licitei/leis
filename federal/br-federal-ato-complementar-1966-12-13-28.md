@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 5
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "ef7c71e3cd1e7fbe238893a595f4bdd72a6d6ac5ce5ce84fc21dc3618d251b39"
-manifesto: "provas/especies-historicas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "ato-complementar-1965-1978"
 urn: "urn:lex:br:federal:ato.complementar:1966-12-13;28"
@@ -35,7 +35,7 @@ fonte_canal: "senado-sigen"
 
 <!-- nota-edicao:inicio -->
 
-> **Ato Complementar nº 28 de 13/12/1966 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/372498/publicacao/15642178 (capturada em 2026-11-04T19:36:28Z, SHA-256 `e82e6204ef1493b59b2c8663d027c5ad26ef36530a0acf61b323ff41ee9d8d97`). Snapshot: `provas/especies-historicas/fontes/br-federal-ato-complementar-1966-12-13-28.html.xz`. O acervo não certifica vigência.
+> **Ato Complementar nº 28 de 13/12/1966 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/372498/publicacao/15642178 (capturada em 2026-11-04T19:36:28Z, SHA-256 `e82e6204ef1493b59b2c8663d027c5ad26ef36530a0acf61b323ff41ee9d8d97`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/fontes/br-federal-ato-complementar-1966-12-13-28.html.xz`. O acervo não certifica vigência.
 >
 > Espécie: `ato-complementar` / série `ato-complementar-1965-1978`. Não misturar com lei complementar nem com emendas à CF/1988. Denominação e texto seguem a fonte, sem normalização editorial de natureza jurídica. Canal de captura: `senado-sigen` (normas.leg.br não indexa a maioria destas espécies históricas).
 >

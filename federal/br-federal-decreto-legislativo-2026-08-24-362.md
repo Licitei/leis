@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "3801d89d7875ab43971acedbc6e2e4cb4c11dfca0fd49fc211f905bd8ffe0466"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/5648d3f3-d6a6-4c2b-b062-11523c9d3dd0/texto (capturada em 2026-11-04T20:07:22Z, SHA-256 da fonte `f0bb4342fc07bf7fbbc03dfad92c3b0f3eda3a8b8800b9adc2883eb90a04aeb4`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-24-362.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43700522. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/5648d3f3-d6a6-4c2b-b062-11523c9d3dd0/texto (capturada em 2026-11-04T20:07:22Z, SHA-256 da fonte `f0bb4342fc07bf7fbbc03dfad92c3b0f3eda3a8b8800b9adc2883eb90a04aeb4`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-24-362.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43700522. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a permissão outorgada à Rádio Tempo FM Ltda. para explorar serviço de radiodifusão sonora em frequência modulada no Município de Juazeiro do Norte, Estado do Ceará.
 

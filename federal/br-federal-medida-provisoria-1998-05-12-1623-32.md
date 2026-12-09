@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "a006ea8b7fa29013e9f665492638510a124f4b8e5d9a06f826e4842cc8afab55"
-manifesto: "provas/mps-pre-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pre-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:1998-05-12;1623-32"
@@ -34,7 +34,7 @@ tipo_catalogo: "MPV-cs"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 1623, reedição 32 de 1998-05-12 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/be91bffb-f882-4b4b-a594-adbd4f0297ee/texto (capturada em 2026-11-04T20:45:27Z, SHA-256 `220e701b0cdd8b33ce602220b32d69f0518c5a802ca4960fcf6e8bb3e2e6d59b`). Snapshot: `provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-05-12-1623-32.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 1623, reedição 32 de 1998-05-12 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/be91bffb-f882-4b4b-a594-adbd4f0297ee/texto (capturada em 2026-11-04T20:45:27Z, SHA-256 `220e701b0cdd8b33ce602220b32d69f0518c5a802ca4960fcf6e8bb3e2e6d59b`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-05-12-1623-32.html.xz`. O acervo não certifica vigência.
 >
 > Série histórica pré-EC 32/2001 (issue #95). Tipo de catálogo: `MPV-cs`. Identidade `numero[-reedicao]` preservada; não fundir com a numeração contínua pós-11/09/2001 (#84).
 >

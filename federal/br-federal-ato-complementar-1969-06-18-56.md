@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 5
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "377cd315e38c271fb98d1db3dfa0e8f1ffe90985436df0c61594ebf6e568c692"
-manifesto: "provas/especies-historicas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "ato-complementar-1965-1978"
 urn: "urn:lex:br:federal:ato.complementar:1969-06-18;56"
@@ -35,7 +35,7 @@ fonte_canal: "senado-sigen"
 
 <!-- nota-edicao:inicio -->
 
-> **Ato Complementar nº 56 de 18/06/1969 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/372526/publicacao/15764066 (capturada em 2026-11-04T19:35:06Z, SHA-256 `6e540cce1e9fe77540cdbf7ea8f2cfce3a36bd4a933ddacb2b628599b4a5d0a4`). Snapshot: `provas/especies-historicas/fontes/br-federal-ato-complementar-1969-06-18-56.html.xz`. O acervo não certifica vigência.
+> **Ato Complementar nº 56 de 18/06/1969 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/372526/publicacao/15764066 (capturada em 2026-11-04T19:35:06Z, SHA-256 `6e540cce1e9fe77540cdbf7ea8f2cfce3a36bd4a933ddacb2b628599b4a5d0a4`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/fontes/br-federal-ato-complementar-1969-06-18-56.html.xz`. O acervo não certifica vigência.
 >
 > Espécie: `ato-complementar` / série `ato-complementar-1965-1978`. Não misturar com lei complementar nem com emendas à CF/1988. Denominação e texto seguem a fonte, sem normalização editorial de natureza jurídica. Canal de captura: `senado-sigen` (normas.leg.br não indexa a maioria destas espécies históricas).
 >

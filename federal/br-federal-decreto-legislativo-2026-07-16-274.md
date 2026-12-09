@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "ff9f05bfc249ea6464408f7c3a1c221c4b5847f3d88196f50717ed607e8b836c"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/0164fbab-3bbc-4e86-887e-b9a5b7a48ebf/texto (capturada em 2026-11-04T20:08:53Z, SHA-256 da fonte `b6bf2faca671535a13cec546a9e098250661cbc2295372d8eaa1eb34d02d94ca`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-16-274.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43564510. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/0164fbab-3bbc-4e86-887e-b9a5b7a48ebf/texto (capturada em 2026-11-04T20:08:53Z, SHA-256 da fonte `b6bf2faca671535a13cec546a9e098250661cbc2295372d8eaa1eb34d02d94ca`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-16-274.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43564510. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a concessão outorgada à Telecomunicações Campos Dourados Ltda. para explorar serviço de radiodifusão sonora em onda média, posteriormente adaptado para o serviço de radiodifusão sonora em frequência modulada, no Município de Cascavel, Estado do Paraná.
 

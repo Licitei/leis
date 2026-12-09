@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "b1d1c90c7d87aaba9ea0821e6cb8e2203a5392d3ff196afa9c5b80d7a0c72c2c"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559948/publicacao/15729987 (capturada em 2026-11-04T20:31:29Z, SHA-256 da fonte `9869fb27338c23d81cebe7c971333b263368eaf08f24e209f6e8625a23c44e27`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-09-24-39.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559948. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559948/publicacao/15729987 (capturada em 2026-11-04T20:31:29Z, SHA-256 da fonte `9869fb27338c23d81cebe7c971333b263368eaf08f24e209f6e8625a23c44e27`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-09-24-39.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559948. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: AUTORIZA O SENHOR DEPUTADO JOSE FOGAÇA A PARTICIPAR DE MISSÃO CULTURAL NO EXTERIOR.
 

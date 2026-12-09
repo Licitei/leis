@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "76b07e99aa753fb26f9427cb0cef2fefbf1cbbdf0f8e23a9d7e7e0f59b20103f"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/35133547/publicacao/35133695 (capturada em 2026-11-04T20:23:10Z, SHA-256 da fonte `86c9d380c1a076fee32b6ee45cde2d52467fcdaf8fe90565a37077518bad8a20`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2021-11-12-32.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/35133547. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/35133547/publicacao/35133695 (capturada em 2026-11-04T20:23:10Z, SHA-256 da fonte `86c9d380c1a076fee32b6ee45cde2d52467fcdaf8fe90565a37077518bad8a20`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2021-11-12-32.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/35133547. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Institui, no âmbito do Senado Federal, a Frente Parlamentar de Defesa da Responsabilidade Fiscal, em defesa dos fundamentos que regem a responsabilidade fiscal na gestão dos recursos públicos no Brasil.
 

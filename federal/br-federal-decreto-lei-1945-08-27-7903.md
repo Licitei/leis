@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "567728094429640e3ab178f549ecada02f6f3c3d603576d59fa6c0e2ed2500d7"
-manifesto: "provas/decretos-leis-lacunas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "decreto-lei"
 urn: "urn:lex:br:federal:decreto.lei:1945-08-27;7903"
@@ -34,7 +34,7 @@ tipo_catalogo: "DEL"
 
 <!-- nota-edicao:inicio -->
 
-> **Decreto-Lei nº 7903 de 1945-08-27 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/c84f69cf-b32c-426f-9f4f-2591ac8b2d83/texto (capturada em 2026-11-04T20:45:38Z, SHA-256 `f60226ab3a94f145f3fe7577855c6f9146e0473f5121ed8ffbc3e0c3f99fd648`). Snapshot: `provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1945-08-27-7903.html.xz`. O acervo não certifica vigência.
+> **Decreto-Lei nº 7903 de 1945-08-27 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/c84f69cf-b32c-426f-9f4f-2591ac8b2d83/texto (capturada em 2026-11-04T20:45:38Z, SHA-256 `f60226ab3a94f145f3fe7577855c6f9146e0473f5121ed8ffbc3e0c3f99fd648`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1945-08-27-7903.html.xz`. O acervo não certifica vigência.
 >
 > Tipo de catálogo Senado: `DEL`. Subtipo `DEL-mpv` (se aplicável) é preservado; vínculos de conversão em MPV exigem evidência própria, sem fusão de documentos.
 >

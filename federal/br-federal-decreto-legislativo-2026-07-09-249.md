@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "ccc59c1de10da00105dd058f41bb70383abe2b4fde9cec2ebcc594f2a82b2a42"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/ade219ac-ef8d-4619-8c4a-ed09182753ef/texto (capturada em 2026-11-04T20:10:13Z, SHA-256 da fonte `1f7745172a3b8d3342711e4b0b601869665e8fd3054a9189e7b959d10e456d0a`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-09-249.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43538588. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/ade219ac-ef8d-4619-8c4a-ed09182753ef/texto (capturada em 2026-11-04T20:10:13Z, SHA-256 da fonte `1f7745172a3b8d3342711e4b0b601869665e8fd3054a9189e7b959d10e456d0a`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-09-249.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43538588. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a permissão outorgada à Santa Luzia Comunicação Ltda. para explorar serviço de radiodifusão sonora em frequência modulada no Município de Luziânia, Estado de Goiás.
 

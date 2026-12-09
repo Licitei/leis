@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "b7f06e51d754049eb1b033df22fdebd96d9c588734e03793b01b80ef02aca817"
-manifesto: "provas/mps-pre-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pre-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:1998-07-27;1656-3"
@@ -34,7 +34,7 @@ tipo_catalogo: "MPV-cs"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 1656, reedição 3 de 1998-07-27 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/e7b20cfe-24b2-48fd-a744-d3828e233654/texto (capturada em 2026-11-04T20:44:01Z, SHA-256 `d05c77bdc9ec5e6ebdf02797b4d397abcde1964b282e2605fd34f5c76626ec49`). Snapshot: `provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-07-27-1656-3.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 1656, reedição 3 de 1998-07-27 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/e7b20cfe-24b2-48fd-a744-d3828e233654/texto (capturada em 2026-11-04T20:44:01Z, SHA-256 `d05c77bdc9ec5e6ebdf02797b4d397abcde1964b282e2605fd34f5c76626ec49`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-07-27-1656-3.html.xz`. O acervo não certifica vigência.
 >
 > Série histórica pré-EC 32/2001 (issue #95). Tipo de catálogo: `MPV-cs`. Identidade `numero[-reedicao]` preservada; não fundir com a numeração contínua pós-11/09/2001 (#84).
 >

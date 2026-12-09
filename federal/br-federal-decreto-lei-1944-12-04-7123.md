@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "83ba3a8c65879de84d553f73d4982e5c2b85076648692384506e3cf6692772e5"
-manifesto: "provas/decretos-leis-lacunas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "decreto-lei"
 urn: "urn:lex:br:federal:decreto.lei:1944-12-04;7123"
@@ -34,7 +34,7 @@ tipo_catalogo: "DEL"
 
 <!-- nota-edicao:inicio -->
 
-> **Decreto-Lei nº 7123 de 1944-12-04 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/dc7e48e4-c5d2-4b8b-ad6f-0ade6880b9af/texto (capturada em 2026-11-04T19:32:53Z, SHA-256 `0b75886ba8b94f5dbe043fdb0ef27adb70a448d4fb2d58d4c59208c43120ed20`). Snapshot: `provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1944-12-04-7123.html.xz`. O acervo não certifica vigência.
+> **Decreto-Lei nº 7123 de 1944-12-04 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/dc7e48e4-c5d2-4b8b-ad6f-0ade6880b9af/texto (capturada em 2026-11-04T19:32:53Z, SHA-256 `0b75886ba8b94f5dbe043fdb0ef27adb70a448d4fb2d58d4c59208c43120ed20`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1944-12-04-7123.html.xz`. O acervo não certifica vigência.
 >
 > Tipo de catálogo Senado: `DEL`. Subtipo `DEL-mpv` (se aplicável) é preservado; vínculos de conversão em MPV exigem evidência própria, sem fusão de documentos.
 >

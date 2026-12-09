@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "483c031d000a7b315c045c4e8ce350c5e16795f85f73250bf0d4f1f98d7d2794"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/4fa35046-e6a8-4f6b-80c2-108e413e5602/texto (capturada em 2026-11-04T20:12:17Z, SHA-256 da fonte `032e0dbecb4ee4e599abbb9a5ca9598df2745e5c228a6ace196e5b67bfc65486`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-22-153.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43446606. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/4fa35046-e6a8-4f6b-80c2-108e413e5602/texto (capturada em 2026-11-04T20:12:17Z, SHA-256 da fonte `032e0dbecb4ee4e599abbb9a5ca9598df2745e5c228a6ace196e5b67bfc65486`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-22-153.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43446606. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Novaresendense de Difusão e Apoio - ANDA para executar serviço de radiodifusão comunitária no Município de Nova Resende, Estado de Minas Gerais.
 

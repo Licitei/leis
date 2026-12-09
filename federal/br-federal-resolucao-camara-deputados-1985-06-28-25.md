@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "2d13f5de9edde6379ffed30b0f6138c4069455dd0aec7700d8db53f905e390cd"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559715/publicacao/15728719 (capturada em 2026-11-04T20:27:23Z, SHA-256 da fonte `a05a40a9bb91346c24271ada7a14e5153c6ba9b46b9da193b6e5c8a33aaae424`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1985-06-28-25.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559715. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559715/publicacao/15728719 (capturada em 2026-11-04T20:27:23Z, SHA-256 da fonte `a05a40a9bb91346c24271ada7a14e5153c6ba9b46b9da193b6e5c8a33aaae424`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1985-06-28-25.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559715. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: AUTORIZA O SENHOR DEPUTADO ANTONIO AMARAL A PARTICIPAR DE MISSÃO CULTURAL NO EXTERIOR.
 

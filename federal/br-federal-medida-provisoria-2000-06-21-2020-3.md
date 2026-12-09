@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "b7134c6277e2300a84ae557d23031261903e772b05e081914d83b6c7c7cd7d21"
-manifesto: "provas/mps-pre-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pre-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:2000-06-21;2020-3"
@@ -34,13 +34,13 @@ tipo_catalogo: "MPV-cs"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 2020, reedição 3 de 2000-06-21 — publicação original com anexos Câmara.** Fonte: https://normas.leg.br/api/public/binario/0ca4005e-f2cc-4b50-bea1-f5e72b70be13/texto (capturada em 2026-11-04T19:21:13Z, SHA-256 `a47c704a45da42b58124b16b613e60b1892da4538ae13dcca600530c8d8c56c0`). Snapshot: `provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-2000-06-21-2020-3.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 2020, reedição 3 de 2000-06-21 — publicação original com anexos Câmara.** Fonte: https://normas.leg.br/api/public/binario/0ca4005e-f2cc-4b50-bea1-f5e72b70be13/texto (capturada em 2026-11-04T19:21:13Z, SHA-256 `a47c704a45da42b58124b16b613e60b1892da4538ae13dcca600530c8d8c56c0`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-2000-06-21-2020-3.html.xz`. O acervo não certifica vigência.
 >
 > Série histórica pré-EC 32/2001 (issue #95). Tipo de catálogo: `MPV-cs`. Identidade `numero[-reedicao]` preservada; não fundir com a numeração contínua pós-11/09/2001 (#84).
 >
 > Anexos recuperados da Câmara (LexML→norma-pe), `.doc`→HTML→Markdown, no lugar do placeholder oficial do HTML normas.leg.br:
-> - `https://www2.camara.leg.br/legin/fed/medpro/2000/medidaprovisoria-2020-3-21-junho-2000-362713-anexo1-pe.doc` (SHA-256 `aa453c919ae2943f3fd3393fbfa053111a1e376235380dce3c5b093a0e9bd763`, snapshot `provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-2000-06-21-2020-3.0.medidaprovisoria-2020-3-21-junho-2000-362713-anexo1-pe.doc.xz`)
-> - `https://www2.camara.leg.br/legin/fed/medpro/2000/medidaprovisoria-2020-3-21-junho-2000-362713-anexo2-pe.doc` (SHA-256 `8b50e0e432c81f40e0cf61767eed0dcb02e326be9daacc978666c4f4839d6174`, snapshot `provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-2000-06-21-2020-3.1.medidaprovisoria-2020-3-21-junho-2000-362713-anexo2-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/2000/medidaprovisoria-2020-3-21-junho-2000-362713-anexo1-pe.doc` (SHA-256 `aa453c919ae2943f3fd3393fbfa053111a1e376235380dce3c5b093a0e9bd763`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-2000-06-21-2020-3.0.medidaprovisoria-2020-3-21-junho-2000-362713-anexo1-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/2000/medidaprovisoria-2020-3-21-junho-2000-362713-anexo2-pe.doc` (SHA-256 `8b50e0e432c81f40e0cf61767eed0dcb02e326be9daacc978666c4f4839d6174`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-2000-06-21-2020-3.1.medidaprovisoria-2020-3-21-junho-2000-362713-anexo2-pe.doc.xz`)
 >
 > Conversão/efeitos somente com evidência documentada; filtros #70 / rastreador #83.
 

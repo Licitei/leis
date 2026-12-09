@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "a9f1bee88e6e5df16b9e6a1c1747788d7fac0e3e1da84d3b736f9f0144d44e85"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/39459611/publicacao/39459676 (capturada em 2026-11-04T20:16:33Z, SHA-256 da fonte `f9f18e9d10341a12658efc70172b42b91ba6a0fa2395f726dafa8494eabc004e`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2024-08-14-14.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/39459611. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/39459611/publicacao/39459676 (capturada em 2026-11-04T20:16:33Z, SHA-256 da fonte `f9f18e9d10341a12658efc70172b42b91ba6a0fa2395f726dafa8494eabc004e`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2024-08-14-14.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/39459611. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Institui a Frente Parlamentar Católica Apostólica Romana.
 

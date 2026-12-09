@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "5323b10e53d16cdb4cd8e647f2d97d116e2477a822b779a64eabe86c90f7db79"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/39600854/publicacao/39602000 (capturada em 2026-11-04T20:15:50Z, SHA-256 da fonte `3e9d9401a75c6d250b2a84e2b536830757869a21e5a18d427693ce58e34ce503`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2024-09-11-28.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/39600854. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/39600854/publicacao/39602000 (capturada em 2026-11-04T20:15:50Z, SHA-256 da fonte `3e9d9401a75c6d250b2a84e2b536830757869a21e5a18d427693ce58e34ce503`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2024-09-11-28.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/39600854. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Município de Uberaba (MG) a contratar operação de crédito externo com a Corporação Andina de Fomento (CAF), com garantia da República Federativa do Brasil, no valor de até US$ 72.000.000,00 (setenta e dois milhões de dólares dos Estados Unidos da América).
 

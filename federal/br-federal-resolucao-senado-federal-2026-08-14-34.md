@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "b086b1d76cac5110c18f182233d7b261a0c5b6fda85a8f865e3ae17c40ad50e4"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/43686197/publicacao/43687565 (capturada em 2026-11-04T19:53:06Z, SHA-256 da fonte `28f3892fbfdcdf7e875cb282b379470d3ae1732b7252ded992d76b22d5cf8b02`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2026-08-14-34.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43686197. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/43686197/publicacao/43687565 (capturada em 2026-11-04T19:53:06Z, SHA-256 da fonte `28f3892fbfdcdf7e875cb282b379470d3ae1732b7252ded992d76b22d5cf8b02`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2026-08-14-34.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43686197. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Estado de Mato Grosso do Sul a contratar operação de crédito externo com o Banco Interamericano de Desenvolvimento (BID), com garantia da União, no valor de US$ 80.000.000,00 (oitenta milhões de dólares dos Estados Unidos da América), de principal.
 

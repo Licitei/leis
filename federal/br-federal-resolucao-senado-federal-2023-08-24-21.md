@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "b27f745e7ff002662c981e60946923b6ce7be1fecf3c8e53479a561600c74c62"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/37526831/publicacao/37529364 (capturada em 2026-11-04T20:19:14Z, SHA-256 da fonte `196b5ae3f5c4fed58d9c491cee68719c435409f00a3c1dd1ab50b874f4ed35d2`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2023-08-24-21.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/37526831. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/37526831/publicacao/37529364 (capturada em 2026-11-04T20:19:14Z, SHA-256 da fonte `196b5ae3f5c4fed58d9c491cee68719c435409f00a3c1dd1ab50b874f4ed35d2`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2023-08-24-21.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/37526831. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Banco Nacional de Desenvolvimento Econômico e Social (BNDES) a contratar operação de crédito externo com o Fundo Internacional para o Desenvolvimento Agrícola (Fida), com garantia da União, no valor total de US$ 129.500.000,00 (cento e vinte e nove milhões e quinhentos mil dólares dos Estados Unidos da América).
 

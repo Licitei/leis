@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "94e14c89a56d65a16aaef697526376268f7c5e25ba8c831babff292e7deb2ff0"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/33207411/publicacao/33210068 (capturada em 2026-11-04T20:24:35Z, SHA-256 da fonte `a32ac64dae163678ec42b354e3d82dfa81739786f592c3936989e581c71d6f0d`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2020-12-21-25.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/33207411. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/33207411/publicacao/33210068 (capturada em 2026-11-04T20:24:35Z, SHA-256 da fonte `a32ac64dae163678ec42b354e3d82dfa81739786f592c3936989e581c71d6f0d`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2020-12-21-25.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/33207411. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Institui, no âmbito do Senado Federal, a Comenda Santa Dulce dos Pobres, destinada a homenagear pessoas fisicas ou jurídicas que tenham prestado relevantes serviços na área social da saúde.
 

@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "135dbca26172e43576ea0e93c3f5285fabc1f81f6478f551f7de5e3fc0aa3f33"
-manifesto: "provas/decretos-leis-lacunas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "decreto-lei"
 urn: "urn:lex:br:federal:decreto.lei:1942-02-26;4130"
@@ -34,7 +34,7 @@ tipo_catalogo: "DEL"
 
 <!-- nota-edicao:inicio -->
 
-> **Decreto-Lei nº 4130 de 1942-02-26 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/fbf93c61-547a-4a80-9cfe-224aa768eb2b/texto (capturada em 2026-11-04T20:46:16Z, SHA-256 `1c91a53f83d667fbc25f32658f8b5b6d9c1c111b00d632834f193c274dd05128`). Snapshot: `provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1942-02-26-4130.html.xz`. O acervo não certifica vigência.
+> **Decreto-Lei nº 4130 de 1942-02-26 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/fbf93c61-547a-4a80-9cfe-224aa768eb2b/texto (capturada em 2026-11-04T20:46:16Z, SHA-256 `1c91a53f83d667fbc25f32658f8b5b6d9c1c111b00d632834f193c274dd05128`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1942-02-26-4130.html.xz`. O acervo não certifica vigência.
 >
 > Tipo de catálogo Senado: `DEL`. Subtipo `DEL-mpv` (se aplicável) é preservado; vínculos de conversão em MPV exigem evidência própria, sem fusão de documentos.
 >

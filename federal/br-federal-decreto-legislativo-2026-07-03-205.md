@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "4661b46c994a7ff57d3eaf630741f47eb0799e8af815f063e49036e4dd450fd8"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/b53c64d6-eb17-40a2-b165-fa528249a366/texto (capturada em 2026-11-04T20:11:54Z, SHA-256 da fonte `826ac00c397d41dff1cf682d98466506424a790b2ba6ca3a77579a663dcf506d`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-03-205.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43484692. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/b53c64d6-eb17-40a2-b165-fa528249a366/texto (capturada em 2026-11-04T20:11:54Z, SHA-256 da fonte `826ac00c397d41dff1cf682d98466506424a790b2ba6ca3a77579a663dcf506d`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-03-205.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43484692. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a permissão outorgada à Rádio FM Norte do Paraná Ltda. para explorar serviço de radiodifusão sonora em frequência modulada no Município de Rolândia, Estado do Paraná.
 

@@ -25,7 +25,7 @@ tabelas: 5
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "88397347c723549b56e5de0133dae9d9375c7b211d8fb0619fdefb8487eae214"
-manifesto: "provas/mps-pos-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pos-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:2005-09-30;261"
@@ -33,15 +33,15 @@ urn: "urn:lex:br:federal:medida.provisoria:2005-09-30;261"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 261 de 2005-09-30 — publicação original (normas.leg.br/Senado)** com anexos Câmara.** Fonte corpo: https://normas.leg.br/api/public/binario/a0e34998-3bbd-41cf-be13-a67b29bbaeb9/texto (capturada em 2026-11-04T19:17:53Z, SHA-256 `9d33f61e48619a65bc102318b83736426135dd96d76eebae65c0b8fb7549ada2`). Snapshot: `provas/mps-pos-ec32/fontes/br-federal-medida-provisoria-2005-09-30-261.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 261 de 2005-09-30 — publicação original (normas.leg.br/Senado)** com anexos Câmara.** Fonte corpo: https://normas.leg.br/api/public/binario/a0e34998-3bbd-41cf-be13-a67b29bbaeb9/texto (capturada em 2026-11-04T19:17:53Z, SHA-256 `9d33f61e48619a65bc102318b83736426135dd96d76eebae65c0b8fb7549ada2`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/fontes/br-federal-medida-provisoria-2005-09-30-261.html.xz`. O acervo não certifica vigência.
 >
 > Série pós-EC 32/2001 (numeração contínua sem reedição). Não fundir com MPs/reedições anteriores a 11/09/2001 (issue #95).
 >
 > Vínculos declarados na fonte (sem inferência de vigência): Projeto de Decreto Legislativo (CD) nº 38-A/1956 > Projeto de Decreto Legislativo (SF) nº 3/1956 : Decreto Legislativo nº 29 de 16/07/1956 (https://www.congressonacional.leg.br/materias/materias-bicamerais/-/ver/pdc-38-a-1956)
 >
 > Anexos recuperados da Câmara dos Deputados (ficha LexML→norma-pe), convertidos de `.doc` via LibreOffice→HTML→Markdown, substituindo o placeholder oficial de anexo/tabela do HTML normas.leg.br:
-> - `https://www2.camara.leg.br/legin/fed/medpro/2005/medidaprovisoria-261-30-setembro-2005-538687-anexoi-pe.doc` (SHA-256 `fd1449ad715d899ae4c568fcd119ab63da3840c00064ccdcc91b8a478acb28b7`, snapshot `provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2005-09-30-261.0.medidaprovisoria-261-30-setembro-2005-538687-anexoi-pe.doc.xz`)
-> - `https://www2.camara.leg.br/legin/fed/medpro/2005/medidaprovisoria-261-30-setembro-2005-538687-anexoii-pe.doc` (SHA-256 `e4ccd509863471cdefa8b142ea3c5f32bae847bbd65312eed3e413954081a810`, snapshot `provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2005-09-30-261.1.medidaprovisoria-261-30-setembro-2005-538687-anexoii-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/2005/medidaprovisoria-261-30-setembro-2005-538687-anexoi-pe.doc` (SHA-256 `fd1449ad715d899ae4c568fcd119ab63da3840c00064ccdcc91b8a478acb28b7`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2005-09-30-261.0.medidaprovisoria-261-30-setembro-2005-538687-anexoi-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/2005/medidaprovisoria-261-30-setembro-2005-538687-anexoii-pe.doc` (SHA-256 `e4ccd509863471cdefa8b142ea3c5f32bae847bbd65312eed3e413954081a810`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2005-09-30-261.1.medidaprovisoria-261-30-setembro-2005-538687-anexoii-pe.doc.xz`)
 >
 > Situação parlamentar, conversão em lei, rejeição ou perda de eficácia exigem evidência própria; ausência de arquivo ou tipo de catálogo não as substitui.
 

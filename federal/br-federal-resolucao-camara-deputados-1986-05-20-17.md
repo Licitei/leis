@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "7f6f1b7ffb302e8eb9485044fbadfa859179b57007eaa40c26c9b049a05599a4"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559558/publicacao/15723803 (capturada em 2026-11-04T19:58:28Z, SHA-256 da fonte `92726f5a6689135d1252529b8aa6620b3a6d838301afbac2510c8700ae3c24d5`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1986-05-20-17.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559558. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559558/publicacao/15723803 (capturada em 2026-11-04T19:58:28Z, SHA-256 da fonte `92726f5a6689135d1252529b8aa6620b3a6d838301afbac2510c8700ae3c24d5`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1986-05-20-17.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559558. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: AUTORIZA O SENHOR DEPUTADO GUIDO MOESCH SIEGFRIED HEUSER A PARTICIPAR DE MISSÃO CULTURAL NO EXTERIOR.
 

@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "a2948d0ccd918b0822e60d84d1096365369c652fd7d6bed8839bef6ffb43c5a9"
-manifesto: "provas/mps-pre-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pre-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:1998-05-28;1599-45"
@@ -34,7 +34,7 @@ tipo_catalogo: "MPV-cs"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 1599, reedição 45 de 1998-05-28 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/65878cd1-317c-46f4-940c-9e9e447d89c0/texto (capturada em 2026-11-04T20:45:03Z, SHA-256 `dbb6f24fac6997032d99e7ba00a4b3e72acdecd44bc6ff7de80724633e288925`). Snapshot: `provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-05-28-1599-45.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 1599, reedição 45 de 1998-05-28 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/65878cd1-317c-46f4-940c-9e9e447d89c0/texto (capturada em 2026-11-04T20:45:03Z, SHA-256 `dbb6f24fac6997032d99e7ba00a4b3e72acdecd44bc6ff7de80724633e288925`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-05-28-1599-45.html.xz`. O acervo não certifica vigência.
 >
 > Série histórica pré-EC 32/2001 (issue #95). Tipo de catálogo: `MPV-cs`. Identidade `numero[-reedicao]` preservada; não fundir com a numeração contínua pós-11/09/2001 (#84).
 >

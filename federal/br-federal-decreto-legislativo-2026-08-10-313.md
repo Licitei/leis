@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "8a3626d9c871a8e18c0f4bfa554b55b7f8cdc17ed709cd8437477e64fce0caaf"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/951f1b45-1c3f-493b-9334-04aab663d340/texto (capturada em 2026-11-04T20:07:51Z, SHA-256 da fonte `2c756be05b00bba57e0b18a69085292cef8158ecb23d0320e16ec9f236d2ed0e`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-10-313.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43664378. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/951f1b45-1c3f-493b-9334-04aab663d340/texto (capturada em 2026-11-04T20:07:51Z, SHA-256 da fonte `2c756be05b00bba57e0b18a69085292cef8158ecb23d0320e16ec9f236d2ed0e`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-10-313.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43664378. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Comunitária de Jitaúna para executar serviço de radiodifusão comunitária no Município de Jitaúna, Estado da Bahia.
 

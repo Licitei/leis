@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 5
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "dbb9574f9dc438df214a7cc5d02dc7a4ae8b6b386eff0c2d96b71910c5582d74"
-manifesto: "provas/especies-historicas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "ato-institucional-1964-1969"
 urn: "urn:lex:br:federal:ato.institucional:1969-09-05;14"
@@ -35,7 +35,7 @@ fonte_canal: "senado-sigen"
 
 <!-- nota-edicao:inicio -->
 
-> **Ato Institucional nº 14 de 05/09/1969 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/584066/publicacao/15669433 (capturada em 2026-11-04T19:32:11Z, SHA-256 `04d34fa0e411f013ea62610e8c24c2983cdf51c930daaae145fa7f87fc94c8a0`). Snapshot: `provas/especies-historicas/fontes/br-federal-ato-institucional-1969-09-05-14.html.xz`. O acervo não certifica vigência.
+> **Ato Institucional nº 14 de 05/09/1969 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/584066/publicacao/15669433 (capturada em 2026-11-04T19:32:11Z, SHA-256 `04d34fa0e411f013ea62610e8c24c2983cdf51c930daaae145fa7f87fc94c8a0`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/fontes/br-federal-ato-institucional-1969-09-05-14.html.xz`. O acervo não certifica vigência.
 >
 > Espécie: `ato-institucional` / série `ato-institucional-1964-1969`. Não misturar com lei complementar nem com emendas à CF/1988. Denominação e texto seguem a fonte, sem normalização editorial de natureza jurídica. Canal de captura: `senado-sigen` (normas.leg.br não indexa a maioria destas espécies históricas).
 >

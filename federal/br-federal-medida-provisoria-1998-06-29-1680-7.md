@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "d7bdb583480d56228c4586e81ee586fcaca7d1c9ac354d5e598accd68a5fecf7"
-manifesto: "provas/mps-pre-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pre-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:1998-06-29;1680-7"
@@ -34,7 +34,7 @@ tipo_catalogo: "MPV-cs"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 1680, reedição 7 de 1998-06-29 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/08f31996-e75f-4e39-bfd7-d332d444c8d6/texto (capturada em 2026-11-04T20:44:14Z, SHA-256 `5904764d2ed74bc76d0e153ef38a9ca613a5d2269be30a3c938cf03fc8185aff`). Snapshot: `provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-06-29-1680-7.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 1680, reedição 7 de 1998-06-29 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/08f31996-e75f-4e39-bfd7-d332d444c8d6/texto (capturada em 2026-11-04T20:44:14Z, SHA-256 `5904764d2ed74bc76d0e153ef38a9ca613a5d2269be30a3c938cf03fc8185aff`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-06-29-1680-7.html.xz`. O acervo não certifica vigência.
 >
 > Série histórica pré-EC 32/2001 (issue #95). Tipo de catálogo: `MPV-cs`. Identidade `numero[-reedicao]` preservada; não fundir com a numeração contínua pós-11/09/2001 (#84).
 >

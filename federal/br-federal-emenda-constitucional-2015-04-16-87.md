@@ -24,7 +24,7 @@ tabelas: 0
 imagens_omitidas: 1
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "e5ace5ab4dfab2968583dc97c497a56e68f3cb3b3c537f0bef1c891e47c93892"
-manifesto: "provas/emendas-cf1988/faixa-051-100/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/emendas-cf1988/faixa-051-100/manifesto.json"
 contrato_versao: 1
 ---
 
@@ -34,7 +34,7 @@ Presidência da República Casa Civil Subchefia para Assuntos Jurídicos
 
 <!-- nota-edicao:inicio -->
 
-> **Edição Planalto — texto autônomo da Emenda Constitucional nº 87.** Fonte: https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc87.htm (capturada em 2026-11-04T12:40:24Z, SHA-256 da fonte `4ef6b98ffa5be684fb5dc637144a287a88c5f51fd00b663d1fe518aaf9fb29f8`, SHA-256 do conteúdo sem script de proteção `6cf025c3eabf929d91e2cc2bb6078581a25d4aeb3ed9fbb1dc7db754ef39dae3`). Snapshot: `provas/emendas-cf1988/faixa-051-100/fontes/planalto-emc87.htm.xz`. O acervo não certifica vigência.
+> **Edição Planalto — texto autônomo da Emenda Constitucional nº 87.** Fonte: https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc87.htm (capturada em 2026-11-04T12:40:24Z, SHA-256 da fonte `4ef6b98ffa5be684fb5dc637144a287a88c5f51fd00b663d1fe518aaf9fb29f8`, SHA-256 do conteúdo sem script de proteção `6cf025c3eabf929d91e2cc2bb6078581a25d4aeb3ed9fbb1dc7db754ef39dae3`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/emendas-cf1988/faixa-051-100/fontes/planalto-emc87.htm.xz`. O acervo não certifica vigência.
 >
 > Texto autônomo do ato modificador (regras de transição, produção de efeitos, aplicação, revogações e dispositivos próprios), conforme publicado pelo Planalto — não é apenas a redação incorporada no corpo consolidado da Constituição/ADCT.
 >
@@ -46,7 +46,7 @@ Presidência da República Casa Civil Subchefia para Assuntos Jurídicos
 >
 > Este texto não substitui o publicado no DOU de 17.4.2015
 >
-> Prova de cobertura fonte→Markdown e reconversão: `provas/emendas-cf1988/faixa-051-100/reconciliacao-br-federal-emenda-constitucional-2015-04-16-87.json`.
+> Prova de cobertura fonte→Markdown e reconversão: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/emendas-cf1988/faixa-051-100/reconciliacao-br-federal-emenda-constitucional-2015-04-16-87.json`.
 >
 > 1 imagem(ns) institucional(is) do cabeçalho da página foram omitidas do Markdown (brasão/logotipo sem texto jurídico).
 

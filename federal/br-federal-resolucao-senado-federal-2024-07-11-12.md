@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "4467369a724a998b629e71fe93ab889dcb93bec83c7586349ef7d76f619b7c7d"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/38730984/publicacao/38731912 (capturada em 2026-11-04T20:16:44Z, SHA-256 da fonte `0d8c4bd71464c615e264854b0b084eeff6cc485b22dc3100910ac9f6f2d8b9e3`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2024-07-11-12.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/38730984. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/38730984/publicacao/38731912 (capturada em 2026-11-04T20:16:44Z, SHA-256 da fonte `0d8c4bd71464c615e264854b0b084eeff6cc485b22dc3100910ac9f6f2d8b9e3`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2024-07-11-12.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/38730984. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Estado do Espírito Santo a contratar operação de crédito externo com a Corporação Andina de Fomento (CAF), com garantia da República Federativa do Brasil, no valor de até US$ 56.000.000,00 (cinquenta e seis milhões de dólares dos Estados Unidos da América).
 

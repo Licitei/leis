@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "c56555d73af9e99c1fa7ebbef3d96d142806adbcdafc82efa8a910c957a0451c"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/0d5c1d80-e5b0-45bc-b080-d2b11047ad87/texto (capturada em 2026-11-05T12:57:47Z, SHA-256 da fonte `1cb7c537118a94cb993e5702befedc960901625a5f2d9024b03e291d023a1c08`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-05-21-56.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43315248. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/0d5c1d80-e5b0-45bc-b080-d2b11047ad87/texto (capturada em 2026-11-05T12:57:47Z, SHA-256 da fonte `1cb7c537118a94cb993e5702befedc960901625a5f2d9024b03e291d023a1c08`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-05-21-56.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43315248. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a concessão outorgada à Rádio e Televisão Capital Ltda. para explorar serviço de radiodifusão de sons e imagens em tecnologia digital em Brasília, Distrito Federal.
 

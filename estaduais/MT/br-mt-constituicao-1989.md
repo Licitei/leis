@@ -1,6 +1,6 @@
 <!-- nota-edicao:inicio -->
 
-> **Constituição do Estado de Mato Grosso recuperada de fonte oficial (ALMT).** Fonte: https://storage.al.mt.gov.br/api/v1/download/default/639107. Captura em 2026-11-04T20:18:28Z. SHA-256 do conteúdo `34bbe086a660b2fc8a090020c85a72b4390a9e8faf56cf2eeced46914e1317c8`. Snapshot: `provas/constituicoes-estaduais/MT/fontes/almt-constituicao-1989.pdf.xz`.
+> **Constituição do Estado de Mato Grosso recuperada de fonte oficial (ALMT).** Fonte: https://storage.al.mt.gov.br/api/v1/download/default/639107. Captura em 2026-11-04T20:18:28Z. SHA-256 do conteúdo `34bbe086a660b2fc8a090020c85a72b4390a9e8faf56cf2eeced46914e1317c8`. Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/constituicoes-estaduais/MT/fontes/almt-constituicao-1989.pdf.xz`.
 >
 > Edição: compilada-informada-pela-fonte. Trechos riscados (`<s>`/`<strike>`) convertidos para `~~…~~` quando presentes no HTML. Não certifica vigência. Lista autônoma de emendas constitucionais estaduais aplicadas permanece pendente de inventário próprio. PDF texto compilado (atualizado até EC nº 115, D.O. 26/12/2023) via storage.al.mt.gov.br.
 

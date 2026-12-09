@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "4c290fa253bce54efcfb87aadd33567b0214c1eeadda0cf4c6326eb049454bf6"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559479/publicacao/15723320 (capturada em 2026-11-04T19:56:42Z, SHA-256 da fonte `1e3b5a462c146952009153c075a91aa2f30d55852da4539228e9644da8ef2832`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1989-09-20-13.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559479. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559479/publicacao/15723320 (capturada em 2026-11-04T19:56:42Z, SHA-256 da fonte `1e3b5a462c146952009153c075a91aa2f30d55852da4539228e9644da8ef2832`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1989-09-20-13.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559479. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: NEGA LICENÇA PARA A INSTALAÇÃO DE PROCESSO CRIMINAL CONTRA O DEPUTADO DELFIM NETTO.
 

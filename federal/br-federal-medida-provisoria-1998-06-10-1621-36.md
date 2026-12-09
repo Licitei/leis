@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "02591d88497eabb8d5f5c15d96a6dc6fc3c3ac0056cda753634baa95045a9e30"
-manifesto: "provas/mps-pre-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pre-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:1998-06-10;1621-36"
@@ -34,7 +34,7 @@ tipo_catalogo: "MPV-cs"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 1621, reedição 36 de 1998-06-10 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/742a21f1-18fa-463f-aadd-99d6e464330b/texto (capturada em 2026-11-04T20:44:55Z, SHA-256 `937137951c7575a9cc2b72cc7c5eefacaf1ad6dd0378bf4f033090bd3de37c63`). Snapshot: `provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-06-10-1621-36.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 1621, reedição 36 de 1998-06-10 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/742a21f1-18fa-463f-aadd-99d6e464330b/texto (capturada em 2026-11-04T20:44:55Z, SHA-256 `937137951c7575a9cc2b72cc7c5eefacaf1ad6dd0378bf4f033090bd3de37c63`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-06-10-1621-36.html.xz`. O acervo não certifica vigência.
 >
 > Série histórica pré-EC 32/2001 (issue #95). Tipo de catálogo: `MPV-cs`. Identidade `numero[-reedicao]` preservada; não fundir com a numeração contínua pós-11/09/2001 (#84).
 >

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "23b3e3eeec61ec03dd800e72b002058b3da8b4b1c2de6dd0dc27d7378ac2f9df"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/5be71e39-80d9-47f8-9842-d44df25bd3cd/texto (capturada em 2026-11-04T20:09:00Z, SHA-256 da fonte `4247af85e0372a1102b4305ecaaebf2e7f610d90d141e25aaffbb64fa0fe556a`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-16-275.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43564368. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/5be71e39-80d9-47f8-9842-d44df25bd3cd/texto (capturada em 2026-11-04T20:09:00Z, SHA-256 da fonte `4247af85e0372a1102b4305ecaaebf2e7f610d90d141e25aaffbb64fa0fe556a`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-16-275.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43564368. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Comunitária de Radiodifusão Alternativa de Cocal para executar serviço de radiodifusão comunitária no Município de Cocal, Estado do Piauí.
 

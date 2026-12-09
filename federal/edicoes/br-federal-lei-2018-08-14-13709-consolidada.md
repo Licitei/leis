@@ -33,7 +33,7 @@ contrato_versao: 1
 
 > **Edição consolidada — Câmara dos Deputados (norma atualizada).** Fonte: https://www2.camara.leg.br/legin/fed/lei/2018/lei-13709-14-agosto-2018-787077-normaatualizada-pl.html (capturada em 2026-11-04T12:01:14Z, SHA-256 da fonte `5ade20f12d206504f3beb13a0595d144efc891229ad0e6badcebfa97a8a83596`). O acervo não certifica vigência.
 >
-> Conferida artigo a artigo com https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm (SHA-256 `0a58f3e3cdc4452ad7234b3b551954702daceae0be2c76b4c4f99d4c7021b580`; ver `provas/lgpd/reconciliacao-br-federal-lei-2018-08-14-13709-consolidada.json`). Divergências de forma/segmentação entre Câmara e Planalto ficam explícitas na prova; não foram misturadas redações.
+> Conferida artigo a artigo com https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm (SHA-256 `0a58f3e3cdc4452ad7234b3b551954702daceae0be2c76b4c4f99d4c7021b580`; ver `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/lgpd/reconciliacao-br-federal-lei-2018-08-14-13709-consolidada.json`). Divergências de forma/segmentação entre Câmara e Planalto ficam explícitas na prova; não foram misturadas redações.
 >
 > Alterações da Medida Provisória nº 1.317/2025 convertida na Lei nº 15.352/2026 (art. 5º, VIII e XIX; títulos do Capítulo IX e da Seção I; art. 55-A; art. 55-C, V-A/V-B/VI) constam com as notas de alteração da própria fonte. A modificadora publicada no acervo é `../br-federal-lei-2026-02-25-15352.md` (anexos tabulares da Lei 15.352 estão no snapshot do Planalto em `provas/lgpd/fontes/`; o Markdown já publicado da modificadora não os reproduz — limite explícito, sem republicar a norma).
 >

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "344559cfee62cac5218bb093572d82b4b55c2bf4ce27f4bdf83cefe5a08d0ad2"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://www2.camara.leg.br/legin/fed/rescad/2019/resolucaodacamaradosdeputados-5-3-abril-2019-787911-publicacaooriginal-157683-pl.html (capturada em 2026-11-04T20:37:40Z, SHA-256 da fonte `499694ab7dccb9277087c46d23a21e898550e3c384903cb969f803a0bb5b9591`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-2019-04-03-5.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/None. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://www2.camara.leg.br/legin/fed/rescad/2019/resolucaodacamaradosdeputados-5-3-abril-2019-787911-publicacaooriginal-157683-pl.html (capturada em 2026-11-04T20:37:40Z, SHA-256 da fonte `499694ab7dccb9277087c46d23a21e898550e3c384903cb969f803a0bb5b9591`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-2019-04-03-5.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/None. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Cria a Secretaria da Transparência, altera competência da Ouvidoria Parlamentar e dá outras providências. Faço saber que a CÂMARA DOS DEPUTADOS aprovou e eu promulgo a seguinte Resolução: Art. 1º O Título II do Regimento Interno da Câmara dos D
 

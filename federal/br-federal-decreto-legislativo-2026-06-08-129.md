@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "fb483e3d69eb0959adf5f88a329f455b6091ced645fb098d1648fbb901096a6a"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/da575c37-136d-450a-bba3-24955eb504b5/texto (capturada em 2026-11-04T20:13:32Z, SHA-256 da fonte `21f42b428ed97cca88e739ea71346033bb516884e9fb92c8df20d887af0e9fbf`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-129.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43385761. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/da575c37-136d-450a-bba3-24955eb504b5/texto (capturada em 2026-11-04T20:13:32Z, SHA-256 da fonte `21f42b428ed97cca88e739ea71346033bb516884e9fb92c8df20d887af0e9fbf`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-129.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43385761. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Comunitária Vale do Uatumã para executar serviço de radiodifusão comunitária no Município de Presidente Figueiredo, Estado do Amazonas.
 

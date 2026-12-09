@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "4c744b15172bcf49570dfc7629b6d75a3f8ab1b9d28f2f4cfa3c41876e091e22"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/562416/publicacao/15639801 (capturada em 2026-11-05T11:24:07Z, SHA-256 da fonte `a76c195c198b5df7895c71f00907f0a35a6fc39aa8e7fab34e8e77c085a13628`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2016-09-14-39.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/562416. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/562416/publicacao/15639801 (capturada em 2026-11-05T11:24:07Z, SHA-256 da fonte `a76c195c198b5df7895c71f00907f0a35a6fc39aa8e7fab34e8e77c085a13628`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2016-09-14-39.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/562416. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: AUTORIZA A UNIÃO A REALIZAR OPERAÇÃO FINANCEIRA EXTERNA, MEDIANTE ACORDO DE REESTRUTURAÇÃO DE DÍVIDA A SER FIRMADO ENTRE A REPÚBLICA FEDERATIVA DO BRASIL E A REPÚBLICA DA ZÂMBIA, NO VALOR CONSOLIDADO DE US$ 113.423.004,53 (CENTO E TREZE MILHÕES, QUATROCENTOS E VINTE E TRÊS MIL E QUATRO DÓLARES DOS ESTADOS UNIDOS DA AMÉRICA E CINQUENTA E TRÊS CENTAVOS), PARA O REESCALONAMENTO DA DÍVIDA OFICIAL DA ZÂMBIA COM O BRASIL.
 

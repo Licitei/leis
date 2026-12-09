@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 5
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "fd746ad246aafe37a4f666166616ac7232e5e8a3fd7683878e19e130016e438b"
-manifesto: "provas/especies-historicas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "ato-institucional-1964-1969"
 urn: "urn:lex:br:federal:ato.institucional:1969-04-25;9"
@@ -35,7 +35,7 @@ fonte_canal: "senado-sigen"
 
 <!-- nota-edicao:inicio -->
 
-> **Ato Institucional nº 9 de 25/04/1969 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/584061/publicacao/15796567 (capturada em 2026-11-04T19:32:23Z, SHA-256 `9f2f7e35c963f960d4b84033891d88cc553c6dd951f17b08a1f28e9062e79dd4`). Snapshot: `provas/especies-historicas/fontes/br-federal-ato-institucional-1969-04-25-9.html.xz`. O acervo não certifica vigência.
+> **Ato Institucional nº 9 de 25/04/1969 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/584061/publicacao/15796567 (capturada em 2026-11-04T19:32:23Z, SHA-256 `9f2f7e35c963f960d4b84033891d88cc553c6dd951f17b08a1f28e9062e79dd4`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/fontes/br-federal-ato-institucional-1969-04-25-9.html.xz`. O acervo não certifica vigência.
 >
 > Espécie: `ato-institucional` / série `ato-institucional-1964-1969`. Não misturar com lei complementar nem com emendas à CF/1988. Denominação e texto seguem a fonte, sem normalização editorial de natureza jurídica. Canal de captura: `senado-sigen` (normas.leg.br não indexa a maioria destas espécies históricas).
 >

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "82c1f4bd51236906e450293af844242c6523d6b62562046f2f29d19127d7324e"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/39575613/publicacao/39577179 (capturada em 2026-11-04T20:16:09Z, SHA-256 da fonte `13944d77a9e48239e6a9f80dbf2d0005f4ec2c805b4989eafad4728bc6c43c1e`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2024-09-05-23.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/39575613. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/39575613/publicacao/39577179 (capturada em 2026-11-04T20:16:09Z, SHA-256 da fonte `13944d77a9e48239e6a9f80dbf2d0005f4ec2c805b4989eafad4728bc6c43c1e`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2024-09-05-23.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/39575613. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza a Companhia de Saneamento Ambiental do Distrito Federal (Caesb) a contratar operação de crédito externo com o Kreditanstalt für Wiederaufbau (KfW), com garantia da República Federativa do Brasil, no valor de até € 
  50.000.000,00 (cinquenta milhões de euros).

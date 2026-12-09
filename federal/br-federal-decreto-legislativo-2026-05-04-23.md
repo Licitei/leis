@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "b506056329207c965ebef51e7078be688b5ddf0d289127e23e556aeaa02d3285"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/ce43ed14-c811-4624-ba66-f016066d5b37/texto (capturada em 2026-11-05T12:58:52Z, SHA-256 da fonte `8a374631f3f36db225ad87ab8020c0a2156f94636ab2628c32dfe6414a81c030`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-05-04-23.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43247890. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/ce43ed14-c811-4624-ba66-f016066d5b37/texto (capturada em 2026-11-05T12:58:52Z, SHA-256 da fonte `8a374631f3f36db225ad87ab8020c0a2156f94636ab2628c32dfe6414a81c030`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-05-04-23.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43247890. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Comunitária de São Francisco de Paula - ASCOFRAN para executar serviço de radiodifusão comunitária no Município de São Francisco de Paula, Estado de Minas Gerais.
 

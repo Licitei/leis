@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "4623de62c88413509e6df24a5a70ad8626688c600ca7f7737a2261f73ef8ade1"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/fe371a4c-1c7d-42dd-8a8b-528b457107a2/texto (capturada em 2026-11-04T19:51:59Z, SHA-256 da fonte `72b50ea9d6b88f6a5ceda69c8917966b6fcdea3a01d7a1e18a7d574fc6c4949c`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-24-383.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43701052. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/fe371a4c-1c7d-42dd-8a8b-528b457107a2/texto (capturada em 2026-11-04T19:51:59Z, SHA-256 da fonte `72b50ea9d6b88f6a5ceda69c8917966b6fcdea3a01d7a1e18a7d574fc6c4949c`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-24-383.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43701052. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Cultural Comunitária de Itainópolis - ACCI para executar serviço de radiodifusão comunitária no Município de Itainópolis, Estado do Piauí.
 

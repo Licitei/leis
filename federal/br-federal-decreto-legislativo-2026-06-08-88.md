@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "fd905f9ac0e5595e0c6af54d326864d613b0cafb21a8c449fc931b920e8d24e1"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/38b87d6d-ae88-4c4b-96b5-019e26146261/texto (capturada em 2026-11-04T20:13:46Z, SHA-256 da fonte `179588382871661e6381e1c569ec3b93987811bc4e6b9a315b5df38470df261e`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-88.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43383937. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/38b87d6d-ae88-4c4b-96b5-019e26146261/texto (capturada em 2026-11-04T20:13:46Z, SHA-256 da fonte `179588382871661e6381e1c569ec3b93987811bc4e6b9a315b5df38470df261e`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-88.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43383937. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a concessão outorgada à Rádio Sociedade de Ceres Ltda. para explorar serviço de radiodifusão sonora em onda média, posteriormente adaptado para o serviço de radiodifusão sonora em frequência modulada, no Município de Ceres, Estado de Goiás.
 

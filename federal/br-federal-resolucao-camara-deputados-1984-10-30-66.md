@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "e74e8f050ff6095f4877a52f905873f9637b525998ba2ff191771ad1451ff3d8"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560238/publicacao/15729727 (capturada em 2026-11-04T20:30:13Z, SHA-256 da fonte `6e06889360bf4ad664c6a0111fb04de3f22f4663e742f5d05bb8b9fd46e78761`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-10-30-66.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560238. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560238/publicacao/15729727 (capturada em 2026-11-04T20:30:13Z, SHA-256 da fonte `6e06889360bf4ad664c6a0111fb04de3f22f4663e742f5d05bb8b9fd46e78761`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-10-30-66.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560238. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: AUTORIZA O SENHOR DEPUTADO ORLANDO BEZERRA A PARTICIPAR DE MISSÃO CULTURAL NO EXTERIOR.
 

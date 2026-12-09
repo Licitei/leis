@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "f1acda7a871d2e666b6dd418f3152cf9f392d3293f609d2bf7277ccef9768649"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/40660578/publicacao/40664951 (capturada em 2026-11-04T20:13:59Z, SHA-256 da fonte `2990ae551836e0ec86f5eeaf530c030e297b22442e6f20a2431d8bfd5de68f25`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2025-04-29-4.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/40660578. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/40660578/publicacao/40664951 (capturada em 2026-11-04T20:13:59Z, SHA-256 da fonte `2990ae551836e0ec86f5eeaf530c030e297b22442e6f20a2431d8bfd5de68f25`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2025-04-29-4.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/40660578. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Estado de Pernambuco a contratar operação de crédito externo com o Banco Internacional para Reconstrução e Desenvolvimento (Bird), com garantia da República Federativa do Brasil, no valor de US$ 90.000.000,00 (noventa milhões de dólares dos Estados Unidos da América).
 

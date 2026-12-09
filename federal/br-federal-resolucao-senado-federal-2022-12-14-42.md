@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "3534b133966a6830db053f8a48570beb0e72d328b0913dba8095ddb4855bdb24"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/36598973/publicacao/36603007 (capturada em 2026-11-04T20:20:32Z, SHA-256 da fonte `7f408e513d947f0fa32430b8ec7fe60f27edb35a685eff29a94b43ece24df905`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2022-12-14-42.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/36598973. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/36598973/publicacao/36603007 (capturada em 2026-11-04T20:20:32Z, SHA-256 da fonte `7f408e513d947f0fa32430b8ec7fe60f27edb35a685eff29a94b43ece24df905`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2022-12-14-42.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/36598973. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Banco Regional de Desenvolvimento do Extremo Sul (BRDE) a contratar operação de crédito externo com o New Development Bank (NDB), com garantia da República Federativa do Brasil, no valor de até € 134.640.000,00 (cento e trinta e quatro milhões, seiscentos e quarenta mil euros).
 

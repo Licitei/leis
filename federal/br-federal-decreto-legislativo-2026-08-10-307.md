@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "15ceb9d447a47eb58b378a6eabf7dc24e31bb29fb5a19708af5df3773f2143cf"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/69b0a4a3-04bd-4f91-8506-90c7fe025fa0/texto (capturada em 2026-11-04T20:08:02Z, SHA-256 da fonte `43f274a5ed31d296489a8e7514a99ad3c830e9662839cb747eec1103ca61a82f`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-10-307.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43664193. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/69b0a4a3-04bd-4f91-8506-90c7fe025fa0/texto (capturada em 2026-11-04T20:08:02Z, SHA-256 da fonte `43f274a5ed31d296489a8e7514a99ad3c830e9662839cb747eec1103ca61a82f`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-10-307.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43664193. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a permissão outorgada ao Sistema Lageado de Comunicação Ltda. para explorar serviço de radiodifusão sonora em frequência modulada no Município de Rurópolis, Estado do Pará.
 

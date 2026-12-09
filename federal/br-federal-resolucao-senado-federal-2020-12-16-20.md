@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "cf9f645cc55b0d84552a7e8a90aafd4083058f241e36bbfa1d202b8bd393d9de"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/32981590/publicacao/32982381 (capturada em 2026-11-04T20:24:39Z, SHA-256 da fonte `e4bf94dc0d7f2f17686bb15d6c942d862b3e7063cd04decaca04798dd47c256c`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2020-12-16-20.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/32981590. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/32981590/publicacao/32982381 (capturada em 2026-11-04T20:24:39Z, SHA-256 da fonte `e4bf94dc0d7f2f17686bb15d6c942d862b3e7063cd04decaca04798dd47c256c`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2020-12-16-20.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/32981590. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza a República Federativa do Brasil a contratar operação de crédito externo com o Banco Internacional para Reconstrução e Desenvolvimento (Bird), no valor de até US$ 38.000.000,00 (trinta e oito milhões de dólares dos Estados Unidos da América).
 

@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "e3b9d4f616ab68f9ad70dcae7b419b20d9137859269fea4ba5de4b344eb12f92"
-manifesto: "provas/mps-pre-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pre-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:1998-05-21;1586-9"
@@ -34,7 +34,7 @@ tipo_catalogo: "MPV-cs"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 1586, reedição 9 de 1998-05-21 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/1d3e6a6f-cdbd-4e23-8dc3-bdc2814d9be7/texto (capturada em 2026-11-04T20:45:17Z, SHA-256 `14cc876be3ab2cf301175f0fca507a976b33691ae01829e8450979818fa0bf90`). Snapshot: `provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-05-21-1586-9.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 1586, reedição 9 de 1998-05-21 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/1d3e6a6f-cdbd-4e23-8dc3-bdc2814d9be7/texto (capturada em 2026-11-04T20:45:17Z, SHA-256 `14cc876be3ab2cf301175f0fca507a976b33691ae01829e8450979818fa0bf90`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-05-21-1586-9.html.xz`. O acervo não certifica vigência.
 >
 > Série histórica pré-EC 32/2001 (issue #95). Tipo de catálogo: `MPV-cs`. Identidade `numero[-reedicao]` preservada; não fundir com a numeração contínua pós-11/09/2001 (#84).
 >

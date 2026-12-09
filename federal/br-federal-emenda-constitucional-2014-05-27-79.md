@@ -24,7 +24,7 @@ tabelas: 0
 imagens_omitidas: 1
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "942db8b854351acdd31e7300d79f4e4ab042a10786d2391eda095749ade8d6ab"
-manifesto: "provas/emendas-cf1988/faixa-051-100/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/emendas-cf1988/faixa-051-100/manifesto.json"
 contrato_versao: 1
 ---
 
@@ -34,7 +34,7 @@ Presidência da República Casa Civil Subchefia para Assuntos Jurídicos
 
 <!-- nota-edicao:inicio -->
 
-> **Edição Planalto — texto autônomo da Emenda Constitucional nº 79.** Fonte: https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc79.htm (capturada em 2026-11-04T12:40:24Z, SHA-256 da fonte `c7a3a0ccf8fe6e1d43b85ae15b9cddcd76b96a1cc58b83cea40ac4934d514612`, SHA-256 do conteúdo sem script de proteção `5620750c579d80f773668042eb172086e005a8d3b8ce68ddd996d4a25c26a78d`). Snapshot: `provas/emendas-cf1988/faixa-051-100/fontes/planalto-emc79.htm.xz`. O acervo não certifica vigência.
+> **Edição Planalto — texto autônomo da Emenda Constitucional nº 79.** Fonte: https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc79.htm (capturada em 2026-11-04T12:40:24Z, SHA-256 da fonte `c7a3a0ccf8fe6e1d43b85ae15b9cddcd76b96a1cc58b83cea40ac4934d514612`, SHA-256 do conteúdo sem script de proteção `5620750c579d80f773668042eb172086e005a8d3b8ce68ddd996d4a25c26a78d`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/emendas-cf1988/faixa-051-100/fontes/planalto-emc79.htm.xz`. O acervo não certifica vigência.
 >
 > Texto autônomo do ato modificador (regras de transição, produção de efeitos, aplicação, revogações e dispositivos próprios), conforme publicado pelo Planalto — não é apenas a redação incorporada no corpo consolidado da Constituição/ADCT.
 >
@@ -46,7 +46,7 @@ Presidência da República Casa Civil Subchefia para Assuntos Jurídicos
 >
 > Este texto não substitui o publicado no DOU de 28.5.2014
 >
-> Prova de cobertura fonte→Markdown e reconversão: `provas/emendas-cf1988/faixa-051-100/reconciliacao-br-federal-emenda-constitucional-2014-05-27-79.json`.
+> Prova de cobertura fonte→Markdown e reconversão: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/emendas-cf1988/faixa-051-100/reconciliacao-br-federal-emenda-constitucional-2014-05-27-79.json`.
 >
 > 1 imagem(ns) institucional(is) do cabeçalho da página foram omitidas do Markdown (brasão/logotipo sem texto jurídico).
 

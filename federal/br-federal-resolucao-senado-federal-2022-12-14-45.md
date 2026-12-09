@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "078c0a4b1ead024696d6c10b081e807ba7808f364c9b87e8887e39eb55ebec74"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/36599063/publicacao/36603036 (capturada em 2026-11-04T20:20:43Z, SHA-256 da fonte `68f2907fe62b3b2bf3170761fcd7a9af590066b712affc7a223af8ac83986425`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2022-12-14-45.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/36599063. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/36599063/publicacao/36603036 (capturada em 2026-11-04T20:20:43Z, SHA-256 da fonte `68f2907fe62b3b2bf3170761fcd7a9af590066b712affc7a223af8ac83986425`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2022-12-14-45.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/36599063. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Banco Regional de Desenvolvimento do Extremo Sul (BRDE) a contratar operação de crédito externo com o Banco Internacional para Reconstrução e Desenvolvimento (Bird), com garantia da República Federativa do Brasil, no valor de até € 44.800.000,00 (quarenta e quatro milhões e oitocentos mil euros).
 

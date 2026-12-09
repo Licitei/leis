@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "e0816ef3133192228ce4f7dc47bdf9f88eb59bc29c08619a2db09f8047af420e"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559640/publicacao/15646363 (capturada em 2026-11-04T19:56:11Z, SHA-256 da fonte `1f19289edacbcb043a85d2b93d3a0eba59c613dfe3adc3b595e052378dc1b5ab`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1989-10-04-21.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559640. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559640/publicacao/15646363 (capturada em 2026-11-04T19:56:11Z, SHA-256 da fonte `1f19289edacbcb043a85d2b93d3a0eba59c613dfe3adc3b595e052378dc1b5ab`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1989-10-04-21.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559640. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: CRIA, NO GRUPO-ATIVIDADES DE APOIO LEGISLATIVO DO QUADRO PERMANENTE DA CAMARA DOS DEPUTADOS, A CATEGORIA FUNCIONAL DE REVISOR LEGISLATIVO, E DA OUTRAS PROVIDENCIAS.
 

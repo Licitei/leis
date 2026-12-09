@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "8d76e0c76de0ed6c319fb71bd76dc349065d09c6c7f6b4a23c7d3e539c8330f1"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559992/publicacao/15723765 (capturada em 2026-11-04T19:59:17Z, SHA-256 da fonte `9fc7b841d37796646017ba0297a1cb099d710616800f98c67fc051b056c19c4d`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1985-10-01-42.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559992. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559992/publicacao/15723765 (capturada em 2026-11-04T19:59:17Z, SHA-256 da fonte `9fc7b841d37796646017ba0297a1cb099d710616800f98c67fc051b056c19c4d`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1985-10-01-42.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559992. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: AUTORIZA O SENHOR DEPUTADO OSCAR CORREA JUNIOR A PARTICIPAR DE MISSÃO CULTURAL NO EXTERIOR.
 

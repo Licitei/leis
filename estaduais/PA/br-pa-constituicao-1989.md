@@ -1,6 +1,6 @@
 <!-- nota-edicao:inicio -->
 
-> **Constituição do Estado do Pará recuperada de fonte oficial (ALEPA — Downloads oficiais).** Fonte: https://alepa.pa.gov.br/Servicos/Download?Id=33. Captura em 2026-11-04T21:24:51Z. SHA-256 do conteúdo `c21f1e8d0eadd52e64ddf8bc8bc344fa0bea17f16e2718bbb86446a6dfe80923`. Snapshot: `provas/constituicoes-estaduais/PA/fontes/alepa-constituicao-1989-simples.pdf.xz`.
+> **Constituição do Estado do Pará recuperada de fonte oficial (ALEPA — Downloads oficiais).** Fonte: https://alepa.pa.gov.br/Servicos/Download?Id=33. Captura em 2026-11-04T21:24:51Z. SHA-256 do conteúdo `c21f1e8d0eadd52e64ddf8bc8bc344fa0bea17f16e2718bbb86446a6dfe80923`. Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/constituicoes-estaduais/PA/fontes/alepa-constituicao-1989-simples.pdf.xz`.
 >
 > Edição: compilada-informada-pela-fonte. Trechos riscados (`<s>`/`<strike>`) convertidos para `~~…~~` quando presentes no HTML. Não certifica vigência. Lista autônoma de emendas constitucionais estaduais aplicadas permanece pendente de inventário próprio. PDF «Constituição do Pará - SIMPLES - Atualizada até OUTUBRO de 2026 - OFICIAL» (Download Id=33). Alternativa a bancodeleis (timeouts HTTP ≠ ausência).
 

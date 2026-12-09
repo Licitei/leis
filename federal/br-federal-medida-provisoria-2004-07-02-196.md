@@ -25,7 +25,7 @@ tabelas: 4
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "8cfa3a0a1e20e08360a3f510b101168c45dbcb27040e9b6f42794283e4c56c7f"
-manifesto: "provas/mps-pos-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pos-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:2004-07-02;196"
@@ -33,15 +33,15 @@ urn: "urn:lex:br:federal:medida.provisoria:2004-07-02;196"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 196 de 2004-07-02 — publicação original (normas.leg.br/Senado)** com anexos Câmara.** Fonte corpo: https://normas.leg.br/api/public/binario/ad15bc6f-886f-4d14-834e-81f6f679638f/texto (capturada em 2026-11-04T19:17:31Z, SHA-256 `c4e9713bd947c20e453b8b10ff2217e1e4f7ba0bb10a6f8d0a5ee40b78879bf1`). Snapshot: `provas/mps-pos-ec32/fontes/br-federal-medida-provisoria-2004-07-02-196.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 196 de 2004-07-02 — publicação original (normas.leg.br/Senado)** com anexos Câmara.** Fonte corpo: https://normas.leg.br/api/public/binario/ad15bc6f-886f-4d14-834e-81f6f679638f/texto (capturada em 2026-11-04T19:17:31Z, SHA-256 `c4e9713bd947c20e453b8b10ff2217e1e4f7ba0bb10a6f8d0a5ee40b78879bf1`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/fontes/br-federal-medida-provisoria-2004-07-02-196.html.xz`. O acervo não certifica vigência.
 >
 > Série pós-EC 32/2001 (numeração contínua sem reedição). Não fundir com MPs/reedições anteriores a 11/09/2001 (issue #95).
 >
 > Vínculos declarados na fonte (sem inferência de vigência): Medida Provisória nº 196/2004 (https://www.congressonacional.leg.br/materias/pesquisa/-/materia/68972)
 >
 > Anexos recuperados da Câmara dos Deputados (ficha LexML→norma-pe), convertidos de `.doc` via LibreOffice→HTML→Markdown, substituindo o placeholder oficial de anexo/tabela do HTML normas.leg.br:
-> - `https://www2.camara.leg.br/legin/fed/medpro/2004/medidaprovisoria-196-2-julho-2004-532858-anexoi-pe.doc` (SHA-256 `6a142180747e60a5da474722ad5389953bfb19f25a59951b09c21b676501cadf`, snapshot `provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2004-07-02-196.0.medidaprovisoria-196-2-julho-2004-532858-anexoi-pe.doc.xz`)
-> - `https://www2.camara.leg.br/legin/fed/medpro/2004/medidaprovisoria-196-2-julho-2004-532858-anexoii-pe.doc` (SHA-256 `7b48f23450102399f96e3ebb0789f67ed1cf31acaa1c4c4ada4710e849636ecf`, snapshot `provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2004-07-02-196.1.medidaprovisoria-196-2-julho-2004-532858-anexoii-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/2004/medidaprovisoria-196-2-julho-2004-532858-anexoi-pe.doc` (SHA-256 `6a142180747e60a5da474722ad5389953bfb19f25a59951b09c21b676501cadf`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2004-07-02-196.0.medidaprovisoria-196-2-julho-2004-532858-anexoi-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/2004/medidaprovisoria-196-2-julho-2004-532858-anexoii-pe.doc` (SHA-256 `7b48f23450102399f96e3ebb0789f67ed1cf31acaa1c4c4ada4710e849636ecf`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2004-07-02-196.1.medidaprovisoria-196-2-julho-2004-532858-anexoii-pe.doc.xz`)
 >
 > Situação parlamentar, conversão em lei, rejeição ou perda de eficácia exigem evidência própria; ausência de arquivo ou tipo de catálogo não as substitui.
 

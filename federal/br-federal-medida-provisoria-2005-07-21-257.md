@@ -25,7 +25,7 @@ tabelas: 4
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "4dc58f64fcef4c13443523f4df73e53b2bf012653eecc3c56586128a85eda1f5"
-manifesto: "provas/mps-pos-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pos-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:2005-07-21;257"
@@ -33,15 +33,15 @@ urn: "urn:lex:br:federal:medida.provisoria:2005-07-21;257"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 257 de 2005-07-21 — publicação original (normas.leg.br/Senado)** com anexos Câmara.** Fonte corpo: https://normas.leg.br/api/public/binario/d320e6cd-0a1f-4037-b5bf-15210768d6b9/texto (capturada em 2026-11-04T19:17:51Z, SHA-256 `5a85da1e68d4b9fe92eea9d8cc80d69f0f87ae97cac8167dab949f6dba011abb`). Snapshot: `provas/mps-pos-ec32/fontes/br-federal-medida-provisoria-2005-07-21-257.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 257 de 2005-07-21 — publicação original (normas.leg.br/Senado)** com anexos Câmara.** Fonte corpo: https://normas.leg.br/api/public/binario/d320e6cd-0a1f-4037-b5bf-15210768d6b9/texto (capturada em 2026-11-04T19:17:51Z, SHA-256 `5a85da1e68d4b9fe92eea9d8cc80d69f0f87ae97cac8167dab949f6dba011abb`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/fontes/br-federal-medida-provisoria-2005-07-21-257.html.xz`. O acervo não certifica vigência.
 >
 > Série pós-EC 32/2001 (numeração contínua sem reedição). Não fundir com MPs/reedições anteriores a 11/09/2001 (issue #95).
 >
 > Vínculos declarados na fonte (sem inferência de vigência): Medida Provisória nº 257/2005 : Lei nº 11.189 de 31/10/2005 (https://www.congressonacional.leg.br/materias/pesquisa/-/materia/74774)
 >
 > Anexos recuperados da Câmara dos Deputados (ficha LexML→norma-pe), convertidos de `.doc` via LibreOffice→HTML→Markdown, substituindo o placeholder oficial de anexo/tabela do HTML normas.leg.br:
-> - `https://www2.camara.leg.br/legin/fed/medpro/2005/medidaprovisoria-257-21-julho-2005-537883-anexoi-pe.doc` (SHA-256 `5615a6ac58aea405c61047a14233cdfd21519c1828fefe5b5a51755bb94732a5`, snapshot `provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2005-07-21-257.0.medidaprovisoria-257-21-julho-2005-537883-anexoi-pe.doc.xz`)
-> - `https://www2.camara.leg.br/legin/fed/medpro/2005/medidaprovisoria-257-21-julho-2005-537883-anexoii-pe.doc` (SHA-256 `bfbf359fa185029a035d122b9c23054f8b3c2cf346b6f72a09181e19fd2eb79e`, snapshot `provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2005-07-21-257.1.medidaprovisoria-257-21-julho-2005-537883-anexoii-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/2005/medidaprovisoria-257-21-julho-2005-537883-anexoi-pe.doc` (SHA-256 `5615a6ac58aea405c61047a14233cdfd21519c1828fefe5b5a51755bb94732a5`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2005-07-21-257.0.medidaprovisoria-257-21-julho-2005-537883-anexoi-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/2005/medidaprovisoria-257-21-julho-2005-537883-anexoii-pe.doc` (SHA-256 `bfbf359fa185029a035d122b9c23054f8b3c2cf346b6f72a09181e19fd2eb79e`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2005-07-21-257.1.medidaprovisoria-257-21-julho-2005-537883-anexoii-pe.doc.xz`)
 >
 > Situação parlamentar, conversão em lei, rejeição ou perda de eficácia exigem evidência própria; ausência de arquivo ou tipo de catálogo não as substitui.
 

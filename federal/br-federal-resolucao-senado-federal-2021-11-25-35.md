@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "d5531bd0275473bcf8012a8b1606476a3dcc83e9b8052f0851928636c501d4be"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/35198879/publicacao/35201143 (capturada em 2026-11-04T20:23:05Z, SHA-256 da fonte `383924b134da2a55ae3d67a62d8d33444ade5907828b147f0f6a08d8357f6677`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2021-11-25-35.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/35198879. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/35198879/publicacao/35201143 (capturada em 2026-11-04T20:23:05Z, SHA-256 da fonte `383924b134da2a55ae3d67a62d8d33444ade5907828b147f0f6a08d8357f6677`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2021-11-25-35.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/35198879. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Institui o Selo Zumbi dos Palmares.
 

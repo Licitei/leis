@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "6c35e023d8afe5bb2363b4eacc4e47554bb748a19c24413eb51833e800d6c692"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/d22833bc-488a-4260-9133-8a327dd2993f/texto (capturada em 2026-11-05T13:01:19Z, SHA-256 da fonte `f11dc80122b0bcea41684e63584cfb6b095477318dd6f100585fc66d475878b5`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-08-279.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41817997. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/d22833bc-488a-4260-9133-8a327dd2993f/texto (capturada em 2026-11-05T13:01:19Z, SHA-256 da fonte `f11dc80122b0bcea41684e63584cfb6b095477318dd6f100585fc66d475878b5`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-08-279.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41817997. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que outorga autorização à Associação de Comunicação Felicidade FM para executar serviço de radiodifusão comunitária no Município de Belo Horizonte, Estado de Minas Gerais.
 

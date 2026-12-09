@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "87ff08b77575a45db8007aecba5cfa8f7d7a3cb78717388a932da74e6a004f04"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/2589a80a-c945-4f5e-a3ce-d0877c1cd093/texto (capturada em 2026-11-04T20:10:11Z, SHA-256 da fonte `a7a5a9a281d80f709b4530d91ce839e546b621f419f49d8451e5da483685b78d`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-09-225.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43537856. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/2589a80a-c945-4f5e-a3ce-d0877c1cd093/texto (capturada em 2026-11-04T20:10:11Z, SHA-256 da fonte `a7a5a9a281d80f709b4530d91ce839e546b621f419f49d8451e5da483685b78d`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-09-225.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43537856. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Rádio Comunitária de Belterra para executar serviço de radiodifusão comunitária no Município de Belterra, Estado do Pará.
 

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "ccb78835267d0471bd40a22a98ee4cdc85be0bf5bd5e990891b9525ad5a32ae5"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559901/publicacao/15723757 (capturada em 2026-11-04T20:26:46Z, SHA-256 da fonte `542a446b129ab54ecfe84f422d7201b223a612145bb3eab4bc70ba45f5db67de`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1985-09-05-36.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559901. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559901/publicacao/15723757 (capturada em 2026-11-04T20:26:46Z, SHA-256 da fonte `542a446b129ab54ecfe84f422d7201b223a612145bb3eab4bc70ba45f5db67de`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1985-09-05-36.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559901. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: AUTORIZA OS SENHORES DEPUTADOS HAROLDO SANFORD E LEORNE BELEM A PARTICIPAREM DE MISSÃO CULTURAL NO EXTERIOR.
 

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "72bd5f02a3ccb722f612af4c8f264747c49e95ed8c029faeef296897c48dfc1f"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/ffb88c68-27b7-46a4-813e-f25b26d63b03/texto (capturada em 2026-11-05T12:59:37Z, SHA-256 da fonte `d1ca03edf5a937adfd305b7cc02de5cd4d3f74f22fc249c26d38fe06f182a4a3`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-02-26-7.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/42848935. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/ffb88c68-27b7-46a4-813e-f25b26d63b03/texto (capturada em 2026-11-05T12:59:37Z, SHA-256 da fonte `d1ca03edf5a937adfd305b7cc02de5cd4d3f74f22fc249c26d38fe06f182a4a3`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-02-26-7.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/42848935. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que outorga autorização à Associação de Radiodifusão Comunitária Rio Verdense para executar serviço de radiodifusão comunitária no Município de Rio Verde, Estado de Goiás.
 

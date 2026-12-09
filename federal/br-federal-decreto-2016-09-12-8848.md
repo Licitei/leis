@@ -24,7 +24,7 @@ tabelas: 5
 imagens_omitidas: 1
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "c84cf9105d1be86d07d8113f322d38489e5e129c30c0c01e6db89fbd8efd186c"
-manifesto: "provas/federal-decretos-8001-9000/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/manifesto.json"
 contrato_versao: 1
 ---
 
@@ -34,7 +34,7 @@ Presidência da República Secretaria-Geral Subchefia para Assuntos Jurídicos
 
 <!-- nota-edicao:inicio -->
 
-> **Edição histórica — Presidência da República — Planalto.** Fonte: https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/decreto/D8848.htm (capturada em 2026-11-04T20:44:10Z, SHA-256 da fonte `2b4de0300ae1f11ac977fbf39715a2520981727d9d2331282946c70e1a1c04be`, SHA-256 do conteúdo sem script de proteção `4980f17edc57362aa7d8e861f0ab0a79ef6c21db2260091e88754739ffca453e`). Snapshot: `provas/federal-decretos-8001-9000/fontes/planalto-D8848.htm.xz`. O acervo não certifica vigência.
+> **Edição histórica — Presidência da República — Planalto.** Fonte: https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/decreto/D8848.htm (capturada em 2026-11-04T20:44:10Z, SHA-256 da fonte `2b4de0300ae1f11ac977fbf39715a2520981727d9d2331282946c70e1a1c04be`, SHA-256 do conteúdo sem script de proteção `4980f17edc57362aa7d8e861f0ab0a79ef6c21db2260091e88754739ffca453e`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/fontes/planalto-D8848.htm.xz`. O acervo não certifica vigência.
 >
 > Página oficial do Planalto. Notas, remissões, tabelas e trechos riscados da página foram preservados literalmente. Não é republicação isolada do DOU.
 >
@@ -42,7 +42,7 @@ Presidência da República Secretaria-Geral Subchefia para Assuntos Jurídicos
 >
 > Este texto não substitui o publicado no DOU de 13.9.2016
 >
-> Prova de cobertura fonte→Markdown e reconversão: `provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2016-09-12-8848.json`.
+> Prova de cobertura fonte→Markdown e reconversão: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2016-09-12-8848.json`.
 >
 > 1 imagem(ns) institucional(is) do cabeçalho da página foram omitidas do Markdown (brasão/logotipo sem texto jurídico).
 >

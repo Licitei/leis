@@ -24,7 +24,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "6cc43e4fce4378a8f9150c5235fdf2aaa481fe35e2f7abc8f0a9cb4ead6810c1"
-manifesto: "provas/federal-decretos-8001-9000/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/manifesto.json"
 contrato_versao: 1
 ---
 
@@ -32,13 +32,13 @@ contrato_versao: 1
 
 <!-- nota-edicao:inicio -->
 
-> **Edição histórica — Câmara dos Deputados — LegIn.** Fonte: https://www2.camara.gov.br/legin/fed/decret/2015/decreto-8396-30-janeiro-2015-780097-publicacaooriginal-146019-pe.html (capturada em 2026-11-04T20:21:09Z, SHA-256 da fonte `7ec9425abd67bef76ad7d683f745344c0013f96d3934033b590aba47407497f9`, SHA-256 do conteúdo sem script de proteção `7ec9425abd67bef76ad7d683f745344c0013f96d3934033b590aba47407497f9`). Snapshot: `provas/federal-decretos-8001-9000/fontes/camara-D8396.htm.xz`. O acervo não certifica vigência.
+> **Edição histórica — Câmara dos Deputados — LegIn.** Fonte: https://www2.camara.gov.br/legin/fed/decret/2015/decreto-8396-30-janeiro-2015-780097-publicacaooriginal-146019-pe.html (capturada em 2026-11-04T20:21:09Z, SHA-256 da fonte `7ec9425abd67bef76ad7d683f745344c0013f96d3934033b590aba47407497f9`, SHA-256 do conteúdo sem script de proteção `7ec9425abd67bef76ad7d683f745344c0013f96d3934033b590aba47407497f9`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/fontes/camara-D8396.htm.xz`. O acervo não certifica vigência.
 >
 > Página oficial da Câmara (publicação original). Notas, remissões, tabelas e trechos riscados da região normativa foram preservados literalmente.
 >
 > Texto entre `~~` é redação superada, vetada ou revogada que a fonte oficial mantém riscada; não é dispositivo em vigor. A presença deste arquivo no acervo não indica vigência.
 >
-> Prova de cobertura fonte→Markdown e reconversão: `provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2015-01-30-8396.json`.
+> Prova de cobertura fonte→Markdown e reconversão: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2015-01-30-8396.json`.
 
 <!-- nota-edicao:fim -->
 

@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "5ac6d339cd93713567d7db793c01bc90c62061ebd2d089227415411e185714af"
-manifesto: "provas/decretos-leis-lacunas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "decreto-lei"
 urn: "urn:lex:br:federal:decreto.lei:1941-01-24;2981"
@@ -34,7 +34,7 @@ tipo_catalogo: "DEL"
 
 <!-- nota-edicao:inicio -->
 
-> **Decreto-Lei nº 2981 de 1941-01-24 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/f2349f5a-b5ea-4903-b360-c6e9135906ab/texto (capturada em 2026-11-04T20:46:32Z, SHA-256 `3a1f41df67c1f3520fc5e5c4e421628d6575d96c641a270be28d3bb352b94dbd`). Snapshot: `provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1941-01-24-2981.html.xz`. O acervo não certifica vigência.
+> **Decreto-Lei nº 2981 de 1941-01-24 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/f2349f5a-b5ea-4903-b360-c6e9135906ab/texto (capturada em 2026-11-04T20:46:32Z, SHA-256 `3a1f41df67c1f3520fc5e5c4e421628d6575d96c641a270be28d3bb352b94dbd`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1941-01-24-2981.html.xz`. O acervo não certifica vigência.
 >
 > Tipo de catálogo Senado: `DEL`. Subtipo `DEL-mpv` (se aplicável) é preservado; vínculos de conversão em MPV exigem evidência própria, sem fusão de documentos.
 >

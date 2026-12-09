@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "8968ba45e2205ba17f82e4dab848378b188dc764e3a025588211edaf96dc8f88"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/43755400/publicacao/43771242 (capturada em 2026-11-04T19:18:25Z, SHA-256 da fonte `f1bf5ee787bb60510f92f56bf52c0c81ca406197f5d6b726dd9f3ff0657dab2b`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2026-09-04-44.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43755400. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/43755400/publicacao/43771242 (capturada em 2026-11-04T19:18:25Z, SHA-256 da fonte `f1bf5ee787bb60510f92f56bf52c0c81ca406197f5d6b726dd9f3ff0657dab2b`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2026-09-04-44.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43755400. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza a República Federativa do Brasil a celebrar acordo sobre a Iniciativa de Suspensão do Serviço da Dívida com a República do Senegal, contrato de reestruturação de seus créditos com a República do Senegal, relativos ao serviço da dívida no valor equivalente a US$ 4.888.782,59 (quatro milhões, oitocentos e oitenta e oito mil, setecentos e oitenta e dois dólares dos Estados Unidos da América e cinquenta e nove centavos).
 

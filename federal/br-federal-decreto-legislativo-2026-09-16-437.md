@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "bb708c291bd67bcaf55741ba73a83fb44a8ad887c5ec59a782253d8b135b27b6"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/586e0ad4-5c2a-4d44-8536-5c93d86ba25c/texto (capturada em 2026-11-04T19:49:39Z, SHA-256 da fonte `619b2f3ac9d84eb0dafdff05fdad3daeabde6a3e5b8775ae32c858b8e9be667e`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-09-16-437.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43924274. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/586e0ad4-5c2a-4d44-8536-5c93d86ba25c/texto (capturada em 2026-11-04T19:49:39Z, SHA-256 da fonte `619b2f3ac9d84eb0dafdff05fdad3daeabde6a3e5b8775ae32c858b8e9be667e`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-09-16-437.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43924274. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a permissão outorgada à Rádio FM Nevasca Ltda. para explorar serviço de radiodifusão sonora em frequência modulada no Município de São Joaquim, Estado de Santa Catarina.
 

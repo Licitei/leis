@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "70718698989d5d5ae83f542c8fc1ce2fad0fe87d6fb17b06bcd49c4d81ac7411"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559898/publicacao/15726834 (capturada em 2026-11-04T20:37:29Z, SHA-256 da fonte `e9c4ae27b32fb092f488ab8070fb38b889522ef67f082ba29ac58877c0d58e89`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1981-11-04-36.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559898. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559898/publicacao/15726834 (capturada em 2026-11-04T20:37:29Z, SHA-256 da fonte `e9c4ae27b32fb092f488ab8070fb38b889522ef67f082ba29ac58877c0d58e89`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1981-11-04-36.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559898. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: AUTORIZA O SENHOR DEPUTADO HERBERT LEVY A PARTICIPAR DE MISSÃO CULTURAL NO EXTERIOR.
 

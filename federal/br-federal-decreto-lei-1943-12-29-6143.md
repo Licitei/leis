@@ -25,7 +25,7 @@ tabelas: 2
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "411d5de120129f73d925bc5ed258c2bdbe60348bba9b81fc1f5e57be6770f4ca"
-manifesto: "provas/decretos-leis-lacunas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "decreto-lei"
 urn: "urn:lex:br:federal:decreto.lei:1943-12-29;6143"
@@ -34,7 +34,7 @@ tipo_catalogo: "DEL"
 
 <!-- nota-edicao:inicio -->
 
-> **Decreto-Lei nº 6143 de 1943-12-29 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/f3802de5-377a-45c2-819e-803ad6b3f47b/texto (capturada em 2026-11-04T19:33:03Z, SHA-256 `b22cff0c0ff88353e43bf99db6a7c4d59f1724e77c5fbc5657a72141a98f3c19`). Snapshot: `provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1943-12-29-6143.html.xz`. O acervo não certifica vigência.
+> **Decreto-Lei nº 6143 de 1943-12-29 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/f3802de5-377a-45c2-819e-803ad6b3f47b/texto (capturada em 2026-11-04T19:33:03Z, SHA-256 `b22cff0c0ff88353e43bf99db6a7c4d59f1724e77c5fbc5657a72141a98f3c19`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1943-12-29-6143.html.xz`. O acervo não certifica vigência.
 >
 > Tipo de catálogo Senado: `DEL`. Subtipo `DEL-mpv` (se aplicável) é preservado; vínculos de conversão em MPV exigem evidência própria, sem fusão de documentos.
 >

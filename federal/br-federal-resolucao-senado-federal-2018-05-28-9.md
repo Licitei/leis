@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "0746a5a75b29b0451d67339cf8a0125abb538b4ec5b86c750c27e771d5e6fddb"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/26914851/publicacao/26914919 (capturada em 2026-11-05T11:22:22Z, SHA-256 da fonte `6fc9f7e2102b233ee481f7e918e3c15068b6eb1dd30be3edb74301cb59ab964f`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2018-05-28-9.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/26914851. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/26914851/publicacao/26914919 (capturada em 2026-11-05T11:22:22Z, SHA-256 da fonte `6fc9f7e2102b233ee481f7e918e3c15068b6eb1dd30be3edb74301cb59ab964f`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2018-05-28-9.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/26914851. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Município de Salvador (BA) a contratar operação de crédito externo, com garantia da República Federativa do Brasil, com o Banco Interamericano de Desenvolvimento (BID), no valor de até US$ 67.500.000,00 (sessenta e sete milhões e quinhentos mil dólares dos Estados Unidos da América), de principal.
 

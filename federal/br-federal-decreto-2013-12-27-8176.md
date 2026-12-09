@@ -24,7 +24,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "011f156c383d6f925d1b1df175367c9dda7a356e55acf9b5020961105da4e1ee"
-manifesto: "provas/federal-decretos-8001-9000/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/manifesto.json"
 contrato_versao: 1
 ---
 
@@ -32,13 +32,13 @@ contrato_versao: 1
 
 <!-- nota-edicao:inicio -->
 
-> **Edição histórica — Câmara dos Deputados — LegIn.** Fonte: https://www2.camara.gov.br/legin/fed/decret/2013/decreto-8176-27-dezembro-2013-777990-publicacaooriginal-142679-pe.html (capturada em 2026-11-04T20:14:49Z, SHA-256 da fonte `3fc176a8ebb4d14f1ca6b873e16ba1459c4a90d2229fc39e19c7f8a409c2f91a`, SHA-256 do conteúdo sem script de proteção `3fc176a8ebb4d14f1ca6b873e16ba1459c4a90d2229fc39e19c7f8a409c2f91a`). Snapshot: `provas/federal-decretos-8001-9000/fontes/camara-D8176.htm.xz`. O acervo não certifica vigência.
+> **Edição histórica — Câmara dos Deputados — LegIn.** Fonte: https://www2.camara.gov.br/legin/fed/decret/2013/decreto-8176-27-dezembro-2013-777990-publicacaooriginal-142679-pe.html (capturada em 2026-11-04T20:14:49Z, SHA-256 da fonte `3fc176a8ebb4d14f1ca6b873e16ba1459c4a90d2229fc39e19c7f8a409c2f91a`, SHA-256 do conteúdo sem script de proteção `3fc176a8ebb4d14f1ca6b873e16ba1459c4a90d2229fc39e19c7f8a409c2f91a`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/fontes/camara-D8176.htm.xz`. O acervo não certifica vigência.
 >
 > Página oficial da Câmara (publicação original). Notas, remissões, tabelas e trechos riscados da região normativa foram preservados literalmente.
 >
 > Texto entre `~~` é redação superada, vetada ou revogada que a fonte oficial mantém riscada; não é dispositivo em vigor. A presença deste arquivo no acervo não indica vigência.
 >
-> Prova de cobertura fonte→Markdown e reconversão: `provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2013-12-27-8176.json`.
+> Prova de cobertura fonte→Markdown e reconversão: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2013-12-27-8176.json`.
 
 <!-- nota-edicao:fim -->
 

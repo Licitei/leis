@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "c20d8298ad48fc6cfbb6037d78fa98e6130cf300b9ba60328ad9fffeed737e02"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559614/publicacao/15822064 (capturada em 2026-11-04T20:36:03Z, SHA-256 da fonte `96967a88f17b97ec0c564ebb3aab71d2fc8e3d2adec0f73a584de32ef3547f00`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1982-04-26-20.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559614. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559614/publicacao/15822064 (capturada em 2026-11-04T20:36:03Z, SHA-256 da fonte `96967a88f17b97ec0c564ebb3aab71d2fc8e3d2adec0f73a584de32ef3547f00`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1982-04-26-20.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559614. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: AUTORIZA O SENHOR DEPUTADO RAUL BERNARDO A PARTICIPAR DE MISSÃO CULTURAL NO EXTERIOR.
 

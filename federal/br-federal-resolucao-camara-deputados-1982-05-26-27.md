@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "0728d865d1afc6a2eaecbb699d0621f0002231ab331156e3406579ca55d13bfe"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559751/publicacao/15822198 (capturada em 2026-11-04T20:35:38Z, SHA-256 da fonte `64e6e257b4cd53f43d4774a978302fb847eb991ffb8c70f55eb51f06f453cc22`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1982-05-26-27.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559751. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559751/publicacao/15822198 (capturada em 2026-11-04T20:35:38Z, SHA-256 da fonte `64e6e257b4cd53f43d4774a978302fb847eb991ffb8c70f55eb51f06f453cc22`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1982-05-26-27.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559751. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: APROVA O RELATORIO E AS CONCLUSÕES DA COMISSÃO PARLAMENTAR DE INQUERITO DESTINADA A INVESTIGAR AS CAUSAS DAS ELEVADAS TAXAS DE JUROS NOS DIVERSOS SETORES DO SISTEMA FINANCEIRO NACIONAL.
 

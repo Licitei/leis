@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "701b20df670b23f84b3c6abcf992de779b5375100b44ab8817f0ef4a86b04a34"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/fa8fcd39-1965-4a64-adf8-a0c95ccdcad0/texto (capturada em 2026-11-04T20:11:02Z, SHA-256 da fonte `73a2fcbdf08feae12e2cba3f8ec72c4b33160e2db98cd2ac945c1298c59bcbc6`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-03-194.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43486450. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/fa8fcd39-1965-4a64-adf8-a0c95ccdcad0/texto (capturada em 2026-11-04T20:11:02Z, SHA-256 da fonte `73a2fcbdf08feae12e2cba3f8ec72c4b33160e2db98cd2ac945c1298c59bcbc6`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-03-194.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43486450. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que outorga autorização à Associação Tapurahense de Radiodifusão Comunitária para executar serviço de radiodifusão comunitária no Município de Tapurah, Estado de Mato Grosso.
 

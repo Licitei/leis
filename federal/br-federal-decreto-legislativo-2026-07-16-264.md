@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "47a9f8691a23a6cb93ec8bca8e396309ee64798db7e4bcce2cf38ec1f4d15ae8"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/d0f71df9-20fc-4706-b4e4-a4bf83d6c43e/texto (capturada em 2026-11-04T20:09:33Z, SHA-256 da fonte `b9ab70b1faf2b4f4457967ca2c3bc7bda3abeaca4212d19f4ab9d08202b1c888`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-16-264.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43563463. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/d0f71df9-20fc-4706-b4e4-a4bf83d6c43e/texto (capturada em 2026-11-04T20:09:33Z, SHA-256 da fonte `b9ab70b1faf2b4f4457967ca2c3bc7bda3abeaca4212d19f4ab9d08202b1c888`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-16-264.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43563463. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Sociedade dos Ecologistas de Tambaú para executar serviço de radiodifusão comunitária no Município de Tambaú, Estado de São Paulo.
 

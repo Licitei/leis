@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 5
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "2c5ddd85e329bd8123fe64c5984991459f87153040ac7452bcac16ff1b49fd5a"
-manifesto: "provas/especies-historicas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "ato-institucional-1964-1969"
 urn: "urn:lex:br:federal:ato.institucional:1969-02-26;7"
@@ -35,7 +35,7 @@ fonte_canal: "senado-sigen"
 
 <!-- nota-edicao:inicio -->
 
-> **Ato Institucional nº 7 de 26/02/1969 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/584059/publicacao/15668850 (capturada em 2026-11-04T19:32:31Z, SHA-256 `0c48eb23360ccc5ef65aefb5ad769e954c8ef704dcb853412a60d50941b3dcf8`). Snapshot: `provas/especies-historicas/fontes/br-federal-ato-institucional-1969-02-26-7.html.xz`. O acervo não certifica vigência.
+> **Ato Institucional nº 7 de 26/02/1969 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/584059/publicacao/15668850 (capturada em 2026-11-04T19:32:31Z, SHA-256 `0c48eb23360ccc5ef65aefb5ad769e954c8ef704dcb853412a60d50941b3dcf8`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/fontes/br-federal-ato-institucional-1969-02-26-7.html.xz`. O acervo não certifica vigência.
 >
 > Espécie: `ato-institucional` / série `ato-institucional-1964-1969`. Não misturar com lei complementar nem com emendas à CF/1988. Denominação e texto seguem a fonte, sem normalização editorial de natureza jurídica. Canal de captura: `senado-sigen` (normas.leg.br não indexa a maioria destas espécies históricas).
 >

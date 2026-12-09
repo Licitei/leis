@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "8f21409d758393953baaf4e2d75d64e446b348e9479c54525d6b6a70585fcce0"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://normas.leg.br/api/public/binario/8fa33ff3-c098-421b-b218-5641ca7b2380/texto (capturada em 2026-11-04T20:24:30Z, SHA-256 da fonte `c39270cba292dd9b4c6f75e9df509b55fd64d485ba55c8938c707eb03b420330`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2021-02-11-3.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/33300957. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://normas.leg.br/api/public/binario/8fa33ff3-c098-421b-b218-5641ca7b2380/texto (capturada em 2026-11-04T20:24:30Z, SHA-256 da fonte `c39270cba292dd9b4c6f75e9df509b55fd64d485ba55c8938c707eb03b420330`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2021-02-11-3.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/33300957. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Altera o Regimento Interno do Senado Federal, para criar a Liderança da Oposição.
 

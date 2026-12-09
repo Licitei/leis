@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "b5b197af7dcb3142a4a54868c68e9ee1d689592e0f8dff089f325e785baf5aeb"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560137/publicacao/15742031 (capturada em 2026-11-04T19:58:45Z, SHA-256 da fonte `04df80cfe7313a403be0930c8e9e40831d7ec49a95afd1a867a93a725e3df212`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1985-11-06-53.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560137. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560137/publicacao/15742031 (capturada em 2026-11-04T19:58:45Z, SHA-256 da fonte `04df80cfe7313a403be0930c8e9e40831d7ec49a95afd1a867a93a725e3df212`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1985-11-06-53.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560137. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: AUTORIZA O SENHOR DEPUTADO FELIPE CHEIDDE A PARTICIPAR DE MISSÃO CULTURAL NO EXTERIOR.
 

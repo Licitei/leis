@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "350eb548f412118b503d92f3f75912c8de801e525779d1391d8d930822109e39"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/c51af53a-19bd-458f-ab6b-c86943ad75c1/texto (capturada em 2026-11-04T20:13:12Z, SHA-256 da fonte `13ea126a06560c8b0f445970e49a0c824e70f091c1e7f8d47167db5d54099e19`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-75.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43382895. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/c51af53a-19bd-458f-ab6b-c86943ad75c1/texto (capturada em 2026-11-04T20:13:12Z, SHA-256 da fonte `13ea126a06560c8b0f445970e49a0c824e70f091c1e7f8d47167db5d54099e19`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-75.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43382895. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que outorga permissão à Faculdade de Ciências Contábeis e de Administração do Vale do Juruena, mantida pela Associação Juinense de Ensino Superior do Vale do Juruena - AJES, para explorar serviço de radiodifusão sonora em frequência modulada no Município de Barra do Bugres, Estado de Mato Grosso.
 

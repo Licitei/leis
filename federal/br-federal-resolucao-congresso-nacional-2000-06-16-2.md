@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "cc245e10eba747e0f2d853cc34a86ba8b7ee693c6de1fe9479215301bca69773"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/561145/publicacao/15796897 (capturada em 2026-11-04T19:46:57Z, SHA-256 da fonte `a2adc10315a34318071d6d1ccb17faa76081afd3208e3483f01a2fa908d9d58f`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-2000-06-16-2.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561145. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/561145/publicacao/15796897 (capturada em 2026-11-04T19:46:57Z, SHA-256 da fonte `a2adc10315a34318071d6d1ccb17faa76081afd3208e3483f01a2fa908d9d58f`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-2000-06-16-2.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561145. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: DISPÕE SOBRE A PARTICIPAÇÃO DAS BANCADAS MINORITARIAS NA COMPOSIÇÃO DAS COMISSÕES MISTAS.
 

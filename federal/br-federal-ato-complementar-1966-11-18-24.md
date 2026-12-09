@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 5
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "01b2fb77ada15ff06f97ba54fe39e1195bf66c82576d2c428a246f14209a101a"
-manifesto: "provas/especies-historicas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "ato-complementar-1965-1978"
 urn: "urn:lex:br:federal:ato.complementar:1966-11-18;24"
@@ -35,7 +35,7 @@ fonte_canal: "senado-sigen"
 
 <!-- nota-edicao:inicio -->
 
-> **Ato Complementar nº 24 de 18/11/1966 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/372494/publicacao/15641522 (capturada em 2026-11-04T19:36:39Z, SHA-256 `fd3bc0d0cef42ec02de89e4d98cf7c39be5f55458b66a697cdbcf826a79a7b00`). Snapshot: `provas/especies-historicas/fontes/br-federal-ato-complementar-1966-11-18-24.html.xz`. O acervo não certifica vigência.
+> **Ato Complementar nº 24 de 18/11/1966 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/372494/publicacao/15641522 (capturada em 2026-11-04T19:36:39Z, SHA-256 `fd3bc0d0cef42ec02de89e4d98cf7c39be5f55458b66a697cdbcf826a79a7b00`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/fontes/br-federal-ato-complementar-1966-11-18-24.html.xz`. O acervo não certifica vigência.
 >
 > Espécie: `ato-complementar` / série `ato-complementar-1965-1978`. Não misturar com lei complementar nem com emendas à CF/1988. Denominação e texto seguem a fonte, sem normalização editorial de natureza jurídica. Canal de captura: `senado-sigen` (normas.leg.br não indexa a maioria destas espécies históricas).
 >

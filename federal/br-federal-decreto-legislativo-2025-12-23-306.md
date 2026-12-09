@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "0a70b69618273de1c5b8fdfddb8793e285bfcbfde356d52bc7992628e34326ae"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/d32f1c00-ce5c-4e4a-9fd5-f2d7ca996906/texto (capturada em 2026-11-05T13:00:23Z, SHA-256 da fonte `0c04f78c23c474b4b5cdaf10cd307ee2ffca3766ae007ee5901acf4bec0f3fdd`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-23-306.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41882784. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/d32f1c00-ce5c-4e4a-9fd5-f2d7ca996906/texto (capturada em 2026-11-05T13:00:23Z, SHA-256 da fonte `0c04f78c23c474b4b5cdaf10cd307ee2ffca3766ae007ee5901acf4bec0f3fdd`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-23-306.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41882784. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que outorga permissão a Márcio Freitas Áudio e Vídeo Ltda. para explorar serviço de radiodifusão sonora em frequência modulada no Município de Bandeira do Sul, Estado de Minas Gerais.
 

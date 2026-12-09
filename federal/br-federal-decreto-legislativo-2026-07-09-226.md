@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "7317ce87b3c8fb7b110237c5c99e21e440e472fddacc1ad0a974e8d1adf41b3d"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/8515b046-85b5-4d82-9cbf-c82162686e2f/texto (capturada em 2026-11-04T20:10:41Z, SHA-256 da fonte `ed73272b43f5d721a4ccd1e8934be9fb03b03eb29daa25b19242aa6a0b5e6167`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-09-226.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43537888. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/8515b046-85b5-4d82-9cbf-c82162686e2f/texto (capturada em 2026-11-04T20:10:41Z, SHA-256 da fonte `ed73272b43f5d721a4ccd1e8934be9fb03b03eb29daa25b19242aa6a0b5e6167`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-09-226.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43537888. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que outorga permissão ao Instituto de Radiodifusão Educativa da Bahia (IRDEB) para explorar serviço de radiodifusão sonora em frequência modulada no Município de Paulo Afonso, Estado da Bahia.
 

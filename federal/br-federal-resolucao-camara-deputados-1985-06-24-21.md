@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "55f92777eda05a7cc66457fd5ed3fc7352cb0701109d4dd4f99cb6ff37ed07e9"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559638/publicacao/15728323 (capturada em 2026-11-04T20:27:31Z, SHA-256 da fonte `726afb78185b11146788f32124c95ea8f87c63f4d807a964142857f7ad2a76cd`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1985-06-24-21.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559638. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559638/publicacao/15728323 (capturada em 2026-11-04T20:27:31Z, SHA-256 da fonte `726afb78185b11146788f32124c95ea8f87c63f4d807a964142857f7ad2a76cd`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1985-06-24-21.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559638. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: AUTORIZA O SENHOR DEPUTADO DARCY POZZA A PARTICIPAR DE MISSÃO CULTURAL NO EXTERIOR.
 

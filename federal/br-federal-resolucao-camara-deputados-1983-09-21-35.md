@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "71d0d35bb8cbb31c80934d12ad2bccadd9be9efbbfee0236ca59e43d3a8ea15b"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559884/publicacao/15729107 (capturada em 2026-11-04T20:33:42Z, SHA-256 da fonte `0c51008644495c6e28a32c1b39e203387e42aa779a51fb84f8b66a7585d672cf`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1983-09-21-35.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559884. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559884/publicacao/15729107 (capturada em 2026-11-04T20:33:42Z, SHA-256 da fonte `0c51008644495c6e28a32c1b39e203387e42aa779a51fb84f8b66a7585d672cf`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1983-09-21-35.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559884. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: SUSTA O INQUERITO 146-5, EM CURSO NO SUPREMO TRIBUNAL FEDERAL, CONTRA O DEPUTADO BRASILIA CAIADO.
 

@@ -24,7 +24,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "96cdb417a71097f925a9cc4d480e30be5217028dd42113bc226ff41ef32a395e"
-manifesto: "provas/federal-decretos-8001-9000/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/manifesto.json"
 contrato_versao: 1
 ---
 
@@ -32,13 +32,13 @@ contrato_versao: 1
 
 <!-- nota-edicao:inicio -->
 
-> **Edição histórica — Câmara dos Deputados — LegIn.** Fonte: https://www2.camara.gov.br/legin/fed/decret/2017/decreto-8968-23-janeiro-2017-784197-publicacaooriginal-151849-pe.html (capturada em 2026-11-04T20:36:33Z, SHA-256 da fonte `eea46389e0d42db53589a8f87f154760b1e5632f1ad2fc0c08da3d6169b8b9e6`, SHA-256 do conteúdo sem script de proteção `eea46389e0d42db53589a8f87f154760b1e5632f1ad2fc0c08da3d6169b8b9e6`). Snapshot: `provas/federal-decretos-8001-9000/fontes/camara-D8968.htm.xz`. O acervo não certifica vigência.
+> **Edição histórica — Câmara dos Deputados — LegIn.** Fonte: https://www2.camara.gov.br/legin/fed/decret/2017/decreto-8968-23-janeiro-2017-784197-publicacaooriginal-151849-pe.html (capturada em 2026-11-04T20:36:33Z, SHA-256 da fonte `eea46389e0d42db53589a8f87f154760b1e5632f1ad2fc0c08da3d6169b8b9e6`, SHA-256 do conteúdo sem script de proteção `eea46389e0d42db53589a8f87f154760b1e5632f1ad2fc0c08da3d6169b8b9e6`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/fontes/camara-D8968.htm.xz`. O acervo não certifica vigência.
 >
 > Página oficial da Câmara (publicação original). Notas, remissões, tabelas e trechos riscados da região normativa foram preservados literalmente.
 >
 > Texto entre `~~` é redação superada, vetada ou revogada que a fonte oficial mantém riscada; não é dispositivo em vigor. A presença deste arquivo no acervo não indica vigência.
 >
-> Prova de cobertura fonte→Markdown e reconversão: `provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2017-01-23-8968.json`.
+> Prova de cobertura fonte→Markdown e reconversão: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2017-01-23-8968.json`.
 
 <!-- nota-edicao:fim -->
 

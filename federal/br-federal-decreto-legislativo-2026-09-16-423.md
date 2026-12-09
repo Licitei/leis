@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "f65cf344ad024f30b56270a6295c57a76f75e68fc51d195d5a3a0e2c92a0ddd0"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/2dd0de94-c55a-45e1-ac11-d06743d652a5/texto (capturada em 2026-11-04T19:50:38Z, SHA-256 da fonte `a9e976b2998d1b2efc66da6002e22beb256bb0046c936c7f45f17e927e8e97c4`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-09-16-423.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43924777. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/2dd0de94-c55a-45e1-ac11-d06743d652a5/texto (capturada em 2026-11-04T19:50:38Z, SHA-256 da fonte `a9e976b2998d1b2efc66da6002e22beb256bb0046c936c7f45f17e927e8e97c4`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-09-16-423.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43924777. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a permissão outorgada à Rádio 102 de Pinhalzinho Ltda. para explorar serviço de radiodifusão sonora em frequência modulada no Município de Pinhalzinho, Estado de Santa Catarina.
 

@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "5844ece07cf0ffe2bab58d83699a60a73ef9d211ade18ae495c81366d633dc40"
-manifesto: "provas/mps-pre-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pre-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:1999-07-29;1912-6"
@@ -34,12 +34,12 @@ tipo_catalogo: "MPV-cs"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 1912, reedição 6 de 1999-07-29 — publicação original com anexos Câmara.** Fonte: https://normas.leg.br/api/public/binario/bd98fd35-3d8a-4af2-aa8f-476611a360b3/texto (capturada em 2026-11-04T19:31:33Z, SHA-256 `ace5dcb297997fa663b6dbafba24edcea4c642bbd9dfb58a7fae6decb841c391`). Snapshot: `provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1999-07-29-1912-6.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 1912, reedição 6 de 1999-07-29 — publicação original com anexos Câmara.** Fonte: https://normas.leg.br/api/public/binario/bd98fd35-3d8a-4af2-aa8f-476611a360b3/texto (capturada em 2026-11-04T19:31:33Z, SHA-256 `ace5dcb297997fa663b6dbafba24edcea4c642bbd9dfb58a7fae6decb841c391`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1999-07-29-1912-6.html.xz`. O acervo não certifica vigência.
 >
 > Série histórica pré-EC 32/2001 (issue #95). Tipo de catálogo: `MPV-cs`. Identidade `numero[-reedicao]` preservada; não fundir com a numeração contínua pós-11/09/2001 (#84).
 >
 > Anexos recuperados da Câmara (LexML→norma-pe), `.doc`→HTML→Markdown, no lugar do placeholder oficial do HTML normas.leg.br:
-> - `https://www2.camara.leg.br/legin/fed/medpro/1999/medidaprovisoria-1912-6-29-julho-1999-359367-anexo1-pe.doc` (SHA-256 `96f228da44fb062d0ade25846084e5ac4bf2a1a00e3379f8e2c7c75371e048e4`, snapshot `provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-1999-07-29-1912-6.0.medidaprovisoria-1912-6-29-julho-1999-359367-anexo1-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/1999/medidaprovisoria-1912-6-29-julho-1999-359367-anexo1-pe.doc` (SHA-256 `96f228da44fb062d0ade25846084e5ac4bf2a1a00e3379f8e2c7c75371e048e4`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-1999-07-29-1912-6.0.medidaprovisoria-1912-6-29-julho-1999-359367-anexo1-pe.doc.xz`)
 >
 > Conversão/efeitos somente com evidência documentada; filtros #70 / rastreador #83.
 

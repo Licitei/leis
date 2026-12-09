@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 5
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "176369b66f812362d2d87d99ff58c523d037e226fe6abd607d27f519fb7857ae"
-manifesto: "provas/especies-historicas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "ato-complementar-1965-1978"
 urn: "urn:lex:br:federal:ato.complementar:1976-12-03;100"
@@ -35,7 +35,7 @@ fonte_canal: "senado-sigen"
 
 <!-- nota-edicao:inicio -->
 
-> **Ato Complementar nº 100 de 03/12/1976 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/372570/publicacao/15644504 (capturada em 2026-11-04T19:33:05Z, SHA-256 `ffe0f8f27a8486d10e18bbf14d34b9b0a8d6ef70288e00ddb234d8b08dbdbd0c`). Snapshot: `provas/especies-historicas/fontes/br-federal-ato-complementar-1976-12-03-100.html.xz`. O acervo não certifica vigência.
+> **Ato Complementar nº 100 de 03/12/1976 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/372570/publicacao/15644504 (capturada em 2026-11-04T19:33:05Z, SHA-256 `ffe0f8f27a8486d10e18bbf14d34b9b0a8d6ef70288e00ddb234d8b08dbdbd0c`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/fontes/br-federal-ato-complementar-1976-12-03-100.html.xz`. O acervo não certifica vigência.
 >
 > Espécie: `ato-complementar` / série `ato-complementar-1965-1978`. Não misturar com lei complementar nem com emendas à CF/1988. Denominação e texto seguem a fonte, sem normalização editorial de natureza jurídica. Canal de captura: `senado-sigen` (normas.leg.br não indexa a maioria destas espécies históricas).
 >

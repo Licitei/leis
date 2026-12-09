@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "6ab5db6d7a0c3d86bd459f19fc0aeabbb3bcc8144512b37ef3de564a6f38f659"
-manifesto: "provas/decretos-leis-lacunas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "decreto-lei"
 urn: "urn:lex:br:federal:decreto.lei:1941-07-08;3402"
@@ -34,7 +34,7 @@ tipo_catalogo: "DEL"
 
 <!-- nota-edicao:inicio -->
 
-> **Decreto-Lei nº 3402 de 1941-07-08 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/af5a937d-eff9-4f52-b9c8-050fc6e134fe/texto (capturada em 2026-11-04T20:46:24Z, SHA-256 `5eec7184d37317c42dd0c3e15b239a94ce833646ef0494d6cb3c6732224c4167`). Snapshot: `provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1941-07-08-3402.html.xz`. O acervo não certifica vigência.
+> **Decreto-Lei nº 3402 de 1941-07-08 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/af5a937d-eff9-4f52-b9c8-050fc6e134fe/texto (capturada em 2026-11-04T20:46:24Z, SHA-256 `5eec7184d37317c42dd0c3e15b239a94ce833646ef0494d6cb3c6732224c4167`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1941-07-08-3402.html.xz`. O acervo não certifica vigência.
 >
 > Tipo de catálogo Senado: `DEL`. Subtipo `DEL-mpv` (se aplicável) é preservado; vínculos de conversão em MPV exigem evidência própria, sem fusão de documentos.
 >

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "41891fa71dec17a94ed29a5cb778fe609c46e2532fd2d62c3d45157ca6615303"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/d3edfc1b-f3ed-4b40-9149-55daafe8608c/texto (capturada em 2026-11-04T20:06:53Z, SHA-256 da fonte `7d4cb641b9fda4e8110f7035f5423d904895582a12dffbcde6b26ccf1b9452c2`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-24-345.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43700106. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/d3edfc1b-f3ed-4b40-9149-55daafe8608c/texto (capturada em 2026-11-04T20:06:53Z, SHA-256 da fonte `7d4cb641b9fda4e8110f7035f5423d904895582a12dffbcde6b26ccf1b9452c2`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-24-345.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43700106. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Comunitária Cultural Aracatiense para executar serviço de radiodifusão comunitária no Município de Aracati, Estado do Ceará.
 

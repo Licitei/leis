@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "29fe4322cf963715cb1916c8f12b80eec38fc004e44df9771ec8e366835314ad"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/41853978/publicacao/41861881 (capturada em 2026-11-04T19:54:26Z, SHA-256 da fonte `2a6cd124b194421781cc1f6251f0d7acc79d23db623af4b3e5823efa20536c14`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2025-12-19-44.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41853978. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/41853978/publicacao/41861881 (capturada em 2026-11-04T19:54:26Z, SHA-256 da fonte `2a6cd124b194421781cc1f6251f0d7acc79d23db623af4b3e5823efa20536c14`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2025-12-19-44.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41853978. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Município de Balneário Camboriú, Estado de Santa Catarina, a contratar sua cota-parte na operação de crédito externo entre o Consórcio Intermunicipal Multifinalitário da Região da AMFRI (CIM-AMFRI) e o Banco Internacional para Reconstrução e Desenvolvimento (Bird), com garantia da União, no valor de US$ 47.365.371,70 (quarenta e sete milhões, trezentos e sessenta e cinco mil, trezentos e setenta e um dólares dos Estados Unidos da América e setenta centavos).
 

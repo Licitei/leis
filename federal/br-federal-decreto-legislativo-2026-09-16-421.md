@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "1484912bab6ad13c9a79ea70f4c42f15f182620cc1e49ae808e665e3973214fb"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/9d44e26c-86e5-4c77-bd3c-82ca6c67fab3/texto (capturada em 2026-11-04T19:49:34Z, SHA-256 da fonte `c81635e076b48e2c4890f7b50d8569ee22d9591bf0bfbc2b2331b900271ae312`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-09-16-421.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43924879. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/9d44e26c-86e5-4c77-bd3c-82ca6c67fab3/texto (capturada em 2026-11-04T19:49:34Z, SHA-256 da fonte `c81635e076b48e2c4890f7b50d8569ee22d9591bf0bfbc2b2331b900271ae312`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-09-16-421.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43924879. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a permissão outorgada à Sociedade Rádio Treze de Maio Ltda. para explorar serviço de radiodifusão sonora em frequência modulada no Município de Treze de Maio, Estado de Santa Catarina.
 

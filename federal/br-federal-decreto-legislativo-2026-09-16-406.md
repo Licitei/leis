@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "0223d255542641259fe0c8765c69a808ea67f1d9b4d2309d0788e65aa22d48a5"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/b76041cf-3bac-4387-b65c-89d8887a2c33/texto (capturada em 2026-11-04T19:49:32Z, SHA-256 da fonte `8bdb548d76628e7050e6252dffeb21b9d6cf863b1746801252d9392dcecc13d0`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-09-16-406.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43927066. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/b76041cf-3bac-4387-b65c-89d8887a2c33/texto (capturada em 2026-11-04T19:49:32Z, SHA-256 da fonte `8bdb548d76628e7050e6252dffeb21b9d6cf863b1746801252d9392dcecc13d0`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-09-16-406.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43927066. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a permissão outorgada à SJC - Sistema Juinense de Comunicação Ltda. para explorar serviço de radiodifusão sonora em frequência modulada no Município de Castanheira, Estado de Mato Grosso.
 

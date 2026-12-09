@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "e153475fa206a453f567f399ed3f9bbfe40cec2b900d026382ce9f4d4cc6db32"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/37833585/publicacao/43668863 (capturada em 2026-11-04T20:18:42Z, SHA-256 da fonte `4fe8ac1a1c1a326fec2bb08faaa28cbf47696b701b18a78a73fa9f028e82fa52`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2023-11-16-36.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/37833585. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/37833585/publicacao/43668863 (capturada em 2026-11-04T20:18:42Z, SHA-256 da fonte `4fe8ac1a1c1a326fec2bb08faaa28cbf47696b701b18a78a73fa9f028e82fa52`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2023-11-16-36.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/37833585. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Estado de Santa Catarina a contratar operação de crédito externo com o Banco Interamericano de Desenvolvimento (BID), com garantia da República Federativa do Brasil, no valor de até US$ 50.000.000,00 (cinquenta milhões de dólares dos Estados Unidos da América).
 

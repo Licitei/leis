@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "974b3db62b75f911a79e6bf78bfe5c7d558e50b24761007b64e8b84e725f84a6"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/50bea359-e139-4166-8af9-bdd59a6692d1/texto (capturada em 2026-11-05T13:03:29Z, SHA-256 da fonte `5db10280ca381890f2216771caf1d9ed4bb6af1afeb2d033f664d5700f09bb0e`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-11-04-214.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41661093. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/50bea359-e139-4166-8af9-bdd59a6692d1/texto (capturada em 2026-11-05T13:03:29Z, SHA-256 da fonte `5db10280ca381890f2216771caf1d9ed4bb6af1afeb2d033f664d5700f09bb0e`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-11-04-214.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41661093. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Acauã Produções Culturais para executar serviço de radiodifusão comunitária no Município de Aparecida, Estado da Paraíba.
 

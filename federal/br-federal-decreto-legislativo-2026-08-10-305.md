@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "831a44b9a8ff1f77a988ccb1d2a60f0050da9b0766743a4557d4107aa815ea83"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/45707f4e-f6f7-4897-9f6e-48ab78adf10d/texto (capturada em 2026-11-04T20:08:32Z, SHA-256 da fonte `d5cc4d0a27a2b18e80f943aeeeb004614e8659830d2d0698992272e93dffc7f6`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-10-305.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43664060. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/45707f4e-f6f7-4897-9f6e-48ab78adf10d/texto (capturada em 2026-11-04T20:08:32Z, SHA-256 da fonte `d5cc4d0a27a2b18e80f943aeeeb004614e8659830d2d0698992272e93dffc7f6`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-10-305.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43664060. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que outorga autorização à Associação Cultural e Comunitária Fênix para executar serviço de radiodifusão comunitária no Município de Várzea Paulista, Estado de São Paulo.
 

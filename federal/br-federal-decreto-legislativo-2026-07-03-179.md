@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "760e7120bcdfaacb9a3d6795a683bc2becb47df8591be7f4eb807b6783ace60e"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/87b374f1-254d-4754-aac0-7024c7ad18f3/texto (capturada em 2026-11-04T20:11:41Z, SHA-256 da fonte `4618fa10940c03ca1397c263f9a7794989374badb45a966b20ced8273eaf9b67`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-03-179.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43485513. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/87b374f1-254d-4754-aac0-7024c7ad18f3/texto (capturada em 2026-11-04T20:11:41Z, SHA-256 da fonte `4618fa10940c03ca1397c263f9a7794989374badb45a966b20ced8273eaf9b67`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-03-179.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43485513. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação de Radiodifusão Cultural e Comunitária Danúzia Danielle para executar serviço de radiodifusão comunitária no Município de Escada, Estado de Pernambuco.
 

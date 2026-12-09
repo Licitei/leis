@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "85772644e8f03996594741896b707ad5d142c19eb79396e4f12480dddd81e319"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/561140/publicacao/15648012 (capturada em 2026-11-04T19:47:37Z, SHA-256 da fonte `d57c70d61b154a056e4d1efc07b5cfa1991f551941da396665462ad9f2276675`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-1993-09-30-2.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561140. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/561140/publicacao/15648012 (capturada em 2026-11-04T19:47:37Z, SHA-256 da fonte `d57c70d61b154a056e4d1efc07b5cfa1991f551941da396665462ad9f2276675`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-1993-09-30-2.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561140. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: FIXA DATA PARA O INICIO DOS TRABALHOS DE REVISÃO DA CONSTITUIÇÃO FEDERAL.
 

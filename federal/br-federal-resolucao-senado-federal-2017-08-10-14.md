@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "9df2afb588c67a29d69a0ec8145e2bccb21f0cac44eda79ffaf605467062c989"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/17747603/publicacao/17747612 (capturada em 2026-11-05T11:23:16Z, SHA-256 da fonte `cd06a6bd57dc58f45bbaa5ab50da41270cabbcfd47355a464e94e95a95a4f76a`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2017-08-10-14.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/17747603. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/17747603/publicacao/17747612 (capturada em 2026-11-05T11:23:16Z, SHA-256 da fonte `cd06a6bd57dc58f45bbaa5ab50da41270cabbcfd47355a464e94e95a95a4f76a`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2017-08-10-14.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/17747603. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Município de São Bernardo do Campo (SP) a contratar operação de crédito externo, com garantia da União, com a Corporação Andina de Fomento (CAF), no valor de até US$ 125.000.000,00 (cento e vinte e cinco milhões de dólares dos Estados Unidos da América).
 

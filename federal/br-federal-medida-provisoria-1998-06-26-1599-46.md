@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "2f9318daf59393eceb04a81da858a89cd6fbe9f5d4fbeb641d64536d54ae09c0"
-manifesto: "provas/mps-pre-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pre-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:1998-06-26;1599-46"
@@ -34,7 +34,7 @@ tipo_catalogo: "MPV-cs"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 1599, reedição 46 de 1998-06-26 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/a8fcfce7-4d2d-4d8a-8b49-ca59d968280a/texto (capturada em 2026-11-04T20:44:29Z, SHA-256 `16e96cb831f6b06b074126640cbaba5d3f10720a33da634fe39bee9410ee8281`). Snapshot: `provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-06-26-1599-46.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 1599, reedição 46 de 1998-06-26 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/a8fcfce7-4d2d-4d8a-8b49-ca59d968280a/texto (capturada em 2026-11-04T20:44:29Z, SHA-256 `16e96cb831f6b06b074126640cbaba5d3f10720a33da634fe39bee9410ee8281`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-06-26-1599-46.html.xz`. O acervo não certifica vigência.
 >
 > Série histórica pré-EC 32/2001 (issue #95). Tipo de catálogo: `MPV-cs`. Identidade `numero[-reedicao]` preservada; não fundir com a numeração contínua pós-11/09/2001 (#84).
 >

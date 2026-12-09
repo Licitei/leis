@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "331a1857adb28b310f1825f136d43b8bdc0b4634ba2022b1a145629430d76a43"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/8245f272-f020-4741-bd25-c2b3b78e1b98/texto (capturada em 2026-11-04T20:07:42Z, SHA-256 da fonte `817d3adf2569778e7c6dd02e36fcd10dcb4f3a4c44681ba186f1cad92403c626`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-10-309.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43664134. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/8245f272-f020-4741-bd25-c2b3b78e1b98/texto (capturada em 2026-11-04T20:07:42Z, SHA-256 da fonte `817d3adf2569778e7c6dd02e36fcd10dcb4f3a4c44681ba186f1cad92403c626`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-10-309.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43664134. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que outorga permissão à Sociedade Montessionense de Radiodifusão Ltda. para explorar serviço de radiodifusão sonora em frequência modulada no Município de Monte Sião, Estado de Minas Gerais.
 

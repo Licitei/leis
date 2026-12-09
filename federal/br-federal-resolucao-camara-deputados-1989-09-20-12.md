@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "cc2736acce35cfd4bc19a974640b4815a96769c827d8b8a2297c32701746714a"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559458/publicacao/15723288 (capturada em 2026-11-04T19:56:34Z, SHA-256 da fonte `73812489530bec7963ac0e76d5470c8561ed10cbe37047e116b8b5ca746c6f25`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1989-09-20-12.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559458. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559458/publicacao/15723288 (capturada em 2026-11-04T19:56:34Z, SHA-256 da fonte `73812489530bec7963ac0e76d5470c8561ed10cbe37047e116b8b5ca746c6f25`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1989-09-20-12.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559458. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: NEGA LICENÇA PARA A INSTALAÇÃO DE PROCESSO CRIMINAL CONTRA O DEPUTADO JOSE LOURENÇO.
 

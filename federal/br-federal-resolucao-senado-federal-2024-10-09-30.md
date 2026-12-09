@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "841e7e5b4bf86bb51693aad489fbeffa117f25c042482c86fa2e374ddcd3bca4"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/39749680/publicacao/39750988 (capturada em 2026-11-04T20:15:40Z, SHA-256 da fonte `ad814a295705c6f7787525eb6aba04d7ada9f91bdb4f402828d7ac3415a57ebb`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2024-10-09-30.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/39749680. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/39749680/publicacao/39750988 (capturada em 2026-11-04T20:15:40Z, SHA-256 da fonte `ad814a295705c6f7787525eb6aba04d7ada9f91bdb4f402828d7ac3415a57ebb`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2024-10-09-30.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/39749680. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Estado da Bahia a contratar operação de crédito externo com o Banco Interamericano de Desenvolvimento (BID), com garantia da República Federativa do Brasil, no valor de US$ 150.000.000,00 (cento e cinquenta milhões de dólares dos Estados Unidos da América), de principal.
 

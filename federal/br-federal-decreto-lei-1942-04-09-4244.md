@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "b2705c9314149d4a0a077f220a4d8332d7b04bf49a63f83cbe816d054c219e7e"
-manifesto: "provas/decretos-leis-lacunas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "decreto-lei"
 urn: "urn:lex:br:federal:decreto.lei:1942-04-09;4244"
@@ -34,7 +34,7 @@ tipo_catalogo: "DEL"
 
 <!-- nota-edicao:inicio -->
 
-> **Decreto-Lei nº 4244 de 1942-04-09 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/6e8b2a4a-6f16-44fa-86e0-a29a63cf7070/texto (capturada em 2026-11-04T20:46:14Z, SHA-256 `212c6d70f9b01c64157736418449329bf21eed3e617b456d3de9bb76e8e23159`). Snapshot: `provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1942-04-09-4244.html.xz`. O acervo não certifica vigência.
+> **Decreto-Lei nº 4244 de 1942-04-09 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/6e8b2a4a-6f16-44fa-86e0-a29a63cf7070/texto (capturada em 2026-11-04T20:46:14Z, SHA-256 `212c6d70f9b01c64157736418449329bf21eed3e617b456d3de9bb76e8e23159`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1942-04-09-4244.html.xz`. O acervo não certifica vigência.
 >
 > Tipo de catálogo Senado: `DEL`. Subtipo `DEL-mpv` (se aplicável) é preservado; vínculos de conversão em MPV exigem evidência própria, sem fusão de documentos.
 >

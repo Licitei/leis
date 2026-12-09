@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "54ed11506b08c466b58390ebcfa829035405b81441769c9bcac86b9ff092bcf9"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/37713425/publicacao/37716866 (capturada em 2026-11-04T20:18:56Z, SHA-256 da fonte `23f262beeb66db82858a2396d7f27d41113898a98f6a82b63daa1f5821aec0db`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2023-10-11-27.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/37713425. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/37713425/publicacao/37716866 (capturada em 2026-11-04T20:18:56Z, SHA-256 da fonte `23f262beeb66db82858a2396d7f27d41113898a98f6a82b63daa1f5821aec0db`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2023-10-11-27.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/37713425. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Institui a Frente Parlamentar Mista da Pesquisa Biomédica e sua Aplicação na Saúde.
 

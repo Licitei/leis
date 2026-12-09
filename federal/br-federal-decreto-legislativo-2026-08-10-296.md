@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "669c2ccef9170228c75153696a467dd41184daba5986f85088c00290b926f700"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/e9efbb75-54a8-4cc0-bab2-4feedb87d6b8/texto (capturada em 2026-11-04T20:07:53Z, SHA-256 da fonte `b5ec3725c445a363262b7da3dc266dbdcd388a96457f2d622555492f46fe04b4`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-10-296.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43663912. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/e9efbb75-54a8-4cc0-bab2-4feedb87d6b8/texto (capturada em 2026-11-04T20:07:53Z, SHA-256 da fonte `b5ec3725c445a363262b7da3dc266dbdcd388a96457f2d622555492f46fe04b4`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-10-296.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43663912. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que outorga autorização à Associação Comunitária de Radiodifusão Ponta da Serra FM para executar serviço de radiodifusão comunitária no Município de Betânia do Piauí, Estado do Piauí.
 

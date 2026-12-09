@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "a0507b96393d73e12950929f5c8fc48a4d4b5b9decedac73763d71b7e9e93a82"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/217547cb-8324-45bd-840c-ebab578c0f2f/texto (capturada em 2026-11-05T12:59:41Z, SHA-256 da fonte `e5f6cf94e4b4a0ffa823348de4f3049cf920eb6c4bf4d310723fdaa8cb00c010`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-02-26-6.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/42848816. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/217547cb-8324-45bd-840c-ebab578c0f2f/texto (capturada em 2026-11-05T12:59:41Z, SHA-256 da fonte `e5f6cf94e4b4a0ffa823348de4f3049cf920eb6c4bf4d310723fdaa8cb00c010`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-02-26-6.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/42848816. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Cultural Beneficente e Comunitária Caminhos da Vida para executar serviço de radiodifusão comunitária no Município de Itumbiara, Estado de Goiás.
 

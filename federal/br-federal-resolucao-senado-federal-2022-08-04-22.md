@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "dd06efa4a693bcbc4935b41b6baeff60911198a8859d10c27c5dd039b66b6bec"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://normas.leg.br/api/public/binario/b864b742-8fc7-4189-b369-ebcccb0f594b/texto (capturada em 2026-11-04T20:21:57Z, SHA-256 da fonte `e4da3ba13d1499718a8f1defe7c172a14e6e322218975454684471ed668ad4d3`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2022-08-04-22.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/36214370. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://normas.leg.br/api/public/binario/b864b742-8fc7-4189-b369-ebcccb0f594b/texto (capturada em 2026-11-04T20:21:57Z, SHA-256 da fonte `e4da3ba13d1499718a8f1defe7c172a14e6e322218975454684471ed668ad4d3`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2022-08-04-22.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/36214370. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza a Empresa Baiana de Águas e Saneamento S.A. (Embasa) a contratar operação de crédito externo com o KfW Entwicklungsbank, com garantia da República Federativa do Brasil, no valor de até € 60.000.000,00 (sessenta milhões de euros).
 

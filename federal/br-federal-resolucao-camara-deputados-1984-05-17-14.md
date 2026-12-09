@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "7a448ddd1477ad1b34013ff29405d3d247e023002239d64ee0caa56d5f13b3ff"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559496/publicacao/15726150 (capturada em 2026-11-04T20:32:23Z, SHA-256 da fonte `7002d562c37fa5c844e8c1947671bfe916b3a360921a766bfb02f71aee01006e`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-05-17-14.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559496. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559496/publicacao/15726150 (capturada em 2026-11-04T20:32:23Z, SHA-256 da fonte `7002d562c37fa5c844e8c1947671bfe916b3a360921a766bfb02f71aee01006e`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-05-17-14.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559496. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: AUTORIZA O SENHOR DEPUTADO ABDIAS NASCIMENTO A PARTICIPAR DE MISSÃO CULTURAL NO EXTERIOR.
 

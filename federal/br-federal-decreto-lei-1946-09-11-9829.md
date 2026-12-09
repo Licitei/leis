@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "6f62ae1a3719de1533ff42aa862745d02474dfea46e7a303bfe9a91f8bead082"
-manifesto: "provas/decretos-leis-lacunas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "decreto-lei"
 urn: "urn:lex:br:federal:decreto.lei:1946-09-11;9829"
@@ -34,7 +34,7 @@ tipo_catalogo: "DEL"
 
 <!-- nota-edicao:inicio -->
 
-> **Decreto-Lei nº 9829 de 1946-09-11 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/dfdc0a26-b5f3-43fc-af27-07f20f6f96a8/texto (capturada em 2026-11-04T19:22:19Z, SHA-256 `9e50f15fb10a7d638156966b7c466da2e2cd68856672a37e2fb1310ec4499366`). Snapshot: `provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1946-09-11-9829.html.xz`. O acervo não certifica vigência.
+> **Decreto-Lei nº 9829 de 1946-09-11 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/dfdc0a26-b5f3-43fc-af27-07f20f6f96a8/texto (capturada em 2026-11-04T19:22:19Z, SHA-256 `9e50f15fb10a7d638156966b7c466da2e2cd68856672a37e2fb1310ec4499366`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1946-09-11-9829.html.xz`. O acervo não certifica vigência.
 >
 > Tipo de catálogo Senado: `DEL`. Subtipo `DEL-mpv` (se aplicável) é preservado; vínculos de conversão em MPV exigem evidência própria, sem fusão de documentos.
 >

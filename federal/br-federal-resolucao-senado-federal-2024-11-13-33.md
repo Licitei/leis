@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "cac62f76cc323f0c304473cc20d74afbd81bf4c7387c48fdb7b575f62018148a"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/39828268/publicacao/39834604 (capturada em 2026-11-04T20:15:28Z, SHA-256 da fonte `9d3ec1b3de74226405852f5867330d8215ae8f31770393aba1bd4f6beb22a969`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2024-11-13-33.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/39828268. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/39828268/publicacao/39834604 (capturada em 2026-11-04T20:15:28Z, SHA-256 da fonte `9d3ec1b3de74226405852f5867330d8215ae8f31770393aba1bd4f6beb22a969`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2024-11-13-33.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/39828268. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Altera a Resolução do Senado Federal nº 53, de 2023, que "autoriza a República Federativa do Brasil a contratar operação de crédito externo com o Banco Interamericano de Desenvolvimento (BID)", para estabelecer nova comissão de compromisso.
 

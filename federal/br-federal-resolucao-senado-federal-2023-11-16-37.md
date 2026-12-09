@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "6eb9fdeabe6bbff1acafcd630bd56b53bf35c4fd702c44129cfb6ef31094fede"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/37833831/publicacao/37834348 (capturada em 2026-11-04T20:18:34Z, SHA-256 da fonte `43c6b87edb083e0afe831f1c101f6549114771046d7b7b43841cb0189d06e1ed`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2023-11-16-37.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/37833831. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/37833831/publicacao/37834348 (capturada em 2026-11-04T20:18:34Z, SHA-256 da fonte `43c6b87edb083e0afe831f1c101f6549114771046d7b7b43841cb0189d06e1ed`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2023-11-16-37.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/37833831. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza a República Federativa do Brasil a conceder garantia à operação de crédito a ser contratada pelo Banco Nacional de Desenvolvimento Econômico e Social (BNDES) com o New Development Bank (NDB), no valor de até US$ 1.200.000.000,00 (um bilhão e duzentos milhões de dólares dos Estados Unidos da América).
 

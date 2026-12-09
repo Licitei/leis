@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "0181121e91fea05b5cf0ecc3c4ca90c4fd0fab482c791e0c19d95e868459d6d8"
-manifesto: "provas/decretos-leis-lacunas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "decreto-lei"
 urn: "urn:lex:br:federal:decreto.lei:1942-05-21;4321"
@@ -34,7 +34,7 @@ tipo_catalogo: "DEL"
 
 <!-- nota-edicao:inicio -->
 
-> **Decreto-Lei nº 4321 de 1942-05-21 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/14ed5cae-e4fd-4acd-8087-a964871bcd34/texto (capturada em 2026-11-04T20:46:07Z, SHA-256 `d1f05766e654ce1432a160e1ea0315c1b9bfdd3df959f3b0ed0eea34f4f35094`). Snapshot: `provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1942-05-21-4321.html.xz`. O acervo não certifica vigência.
+> **Decreto-Lei nº 4321 de 1942-05-21 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/14ed5cae-e4fd-4acd-8087-a964871bcd34/texto (capturada em 2026-11-04T20:46:07Z, SHA-256 `d1f05766e654ce1432a160e1ea0315c1b9bfdd3df959f3b0ed0eea34f4f35094`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1942-05-21-4321.html.xz`. O acervo não certifica vigência.
 >
 > Tipo de catálogo Senado: `DEL`. Subtipo `DEL-mpv` (se aplicável) é preservado; vínculos de conversão em MPV exigem evidência própria, sem fusão de documentos.
 >

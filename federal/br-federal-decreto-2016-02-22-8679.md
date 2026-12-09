@@ -24,7 +24,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "19c7fa431743fcabe778f1acb4c6e23788d21758b53ba355c3b2e910a275d3ce"
-manifesto: "provas/federal-decretos-8001-9000/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/manifesto.json"
 contrato_versao: 1
 ---
 
@@ -32,13 +32,13 @@ contrato_versao: 1
 
 <!-- nota-edicao:inicio -->
 
-> **Edição histórica — Câmara dos Deputados — LegIn.** Fonte: https://www2.camara.gov.br/legin/fed/decret/2016/decreto-8679-22-fevereiro-2016-782415-publicacaooriginal-149519-pe.html (capturada em 2026-11-04T20:25:59Z, SHA-256 da fonte `29b355ead32592fa4387fdba111907ed86808c0cdab7923dbc85ed6cb04d2dd4`, SHA-256 do conteúdo sem script de proteção `29b355ead32592fa4387fdba111907ed86808c0cdab7923dbc85ed6cb04d2dd4`). Snapshot: `provas/federal-decretos-8001-9000/fontes/camara-D8679.htm.xz`. O acervo não certifica vigência.
+> **Edição histórica — Câmara dos Deputados — LegIn.** Fonte: https://www2.camara.gov.br/legin/fed/decret/2016/decreto-8679-22-fevereiro-2016-782415-publicacaooriginal-149519-pe.html (capturada em 2026-11-04T20:25:59Z, SHA-256 da fonte `29b355ead32592fa4387fdba111907ed86808c0cdab7923dbc85ed6cb04d2dd4`, SHA-256 do conteúdo sem script de proteção `29b355ead32592fa4387fdba111907ed86808c0cdab7923dbc85ed6cb04d2dd4`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/fontes/camara-D8679.htm.xz`. O acervo não certifica vigência.
 >
 > Página oficial da Câmara (publicação original). Notas, remissões, tabelas e trechos riscados da região normativa foram preservados literalmente.
 >
 > Texto entre `~~` é redação superada, vetada ou revogada que a fonte oficial mantém riscada; não é dispositivo em vigor. A presença deste arquivo no acervo não indica vigência.
 >
-> Prova de cobertura fonte→Markdown e reconversão: `provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2016-02-22-8679.json`.
+> Prova de cobertura fonte→Markdown e reconversão: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2016-02-22-8679.json`.
 
 <!-- nota-edicao:fim -->
 

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "eb65b54fc5c42c196c13b461efafa43fbcd379c9b21d61879b983be3dffa3551"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/da8f336b-5f62-460b-8f60-634fb8886566/texto (capturada em 2026-11-04T20:12:20Z, SHA-256 da fonte `00a36600bea0c80b0d6d67d6bc1ef28d19c0230e1a45f8323fee0aa5ed208629`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-22-166.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43445791. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/da8f336b-5f62-460b-8f60-634fb8886566/texto (capturada em 2026-11-04T20:12:20Z, SHA-256 da fonte `00a36600bea0c80b0d6d67d6bc1ef28d19c0230e1a45f8323fee0aa5ed208629`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-22-166.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43445791. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a permissão outorgada à SJC - Sistema Juinense de Comunicação Ltda. para explorar serviço de radiodifusão sonora em frequência modulada no Município de Brasnorte, Estado de Mato Grosso.
 

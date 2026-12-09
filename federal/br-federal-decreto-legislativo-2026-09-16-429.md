@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "40c91a625bda32ba452c2f2e86eebd81295c29851e41a67cc3d8935c4d69d99b"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/c6d27574-e39e-41b3-bf74-90f97d8c7d01/texto (capturada em 2026-11-04T19:50:52Z, SHA-256 da fonte `c13b3adce0532003e2664eda94f8d6b8b153eb1f39160daa449f08ae0e8cdb1f`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-09-16-429.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43924623. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/c6d27574-e39e-41b3-bf74-90f97d8c7d01/texto (capturada em 2026-11-04T19:50:52Z, SHA-256 da fonte `c13b3adce0532003e2664eda94f8d6b8b153eb1f39160daa449f08ae0e8cdb1f`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-09-16-429.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43924623. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a permissão outorgada à Rádio FM Norte do Paraná Ltda. para explorar serviço de radiodifusão sonora em frequência modulada no Município de Cambará, Estado do Paraná.
 

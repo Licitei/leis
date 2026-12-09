@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "2c95a1f22c83de96fa7bd0a174dc56f4b1cae598237f2060590658b0b554f3fa"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/00442e6d-90ee-4651-b9a2-8eb0acb5fabd/texto (capturada em 2026-11-04T20:13:47Z, SHA-256 da fonte `2bcd19aefb3052f121ad9b25b21f32a507b6c102037ce1ee24ef6b2f077f1561`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-142.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43382812. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/00442e6d-90ee-4651-b9a2-8eb0acb5fabd/texto (capturada em 2026-11-04T20:13:47Z, SHA-256 da fonte `2bcd19aefb3052f121ad9b25b21f32a507b6c102037ce1ee24ef6b2f077f1561`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-142.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43382812. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a permissão outorgada à Mega Empresa de Comunicações Ltda. para explorar serviço de radiodifusão sonora em frequência modulada no Município de Ribeirão Preto, Estado de São Paulo.
 

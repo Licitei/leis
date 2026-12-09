@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "d3cb4d2c2429ddf58b9a0260e1f324acb550c83dd502cd3bb48542eb5ccd7cf9"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/27437963/publicacao/27438879 (capturada em 2026-11-05T11:21:59Z, SHA-256 da fonte `1c29e355b6703bff864447751a2d920b44239cc8ec1e931eb60f48e833681b86`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2018-07-11-17.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/27437963. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/27437963/publicacao/27438879 (capturada em 2026-11-05T11:21:59Z, SHA-256 da fonte `1c29e355b6703bff864447751a2d920b44239cc8ec1e931eb60f48e833681b86`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2018-07-11-17.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/27437963. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Município de Teresina (PI) a contratar operação de crédito externo, com garantia da República Federativa do Brasil, com a Corporação Andina de Fomento (CAF), no valor de até US$ 45.982.658,96 (quarenta e cinco milhões, novecentos e oitenta e dois mil e seiscentos e cinquenta e oito dólares dos Estados Unidos da América e noventa e seis centavos).
 

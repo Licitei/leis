@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "2d094e593eea647bc96826a001abd293d3951dd4bd0e355cd524e8ca2900b8ca"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/411cc2d0-b8c9-4ad3-a2fc-c1ff1c34af5c/texto (capturada em 2026-11-04T19:51:16Z, SHA-256 da fonte `92b4e7dd771eba1fa57149f823df65586f2a7f9687a503e69626afca3717a8ae`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-24-365.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43700606. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/411cc2d0-b8c9-4ad3-a2fc-c1ff1c34af5c/texto (capturada em 2026-11-04T19:51:16Z, SHA-256 da fonte `92b4e7dd771eba1fa57149f823df65586f2a7f9687a503e69626afca3717a8ae`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-24-365.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43700606. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a concessão outorgada à Rádio Clube de Canela Ltda. para explorar serviço de radiodifusão sonora em onda média, posteriormente adaptado para o serviço de radiodifusão sonora em frequência modulada, no Município de Canela, Estado do Rio Grande do Sul.
 

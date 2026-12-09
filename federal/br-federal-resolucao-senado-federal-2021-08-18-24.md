@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "33c5427256cb6a9f2f7bc126a9a2e6c1840dcd09a26274b662c99d9f13b8fcbc"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/34701755/publicacao/34702346 (capturada em 2026-11-04T20:23:34Z, SHA-256 da fonte `c7917d38b803e0202e685bdaa8b5738237a5ea899737ac557e4afee64214e5d8`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2021-08-18-24.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/34701755. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/34701755/publicacao/34702346 (capturada em 2026-11-04T20:23:34Z, SHA-256 da fonte `c7917d38b803e0202e685bdaa8b5738237a5ea899737ac557e4afee64214e5d8`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2021-08-18-24.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/34701755. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza a concessão de garantia da República Federativa do Brasil à operação de crédito externo a ser contratada pelo Banco de Desenvolvimento do Espírito Santo S.A. (Bandes) junto ao Banco Interamericano de Desenvolvimento (BID) no valor de até US$ 30.000.000,00 (trinta milhões de dólares dos Estados Unidos da América).
 

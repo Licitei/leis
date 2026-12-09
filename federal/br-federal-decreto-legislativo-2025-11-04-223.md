@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "4e38a01b875055bfad8ecf1c1c438d50fc31a974cb5b068aad367281eb296dcb"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/7f3c7230-63b6-4f29-b54e-277561607b7d/texto (capturada em 2026-11-05T13:03:25Z, SHA-256 da fonte `42e2f07a8bf60145e56b8f0bfa9b5d5b6120dae24e8fa730418b6e14cbf09e32`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-11-04-223.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41661393. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/7f3c7230-63b6-4f29-b54e-277561607b7d/texto (capturada em 2026-11-05T13:03:25Z, SHA-256 da fonte `42e2f07a8bf60145e56b8f0bfa9b5d5b6120dae24e8fa730418b6e14cbf09e32`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-11-04-223.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41661393. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Cultural Rádio Comunidade São João FM para executar serviço de radiodifusão comunitária no Município de São João do Polêsine, Estado do Rio Grande do Sul.
 

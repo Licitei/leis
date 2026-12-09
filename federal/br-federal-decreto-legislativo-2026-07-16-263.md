@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "9a3e6e2aa1c399bb8090d988bf4c59afdb83f8461fc13b4b763f4c4f114c1fcc"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/d16d22f4-f8f8-453a-a8c7-523e335654f8/texto (capturada em 2026-11-04T20:09:34Z, SHA-256 da fonte `ddf1da4f88a150e609211d1bb0f9d27959e431b9f250e6bef5856c7593f94d74`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-16-263.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43563426. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/d16d22f4-f8f8-453a-a8c7-523e335654f8/texto (capturada em 2026-11-04T20:09:34Z, SHA-256 da fonte `ddf1da4f88a150e609211d1bb0f9d27959e431b9f250e6bef5856c7593f94d74`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-16-263.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43563426. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Paroquial Senhor Bom Jesus de Amparo Social e Cristão para executar serviço de radiodifusão comunitária no Município de Irineópolis, Estado de Santa Catarina.
 

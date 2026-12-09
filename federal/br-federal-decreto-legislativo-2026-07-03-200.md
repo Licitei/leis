@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "c78238c25f2c27e460fd8db692eb5e868fb11ab0412ff4e7c0e8f73c080d1b54"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/bda4d709-9a09-4def-9c89-72d534120e29/texto (capturada em 2026-11-04T20:11:29Z, SHA-256 da fonte `42e9f61b4d13b68a458ee5b688015966b7ec918425db479227dc962d891446ae`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-03-200.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43485460. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/bda4d709-9a09-4def-9c89-72d534120e29/texto (capturada em 2026-11-04T20:11:29Z, SHA-256 da fonte `42e9f61b4d13b68a458ee5b688015966b7ec918425db479227dc962d891446ae`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-03-200.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43485460. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a concessão outorgada à Rádio Aurora Ltda. para explorar serviço de radiodifusão sonora em onda média, posteriormente adaptado para o serviço de radiodifusão sonora em frequência modulada, no Município de Guaporé, Estado do Rio Grande do Sul.
 

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "36683469e29c1a554ea15b75fcb313b2d2451ee0ac6ff6f17bc828d6d303cf7c"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/0e5f429c-acf0-4e37-9aa9-0ea86d1c3c7d/texto (capturada em 2026-11-04T19:49:56Z, SHA-256 da fonte `a48da17b3bacfc36441b778a5cab8804d12665f8caf34593aef020a6af85657c`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-09-16-396.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43926064. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/0e5f429c-acf0-4e37-9aa9-0ea86d1c3c7d/texto (capturada em 2026-11-04T19:49:56Z, SHA-256 da fonte `a48da17b3bacfc36441b778a5cab8804d12665f8caf34593aef020a6af85657c`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-09-16-396.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43926064. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Rádio Comunitária Madre FM para executar serviço de radiodifusão comunitária no Município de Madre de Deus, Estado da Bahia.
 

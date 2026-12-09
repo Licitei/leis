@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "a269b77327a88ba76a2684a2496441c7fdf18da3ddfab587c482cd0eb412fc1e"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560266/publicacao/15726760 (capturada em 2026-11-04T20:30:11Z, SHA-256 da fonte `08103f88e8946dc5960553cf18882ea59349005e0b9caa7074350016e432d8e2`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-10-30-70.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560266. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560266/publicacao/15726760 (capturada em 2026-11-04T20:30:11Z, SHA-256 da fonte `08103f88e8946dc5960553cf18882ea59349005e0b9caa7074350016e432d8e2`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-10-30-70.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560266. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: AUTORIZA O SENHOR DEPUTADO OSSIAN ARARIPE A PARTICIPAR DE MISSÃO CULTURAL NO EXTERIOR.
 

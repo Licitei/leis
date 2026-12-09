@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "5d7191fe53d4b317afec6471460e2a6dbcfafa77e5a7172b6be89fe6649630da"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/32617934/publicacao/32618727 (capturada em 2026-11-04T20:25:16Z, SHA-256 da fonte `a5f8676c9e78e647091cf3c9e6333545d220da64580ed7ee484f95b0a2d40ab6`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2020-09-02-10.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/32617934. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/32617934/publicacao/32618727 (capturada em 2026-11-04T20:25:16Z, SHA-256 da fonte `a5f8676c9e78e647091cf3c9e6333545d220da64580ed7ee484f95b0a2d40ab6`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2020-09-02-10.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/32617934. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Município de Parauapebas (PA) a contratar operação de crédito externo, com garantia da República Federativa do Brasil, com o Banco Interamericano de Desenvolvimento (BID), no valor de até US$ 70.000.000,00 (setenta milhões de dólares dos Estados Unidos da América).
 

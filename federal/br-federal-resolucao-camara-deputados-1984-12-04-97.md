@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "8c2a110fd09dc9e139519b0a1fdc83a7559346ab2f151c9f41d03af5ab08191e"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560418/publicacao/15822301 (capturada em 2026-11-04T20:28:29Z, SHA-256 da fonte `514b17fa9556ccecaf44ef2d9bbf1f18d8111a9ca41d7fbf9a14ee63707e1fd9`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-12-04-97.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560418. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560418/publicacao/15822301 (capturada em 2026-11-04T20:28:29Z, SHA-256 da fonte `514b17fa9556ccecaf44ef2d9bbf1f18d8111a9ca41d7fbf9a14ee63707e1fd9`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-12-04-97.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560418. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: AUTORIZA O SENHOR DEPUTADO PEDRO CORREA A PARTICIPAR DE MISSÃO CULTURAL NO EXTERIOR.
 

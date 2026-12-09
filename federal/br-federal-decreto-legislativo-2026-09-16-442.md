@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "5786385e54ff1af33454e641851db66602c5ee9e05e24abeb46e67883047d9bf"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/54e455e2-5f8d-47d4-991d-2edc4f86f018/texto (capturada em 2026-11-04T19:18:20Z, SHA-256 da fonte `6fd0f38ac19f95c2c6103108297ffdfc066ce4e09548b60cc785dc2352d05c8f`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-09-16-442.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43926721. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/54e455e2-5f8d-47d4-991d-2edc4f86f018/texto (capturada em 2026-11-04T19:18:20Z, SHA-256 da fonte `6fd0f38ac19f95c2c6103108297ffdfc066ce4e09548b60cc785dc2352d05c8f`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-09-16-442.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43926721. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação de Desenvolvimento Comunitário Lagoanovense - ADESCOL para executar serviço de radiodifusão comunitária no Município de Lagoa Nova, Estado do Rio Grande do Norte.
 

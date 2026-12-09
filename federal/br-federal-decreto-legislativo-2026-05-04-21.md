@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "4c05eaaa3594aff72295e4fbc49d389c6140858d031679d5b6661f8c18d9ccc1"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/5adfe909-e8c6-4a78-bb5c-2d0ff49bab7c/texto (capturada em 2026-11-05T12:58:44Z, SHA-256 da fonte `7824df933df8bf5e3712c5dcba6a3043aa8e5c3f6823fa96d36a88a7e39aeb7a`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-05-04-21.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43247859. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/5adfe909-e8c6-4a78-bb5c-2d0ff49bab7c/texto (capturada em 2026-11-05T12:58:44Z, SHA-256 da fonte `7824df933df8bf5e3712c5dcba6a3043aa8e5c3f6823fa96d36a88a7e39aeb7a`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-05-04-21.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43247859. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Educativa e Comunitária Serrana de Cunha para executar serviço de radiodifusão comunitária no Município de Cunha, Estado de São Paulo.
 

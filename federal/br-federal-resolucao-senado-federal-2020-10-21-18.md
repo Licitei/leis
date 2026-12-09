@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "d224d4d1a5b0a6ba5ca9925937e2da5fdcd3b2ea47a67f5db4e1ad47dd0b7e9c"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/32894579/publicacao/32894842 (capturada em 2026-11-04T20:24:57Z, SHA-256 da fonte `bc1a42ab74098e0129195067c7f39b9fcd3473678fbc68a80124aa97f1ce093e`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2020-10-21-18.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/32894579. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/32894579/publicacao/32894842 (capturada em 2026-11-04T20:24:57Z, SHA-256 da fonte `bc1a42ab74098e0129195067c7f39b9fcd3473678fbc68a80124aa97f1ce093e`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2020-10-21-18.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/32894579. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Estado da Paraíba a contratar operação de crédito externo, com garantia da República Federativa do Brasil, com o Banco Internacional para Reconstrução e Desenvolvimento (Bird), no valor de US$ 126.886.000,00 (cento e vinte e seis milhões, oitocentos e oitenta e seis mil dólares dos Estados Unidos da América).
 

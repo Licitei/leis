@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "8b38a6c3ca49fe5c385fae804f56aff45b1478cc941d0482737109825d404185"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/36934791/publicacao/36935751 (capturada em 2026-11-04T20:20:11Z, SHA-256 da fonte `74db943ee778183c770ab56cea6c6655f29e69c568231f23eeff2f2cce3a000f`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2023-03-16-1.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/36934791. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/36934791/publicacao/36935751 (capturada em 2026-11-04T20:20:11Z, SHA-256 da fonte `74db943ee778183c770ab56cea6c6655f29e69c568231f23eeff2f2cce3a000f`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2023-03-16-1.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/36934791. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Institui a Frente Parlamentar de Apoio ao Microcrédito e às Microfinanças.
 

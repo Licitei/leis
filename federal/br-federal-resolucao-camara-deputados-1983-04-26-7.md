@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "ff299c5a72ff7a8b989db3b451c4bdc1f54d31b3969430aa3ec26e4e214ba21d"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559348/publicacao/15724432 (capturada em 2026-11-04T20:34:49Z, SHA-256 da fonte `69e2582cb2caf41572cd664d2d0927c81f204bace459953471d5921fb1472fc0`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1983-04-26-7.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559348. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559348/publicacao/15724432 (capturada em 2026-11-04T20:34:49Z, SHA-256 da fonte `69e2582cb2caf41572cd664d2d0927c81f204bace459953471d5921fb1472fc0`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1983-04-26-7.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559348. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: AUTORIZA O SENHOR DEPUTADO EUCLIDES SCALCO A PARTICIPAR DE MISSÃO CULTURAL NO EXTERIOR.
 

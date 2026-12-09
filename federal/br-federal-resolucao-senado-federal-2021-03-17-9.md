@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "0eddb6242dca37c60e2100af00e66cd1924488dd8e47cec980865019a3c18c4c"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/33336065/publicacao/33336495 (capturada em 2026-11-04T20:24:16Z, SHA-256 da fonte `063add4023d72d5404b3bd10f94a0953f54c65da1d8acfb6a91b6c4b186318eb`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2021-03-17-9.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/33336065. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/33336065/publicacao/33336495 (capturada em 2026-11-04T20:24:16Z, SHA-256 da fonte `063add4023d72d5404b3bd10f94a0953f54c65da1d8acfb6a91b6c4b186318eb`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2021-03-17-9.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/33336065. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Institui o Grupo Parlamentar Brasil-Emirados Árabes Unidos.
 

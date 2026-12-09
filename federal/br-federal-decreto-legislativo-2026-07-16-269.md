@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "4c95bd8a2e4c2b9cfa19de625e2124bd18914b27585f070447bff16ccee59233"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/dbf51871-4fd2-48ab-8eed-37f4a01eb242/texto (capturada em 2026-11-04T20:09:13Z, SHA-256 da fonte `c7a1adcc9fc7f8097b61da8a9738fb25ff6938581a0817e8db9cf3e57e0f474e`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-16-269.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43563796. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/dbf51871-4fd2-48ab-8eed-37f4a01eb242/texto (capturada em 2026-11-04T20:09:13Z, SHA-256 da fonte `c7a1adcc9fc7f8097b61da8a9738fb25ff6938581a0817e8db9cf3e57e0f474e`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-16-269.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43563796. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Cultural Esportiva Rodolfense para executar serviço de radiodifusão comunitária no Município de Rodolfo Fernandes, Estado do Rio Grande do Norte.
 

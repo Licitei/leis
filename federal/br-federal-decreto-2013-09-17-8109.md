@@ -24,7 +24,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "d020b2acf9002414c164024bb164027482cc429109f4dbfb46cd1b280b2239ec"
-manifesto: "provas/federal-decretos-8001-9000/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/manifesto.json"
 contrato_versao: 1
 ---
 
@@ -32,13 +32,13 @@ contrato_versao: 1
 
 <!-- nota-edicao:inicio -->
 
-> **Edição histórica — Câmara dos Deputados — LegIn.** Fonte: https://www2.camara.gov.br/legin/fed/decret/2013/decreto-8109-17-setembro-2013-777072-publicacaooriginal-141157-pe.html (capturada em 2026-11-04T20:14:24Z, SHA-256 da fonte `98a27876dceb0f52fb77a93bec9ddd49bf50a76fbf1bb6fdf954cf1b5555752c`, SHA-256 do conteúdo sem script de proteção `98a27876dceb0f52fb77a93bec9ddd49bf50a76fbf1bb6fdf954cf1b5555752c`). Snapshot: `provas/federal-decretos-8001-9000/fontes/camara-D8109.htm.xz`. O acervo não certifica vigência.
+> **Edição histórica — Câmara dos Deputados — LegIn.** Fonte: https://www2.camara.gov.br/legin/fed/decret/2013/decreto-8109-17-setembro-2013-777072-publicacaooriginal-141157-pe.html (capturada em 2026-11-04T20:14:24Z, SHA-256 da fonte `98a27876dceb0f52fb77a93bec9ddd49bf50a76fbf1bb6fdf954cf1b5555752c`, SHA-256 do conteúdo sem script de proteção `98a27876dceb0f52fb77a93bec9ddd49bf50a76fbf1bb6fdf954cf1b5555752c`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/fontes/camara-D8109.htm.xz`. O acervo não certifica vigência.
 >
 > Página oficial da Câmara (publicação original). Notas, remissões, tabelas e trechos riscados da região normativa foram preservados literalmente.
 >
 > Texto entre `~~` é redação superada, vetada ou revogada que a fonte oficial mantém riscada; não é dispositivo em vigor. A presença deste arquivo no acervo não indica vigência.
 >
-> Prova de cobertura fonte→Markdown e reconversão: `provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2013-09-17-8109.json`.
+> Prova de cobertura fonte→Markdown e reconversão: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2013-09-17-8109.json`.
 
 <!-- nota-edicao:fim -->
 

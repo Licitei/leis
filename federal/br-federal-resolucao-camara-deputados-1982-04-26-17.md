@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "29c0e1f34f3750848b724478540161dc4f8218dcf18ecf8a02d6c59d9ecbe252"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559554/publicacao/15726168 (capturada em 2026-11-04T20:35:58Z, SHA-256 da fonte `27932fb9415dad1165ea49388e6f5c35f310133fdee07f461594a7e4991e7283`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1982-04-26-17.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559554. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559554/publicacao/15726168 (capturada em 2026-11-04T20:35:58Z, SHA-256 da fonte `27932fb9415dad1165ea49388e6f5c35f310133fdee07f461594a7e4991e7283`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1982-04-26-17.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559554. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: AUTORIZA O SENHOR DEPUTADO JOSE RIBAMAR MACHADO A PARTICIPAR DE MISSÃO CULTURAL NO EXTERIOR.
 

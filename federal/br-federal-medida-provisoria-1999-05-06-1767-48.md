@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "0ea9d83cbc6534276bff2f49a94dd5fab985bf221e8004dbe54705807b8d74d5"
-manifesto: "provas/mps-pre-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pre-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:1999-05-06;1767-48"
@@ -34,12 +34,12 @@ tipo_catalogo: "MPV-cs"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 1767, reedição 48 de 1999-05-06 — publicação original com anexos Câmara.** Fonte: https://normas.leg.br/api/public/binario/c283288b-aced-4d2f-8add-72ed1f5ce99f/texto (capturada em 2026-11-04T19:31:58Z, SHA-256 `cb458e7c669e2454583b5582db4247853837ddbc7bb3591c3b57dfae0af399b8`). Snapshot: `provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1999-05-06-1767-48.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 1767, reedição 48 de 1999-05-06 — publicação original com anexos Câmara.** Fonte: https://normas.leg.br/api/public/binario/c283288b-aced-4d2f-8add-72ed1f5ce99f/texto (capturada em 2026-11-04T19:31:58Z, SHA-256 `cb458e7c669e2454583b5582db4247853837ddbc7bb3591c3b57dfae0af399b8`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1999-05-06-1767-48.html.xz`. O acervo não certifica vigência.
 >
 > Série histórica pré-EC 32/2001 (issue #95). Tipo de catálogo: `MPV-cs`. Identidade `numero[-reedicao]` preservada; não fundir com a numeração contínua pós-11/09/2001 (#84).
 >
 > Anexos recuperados da Câmara (LexML→norma-pe), `.doc`→HTML→Markdown, no lugar do placeholder oficial do HTML normas.leg.br:
-> - `https://www2.camara.leg.br/legin/fed/medpro/1999/medidaprovisoria-1767-48-6-maio-1999-372709-anexo-pe.doc` (SHA-256 `83b4a65804b4f374a2a7eea96daf7b69186e051450927fd80e1c3d197086919d`, snapshot `provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-1999-05-06-1767-48.0.medidaprovisoria-1767-48-6-maio-1999-372709-anexo-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/1999/medidaprovisoria-1767-48-6-maio-1999-372709-anexo-pe.doc` (SHA-256 `83b4a65804b4f374a2a7eea96daf7b69186e051450927fd80e1c3d197086919d`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-1999-05-06-1767-48.0.medidaprovisoria-1767-48-6-maio-1999-372709-anexo-pe.doc.xz`)
 >
 > Conversão/efeitos somente com evidência documentada; filtros #70 / rastreador #83.
 

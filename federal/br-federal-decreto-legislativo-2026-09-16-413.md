@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "6584ff44788e164fbf5cbfa94a71ab4ccfe1ce3a53cb1bd2e6096a8e29eab8c2"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/1cfe8467-e0c9-4b2c-b467-6197a552af0b/texto (capturada em 2026-11-04T19:50:13Z, SHA-256 da fonte `fde383d32628305eb6af4665c3f9e533bb7e3bdbf34d8f8e3c5aec3523f3d6cc`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-09-16-413.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43927548. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/1cfe8467-e0c9-4b2c-b467-6197a552af0b/texto (capturada em 2026-11-04T19:50:13Z, SHA-256 da fonte `fde383d32628305eb6af4665c3f9e533bb7e3bdbf34d8f8e3c5aec3523f3d6cc`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-09-16-413.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43927548. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a concessão outorgada à Rádio Difusora Alto Vale Ltda. para explorar serviço de radiodifusão sonora em onda média, posteriormente adaptado para o serviço de radiodifusão sonora em frequência modulada, no Município de Rio do Sul, Estado de Santa Catarina.
 

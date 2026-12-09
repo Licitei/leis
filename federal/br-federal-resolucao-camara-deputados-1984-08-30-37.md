@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "9e1040da7ecbb364575b7e243e6fd4ed7e2da8adf7c362ac51f8bc2efb95ba59"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559917/publicacao/15822748 (capturada em 2026-11-04T20:31:37Z, SHA-256 da fonte `6e69846a9e6cc0c1d9fbb725be58c563662640d6bede3a241f9a3e11f7161729`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-08-30-37.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559917. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559917/publicacao/15822748 (capturada em 2026-11-04T20:31:37Z, SHA-256 da fonte `6e69846a9e6cc0c1d9fbb725be58c563662640d6bede3a241f9a3e11f7161729`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-08-30-37.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559917. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: ALTERA O ANEXO II A RESOLUÇÃO 36, DE 24 DE OUTUBRO DE 1983, E DA OUTRAS PROVIDENCIAS.
 

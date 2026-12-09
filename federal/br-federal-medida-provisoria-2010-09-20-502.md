@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "93018ec41dded6378960e340b0da966cf1c2ec61e20d3afc2f61d74d8826308c"
-manifesto: "provas/mps-pos-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pos-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:2010-09-20;502"
@@ -33,7 +33,7 @@ urn: "urn:lex:br:federal:medida.provisoria:2010-09-20;502"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 502 de 2010-09-20 — publicação original (normas.leg.br/Senado).** Fonte: https://normas.leg.br/api/public/binario/fb0ac057-f275-460f-bae6-a53bba017ac4/texto (capturada em 2026-11-04T19:19:15Z, SHA-256 `3e8b111c099799b10f3adcc92970fd156b6e46d66323f34cd15b945b4e0f918d`). Snapshot: `provas/mps-pos-ec32/fontes/br-federal-medida-provisoria-2010-09-20-502.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 502 de 2010-09-20 — publicação original (normas.leg.br/Senado).** Fonte: https://normas.leg.br/api/public/binario/fb0ac057-f275-460f-bae6-a53bba017ac4/texto (capturada em 2026-11-04T19:19:15Z, SHA-256 `3e8b111c099799b10f3adcc92970fd156b6e46d66323f34cd15b945b4e0f918d`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/fontes/br-federal-medida-provisoria-2010-09-20-502.html.xz`. O acervo não certifica vigência.
 >
 > Série pós-EC 32/2001 (numeração contínua sem reedição). Não fundir com MPs/reedições anteriores a 11/09/2001 (issue #95).
 >

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "6fee92866ca99afc10b070e1e5310442a4b5be2482f3823d3b48618e40e08d14"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/561105/publicacao/15647412 (capturada em 2026-11-04T19:48:28Z, SHA-256 da fonte `adcd82da96c1efd7fbd7c2c3aaa64220e3148543f918e346a8e41cf6148a573d`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-1987-05-04-1.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561105. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/561105/publicacao/15647412 (capturada em 2026-11-04T19:48:28Z, SHA-256 da fonte `adcd82da96c1efd7fbd7c2c3aaa64220e3148543f918e346a8e41cf6148a573d`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-1987-05-04-1.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561105. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: INTRODUZ DISPOSIÇÕES ESPECIAIS NO REGIMENTO COMUM A VIGORAREM DURANTE O PERIODO DE FUNCIONAMENTO DA ASSEMBLEIA NACIONAL CONSTITUINTE.
 

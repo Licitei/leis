@@ -28,7 +28,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "13119488c500bebf32e492f6b1e09918f0b28725f4095b9a6bb70de2cde44047"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 status_publicacao: "publicado-corpo-parcial"
 corpo_status: "parcial-remissao-explicita"
@@ -38,7 +38,7 @@ remissoes_literais: ["O texto do Acordo acima citado está publicado no Diário 
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/a4177472-4a07-47b4-843e-c826d0589c8f/texto (capturada em 2026-11-04T19:51:00Z, SHA-256 da fonte `fc0c173271f07aaaebdad41cda5c951808aef48414afb77b5849effc2352ee57`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-09-04-387.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43755299. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/a4177472-4a07-47b4-843e-c826d0589c8f/texto (capturada em 2026-11-04T19:51:00Z, SHA-256 da fonte `fc0c173271f07aaaebdad41cda5c951808aef48414afb77b5849effc2352ee57`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-09-04-387.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43755299. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o texto do Acordo Internacional do Café de 2022, assinado na 134ª Sessão do Conselho Internacional do Café, em 7 de outubro de 2022.
 

@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "ddae6e0f24448e52d36ac2c46b05069ebc068ff60139b21a5996b6892e13caad"
-manifesto: "provas/decretos-leis-lacunas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "decreto-lei"
 urn: "urn:lex:br:federal:decreto.lei:1941-04-26;3212"
@@ -34,7 +34,7 @@ tipo_catalogo: "DEL"
 
 <!-- nota-edicao:inicio -->
 
-> **Decreto-Lei nº 3212 de 1941-04-26 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/b0cd0b29-09bc-4637-9429-6ab614cce5e6/texto (capturada em 2026-11-04T20:46:28Z, SHA-256 `0607523085b596084bd8e61305b70ccb34b6cf7cd472a87a47e6b5f9d719c919`). Snapshot: `provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1941-04-26-3212.html.xz`. O acervo não certifica vigência.
+> **Decreto-Lei nº 3212 de 1941-04-26 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/b0cd0b29-09bc-4637-9429-6ab614cce5e6/texto (capturada em 2026-11-04T20:46:28Z, SHA-256 `0607523085b596084bd8e61305b70ccb34b6cf7cd472a87a47e6b5f9d719c919`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1941-04-26-3212.html.xz`. O acervo não certifica vigência.
 >
 > Tipo de catálogo Senado: `DEL`. Subtipo `DEL-mpv` (se aplicável) é preservado; vínculos de conversão em MPV exigem evidência própria, sem fusão de documentos.
 >

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "e87e88d2aaeda41ec8ad29e0beac4bd54727c8e3efebc50ee9a04a562b636641"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559771/publicacao/15723523 (capturada em 2026-11-04T20:27:09Z, SHA-256 da fonte `a9452b8a500cb63298b97f6065f624f6af05d8be5b2e26fe78aae7ff794ca2de`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1985-08-12-28.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559771. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559771/publicacao/15723523 (capturada em 2026-11-04T20:27:09Z, SHA-256 da fonte `a9452b8a500cb63298b97f6065f624f6af05d8be5b2e26fe78aae7ff794ca2de`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1985-08-12-28.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559771. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: AUTORIZA O SENHOR DEPUTADO MARCOS LIMA A PARTICIPAR DE MISSÃO CULTURAL NO EXTERIOR.
 

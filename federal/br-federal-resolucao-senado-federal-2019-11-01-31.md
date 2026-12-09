@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "28ce4a2db06b75bb09aa46b4f043fcec29a0915c8d94ea7c77f7be8b3eba72f4"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/31634523/publicacao/31634784 (capturada em 2026-11-04T20:26:29Z, SHA-256 da fonte `ffd7d6d1aa2933527537f0321c759817bf5ec01acf68dbcd096473cd0844ce25`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2019-11-01-31.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/31634523. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/31634523/publicacao/31634784 (capturada em 2026-11-04T20:26:29Z, SHA-256 da fonte `ffd7d6d1aa2933527537f0321c759817bf5ec01acf68dbcd096473cd0844ce25`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2019-11-01-31.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/31634523. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Institui o Grupo Parlamentar Brasil-Reino Unido.
 

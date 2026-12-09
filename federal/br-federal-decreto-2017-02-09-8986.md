@@ -24,7 +24,7 @@ tabelas: 1
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "c501e8e9e6f73e20734941df5e7726ee8a182bc0bee7ca4bfc59b02bfbd2a11b"
-manifesto: "provas/federal-decretos-8001-9000/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/manifesto.json"
 contrato_versao: 1
 ---
 
@@ -32,7 +32,7 @@ contrato_versao: 1
 
 <!-- nota-edicao:inicio -->
 
-> **Edição histórica — Presidência da República — Planalto.** Fonte: https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2017/decreto/D8986.htm (capturada em 2026-11-04T20:44:30Z, SHA-256 da fonte `f8b4c6050275e3a8f3c09cdef6eb31299ff971749fc4bf2f0aacf11724968d73`, SHA-256 do conteúdo sem script de proteção `49e3c6f7a056fbbddc4a2db5916344dad5e3419dae85ba9ca916170e58d840e3`). Snapshot: `provas/federal-decretos-8001-9000/fontes/planalto-D8986.htm.xz`. O acervo não certifica vigência.
+> **Edição histórica — Presidência da República — Planalto.** Fonte: https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2017/decreto/D8986.htm (capturada em 2026-11-04T20:44:30Z, SHA-256 da fonte `f8b4c6050275e3a8f3c09cdef6eb31299ff971749fc4bf2f0aacf11724968d73`, SHA-256 do conteúdo sem script de proteção `49e3c6f7a056fbbddc4a2db5916344dad5e3419dae85ba9ca916170e58d840e3`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/fontes/planalto-D8986.htm.xz`. O acervo não certifica vigência.
 >
 > Página oficial do Planalto. Notas, remissões, tabelas e trechos riscados da página foram preservados literalmente. Não é republicação isolada do DOU.
 >
@@ -40,7 +40,7 @@ contrato_versao: 1
 >
 > Este texto não substitui o publicado no DOU de 10.2.2017
 >
-> Prova de cobertura fonte→Markdown e reconversão: `provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2017-02-09-8986.json`.
+> Prova de cobertura fonte→Markdown e reconversão: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2017-02-09-8986.json`.
 >
 > 1 tabela(s) da fonte foram convertidas para Markdown/`<table>` no corpo.
 

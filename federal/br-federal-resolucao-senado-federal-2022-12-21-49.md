@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "570cc6e367c60b1a76174701e1b5310926cedcc5d58676e2a46b23d3e2547414"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/36820727/publicacao/36820861 (capturada em 2026-11-04T20:20:23Z, SHA-256 da fonte `8f55bf50b8c47638810e2b2b75718934d52b752bea5ab965b50844b1800441f1`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2022-12-21-49.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/36820727. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/36820727/publicacao/36820861 (capturada em 2026-11-04T20:20:23Z, SHA-256 da fonte `8f55bf50b8c47638810e2b2b75718934d52b752bea5ab965b50844b1800441f1`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2022-12-21-49.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/36820727. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Institui a Frente Parlamentar Evangélica.
 

@@ -1,6 +1,6 @@
 <!-- nota-edicao:inicio -->
 
-> **Lei Orgânica do Município de Maceió/AL (IBGE 2704302), recuperada de fonte oficial da Câmara Municipal.** Fonte: https://www.maceio.al.leg.br/documentos/docs/doc.php?filepath=publicacoes&id=1 (listagem https://www.maceio.al.leg.br/publicacoes — título «Lei Orgânica de Maceió», data 18/12/2020). Captura em 2026-11-04T21:09:02Z. SHA-256 do PDF `5b0de1590ef54cb68252bfcc336211815ae8401addde8b9b4e1f77b5d414b568`. Snapshot: `provas/nordeste-lei-14133/capitais/2704302/fontes/br-municipal-2704302-lei-organica.pdf.xz`.
+> **Lei Orgânica do Município de Maceió/AL (IBGE 2704302), recuperada de fonte oficial da Câmara Municipal.** Fonte: https://www.maceio.al.leg.br/documentos/docs/doc.php?filepath=publicacoes&id=1 (listagem https://www.maceio.al.leg.br/publicacoes — título «Lei Orgânica de Maceió», data 18/12/2020). Captura em 2026-11-04T21:09:02Z. SHA-256 do PDF `5b0de1590ef54cb68252bfcc336211815ae8401addde8b9b4e1f77b5d414b568`. Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/nordeste-lei-14133/capitais/2704302/fontes/br-municipal-2704302-lei-organica.pdf.xz`.
 >
 > Texto integral extraído do PDF (pdftotext -raw), 85 págs. Inclui índice alfabético-remissivo do próprio PDF. **Não certifica vigência.** Colação visual página-a-página contra edição oficial: **desconhecido**. Emendas posteriores à edição da fonte permanecem a inventariar. SAPL maceio.al.leg.br inacessível (DNS) neste ambiente — bloqueio ≠ ausência.
 

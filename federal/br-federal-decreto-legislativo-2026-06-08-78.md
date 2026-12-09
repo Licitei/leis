@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "8f6cba127cda828b53758224a0fb01327a43dbc7b9736f9a9a4d1fa705e5f57d"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/d40c6e01-82d6-4e86-82ae-c86c231e900c/texto (capturada em 2026-11-05T12:56:00Z, SHA-256 da fonte `7a4c9903105f1ff82952bb10ec7e30f4a330817f64cc89b8e570ed1680ecf509`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-78.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43383280. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/d40c6e01-82d6-4e86-82ae-c86c231e900c/texto (capturada em 2026-11-05T12:56:00Z, SHA-256 da fonte `7a4c9903105f1ff82952bb10ec7e30f4a330817f64cc89b8e570ed1680ecf509`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-78.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43383280. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Comunitária de Arapuá para executar serviço de radiodifusão comunitária no Município de Três Lagoas, Estado de Mato Grosso do Sul.
 

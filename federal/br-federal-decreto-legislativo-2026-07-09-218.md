@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "33a55990f48dbea863eea24b21733cdedbffdbcf5007caea6df012d396477e0f"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/7509a6b1-eea0-4b47-b04e-62d7974156b6/texto (capturada em 2026-11-04T20:10:06Z, SHA-256 da fonte `9bcfac457ef78657433d20e68f984be05b63ba5647f0021f18f468ad1e99d87a`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-09-218.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43537550. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/7509a6b1-eea0-4b47-b04e-62d7974156b6/texto (capturada em 2026-11-04T20:10:06Z, SHA-256 da fonte `9bcfac457ef78657433d20e68f984be05b63ba5647f0021f18f468ad1e99d87a`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-09-218.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43537550. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à ACIR - Associação Comunitária Itaipava de Radiodifusão para executar serviço de radiodifusão comunitária no Município de Petrópolis, Estado do Rio de Janeiro.
 

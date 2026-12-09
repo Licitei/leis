@@ -25,7 +25,7 @@ tabelas: 5
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "8ec73d07f82d20b631987c54dd7d83e2cbdc5062ec8ee7b61a5a505b0d4cae97"
-manifesto: "provas/mps-pos-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pos-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:2002-12-20;90"
@@ -33,15 +33,15 @@ urn: "urn:lex:br:federal:medida.provisoria:2002-12-20;90"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 90 de 2002-12-20 — publicação original (normas.leg.br/Senado)** com anexos Câmara.** Fonte corpo: https://normas.leg.br/api/public/binario/5c8c22f7-0869-4c3a-9e2f-84c231075aac/texto (capturada em 2026-11-04T19:17:11Z, SHA-256 `0810454c02928802b8a6487dd2a57768240ab6d66a70eeb4da5843bba3432bdd`). Snapshot: `provas/mps-pos-ec32/fontes/br-federal-medida-provisoria-2002-12-20-90.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 90 de 2002-12-20 — publicação original (normas.leg.br/Senado)** com anexos Câmara.** Fonte corpo: https://normas.leg.br/api/public/binario/5c8c22f7-0869-4c3a-9e2f-84c231075aac/texto (capturada em 2026-11-04T19:17:11Z, SHA-256 `0810454c02928802b8a6487dd2a57768240ab6d66a70eeb4da5843bba3432bdd`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/fontes/br-federal-medida-provisoria-2002-12-20-90.html.xz`. O acervo não certifica vigência.
 >
 > Série pós-EC 32/2001 (numeração contínua sem reedição). Não fundir com MPs/reedições anteriores a 11/09/2001 (issue #95).
 >
 > Vínculos declarados na fonte (sem inferência de vigência): Medida Provisória nº 90/2002 : Lei nº 10.656 de 22/04/2003 (https://www.congressonacional.leg.br/materias/pesquisa/-/materia/53876)
 >
 > Anexos recuperados da Câmara dos Deputados (ficha LexML→norma-pe), convertidos de `.doc` via LibreOffice→HTML→Markdown, substituindo o placeholder oficial de anexo/tabela do HTML normas.leg.br:
-> - `https://www2.camara.leg.br/legin/fed/medpro/2002/medidaprovisoria-90-20-dezembro-2002-491636-anexo1-pe.doc` (SHA-256 `97c6f308e1b5f0de8ea6e4728de0e467101e8e76a1f11e3897cfc8a963729304`, snapshot `provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2002-12-20-90.0.medidaprovisoria-90-20-dezembro-2002-491636-anexo1-pe.doc.xz`)
-> - `https://www2.camara.leg.br/legin/fed/medpro/2002/medidaprovisoria-90-20-dezembro-2002-491636-anexo2-pe.doc` (SHA-256 `cf5e7e6a4febc740644015409edf7ab474a82248624f277ae12995674ecd8c44`, snapshot `provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2002-12-20-90.1.medidaprovisoria-90-20-dezembro-2002-491636-anexo2-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/2002/medidaprovisoria-90-20-dezembro-2002-491636-anexo1-pe.doc` (SHA-256 `97c6f308e1b5f0de8ea6e4728de0e467101e8e76a1f11e3897cfc8a963729304`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2002-12-20-90.0.medidaprovisoria-90-20-dezembro-2002-491636-anexo1-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/2002/medidaprovisoria-90-20-dezembro-2002-491636-anexo2-pe.doc` (SHA-256 `cf5e7e6a4febc740644015409edf7ab474a82248624f277ae12995674ecd8c44`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2002-12-20-90.1.medidaprovisoria-90-20-dezembro-2002-491636-anexo2-pe.doc.xz`)
 >
 > Situação parlamentar, conversão em lei, rejeição ou perda de eficácia exigem evidência própria; ausência de arquivo ou tipo de catálogo não as substitui.
 

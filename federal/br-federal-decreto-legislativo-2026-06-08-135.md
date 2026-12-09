@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "25c52af5fa541f974979156a3a7f70aa7fc63ea554d19ee8f38ebabbc9480c9e"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/f8c2839e-7bc7-4246-a345-23ea58773485/texto (capturada em 2026-11-04T20:13:42Z, SHA-256 da fonte `5d121b10b0f7165c81e1fc8cdc2121fed703973edf8167a7320a19727031dd26`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-135.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43381929. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/f8c2839e-7bc7-4246-a345-23ea58773485/texto (capturada em 2026-11-04T20:13:42Z, SHA-256 da fonte `5d121b10b0f7165c81e1fc8cdc2121fed703973edf8167a7320a19727031dd26`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-135.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43381929. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a permissão outorgada à Andrômeda Radiodifusão Ltda. para explorar serviço de radiodifusão sonora em frequência modulada no Município de Pelotas, Estado do Rio Grande do Sul.
 

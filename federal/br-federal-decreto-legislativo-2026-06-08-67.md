@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "b3f18f38824d8ef8c22bab7fec4498b9e08bd0045b4c2697802160a474ac743c"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/33ef0572-3f5f-4576-a6b2-aa4a84c6ec2d/texto (capturada em 2026-11-05T12:57:06Z, SHA-256 da fonte `5275ea65a17371ff9bbabdcc0c7b92ee3e093959ba9a458bf3a2ea1c5884c88a`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-67.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43381762. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/33ef0572-3f5f-4576-a6b2-aa4a84c6ec2d/texto (capturada em 2026-11-05T12:57:06Z, SHA-256 da fonte `5275ea65a17371ff9bbabdcc0c7b92ee3e093959ba9a458bf3a2ea1c5884c88a`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-67.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43381762. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Cultural Comunitária Rádio Livre para executar serviço de radiodifusão comunitária no Município de Ipiaú, Estado da Bahia.
 

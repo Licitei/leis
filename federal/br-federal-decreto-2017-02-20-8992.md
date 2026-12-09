@@ -24,7 +24,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "b06712b99f97a4a1432a2b3000a3c51d36375d12859a3acff936ce2099f34427"
-manifesto: "provas/federal-decretos-8001-9000/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/manifesto.json"
 contrato_versao: 1
 ---
 
@@ -32,13 +32,13 @@ contrato_versao: 1
 
 <!-- nota-edicao:inicio -->
 
-> **Edição histórica — Câmara dos Deputados — LegIn.** Fonte: https://www2.camara.gov.br/legin/fed/decret/2017/decreto-8992-20-fevereiro-2017-784339-publicacaooriginal-152009-pe.html (capturada em 2026-11-04T20:37:37Z, SHA-256 da fonte `d62f1979bcbda1890818d71ec1de3163cddeaff8307d8d733deba5fa0394fe4b`, SHA-256 do conteúdo sem script de proteção `d62f1979bcbda1890818d71ec1de3163cddeaff8307d8d733deba5fa0394fe4b`). Snapshot: `provas/federal-decretos-8001-9000/fontes/camara-D8992.htm.xz`. O acervo não certifica vigência.
+> **Edição histórica — Câmara dos Deputados — LegIn.** Fonte: https://www2.camara.gov.br/legin/fed/decret/2017/decreto-8992-20-fevereiro-2017-784339-publicacaooriginal-152009-pe.html (capturada em 2026-11-04T20:37:37Z, SHA-256 da fonte `d62f1979bcbda1890818d71ec1de3163cddeaff8307d8d733deba5fa0394fe4b`, SHA-256 do conteúdo sem script de proteção `d62f1979bcbda1890818d71ec1de3163cddeaff8307d8d733deba5fa0394fe4b`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/fontes/camara-D8992.htm.xz`. O acervo não certifica vigência.
 >
 > Página oficial da Câmara (publicação original). Notas, remissões, tabelas e trechos riscados da região normativa foram preservados literalmente.
 >
 > Texto entre `~~` é redação superada, vetada ou revogada que a fonte oficial mantém riscada; não é dispositivo em vigor. A presença deste arquivo no acervo não indica vigência.
 >
-> Prova de cobertura fonte→Markdown e reconversão: `provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2017-02-20-8992.json`.
+> Prova de cobertura fonte→Markdown e reconversão: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2017-02-20-8992.json`.
 
 <!-- nota-edicao:fim -->
 

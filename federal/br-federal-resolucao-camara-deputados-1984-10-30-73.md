@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "19724d9e2b924f454fdd87f17727163655fa732566a3ee1c39edb70590dd202b"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560287/publicacao/15726788 (capturada em 2026-11-04T20:30:06Z, SHA-256 da fonte `652e0e4a3e22e1e266cbb685ef8b0b0e4bb80d5e6ba60a9a55875aa48c7962f2`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-10-30-73.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560287. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560287/publicacao/15726788 (capturada em 2026-11-04T20:30:06Z, SHA-256 da fonte `652e0e4a3e22e1e266cbb685ef8b0b0e4bb80d5e6ba60a9a55875aa48c7962f2`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-10-30-73.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560287. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: AUTORIZA O SENHOR DEPUTADO NELSON MORRO A PARTICIPAR DE MISSÃO CULTURAL NO EXTERIOR.
 

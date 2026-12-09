@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "7b922536ba99cd0f91aa7a6acf668a6895322dd2cc2f918675fe5d016f698dc9"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/16ee3826-8a27-4ec8-990e-ea14f8e04799/texto (capturada em 2026-11-04T20:10:00Z, SHA-256 da fonte `f863d63175263967438942fcfb9e309fd563cb9b803d0d13fe2ee80f45286c25`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-09-214.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43537454. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/16ee3826-8a27-4ec8-990e-ea14f8e04799/texto (capturada em 2026-11-04T20:10:00Z, SHA-256 da fonte `f863d63175263967438942fcfb9e309fd563cb9b803d0d13fe2ee80f45286c25`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-09-214.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43537454. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Fundação Beneficente Rosal da Liberdade para executar serviço de radiodifusão comunitária no Município de Redenção, Estado do Ceará.
 

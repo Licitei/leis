@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "e381356fc5f0d391e48ae87c81cfd1d336407a4f91bc51c60ed3fe4292d07101"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/41672458/publicacao/41675099 (capturada em 2026-11-04T19:54:39Z, SHA-256 da fonte `3f6cbffa9ea81aba5aa4e1761eec0c948a667a0a2d244dd9b88aadf5e95fc887`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2025-11-06-33.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41672458. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/41672458/publicacao/41675099 (capturada em 2026-11-04T19:54:39Z, SHA-256 da fonte `3f6cbffa9ea81aba5aa4e1761eec0c948a667a0a2d244dd9b88aadf5e95fc887`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2025-11-06-33.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41672458. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza a União a contratar operação de crédito externo no valor de até US$ 35.000.000,00 (trinta e cinco milhões de dólares dos Estados Unidos da América).
 

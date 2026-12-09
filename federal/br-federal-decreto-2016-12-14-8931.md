@@ -24,7 +24,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "440dca68258bbdcf8f020f50ea1a1eea7ce7297dcf124782d6e9323c28c93d92"
-manifesto: "provas/federal-decretos-8001-9000/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/manifesto.json"
 contrato_versao: 1
 ---
 
@@ -32,13 +32,13 @@ contrato_versao: 1
 
 <!-- nota-edicao:inicio -->
 
-> **Edição histórica — Câmara dos Deputados — LegIn.** Fonte: https://www2.camara.gov.br/legin/fed/decret/2016/decreto-8931-14-dezembro-2016-784020-publicacaooriginal-151546-pe.html (capturada em 2026-11-04T20:34:54Z, SHA-256 da fonte `75d90f0752dd3a365cc8bd700298644c1bbb42d36f1fdc21821d12603983653a`, SHA-256 do conteúdo sem script de proteção `75d90f0752dd3a365cc8bd700298644c1bbb42d36f1fdc21821d12603983653a`). Snapshot: `provas/federal-decretos-8001-9000/fontes/camara-D8931.htm.xz`. O acervo não certifica vigência.
+> **Edição histórica — Câmara dos Deputados — LegIn.** Fonte: https://www2.camara.gov.br/legin/fed/decret/2016/decreto-8931-14-dezembro-2016-784020-publicacaooriginal-151546-pe.html (capturada em 2026-11-04T20:34:54Z, SHA-256 da fonte `75d90f0752dd3a365cc8bd700298644c1bbb42d36f1fdc21821d12603983653a`, SHA-256 do conteúdo sem script de proteção `75d90f0752dd3a365cc8bd700298644c1bbb42d36f1fdc21821d12603983653a`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/fontes/camara-D8931.htm.xz`. O acervo não certifica vigência.
 >
 > Página oficial da Câmara (publicação original). Notas, remissões, tabelas e trechos riscados da região normativa foram preservados literalmente.
 >
 > Texto entre `~~` é redação superada, vetada ou revogada que a fonte oficial mantém riscada; não é dispositivo em vigor. A presença deste arquivo no acervo não indica vigência.
 >
-> Prova de cobertura fonte→Markdown e reconversão: `provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2016-12-14-8931.json`.
+> Prova de cobertura fonte→Markdown e reconversão: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2016-12-14-8931.json`.
 
 <!-- nota-edicao:fim -->
 

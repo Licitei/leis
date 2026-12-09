@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "6a698b2a185c3545d505c5a2035d68a5fb519c0e79f6d4c71ae5577cd64103f6"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/40660654/publicacao/40665016 (capturada em 2026-11-04T20:14:03Z, SHA-256 da fonte `6b52d56b1ecd426b49ea06e20f11e1b867a2ed69aea75a438928e1fc192089d1`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2025-04-29-5.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/40660654. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/40660654/publicacao/40665016 (capturada em 2026-11-04T20:14:03Z, SHA-256 da fonte `6b52d56b1ecd426b49ea06e20f11e1b867a2ed69aea75a438928e1fc192089d1`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2025-04-29-5.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/40660654. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Banco Nacional de Desenvolvimento Econômico e Social (BNDES) a contratar operação de crédito externo com a Japan International Cooperation Agency (Jica), com garantia da União, no valor de até ¥ 30.000.000.000,00 (trinta bilhões de ienes).
 

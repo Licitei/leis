@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "8ae9b6d5042070e65289e9485bd86bba80e31b3dba4acdb37b133d8075472bd0"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/39978773/publicacao/43668869 (capturada em 2026-11-04T20:14:34Z, SHA-256 da fonte `7ba66e42e7e0d554c2220433942b28b259d6f422d979466ecf4bda7966a905e6`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2024-12-19-53.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/39978773. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/39978773/publicacao/43668869 (capturada em 2026-11-04T20:14:34Z, SHA-256 da fonte `7ba66e42e7e0d554c2220433942b28b259d6f422d979466ecf4bda7966a905e6`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2024-12-19-53.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/39978773. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Estado de Sergipe a contratar operação de crédito externo com o Banco Internacional para Reconstrução e Desenvolvimento (Bird), com garantia da República Federativa do Brasil, no valor de US$ 110.000.000,00 (cento e dez milhões de dólares dos Estados Unidos da América).
 

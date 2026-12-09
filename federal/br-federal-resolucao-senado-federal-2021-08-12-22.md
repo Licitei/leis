@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "979fd9972adda25a333fd8e2a3d16cbbb4ec879525e9419aafd252a9d51a2ed7"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/34857596/publicacao/35004224 (capturada em 2026-11-04T20:23:39Z, SHA-256 da fonte `755cc7d7e3077154fab833f51b114e8d63d16b783a73428ec98f09c99c56b582`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2021-08-12-22.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/34857596. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/34857596/publicacao/35004224 (capturada em 2026-11-04T20:23:39Z, SHA-256 da fonte `755cc7d7e3077154fab833f51b114e8d63d16b783a73428ec98f09c99c56b582`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2021-08-12-22.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/34857596. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Denomina Espaço Senador Arolde de Oliveira as salas de número 20 a 22 da Ala Senador Teotônio Vilela, no Senado Federal.
 

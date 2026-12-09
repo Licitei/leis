@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "686293176e4a4e1b349a2839da5d47a4140e86f5a069f2ad18c9d3c250a251f0"
-manifesto: "provas/mps-pre-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pre-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:2001-03-27;2113-29"
@@ -34,13 +34,13 @@ tipo_catalogo: "MPV-cs"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 2113, reedição 29 de 2001-03-27 — publicação original com anexos Câmara.** Fonte: https://normas.leg.br/api/public/binario/c6f163ba-5f2f-4dfa-aa1b-9aa46b8a63df/texto (capturada em 2026-11-04T19:21:05Z, SHA-256 `f51778315d93e3a09849fd90c60bf6d43f1a0cdec106e47aff3679b73a1550e7`). Snapshot: `provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-2001-03-27-2113-29.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 2113, reedição 29 de 2001-03-27 — publicação original com anexos Câmara.** Fonte: https://normas.leg.br/api/public/binario/c6f163ba-5f2f-4dfa-aa1b-9aa46b8a63df/texto (capturada em 2026-11-04T19:21:05Z, SHA-256 `f51778315d93e3a09849fd90c60bf6d43f1a0cdec106e47aff3679b73a1550e7`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-2001-03-27-2113-29.html.xz`. O acervo não certifica vigência.
 >
 > Série histórica pré-EC 32/2001 (issue #95). Tipo de catálogo: `MPV-cs`. Identidade `numero[-reedicao]` preservada; não fundir com a numeração contínua pós-11/09/2001 (#84).
 >
 > Anexos recuperados da Câmara (LexML→norma-pe), `.doc`→HTML→Markdown, no lugar do placeholder oficial do HTML normas.leg.br:
-> - `https://www2.camara.leg.br/legin/fed/medpro/2001/medidaprovisoria-2113-29-27-marco-2001-367198-anexo1-pe.doc` (SHA-256 `2cefb1ee2f62e9761b86f6c94d9470da927afc9c36c723569b8bc1a5a42881e4`, snapshot `provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-2001-03-27-2113-29.0.medidaprovisoria-2113-29-27-marco-2001-367198-anexo1-pe.doc.xz`)
-> - `https://www2.camara.leg.br/legin/fed/medpro/2001/medidaprovisoria-2113-29-27-marco-2001-367198-anexo2-pe.doc` (SHA-256 `4b82750ba111dcf2b9433da87c609d6c7e40666091fc298c5ca4febe50274b78`, snapshot `provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-2001-03-27-2113-29.1.medidaprovisoria-2113-29-27-marco-2001-367198-anexo2-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/2001/medidaprovisoria-2113-29-27-marco-2001-367198-anexo1-pe.doc` (SHA-256 `2cefb1ee2f62e9761b86f6c94d9470da927afc9c36c723569b8bc1a5a42881e4`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-2001-03-27-2113-29.0.medidaprovisoria-2113-29-27-marco-2001-367198-anexo1-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/2001/medidaprovisoria-2113-29-27-marco-2001-367198-anexo2-pe.doc` (SHA-256 `4b82750ba111dcf2b9433da87c609d6c7e40666091fc298c5ca4febe50274b78`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-2001-03-27-2113-29.1.medidaprovisoria-2113-29-27-marco-2001-367198-anexo2-pe.doc.xz`)
 >
 > Conversão/efeitos somente com evidência documentada; filtros #70 / rastreador #83.
 

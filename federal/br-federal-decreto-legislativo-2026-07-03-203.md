@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "abb17ee655bc9163f7078ca81c7f43bde21e428ee403fe57ce80375b881b8844"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/77be12ac-8617-4750-9ec3-293bbf258ed8/texto (capturada em 2026-11-04T20:11:08Z, SHA-256 da fonte `ffa475ba54fb1eeff0cd8b896a9494e1f2f5d6dc343789fc62fe8e5c15585d98`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-03-203.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43485728. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/77be12ac-8617-4750-9ec3-293bbf258ed8/texto (capturada em 2026-11-04T20:11:08Z, SHA-256 da fonte `ffa475ba54fb1eeff0cd8b896a9494e1f2f5d6dc343789fc62fe8e5c15585d98`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-03-203.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43485728. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a concessão outorgada à Rádio Esperança Ltda. para explorar serviço de radiodifusão sonora em onda média de âmbito nacional no Município de Porto Alegre, Estado do Rio Grande do Sul.
 

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "d7d5b9a2c4d3879f23c5aba39de26bc3fd141f83e20b6fdb97e93b1b10749c50"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/5e709c89-2fa5-42db-86a0-5b8d6dc7e01f/texto (capturada em 2026-11-04T20:13:10Z, SHA-256 da fonte `d75126f65c9f99cc4ef1d8e6f429df99f8c4fa82ccf373ac129952bff3bbf942`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-91.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43384084. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/5e709c89-2fa5-42db-86a0-5b8d6dc7e01f/texto (capturada em 2026-11-04T20:13:10Z, SHA-256 da fonte `d75126f65c9f99cc4ef1d8e6f429df99f8c4fa82ccf373ac129952bff3bbf942`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-91.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43384084. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que outorga permissão à Rádio Tropical de Ponte Nova Ltda. para explorar serviço de radiodifusão sonora em frequência modulada no Município de Ponte Nova, Estado de Minas Gerais.
 

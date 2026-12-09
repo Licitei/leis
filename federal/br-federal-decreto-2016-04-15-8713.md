@@ -24,7 +24,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "9cafa4867d867a7afaec529895c7ad6476fe9939132a29825ce1f25326b38d55"
-manifesto: "provas/federal-decretos-8001-9000/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/manifesto.json"
 contrato_versao: 1
 ---
 
@@ -32,13 +32,13 @@ contrato_versao: 1
 
 <!-- nota-edicao:inicio -->
 
-> **Edição histórica — Câmara dos Deputados — LegIn.** Fonte: https://www2.camara.gov.br/legin/fed/decret/2016/decreto-8713-15-abril-2016-782902-publicacaooriginal-150113-pe.html (capturada em 2026-11-04T20:27:18Z, SHA-256 da fonte `3ba7a3121eba79748de95fa27360e78d92ba2972162b624c40f30f1fe8d92cc3`, SHA-256 do conteúdo sem script de proteção `3ba7a3121eba79748de95fa27360e78d92ba2972162b624c40f30f1fe8d92cc3`). Snapshot: `provas/federal-decretos-8001-9000/fontes/camara-D8713.htm.xz`. O acervo não certifica vigência.
+> **Edição histórica — Câmara dos Deputados — LegIn.** Fonte: https://www2.camara.gov.br/legin/fed/decret/2016/decreto-8713-15-abril-2016-782902-publicacaooriginal-150113-pe.html (capturada em 2026-11-04T20:27:18Z, SHA-256 da fonte `3ba7a3121eba79748de95fa27360e78d92ba2972162b624c40f30f1fe8d92cc3`, SHA-256 do conteúdo sem script de proteção `3ba7a3121eba79748de95fa27360e78d92ba2972162b624c40f30f1fe8d92cc3`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/fontes/camara-D8713.htm.xz`. O acervo não certifica vigência.
 >
 > Página oficial da Câmara (publicação original). Notas, remissões, tabelas e trechos riscados da região normativa foram preservados literalmente.
 >
 > Texto entre `~~` é redação superada, vetada ou revogada que a fonte oficial mantém riscada; não é dispositivo em vigor. A presença deste arquivo no acervo não indica vigência.
 >
-> Prova de cobertura fonte→Markdown e reconversão: `provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2016-04-15-8713.json`.
+> Prova de cobertura fonte→Markdown e reconversão: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2016-04-15-8713.json`.
 
 <!-- nota-edicao:fim -->
 

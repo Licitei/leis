@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "fbd2840b76d6b94eb732079ca18c957d04d7c229683119279c9487273667d79a"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/9cdb313e-dfe3-4f9e-8e46-f97a1bc23694/texto (capturada em 2026-11-05T13:00:37Z, SHA-256 da fonte `75cc98420c8bdad9361fcc9de8ecc4d8a638bccfa322bfc0b68f8fc858d0df19`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-23-298.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41882326. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/9cdb313e-dfe3-4f9e-8e46-f97a1bc23694/texto (capturada em 2026-11-05T13:00:37Z, SHA-256 da fonte `75cc98420c8bdad9361fcc9de8ecc4d8a638bccfa322bfc0b68f8fc858d0df19`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-23-298.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41882326. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Comunitária Condorense para executar serviço de radiodifusão comunitária no Município de Condor, Estado do Rio Grande do Sul.
 

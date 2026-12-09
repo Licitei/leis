@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "12b12f1133b359fc7159600b756554a7c875a5a1879e7704bb0900be1ee58584"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/c12fc123-80ba-46b8-a1f2-4c02d228ebac/texto (capturada em 2026-11-04T20:13:25Z, SHA-256 da fonte `c4f7ecd85254b4fe88685214126146e86fe72b4f4c2b70e827b5381dc85c18ff`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-95.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43383824. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/c12fc123-80ba-46b8-a1f2-4c02d228ebac/texto (capturada em 2026-11-04T20:13:25Z, SHA-256 da fonte `c4f7ecd85254b4fe88685214126146e86fe72b4f4c2b70e827b5381dc85c18ff`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-95.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43383824. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Comunitária de Radiodifusão Vale do Ipanema FM Águas Belas - PE para executar serviço de radiodifusão comunitária no Município de Águas Belas, Estado de Pernambuco.
 

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "13d8ae63f8def7cabcae37ee20690e60b828dc215f580633112bc6281e53fa54"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559733/publicacao/15737015 (capturada em 2026-11-04T20:34:05Z, SHA-256 da fonte `afd50c38776d4b11b7d2c6aa1701b32626ad8b05ce9819a2f1502134e6b51d51`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1983-08-29-26.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559733. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559733/publicacao/15737015 (capturada em 2026-11-04T20:34:05Z, SHA-256 da fonte `afd50c38776d4b11b7d2c6aa1701b32626ad8b05ce9819a2f1502134e6b51d51`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1983-08-29-26.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559733. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: AUTORIZA O SENHOR DEPUTADO ABDIAS NASCIMENTO A PARTICIPAR DE MISSÃO CULTURAL NO EXTERIOR (SÃO JOSE, COSTA RICA).
 

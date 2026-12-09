@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "d97212c5c8616552edba073766b08c1dc19a5d0db6dc13fe1a69bcadab784781"
-manifesto: "provas/mps-pre-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pre-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:1998-05-28;1661-3"
@@ -34,7 +34,7 @@ tipo_catalogo: "MPV-cs"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 1661, reedição 3 de 1998-05-28 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/f23e03b3-1c21-4116-9bd1-f5ec61b11b07/texto (capturada em 2026-11-04T20:45:10Z, SHA-256 `4f4c1b1dc4f9c07dc7eca3e2347d5e3012d5626009d529263b38d5e6776481c1`). Snapshot: `provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-05-28-1661-3.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 1661, reedição 3 de 1998-05-28 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/f23e03b3-1c21-4116-9bd1-f5ec61b11b07/texto (capturada em 2026-11-04T20:45:10Z, SHA-256 `4f4c1b1dc4f9c07dc7eca3e2347d5e3012d5626009d529263b38d5e6776481c1`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-05-28-1661-3.html.xz`. O acervo não certifica vigência.
 >
 > Série histórica pré-EC 32/2001 (issue #95). Tipo de catálogo: `MPV-cs`. Identidade `numero[-reedicao]` preservada; não fundir com a numeração contínua pós-11/09/2001 (#84).
 >

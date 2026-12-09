@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "c18e59b2527f1aacb6d884286529faa165a9290a795ebc9d7b2f352c607f7f8a"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/a982ad20-7be1-4191-870a-b4f8b36ae384/texto (capturada em 2026-11-05T13:02:35Z, SHA-256 da fonte `dcc8b27cf605f1c8edca91c0f98c801a4b40405bbfb4b49d8c48bd2ca3c2a22f`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-01-243.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41796364. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/a982ad20-7be1-4191-870a-b4f8b36ae384/texto (capturada em 2026-11-05T13:02:35Z, SHA-256 da fonte `dcc8b27cf605f1c8edca91c0f98c801a4b40405bbfb4b49d8c48bd2ca3c2a22f`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-01-243.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41796364. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Cultural e Ecológica Vale do Sol para executar serviço de radiodifusão comunitária no Município de Cândido de Abreu, Estado do Paraná.
 

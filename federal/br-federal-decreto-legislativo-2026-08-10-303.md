@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "6dcb818ff29adc6c313f0a0529f7fa91a7c9b88c56e5a0bfcc1ac51c22e883e6"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/bb34efda-84e9-422d-b916-2f29f7e211bf/texto (capturada em 2026-11-04T20:08:06Z, SHA-256 da fonte `3d763d61c8b8285fb980e3c9b74428fe27d55e47a519e694c968507a0134353d`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-10-303.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43663986. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/bb34efda-84e9-422d-b916-2f29f7e211bf/texto (capturada em 2026-11-04T20:08:06Z, SHA-256 da fonte `3d763d61c8b8285fb980e3c9b74428fe27d55e47a519e694c968507a0134353d`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-10-303.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43663986. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que outorga autorização à Associação Cultural e Comunitária A Voz da Cidade para executar serviço de radiodifusão comunitária no Município de Andaraí, Estado da Bahia.
 

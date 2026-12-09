@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "59f1050fd7bf72e818bcc33eb8614b9c541b04d920fa01fa514e09ad08c03454"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/a27b45f2-0a02-442c-bfa7-04278ecf0ae3/texto (capturada em 2026-11-05T13:00:19Z, SHA-256 da fonte `905ccb539d9ef27ee5e8ebc237f26ad754a270e3da9f7a87efcd15dc64e2f7cb`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-23-308.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41882966. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/a27b45f2-0a02-442c-bfa7-04278ecf0ae3/texto (capturada em 2026-11-05T13:00:19Z, SHA-256 da fonte `905ccb539d9ef27ee5e8ebc237f26ad754a270e3da9f7a87efcd15dc64e2f7cb`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-23-308.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41882966. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que outorga concessão à Alagoas Comunicação Ltda. para explorar serviço de radiodifusão de sons e imagens em tecnologia digital no Município de Arapiraca, Estado de Alagoas.
 

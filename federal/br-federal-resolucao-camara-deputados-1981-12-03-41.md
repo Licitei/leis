@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "be5425f24a7f55d70c6ba3500d52cbea2ff41dcb279e2764dfb3edb2010f990d"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559974/publicacao/15726184 (capturada em 2026-11-04T20:37:06Z, SHA-256 da fonte `4f9bed4f311ea716388624dc054dfacd808f5f9e43d9dbba5e97ddd231bf68e3`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1981-12-03-41.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559974. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559974/publicacao/15726184 (capturada em 2026-11-04T20:37:06Z, SHA-256 da fonte `4f9bed4f311ea716388624dc054dfacd808f5f9e43d9dbba5e97ddd231bf68e3`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1981-12-03-41.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559974. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: AUTORIZA O SENHOR DEPUTADO EMIDIO PERONDI A PARTICIPAR DE MISSÃO CULTURAL NO EXTERIOR.
 

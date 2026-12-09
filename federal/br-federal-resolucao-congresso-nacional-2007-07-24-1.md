@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "1971a10d19f6f37c8318191e382450d8d09b8e18f413675c2c83b3f0608915ef"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/561124/publicacao/15679940 (capturada em 2026-11-04T19:46:29Z, SHA-256 da fonte `0038e66f57c504cf18c4f98ae2291fb96f4ba2aa8ea22d8a5c29c8d8d800d9a3`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-2007-07-24-1.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561124. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/561124/publicacao/15679940 (capturada em 2026-11-04T19:46:29Z, SHA-256 da fonte `0038e66f57c504cf18c4f98ae2291fb96f4ba2aa8ea22d8a5c29c8d8d800d9a3`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-2007-07-24-1.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561124. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: DISPÕE SOBRE A REPRESENTAÇÃO BRASILEIRA NO PARLAMENTO DO MERCOSUL, SUA COMPOSIÇÃO, ORGANIZAÇÃO E COMPETENCIAS.
 

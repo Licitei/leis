@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 5
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "00781e371b780f2d12973770f52f136114b7ccc9c869feedd7752463f7b99d30"
-manifesto: "provas/especies-historicas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "ato-complementar-1965-1978"
 urn: "urn:lex:br:federal:ato.complementar:1967-01-30;34"
@@ -35,7 +35,7 @@ fonte_canal: "senado-sigen"
 
 <!-- nota-edicao:inicio -->
 
-> **Ato Complementar nº 34 de 30/01/1967 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/372504/publicacao/15641427 (capturada em 2026-11-04T19:36:14Z, SHA-256 `35922a3e05899d14cc6255e9b9974d8614d02333d307cc9911345a1894c4bbdf`). Snapshot: `provas/especies-historicas/fontes/br-federal-ato-complementar-1967-01-30-34.html.xz`. O acervo não certifica vigência.
+> **Ato Complementar nº 34 de 30/01/1967 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/372504/publicacao/15641427 (capturada em 2026-11-04T19:36:14Z, SHA-256 `35922a3e05899d14cc6255e9b9974d8614d02333d307cc9911345a1894c4bbdf`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/fontes/br-federal-ato-complementar-1967-01-30-34.html.xz`. O acervo não certifica vigência.
 >
 > Espécie: `ato-complementar` / série `ato-complementar-1965-1978`. Não misturar com lei complementar nem com emendas à CF/1988. Denominação e texto seguem a fonte, sem normalização editorial de natureza jurídica. Canal de captura: `senado-sigen` (normas.leg.br não indexa a maioria destas espécies históricas).
 >

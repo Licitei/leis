@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "24297e9f7d505862d05b1766aa6b367e1e408e3f8aa102adbbd994a6961e7ba3"
-manifesto: "provas/mps-pre-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pre-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:1999-06-29;1837-35"
@@ -34,7 +34,7 @@ tipo_catalogo: "MPV-cs"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 1837, reedição 35 de 1999-06-29 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/cd56ee74-9184-40b0-a5b6-e26d9d058708/texto (capturada em 2026-11-04T19:31:39Z, SHA-256 `8fdb0c746827370ea3ad004a1d8d8a4fe9ac8e864dff1ad409969453d197ff13`). Snapshot: `provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1999-06-29-1837-35.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 1837, reedição 35 de 1999-06-29 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/cd56ee74-9184-40b0-a5b6-e26d9d058708/texto (capturada em 2026-11-04T19:31:39Z, SHA-256 `8fdb0c746827370ea3ad004a1d8d8a4fe9ac8e864dff1ad409969453d197ff13`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1999-06-29-1837-35.html.xz`. O acervo não certifica vigência.
 >
 > Série histórica pré-EC 32/2001 (issue #95). Tipo de catálogo: `MPV-cs`. Identidade `numero[-reedicao]` preservada; não fundir com a numeração contínua pós-11/09/2001 (#84).
 >

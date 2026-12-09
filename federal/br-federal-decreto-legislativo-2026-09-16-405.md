@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "5db98c9c0f2be6e9e828d841634b4d2f073accff6d566e30897dbfccaae7d725"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/e73b6a29-bbdb-4a00-8bea-cdf7306a681a/texto (capturada em 2026-11-04T19:50:10Z, SHA-256 da fonte `9510b6b2edca930ee1c6e3199a4978e5cb4169f3d091ed086aac28b70ef7493e`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-09-16-405.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43924814. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/e73b6a29-bbdb-4a00-8bea-cdf7306a681a/texto (capturada em 2026-11-04T19:50:10Z, SHA-256 da fonte `9510b6b2edca930ee1c6e3199a4978e5cb4169f3d091ed086aac28b70ef7493e`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-09-16-405.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43924814. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a permissão outorgada à DJ Comunicações e Exploração de Serviços de Radiodifusão Ltda. para explorar serviço de radiodifusão sonora em frequência modulada no Município de Guaramirim, Estado de Santa Catarina.
 

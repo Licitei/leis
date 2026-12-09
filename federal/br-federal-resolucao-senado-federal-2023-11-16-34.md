@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "d404dcd75d269d3d3ea0cfd63396faf3fdde0a1bdc227023ed8c60a098db9a26"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/37833513/publicacao/37834308 (capturada em 2026-11-04T20:18:45Z, SHA-256 da fonte `3d40320e4a8e6fd1ff884e0f13e94ccc624244a1b875bd125fef9a83567c5a5f`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2023-11-16-34.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/37833513. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/37833513/publicacao/37834308 (capturada em 2026-11-04T20:18:45Z, SHA-256 da fonte `3d40320e4a8e6fd1ff884e0f13e94ccc624244a1b875bd125fef9a83567c5a5f`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2023-11-16-34.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/37833513. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza a Agência de Fomento do Estado de São Paulo - Desenvolve SP a contratar operação de crédito externo com o New Development Bank (NDB), com garantia da República Federativa do Brasil, no valor de até US$ 90.000.000,00 (noventa milhões de dólares dos Estados Unidos da América), de principal.
 

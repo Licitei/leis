@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "2a88f748daa79a196208138b5723bcc02ed4de3a406c97bfcd96b5c777233e1d"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560301/publicacao/15726789 (capturada em 2026-11-04T20:29:39Z, SHA-256 da fonte `05ee12c7bacf0cff43b32e12cefb15babdf55a2faef96875855a56bfc2c3bc7e`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-11-08-75.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560301. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560301/publicacao/15726789 (capturada em 2026-11-04T20:29:39Z, SHA-256 da fonte `05ee12c7bacf0cff43b32e12cefb15babdf55a2faef96875855a56bfc2c3bc7e`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-11-08-75.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560301. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: AUTORIZA O SENHOR DEPUTADO HOMERO SANTOS A PARTICIPAR DE MISSÃO CULTURAL NO EXTERIOR.
 

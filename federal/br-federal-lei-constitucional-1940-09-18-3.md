@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 5
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "f3bc6a0e5dfafee60453d04234598f01c5be97d151558aad3bafb9ff39b7bea7"
-manifesto: "provas/especies-historicas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "lei-constitucional-1938-1946"
 urn: "urn:lex:br:federal:lei.constitucional:1940-09-18;3"
@@ -35,7 +35,7 @@ fonte_canal: "senado-sigen"
 
 <!-- nota-edicao:inicio -->
 
-> **Lei Constitucional nº 3 de 18/09/1940 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/572915/publicacao/15633680 (capturada em 2026-11-04T19:31:52Z, SHA-256 `dcdb86a4a310a64e1aad0533846db65c5a70183f0fb9b258988c8b69f62e5062`). Snapshot: `provas/especies-historicas/fontes/br-federal-lei-constitucional-1940-09-18-3.html.xz`. O acervo não certifica vigência.
+> **Lei Constitucional nº 3 de 18/09/1940 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/572915/publicacao/15633680 (capturada em 2026-11-04T19:31:52Z, SHA-256 `dcdb86a4a310a64e1aad0533846db65c5a70183f0fb9b258988c8b69f62e5062`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/fontes/br-federal-lei-constitucional-1940-09-18-3.html.xz`. O acervo não certifica vigência.
 >
 > Espécie: `lei-constitucional` / série `lei-constitucional-1938-1946`. Não misturar com lei complementar nem com emendas à CF/1988. Denominação e texto seguem a fonte, sem normalização editorial de natureza jurídica. Canal de captura: `senado-sigen` (normas.leg.br não indexa a maioria destas espécies históricas).
 >

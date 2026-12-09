@@ -24,7 +24,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "52dc69217ba5a6e73135528aeaaf7ad102122caa90ebaff4644f2864f9b28ebc"
-manifesto: "provas/federal-decretos-8001-9000/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/manifesto.json"
 contrato_versao: 1
 ---
 
@@ -32,13 +32,13 @@ contrato_versao: 1
 
 <!-- nota-edicao:inicio -->
 
-> **Edição histórica — Câmara dos Deputados — LegIn.** Fonte: https://www2.camara.gov.br/legin/fed/decret/2016/decreto-8799-6-julho-2016-783322-publicacaooriginal-150725-pe.html (capturada em 2026-11-04T20:30:05Z, SHA-256 da fonte `70a5339b267d08fa46917f74d73e88b4cbb4533c220c617c13dd2dc842ab225d`, SHA-256 do conteúdo sem script de proteção `70a5339b267d08fa46917f74d73e88b4cbb4533c220c617c13dd2dc842ab225d`). Snapshot: `provas/federal-decretos-8001-9000/fontes/camara-D8799.htm.xz`. O acervo não certifica vigência.
+> **Edição histórica — Câmara dos Deputados — LegIn.** Fonte: https://www2.camara.gov.br/legin/fed/decret/2016/decreto-8799-6-julho-2016-783322-publicacaooriginal-150725-pe.html (capturada em 2026-11-04T20:30:05Z, SHA-256 da fonte `70a5339b267d08fa46917f74d73e88b4cbb4533c220c617c13dd2dc842ab225d`, SHA-256 do conteúdo sem script de proteção `70a5339b267d08fa46917f74d73e88b4cbb4533c220c617c13dd2dc842ab225d`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/fontes/camara-D8799.htm.xz`. O acervo não certifica vigência.
 >
 > Página oficial da Câmara (publicação original). Notas, remissões, tabelas e trechos riscados da região normativa foram preservados literalmente.
 >
 > Texto entre `~~` é redação superada, vetada ou revogada que a fonte oficial mantém riscada; não é dispositivo em vigor. A presença deste arquivo no acervo não indica vigência.
 >
-> Prova de cobertura fonte→Markdown e reconversão: `provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2016-07-06-8799.json`.
+> Prova de cobertura fonte→Markdown e reconversão: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2016-07-06-8799.json`.
 
 <!-- nota-edicao:fim -->
 

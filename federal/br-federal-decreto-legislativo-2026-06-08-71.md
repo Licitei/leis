@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "4d99613ab6f9b6df39eb46cb61b0f896332df8c92cbbfb5672ba08e7aee8f8eb"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/46e43b24-8f03-45e3-9893-2fde57e3153c/texto (capturada em 2026-11-05T12:55:55Z, SHA-256 da fonte `19ad2b7b7a1e755e162917923630fa0bc01dc5c4d50d526d9d2613d3d9d335be`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-71.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43383087. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/46e43b24-8f03-45e3-9893-2fde57e3153c/texto (capturada em 2026-11-05T12:55:55Z, SHA-256 da fonte `19ad2b7b7a1e755e162917923630fa0bc01dc5c4d50d526d9d2613d3d9d335be`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-71.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43383087. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Comunitária Rádio Monte Sinai FM para executar serviço de radiodifusão comunitária no Município de Garanhuns, Estado de Pernambuco.
 

@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 5
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "2bef30e8064fbaa7782736b2dd53adf02a621217d4903b5db113d3b4f87050b4"
-manifesto: "provas/especies-historicas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "ato-complementar-1965-1978"
 urn: "urn:lex:br:federal:ato.complementar:1970-07-22;94"
@@ -35,7 +35,7 @@ fonte_canal: "senado-sigen"
 
 <!-- nota-edicao:inicio -->
 
-> **Ato Complementar nº 94 de 22/07/1970 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/372564/publicacao/15784004 (capturada em 2026-11-04T19:33:21Z, SHA-256 `53576dbbe351339d3b52d25dc02561efe66179587408f5e7c33690aab1571baf`). Snapshot: `provas/especies-historicas/fontes/br-federal-ato-complementar-1970-07-22-94.html.xz`. O acervo não certifica vigência.
+> **Ato Complementar nº 94 de 22/07/1970 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/372564/publicacao/15784004 (capturada em 2026-11-04T19:33:21Z, SHA-256 `53576dbbe351339d3b52d25dc02561efe66179587408f5e7c33690aab1571baf`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/fontes/br-federal-ato-complementar-1970-07-22-94.html.xz`. O acervo não certifica vigência.
 >
 > Espécie: `ato-complementar` / série `ato-complementar-1965-1978`. Não misturar com lei complementar nem com emendas à CF/1988. Denominação e texto seguem a fonte, sem normalização editorial de natureza jurídica. Canal de captura: `senado-sigen` (normas.leg.br não indexa a maioria destas espécies históricas).
 >

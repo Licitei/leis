@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "8aa8330923a9b65f4a1e9487df356dcea3cd366eaadc6035b5b134b48afcdb0a"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/6e3acda1-cf8f-49b2-acdb-c24b197c250a/texto (capturada em 2026-11-04T20:06:59Z, SHA-256 da fonte `e1ce067973756ed6ab42c4211ce18d18b5cdfbcbdefc4591e768297b289b08d5`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-24-370.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43700640. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/6e3acda1-cf8f-49b2-acdb-c24b197c250a/texto (capturada em 2026-11-04T20:06:59Z, SHA-256 da fonte `e1ce067973756ed6ab42c4211ce18d18b5cdfbcbdefc4591e768297b289b08d5`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-24-370.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43700640. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Rádio Comunitária Zabelê FM para executar serviço de radiodifusão comunitária no Município de Remanso, Estado da Bahia.
 

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "c785aecf784f835705ce0d50db3fcf3d9cbb5e7daaa8d8d5885a8658b8328b6b"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/31634286/publicacao/31634776 (capturada em 2026-11-04T20:26:27Z, SHA-256 da fonte `d69225da68ba5fdbab5d8f0790518eb344498c17692c47baeaac023561da067e`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2019-11-01-29.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/31634286. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/31634286/publicacao/31634776 (capturada em 2026-11-04T20:26:27Z, SHA-256 da fonte `d69225da68ba5fdbab5d8f0790518eb344498c17692c47baeaac023561da067e`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2019-11-01-29.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/31634286. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Institui o Grupo Parlamentar Brasil-Países Baixos.
 

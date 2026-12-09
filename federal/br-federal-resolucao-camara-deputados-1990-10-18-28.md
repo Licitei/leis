@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "544f7443121c13597d7ab7ff9652ed069da60c742e16fa85c789e73cd09311e7"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559773/publicacao/15723202 (capturada em 2026-11-04T19:18:47Z, SHA-256 da fonte `e73c8f3ccfd1afbf2b7e46851cf2e4763c5f5461e5d4ee79c82b549fd42af53d`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1990-10-18-28.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559773. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559773/publicacao/15723202 (capturada em 2026-11-04T19:18:47Z, SHA-256 da fonte `e73c8f3ccfd1afbf2b7e46851cf2e4763c5f5461e5d4ee79c82b549fd42af53d`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1990-10-18-28.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559773. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: CIRA O GRUPO PARLAMENTAR BRASL-TCHECOSLOVAQUIA.
 

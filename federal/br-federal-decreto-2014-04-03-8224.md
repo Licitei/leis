@@ -24,7 +24,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "061f1396a2cf7455133963937a1fe8de1e98db5004fbf1c626c72a80166d4918"
-manifesto: "provas/federal-decretos-8001-9000/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/manifesto.json"
 contrato_versao: 1
 ---
 
@@ -32,13 +32,13 @@ contrato_versao: 1
 
 <!-- nota-edicao:inicio -->
 
-> **Edição histórica — Câmara dos Deputados — LegIn.** Fonte: https://www2.camara.gov.br/legin/fed/decret/2014/decreto-8224-3-abril-2014-778378-publicacaooriginal-143725-pe.html (capturada em 2026-11-04T20:15:46Z, SHA-256 da fonte `5409afae281a34b689a7df389a59c35f080badac3c5f53d85966906aa377ab7f`, SHA-256 do conteúdo sem script de proteção `5409afae281a34b689a7df389a59c35f080badac3c5f53d85966906aa377ab7f`). Snapshot: `provas/federal-decretos-8001-9000/fontes/camara-D8224.htm.xz`. O acervo não certifica vigência.
+> **Edição histórica — Câmara dos Deputados — LegIn.** Fonte: https://www2.camara.gov.br/legin/fed/decret/2014/decreto-8224-3-abril-2014-778378-publicacaooriginal-143725-pe.html (capturada em 2026-11-04T20:15:46Z, SHA-256 da fonte `5409afae281a34b689a7df389a59c35f080badac3c5f53d85966906aa377ab7f`, SHA-256 do conteúdo sem script de proteção `5409afae281a34b689a7df389a59c35f080badac3c5f53d85966906aa377ab7f`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/fontes/camara-D8224.htm.xz`. O acervo não certifica vigência.
 >
 > Página oficial da Câmara (publicação original). Notas, remissões, tabelas e trechos riscados da região normativa foram preservados literalmente.
 >
 > Texto entre `~~` é redação superada, vetada ou revogada que a fonte oficial mantém riscada; não é dispositivo em vigor. A presença deste arquivo no acervo não indica vigência.
 >
-> Prova de cobertura fonte→Markdown e reconversão: `provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2014-04-03-8224.json`.
+> Prova de cobertura fonte→Markdown e reconversão: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2014-04-03-8224.json`.
 
 <!-- nota-edicao:fim -->
 

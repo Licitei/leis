@@ -25,7 +25,7 @@ tabelas: 14
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "0108c79d308be19787c72824da9a5176f8391276b1684bc5700daced23998cca"
-manifesto: "provas/mps-pos-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pos-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:2005-04-15;247"
@@ -33,15 +33,15 @@ urn: "urn:lex:br:federal:medida.provisoria:2005-04-15;247"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 247 de 2005-04-15 — publicação original (normas.leg.br/Senado)** com anexos Câmara.** Fonte corpo: https://normas.leg.br/api/public/binario/10f1bc6d-2b5f-4258-8b44-d40aea10a6c4/texto (capturada em 2026-11-04T19:17:49Z, SHA-256 `1117636df700e2bc7ed3dfbff6ddd7ab79e975a27eff37b3f9cd6546cba47ba9`). Snapshot: `provas/mps-pos-ec32/fontes/br-federal-medida-provisoria-2005-04-15-247.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 247 de 2005-04-15 — publicação original (normas.leg.br/Senado)** com anexos Câmara.** Fonte corpo: https://normas.leg.br/api/public/binario/10f1bc6d-2b5f-4258-8b44-d40aea10a6c4/texto (capturada em 2026-11-04T19:17:49Z, SHA-256 `1117636df700e2bc7ed3dfbff6ddd7ab79e975a27eff37b3f9cd6546cba47ba9`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/fontes/br-federal-medida-provisoria-2005-04-15-247.html.xz`. O acervo não certifica vigência.
 >
 > Série pós-EC 32/2001 (numeração contínua sem reedição). Não fundir com MPs/reedições anteriores a 11/09/2001 (issue #95).
 >
 > Vínculos declarados na fonte (sem inferência de vigência): Medida Provisória nº 247/2005 (https://www.congressonacional.leg.br/materias/pesquisa/-/materia/73176)
 >
 > Anexos recuperados da Câmara dos Deputados (ficha LexML→norma-pe), convertidos de `.doc` via LibreOffice→HTML→Markdown, substituindo o placeholder oficial de anexo/tabela do HTML normas.leg.br:
-> - `https://www2.camara.leg.br/legin/fed/medpro/2005/medidaprovisoria-247-15-abril-2005-536573-anexoi-pe.doc` (SHA-256 `2c4eae9ed6fce08d9ba5050683b9404da486cc4a4af2eb07ab6bb971d9e0b52e`, snapshot `provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2005-04-15-247.0.medidaprovisoria-247-15-abril-2005-536573-anexoi-pe.doc.xz`)
-> - `https://www2.camara.leg.br/legin/fed/medpro/2005/medidaprovisoria-247-15-abril-2005-536573-anexoii-pe.doc` (SHA-256 `d1c452e3de495bbb5caa7dffe26f2df0cf6188d57befd21e73c22fb5624e38c9`, snapshot `provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2005-04-15-247.1.medidaprovisoria-247-15-abril-2005-536573-anexoii-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/2005/medidaprovisoria-247-15-abril-2005-536573-anexoi-pe.doc` (SHA-256 `2c4eae9ed6fce08d9ba5050683b9404da486cc4a4af2eb07ab6bb971d9e0b52e`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2005-04-15-247.0.medidaprovisoria-247-15-abril-2005-536573-anexoi-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/2005/medidaprovisoria-247-15-abril-2005-536573-anexoii-pe.doc` (SHA-256 `d1c452e3de495bbb5caa7dffe26f2df0cf6188d57befd21e73c22fb5624e38c9`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2005-04-15-247.1.medidaprovisoria-247-15-abril-2005-536573-anexoii-pe.doc.xz`)
 >
 > Situação parlamentar, conversão em lei, rejeição ou perda de eficácia exigem evidência própria; ausência de arquivo ou tipo de catálogo não as substitui.
 

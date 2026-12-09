@@ -25,7 +25,7 @@ tabelas: 6
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "3b4b89e672a1c3c08fd177a5f970ddd5fb9d382d3d22da6ff13e121d174cfd2e"
-manifesto: "provas/mps-pre-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pre-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:2000-03-09;1971-9"
@@ -34,17 +34,17 @@ tipo_catalogo: "MPV-cs"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 1971, reedição 9 de 2000-03-09 — publicação original com anexos Câmara.** Fonte: https://normas.leg.br/api/public/binario/1ee00215-1e63-4d7e-a2f5-9112e030ec38/texto (capturada em 2026-11-04T19:21:33Z, SHA-256 `c63c891f10474e978a90c08f1e655e0db411d1e2b6480156c763b678646df099`). Snapshot: `provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-2000-03-09-1971-9.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 1971, reedição 9 de 2000-03-09 — publicação original com anexos Câmara.** Fonte: https://normas.leg.br/api/public/binario/1ee00215-1e63-4d7e-a2f5-9112e030ec38/texto (capturada em 2026-11-04T19:21:33Z, SHA-256 `c63c891f10474e978a90c08f1e655e0db411d1e2b6480156c763b678646df099`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-2000-03-09-1971-9.html.xz`. O acervo não certifica vigência.
 >
 > Série histórica pré-EC 32/2001 (issue #95). Tipo de catálogo: `MPV-cs`. Identidade `numero[-reedicao]` preservada; não fundir com a numeração contínua pós-11/09/2001 (#84).
 >
 > Anexos recuperados da Câmara (LexML→norma-pe), `.doc`→HTML→Markdown, no lugar do placeholder oficial do HTML normas.leg.br:
-> - `https://www2.camara.leg.br/legin/fed/medpro/2000/medidaprovisoria-1971-9-9-marco-2000-371677-anexo1-pe.doc` (SHA-256 `e404e2f234d1db2074c8ab3a054c917293c5b3a1f2c823112fd4044b7af1dcd5`, snapshot `provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-2000-03-09-1971-9.0.medidaprovisoria-1971-9-9-marco-2000-371677-anexo1-pe.doc.xz`)
-> - `https://www2.camara.leg.br/legin/fed/medpro/2000/medidaprovisoria-1971-9-9-marco-2000-371677-anexo2-pe.doc` (SHA-256 `e56bcfee65010ed799b0559828498c27fd55fed5221f41c2270271d15790ef0d`, snapshot `provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-2000-03-09-1971-9.1.medidaprovisoria-1971-9-9-marco-2000-371677-anexo2-pe.doc.xz`)
-> - `https://www2.camara.leg.br/legin/fed/medpro/2000/medidaprovisoria-1971-9-9-marco-2000-371677-anexo3-pe.doc` (SHA-256 `2fab49ce6e682873a33e05a08aa989377485341ad8f42caef59f6bd47dca1b9d`, snapshot `provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-2000-03-09-1971-9.2.medidaprovisoria-1971-9-9-marco-2000-371677-anexo3-pe.doc.xz`)
-> - `https://www2.camara.leg.br/legin/fed/medpro/2000/medidaprovisoria-1971-9-9-marco-2000-371677-anexo4-pe.doc` (SHA-256 `2e73b727bc3e96a4473efd77f8a85a0de6bd301b2dd3cbd0245c9307eb65ee75`, snapshot `provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-2000-03-09-1971-9.3.medidaprovisoria-1971-9-9-marco-2000-371677-anexo4-pe.doc.xz`)
-> - `https://www2.camara.leg.br/legin/fed/medpro/2000/medidaprovisoria-1971-9-9-marco-2000-371677-anexo5-pe.doc` (SHA-256 `17a704dd70efe8944cc99feabaa9bfcd34f71d58a8af10687d92225acb544440`, snapshot `provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-2000-03-09-1971-9.4.medidaprovisoria-1971-9-9-marco-2000-371677-anexo5-pe.doc.xz`)
-> - `https://www2.camara.leg.br/legin/fed/medpro/2000/medidaprovisoria-1971-9-9-marco-2000-371677-anexo6-pe.doc` (SHA-256 `be023d803546b55ca571f5e62999906b5ad123d75715ca15ba3a4feef3ad28f7`, snapshot `provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-2000-03-09-1971-9.5.medidaprovisoria-1971-9-9-marco-2000-371677-anexo6-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/2000/medidaprovisoria-1971-9-9-marco-2000-371677-anexo1-pe.doc` (SHA-256 `e404e2f234d1db2074c8ab3a054c917293c5b3a1f2c823112fd4044b7af1dcd5`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-2000-03-09-1971-9.0.medidaprovisoria-1971-9-9-marco-2000-371677-anexo1-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/2000/medidaprovisoria-1971-9-9-marco-2000-371677-anexo2-pe.doc` (SHA-256 `e56bcfee65010ed799b0559828498c27fd55fed5221f41c2270271d15790ef0d`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-2000-03-09-1971-9.1.medidaprovisoria-1971-9-9-marco-2000-371677-anexo2-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/2000/medidaprovisoria-1971-9-9-marco-2000-371677-anexo3-pe.doc` (SHA-256 `2fab49ce6e682873a33e05a08aa989377485341ad8f42caef59f6bd47dca1b9d`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-2000-03-09-1971-9.2.medidaprovisoria-1971-9-9-marco-2000-371677-anexo3-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/2000/medidaprovisoria-1971-9-9-marco-2000-371677-anexo4-pe.doc` (SHA-256 `2e73b727bc3e96a4473efd77f8a85a0de6bd301b2dd3cbd0245c9307eb65ee75`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-2000-03-09-1971-9.3.medidaprovisoria-1971-9-9-marco-2000-371677-anexo4-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/2000/medidaprovisoria-1971-9-9-marco-2000-371677-anexo5-pe.doc` (SHA-256 `17a704dd70efe8944cc99feabaa9bfcd34f71d58a8af10687d92225acb544440`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-2000-03-09-1971-9.4.medidaprovisoria-1971-9-9-marco-2000-371677-anexo5-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/2000/medidaprovisoria-1971-9-9-marco-2000-371677-anexo6-pe.doc` (SHA-256 `be023d803546b55ca571f5e62999906b5ad123d75715ca15ba3a4feef3ad28f7`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-2000-03-09-1971-9.5.medidaprovisoria-1971-9-9-marco-2000-371677-anexo6-pe.doc.xz`)
 >
 > Conversão/efeitos somente com evidência documentada; filtros #70 / rastreador #83.
 

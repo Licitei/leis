@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "079270edc4a5c1a3aa983a0980b1a238bee7aa0feeb321a710242ae751637db0"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559392/publicacao/15727063 (capturada em 2026-11-04T19:58:10Z, SHA-256 da fonte `20abd9e06115a758f5d78326a6ebf57771a353208052072c75848f092f84d7bc`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1986-05-20-9.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559392. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559392/publicacao/15727063 (capturada em 2026-11-04T19:58:10Z, SHA-256 da fonte `20abd9e06115a758f5d78326a6ebf57771a353208052072c75848f092f84d7bc`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1986-05-20-9.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559392. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: AUTORIZA O SENHOR DEPUTADO HOMERO SANTOS A PARTICIPAR DE MISSÃO CULTURAL NO EXTERIOR.
 

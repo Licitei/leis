@@ -1,6 +1,6 @@
 <!-- nota-edicao:inicio -->
 
-> **Lei Orgânica do Município de Fortaleza/CE (IBGE 2304400), recuperada do portal Legislação PGM Fortaleza (MediaWiki).** Fonte: https://legislacao.pgm.fortaleza.ce.gov.br/index.php/Lei_Org%C3%A2nica_do_Munic%C3%ADpio. Captura em 2026-11-04T21:40:00Z. SHA-256 do HTML `bf4a1700623872db41eede3246cb49224875bde1c66f5e80b827b34a3100c819`. Snapshot: `provas/nordeste-lei-14133/capitais/2304400/fontes/br-municipal-2304400-lei-organica.html.xz`.
+> **Lei Orgânica do Município de Fortaleza/CE (IBGE 2304400), recuperada do portal Legislação PGM Fortaleza (MediaWiki).** Fonte: https://legislacao.pgm.fortaleza.ce.gov.br/index.php/Lei_Org%C3%A2nica_do_Munic%C3%ADpio. Captura em 2026-11-04T21:40:00Z. SHA-256 do HTML `bf4a1700623872db41eede3246cb49224875bde1c66f5e80b827b34a3100c819`. Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/nordeste-lei-14133/capitais/2304400/fontes/br-municipal-2304400-lei-organica.html.xz`.
 >
 >
 >

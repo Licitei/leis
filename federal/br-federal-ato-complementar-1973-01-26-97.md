@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 5
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "ebef9c5cd1eaef2b10442955ca909c265f21689e8c663157d187bd7ed8a606f4"
-manifesto: "provas/especies-historicas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "ato-complementar-1965-1978"
 urn: "urn:lex:br:federal:ato.complementar:1973-01-26;97"
@@ -35,7 +35,7 @@ fonte_canal: "senado-sigen"
 
 <!-- nota-edicao:inicio -->
 
-> **Ato Complementar nº 97 de 26/01/1973 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/372567/publicacao/15643288 (capturada em 2026-11-04T19:33:15Z, SHA-256 `ed78cfdc4992e30770fd9429f36abee4362b1f152dbeab40feca9ba07ae76c9c`). Snapshot: `provas/especies-historicas/fontes/br-federal-ato-complementar-1973-01-26-97.html.xz`. O acervo não certifica vigência.
+> **Ato Complementar nº 97 de 26/01/1973 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/372567/publicacao/15643288 (capturada em 2026-11-04T19:33:15Z, SHA-256 `ed78cfdc4992e30770fd9429f36abee4362b1f152dbeab40feca9ba07ae76c9c`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/fontes/br-federal-ato-complementar-1973-01-26-97.html.xz`. O acervo não certifica vigência.
 >
 > Espécie: `ato-complementar` / série `ato-complementar-1965-1978`. Não misturar com lei complementar nem com emendas à CF/1988. Denominação e texto seguem a fonte, sem normalização editorial de natureza jurídica. Canal de captura: `senado-sigen` (normas.leg.br não indexa a maioria destas espécies históricas).
 >

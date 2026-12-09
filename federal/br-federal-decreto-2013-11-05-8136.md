@@ -24,7 +24,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "843febc93a6daefba38f83ef4cc575bead49ffd3fa5de5ffc724decc88456a3d"
-manifesto: "provas/federal-decretos-8001-9000/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/manifesto.json"
 contrato_versao: 1
 ---
 
@@ -32,13 +32,13 @@ contrato_versao: 1
 
 <!-- nota-edicao:inicio -->
 
-> **Edição histórica — Câmara dos Deputados — LegIn.** Fonte: https://www2.camara.gov.br/legin/fed/decret/2013/decreto-8136-5-novembro-2013-777373-publicacaooriginal-141718-pe.html (capturada em 2026-11-04T20:14:30Z, SHA-256 da fonte `5bc65c777d5957f9878a34b1f41619b34ed4dca0e637e165c6aea2b219aee335`, SHA-256 do conteúdo sem script de proteção `5bc65c777d5957f9878a34b1f41619b34ed4dca0e637e165c6aea2b219aee335`). Snapshot: `provas/federal-decretos-8001-9000/fontes/camara-D8136.htm.xz`. O acervo não certifica vigência.
+> **Edição histórica — Câmara dos Deputados — LegIn.** Fonte: https://www2.camara.gov.br/legin/fed/decret/2013/decreto-8136-5-novembro-2013-777373-publicacaooriginal-141718-pe.html (capturada em 2026-11-04T20:14:30Z, SHA-256 da fonte `5bc65c777d5957f9878a34b1f41619b34ed4dca0e637e165c6aea2b219aee335`, SHA-256 do conteúdo sem script de proteção `5bc65c777d5957f9878a34b1f41619b34ed4dca0e637e165c6aea2b219aee335`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/fontes/camara-D8136.htm.xz`. O acervo não certifica vigência.
 >
 > Página oficial da Câmara (publicação original). Notas, remissões, tabelas e trechos riscados da região normativa foram preservados literalmente.
 >
 > Texto entre `~~` é redação superada, vetada ou revogada que a fonte oficial mantém riscada; não é dispositivo em vigor. A presença deste arquivo no acervo não indica vigência.
 >
-> Prova de cobertura fonte→Markdown e reconversão: `provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2013-11-05-8136.json`.
+> Prova de cobertura fonte→Markdown e reconversão: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2013-11-05-8136.json`.
 
 <!-- nota-edicao:fim -->
 

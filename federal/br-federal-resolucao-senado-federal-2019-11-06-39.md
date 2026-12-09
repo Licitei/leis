@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "e0de18507f832f2a4f2c48a0c34872f75c716808bd44dcf9a7c525e0151f8812"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/31659787/publicacao/31659855 (capturada em 2026-11-04T20:26:10Z, SHA-256 da fonte `fe7b1b725703ac0a4d85b4c90e74ca672160542c2332619ff7689d9a8b6a2db4`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2019-11-06-39.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/31659787. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/31659787/publicacao/31659855 (capturada em 2026-11-04T20:26:10Z, SHA-256 da fonte `fe7b1b725703ac0a4d85b4c90e74ca672160542c2332619ff7689d9a8b6a2db4`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2019-11-06-39.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/31659787. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza a República Federativa do Brasil a conceder garantia na operação de crédito externo a ser contratada pelo Banco do Brasil S.A. com o Banco Interamericano de Desenvolvimento (BID) no valor de até US$ 600.000.000,00 (seiscentos milhões de dólares dos Estados Unidos da América).
 

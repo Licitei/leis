@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "dd0a993d1ee3d4f6b690315fa468ce1fa713dd6780da6582410116b8ff5cdcef"
-manifesto: "provas/mps-pre-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pre-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:1998-06-09;1617-52"
@@ -34,7 +34,7 @@ tipo_catalogo: "MPV-cs"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 1617, reedição 52 de 1998-06-09 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/edc116a9-fec2-444b-9110-36964b539dea/texto (capturada em 2026-11-04T20:44:59Z, SHA-256 `5de38c2bb579e80b6c3f30ce48f9d9567363d2e3ff78e57269a5b1233e7d5d7b`). Snapshot: `provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-06-09-1617-52.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 1617, reedição 52 de 1998-06-09 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/edc116a9-fec2-444b-9110-36964b539dea/texto (capturada em 2026-11-04T20:44:59Z, SHA-256 `5de38c2bb579e80b6c3f30ce48f9d9567363d2e3ff78e57269a5b1233e7d5d7b`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-06-09-1617-52.html.xz`. O acervo não certifica vigência.
 >
 > Série histórica pré-EC 32/2001 (issue #95). Tipo de catálogo: `MPV-cs`. Identidade `numero[-reedicao]` preservada; não fundir com a numeração contínua pós-11/09/2001 (#84).
 >

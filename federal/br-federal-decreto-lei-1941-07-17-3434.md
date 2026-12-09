@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "825a182f23c6b6de41d5c7d579e4b284c3dac9bf737b41aef23aefa19a534d3c"
-manifesto: "provas/decretos-leis-lacunas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "decreto-lei"
 urn: "urn:lex:br:federal:decreto.lei:1941-07-17;3434"
@@ -34,7 +34,7 @@ tipo_catalogo: "DEL"
 
 <!-- nota-edicao:inicio -->
 
-> **Decreto-Lei nº 3434 de 1941-07-17 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/1df0eb8d-bc7f-453e-8f0c-c3e9cfd3045b/texto (capturada em 2026-11-04T20:46:20Z, SHA-256 `2d5ce1548c14613d77080740b84f3dd1c02de548c7fb65c11094986e841663c4`). Snapshot: `provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1941-07-17-3434.html.xz`. O acervo não certifica vigência.
+> **Decreto-Lei nº 3434 de 1941-07-17 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/1df0eb8d-bc7f-453e-8f0c-c3e9cfd3045b/texto (capturada em 2026-11-04T20:46:20Z, SHA-256 `2d5ce1548c14613d77080740b84f3dd1c02de548c7fb65c11094986e841663c4`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1941-07-17-3434.html.xz`. O acervo não certifica vigência.
 >
 > Tipo de catálogo Senado: `DEL`. Subtipo `DEL-mpv` (se aplicável) é preservado; vínculos de conversão em MPV exigem evidência própria, sem fusão de documentos.
 >

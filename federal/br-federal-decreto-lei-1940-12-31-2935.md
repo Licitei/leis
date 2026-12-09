@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "54c09c58d2086962852cc52bd5e07066c41ef1d0d955586f00062b26e943b929"
-manifesto: "provas/decretos-leis-lacunas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "decreto-lei"
 urn: "urn:lex:br:federal:decreto.lei:1940-12-31;2935"
@@ -34,7 +34,7 @@ tipo_catalogo: "DEL"
 
 <!-- nota-edicao:inicio -->
 
-> **Decreto-Lei nº 2935 de 1940-12-31 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/27f5c64e-113b-4319-9db5-d993ea277a74/texto (capturada em 2026-11-04T20:46:40Z, SHA-256 `fd8bc21cce8f48ab3af94cadd6c5808c28f93701843702197dc05763688c9873`). Snapshot: `provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1940-12-31-2935.html.xz`. O acervo não certifica vigência.
+> **Decreto-Lei nº 2935 de 1940-12-31 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/27f5c64e-113b-4319-9db5-d993ea277a74/texto (capturada em 2026-11-04T20:46:40Z, SHA-256 `fd8bc21cce8f48ab3af94cadd6c5808c28f93701843702197dc05763688c9873`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1940-12-31-2935.html.xz`. O acervo não certifica vigência.
 >
 > Tipo de catálogo Senado: `DEL`. Subtipo `DEL-mpv` (se aplicável) é preservado; vínculos de conversão em MPV exigem evidência própria, sem fusão de documentos.
 >

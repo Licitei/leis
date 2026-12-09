@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "301f4406754570087445e32af5476601c32fcaf6e35dcaa8729d274affc2af35"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/561167/publicacao/15646211 (capturada em 2026-11-04T19:48:15Z, SHA-256 da fonte `880a7e3ee3868f52e45cb9e2bf867f652479aaab89908c8ab2959bdd225a0cfc`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-1987-11-19-4.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561167. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/561167/publicacao/15646211 (capturada em 2026-11-04T19:48:15Z, SHA-256 da fonte `880a7e3ee3868f52e45cb9e2bf867f652479aaab89908c8ab2959bdd225a0cfc`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-1987-11-19-4.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561167. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: INSTITUIÇÃO DE UMA COMISSÃO PARLAMENTAR DE INQUERITO, COM A FINALIDADE DE APURAR AS RESPONSABILIDADES PELO ACIDENTE COM MATERIAL RADIOATIVO, VERIFICADO EM GOIANIA.
 

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "083e2a1decd1bf1cd5905cad84e3178f6f5c13c068b9e02fdfa71036fa184a03"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559371/publicacao/15729644 (capturada em 2026-11-04T20:27:51Z, SHA-256 da fonte `5f473c8a7fbf10c5d29ef999555e7663f7f09b3f1bd911f719e6417c638159ce`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1985-06-17-8.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559371. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559371/publicacao/15729644 (capturada em 2026-11-04T20:27:51Z, SHA-256 da fonte `5f473c8a7fbf10c5d29ef999555e7663f7f09b3f1bd911f719e6417c638159ce`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1985-06-17-8.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559371. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: AUTORIZA O SENHOR DEPUTADO HERMES ZANETI A PARTICIPAR DE MISSÃO CULTURAL NO EXTERIOR.
 

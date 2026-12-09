@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "c5d9cbb1d6876299782267bddc063360585df884cf354e370f3bacd616637c92"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/58280bc5-8a4e-4c96-887b-91a2b8898421/texto (capturada em 2026-11-05T12:57:05Z, SHA-256 da fonte `1d2ecc184f10df0fc12f7d1598184798ce53d4bfc05910063e1a2099b85bdc0e`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-76.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43383003. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/58280bc5-8a4e-4c96-887b-91a2b8898421/texto (capturada em 2026-11-05T12:57:05Z, SHA-256 da fonte `1d2ecc184f10df0fc12f7d1598184798ce53d4bfc05910063e1a2099b85bdc0e`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-76.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43383003. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Comunitária de Desenvolvimento Artístico e Cultural de Pedro Gomes - ACOPE para executar serviço de radiodifusão comunitária no Município de Pedro Gomes, Estado de Mato Grosso do Sul.
 

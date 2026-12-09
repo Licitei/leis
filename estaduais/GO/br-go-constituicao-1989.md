@@ -1,6 +1,6 @@
 <!-- nota-edicao:inicio -->
 
-> **Constituição do Estado de Goiás recuperada de fonte oficial (Casa Civil de Goiás — Legisla).** Fonte: https://legisla.casacivil.go.gov.br/api/v1/arquivos/17142. Captura em 2026-11-04T20:18:11Z. SHA-256 do conteúdo `1826b22dbca7cdc90f822005c8207dfb4947b54e2ba5d1664ce047ed1dda1ce3`. Snapshot: `provas/constituicoes-estaduais/GO/fontes/casacivil-constituicao-1989.html.xz`.
+> **Constituição do Estado de Goiás recuperada de fonte oficial (Casa Civil de Goiás — Legisla).** Fonte: https://legisla.casacivil.go.gov.br/api/v1/arquivos/17142. Captura em 2026-11-04T20:18:11Z. SHA-256 do conteúdo `1826b22dbca7cdc90f822005c8207dfb4947b54e2ba5d1664ce047ed1dda1ce3`. Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/constituicoes-estaduais/GO/fontes/casacivil-constituicao-1989.html.xz`.
 >
 > Edição: compilada-informada-pela-fonte. Trechos riscados (`<s>`/`<strike>`) convertidos para `~~…~~` quando presentes no HTML. Não certifica vigência. Lista autônoma de emendas constitucionais estaduais aplicadas permanece pendente de inventário próprio.
 

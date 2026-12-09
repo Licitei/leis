@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 5
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "7294e3e5213356d359cca5eb62e30142dee62e6bc82249f8cddf76968b93fe28"
-manifesto: "provas/especies-historicas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "ato-complementar-1965-1978"
 urn: "urn:lex:br:federal:ato.complementar:1967-03-14;37"
@@ -35,7 +35,7 @@ fonte_canal: "senado-sigen"
 
 <!-- nota-edicao:inicio -->
 
-> **Ato Complementar nº 37 de 14/03/1967 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/372507/publicacao/15773137 (capturada em 2026-11-04T19:36:02Z, SHA-256 `18b97dabe575554d7aab7fcf45d4b3ec1ed6f003706b17f77a2c05bcb4b8da5e`). Snapshot: `provas/especies-historicas/fontes/br-federal-ato-complementar-1967-03-14-37.html.xz`. O acervo não certifica vigência.
+> **Ato Complementar nº 37 de 14/03/1967 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/372507/publicacao/15773137 (capturada em 2026-11-04T19:36:02Z, SHA-256 `18b97dabe575554d7aab7fcf45d4b3ec1ed6f003706b17f77a2c05bcb4b8da5e`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/fontes/br-federal-ato-complementar-1967-03-14-37.html.xz`. O acervo não certifica vigência.
 >
 > Espécie: `ato-complementar` / série `ato-complementar-1965-1978`. Não misturar com lei complementar nem com emendas à CF/1988. Denominação e texto seguem a fonte, sem normalização editorial de natureza jurídica. Canal de captura: `senado-sigen` (normas.leg.br não indexa a maioria destas espécies históricas).
 >

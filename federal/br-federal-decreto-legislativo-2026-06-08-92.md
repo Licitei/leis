@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "2f15d987d428d69be4bf3916317643841d827f04c49dc7b2c17588955f5db07a"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/da4f3245-3510-4f91-a94b-4094b4fd2266/texto (capturada em 2026-11-04T20:13:55Z, SHA-256 da fonte `b236e314547b82ac35d15b97573d607a4b1f99891d8c66c4b88a7244b56f2b80`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-92.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43383703. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/da4f3245-3510-4f91-a94b-4094b4fd2266/texto (capturada em 2026-11-04T20:13:55Z, SHA-256 da fonte `b236e314547b82ac35d15b97573d607a4b1f99891d8c66c4b88a7244b56f2b80`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-92.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43383703. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Rádio Comunitária Ilha FM para executar serviço de radiodifusão comunitária no Município de Pariquera-Açu, Estado de São Paulo.
 

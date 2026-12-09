@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "d09989ea7b06f869c6e263e45b98357ef7421a9edbff50e9f08246002e91e1b8"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560245/publicacao/15726782 (capturada em 2026-11-04T20:30:08Z, SHA-256 da fonte `f481867c8e9a86c70555eda1c060b6e9aa8d58aff5020db31be430ab71604294`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-10-30-67.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560245. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560245/publicacao/15726782 (capturada em 2026-11-04T20:30:08Z, SHA-256 da fonte `f481867c8e9a86c70555eda1c060b6e9aa8d58aff5020db31be430ab71604294`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-10-30-67.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560245. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: AUTORIZA O SENHOR DEPUTADO JOSE EUDES A PARTICIPAR DE MISSÃO CULTURAL NO EXTERIOR.
 

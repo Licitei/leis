@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "608211c978bbb60ba8dcc541f37378c6ffb6d2b71e9355adc3132586f70f9255"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/bf662232-9bf8-4fff-a5c9-7f7f9a3b01c9/texto (capturada em 2026-11-04T20:11:43Z, SHA-256 da fonte `5a489b1359630ad0a6a12db4e86beba27d91b7ee0a8546fca6fc05ad453f61fc`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-03-201.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43485134. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/bf662232-9bf8-4fff-a5c9-7f7f9a3b01c9/texto (capturada em 2026-11-04T20:11:43Z, SHA-256 da fonte `5a489b1359630ad0a6a12db4e86beba27d91b7ee0a8546fca6fc05ad453f61fc`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-03-201.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43485134. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a permissão outorgada à Ultra Radiodifusão Ltda. para explorar serviço de radiodifusão sonora em frequência modulada no Município de Rio Grande, Estado do Rio Grande do Sul.
 

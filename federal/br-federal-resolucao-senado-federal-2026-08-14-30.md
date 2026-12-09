@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "c334bc52cd5bed0dfb29255c78ef81f7bf18217b150ccb9e2dc6806606dfc32f"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/43686117/publicacao/43687097 (capturada em 2026-11-04T19:52:53Z, SHA-256 da fonte `d901d741e2860ff84df8473ba2a01f106e73895635784d088bcd601f07801401`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2026-08-14-30.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43686117. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/43686117/publicacao/43687097 (capturada em 2026-11-04T19:52:53Z, SHA-256 da fonte `d901d741e2860ff84df8473ba2a01f106e73895635784d088bcd601f07801401`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2026-08-14-30.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43686117. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Município de Salvador, Estado da Bahia, a contratar operação de crédito externo com o Banco Internacional para Reconstrução e Desenvolvimento (Bird), com garantia da União, no valor de US$ 120.000.000,00 (cento e vinte milhões de dólares dos Estados Unidos da América).
 

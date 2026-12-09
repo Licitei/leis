@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 5
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "d238dd38895297b33919343a0408274947793094cba60e4b617f5fe681ed4408"
-manifesto: "provas/especies-historicas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "ato-complementar-1965-1978"
 urn: "urn:lex:br:federal:ato.complementar:1970-07-08;89"
@@ -35,7 +35,7 @@ fonte_canal: "senado-sigen"
 
 <!-- nota-edicao:inicio -->
 
-> **Ato Complementar nº 89 de 08/07/1970 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/372559/publicacao/15782173 (capturada em 2026-11-04T19:33:33Z, SHA-256 `ab0259a886cc1e38f1c4ddaa1a0f822a5b573ad252b07a44d3159fe5da815895`). Snapshot: `provas/especies-historicas/fontes/br-federal-ato-complementar-1970-07-08-89.html.xz`. O acervo não certifica vigência.
+> **Ato Complementar nº 89 de 08/07/1970 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/372559/publicacao/15782173 (capturada em 2026-11-04T19:33:33Z, SHA-256 `ab0259a886cc1e38f1c4ddaa1a0f822a5b573ad252b07a44d3159fe5da815895`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/fontes/br-federal-ato-complementar-1970-07-08-89.html.xz`. O acervo não certifica vigência.
 >
 > Espécie: `ato-complementar` / série `ato-complementar-1965-1978`. Não misturar com lei complementar nem com emendas à CF/1988. Denominação e texto seguem a fonte, sem normalização editorial de natureza jurídica. Canal de captura: `senado-sigen` (normas.leg.br não indexa a maioria destas espécies históricas).
 >

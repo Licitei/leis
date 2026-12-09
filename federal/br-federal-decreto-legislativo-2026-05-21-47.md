@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "b9932ddb552b6969773923afc182d3d1f8563ad72e7d50a8feae1a5f2c636e38"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/64faf40d-8c22-42e7-b31b-8ea5dfb65ee9/texto (capturada em 2026-11-05T12:57:34Z, SHA-256 da fonte `5bf82747323f77362b27908eabebefda77e646320549e779eab4bb6921ab3e92`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-05-21-47.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43315174. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/64faf40d-8c22-42e7-b31b-8ea5dfb65ee9/texto (capturada em 2026-11-05T12:57:34Z, SHA-256 da fonte `5bf82747323f77362b27908eabebefda77e646320549e779eab4bb6921ab3e92`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-05-21-47.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43315174. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que outorga autorização à Associação Rádio Cultura de Goiás para executar serviço de radiodifusão comunitária no Município de Itumbiara, Estado de Goiás.
 

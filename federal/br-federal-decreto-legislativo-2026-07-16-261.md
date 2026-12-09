@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "76e2820a3ef1828c1c6600db1231f59490d9e7e30aa84761eda2741100cd0473"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/64321e15-12f8-475a-9505-26e1d9ed54b1/texto (capturada em 2026-11-04T20:08:58Z, SHA-256 da fonte `2d651f400a4cdbd50769071df49a9884503ec98b94b8e547cfdaf8fd3b54ef65`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-16-261.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43564059. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/64321e15-12f8-475a-9505-26e1d9ed54b1/texto (capturada em 2026-11-04T20:08:58Z, SHA-256 da fonte `2d651f400a4cdbd50769071df49a9884503ec98b94b8e547cfdaf8fd3b54ef65`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-16-261.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43564059. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Comunitária de Desenvolvimento Cultural e Artístico de Juti - ACODECAJ para executar serviço de radiodifusão comunitária no Município de Juti, Estado de Mato Grosso do Sul.
 

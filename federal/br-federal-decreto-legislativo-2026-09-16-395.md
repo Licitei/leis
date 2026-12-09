@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "af9564f87bffac883bd1df3de4403e83058b9b4a774cdb7a7b68914fb7f4001e"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/288ad18a-a1a5-451f-baa9-0ad0017caecc/texto (capturada em 2026-11-04T19:50:50Z, SHA-256 da fonte `59084e9290e330fdc87ea43f9c537659b5dd7bc5efa68d1a1187e55fc97a8d4d`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-09-16-395.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43924101. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/288ad18a-a1a5-451f-baa9-0ad0017caecc/texto (capturada em 2026-11-04T19:50:50Z, SHA-256 da fonte `59084e9290e330fdc87ea43f9c537659b5dd7bc5efa68d1a1187e55fc97a8d4d`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-09-16-395.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43924101. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Comunitária para o Desenvolvimento de Tabapuã para executar serviço de radiodifusão comunitária no Município de Tabapuã, Estado de São Paulo.
 

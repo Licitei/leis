@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "1d4f37ca8f1d11cb6351b70b6fe09297e53f182a8d04f2072f0dfae7250351f4"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/17694903/publicacao/17694912 (capturada em 2026-11-05T11:23:34Z, SHA-256 da fonte `e86dddcfed5c9582f6e703c8d3778322b2b2b05d373c13136237f21e4dea6fa0`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2017-05-18-7.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/17694903. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/17694903/publicacao/17694912 (capturada em 2026-11-05T11:23:34Z, SHA-256 da fonte `e86dddcfed5c9582f6e703c8d3778322b2b2b05d373c13136237f21e4dea6fa0`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2017-05-18-7.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/17694903. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Município de Manaus (AM) a contratar operação de crédito externo, com garantia da União, com o Banco Interamericano de Desenvolvimento (BID), no valor de até US$ 52.000.000,00 (cinquenta e dois milhões de dólares dos Estados Unidos da América).
 

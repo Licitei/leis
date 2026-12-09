@@ -28,7 +28,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "9dfd16ca1dde1eab998e8d00f270e22679ec75d33f71c4286202cb31770ef13c"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 status_publicacao: "publicado-corpo-parcial"
 corpo_status: "parcial-remissao-explicita"
@@ -38,7 +38,7 @@ remissoes_literais: ["O texto do Acordo acima citado está publicado no Diário 
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/3034d7a1-7355-442f-ae55-06966e046b8d/texto (capturada em 2026-11-04T20:12:07Z, SHA-256 da fonte `88ed01cdf2b7fb9773f9e8bb9fe26c69dcd0945cf76281a261af341150298078`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-22-147.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43446729. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/3034d7a1-7355-442f-ae55-06966e046b8d/texto (capturada em 2026-11-04T20:12:07Z, SHA-256 da fonte `88ed01cdf2b7fb9773f9e8bb9fe26c69dcd0945cf76281a261af341150298078`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-22-147.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43446729. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o texto do Acordo de Livre Comércio entre o Mercado Comum do Sul (Mercosul) e a República de Singapura, assinado no Rio de Janeiro, em 7 de dezembro de 2023.
 

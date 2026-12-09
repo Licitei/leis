@@ -25,7 +25,7 @@ tabelas: 6
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "071127dde116834bb3fdcfa29ded712b0e87b4d433973104f7f3ee43a5d19afe"
-manifesto: "provas/mps-pos-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pos-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:2004-09-09;212"
@@ -33,19 +33,19 @@ urn: "urn:lex:br:federal:medida.provisoria:2004-09-09;212"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 212 de 2004-09-09 — publicação original (normas.leg.br/Senado)** com anexos Câmara.** Fonte corpo: https://normas.leg.br/api/public/binario/7a33bf9e-d38f-4fa1-b8b8-54dcd03ca3e5/texto (capturada em 2026-11-04T19:17:36Z, SHA-256 `40459b742412a92557c175d0bee9090980a3b71fec074c06b872a605149b52b5`). Snapshot: `provas/mps-pos-ec32/fontes/br-federal-medida-provisoria-2004-09-09-212.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 212 de 2004-09-09 — publicação original (normas.leg.br/Senado)** com anexos Câmara.** Fonte corpo: https://normas.leg.br/api/public/binario/7a33bf9e-d38f-4fa1-b8b8-54dcd03ca3e5/texto (capturada em 2026-11-04T19:17:36Z, SHA-256 `40459b742412a92557c175d0bee9090980a3b71fec074c06b872a605149b52b5`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/fontes/br-federal-medida-provisoria-2004-09-09-212.html.xz`. O acervo não certifica vigência.
 >
 > Série pós-EC 32/2001 (numeração contínua sem reedição). Não fundir com MPs/reedições anteriores a 11/09/2001 (issue #95).
 >
 > Vínculos declarados na fonte (sem inferência de vigência): Medida Provisória nº 212/2004 (https://www.congressonacional.leg.br/materias/pesquisa/-/materia/69982)
 >
 > Anexos recuperados da Câmara dos Deputados (ficha LexML→norma-pe), convertidos de `.doc` via LibreOffice→HTML→Markdown, substituindo o placeholder oficial de anexo/tabela do HTML normas.leg.br:
-> - `https://www2.camara.leg.br/legin/fed/medpro/2004/medidaprovisoria-212-9-setembro-2004-534028-anexoi-pe.doc` (SHA-256 `d2da7b38e42b68b6d9be5482cb940d86f320feb14e84e2c5e9f5d426d9f12465`, snapshot `provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2004-09-09-212.0.medidaprovisoria-212-9-setembro-2004-534028-anexoi-pe.doc.xz`)
-> - `https://www2.camara.leg.br/legin/fed/medpro/2004/medidaprovisoria-212-9-setembro-2004-534028-anexoii-pe.doc` (SHA-256 `a17cdc3cf758205a25a2a26ed98cca016de7019ef20d69fdbe732ebd45d6754f`, snapshot `provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2004-09-09-212.1.medidaprovisoria-212-9-setembro-2004-534028-anexoii-pe.doc.xz`)
-> - `https://www2.camara.leg.br/legin/fed/medpro/2004/medidaprovisoria-212-9-setembro-2004-534028-anexoiii-pe.doc` (SHA-256 `1f032a3210da1382a96e343926a677208afe8725ca48084e0589576650955537`, snapshot `provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2004-09-09-212.2.medidaprovisoria-212-9-setembro-2004-534028-anexoiii-pe.doc.xz`)
-> - `https://www2.camara.leg.br/legin/fed/medpro/2004/medidaprovisoria-212-9-setembro-2004-534028-anexoiv-pe.doc` (SHA-256 `3bd784f6526cda1ca4d1a9bead142c2661cc58f72cd0e2c1c899ee166bc3107e`, snapshot `provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2004-09-09-212.3.medidaprovisoria-212-9-setembro-2004-534028-anexoiv-pe.doc.xz`)
-> - `https://www2.camara.leg.br/legin/fed/medpro/2004/medidaprovisoria-212-9-setembro-2004-534028-anexov-pe.doc` (SHA-256 `0c13e83549dc1cb4618c5bc77a94c48cc5a9e6400d43bdd622ec30325dfef386`, snapshot `provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2004-09-09-212.4.medidaprovisoria-212-9-setembro-2004-534028-anexov-pe.doc.xz`)
-> - `https://www2.camara.leg.br/legin/fed/medpro/2004/medidaprovisoria-212-9-setembro-2004-534028-anexovi-pe.doc` (SHA-256 `f495580e9373c4fee59aa2e57887beb3f05aa80b1de31b12fb431cba8c02e185`, snapshot `provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2004-09-09-212.5.medidaprovisoria-212-9-setembro-2004-534028-anexovi-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/2004/medidaprovisoria-212-9-setembro-2004-534028-anexoi-pe.doc` (SHA-256 `d2da7b38e42b68b6d9be5482cb940d86f320feb14e84e2c5e9f5d426d9f12465`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2004-09-09-212.0.medidaprovisoria-212-9-setembro-2004-534028-anexoi-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/2004/medidaprovisoria-212-9-setembro-2004-534028-anexoii-pe.doc` (SHA-256 `a17cdc3cf758205a25a2a26ed98cca016de7019ef20d69fdbe732ebd45d6754f`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2004-09-09-212.1.medidaprovisoria-212-9-setembro-2004-534028-anexoii-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/2004/medidaprovisoria-212-9-setembro-2004-534028-anexoiii-pe.doc` (SHA-256 `1f032a3210da1382a96e343926a677208afe8725ca48084e0589576650955537`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2004-09-09-212.2.medidaprovisoria-212-9-setembro-2004-534028-anexoiii-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/2004/medidaprovisoria-212-9-setembro-2004-534028-anexoiv-pe.doc` (SHA-256 `3bd784f6526cda1ca4d1a9bead142c2661cc58f72cd0e2c1c899ee166bc3107e`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2004-09-09-212.3.medidaprovisoria-212-9-setembro-2004-534028-anexoiv-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/2004/medidaprovisoria-212-9-setembro-2004-534028-anexov-pe.doc` (SHA-256 `0c13e83549dc1cb4618c5bc77a94c48cc5a9e6400d43bdd622ec30325dfef386`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2004-09-09-212.4.medidaprovisoria-212-9-setembro-2004-534028-anexov-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/2004/medidaprovisoria-212-9-setembro-2004-534028-anexovi-pe.doc` (SHA-256 `f495580e9373c4fee59aa2e57887beb3f05aa80b1de31b12fb431cba8c02e185`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2004-09-09-212.5.medidaprovisoria-212-9-setembro-2004-534028-anexovi-pe.doc.xz`)
 >
 > Situação parlamentar, conversão em lei, rejeição ou perda de eficácia exigem evidência própria; ausência de arquivo ou tipo de catálogo não as substitui.
 

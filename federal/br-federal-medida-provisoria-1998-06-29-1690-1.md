@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "6bb49f4e2d7aaec9a46ccc834187278fd6d156a01b017af492f077ea42c0c34a"
-manifesto: "provas/mps-pre-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pre-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:1998-06-29;1690-1"
@@ -34,7 +34,7 @@ tipo_catalogo: "MPV-cs"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 1690, reedição 1 de 1998-06-29 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/e805e359-ffae-4104-9f7e-9a765fd43804/texto (capturada em 2026-11-04T20:44:13Z, SHA-256 `ffd801c24a9a964c80d37e5bccb7eba03a315b338a918bc3bc9499da6177b6fe`). Snapshot: `provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-06-29-1690-1.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 1690, reedição 1 de 1998-06-29 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/e805e359-ffae-4104-9f7e-9a765fd43804/texto (capturada em 2026-11-04T20:44:13Z, SHA-256 `ffd801c24a9a964c80d37e5bccb7eba03a315b338a918bc3bc9499da6177b6fe`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-06-29-1690-1.html.xz`. O acervo não certifica vigência.
 >
 > Série histórica pré-EC 32/2001 (issue #95). Tipo de catálogo: `MPV-cs`. Identidade `numero[-reedicao]` preservada; não fundir com a numeração contínua pós-11/09/2001 (#84).
 >

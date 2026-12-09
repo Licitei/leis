@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "3f9d7810b8314c5496d4fcda65cbe71ba2ebefeb7d2addf8b1f8729d22173abb"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/30745288/publicacao/30745433 (capturada em 2026-11-05T11:21:02Z, SHA-256 da fonte `f5a2f3d4948e4ef6a614fb4582125a26e99c7e7f73e958dc5c07d0aee8d15f73`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2018-12-14-36.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/30745288. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/30745288/publicacao/30745433 (capturada em 2026-11-05T11:21:02Z, SHA-256 da fonte `f5a2f3d4948e4ef6a614fb4582125a26e99c7e7f73e958dc5c07d0aee8d15f73`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2018-12-14-36.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/30745288. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Denomina o espaço do cafezinho dos Senadores "Sala Senador Luiz Henrique da Silveira".
 

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "a35699f6c9b98abd983b0349044db889b4705c7fe78b66d489015ce1b577c780"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/3356f312-c0b1-49e5-bfc9-8f552204c30c/texto (capturada em 2026-11-05T13:00:39Z, SHA-256 da fonte `2ea514d2103ab0d4fb571e4782012d114a9a895d3414356f810b30439676bd6d`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-23-289.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41882218. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/3356f312-c0b1-49e5-bfc9-8f552204c30c/texto (capturada em 2026-11-05T13:00:39Z, SHA-256 da fonte `2ea514d2103ab0d4fb571e4782012d114a9a895d3414356f810b30439676bd6d`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-23-289.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41882218. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Comunitária Cidadã de Cananéia para executar serviço de radiodifusão comunitária no Município de Cananéia, Estado de São Paulo.
 

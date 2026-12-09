@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "2a1cecab513d64bee5ddae19412f5c3f61fd11987d93a940b781a2cd0f6915b8"
-manifesto: "provas/mps-pos-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pos-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:2004-10-04;222"
@@ -33,14 +33,14 @@ urn: "urn:lex:br:federal:medida.provisoria:2004-10-04;222"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 222 de 2004-10-04 — publicação original (normas.leg.br/Senado)** com anexos Câmara.** Fonte corpo: https://normas.leg.br/api/public/binario/88dd1603-5b5b-45f8-b797-75620485a2c4/texto (capturada em 2026-11-04T19:17:40Z, SHA-256 `7e3319121b342b52efe3920223866860e5ddb038a0a38d1043310e29405e4359`). Snapshot: `provas/mps-pos-ec32/fontes/br-federal-medida-provisoria-2004-10-04-222.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 222 de 2004-10-04 — publicação original (normas.leg.br/Senado)** com anexos Câmara.** Fonte corpo: https://normas.leg.br/api/public/binario/88dd1603-5b5b-45f8-b797-75620485a2c4/texto (capturada em 2026-11-04T19:17:40Z, SHA-256 `7e3319121b342b52efe3920223866860e5ddb038a0a38d1043310e29405e4359`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/fontes/br-federal-medida-provisoria-2004-10-04-222.html.xz`. O acervo não certifica vigência.
 >
 > Série pós-EC 32/2001 (numeração contínua sem reedição). Não fundir com MPs/reedições anteriores a 11/09/2001 (issue #95).
 >
 > Vínculos declarados na fonte (sem inferência de vigência): Medida Provisória nº 222/2004 (https://www.congressonacional.leg.br/materias/pesquisa/-/materia/70583)
 >
 > Anexos recuperados da Câmara dos Deputados (ficha LexML→norma-pe), convertidos de `.doc` via LibreOffice→HTML→Markdown, substituindo o placeholder oficial de anexo/tabela do HTML normas.leg.br:
-> - `https://www2.camara.leg.br/legin/fed/medpro/2004/medidaprovisoria-222-4-outubro-2004-534252-anexo-pe.doc` (SHA-256 `06ee44511a02ec734d5c8b146d1ebf682a1a5a100d0f87b6650d9bc564a851ca`, snapshot `provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2004-10-04-222.0.medidaprovisoria-222-4-outubro-2004-534252-anexo-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/2004/medidaprovisoria-222-4-outubro-2004-534252-anexo-pe.doc` (SHA-256 `06ee44511a02ec734d5c8b146d1ebf682a1a5a100d0f87b6650d9bc564a851ca`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2004-10-04-222.0.medidaprovisoria-222-4-outubro-2004-534252-anexo-pe.doc.xz`)
 >
 > Situação parlamentar, conversão em lei, rejeição ou perda de eficácia exigem evidência própria; ausência de arquivo ou tipo de catálogo não as substitui.
 

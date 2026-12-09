@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "1dee94b1298a95ceeeb4acbf4d9873163402918e9df5b858852a58bd955cbe7d"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/36356792/publicacao/36357195 (capturada em 2026-11-04T20:21:14Z, SHA-256 da fonte `b9047f593f23b0c6836babf9e68f2f80bf5294f1b3b933b0b7a4fa93bcd20cf2`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2022-08-31-24.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/36356792. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/36356792/publicacao/36357195 (capturada em 2026-11-04T20:21:14Z, SHA-256 da fonte `b9047f593f23b0c6836babf9e68f2f80bf5294f1b3b933b0b7a4fa93bcd20cf2`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2022-08-31-24.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/36356792. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Ratifica os atos que especifica da Comissão Diretora, que alteram o Regulamento Administrativo do Senado Federal, editados na forma do § 1º do art. 1º daquele diploma legal, entre 26 de junho de 2018 e a data da publicação desta Resolução.
 

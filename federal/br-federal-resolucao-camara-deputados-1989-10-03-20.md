@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "c85c405fb593733e385d74557033fd5cbd9a3c7161146d7c8ae935f9581c842d"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559619/publicacao/15822735 (capturada em 2026-11-04T19:56:14Z, SHA-256 da fonte `382c53418d7df86ce70c7a7ae0081b1071ac4a0c8d18c0db6895b1830ebf2cad`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1989-10-03-20.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559619. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559619/publicacao/15822735 (capturada em 2026-11-04T19:56:14Z, SHA-256 da fonte `382c53418d7df86ce70c7a7ae0081b1071ac4a0c8d18c0db6895b1830ebf2cad`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1989-10-03-20.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559619. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: TRANSFORMA OS CARGOS VAGAS, QUE DISCRIMINA, EM CARGOS DE ASSISTENTE TECNICO E DE ASSESSOR DE ORÇAMENTO E FISCALIZAÇÃO FINANCEIRA, E DETERMINA OUTRAS PROVIDENCIAS.
 

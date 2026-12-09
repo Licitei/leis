@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "f02756153a71830530cc3853a5dc090ebbc1f2d71924741fe3686cfca488f550"
-manifesto: "provas/historico-constitucional/matriz-lote.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/historico-constitucional/matriz-lote.json"
 contrato_versao: 1
 serie_historica: "constituicao-1946"
 peca_de: "br-federal-constituicao-1946-09-18"
@@ -33,7 +33,7 @@ peca_de: "br-federal-constituicao-1946-09-18"
 
 <!-- nota-edicao:inicio -->
 
-> **Edição histórica — Ato das Disposições Constitucionais Transitórias (1946).** Fonte: https://www2.camara.leg.br/legin/fed/conadc/1940-1949/constituicao.adct-1946-18-setembro-1946-365201-publicacaooriginal-1-pl.html (capturada em 2026-11-04T19:14:51Z, SHA-256 `174e0300a31cb961e5d30673f48a585e61413783304c3f71a70764e0ed4f3c99`). Snapshot: `provas/historico-constitucional/fontes/camara-br-federal-constituicao-1946-09-18-adct.html.xz`. O acervo não certifica vigência.
+> **Edição histórica — Ato das Disposições Constitucionais Transitórias (1946).** Fonte: https://www2.camara.leg.br/legin/fed/conadc/1940-1949/constituicao.adct-1946-18-setembro-1946-365201-publicacaooriginal-1-pl.html (capturada em 2026-11-04T19:14:51Z, SHA-256 `174e0300a31cb961e5d30673f48a585e61413783304c3f71a70764e0ed4f3c99`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/historico-constitucional/fontes/camara-br-federal-constituicao-1946-09-18-adct.html.xz`. O acervo não certifica vigência.
 >
 > Série: `constituicao-1946`. Identidade `br-federal-constituicao-1946-09-18-adct`. Não apresentar este diploma como Constituição atual por ausência de filtro de edição/série.
 >
@@ -43,7 +43,7 @@ peca_de: "br-federal-constituicao-1946-09-18"
 >
 > Peça acompanhante de `br-federal-constituicao-1946-09-18` (mesma edição histórica).
 >
-> Provas: `provas/historico-constitucional/`. Dependências de filtro/metadados: issue #70; rastreador nacional: #83.
+> Provas: `https://github.com/Licitei/leis/tree/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/historico-constitucional/`. Dependências de filtro/metadados: issue #70; rastreador nacional: #83.
 
 <!-- nota-edicao:fim -->
 

@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "e34dd8d539621556aa04703c1ac91de2a3f1261b3a22e70e0d107d2b192fd227"
-manifesto: "provas/decretos-leis-lacunas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "decreto-lei"
 urn: "urn:lex:br:federal:decreto.lei:1944-08-31;6842"
@@ -34,7 +34,7 @@ tipo_catalogo: "DEL"
 
 <!-- nota-edicao:inicio -->
 
-> **Decreto-Lei nº 6842 de 1944-08-31 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/acfc1cb1-26d3-4d2b-bcc5-3e10e3cf9520/texto (capturada em 2026-11-04T19:32:56Z, SHA-256 `ecfaae0fa88bdad5dc53081e9d7d9b610260e82da69d74cb47eb5e65470e1688`). Snapshot: `provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1944-08-31-6842.html.xz`. O acervo não certifica vigência.
+> **Decreto-Lei nº 6842 de 1944-08-31 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/acfc1cb1-26d3-4d2b-bcc5-3e10e3cf9520/texto (capturada em 2026-11-04T19:32:56Z, SHA-256 `ecfaae0fa88bdad5dc53081e9d7d9b610260e82da69d74cb47eb5e65470e1688`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1944-08-31-6842.html.xz`. O acervo não certifica vigência.
 >
 > Tipo de catálogo Senado: `DEL`. Subtipo `DEL-mpv` (se aplicável) é preservado; vínculos de conversão em MPV exigem evidência própria, sem fusão de documentos.
 >

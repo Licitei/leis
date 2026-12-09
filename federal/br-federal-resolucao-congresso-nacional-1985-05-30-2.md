@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "6ad41d604821601f343ea4708762432555163992965403f44afc75a02985d805"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/561134/publicacao/15718193 (capturada em 2026-11-04T19:48:30Z, SHA-256 da fonte `b24fdec989adcbb40ca2aafa9e700f5df4e36e2a5ff6605c733cca9cd7cc342b`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-1985-05-30-2.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561134. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/561134/publicacao/15718193 (capturada em 2026-11-04T19:48:30Z, SHA-256 da fonte `b24fdec989adcbb40ca2aafa9e700f5df4e36e2a5ff6605c733cca9cd7cc342b`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-1985-05-30-2.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561134. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: DELEGA PODERES AO PRESIDENTE DA REPUBLICA PARA ELABORAÇÃO DE LEI CRIANDO A SECRETARIA ESPECIAL PARA ASSUNTOS DA REGIÃO AMAZONICA-SEARA.
 

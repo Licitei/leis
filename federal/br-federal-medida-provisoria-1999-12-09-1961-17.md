@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "e7c94b2fc0a2830bfa2ef5bb10f086d29f85441f27d1a0b28091a913b77eef45"
-manifesto: "provas/mps-pre-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pre-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:1999-12-09;1961-17"
@@ -34,12 +34,12 @@ tipo_catalogo: "MPV-cs"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 1961, reedição 17 de 1999-12-09 — publicação original com anexos Câmara.** Fonte: https://normas.leg.br/api/public/binario/0b10d4a2-0b58-48e4-a648-1f77ca36c721/texto (capturada em 2026-11-04T19:31:09Z, SHA-256 `30132439654625c67db88a137c42f9ce662d5458e0d8d07e19ff962989be432c`). Snapshot: `provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1999-12-09-1961-17.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 1961, reedição 17 de 1999-12-09 — publicação original com anexos Câmara.** Fonte: https://normas.leg.br/api/public/binario/0b10d4a2-0b58-48e4-a648-1f77ca36c721/texto (capturada em 2026-11-04T19:31:09Z, SHA-256 `30132439654625c67db88a137c42f9ce662d5458e0d8d07e19ff962989be432c`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1999-12-09-1961-17.html.xz`. O acervo não certifica vigência.
 >
 > Série histórica pré-EC 32/2001 (issue #95). Tipo de catálogo: `MPV-cs`. Identidade `numero[-reedicao]` preservada; não fundir com a numeração contínua pós-11/09/2001 (#84).
 >
 > Anexos recuperados da Câmara (LexML→norma-pe), `.doc`→HTML→Markdown, no lugar do placeholder oficial do HTML normas.leg.br:
-> - `https://www2.camara.leg.br/legin/fed/medpro/1999/medidaprovisoria-1961-17-9-dezembro-1999-369946-anexo1-pe.doc` (SHA-256 `c8dc3f2e403c02ef36ea5486bf7527a23e11fd59060cabe13c82340916f5ce8e`, snapshot `provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-1999-12-09-1961-17.0.medidaprovisoria-1961-17-9-dezembro-1999-369946-anexo1-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/1999/medidaprovisoria-1961-17-9-dezembro-1999-369946-anexo1-pe.doc` (SHA-256 `c8dc3f2e403c02ef36ea5486bf7527a23e11fd59060cabe13c82340916f5ce8e`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-1999-12-09-1961-17.0.medidaprovisoria-1961-17-9-dezembro-1999-369946-anexo1-pe.doc.xz`)
 >
 > Conversão/efeitos somente com evidência documentada; filtros #70 / rastreador #83.
 

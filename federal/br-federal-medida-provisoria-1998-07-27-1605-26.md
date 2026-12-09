@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "5eb658dd701d906039086aa88798c584ea734683c322006d299430d365b28148"
-manifesto: "provas/mps-pre-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pre-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:1998-07-27;1605-26"
@@ -34,7 +34,7 @@ tipo_catalogo: "MPV-cs"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 1605, reedição 26 de 1998-07-27 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/606c73f5-203d-4feb-9141-498fbd2920ad/texto (capturada em 2026-11-04T20:44:02Z, SHA-256 `4c0359c8347739e268870d2ca0cc9da525f05649e539547f50b5f1074b7b149f`). Snapshot: `provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-07-27-1605-26.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 1605, reedição 26 de 1998-07-27 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/606c73f5-203d-4feb-9141-498fbd2920ad/texto (capturada em 2026-11-04T20:44:02Z, SHA-256 `4c0359c8347739e268870d2ca0cc9da525f05649e539547f50b5f1074b7b149f`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-07-27-1605-26.html.xz`. O acervo não certifica vigência.
 >
 > Série histórica pré-EC 32/2001 (issue #95). Tipo de catálogo: `MPV-cs`. Identidade `numero[-reedicao]` preservada; não fundir com a numeração contínua pós-11/09/2001 (#84).
 >

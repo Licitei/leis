@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "1dc11142cbe0f058e2aabe6d55847227b7cdcca71df2d6aa2d021a3f2585a0cb"
-manifesto: "provas/mps-pre-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pre-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:1998-06-10;1659-1"
@@ -34,7 +34,7 @@ tipo_catalogo: "MPV-cs"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 1659, reedição 1 de 1998-06-10 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/d4589843-8599-4b7f-8e6c-24476e90b3b1/texto (capturada em 2026-11-04T20:44:56Z, SHA-256 `a077f47ab32eac6eafd3db3b8b21b026ecdb9ad0a8931b43aaa3fe874e54ce7a`). Snapshot: `provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-06-10-1659-1.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 1659, reedição 1 de 1998-06-10 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/d4589843-8599-4b7f-8e6c-24476e90b3b1/texto (capturada em 2026-11-04T20:44:56Z, SHA-256 `a077f47ab32eac6eafd3db3b8b21b026ecdb9ad0a8931b43aaa3fe874e54ce7a`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-06-10-1659-1.html.xz`. O acervo não certifica vigência.
 >
 > Série histórica pré-EC 32/2001 (issue #95). Tipo de catálogo: `MPV-cs`. Identidade `numero[-reedicao]` preservada; não fundir com a numeração contínua pós-11/09/2001 (#84).
 >

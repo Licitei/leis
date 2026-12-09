@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "ae0494cd7a0943fca5451fdf5008130780dd922b8528fd2932755a3293e653a6"
-manifesto: "provas/mps-pre-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pre-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:1999-04-08;1781-8"
@@ -34,12 +34,12 @@ tipo_catalogo: "MPV-cs"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 1781, reedição 8 de 1999-04-08 — publicação original com anexos Câmara.** Fonte: https://normas.leg.br/api/public/binario/d598816a-d5c4-4988-8f76-e34e7aba12d0/texto (capturada em 2026-11-04T19:32:06Z, SHA-256 `dbbd76da9b878ef97d412d0dcb447c3287b0dd801d96be283e36b4a2193d2826`). Snapshot: `provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1999-04-08-1781-8.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 1781, reedição 8 de 1999-04-08 — publicação original com anexos Câmara.** Fonte: https://normas.leg.br/api/public/binario/d598816a-d5c4-4988-8f76-e34e7aba12d0/texto (capturada em 2026-11-04T19:32:06Z, SHA-256 `dbbd76da9b878ef97d412d0dcb447c3287b0dd801d96be283e36b4a2193d2826`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1999-04-08-1781-8.html.xz`. O acervo não certifica vigência.
 >
 > Série histórica pré-EC 32/2001 (issue #95). Tipo de catálogo: `MPV-cs`. Identidade `numero[-reedicao]` preservada; não fundir com a numeração contínua pós-11/09/2001 (#84).
 >
 > Anexos recuperados da Câmara (LexML→norma-pe), `.doc`→HTML→Markdown, no lugar do placeholder oficial do HTML normas.leg.br:
-> - `https://www2.camara.leg.br/legin/fed/medpro/1999/medidaprovisoria-1781-8-8-abril-1999-371854-anexo1-pe.doc` (SHA-256 `d520ef295a70f3b7595ab8ff09622844121e857c535522955787ee778c5f5fe6`, snapshot `provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-1999-04-08-1781-8.0.medidaprovisoria-1781-8-8-abril-1999-371854-anexo1-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/1999/medidaprovisoria-1781-8-8-abril-1999-371854-anexo1-pe.doc` (SHA-256 `d520ef295a70f3b7595ab8ff09622844121e857c535522955787ee778c5f5fe6`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-1999-04-08-1781-8.0.medidaprovisoria-1781-8-8-abril-1999-371854-anexo1-pe.doc.xz`)
 >
 > Conversão/efeitos somente com evidência documentada; filtros #70 / rastreador #83.
 

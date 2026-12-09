@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "34cddb0aba325e172ffcb227edfb7edd2e2b6c92c706a8ad71c8f52427185e58"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559840/publicacao/15822014 (capturada em 2026-11-04T19:57:16Z, SHA-256 da fonte `ebdaacae2239e5329107b8b74f1dc2f452f7f23fed13dff6e69c3c4999008164`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1986-06-24-32.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559840. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559840/publicacao/15822014 (capturada em 2026-11-04T19:57:16Z, SHA-256 da fonte `ebdaacae2239e5329107b8b74f1dc2f452f7f23fed13dff6e69c3c4999008164`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1986-06-24-32.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559840. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: ALTERA A RESOLUÇÃO 34, DE 1985, QUE DISPÕE SOBRE A ASSESSORIA LEGISLATIVA.
 

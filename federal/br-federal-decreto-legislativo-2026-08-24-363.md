@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "5657bca6bd64e854789a251cdacea6742e9e41e2367235b2fe8f36e0afdd4a7a"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/1ef89138-5a3b-44b9-8557-46f1bb2c2033/texto (capturada em 2026-11-04T19:51:57Z, SHA-256 da fonte `3e3122ec64d68f46c8f641eb57cd32e56ba48999d282519a9e2c826924b47883`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-24-363.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43700574. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/1ef89138-5a3b-44b9-8557-46f1bb2c2033/texto (capturada em 2026-11-04T19:51:57Z, SHA-256 da fonte `3e3122ec64d68f46c8f641eb57cd32e56ba48999d282519a9e2c826924b47883`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-24-363.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43700574. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a permissão outorgada à TV Eldorado Catarinense Ltda., transferida por ocasião de cisão à Rádio Cidade FM de Tubarão Ltda., para explorar serviço de radiodifusão sonora em frequência modulada no Município de Tubarão, Estado de Santa Catarina.
 

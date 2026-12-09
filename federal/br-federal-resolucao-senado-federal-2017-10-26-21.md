@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "9233024019c5c6a7f65ed988e0868348364b4bcf1ed4235fb1b797f6312dedae"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/26269079/publicacao/26269175 (capturada em 2026-11-05T11:22:58Z, SHA-256 da fonte `d4173d1121ccd69de04a7f5837d941292db4ac3c574668c6d086be02cff05f76`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2017-10-26-21.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/26269079. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/26269079/publicacao/26269175 (capturada em 2026-11-05T11:22:58Z, SHA-256 da fonte `d4173d1121ccd69de04a7f5837d941292db4ac3c574668c6d086be02cff05f76`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2017-10-26-21.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/26269079. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Institui a Comenda Zilda Arns.
 

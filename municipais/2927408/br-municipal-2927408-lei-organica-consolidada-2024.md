@@ -1,6 +1,6 @@
 <!-- nota-edicao:inicio -->
 
-> **Lei Orgânica do Município de Salvador/BA (IBGE 2927408), recuperada de fonte oficial.** Fonte: https://www.cms.ba.gov.br/uploads/3bdae368d1a3e255c81b7f262ba1bbf6_1709038424.pdf. Captura em 2026-11-04T21:30:00Z. SHA-256 do PDF `b98d10caff6d3f9ef053b101622f6d107b4ceda01c3a0cae9f187d3ca85f9598`. Snapshot: `provas/nordeste-lei-14133/capitais/2927408/fontes/br-municipal-2927408-lei-organica-consolidada-2024.pdf.xz`.
+> **Lei Orgânica do Município de Salvador/BA (IBGE 2927408), recuperada de fonte oficial.** Fonte: https://www.cms.ba.gov.br/uploads/3bdae368d1a3e255c81b7f262ba1bbf6_1709038424.pdf. Captura em 2026-11-04T21:30:00Z. SHA-256 do PDF `b98d10caff6d3f9ef053b101622f6d107b4ceda01c3a0cae9f187d3ca85f9598`. Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/nordeste-lei-14133/capitais/2927408/fontes/br-municipal-2927408-lei-organica-consolidada-2024.pdf.xz`.
 >
 >
 >

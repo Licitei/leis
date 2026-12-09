@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "091bf2d736502c69b642aee03fe69cedd03b52e24aece2f14797ad482a822480"
-manifesto: "provas/decretos-leis-lacunas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "decreto-lei"
 urn: "urn:lex:br:federal:decreto.lei:1945-04-25;7490"
@@ -34,7 +34,7 @@ tipo_catalogo: "DEL"
 
 <!-- nota-edicao:inicio -->
 
-> **Decreto-Lei nº 7490 de 1945-04-25 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/36b0cfe6-74ae-4e27-ab5e-72f809e5d73b/texto (capturada em 2026-11-04T19:32:45Z, SHA-256 `ab34384c6d8df4ee29b00ea55e1fa818e1473306679ae4eee62de0fd8e623c37`). Snapshot: `provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1945-04-25-7490.html.xz`. O acervo não certifica vigência.
+> **Decreto-Lei nº 7490 de 1945-04-25 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/36b0cfe6-74ae-4e27-ab5e-72f809e5d73b/texto (capturada em 2026-11-04T19:32:45Z, SHA-256 `ab34384c6d8df4ee29b00ea55e1fa818e1473306679ae4eee62de0fd8e623c37`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1945-04-25-7490.html.xz`. O acervo não certifica vigência.
 >
 > Tipo de catálogo Senado: `DEL`. Subtipo `DEL-mpv` (se aplicável) é preservado; vínculos de conversão em MPV exigem evidência própria, sem fusão de documentos.
 >

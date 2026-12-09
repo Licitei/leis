@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "cfd9eaf9c72459bc5e93720bd1e9f5098deaee909bcd6b2aadddb281cadfa22b"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560380/publicacao/15726811 (capturada em 2026-11-04T20:29:31Z, SHA-256 da fonte `9bdc613b8f387449be5341e11b5098fd47959a6f601ac721e3b4c3f338e92c37`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-11-21-89.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560380. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560380/publicacao/15726811 (capturada em 2026-11-04T20:29:31Z, SHA-256 da fonte `9bdc613b8f387449be5341e11b5098fd47959a6f601ac721e3b4c3f338e92c37`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-11-21-89.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560380. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: AUTORIZA O SENHOR DEPUTADO CARLOS SANT'ANNA A PARTICIPAR DE MISSÃO CULTURAL NO EXTERIOR.
 

@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 5
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "2888ccb53088f5532c5099e3f6caada38d1c2089a0c5d708dd47f528c5675c9f"
-manifesto: "provas/especies-historicas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "ato-complementar-1965-1978"
 urn: "urn:lex:br:federal:ato.complementar:1970-03-30;81"
@@ -35,7 +35,7 @@ fonte_canal: "senado-sigen"
 
 <!-- nota-edicao:inicio -->
 
-> **Ato Complementar nº 81 de 30/03/1970 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/372551/publicacao/15811474 (capturada em 2026-11-04T19:34:01Z, SHA-256 `c2d4d35e63bd5d691629c9c61e9f977c8dacd8e7bbcc8d8293caf23670ff35d3`). Snapshot: `provas/especies-historicas/fontes/br-federal-ato-complementar-1970-03-30-81.html.xz`. O acervo não certifica vigência.
+> **Ato Complementar nº 81 de 30/03/1970 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/372551/publicacao/15811474 (capturada em 2026-11-04T19:34:01Z, SHA-256 `c2d4d35e63bd5d691629c9c61e9f977c8dacd8e7bbcc8d8293caf23670ff35d3`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/fontes/br-federal-ato-complementar-1970-03-30-81.html.xz`. O acervo não certifica vigência.
 >
 > Espécie: `ato-complementar` / série `ato-complementar-1965-1978`. Não misturar com lei complementar nem com emendas à CF/1988. Denominação e texto seguem a fonte, sem normalização editorial de natureza jurídica. Canal de captura: `senado-sigen` (normas.leg.br não indexa a maioria destas espécies históricas).
 >

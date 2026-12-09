@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "f9c4bfc9b80826d4257ce4ccb416195589a7b83c3994b7779b547c9e7bb9df79"
-manifesto: "provas/decretos-leis-lacunas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "decreto-lei"
 urn: "urn:lex:br:federal:decreto.lei:1945-08-14;7868"
@@ -34,7 +34,7 @@ tipo_catalogo: "DEL"
 
 <!-- nota-edicao:inicio -->
 
-> **Decreto-Lei nº 7868 de 1945-08-14 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/b400c624-1cf8-4caf-a656-91ea15f45af2/texto (capturada em 2026-11-04T19:32:28Z, SHA-256 `1546d77c512436eb9b1184b9b4966d07dd0bda006e9ee90edb0269e72626bcd8`). Snapshot: `provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1945-08-14-7868.html.xz`. O acervo não certifica vigência.
+> **Decreto-Lei nº 7868 de 1945-08-14 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/b400c624-1cf8-4caf-a656-91ea15f45af2/texto (capturada em 2026-11-04T19:32:28Z, SHA-256 `1546d77c512436eb9b1184b9b4966d07dd0bda006e9ee90edb0269e72626bcd8`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1945-08-14-7868.html.xz`. O acervo não certifica vigência.
 >
 > Tipo de catálogo Senado: `DEL`. Subtipo `DEL-mpv` (se aplicável) é preservado; vínculos de conversão em MPV exigem evidência própria, sem fusão de documentos.
 >

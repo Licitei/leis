@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "17247297064b583837f3462718a7419d2fd0e1d9ab50d7f0c4d93d24329cd5f7"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560102/publicacao/15733293 (capturada em 2026-11-04T19:58:55Z, SHA-256 da fonte `aa3f5db3fca87fdd7499d00e77dd657ba2604dce2e7bb40f2102f9d33e3abe21`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1985-11-05-50.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560102. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560102/publicacao/15733293 (capturada em 2026-11-04T19:58:55Z, SHA-256 da fonte `aa3f5db3fca87fdd7499d00e77dd657ba2604dce2e7bb40f2102f9d33e3abe21`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1985-11-05-50.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560102. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: AUTORIZA O SENHOR DEPUTADO GASTONE RIGHI A PARTICIPAR DE MISSÃO CULTURAL NO EXTERIOR.
 

@@ -28,7 +28,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "9cf40b5d7d5848be1ed201762cb6b519f6cf5d9238c9ee502ef3d7081e2a505b"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 status_publicacao: "publicado-corpo-parcial"
 corpo_status: "parcial-remissao-explicita"
@@ -38,7 +38,7 @@ remissoes_literais: ["O texto do Acordo acima citado está publicado no Diário 
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/03395ec3-f59e-4f5f-a2cf-201eb60502dc/texto (capturada em 2026-11-04T20:12:53Z, SHA-256 da fonte `71d8e7de37f85d7a7bc71ca5cc57f555b85804efa17b84ea9f008ab39970009b`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-22-146.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43446974. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/03395ec3-f59e-4f5f-a2cf-201eb60502dc/texto (capturada em 2026-11-04T20:12:53Z, SHA-256 da fonte `71d8e7de37f85d7a7bc71ca5cc57f555b85804efa17b84ea9f008ab39970009b`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-22-146.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43446974. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o texto do Acordo de Livre Comércio entre o Mercado Comum do Sul (Mercosul) e os Estados da Associação Europeia de Livre Comércio (EFTA), assinado no Rio de Janeiro, em 16 de setembro de 2025.
 

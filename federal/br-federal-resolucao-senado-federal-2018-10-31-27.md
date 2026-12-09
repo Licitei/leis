@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "79978a34a1432f3ea8688048db29d5cebd50bd1cd0b088cb0ba738fb4cb62dd3"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/30691124/publicacao/30691809 (capturada em 2026-11-05T11:21:35Z, SHA-256 da fonte `3a60456c55f8e3b131e53d7ad66e1c98be3b95614bda5e825418152d8fce4fbe`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2018-10-31-27.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/30691124. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/30691124/publicacao/30691809 (capturada em 2026-11-05T11:21:35Z, SHA-256 da fonte `3a60456c55f8e3b131e53d7ad66e1c98be3b95614bda5e825418152d8fce4fbe`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2018-10-31-27.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/30691124. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Município de Maceió (AL), a contratar operação de crédito externo, com garantia da República Federativa do Brasil, com a Corporação Andina de Fomento (CAF), no valor de até US$ 70.000.000,00 (setenta milhões de dólares dos Estados Unidos da América).
 

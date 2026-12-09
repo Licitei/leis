@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "8f7db48fb6b1158ef44738f9c34517d535dcb3d23ddc92c94a1a522a7178f3e1"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/71589cc7-0ca0-43c2-a224-5d336e38ca10/texto (capturada em 2026-11-04T20:12:12Z, SHA-256 da fonte `91dca5d681e792594cbf66f8b99a2bfaf957167a13a6700a88a01ccbe8536b36`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-22-162.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43445513. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/71589cc7-0ca0-43c2-a224-5d336e38ca10/texto (capturada em 2026-11-04T20:12:12Z, SHA-256 da fonte `91dca5d681e792594cbf66f8b99a2bfaf957167a13a6700a88a01ccbe8536b36`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-22-162.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43445513. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que outorga autorização à Associação de Desenvolvimento Social Cultural da Localidade Itaúna para executar serviço de radiodifusão comunitária no Município de Castelo do Piauí, Estado do Piauí.
 

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "2a4f4e56cd42f603353f4f6f016354f6142f8ed352b3946092209cd634d53005"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559437/publicacao/15744792 (capturada em 2026-11-04T19:56:31Z, SHA-256 da fonte `391a68a801b524303544b8addfce3bed15e45e5ec4ac1a0222a44f2bd81f38b0`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1989-09-20-11.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559437. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559437/publicacao/15744792 (capturada em 2026-11-04T19:56:31Z, SHA-256 da fonte `391a68a801b524303544b8addfce3bed15e45e5ec4ac1a0222a44f2bd81f38b0`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1989-09-20-11.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559437. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: NEGA LICENÇA PARA A INSTAURAÇÃO DE PROCESSO CRIMINAL CONTRA O DEPUTADO PERCIVAL MUNIZ.
 

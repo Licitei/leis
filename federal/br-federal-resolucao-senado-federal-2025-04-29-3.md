@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "4a35ea7140ae3f772267b746321877a39d1d3d72a75d361589a7aa829727baf3"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/40660500/publicacao/40661450 (capturada em 2026-11-04T20:14:06Z, SHA-256 da fonte `24ac1d392699e24ab8dd706f1985c6579a4e16b66d60ecce2d5a75cf40859d9d`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2025-04-29-3.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/40660500. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/40660500/publicacao/40661450 (capturada em 2026-11-04T20:14:06Z, SHA-256 da fonte `24ac1d392699e24ab8dd706f1985c6579a4e16b66d60ecce2d5a75cf40859d9d`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2025-04-29-3.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/40660500. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Altera a Resolução do Senado Federal nº 15, de 2021, para incluir a autorização da realização de aditamentos contratuais a operações de crédito interno da União, dos Estados, do Distrito Federal e dos Municípios, e de suas respectivas administrações indiretas, cuja finalidade seja a substituição da taxa de juros aplicável a essas operações, no caso de a taxa vigente ser baseada na London InterBank Offered Rate (Libor) ou na Euro Interbank Offered Rate (Euribor).
 

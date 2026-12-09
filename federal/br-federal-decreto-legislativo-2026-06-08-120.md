@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "1a40a4a82d4b2578c5870e19103ada5478de616bc9761d13c3a272402d850635"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/8cdfff9f-fca9-48ca-9329-3bb04e32649f/texto (capturada em 2026-11-05T12:56:41Z, SHA-256 da fonte `273689205b0cf2df7ab831eb2ba4e86350418e897635381710d7909646a8b3b9`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-120.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43385473. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/8cdfff9f-fca9-48ca-9329-3bb04e32649f/texto (capturada em 2026-11-05T12:56:41Z, SHA-256 da fonte `273689205b0cf2df7ab831eb2ba4e86350418e897635381710d7909646a8b3b9`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-120.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43385473. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Palmaciana da Comunidade Sede - ASPACS para executar serviço de radiodifusão comunitária no Município de Palmácia, Estado do Ceará.
 

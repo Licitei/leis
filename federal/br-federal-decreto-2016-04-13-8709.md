@@ -24,7 +24,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "09be9ec0f9aa8b146c6496e3012144ce6346fe3481fe9bcf9ae36d13bc75d43d"
-manifesto: "provas/federal-decretos-8001-9000/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/manifesto.json"
 contrato_versao: 1
 ---
 
@@ -32,13 +32,13 @@ contrato_versao: 1
 
 <!-- nota-edicao:inicio -->
 
-> **Edição histórica — Câmara dos Deputados — LegIn.** Fonte: https://www2.camara.gov.br/legin/fed/decret/2016/decreto-8709-13-abril-2016-782893-publicacaooriginal-150092-pe.html (capturada em 2026-11-04T20:27:05Z, SHA-256 da fonte `1b3240cd516eb05cf4d57767a6fa9d0fb8b179aaebd353815d90483e29fa4dda`, SHA-256 do conteúdo sem script de proteção `1b3240cd516eb05cf4d57767a6fa9d0fb8b179aaebd353815d90483e29fa4dda`). Snapshot: `provas/federal-decretos-8001-9000/fontes/camara-D8709.htm.xz`. O acervo não certifica vigência.
+> **Edição histórica — Câmara dos Deputados — LegIn.** Fonte: https://www2.camara.gov.br/legin/fed/decret/2016/decreto-8709-13-abril-2016-782893-publicacaooriginal-150092-pe.html (capturada em 2026-11-04T20:27:05Z, SHA-256 da fonte `1b3240cd516eb05cf4d57767a6fa9d0fb8b179aaebd353815d90483e29fa4dda`, SHA-256 do conteúdo sem script de proteção `1b3240cd516eb05cf4d57767a6fa9d0fb8b179aaebd353815d90483e29fa4dda`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/fontes/camara-D8709.htm.xz`. O acervo não certifica vigência.
 >
 > Página oficial da Câmara (publicação original). Notas, remissões, tabelas e trechos riscados da região normativa foram preservados literalmente.
 >
 > Texto entre `~~` é redação superada, vetada ou revogada que a fonte oficial mantém riscada; não é dispositivo em vigor. A presença deste arquivo no acervo não indica vigência.
 >
-> Prova de cobertura fonte→Markdown e reconversão: `provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2016-04-13-8709.json`.
+> Prova de cobertura fonte→Markdown e reconversão: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2016-04-13-8709.json`.
 
 <!-- nota-edicao:fim -->
 

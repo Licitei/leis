@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "10ed942fe42cf90327e99b46e2778b9ee513e8f11f8bd239e29f123865c49af5"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/b398111d-b462-4cd2-9d1c-169736936986/texto (capturada em 2026-11-04T19:51:28Z, SHA-256 da fonte `b9dd81647a5a422fb45753958f875c7a5217b65f71c3da8f06ad82384c9be1c9`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-24-368.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43700749. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/b398111d-b462-4cd2-9d1c-169736936986/texto (capturada em 2026-11-04T19:51:28Z, SHA-256 da fonte `b9dd81647a5a422fb45753958f875c7a5217b65f71c3da8f06ad82384c9be1c9`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-24-368.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43700749. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Comunitária Cultural de Tanque Novo para executar serviço de radiodifusão comunitária no Município de Tanque Novo, Estado da Bahia.
 

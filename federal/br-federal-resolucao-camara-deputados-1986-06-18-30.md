@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "978f5b180a5465a9f73f4b08cdb76d868374f3bd3cccf535deb3b9766ec37ebe"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559806/publicacao/15726748 (capturada em 2026-11-04T19:57:31Z, SHA-256 da fonte `1aa36eb79ab91e61d495e2b13027bd7b49a7722734509cb8fcac8bc388f75a08`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1986-06-18-30.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559806. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559806/publicacao/15726748 (capturada em 2026-11-04T19:57:31Z, SHA-256 da fonte `1aa36eb79ab91e61d495e2b13027bd7b49a7722734509cb8fcac8bc388f75a08`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1986-06-18-30.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559806. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: SUSTA PROCESSO-CRIME, EM CURSO NO SUPREMO TRIBUNAL FEDERAL, CONTRA O DEPUTADO JOÃO CUNHA.
 

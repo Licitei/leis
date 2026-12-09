@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "f36a65edd0f43227fd70c421d847c04fcd1550e172081b740665e3e5b5899fa5"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559696/publicacao/15726907 (capturada em 2026-11-04T20:32:02Z, SHA-256 da fonte `0a89f7ac14dc3871f322a7bcd782d79ddc3e1bfb9aa31a4db1dd59ae3d0f3c2b`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-05-24-24.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559696. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559696/publicacao/15726907 (capturada em 2026-11-04T20:32:02Z, SHA-256 da fonte `0a89f7ac14dc3871f322a7bcd782d79ddc3e1bfb9aa31a4db1dd59ae3d0f3c2b`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-05-24-24.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559696. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: AUTORIZA O SENHOR DEPUTADO GIOIA JUNIOR A PARTICIPAR DE MISSÃO CULTURAL NO EXTERIOR.
 

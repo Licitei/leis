@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "1a2a35151c4afba280596733293a0e5d00fe6f6143e3389853881e8399ae20aa"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/4018ef10-26fe-447f-9e15-24de144b80ce/texto (capturada em 2026-11-05T13:01:11Z, SHA-256 da fonte `67384ab58e552d82cbd7f4b604367fe3286b0ab97c7092535bea7d9e26557512`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-23-301.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41882858. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/4018ef10-26fe-447f-9e15-24de144b80ce/texto (capturada em 2026-11-05T13:01:11Z, SHA-256 da fonte `67384ab58e552d82cbd7f4b604367fe3286b0ab97c7092535bea7d9e26557512`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-23-301.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41882858. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que outorga autorização à Associação Rádio Comunitária de Feliz para executar serviço de radiodifusão comunitária no Município de Feliz, Estado do Rio Grande do Sul.
 

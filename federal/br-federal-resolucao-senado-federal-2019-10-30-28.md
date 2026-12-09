@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "c4ad7a64561ec8a5ef54cf283b3f720caf357287e23b68bce5c229e22b8b6c69"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/31632938/publicacao/31632998 (capturada em 2026-11-04T20:26:37Z, SHA-256 da fonte `627ae0635af2c46d9abfc52f5c2012327c500401fc00d8b32684e9e1799ddaec`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2019-10-30-28.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/31632938. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/31632938/publicacao/31632998 (capturada em 2026-11-04T20:26:37Z, SHA-256 da fonte `627ae0635af2c46d9abfc52f5c2012327c500401fc00d8b32684e9e1799ddaec`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2019-10-30-28.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/31632938. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Institui o Grupo Parlamentar Brasil-Panamá.
 

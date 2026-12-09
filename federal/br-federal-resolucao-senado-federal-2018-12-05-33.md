@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "1173b88695b8c7f30d9e94f7a0fca2e53953a1c412b632a2861260075fbd16bd"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/30727412/publicacao/30727570 (capturada em 2026-11-05T11:21:18Z, SHA-256 da fonte `422d0f3674878b74c1006c7e5d9026983cf8105b454913907f1cebfcc7db1a9c`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2018-12-05-33.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/30727412. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/30727412/publicacao/30727570 (capturada em 2026-11-05T11:21:18Z, SHA-256 da fonte `422d0f3674878b74c1006c7e5d9026983cf8105b454913907f1cebfcc7db1a9c`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2018-12-05-33.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/30727412. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Estado do Pará a contratar operação de crédito externo, com garantia da República Federativa do Brasil, com o New Development Bank (NDB), no valor de até US$ 50.000.000,00 (cinquenta milhões de dólares dos Estados Unidos da América).
 

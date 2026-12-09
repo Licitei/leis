@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "2dafd914fa8637d7fa4c50258850af3ffdd824b64b643d3dd0efc8c4ff04d538"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/561171/publicacao/15718197 (capturada em 2026-11-04T19:48:20Z, SHA-256 da fonte `62b0e815eed149c784d63ec1c8ca7914fdfc134368d6e2861896cadd4602e7df`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-1987-09-30-5.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561171. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/561171/publicacao/15718197 (capturada em 2026-11-04T19:48:20Z, SHA-256 da fonte `62b0e815eed149c784d63ec1c8ca7914fdfc134368d6e2861896cadd4602e7df`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-1987-09-30-5.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561171. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: REQUERIMENTO CRIAÇÃO DE UMA COMISSÃO PARLAMENTAR MISTA DE INQUERITO, PARA APURAR OS ATOS, PRATICAS E PROCESSOS DE DESRESPEITO E VIOLENCIA POR AÇÃO E OMISSÃO DO ESTADO.
 

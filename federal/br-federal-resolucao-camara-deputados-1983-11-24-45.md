@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "75af43453920bf7a86589b0cb8398af4a52e35ffbce327c4b755167407cf12af"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560032/publicacao/15822268 (capturada em 2026-11-04T20:33:06Z, SHA-256 da fonte `03b550a06ec6a107120df82ac3eadb0743fc14442177e1fee716088400c4210c`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1983-11-24-45.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560032. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560032/publicacao/15822268 (capturada em 2026-11-04T20:33:06Z, SHA-256 da fonte `03b550a06ec6a107120df82ac3eadb0743fc14442177e1fee716088400c4210c`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1983-11-24-45.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560032. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: DISPÕE SOBRE O CANCELAMENTO DE PENAS DISCIPLINARES SOFRIDAS PELOS SERVIDORES DA CAMARA DOS DEPUTADOS.
 

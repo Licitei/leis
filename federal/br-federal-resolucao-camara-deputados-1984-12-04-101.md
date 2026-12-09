@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "152b77aa79c0540282bb5b127cfdfac496871b8a5217a4fa994f1155b8d29acf"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560439/publicacao/15822319 (capturada em 2026-11-04T20:28:31Z, SHA-256 da fonte `29bbc5e21e984b3d7d750f39d82934f0dff84ca4d5f90dfa9613219aea29c4e6`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-12-04-101.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560439. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560439/publicacao/15822319 (capturada em 2026-11-04T20:28:31Z, SHA-256 da fonte `29bbc5e21e984b3d7d750f39d82934f0dff84ca4d5f90dfa9613219aea29c4e6`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-12-04-101.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560439. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: AUTORIZA OS SENHORES DEPUTADOS PAULINO CICERO DE VASCONCELLOS, PEDRO COLIN E EGIDIO FERREIRA LIMA A PARTICIPAREM DE MISSÃO CULTURAL NO EXTERIOR.
 

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "f52a9bf7a12bb4672b71750858883a87e5e13bfab4b895065d86f0650906fb86"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/561129/publicacao/15636120 (capturada em 2026-11-04T19:46:07Z, SHA-256 da fonte `e42041c461a1afdebca6d798c42a1cd23cc9ae0db39814056875ee8cc6515354`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-2014-01-16-1.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561129. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/561129/publicacao/15636120 (capturada em 2026-11-04T19:46:07Z, SHA-256 da fonte `e42041c461a1afdebca6d798c42a1cd23cc9ae0db39814056875ee8cc6515354`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-2014-01-16-1.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561129. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: DISPÕE SOBRE A CRIAÇÃO DA COMISSÃO PERMANENTE MISTA DE COMBATE A VIOLENCIA  CONTRA A MULHER.
 

@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "7a44b2674ba8f4d63f1bbe35ea56fab79308b628878ea523ac0c5c1ed8fc332e"
-manifesto: "provas/mps-pos-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pos-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:2006-07-04;309"
@@ -33,7 +33,7 @@ urn: "urn:lex:br:federal:medida.provisoria:2006-07-04;309"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 309 de 2006-07-04 — publicação original (normas.leg.br/Senado).** Fonte: https://normas.leg.br/api/public/binario/b93a6873-1631-428f-9c8b-ac6afc8d8dc2/texto (capturada em 2026-11-04T19:18:17Z, SHA-256 `d3c58844b073106dd132c7f24d766ba01487f43822a4d79973876941a8ba78e7`). Snapshot: `provas/mps-pos-ec32/fontes/br-federal-medida-provisoria-2006-07-04-309.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 309 de 2006-07-04 — publicação original (normas.leg.br/Senado).** Fonte: https://normas.leg.br/api/public/binario/b93a6873-1631-428f-9c8b-ac6afc8d8dc2/texto (capturada em 2026-11-04T19:18:17Z, SHA-256 `d3c58844b073106dd132c7f24d766ba01487f43822a4d79973876941a8ba78e7`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/fontes/br-federal-medida-provisoria-2006-07-04-309.html.xz`. O acervo não certifica vigência.
 >
 > Série pós-EC 32/2001 (numeração contínua sem reedição). Não fundir com MPs/reedições anteriores a 11/09/2001 (issue #95).
 >

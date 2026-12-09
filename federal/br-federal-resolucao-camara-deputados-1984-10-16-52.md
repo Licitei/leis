@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "2e09ddfea9af0bed4a8d9c4f14b877f8925e039b52d8fdb89ac80a2d63f9a2b2"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560125/publicacao/15822295 (capturada em 2026-11-04T20:31:00Z, SHA-256 da fonte `e90e4366ac46fc6e1d93bc133ad6b201a85d233d31e8153561b32f15a8fc4815`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-10-16-52.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560125. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560125/publicacao/15822295 (capturada em 2026-11-04T20:31:00Z, SHA-256 da fonte `e90e4366ac46fc6e1d93bc133ad6b201a85d233d31e8153561b32f15a8fc4815`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-10-16-52.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560125. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: SUSTA OS INQUERITOS 183 E 184, EM CURSO NO SUPREMO TRIBUNAL FEDERAL, CONTRA O DEPUTADO EDUARDO MATARAZZO SUPLICY.
 

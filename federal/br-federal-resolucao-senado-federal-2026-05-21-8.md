@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "a4c148b9cb9fa510127220653b91b4c71ef20327990c19a9f839aaa3ae8995c2"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/43312341/publicacao/43313293 (capturada em 2026-11-04T19:53:50Z, SHA-256 da fonte `8cea13ceb8934ef2f1388a4576e542cb2484db3ea05be0dfdabefca0949d70e2`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2026-05-21-8.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43312341. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/43312341/publicacao/43313293 (capturada em 2026-11-04T19:53:50Z, SHA-256 da fonte `8cea13ceb8934ef2f1388a4576e542cb2484db3ea05be0dfdabefca0949d70e2`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2026-05-21-8.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43312341. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza a Companhia de Desenvolvimento do Complexo Industrial e Portuário do Pecém (Cipp S/A) a contratar operação de crédito externo com o Banco Internacional para Reconstrução e Desenvolvimento (Bird), com garantia da União, no valor de US$ 33.500.000,00 (trinta e três milhões e quinhentos mil dólares dos Estados Unidos da América).
 

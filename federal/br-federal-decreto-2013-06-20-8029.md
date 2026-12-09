@@ -24,7 +24,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "57c0b23895404479d5682db785ff1a71764e824a0bb7f1bf9ea64fb63b9fd295"
-manifesto: "provas/federal-decretos-8001-9000/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/manifesto.json"
 contrato_versao: 1
 ---
 
@@ -32,13 +32,13 @@ contrato_versao: 1
 
 <!-- nota-edicao:inicio -->
 
-> **Edição histórica — Câmara dos Deputados — LegIn.** Fonte: https://www2.camara.gov.br/legin/fed/decret/2013/decreto-8029-20-junho-2013-776314-publicacaooriginal-140203-pe.html (capturada em 2026-11-04T20:13:51Z, SHA-256 da fonte `079f9d838fd1cbbd13e19053b70363a0629807023875ca4e35911b84894bdef2`, SHA-256 do conteúdo sem script de proteção `079f9d838fd1cbbd13e19053b70363a0629807023875ca4e35911b84894bdef2`). Snapshot: `provas/federal-decretos-8001-9000/fontes/camara-D8029.htm.xz`. O acervo não certifica vigência.
+> **Edição histórica — Câmara dos Deputados — LegIn.** Fonte: https://www2.camara.gov.br/legin/fed/decret/2013/decreto-8029-20-junho-2013-776314-publicacaooriginal-140203-pe.html (capturada em 2026-11-04T20:13:51Z, SHA-256 da fonte `079f9d838fd1cbbd13e19053b70363a0629807023875ca4e35911b84894bdef2`, SHA-256 do conteúdo sem script de proteção `079f9d838fd1cbbd13e19053b70363a0629807023875ca4e35911b84894bdef2`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/fontes/camara-D8029.htm.xz`. O acervo não certifica vigência.
 >
 > Página oficial da Câmara (publicação original). Notas, remissões, tabelas e trechos riscados da região normativa foram preservados literalmente.
 >
 > Texto entre `~~` é redação superada, vetada ou revogada que a fonte oficial mantém riscada; não é dispositivo em vigor. A presença deste arquivo no acervo não indica vigência.
 >
-> Prova de cobertura fonte→Markdown e reconversão: `provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2013-06-20-8029.json`.
+> Prova de cobertura fonte→Markdown e reconversão: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2013-06-20-8029.json`.
 
 <!-- nota-edicao:fim -->
 

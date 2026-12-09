@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "58162f30a5f51813b5f4c2c660b57997633899999622befe2727410f956f304e"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/17718355/publicacao/17718364 (capturada em 2026-11-05T11:23:22Z, SHA-256 da fonte `dd2eb23b4acb395b69535e1213470f9a5d6d86ae688f4735508d7215a9a3627f`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2017-07-06-11.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/17718355. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/17718355/publicacao/17718364 (capturada em 2026-11-05T11:23:22Z, SHA-256 da fonte `dd2eb23b4acb395b69535e1213470f9a5d6d86ae688f4735508d7215a9a3627f`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2017-07-06-11.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/17718355. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Consolida as alterações promovidas na estrutura administrativa do Senado Federal em 2016.
 

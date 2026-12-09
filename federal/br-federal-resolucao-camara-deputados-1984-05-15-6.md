@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "9177a36cdbd1993fba446460aa225c728169374f98dcf52ac3baa3d129c517f0"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559328/publicacao/15730382 (capturada em 2026-11-04T20:32:51Z, SHA-256 da fonte `1048cc68806eb838411fdd1e1eb89a637b3028c6b6b239a397c1c25cff0c32cc`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-05-15-6.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559328. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559328/publicacao/15730382 (capturada em 2026-11-04T20:32:51Z, SHA-256 da fonte `1048cc68806eb838411fdd1e1eb89a637b3028c6b6b239a397c1c25cff0c32cc`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-05-15-6.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559328. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: AUTORIZA O SENHOR DEPUTADO ASSIS CANUTO A PARTICIPAR DE MISSÃO CULTURAL NO EXTERIOR.
 

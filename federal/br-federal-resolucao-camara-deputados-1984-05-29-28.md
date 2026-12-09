@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "691e4ec900c6ff29f40216309cc458ec53aea41812147e64f9ece4ed66e55108"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559770/publicacao/15725397 (capturada em 2026-11-04T20:31:51Z, SHA-256 da fonte `032404dcb909e941d5ec8912a4b88416f83853153abd7ee2755876f0edd04719`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-05-29-28.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559770. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559770/publicacao/15725397 (capturada em 2026-11-04T20:31:51Z, SHA-256 da fonte `032404dcb909e941d5ec8912a4b88416f83853153abd7ee2755876f0edd04719`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-05-29-28.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559770. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: AUTORIZA A SENHORA DEPUTADA CRISTINA TAVARES A PARTICIPAR DE MISSÃO CULTURAL NO EXTERIOR.
 

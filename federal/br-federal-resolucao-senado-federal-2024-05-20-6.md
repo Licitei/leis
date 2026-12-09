@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "c6f7fe12d5cddf8bd5b6335b297e2f45935319a3663b145b250b43e0ea57d68f"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/38608210/publicacao/38608780 (capturada em 2026-11-04T20:17:04Z, SHA-256 da fonte `c1014673189309e6a882a3ac939dc243fb66616f7ba6f70ce0c2e76cc97fc2a0`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2024-05-20-6.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/38608210. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/38608210/publicacao/38608780 (capturada em 2026-11-04T20:17:04Z, SHA-256 da fonte `c1014673189309e6a882a3ac939dc243fb66616f7ba6f70ce0c2e76cc97fc2a0`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2024-05-20-6.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/38608210. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Ratifica atos da Comissão Diretora editados na forma do § 1º do art. 1º do Regulamento Administrativo do Senado Federal.
 

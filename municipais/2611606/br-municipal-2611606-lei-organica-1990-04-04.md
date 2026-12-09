@@ -1,6 +1,6 @@
 <!-- nota-edicao:inicio -->
 
-> **Lei Orgânica do Município de Recife/PE (IBGE 2611606), recuperada de fonte oficial.** Fonte: https://www.recife.pe.leg.br/atividade-legislativa/lei-organica-do-municipio/lei-organica_atualizada-em-15-12-2025-docx.pdf. Captura em 2026-11-04T21:30:00Z. SHA-256 do PDF `579ec5c4d4b1468740d7a09251ebdfcf0e7b77fa512363d9e8301043e081ab3b`. Snapshot: `provas/nordeste-lei-14133/capitais/2611606/fontes/br-municipal-2611606-lei-organica-1990-04-04.pdf.xz`.
+> **Lei Orgânica do Município de Recife/PE (IBGE 2611606), recuperada de fonte oficial.** Fonte: https://www.recife.pe.leg.br/atividade-legislativa/lei-organica-do-municipio/lei-organica_atualizada-em-15-12-2025-docx.pdf. Captura em 2026-11-04T21:30:00Z. SHA-256 do PDF `579ec5c4d4b1468740d7a09251ebdfcf0e7b77fa512363d9e8301043e081ab3b`. Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/nordeste-lei-14133/capitais/2611606/fontes/br-municipal-2611606-lei-organica-1990-04-04.pdf.xz`.
 >
 >
 >

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "0501e5dc2efb18e405f08e3f33bcf82130c52c22baebadf4a770855067bed674"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/d83f5e9b-188c-400b-8f82-b92d0e1cb0dc/texto (capturada em 2026-11-04T19:51:50Z, SHA-256 da fonte `9665f119d4568b2518a0f1de92f83957f3ef98855241de61726c679f42114e62`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-24-341.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43699978. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/d83f5e9b-188c-400b-8f82-b92d0e1cb0dc/texto (capturada em 2026-11-04T19:51:50Z, SHA-256 da fonte `9665f119d4568b2518a0f1de92f83957f3ef98855241de61726c679f42114e62`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-24-341.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43699978. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Novo Milênio de Desenvolvimento e Radiodifusão Comunitária para executar serviço de radiodifusão comunitária no Município de Casca, Estado do Rio Grande do Sul.
 

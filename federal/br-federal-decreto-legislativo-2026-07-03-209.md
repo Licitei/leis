@@ -28,7 +28,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "2a1d9b190fec880817a4adfbd33d32af14f77a6ab7ace4577e480258136959b7"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 status_publicacao: "publicado-corpo-parcial"
 corpo_status: "parcial-remissao-explicita"
@@ -38,7 +38,7 @@ remissoes_literais: ["O texto do Acordo acima citado está publicado no Diário 
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/d8487d10-c83c-46c7-886c-759298285ce0/texto (capturada em 2026-11-04T20:11:21Z, SHA-256 da fonte `896532d1e261c30ccef886514376830daa0a20f43decad71d2fba7819629ccac`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-03-209.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43484598. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/d8487d10-c83c-46c7-886c-759298285ce0/texto (capturada em 2026-11-04T20:11:21Z, SHA-256 da fonte `896532d1e261c30ccef886514376830daa0a20f43decad71d2fba7819629ccac`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-03-209.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43484598. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova os textos do Acordo sobre o Comércio de Aeronaves Civis da Organização Mundial do Comércio, celebrado em Genebra, em 12 de abril de 1979, e do Protocolo de Emenda ao Anexo do referido Acordo, celebrado em Genebra, em 5 de novembro de 2015.
 

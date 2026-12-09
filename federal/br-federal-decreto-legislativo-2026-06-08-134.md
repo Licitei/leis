@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "997d5b3aeb878a070e5868572ea722ac45a92da41c63f7eb7e00cd6e85282d1a"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/5bf894ce-f60d-4463-86c8-316462dbcf4c/texto (capturada em 2026-11-05T12:55:52Z, SHA-256 da fonte `f07bffd54467c6463ddf36f974397c26362f784e6ca2dfab99723ae64c6e9475`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-134.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43381827. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/5bf894ce-f60d-4463-86c8-316462dbcf4c/texto (capturada em 2026-11-05T12:55:52Z, SHA-256 da fonte `f07bffd54467c6463ddf36f974397c26362f784e6ca2dfab99723ae64c6e9475`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-134.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43381827. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que outorga autorização à Associação Cantina Velha para executar serviço de radiodifusão comunitária no Município de Vista Gaúcha, Estado do Rio Grande do Sul.
 

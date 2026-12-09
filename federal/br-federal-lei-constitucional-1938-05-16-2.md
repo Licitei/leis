@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 5
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "c7df6597fd5379bb4f5926b0d26597d60a7940f53cc92cf1b0ca241c49355dfb"
-manifesto: "provas/especies-historicas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "lei-constitucional-1938-1946"
 urn: "urn:lex:br:federal:lei.constitucional:1938-05-16;2"
@@ -35,7 +35,7 @@ fonte_canal: "senado-sigen"
 
 <!-- nota-edicao:inicio -->
 
-> **Lei Constitucional nº 2 de 16/05/1938 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/572914/publicacao/15713212 (capturada em 2026-11-04T19:31:58Z, SHA-256 `b6ef7d3abf863bdee3160d51d76ce212b8557b0805a4be36a898ce115f4d7a01`). Snapshot: `provas/especies-historicas/fontes/br-federal-lei-constitucional-1938-05-16-2.html.xz`. O acervo não certifica vigência.
+> **Lei Constitucional nº 2 de 16/05/1938 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/572914/publicacao/15713212 (capturada em 2026-11-04T19:31:58Z, SHA-256 `b6ef7d3abf863bdee3160d51d76ce212b8557b0805a4be36a898ce115f4d7a01`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/fontes/br-federal-lei-constitucional-1938-05-16-2.html.xz`. O acervo não certifica vigência.
 >
 > Espécie: `lei-constitucional` / série `lei-constitucional-1938-1946`. Não misturar com lei complementar nem com emendas à CF/1988. Denominação e texto seguem a fonte, sem normalização editorial de natureza jurídica. Canal de captura: `senado-sigen` (normas.leg.br não indexa a maioria destas espécies históricas).
 >

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "35271481e24b832eb475af1bbb59b6d3e73872eec06a23e2c2fdf1f3c339315b"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/31531507/publicacao/31531734 (capturada em 2026-11-05T11:19:54Z, SHA-256 da fonte `44edaf4fc45a9e301b7075006c5a9894f95225ae71c33f2c005171eda17af86d`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2019-10-02-21.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/31531507. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/31531507/publicacao/31531734 (capturada em 2026-11-05T11:19:54Z, SHA-256 da fonte `44edaf4fc45a9e301b7075006c5a9894f95225ae71c33f2c005171eda17af86d`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2019-10-02-21.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/31531507. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Estado de São Paulo a contratar operação de crédito externo, com garantia da República Federativa do Brasil, com o Banco Interamericano de Desenvolvimento (BID), no valor de até US$ 87.120.000,00 (oitenta e sete milhões e cento e vinte mil dólares dos Estados Unidos da América).
 

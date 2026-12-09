@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "1e9f451b78fd4446be31ee7350d6f4f9993e21e912d53a3960747bba5a855f15"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/85ffb415-644e-4b33-8cfb-b7beeefe809c/texto (capturada em 2026-11-05T13:01:48Z, SHA-256 da fonte `1ad5aecde6fe96e262af90dc11395597c41a23672624997b0a5bda2acd34befd`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-08-273.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41817867. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/85ffb415-644e-4b33-8cfb-b7beeefe809c/texto (capturada em 2026-11-05T13:01:48Z, SHA-256 da fonte `1ad5aecde6fe96e262af90dc11395597c41a23672624997b0a5bda2acd34befd`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-08-273.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41817867. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Comunitária Cultural Baependiana de Radiodifusão para executar serviço de radiodifusão comunitária no Município de Baependi, Estado de Minas Gerais.
 

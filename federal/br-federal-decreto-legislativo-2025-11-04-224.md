@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "83b23ccd292a29bc19bd2fdcb68eb9d18c48ccb309412e90d13819ff4e879e67"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/f37d2d7a-ebf6-4376-8a97-4ac53ccfb91e/texto (capturada em 2026-11-05T13:03:42Z, SHA-256 da fonte `cfaceeca5f3af3133306c8278eff47393705e25bf3eba5cff0d115b41cf2d2f4`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-11-04-224.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41661463. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/f37d2d7a-ebf6-4376-8a97-4ac53ccfb91e/texto (capturada em 2026-11-05T13:03:42Z, SHA-256 da fonte `cfaceeca5f3af3133306c8278eff47393705e25bf3eba5cff0d115b41cf2d2f4`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-11-04-224.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41661463. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que outorga permissão ao Sistema de Comunicação Sol Ltda. para explorar serviço de radiodifusão sonora em frequência modulada no Município de Careiro da Várzea, Estado do Amazonas.
 

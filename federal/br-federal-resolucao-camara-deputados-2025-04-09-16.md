@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "86e4bb9580b0d73c2680bc6066c268491427ca0aa0c114a2b631a64d40a9860e"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://www2.camara.leg.br/legin/fed/rescad/2025/resolucaodacamaradosdeputados-16-9-abril-2025-797341-publicacaooriginal-175166-pl.html (capturada em 2026-11-04T20:37:57Z, SHA-256 da fonte `d1ca8d1217478b78105f28982b399a94b136565fa0ef61f36f347f81a95f4c15`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-2025-04-09-16.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/None. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://www2.camara.leg.br/legin/fed/rescad/2025/resolucaodacamaradosdeputados-16-9-abril-2025-797341-publicacaooriginal-175166-pl.html (capturada em 2026-11-04T20:37:57Z, SHA-256 da fonte `d1ca8d1217478b78105f28982b399a94b136565fa0ef61f36f347f81a95f4c15`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-2025-04-09-16.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/None. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Altera o Regimento Interno da Câmara dos Deputados, aprovado pela Resolução nº 17, de 21 de setembro de 1989, para criar órgãos parlamentares na estrutura da Câmara dos Deputados; e altera a Resolução nº 1, de 7 de fevereiro de 2007. Faço saber q
 

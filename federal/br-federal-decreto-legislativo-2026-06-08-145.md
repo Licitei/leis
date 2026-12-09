@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "819483cab8e1dacac8a69aa770c0cb118edd3402c976e9857ac593d208105b94"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/19a8a015-177e-4c57-b5d5-788362e51557/texto (capturada em 2026-11-04T20:13:02Z, SHA-256 da fonte `49f47e49587d91ac83e67e0dfc6dc0494f43656aacd0aa3d0d776e2316aa3ec2`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-145.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43382426. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/19a8a015-177e-4c57-b5d5-788362e51557/texto (capturada em 2026-11-04T20:13:02Z, SHA-256 da fonte `49f47e49587d91ac83e67e0dfc6dc0494f43656aacd0aa3d0d776e2316aa3ec2`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-145.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43382426. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a concessão outorgada à Sociedade Rádio Vale do Jaguaribe Ltda. para explorar serviço de radiodifusão sonora em onda média, posteriormente adaptado para o serviço de radiodifusão sonora em frequência modulada, no Município de Limoeiro do Norte, Estado do Ceará.
 

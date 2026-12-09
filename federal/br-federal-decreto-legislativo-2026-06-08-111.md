@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "b81d0cc6bf2bbb7028c21301de807ec32acd9bdf551c7dea8724ed9732361429"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/fc6d80fc-cb3d-48fa-bc14-c2f52595355c/texto (capturada em 2026-11-04T20:13:16Z, SHA-256 da fonte `3e41a3bc55aee5392bacad0c86d8da2818bff0bfce9cedfb96ba9d165039cc12`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-111.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43384753. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/fc6d80fc-cb3d-48fa-bc14-c2f52595355c/texto (capturada em 2026-11-04T20:13:16Z, SHA-256 da fonte `3e41a3bc55aee5392bacad0c86d8da2818bff0bfce9cedfb96ba9d165039cc12`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-111.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43384753. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Cultural Comunitária Jacutinguense de Radiodifusão para executar serviço de radiodifusão comunitária no Município de Jacutinga, Estado de Minas Gerais.
 

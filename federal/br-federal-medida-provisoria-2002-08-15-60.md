@@ -25,7 +25,7 @@ tabelas: 1
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "4c408805f005dc55289b2956268ab68f57e4b537c4e225049e9e640a642de671"
-manifesto: "provas/mps-pos-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pos-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:2002-08-15;60"
@@ -33,14 +33,14 @@ urn: "urn:lex:br:federal:medida.provisoria:2002-08-15;60"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 60 de 2002-08-15 — publicação original (normas.leg.br/Senado)** com anexos Câmara.** Fonte corpo: https://normas.leg.br/api/public/binario/b7684b18-67f2-41eb-a8a7-aceed3f6f3bc/texto (capturada em 2026-11-04T19:17:06Z, SHA-256 `c423321970a019edc5187accd175437f5d23c2734012183ef2040a29ec102396`). Snapshot: `provas/mps-pos-ec32/fontes/br-federal-medida-provisoria-2002-08-15-60.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 60 de 2002-08-15 — publicação original (normas.leg.br/Senado)** com anexos Câmara.** Fonte corpo: https://normas.leg.br/api/public/binario/b7684b18-67f2-41eb-a8a7-aceed3f6f3bc/texto (capturada em 2026-11-04T19:17:06Z, SHA-256 `c423321970a019edc5187accd175437f5d23c2734012183ef2040a29ec102396`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/fontes/br-federal-medida-provisoria-2002-08-15-60.html.xz`. O acervo não certifica vigência.
 >
 > Série pós-EC 32/2001 (numeração contínua sem reedição). Não fundir com MPs/reedições anteriores a 11/09/2001 (issue #95).
 >
 > Vínculos declarados na fonte (sem inferência de vigência): Medida Provisória nº 60/2002 : Lei nº 10.557 de 13/11/2002 (https://www.congressonacional.leg.br/materias/pesquisa/-/materia/51433)
 >
 > Anexos recuperados da Câmara dos Deputados (ficha LexML→norma-pe), convertidos de `.doc` via LibreOffice→HTML→Markdown, substituindo o placeholder oficial de anexo/tabela do HTML normas.leg.br:
-> - `https://www2.camara.leg.br/legin/fed/medpro/2002/medidaprovisoria-60-15-agosto-2002-479596-anexo1-pe.doc` (SHA-256 `a6f95c740bd276552b1564cd09a47bc7ca5b79e31c3e6b9aac78aa16b8ee741e`, snapshot `provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2002-08-15-60.0.medidaprovisoria-60-15-agosto-2002-479596-anexo1-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/2002/medidaprovisoria-60-15-agosto-2002-479596-anexo1-pe.doc` (SHA-256 `a6f95c740bd276552b1564cd09a47bc7ca5b79e31c3e6b9aac78aa16b8ee741e`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2002-08-15-60.0.medidaprovisoria-60-15-agosto-2002-479596-anexo1-pe.doc.xz`)
 >
 > Situação parlamentar, conversão em lei, rejeição ou perda de eficácia exigem evidência própria; ausência de arquivo ou tipo de catálogo não as substitui.
 

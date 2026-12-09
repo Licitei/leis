@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "9baa41968e2f973feef1ebd159c0167e8d4eee25f56fb005b90b0935966df71d"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559226/publicacao/15812366 (capturada em 2026-11-04T20:35:09Z, SHA-256 da fonte `51f3d45f62e98e1d7e7934e89c5c27ca51e55225bd35a34b5e7b8bc25765bcd7`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1983-03-07-1.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559226. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559226/publicacao/15812366 (capturada em 2026-11-04T20:35:09Z, SHA-256 da fonte `51f3d45f62e98e1d7e7934e89c5c27ca51e55225bd35a34b5e7b8bc25765bcd7`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1983-03-07-1.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559226. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: MODIFICA A ESTRUTURA DO DEPARTAMENTO DE ADMINISTRAÇÃO E ALTERA A RESOLUÇÃO 20, DE 1971, E DA OUTRAS PROVIDENCIAS.
 

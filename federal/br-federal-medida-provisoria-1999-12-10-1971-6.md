@@ -25,7 +25,7 @@ tabelas: 6
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "2e6ccb15e7727487ce823fb5c3c118dbc3a7a6ecb08241c595d389676dd1efd0"
-manifesto: "provas/mps-pre-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pre-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:1999-12-10;1971-6"
@@ -34,17 +34,17 @@ tipo_catalogo: "MPV-cs"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 1971, reedição 6 de 1999-12-10 — publicação original com anexos Câmara.** Fonte: https://normas.leg.br/api/public/binario/ccea7b0c-a348-4a83-948a-5712985420e7/texto (capturada em 2026-11-04T19:31:08Z, SHA-256 `94c3447fc31f71b47c8f2b1b5fce04d975b504aed660b327c10a10f11e0546a2`). Snapshot: `provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1999-12-10-1971-6.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 1971, reedição 6 de 1999-12-10 — publicação original com anexos Câmara.** Fonte: https://normas.leg.br/api/public/binario/ccea7b0c-a348-4a83-948a-5712985420e7/texto (capturada em 2026-11-04T19:31:08Z, SHA-256 `94c3447fc31f71b47c8f2b1b5fce04d975b504aed660b327c10a10f11e0546a2`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1999-12-10-1971-6.html.xz`. O acervo não certifica vigência.
 >
 > Série histórica pré-EC 32/2001 (issue #95). Tipo de catálogo: `MPV-cs`. Identidade `numero[-reedicao]` preservada; não fundir com a numeração contínua pós-11/09/2001 (#84).
 >
 > Anexos recuperados da Câmara (LexML→norma-pe), `.doc`→HTML→Markdown, no lugar do placeholder oficial do HTML normas.leg.br:
-> - `https://www2.camara.leg.br/legin/fed/medpro/1999/medidaprovisoria-1971-6-10-dezembro-1999-371714-anexo1-pe.doc` (SHA-256 `fb9294768782b862b6400468113dd9f01bab9061f66f045b7873bf53bdd24b80`, snapshot `provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-1999-12-10-1971-6.0.medidaprovisoria-1971-6-10-dezembro-1999-371714-anexo1-pe.doc.xz`)
-> - `https://www2.camara.leg.br/legin/fed/medpro/1999/medidaprovisoria-1971-6-10-dezembro-1999-371714-anexo2-pe.doc` (SHA-256 `9f4c49aacae6cc8b96cb3378d91c58337b5e15ef84d25549b8be9e0cf020043a`, snapshot `provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-1999-12-10-1971-6.1.medidaprovisoria-1971-6-10-dezembro-1999-371714-anexo2-pe.doc.xz`)
-> - `https://www2.camara.leg.br/legin/fed/medpro/1999/medidaprovisoria-1971-6-10-dezembro-1999-371714-anexo3-pe.doc` (SHA-256 `98517a0273ab3ee727f153a4cec0a092cd1872b98c1a536067051a1a6d75346b`, snapshot `provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-1999-12-10-1971-6.2.medidaprovisoria-1971-6-10-dezembro-1999-371714-anexo3-pe.doc.xz`)
-> - `https://www2.camara.leg.br/legin/fed/medpro/1999/medidaprovisoria-1971-6-10-dezembro-1999-371714-anexo4-pe.doc` (SHA-256 `9fd8e95d152249bf38aa0f2e35e745259bd7cdfa323ad96230f8d66f91713a64`, snapshot `provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-1999-12-10-1971-6.3.medidaprovisoria-1971-6-10-dezembro-1999-371714-anexo4-pe.doc.xz`)
-> - `https://www2.camara.leg.br/legin/fed/medpro/1999/medidaprovisoria-1971-6-10-dezembro-1999-371714-anexo5-pe.doc` (SHA-256 `de2edb08cc450c1c461bb154d8cf838f7cfef23d40bd30c27a9d3f15a5588775`, snapshot `provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-1999-12-10-1971-6.4.medidaprovisoria-1971-6-10-dezembro-1999-371714-anexo5-pe.doc.xz`)
-> - `https://www2.camara.leg.br/legin/fed/medpro/1999/medidaprovisoria-1971-6-10-dezembro-1999-371714-anexo6-pe.doc` (SHA-256 `381c52fe7ef9a465bd5448ce08fb48fcb2932b327c88131da0386768f10c3c6c`, snapshot `provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-1999-12-10-1971-6.5.medidaprovisoria-1971-6-10-dezembro-1999-371714-anexo6-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/1999/medidaprovisoria-1971-6-10-dezembro-1999-371714-anexo1-pe.doc` (SHA-256 `fb9294768782b862b6400468113dd9f01bab9061f66f045b7873bf53bdd24b80`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-1999-12-10-1971-6.0.medidaprovisoria-1971-6-10-dezembro-1999-371714-anexo1-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/1999/medidaprovisoria-1971-6-10-dezembro-1999-371714-anexo2-pe.doc` (SHA-256 `9f4c49aacae6cc8b96cb3378d91c58337b5e15ef84d25549b8be9e0cf020043a`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-1999-12-10-1971-6.1.medidaprovisoria-1971-6-10-dezembro-1999-371714-anexo2-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/1999/medidaprovisoria-1971-6-10-dezembro-1999-371714-anexo3-pe.doc` (SHA-256 `98517a0273ab3ee727f153a4cec0a092cd1872b98c1a536067051a1a6d75346b`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-1999-12-10-1971-6.2.medidaprovisoria-1971-6-10-dezembro-1999-371714-anexo3-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/1999/medidaprovisoria-1971-6-10-dezembro-1999-371714-anexo4-pe.doc` (SHA-256 `9fd8e95d152249bf38aa0f2e35e745259bd7cdfa323ad96230f8d66f91713a64`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-1999-12-10-1971-6.3.medidaprovisoria-1971-6-10-dezembro-1999-371714-anexo4-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/1999/medidaprovisoria-1971-6-10-dezembro-1999-371714-anexo5-pe.doc` (SHA-256 `de2edb08cc450c1c461bb154d8cf838f7cfef23d40bd30c27a9d3f15a5588775`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-1999-12-10-1971-6.4.medidaprovisoria-1971-6-10-dezembro-1999-371714-anexo5-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/1999/medidaprovisoria-1971-6-10-dezembro-1999-371714-anexo6-pe.doc` (SHA-256 `381c52fe7ef9a465bd5448ce08fb48fcb2932b327c88131da0386768f10c3c6c`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-1999-12-10-1971-6.5.medidaprovisoria-1971-6-10-dezembro-1999-371714-anexo6-pe.doc.xz`)
 >
 > Conversão/efeitos somente com evidência documentada; filtros #70 / rastreador #83.
 

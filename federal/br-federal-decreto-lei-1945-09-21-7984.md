@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "42a3835f269c7794f0bb595ea2bc0a843dba0788b6fdf40d6ff4f6a5ccf2b13b"
-manifesto: "provas/decretos-leis-lacunas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "decreto-lei"
 urn: "urn:lex:br:federal:decreto.lei:1945-09-21;7984"
@@ -34,7 +34,7 @@ tipo_catalogo: "DEL"
 
 <!-- nota-edicao:inicio -->
 
-> **Decreto-Lei nº 7984 de 1945-09-21 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/32f48e30-f78c-4fe7-8f6e-0fbfedb9842b/texto (capturada em 2026-11-04T19:32:22Z, SHA-256 `800615daabfe95a147d2c888a790746ae339a36e797848e6dbdd714d512084c8`). Snapshot: `provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1945-09-21-7984.html.xz`. O acervo não certifica vigência.
+> **Decreto-Lei nº 7984 de 1945-09-21 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/32f48e30-f78c-4fe7-8f6e-0fbfedb9842b/texto (capturada em 2026-11-04T19:32:22Z, SHA-256 `800615daabfe95a147d2c888a790746ae339a36e797848e6dbdd714d512084c8`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1945-09-21-7984.html.xz`. O acervo não certifica vigência.
 >
 > Tipo de catálogo Senado: `DEL`. Subtipo `DEL-mpv` (se aplicável) é preservado; vínculos de conversão em MPV exigem evidência própria, sem fusão de documentos.
 >

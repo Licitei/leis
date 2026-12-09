@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "5891c41bca22b0d64f8932340a8642637faf08be58a7505b59d72f111f76d0e1"
-manifesto: "provas/decretos-leis-lacunas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "decreto-lei"
 urn: "urn:lex:br:federal:decreto.lei:1941-07-08;3399"
@@ -34,7 +34,7 @@ tipo_catalogo: "DEL"
 
 <!-- nota-edicao:inicio -->
 
-> **Decreto-Lei nº 3399 de 1941-07-08 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/05f19c29-89d5-4fc5-9861-1d8445e2fdb4/texto (capturada em 2026-11-04T20:46:22Z, SHA-256 `b24c05466430c2e8d23d3c99212fa04d4f13a7615501c350b3ff6f323ea7a6b8`). Snapshot: `provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1941-07-08-3399.html.xz`. O acervo não certifica vigência.
+> **Decreto-Lei nº 3399 de 1941-07-08 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/05f19c29-89d5-4fc5-9861-1d8445e2fdb4/texto (capturada em 2026-11-04T20:46:22Z, SHA-256 `b24c05466430c2e8d23d3c99212fa04d4f13a7615501c350b3ff6f323ea7a6b8`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1941-07-08-3399.html.xz`. O acervo não certifica vigência.
 >
 > Tipo de catálogo Senado: `DEL`. Subtipo `DEL-mpv` (se aplicável) é preservado; vínculos de conversão em MPV exigem evidência própria, sem fusão de documentos.
 >

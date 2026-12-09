@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "d8b679b50ae281a7df765ce9da3d24af75587bec6cc37a7c9f4e520771b04978"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/b91386da-e4ec-4804-925d-70db4a62c7b9/texto (capturada em 2026-11-05T13:02:45Z, SHA-256 da fonte `334ba7f9c70433fc434a91cef6d6c625d0da573266d8008c310fcc2fe8fad22d`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-01-241.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41796292. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/b91386da-e4ec-4804-925d-70db4a62c7b9/texto (capturada em 2026-11-05T13:02:45Z, SHA-256 da fonte `334ba7f9c70433fc434a91cef6d6c625d0da573266d8008c310fcc2fe8fad22d`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-01-241.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41796292. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Ação Social Comunitária de Capim Branco - ASCOCAB para executar serviço de radiodifusão comunitária no Município de Capim Branco, Estado de Minas Gerais.
 

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "7bf656822a5e4c7347ddf302f4693b7b0e69e7cf6b1758a29292ecd47d171b7c"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/37904451/publicacao/37905515 (capturada em 2026-11-04T20:20:09Z, SHA-256 da fonte `97a5bd8e4e2ea3f0d8977b0d2cbf0571beb2ec7bb0b2a232973dfafb1c38df28`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2023-03-29-3.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/37904451. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/37904451/publicacao/37905515 (capturada em 2026-11-04T20:20:09Z, SHA-256 da fonte `97a5bd8e4e2ea3f0d8977b0d2cbf0571beb2ec7bb0b2a232973dfafb1c38df28`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2023-03-29-3.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/37904451. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Institui, no âmbito do Senado Federal, a Comenda Missionários Daniel Berg e Gunnar Vingren, destinada a homenagear pessoas físicas ou jurídicas que tenham desempenhado relevantes ações religiosas e sociais, com destaque na área da filantropia.
 

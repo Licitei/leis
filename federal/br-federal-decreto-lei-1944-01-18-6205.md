@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "748b4b3bcfb5ea975809f063c10e40e6ceb21a17dd0aa2d120c99cc19d6e5584"
-manifesto: "provas/decretos-leis-lacunas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "decreto-lei"
 urn: "urn:lex:br:federal:decreto.lei:1944-01-18;6205"
@@ -34,7 +34,7 @@ tipo_catalogo: "DEL"
 
 <!-- nota-edicao:inicio -->
 
-> **Decreto-Lei nº 6205 de 1944-01-18 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/6ef5750a-858c-491d-9766-3c322cd2a3c2/texto (capturada em 2026-11-04T19:33:01Z, SHA-256 `117f7aa5a2164ed46ccbc672b660438d4b121f6172e7ee249709de11ed45e8b2`). Snapshot: `provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1944-01-18-6205.html.xz`. O acervo não certifica vigência.
+> **Decreto-Lei nº 6205 de 1944-01-18 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/6ef5750a-858c-491d-9766-3c322cd2a3c2/texto (capturada em 2026-11-04T19:33:01Z, SHA-256 `117f7aa5a2164ed46ccbc672b660438d4b121f6172e7ee249709de11ed45e8b2`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1944-01-18-6205.html.xz`. O acervo não certifica vigência.
 >
 > Tipo de catálogo Senado: `DEL`. Subtipo `DEL-mpv` (se aplicável) é preservado; vínculos de conversão em MPV exigem evidência própria, sem fusão de documentos.
 >

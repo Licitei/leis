@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "a53675a8a8bf36fc47edbdc721f2253843e54037f7be7a2b90d6f180b066d7de"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/1bdfc3f9-9fdd-4c04-adaf-a89ff0153bae/texto (capturada em 2026-11-05T12:58:21Z, SHA-256 da fonte `53ec27770061fb74ae9c170c098975270256f6c5b624a7f8e0c6dd097c222139`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-05-04-41.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43240657. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/1bdfc3f9-9fdd-4c04-adaf-a89ff0153bae/texto (capturada em 2026-11-05T12:58:21Z, SHA-256 da fonte `53ec27770061fb74ae9c170c098975270256f6c5b624a7f8e0c6dd097c222139`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-05-04-41.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43240657. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a permissão outorgada à Lopes e Rosemberg Ltda. para explorar serviço de radiodifusão sonora em frequência modulada no Município de Santo Antônio da Barra, Estado de Goiás.
 

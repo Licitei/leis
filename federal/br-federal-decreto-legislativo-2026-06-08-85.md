@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "7e5005ca5c5ce9fc8965d7989552ecbaf92ad020ed1fd47279c0f5f1bcd27e62"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/d6637211-00b5-4bab-8e12-eb7246ae61db/texto (capturada em 2026-11-05T12:55:50Z, SHA-256 da fonte `91a7bd7acc6f812afdb5d2597c65b46e23f6769ebedf0d35ab9bbf195e0994e0`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-85.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43383396. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/d6637211-00b5-4bab-8e12-eb7246ae61db/texto (capturada em 2026-11-05T12:55:50Z, SHA-256 da fonte `91a7bd7acc6f812afdb5d2597c65b46e23f6769ebedf0d35ab9bbf195e0994e0`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-85.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43383396. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que outorga concessão à Universidade Estadual de Ponta Grossa para explorar serviço de radiodifusão de sons e imagens em tecnologia digital no Município de Castro, Estado do Paraná.
 

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "ab3c33570190ff05265aeaff5b63d156fe6b00d5baa2e5dfdec04a9aea8fe10e"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/561153/publicacao/15718195 (capturada em 2026-11-04T19:48:35Z, SHA-256 da fonte `fce27c4af5416e3392e88bb56a9cabf4089aee736c72f3b0f47fc0bf5e1c0e50`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-1983-10-20-3.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561153. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/561153/publicacao/15718195 (capturada em 2026-11-04T19:48:35Z, SHA-256 da fonte `fce27c4af5416e3392e88bb56a9cabf4089aee736c72f3b0f47fc0bf5e1c0e50`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-1983-10-20-3.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561153. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: REJEITA O TEXTO DO DECRETO-LEI 2.039, DE 29 DE JUNHO DE 1983.
 

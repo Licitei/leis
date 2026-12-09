@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "e9bdf52890d7c000d68d5537a341ecba219fc41191c72603306a610d16752caf"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/28398ef0-be20-4d84-a165-540995d8696b/texto (capturada em 2026-11-04T20:11:15Z, SHA-256 da fonte `977fb7c5bcfeefaa07b7a9ba1667513e8ea0091fc6f7188b6771d6866e4f5c6f`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-03-204.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43485208. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/28398ef0-be20-4d84-a165-540995d8696b/texto (capturada em 2026-11-04T20:11:15Z, SHA-256 da fonte `977fb7c5bcfeefaa07b7a9ba1667513e8ea0091fc6f7188b6771d6866e4f5c6f`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-03-204.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43485208. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a permissão outorgada à Norte Sul Radiodifusão Ltda. para explorar serviço de radiodifusão sonora em frequência modulada no Município de Porto Alegre, Estado do Rio Grande do Sul.
 

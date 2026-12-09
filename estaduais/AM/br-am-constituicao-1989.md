@@ -1,6 +1,6 @@
 <!-- nota-edicao:inicio -->
 
-> **Constituição do Estado do Amazonas recuperada de fonte oficial (ALEAM — SAPL).** Fonte: https://sapl.al.am.leg.br/media/sapl/public/normajuridica/2018/10048/constituicao_atualizada_-_compilada_ate_a_ec_137.pdf. Captura em 2026-11-04T21:24:59Z. SHA-256 do conteúdo `3e2b4133dafe8e1f01b4259e0daf28363cf1bbf640ae7a34081fc6951aa4f76c`. Snapshot: `provas/constituicoes-estaduais/AM/fontes/aleam-sapl-constituicao-1989.pdf.xz`.
+> **Constituição do Estado do Amazonas recuperada de fonte oficial (ALEAM — SAPL).** Fonte: https://sapl.al.am.leg.br/media/sapl/public/normajuridica/2018/10048/constituicao_atualizada_-_compilada_ate_a_ec_137.pdf. Captura em 2026-11-04T21:24:59Z. SHA-256 do conteúdo `3e2b4133dafe8e1f01b4259e0daf28363cf1bbf640ae7a34081fc6951aa4f76c`. Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/constituicoes-estaduais/AM/fontes/aleam-sapl-constituicao-1989.pdf.xz`.
 >
 > Edição: compilada-informada-pela-fonte. Trechos riscados (`<s>`/`<strike>`) convertidos para `~~…~~` quando presentes no HTML. Não certifica vigência. Lista autônoma de emendas constitucionais estaduais aplicadas permanece pendente de inventário próprio. PDF SAPL norma/10048 compilada até EC nº 137/2024; detalhe https://sapl.al.am.leg.br/norma/10048?display=
 

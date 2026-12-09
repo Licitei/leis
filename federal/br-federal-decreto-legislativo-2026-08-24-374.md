@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "7cbd8f3065ebf3cd788f01e82ea8d94ab404a8116cdc0ae374aecb34842685fa"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/47d9a662-bc77-4c57-8edb-7704e3301455/texto (capturada em 2026-11-04T20:07:03Z, SHA-256 da fonte `95844a08e7d1f44234790d16cf8f1e2d605ccc8f770487fe8f378219dfedffd6`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-24-374.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43700988. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/47d9a662-bc77-4c57-8edb-7704e3301455/texto (capturada em 2026-11-04T20:07:03Z, SHA-256 da fonte `95844a08e7d1f44234790d16cf8f1e2d605ccc8f770487fe8f378219dfedffd6`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-24-374.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43700988. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que outorga permissão ao Instituto de Radiodifusão Educativa da Bahia (IRDEB) para explorar serviço de radiodifusão sonora em frequência modulada no Município de Senhor do Bonfim, Estado da Bahia.
 

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "053fc79564d569aa3f5c4c77762c9958fc24664990776ca3ab458f3c7866f089"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/36088320/publicacao/36093253 (capturada em 2026-11-04T20:22:02Z, SHA-256 da fonte `9f8afb1d0d1b42142bad3079bf8c1b836b11530150e6fae4aed7970d9bc4accc`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2022-07-14-16.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/36088320. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/36088320/publicacao/36093253 (capturada em 2026-11-04T20:22:02Z, SHA-256 da fonte `9f8afb1d0d1b42142bad3079bf8c1b836b11530150e6fae4aed7970d9bc4accc`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2022-07-14-16.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/36088320. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Institui o Grupo Parlamentar Brasil-Bahrein.
 

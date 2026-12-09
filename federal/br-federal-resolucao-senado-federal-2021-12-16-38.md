@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "e2a9679a500c4271df940bbfc67f533fb5589286323d2c10fee12a6590c14c47"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/35289280/publicacao/35300615 (capturada em 2026-11-04T20:22:56Z, SHA-256 da fonte `9f756ac2c8c5f7e61ddb7efa36e56d7637210077918d09aa38e026d3e5684ccb`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2021-12-16-38.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/35289280. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/35289280/publicacao/35300615 (capturada em 2026-11-04T20:22:56Z, SHA-256 da fonte `9f756ac2c8c5f7e61ddb7efa36e56d7637210077918d09aa38e026d3e5684ccb`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2021-12-16-38.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/35289280. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Município de São Paulo (SP) a contratar operação de crédito externo com o Banco Internacional para Reconstrução e Desenvolvimento (Bird), com garantia da República Federativa do Brasil, no valor de até US$ 97.000.000,00 (noventa e sete milhões de dólares dos Estados Unidos da América).
 

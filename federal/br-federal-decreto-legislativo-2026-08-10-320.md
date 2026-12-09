@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "4bdf8a4e7efad88c71ed8b32cc5520101f0f98d61cdd150782fd49c5e6f4029a"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/6826b2d2-784b-42a6-9610-42d51e355be7/texto (capturada em 2026-11-04T20:07:54Z, SHA-256 da fonte `151a9acf385743d04cc543b61b96324bc112e9ae2ddb5e74ba46fb789519db61`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-10-320.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43664862. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/6826b2d2-784b-42a6-9610-42d51e355be7/texto (capturada em 2026-11-04T20:07:54Z, SHA-256 da fonte `151a9acf385743d04cc543b61b96324bc112e9ae2ddb5e74ba46fb789519db61`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-10-320.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43664862. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a permissão outorgada à Rádio Regional Comunicação Ltda. para explorar serviço de radiodifusão sonora em frequência modulada no Município de Ribeirão Preto, Estado de São Paulo.
 

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "b646245ad94b8963b31ad6569835d488be6a3ab6c73b2a25001ae017e18705e0"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/1aa807c7-0443-429e-8ee3-fb389ca3c680/texto (capturada em 2026-11-04T19:51:23Z, SHA-256 da fonte `ce01e8f921603f4156d7bd88003f51d163751b08b84234316051a7265fa07e5a`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-24-379.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43701149. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/1aa807c7-0443-429e-8ee3-fb389ca3c680/texto (capturada em 2026-11-04T19:51:23Z, SHA-256 da fonte `ce01e8f921603f4156d7bd88003f51d163751b08b84234316051a7265fa07e5a`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-24-379.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43701149. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Comunitária Eldorado para o Desenvolvimento Social Cultural e Artístico de Castro Alves para executar serviço de radiodifusão comunitária no Município de Castro Alves, Estado da Bahia.
 

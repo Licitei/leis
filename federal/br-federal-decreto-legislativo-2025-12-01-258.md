@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "7bf24ad4edafe6d6349bf7d78816be558faee65b6c740a00ddd665bcfba3814e"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/e0d4f59d-bffb-43ab-ac81-7882a269385d/texto (capturada em 2026-11-05T13:02:31Z, SHA-256 da fonte `0db065b9a1408a3a058627539819917a6a922774e9879a58d6aa130061d1bd69`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-01-258.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41796436. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/e0d4f59d-bffb-43ab-ac81-7882a269385d/texto (capturada em 2026-11-05T13:02:31Z, SHA-256 da fonte `0db065b9a1408a3a058627539819917a6a922774e9879a58d6aa130061d1bd69`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-01-258.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41796436. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que outorga autorização à Associação dos Produtores Rurais do Povoado Maracujá para executar serviço de radiodifusão comunitária no Município de Aldeias Altas, Estado do Maranhão.
 

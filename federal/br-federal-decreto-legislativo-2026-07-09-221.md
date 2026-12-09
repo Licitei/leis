@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "775d340195c04cebc66975bf39268a43bd649f0d38a410111b1226204b531060"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/bf783669-b0ed-428c-85eb-52b3e183a7d9/texto (capturada em 2026-11-04T20:10:09Z, SHA-256 da fonte `618ca03f6f139f6c4084957c5ac1daa3bc8fdd8ead688736ad800798909ae727`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-09-221.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43537311. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/bf783669-b0ed-428c-85eb-52b3e183a7d9/texto (capturada em 2026-11-04T20:10:09Z, SHA-256 da fonte `618ca03f6f139f6c4084957c5ac1daa3bc8fdd8ead688736ad800798909ae727`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-09-221.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43537311. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Comunitária de Desenvolvimento Artístico e Cultural de Eirunepé para executar serviço de radiodifusão comunitária no Município de Eirunepé, Estado do Amazonas.
 

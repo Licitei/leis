@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "20e622acaaf4650365a495592fc0a5fcc535338026297e2e284793b8a9cdae8a"
-manifesto: "provas/mps-pos-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pos-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:2026-10-20;1398"
@@ -33,7 +33,7 @@ urn: "urn:lex:br:federal:medida.provisoria:2026-10-20;1398"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 1398 de 2026-10-20 — publicação original (normas.leg.br/Senado).** Fonte: https://normas.leg.br/api/public/binario/61f04d60-2ab7-4b19-86bd-bb17053635cc/texto (capturada em 2026-11-04T19:19:34Z, SHA-256 `5910b3eaa969c07c3cf2a555b5c534e3c1de37ed6d958539002d693f15d8f4a4`). Snapshot: `provas/mps-pos-ec32/fontes/br-federal-medida-provisoria-2026-10-20-1398.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 1398 de 2026-10-20 — publicação original (normas.leg.br/Senado).** Fonte: https://normas.leg.br/api/public/binario/61f04d60-2ab7-4b19-86bd-bb17053635cc/texto (capturada em 2026-11-04T19:19:34Z, SHA-256 `5910b3eaa969c07c3cf2a555b5c534e3c1de37ed6d958539002d693f15d8f4a4`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/fontes/br-federal-medida-provisoria-2026-10-20-1398.html.xz`. O acervo não certifica vigência.
 >
 > Série pós-EC 32/2001 (numeração contínua sem reedição). Não fundir com MPs/reedições anteriores a 11/09/2001 (issue #95).
 >

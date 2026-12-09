@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "b6270e6598064eff297cb940567f1d07bd37ddcab96701a2bba6d8bd5a8f741f"
-manifesto: "provas/historico-constitucional/matriz-lote.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/historico-constitucional/matriz-lote.json"
 contrato_versao: 1
 serie_historica: "constituicao-1937"
 urn: "urn:lex:br:federal:constituicao:1937-11-10;1937"
@@ -33,13 +33,13 @@ urn: "urn:lex:br:federal:constituicao:1937-11-10;1937"
 
 <!-- nota-edicao:inicio -->
 
-> **Edição histórica — Constituição dos Estados Unidos do Brasil (1937).** Fonte: https://www2.camara.leg.br/legin/fed/consti/1930-1939/constituicao-35093-10-novembro-1937-532849-publicacaooriginal-15246-pl.html (capturada em 2026-11-04T19:14:49Z, SHA-256 `e3dac02ad8d2aab891be98e41ae392e9c2545c0e9a7a209410827f81f4e96977`). Snapshot: `provas/historico-constitucional/fontes/camara-br-federal-constituicao-1937-11-10.html.xz`. O acervo não certifica vigência.
+> **Edição histórica — Constituição dos Estados Unidos do Brasil (1937).** Fonte: https://www2.camara.leg.br/legin/fed/consti/1930-1939/constituicao-35093-10-novembro-1937-532849-publicacaooriginal-15246-pl.html (capturada em 2026-11-04T19:14:49Z, SHA-256 `e3dac02ad8d2aab891be98e41ae392e9c2545c0e9a7a209410827f81f4e96977`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/historico-constitucional/fontes/camara-br-federal-constituicao-1937-11-10.html.xz`. O acervo não certifica vigência.
 >
 > Série: `constituicao-1937`. Identidade `br-federal-constituicao-1937-11-10`. Não apresentar este diploma como Constituição atual por ausência de filtro de edição/série.
 >
 > Texto entre `~~` é redação superada, vetada ou revogada que a fonte oficial mantém riscada; não é dispositivo em vigor.
 >
-> Provas: `provas/historico-constitucional/`. Dependências de filtro/metadados: issue #70; rastreador nacional: #83.
+> Provas: `https://github.com/Licitei/leis/tree/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/historico-constitucional/`. Dependências de filtro/metadados: issue #70; rastreador nacional: #83.
 
 <!-- nota-edicao:fim -->
 

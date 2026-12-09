@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "c604e100b0ccec4c118f3254f793d3e40c590ab90053d5379723e734c5f5d124"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/32824920/publicacao/32825099 (capturada em 2026-11-04T20:25:05Z, SHA-256 da fonte `7d98a1a678dc857e870872ca733e34144cdde516bd38c64496c5cf25220d45c8`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2020-09-25-14.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/32824920. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/32824920/publicacao/32825099 (capturada em 2026-11-04T20:25:05Z, SHA-256 da fonte `7d98a1a678dc857e870872ca733e34144cdde516bd38c64496c5cf25220d45c8`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2020-09-25-14.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/32824920. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Institui a campanha "Junho Verde", para promover a conscientização da sociedade sobre a importância da preservação dos recursos naturais e do meio ambiente.
 

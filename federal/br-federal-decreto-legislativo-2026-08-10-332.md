@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "e453fc072b7b0b21a789d402bb1369a82bc9569178d69d023a63c18f49229cfd"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/71ebf523-e9a7-4f64-b89f-5c7f0274b9da/texto (capturada em 2026-11-04T20:08:21Z, SHA-256 da fonte `2b5b4fcf7fe6ee4c3c62006d5779f21494b19840cd8b2dbae951a41b69c703ec`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-10-332.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43665267. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/71ebf523-e9a7-4f64-b89f-5c7f0274b9da/texto (capturada em 2026-11-04T20:08:21Z, SHA-256 da fonte `2b5b4fcf7fe6ee4c3c62006d5779f21494b19840cd8b2dbae951a41b69c703ec`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-10-332.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43665267. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a permissão outorgada à Rádio FM 103 Ltda. para explorar serviço de radiodifusão sonora em frequência modulada no Município de Maravilha, Estado de Santa Catarina.
 

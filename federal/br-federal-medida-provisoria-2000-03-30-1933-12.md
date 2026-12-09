@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "7b28b0e78e43454b2a68bca970ed515da7580f0f44347588c4ca851e79340293"
-manifesto: "provas/mps-pre-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pre-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:2000-03-30;1933-12"
@@ -34,12 +34,12 @@ tipo_catalogo: "MPV-cs"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 1933, reedição 12 de 2000-03-30 — publicação original com anexos Câmara.** Fonte: https://normas.leg.br/api/public/binario/f94aa13c-3d54-461c-9346-33f65beefa76/texto (capturada em 2026-11-04T19:21:30Z, SHA-256 `4d047c99c3cc5d99f107996091494f92a10eed3b45a5fcff96213e1c550b0866`). Snapshot: `provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-2000-03-30-1933-12.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 1933, reedição 12 de 2000-03-30 — publicação original com anexos Câmara.** Fonte: https://normas.leg.br/api/public/binario/f94aa13c-3d54-461c-9346-33f65beefa76/texto (capturada em 2026-11-04T19:21:30Z, SHA-256 `4d047c99c3cc5d99f107996091494f92a10eed3b45a5fcff96213e1c550b0866`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-2000-03-30-1933-12.html.xz`. O acervo não certifica vigência.
 >
 > Série histórica pré-EC 32/2001 (issue #95). Tipo de catálogo: `MPV-cs`. Identidade `numero[-reedicao]` preservada; não fundir com a numeração contínua pós-11/09/2001 (#84).
 >
 > Anexos recuperados da Câmara (LexML→norma-pe), `.doc`→HTML→Markdown, no lugar do placeholder oficial do HTML normas.leg.br:
-> - `https://www2.camara.leg.br/legin/fed/medpro/2000/medidaprovisoria-1933-12-30-marco-2000-371876-anexo1-pe.doc` (SHA-256 `828d60cc6dd94f92280104c54ac3b2ffbce30810cd06751fa9e55d9fe2eda7c5`, snapshot `provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-2000-03-30-1933-12.0.medidaprovisoria-1933-12-30-marco-2000-371876-anexo1-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/2000/medidaprovisoria-1933-12-30-marco-2000-371876-anexo1-pe.doc` (SHA-256 `828d60cc6dd94f92280104c54ac3b2ffbce30810cd06751fa9e55d9fe2eda7c5`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-2000-03-30-1933-12.0.medidaprovisoria-1933-12-30-marco-2000-371876-anexo1-pe.doc.xz`)
 >
 > Conversão/efeitos somente com evidência documentada; filtros #70 / rastreador #83.
 

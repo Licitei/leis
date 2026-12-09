@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 5
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "9ba2db2fb539b8fccb0b36378c723a0d258873e91b1876c364e0e422aa385f62"
-manifesto: "provas/especies-historicas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "ato-institucional-1964-1969"
 urn: "urn:lex:br:federal:ato.institucional:1964-04-09;1"
@@ -35,7 +35,7 @@ fonte_canal: "senado-sigen"
 
 <!-- nota-edicao:inicio -->
 
-> **Ato Institucional nº 1 de 09/04/1964 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/584053/publicacao/15664537 (capturada em 2026-11-04T19:32:49Z, SHA-256 `1707a100ba65133c191cb0c68f1889e92ad998612f44059486d76d9237e909c2`). Snapshot: `provas/especies-historicas/fontes/br-federal-ato-institucional-1964-04-09-1.html.xz`. O acervo não certifica vigência.
+> **Ato Institucional nº 1 de 09/04/1964 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/584053/publicacao/15664537 (capturada em 2026-11-04T19:32:49Z, SHA-256 `1707a100ba65133c191cb0c68f1889e92ad998612f44059486d76d9237e909c2`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/fontes/br-federal-ato-institucional-1964-04-09-1.html.xz`. O acervo não certifica vigência.
 >
 > Espécie: `ato-institucional` / série `ato-institucional-1964-1969`. Não misturar com lei complementar nem com emendas à CF/1988. Denominação e texto seguem a fonte, sem normalização editorial de natureza jurídica. Canal de captura: `senado-sigen` (normas.leg.br não indexa a maioria destas espécies históricas).
 >

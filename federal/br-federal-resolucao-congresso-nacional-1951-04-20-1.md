@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "30261611108cbe99e04a58a98fcf8b29f27c6bfeeaf5627bc09d63078015db5e"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/561095/publicacao/15638218 (capturada em 2026-11-04T19:49:14Z, SHA-256 da fonte `5601821ad40a489b88954956c985c9c0f92009064a3e20e810906536f4438a73`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-1951-04-20-1.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561095. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/561095/publicacao/15638218 (capturada em 2026-11-04T19:49:14Z, SHA-256 da fonte `5601821ad40a489b88954956c985c9c0f92009064a3e20e810906536f4438a73`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-1951-04-20-1.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561095. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: REGIMENTO COMUM
 

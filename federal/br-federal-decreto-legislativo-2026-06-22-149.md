@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "a2fb8138df4c076497bfcc685f5dac143a97b8aa3035e3610a1000d116fdce59"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/b3cb0e86-60b8-470c-83ea-1dee476c763a/texto (capturada em 2026-11-04T20:12:04Z, SHA-256 da fonte `0b90f2771c5e71842e26f280aca0b46ea74178f372c9a064fb2ef24eedd23604`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-22-149.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43446900. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/b3cb0e86-60b8-470c-83ea-1dee476c763a/texto (capturada em 2026-11-04T20:12:04Z, SHA-256 da fonte `0b90f2771c5e71842e26f280aca0b46ea74178f372c9a064fb2ef24eedd23604`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-22-149.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43446900. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que outorga autorização à Associação Cultural e Recreativa de Paramirim para executar serviço de radiodifusão comunitária no Município de Paramirim, Estado da Bahia.
 

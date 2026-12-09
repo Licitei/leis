@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "2154da636915388fc3c35d6477b0360cbc94b596ec5566c86549b036bb6072c1"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/1473ec41-cc6f-432a-b354-827461bf4a21/texto (capturada em 2026-11-04T20:09:06Z, SHA-256 da fonte `61aa68da9cb9e4820bbc8055d11e17ee6c54c6a5e46033167212aafe2f41acfb`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-16-279.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43564782. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/1473ec41-cc6f-432a-b354-827461bf4a21/texto (capturada em 2026-11-04T20:09:06Z, SHA-256 da fonte `61aa68da9cb9e4820bbc8055d11e17ee6c54c6a5e46033167212aafe2f41acfb`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-16-279.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43564782. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a permissão outorgada à Safira Radiodifusão Ltda. para explorar serviço de radiodifusão sonora em frequência modulada no Município de Mamborê, Estado do Paraná.
 

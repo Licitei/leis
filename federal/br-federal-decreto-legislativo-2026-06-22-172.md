@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "3858bf0f5fd7715720b6931fdc7e63664a8ae6cc1ee6fb9016b44dc3c4e30416"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/a431eec4-9815-4096-bdf1-a89f509884f2/texto (capturada em 2026-11-04T20:12:49Z, SHA-256 da fonte `96b4fad6d5efe69150e50519dd3d5b3fbb953163688d059dc21605be10f0a7a7`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-22-172.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43445569. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/a431eec4-9815-4096-bdf1-a89f509884f2/texto (capturada em 2026-11-04T20:12:49Z, SHA-256 da fonte `96b4fad6d5efe69150e50519dd3d5b3fbb953163688d059dc21605be10f0a7a7`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-22-172.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43445569. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a permissão outorgada à Rádio Nova FM Lençóis Ltda. para explorar serviço de radiodifusão sonora em frequência modulada no Município de Lençóis Paulista, Estado de São Paulo.
 

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "94f6b7a7140b6e721b0a2afb82f90149f42667babc1f6798968e224c2fba0a42"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/37754468/publicacao/37754892 (capturada em 2026-11-04T20:18:50Z, SHA-256 da fonte `25028ec840c2a3033db22ec6f075bace849a6a8bcfef62fca34d0b48bab2dfd4`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2023-10-26-28.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/37754468. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/37754468/publicacao/37754892 (capturada em 2026-11-04T20:18:50Z, SHA-256 da fonte `25028ec840c2a3033db22ec6f075bace849a6a8bcfef62fca34d0b48bab2dfd4`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2023-10-26-28.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/37754468. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Município de Atibaia, situado no Estado de São Paulo, a contratar operação de crédito externo com o Fundo Financeiro para o Desenvolvimento da Bacia do Prata (Fonplata), com garantia da República Federativa do Brasil, no valor de até US$ 42.000.000,00 (quarenta e dois milhões de dólares dos Estados Unidos da América).
 

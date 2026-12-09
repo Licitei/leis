@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "7ea1855454be17aa2521c5800047eb758d5063aa6c8d7fdb8ff3340fbaf7a328"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/a41accd4-35b4-4224-accf-4226077b0860/texto (capturada em 2026-11-04T19:51:41Z, SHA-256 da fonte `4e9ce4f5356f9a527d1fbf82d7b32da934b0f91530bacbb0a0fb9f7082e669b3`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-24-369.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43700781. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/a41accd4-35b4-4224-accf-4226077b0860/texto (capturada em 2026-11-04T19:51:41Z, SHA-256 da fonte `4e9ce4f5356f9a527d1fbf82d7b32da934b0f91530bacbb0a0fb9f7082e669b3`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-24-369.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43700781. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Comunitária Radiovida de Botuporã (ACRB) para executar serviço de radiodifusão comunitária no Município de Botuporã, Estado da Bahia.
 

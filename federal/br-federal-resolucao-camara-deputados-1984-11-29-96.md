@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "b91a9f6a1e499500861e890ff3042f7d7e74f7619c3b196b886df9c3efe8725e"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560413/publicacao/15729097 (capturada em 2026-11-04T20:29:10Z, SHA-256 da fonte `b5b4f8b8f0ab5d83d0a6fba1a563a031ecbe827f11222b2fd31a7e1ce0178693`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-11-29-96.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560413. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560413/publicacao/15729097 (capturada em 2026-11-04T20:29:10Z, SHA-256 da fonte `b5b4f8b8f0ab5d83d0a6fba1a563a031ecbe827f11222b2fd31a7e1ce0178693`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-11-29-96.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560413. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: CRIA COMISSÃO ESPECIAL MISTA DESTINADA A REALIZAR ESTUDOS SOBRE AGROTOXICOS.
 

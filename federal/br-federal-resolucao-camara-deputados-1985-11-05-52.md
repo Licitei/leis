@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "bc4fa2b190166887cb777a376735026afb39d2a7989ec3e1051d1c3e72047d40"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560126/publicacao/15742153 (capturada em 2026-11-04T19:58:52Z, SHA-256 da fonte `38195544149ac58899b7db9be4006e9e7dfaac146083f94acda98ed079b0bbf6`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1985-11-05-52.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560126. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560126/publicacao/15742153 (capturada em 2026-11-04T19:58:52Z, SHA-256 da fonte `38195544149ac58899b7db9be4006e9e7dfaac146083f94acda98ed079b0bbf6`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1985-11-05-52.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560126. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: AUTORIZA O SENHOR DEPUTADO SANTOS FILHO A PARTICIPAR DE MISSÃO CULTURAL NO EXTERIOR.
 

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "788fe5f04466db45da8f587f7a4f96e057d64d2c93e798bb0ad4f0e6e7c50f99"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/63f4d135-c0ec-4211-be2b-12b2cd1bd4e5/texto (capturada em 2026-11-04T19:51:48Z, SHA-256 da fonte `d843a89b85c2887ef098137440e0d73450a8f63bedb92da7a08d83a7c4ae1a58`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-24-353.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43700298. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/63f4d135-c0ec-4211-be2b-12b2cd1bd4e5/texto (capturada em 2026-11-04T19:51:48Z, SHA-256 da fonte `d843a89b85c2887ef098137440e0d73450a8f63bedb92da7a08d83a7c4ae1a58`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-24-353.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43700298. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Comunitária Transviçosa de Radiodifusão para executar serviço de radiodifusão comunitária no Município de Nova Viçosa, Estado da Bahia.
 

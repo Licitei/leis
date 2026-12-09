@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "0f1cbbf6c3bc2c03307a34bd30f3f3a473c0ea54fd344bca1cd52c077461036b"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/bd458440-0ba3-465e-a112-327582959b70/texto (capturada em 2026-11-04T19:18:52Z, SHA-256 da fonte `039a892a98b57aafe2849fd4e6bb528cdae7643d05b4dcf6367521c504ac79c1`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-2013-11-28-4.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561170. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/bd458440-0ba3-465e-a112-327582959b70/texto (capturada em 2026-11-04T19:18:52Z, SHA-256 da fonte `039a892a98b57aafe2849fd4e6bb528cdae7643d05b4dcf6367521c504ac79c1`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-2013-11-28-4.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561170. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: TORNA NULA A DECLARAÇÃO DE VACÂNCIA DA PRESIDÊNCIA DA REPUBLICA EFETUADA PELO  PRESIDENTE DO CONGRESSO NACIONAL DURANTE  A SEGUNDA SESSÃO CONJUNTA DE 2 DE ABRIL DE  1964.
 

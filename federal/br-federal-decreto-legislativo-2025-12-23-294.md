@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "231376c4b32fbaa4c4b51162512e1485c487f6588fe9530096e449023ef879b8"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/18a0532b-cdbf-4482-89f7-7fb56fe51575/texto (capturada em 2026-11-05T13:01:12Z, SHA-256 da fonte `a40bd2c98688bcf6e4a76a2008bc801f65de0f8ca9b207cd9c5683936718c9e9`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-23-294.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41882290. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/18a0532b-cdbf-4482-89f7-7fb56fe51575/texto (capturada em 2026-11-05T13:01:12Z, SHA-256 da fonte `a40bd2c98688bcf6e4a76a2008bc801f65de0f8ca9b207cd9c5683936718c9e9`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-23-294.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41882290. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação dos Moradores do Bairro Esplanada de Pacaembu (AMBEP) para executar serviço de radiodifusão comunitária no Município de Pacaembu, Estado de São Paulo.
 

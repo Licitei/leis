@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "4a45dc27d7d484f1db8eeae3c8cbe36e5b7c54416dfb2e0ab75ae117755ab9d7"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/561162/publicacao/15829031 (capturada em 2026-11-04T19:46:40Z, SHA-256 da fonte `aa73b139dc787b064b6d1ce6afd0f657b55825fc4b7655c140ec92fd0130f04e`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-2003-12-11-3.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561162. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/561162/publicacao/15829031 (capturada em 2026-11-04T19:46:40Z, SHA-256 da fonte `aa73b139dc787b064b6d1ce6afd0f657b55825fc4b7655c140ec92fd0130f04e`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-2003-12-11-3.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561162. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: ALTERA A RESOLUÇÃO 1, DE 2001-CN.
 

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "807a8f964fbeba3d99f929cb830a85c7b36d6d6682ba8d9432f75f37b3cb8d4a"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/561149/publicacao/15743087 (capturada em 2026-11-04T19:46:23Z, SHA-256 da fonte `6af350e3f5fa6018189aaef9933362a263aa7807d349d2b7a4db7add03763111`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-2008-04-18-2.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561149. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/561149/publicacao/15743087 (capturada em 2026-11-04T19:46:23Z, SHA-256 da fonte `6af350e3f5fa6018189aaef9933362a263aa7807d349d2b7a4db7add03763111`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-2008-04-18-2.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561149. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: MODIFICA O ARTIGO 4 DA RESOLUÇÃO 1, DE 1970-CN- REGIMENTO COMUM DO CONGRESSO NACIONAL.
 

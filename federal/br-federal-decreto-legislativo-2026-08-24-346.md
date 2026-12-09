@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "d39648a2484eb2c44ebf98d70c5bc0d5ef858de512d9a94111426f9b85a0ddfc"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/c2749623-e008-4c44-bdb3-33e7b5c20207/texto (capturada em 2026-11-04T20:06:57Z, SHA-256 da fonte `9bb5d054555aa0d2dfad7521ae16feebc403398cfa0a5282a053d68beea213ed`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-24-346.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43700138. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/c2749623-e008-4c44-bdb3-33e7b5c20207/texto (capturada em 2026-11-04T20:06:57Z, SHA-256 da fonte `9bb5d054555aa0d2dfad7521ae16feebc403398cfa0a5282a053d68beea213ed`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-24-346.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43700138. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a permissão outorgada à Rádio Caiobá Ltda. para explorar serviço de radiodifusão sonora em frequência modulada no Município de Curitiba, Estado do Paraná.
 

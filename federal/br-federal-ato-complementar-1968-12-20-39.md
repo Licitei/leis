@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 5
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "c6d41f67ed8e543991900c9eb7595eae45bcbe185f6080430d3f1b21526d4a8c"
-manifesto: "provas/especies-historicas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "ato-complementar-1965-1978"
 urn: "urn:lex:br:federal:ato.complementar:1968-12-20;39"
@@ -35,7 +35,7 @@ fonte_canal: "senado-sigen"
 
 <!-- nota-edicao:inicio -->
 
-> **Ato Complementar nº 39 de 20/12/1968 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/372509/publicacao/15642384 (capturada em 2026-11-04T19:35:55Z, SHA-256 `1307c99fcdf3588163bbdd965aef6a9d400743137e65101248aa2b4d62a21f44`). Snapshot: `provas/especies-historicas/fontes/br-federal-ato-complementar-1968-12-20-39.html.xz`. O acervo não certifica vigência.
+> **Ato Complementar nº 39 de 20/12/1968 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/372509/publicacao/15642384 (capturada em 2026-11-04T19:35:55Z, SHA-256 `1307c99fcdf3588163bbdd965aef6a9d400743137e65101248aa2b4d62a21f44`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/fontes/br-federal-ato-complementar-1968-12-20-39.html.xz`. O acervo não certifica vigência.
 >
 > Espécie: `ato-complementar` / série `ato-complementar-1965-1978`. Não misturar com lei complementar nem com emendas à CF/1988. Denominação e texto seguem a fonte, sem normalização editorial de natureza jurídica. Canal de captura: `senado-sigen` (normas.leg.br não indexa a maioria destas espécies históricas).
 >

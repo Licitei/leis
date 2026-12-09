@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "c7e80e25b1e85936a4bc3a1db8da49466720c6f688e53e555dcb5ef0316862d2"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/0a586708-7a4c-4d52-8b3e-3651abcc3cb1/texto (capturada em 2026-11-04T20:12:30Z, SHA-256 da fonte `e5a971092df1f7476d5271c9f845f9a320bea4e37f687c48084f2c78501bfdcd`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-22-148.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43446937. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/0a586708-7a4c-4d52-8b3e-3651abcc3cb1/texto (capturada em 2026-11-04T20:12:30Z, SHA-256 da fonte `e5a971092df1f7476d5271c9f845f9a320bea4e37f687c48084f2c78501bfdcd`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-22-148.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43446937. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Comunitária Caminho do Sol para executar serviço de radiodifusão comunitária no Município de Queluz, Estado de São Paulo.
 

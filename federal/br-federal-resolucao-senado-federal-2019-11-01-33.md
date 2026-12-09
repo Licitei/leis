@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "75e89ab16e38a40a671a00c9033ab130c7062a8748af6ff297ab8ef23671d562"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/31634643/publicacao/31634800 (capturada em 2026-11-04T20:26:25Z, SHA-256 da fonte `b20564229b48065721b0d2f19cffb3fde9efdf766d4382deeb97686a9b2e4577`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2019-11-01-33.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/31634643. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/31634643/publicacao/31634800 (capturada em 2026-11-04T20:26:25Z, SHA-256 da fonte `b20564229b48065721b0d2f19cffb3fde9efdf766d4382deeb97686a9b2e4577`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2019-11-01-33.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/31634643. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Institui o Grupo Parlamentar Brasil-França.
 

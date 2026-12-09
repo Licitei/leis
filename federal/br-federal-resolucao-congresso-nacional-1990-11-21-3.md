@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "22f6c43997eac240621fb40a240cc0ccb0aaad61a30dae526a58eebee75d69d2"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/827cd728-1d37-4d25-9826-ee69410b6ec0/texto (capturada em 2026-11-04T19:47:50Z, SHA-256 da fonte `031be6fc5cdbbe9f96067a73e3e1eeb6fda4781d4f144a88543b7ec7cb18de05`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-1990-11-21-3.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561157. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/827cd728-1d37-4d25-9826-ee69410b6ec0/texto (capturada em 2026-11-04T19:47:50Z, SHA-256 da fonte `031be6fc5cdbbe9f96067a73e3e1eeb6fda4781d4f144a88543b7ec7cb18de05`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-1990-11-21-3.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561157. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: DISPÕE SOBRE A COMISSÃO REPRESENTATIVA DO CONGRESSO NACIONAL, A QUE SE REFERE O PARAGRAFO 4 DO ARTIGO 58 DA CONSTITUIÇÃO.
 

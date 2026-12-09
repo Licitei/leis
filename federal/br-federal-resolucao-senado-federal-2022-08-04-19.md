@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "4dd2454819041d9bea83d8a0b7653308f6a463fabdd19df8317d3673fff4232b"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://normas.leg.br/api/public/binario/7052c19a-1d70-4d74-866d-ff550694fbf5/texto (capturada em 2026-11-04T20:21:50Z, SHA-256 da fonte `95ffc7b3e07c1eb7a422db2ddd6c91ea68f03f5c6ecf2ebc34930bd7f58bb363`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2022-08-04-19.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/36214292. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://normas.leg.br/api/public/binario/7052c19a-1d70-4d74-866d-ff550694fbf5/texto (capturada em 2026-11-04T20:21:50Z, SHA-256 da fonte `95ffc7b3e07c1eb7a422db2ddd6c91ea68f03f5c6ecf2ebc34930bd7f58bb363`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2022-08-04-19.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/36214292. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Município de Belo Horizonte (MG) a contratar operação de crédito externo com o Banco Internacional para Reconstrução e Desenvolvimento (Bird), com garantia da República Federativa do Brasil, no valor de US$ 80.000.000,00 (oitenta milhões de dólares dos Estados Unidos da América).
 

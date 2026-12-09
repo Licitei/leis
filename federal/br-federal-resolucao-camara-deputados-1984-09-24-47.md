@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "c0af8996c21e5b614876b0b5bdebb168ac0acf1811590517aa64a2b5fb87b5a0"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560061/publicacao/15727109 (capturada em 2026-11-04T20:31:12Z, SHA-256 da fonte `6338d14f4ffb10b573c4af6ce662bad713f3c67ce3c4ae499cee9d705f4a385a`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-09-24-47.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560061. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560061/publicacao/15727109 (capturada em 2026-11-04T20:31:12Z, SHA-256 da fonte `6338d14f4ffb10b573c4af6ce662bad713f3c67ce3c4ae499cee9d705f4a385a`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-09-24-47.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560061. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: AUTORIZA O SENHOR DEPUTADO DARCILIO AYRES A PARTICIPAR DE MISSÃO CULTURAL NO EXTERIOR.
 

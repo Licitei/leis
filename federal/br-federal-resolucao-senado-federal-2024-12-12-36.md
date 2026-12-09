@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "69cb1340a5180cabaeda07799b5875b68b75fdc8af75ab76ac6ab84717b0e3e6"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/39940868/publicacao/39943225 (capturada em 2026-11-04T20:14:49Z, SHA-256 da fonte `5e2544a6457757da7cfd25006242bfec8826df82927515208cb4f6ad62da53b3`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2024-12-12-36.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/39940868. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/39940868/publicacao/39943225 (capturada em 2026-11-04T20:14:49Z, SHA-256 da fonte `5e2544a6457757da7cfd25006242bfec8826df82927515208cb4f6ad62da53b3`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2024-12-12-36.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/39940868. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Estado do Tocantins a contratar operação de crédito externo com o Banco Interamericano de Desenvolvimento (BID), com garantia da República Federativa do Brasil, no valor de até US$ 42.500.000,00 (quarenta e dois milhões e quinhentos mil dólares dos Estados Unidos da América).
 

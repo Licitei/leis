@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "9dcec1bad49586613d2eff460a4968937e1796aea1493209f9c5c697e51ed515"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/cae860d5-21e4-4742-b9f1-dd2f3c9984aa/texto (capturada em 2026-11-05T13:01:46Z, SHA-256 da fonte `0d5a02309c6c5c124634a622562c8e34a46a76a8105b1b44e76c0a3c33d16988`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-08-278.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41817955. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/cae860d5-21e4-4742-b9f1-dd2f3c9984aa/texto (capturada em 2026-11-05T13:01:46Z, SHA-256 da fonte `0d5a02309c6c5c124634a622562c8e34a46a76a8105b1b44e76c0a3c33d16988`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-08-278.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41817955. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que outorga autorização à Associação Comunitária e Educativa de José Bonifácio para executar serviço de radiodifusão comunitária no Município de José Bonifácio, Estado de São Paulo.
 

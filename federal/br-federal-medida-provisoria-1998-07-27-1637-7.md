@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "99a3a5f87ed783c26b710cec0540181134ce57f0b4434c29abc1af76b269e4a0"
-manifesto: "provas/mps-pre-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pre-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:1998-07-27;1637-7"
@@ -34,7 +34,7 @@ tipo_catalogo: "MPV-cs"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 1637, reedição 7 de 1998-07-27 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/1d7a5163-89a8-4edd-a96a-3147925f8be5/texto (capturada em 2026-11-04T20:43:57Z, SHA-256 `a85ea6b91ea8a16b691966d2c26c9a109fb25395a007a93a60e0984c9391e454`). Snapshot: `provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-07-27-1637-7.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 1637, reedição 7 de 1998-07-27 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/1d7a5163-89a8-4edd-a96a-3147925f8be5/texto (capturada em 2026-11-04T20:43:57Z, SHA-256 `a85ea6b91ea8a16b691966d2c26c9a109fb25395a007a93a60e0984c9391e454`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-07-27-1637-7.html.xz`. O acervo não certifica vigência.
 >
 > Série histórica pré-EC 32/2001 (issue #95). Tipo de catálogo: `MPV-cs`. Identidade `numero[-reedicao]` preservada; não fundir com a numeração contínua pós-11/09/2001 (#84).
 >

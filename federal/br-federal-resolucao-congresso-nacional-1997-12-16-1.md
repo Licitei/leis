@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "b5234b018401842012514dadaef2aa743165cb437e21fa7229b595534d3cab96"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/561115/publicacao/15760520 (capturada em 2026-11-04T19:47:19Z, SHA-256 da fonte `b20d240a37e21bb713b2bebbd3012fa739910a25703f007f9cf18977b9cadabe`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-1997-12-16-1.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561115. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/561115/publicacao/15760520 (capturada em 2026-11-04T19:47:19Z, SHA-256 da fonte `b20d240a37e21bb713b2bebbd3012fa739910a25703f007f9cf18977b9cadabe`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-1997-12-16-1.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561115. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: REGULAMENTA A LEI 9.506, DE 30 DE OUTUBRO DE 1997, QUE EXTINGUE O INSTITUTO DE PREVIDENCIA DOS CONGRESSISTAS - IPC, E DA OUTRAS PROVIDENCIAS.
 

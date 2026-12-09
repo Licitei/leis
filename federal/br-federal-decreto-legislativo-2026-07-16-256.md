@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "80f18486dedfe6aa7804941381eac0bb0454e8f2a7d052e73cd82442b0ae8fe2"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/1067dae7-0033-4ffe-8798-bc7551491d57/texto (capturada em 2026-11-04T20:09:15Z, SHA-256 da fonte `b7f4c41624570ede9d59de40fe3d026a8f55b5ea00dc0cba0f13e81dcce6117a`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-16-256.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43563204. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/1067dae7-0033-4ffe-8798-bc7551491d57/texto (capturada em 2026-11-04T20:09:15Z, SHA-256 da fonte `b7f4c41624570ede9d59de40fe3d026a8f55b5ea00dc0cba0f13e81dcce6117a`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-16-256.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43563204. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada ao Instituto de Radiodifusão Comunitária de Pacujá - Ceará para executar serviço de radiodifusão comunitária no Município de Pacujá, Estado do Ceará.
 

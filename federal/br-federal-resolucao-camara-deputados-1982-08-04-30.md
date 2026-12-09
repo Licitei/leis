@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "3e04c59f0c9d8e14eab58791e9d1b516a6c0445c5e0e528744838427eb615431"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559802/publicacao/15725456 (capturada em 2026-11-04T20:35:30Z, SHA-256 da fonte `8f91c66dacdcf17167106d1286227ad27e35d94d4d418c7264ad799a6862460c`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1982-08-04-30.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559802. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559802/publicacao/15725456 (capturada em 2026-11-04T20:35:30Z, SHA-256 da fonte `8f91c66dacdcf17167106d1286227ad27e35d94d4d418c7264ad799a6862460c`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1982-08-04-30.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559802. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: AUTORIZA O SENHOR DEPUTADO PAULO LUSTOSA A PARTICIPAR DE MISSÃO CULTURAL NO EXTERIOR.
 

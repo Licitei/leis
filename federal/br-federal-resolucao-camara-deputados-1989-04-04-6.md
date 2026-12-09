@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "4b45f093aaa36c39a0cdca3c3e68f360d9c241c17c7b8e5b63ecb9a956922890"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559331/publicacao/15723379 (capturada em 2026-11-04T19:56:50Z, SHA-256 da fonte `30ccf01853e4fde4e434f154cfdcede941b0d0b60e8be9509651ebdb072513db`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1989-04-04-6.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559331. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559331/publicacao/15723379 (capturada em 2026-11-04T19:56:50Z, SHA-256 da fonte `30ccf01853e4fde4e434f154cfdcede941b0d0b60e8be9509651ebdb072513db`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1989-04-04-6.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559331. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: DETERMINA O ARQUIVAMENTO DAS PROPOSIÇÕES QUE MENCIONA.
 

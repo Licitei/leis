@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "e8db416ea6ddffaa8e2e037a3e112a76cac48e1fb7c1e6e4413f81417cfb4c4a"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/34f60f6f-eda0-464f-a8ba-54a0bd9a2c84/texto (capturada em 2026-11-04T20:11:34Z, SHA-256 da fonte `88d9e91ec404ad79d65b377e513875dcfdbfb75a5e67c63296d3bc5400cb5ae5`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-03-188.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43485802. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/34f60f6f-eda0-464f-a8ba-54a0bd9a2c84/texto (capturada em 2026-11-04T20:11:34Z, SHA-256 da fonte `88d9e91ec404ad79d65b377e513875dcfdbfb75a5e67c63296d3bc5400cb5ae5`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-03-188.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43485802. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Prestadora de Serviço à Comunidade Ibiaense - ASPIA para executar serviço de radiodifusão comunitária no Município de Ibiá, Estado de Minas Gerais.
 

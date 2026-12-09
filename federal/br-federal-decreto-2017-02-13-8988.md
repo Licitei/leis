@@ -24,7 +24,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "99a1c12e163f36402655700f3e0b6dc5b23ea0b99b668c4139066c13d51c4dd3"
-manifesto: "provas/federal-decretos-8001-9000/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/manifesto.json"
 contrato_versao: 1
 ---
 
@@ -32,13 +32,13 @@ contrato_versao: 1
 
 <!-- nota-edicao:inicio -->
 
-> **Edição histórica — Câmara dos Deputados — LegIn.** Fonte: https://www2.camara.gov.br/legin/fed/decret/2017/decreto-8988-13-fevereiro-2017-784308-publicacaooriginal-151974-pe.html (capturada em 2026-11-04T20:37:30Z, SHA-256 da fonte `9bd261510ca218ff9ba6df687a327ae8917ad89b9214b996aef359c6f1125015`, SHA-256 do conteúdo sem script de proteção `9bd261510ca218ff9ba6df687a327ae8917ad89b9214b996aef359c6f1125015`). Snapshot: `provas/federal-decretos-8001-9000/fontes/camara-D8988.htm.xz`. O acervo não certifica vigência.
+> **Edição histórica — Câmara dos Deputados — LegIn.** Fonte: https://www2.camara.gov.br/legin/fed/decret/2017/decreto-8988-13-fevereiro-2017-784308-publicacaooriginal-151974-pe.html (capturada em 2026-11-04T20:37:30Z, SHA-256 da fonte `9bd261510ca218ff9ba6df687a327ae8917ad89b9214b996aef359c6f1125015`, SHA-256 do conteúdo sem script de proteção `9bd261510ca218ff9ba6df687a327ae8917ad89b9214b996aef359c6f1125015`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/fontes/camara-D8988.htm.xz`. O acervo não certifica vigência.
 >
 > Página oficial da Câmara (publicação original). Notas, remissões, tabelas e trechos riscados da região normativa foram preservados literalmente.
 >
 > Texto entre `~~` é redação superada, vetada ou revogada que a fonte oficial mantém riscada; não é dispositivo em vigor. A presença deste arquivo no acervo não indica vigência.
 >
-> Prova de cobertura fonte→Markdown e reconversão: `provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2017-02-13-8988.json`.
+> Prova de cobertura fonte→Markdown e reconversão: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2017-02-13-8988.json`.
 
 <!-- nota-edicao:fim -->
 

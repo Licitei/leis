@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "06c8532a02f68f0cc6674e170867ee0654d13c16232424564b5d4d5cda5f431f"
-manifesto: "provas/decretos-leis-lacunas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "decreto-lei"
 urn: "urn:lex:br:federal:decreto.lei:1942-12-04;5030"
@@ -34,7 +34,7 @@ tipo_catalogo: "DEL"
 
 <!-- nota-edicao:inicio -->
 
-> **Decreto-Lei nº 5030 de 1942-12-04 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/982bcfaa-b110-4fb5-be5a-d0ebf87deddb/texto (capturada em 2026-11-04T20:46:00Z, SHA-256 `d7f8d70d309652271216c5d9a53cbf8f22e02a979e823139f24d1c42a48d9c47`). Snapshot: `provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1942-12-04-5030.html.xz`. O acervo não certifica vigência.
+> **Decreto-Lei nº 5030 de 1942-12-04 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/982bcfaa-b110-4fb5-be5a-d0ebf87deddb/texto (capturada em 2026-11-04T20:46:00Z, SHA-256 `d7f8d70d309652271216c5d9a53cbf8f22e02a979e823139f24d1c42a48d9c47`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1942-12-04-5030.html.xz`. O acervo não certifica vigência.
 >
 > Tipo de catálogo Senado: `DEL`. Subtipo `DEL-mpv` (se aplicável) é preservado; vínculos de conversão em MPV exigem evidência própria, sem fusão de documentos.
 >

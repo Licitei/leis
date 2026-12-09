@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "7f1d0ab37efdff247d5f5c92832e55db64b2facf497ff18bd4547117ebdcbac2"
-manifesto: "provas/mps-pre-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pre-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:2000-04-25;2020-1"
@@ -34,13 +34,13 @@ tipo_catalogo: "MPV-cs"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 2020, reedição 1 de 2000-04-25 — publicação original com anexos Câmara.** Fonte: https://normas.leg.br/api/public/binario/98c3eea1-7052-4181-99ba-f75ad019571c/texto (capturada em 2026-11-04T19:21:25Z, SHA-256 `6d87d85b3ecc052debdd2a504879330bf0115b9eecdcd1d1fa4c7dbcc48a8c5e`). Snapshot: `provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-2000-04-25-2020-1.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 2020, reedição 1 de 2000-04-25 — publicação original com anexos Câmara.** Fonte: https://normas.leg.br/api/public/binario/98c3eea1-7052-4181-99ba-f75ad019571c/texto (capturada em 2026-11-04T19:21:25Z, SHA-256 `6d87d85b3ecc052debdd2a504879330bf0115b9eecdcd1d1fa4c7dbcc48a8c5e`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-2000-04-25-2020-1.html.xz`. O acervo não certifica vigência.
 >
 > Série histórica pré-EC 32/2001 (issue #95). Tipo de catálogo: `MPV-cs`. Identidade `numero[-reedicao]` preservada; não fundir com a numeração contínua pós-11/09/2001 (#84).
 >
 > Anexos recuperados da Câmara (LexML→norma-pe), `.doc`→HTML→Markdown, no lugar do placeholder oficial do HTML normas.leg.br:
-> - `https://www2.camara.leg.br/legin/fed/medpro/2000/medidaprovisoria-2020-1-25-abril-2000-373909-anexo1-pe.doc` (SHA-256 `7d44ac4ad64f63616a1a240af2d00b392c0ed83a2e2c63c7e12b5dd60c6de697`, snapshot `provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-2000-04-25-2020-1.0.medidaprovisoria-2020-1-25-abril-2000-373909-anexo1-pe.doc.xz`)
-> - `https://www2.camara.leg.br/legin/fed/medpro/2000/medidaprovisoria-2020-1-25-abril-2000-373909-anexo2-pe.doc` (SHA-256 `081d09b884351e2000d8b0392fdc22336cbf81d4102de627479725d9e2b9c4f3`, snapshot `provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-2000-04-25-2020-1.1.medidaprovisoria-2020-1-25-abril-2000-373909-anexo2-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/2000/medidaprovisoria-2020-1-25-abril-2000-373909-anexo1-pe.doc` (SHA-256 `7d44ac4ad64f63616a1a240af2d00b392c0ed83a2e2c63c7e12b5dd60c6de697`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-2000-04-25-2020-1.0.medidaprovisoria-2020-1-25-abril-2000-373909-anexo1-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/2000/medidaprovisoria-2020-1-25-abril-2000-373909-anexo2-pe.doc` (SHA-256 `081d09b884351e2000d8b0392fdc22336cbf81d4102de627479725d9e2b9c4f3`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/anexos-camara/br-federal-medida-provisoria-2000-04-25-2020-1.1.medidaprovisoria-2020-1-25-abril-2000-373909-anexo2-pe.doc.xz`)
 >
 > Conversão/efeitos somente com evidência documentada; filtros #70 / rastreador #83.
 

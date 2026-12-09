@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "691dc612681e02827465391dc5c555c8d0b1207df04263c4d3c5d097d9a02ec4"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/8ecbfeb6-898a-4d5f-8263-d8f73bf6de2c/texto (capturada em 2026-11-04T19:18:21Z, SHA-256 da fonte `0c930d4644c03415e0bb43f59771a56e8c3647c085e299e6489ec3bb886d4502`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-09-16-426.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43924484. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/8ecbfeb6-898a-4d5f-8263-d8f73bf6de2c/texto (capturada em 2026-11-04T19:18:21Z, SHA-256 da fonte `0c930d4644c03415e0bb43f59771a56e8c3647c085e299e6489ec3bb886d4502`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-09-16-426.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43924484. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a permissão outorgada à Moriá FM Ltda. para explorar serviço de radiodifusão sonora em frequência modulada no Município de General Carneiro, Estado do Paraná.
 

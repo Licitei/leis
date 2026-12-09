@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "4433b68a03ffc444c1543c701186eced474bafd33ea871e5d3016ace8efad794"
-manifesto: "provas/mps-pre-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pre-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:1998-05-28;1609-14"
@@ -34,7 +34,7 @@ tipo_catalogo: "MPV-cs"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 1609, reedição 14 de 1998-05-28 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/0011e17a-5a83-4cde-a13d-1b16e80959b9/texto (capturada em 2026-11-04T20:45:09Z, SHA-256 `a4924c18f6bcfb62e53b36b3b7892ec664c9f94920a180513d4026399ef9769e`). Snapshot: `provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-05-28-1609-14.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 1609, reedição 14 de 1998-05-28 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/0011e17a-5a83-4cde-a13d-1b16e80959b9/texto (capturada em 2026-11-04T20:45:09Z, SHA-256 `a4924c18f6bcfb62e53b36b3b7892ec664c9f94920a180513d4026399ef9769e`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-05-28-1609-14.html.xz`. O acervo não certifica vigência.
 >
 > Série histórica pré-EC 32/2001 (issue #95). Tipo de catálogo: `MPV-cs`. Identidade `numero[-reedicao]` preservada; não fundir com a numeração contínua pós-11/09/2001 (#84).
 >

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "8ef9cb5b908bf23651cc9a056318887af74aec94a220092eeb15e7e568649e54"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/2d80f902-74fc-4d91-890a-5c2d8aac8a5f/texto (capturada em 2026-11-05T12:57:40Z, SHA-256 da fonte `e73a16c0dd8ad71ec2f3d7f9881a64924343a16c889a76a956cb81cddf83bd07`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-05-21-52.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43315529. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/2d80f902-74fc-4d91-890a-5c2d8aac8a5f/texto (capturada em 2026-11-05T12:57:40Z, SHA-256 da fonte `e73a16c0dd8ad71ec2f3d7f9881a64924343a16c889a76a956cb81cddf83bd07`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-05-21-52.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43315529. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Centro de Assistência Social e Educacional John F. Kennedy (Case) para executar serviço de radiodifusão comunitária no Município de Belo Oriente, Estado de Minas Gerais.
 

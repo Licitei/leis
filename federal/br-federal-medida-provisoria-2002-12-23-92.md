@@ -25,7 +25,7 @@ tabelas: 5
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "24e462dcbc030d4c446b4a573f26f550d80e4386e6a68a4e7de04dd63b11a7fd"
-manifesto: "provas/mps-pos-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pos-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:2002-12-23;92"
@@ -33,15 +33,15 @@ urn: "urn:lex:br:federal:medida.provisoria:2002-12-23;92"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 92 de 2002-12-23 — publicação original (normas.leg.br/Senado)** com anexos Câmara.** Fonte corpo: https://normas.leg.br/api/public/binario/f3dd969e-fa6b-4393-80e8-756933660608/texto (capturada em 2026-11-04T19:17:12Z, SHA-256 `f3ff5009486f8f21201a84597801d5383a23c2dfc9b93d6d6ac52e944595151c`). Snapshot: `provas/mps-pos-ec32/fontes/br-federal-medida-provisoria-2002-12-23-92.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 92 de 2002-12-23 — publicação original (normas.leg.br/Senado)** com anexos Câmara.** Fonte corpo: https://normas.leg.br/api/public/binario/f3dd969e-fa6b-4393-80e8-756933660608/texto (capturada em 2026-11-04T19:17:12Z, SHA-256 `f3ff5009486f8f21201a84597801d5383a23c2dfc9b93d6d6ac52e944595151c`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/fontes/br-federal-medida-provisoria-2002-12-23-92.html.xz`. O acervo não certifica vigência.
 >
 > Série pós-EC 32/2001 (numeração contínua sem reedição). Não fundir com MPs/reedições anteriores a 11/09/2001 (issue #95).
 >
 > Vínculos declarados na fonte (sem inferência de vigência): Medida Provisória nº 92/2002 : Lei nº 10.657 de 22/04/2003 (https://www.congressonacional.leg.br/materias/pesquisa/-/materia/53878)
 >
 > Anexos recuperados da Câmara dos Deputados (ficha LexML→norma-pe), convertidos de `.doc` via LibreOffice→HTML→Markdown, substituindo o placeholder oficial de anexo/tabela do HTML normas.leg.br:
-> - `https://www2.camara.leg.br/legin/fed/medpro/2002/medidaprovisoria-92-23-dezembro-2002-492234-anexo1-pe.doc` (SHA-256 `bfd3ad670823ad51475a3d1b073c925f7b1e7903bdd0eea0988370bd88df7c31`, snapshot `provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2002-12-23-92.0.medidaprovisoria-92-23-dezembro-2002-492234-anexo1-pe.doc.xz`)
-> - `https://www2.camara.leg.br/legin/fed/medpro/2002/medidaprovisoria-92-23-dezembro-2002-492234-anexo2-pe.doc` (SHA-256 `3bbb8b64595a2abe290965560617d21c7ff65ab45b98a353819e779efc80606b`, snapshot `provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2002-12-23-92.1.medidaprovisoria-92-23-dezembro-2002-492234-anexo2-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/2002/medidaprovisoria-92-23-dezembro-2002-492234-anexo1-pe.doc` (SHA-256 `bfd3ad670823ad51475a3d1b073c925f7b1e7903bdd0eea0988370bd88df7c31`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2002-12-23-92.0.medidaprovisoria-92-23-dezembro-2002-492234-anexo1-pe.doc.xz`)
+> - `https://www2.camara.leg.br/legin/fed/medpro/2002/medidaprovisoria-92-23-dezembro-2002-492234-anexo2-pe.doc` (SHA-256 `3bbb8b64595a2abe290965560617d21c7ff65ab45b98a353819e779efc80606b`, snapshot `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/anexos-camara/br-federal-medida-provisoria-2002-12-23-92.1.medidaprovisoria-92-23-dezembro-2002-492234-anexo2-pe.doc.xz`)
 >
 > Situação parlamentar, conversão em lei, rejeição ou perda de eficácia exigem evidência própria; ausência de arquivo ou tipo de catálogo não as substitui.
 

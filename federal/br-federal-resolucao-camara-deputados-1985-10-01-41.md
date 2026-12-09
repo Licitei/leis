@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "b5f010a71b793901356177f82fa387c91426289edbdd0a8af1510dfbcb4dad27"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559977/publicacao/15729324 (capturada em 2026-11-04T19:59:20Z, SHA-256 da fonte `71ec212c660e41568ce59f0ff3835890475785c52b86aff5ad6aa8c9bb5b011a`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1985-10-01-41.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559977. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559977/publicacao/15729324 (capturada em 2026-11-04T19:59:20Z, SHA-256 da fonte `71ec212c660e41568ce59f0ff3835890475785c52b86aff5ad6aa8c9bb5b011a`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1985-10-01-41.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559977. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: AUTORIZA O SENHOR DEPUTADO HAROLDO SANFORD A PARTICIPAR DE MISSÃO CULTURAL NO EXTERIOR.
 

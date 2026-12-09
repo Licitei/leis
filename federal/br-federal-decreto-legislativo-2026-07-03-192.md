@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "7f5163b28abc8ad9c23955c13ca1031906774e67a2a0844aa241f7f1166ccd05"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/ef3697a1-5458-4b86-87e4-3d7750d0306d/texto (capturada em 2026-11-04T20:11:22Z, SHA-256 da fonte `bb8c3461cd34bcb64fcd73d46ac91b9aa1edae1e30b9359fb482be70a0d7b942`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-03-192.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43486184. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/ef3697a1-5458-4b86-87e4-3d7750d0306d/texto (capturada em 2026-11-04T20:11:22Z, SHA-256 da fonte `bb8c3461cd34bcb64fcd73d46ac91b9aa1edae1e30b9359fb482be70a0d7b942`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-03-192.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43486184. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Comunitária de Desenvolvimento Artístico e Cultural de Codajás para executar serviço de radiodifusão comunitária no Município de Codajás, Estado do Amazonas.
 

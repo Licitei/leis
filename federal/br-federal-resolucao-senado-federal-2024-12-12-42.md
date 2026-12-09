@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "03b28c014478d98dcc67ca9df589df9b6cade09b56fc49e2e577eef30113fdd2"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/39941165/publicacao/39943009 (capturada em 2026-11-04T20:14:54Z, SHA-256 da fonte `9369171ba0fe3ee7edb6932bff6e88939ef496c6b0a88e315e2ed3f3f9128772`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2024-12-12-42.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/39941165. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/39941165/publicacao/39943009 (capturada em 2026-11-04T20:14:54Z, SHA-256 da fonte `9369171ba0fe3ee7edb6932bff6e88939ef496c6b0a88e315e2ed3f3f9128772`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2024-12-12-42.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/39941165. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza a contratação de operação de crédito externo entre o Estado da Bahia e o Fundo Internacional para o Desenvolvimento da Agricultura (Fida), com garantia da República Federativa do Brasil, no valor de US$ 18.000.000,00 (dezoito milhões de dólares dos Estados Unidos da América).
 

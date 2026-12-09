@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "53c11cc901508df138fb453f057702ab3e6fa8ecfa6770b26a9632f9f1435172"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/582564/publicacao/15640846 (capturada em 2026-11-05T11:23:53Z, SHA-256 da fonte `06e78f6ad7e7fd0d05e6861861e35fd3ab0b2940e967cc432c1420d01937e4a0`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2016-11-01-42.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/582564. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/582564/publicacao/15640846 (capturada em 2026-11-05T11:23:53Z, SHA-256 da fonte `06e78f6ad7e7fd0d05e6861861e35fd3ab0b2940e967cc432c1420d01937e4a0`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2016-11-01-42.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/582564. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: CRIA A INSTITUIÇÃO FISCAL INDEPENDENTE NO ÂMBITO DO SENADO FEDERAL.
 

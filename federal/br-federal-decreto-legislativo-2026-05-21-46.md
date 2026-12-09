@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "7b7b00c47eefaff3acb5c02b230c5094e4e1ac31decc25ff06ff553f18b80c72"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/64d7266f-6788-47a0-b985-c98694c0af9c/texto (capturada em 2026-11-05T12:57:29Z, SHA-256 da fonte `67630ad3a7fc18dae0e7c44d5055033110129007596834d58f184b36da4f20b2`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-05-21-46.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43315344. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/64d7266f-6788-47a0-b985-c98694c0af9c/texto (capturada em 2026-11-05T12:57:29Z, SHA-256 da fonte `67630ad3a7fc18dae0e7c44d5055033110129007596834d58f184b36da4f20b2`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-05-21-46.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43315344. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Comunitária de Radiodifusão de Ribeirão para executar serviço de radiodifusão comunitária no Município de Ribeirão, Estado de Pernambuco.
 

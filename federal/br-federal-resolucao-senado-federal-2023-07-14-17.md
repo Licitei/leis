@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "e87fc5c8c0829050763d29244a80a83629d8b737fd931d70bc3100cd4bedd7ed"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/37904499/publicacao/37905512 (capturada em 2026-11-04T20:19:24Z, SHA-256 da fonte `5c1885fb10a83242c9c553ff02bbfb424a456ffeb1c26c51611d1b2d1d7f835d`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2023-07-14-17.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/37904499. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/37904499/publicacao/37905512 (capturada em 2026-11-04T20:19:24Z, SHA-256 da fonte `5c1885fb10a83242c9c553ff02bbfb424a456ffeb1c26c51611d1b2d1d7f835d`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2023-07-14-17.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/37904499. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Institui a Frente Parlamentar Mista em Defesa da Família e Apoio à Vida.
 

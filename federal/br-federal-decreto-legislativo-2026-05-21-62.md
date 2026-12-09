@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "31c3786ce6e1109092d4ec25f3ceecfcd0d421ca800005c9e819f8608953abe7"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/7c65e394-4c39-4862-83d0-9fc0686f6dc0/texto (capturada em 2026-11-05T12:57:39Z, SHA-256 da fonte `626e73ecee1fcd32a58e4082be2af82d1286de316fffef4770ab5c58010633f5`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-05-21-62.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43315807. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/7c65e394-4c39-4862-83d0-9fc0686f6dc0/texto (capturada em 2026-11-05T12:57:39Z, SHA-256 da fonte `626e73ecee1fcd32a58e4082be2af82d1286de316fffef4770ab5c58010633f5`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-05-21-62.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43315807. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que outorga autorização à Associação Rádio Comunitária Chapada FM para executar serviço de radiodifusão comunitária no Município de Teresina de Goiás, Estado de Goiás.
 

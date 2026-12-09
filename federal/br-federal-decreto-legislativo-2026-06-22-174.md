@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "d9c04f64bb738777d4c6771657522274f6a78ba4c546165c5adf375caf71daff"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/1f942d0c-8a27-44b0-9666-6dbc9a7c8676/texto (capturada em 2026-11-04T20:12:19Z, SHA-256 da fonte `053173405252a601219bfb6d0696183073bd676f92d8b7038b88a51e59ff087d`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-22-174.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43445439. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/1f942d0c-8a27-44b0-9666-6dbc9a7c8676/texto (capturada em 2026-11-04T20:12:19Z, SHA-256 da fonte `053173405252a601219bfb6d0696183073bd676f92d8b7038b88a51e59ff087d`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-22-174.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43445439. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a permissão outorgada à Rádio Novo Som de Barra Bonita Ltda. para explorar serviço de radiodifusão sonora em frequência modulada no Município de Barra Bonita, Estado de São Paulo.
 

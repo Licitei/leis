@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "1f8b434295d53371df65d468dc2c1e3e72be5e32565eaec4f0fb0419733569c9"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560375/publicacao/15735525 (capturada em 2026-11-04T20:29:27Z, SHA-256 da fonte `d8c04e383021718c68dc692a2a521d6212cae99e181d97de70b2a8378be0ea0f`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-11-21-88.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560375. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560375/publicacao/15735525 (capturada em 2026-11-04T20:29:27Z, SHA-256 da fonte `d8c04e383021718c68dc692a2a521d6212cae99e181d97de70b2a8378be0ea0f`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-11-21-88.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560375. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: AUTORIZA O SENHOR DEPUTADO FRANCISCO DIAS A PARTICIPAR DE MISSÃO CULTURAL NO EXTERIOR.
 

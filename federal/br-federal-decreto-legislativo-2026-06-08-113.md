@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "16d1c62f196be4a727f72345b366fdd9291af68289ee3807d97c70e769b7c806"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/933e94db-deb1-4e2d-b165-b0d30d511738/texto (capturada em 2026-11-05T12:56:26Z, SHA-256 da fonte `2de590023ceeb5516f281bb0dd5900ccdf837e220ea96413579fc70655c3f986`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-113.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43385121. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/933e94db-deb1-4e2d-b165-b0d30d511738/texto (capturada em 2026-11-05T12:56:26Z, SHA-256 da fonte `2de590023ceeb5516f281bb0dd5900ccdf837e220ea96413579fc70655c3f986`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-113.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43385121. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Comunitária Beneficente Nossa Senhora da Conceição para executar serviço de radiodifusão comunitária no Município de Pereiras, Estado de São Paulo.
 

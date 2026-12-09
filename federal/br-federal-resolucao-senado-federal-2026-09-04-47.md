@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "9766608b74c3ec9d60fb3bd1079864494414bfe5343330a0df671ba64d2149fe"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/43755430/publicacao/43769905 (capturada em 2026-11-04T19:18:29Z, SHA-256 da fonte `1630704ef5dcbeb53bd9fc1c95c6b7a0db37d0b771643ee023f96b1270738f33`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2026-09-04-47.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43755430. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/43755430/publicacao/43769905 (capturada em 2026-11-04T19:18:29Z, SHA-256 da fonte `1630704ef5dcbeb53bd9fc1c95c6b7a0db37d0b771643ee023f96b1270738f33`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2026-09-04-47.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43755430. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza a República Federativa do Brasil a celebrar acordo sobre a Iniciativa de Suspensão do Serviço da Dívida com a República do Congo, no valor equivalente a US$ 9.997.055,18 (nove milhões, novecentos e noventa e sete mil e cinquenta e cinco dólares dos Estados Unidos da América e dezoito centavos).
 

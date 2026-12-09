@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "9bd7049a33fe83e084ce81860f6ae2e7d59840530399f2bdfd174e37585395e2"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/37d9c33a-f3fe-46bb-ba34-461622ac7ae2/texto (capturada em 2026-11-05T13:03:03Z, SHA-256 da fonte `a7fe6b16f1f4b88ac91b183aaef9055ee551bde8b883301fcf932f3d836c49bc`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-01-248.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41797407. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/37d9c33a-f3fe-46bb-ba34-461622ac7ae2/texto (capturada em 2026-11-05T13:03:03Z, SHA-256 da fonte `a7fe6b16f1f4b88ac91b183aaef9055ee551bde8b883301fcf932f3d836c49bc`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-01-248.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41797407. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que outorga concessão à Televisão Diamante Ltda. para explorar serviço de radiodifusão de sons e imagens em tecnologia digital no Município de Porto Alegre, Estado do Rio Grande do Sul.
 

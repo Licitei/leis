@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "4a37662fa2dc051ea99aa8483ba91b682e97be42bae054d91298fc72c1d0ae42"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/a0b9d70a-0438-48e8-a9fd-7c12e4c0d2f0/texto (capturada em 2026-11-05T12:58:49Z, SHA-256 da fonte `675c03e899c9353cab55bf6a57857c228a227d05dbed729fbb97598c91ce3866`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-05-04-38.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43248219. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/a0b9d70a-0438-48e8-a9fd-7c12e4c0d2f0/texto (capturada em 2026-11-05T12:58:49Z, SHA-256 da fonte `675c03e899c9353cab55bf6a57857c228a227d05dbed729fbb97598c91ce3866`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-05-04-38.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43248219. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que outorga permissão à Universidade Federal de Uberlândia para explorar serviço de radiodifusão sonora em frequência modulada no Município de Monte Carmelo, Estado de Minas Gerais.
 

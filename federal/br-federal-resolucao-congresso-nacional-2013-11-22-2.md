@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "3cb287efe62154e6e4aafba081e57d944b1567ba6722d7e89f66a7641dc2b316"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/285550d8-ec75-485b-b984-c8c752bff920/texto (capturada em 2026-11-04T19:18:53Z, SHA-256 da fonte `c86a295bcc44b28bfc02b93cba1bd4aec82ecb12332998a9f58f33c17637b687`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-2013-11-22-2.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561150. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/285550d8-ec75-485b-b984-c8c752bff920/texto (capturada em 2026-11-04T19:18:53Z, SHA-256 da fonte `c86a295bcc44b28bfc02b93cba1bd4aec82ecb12332998a9f58f33c17637b687`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-2013-11-22-2.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561150. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: DISPÕE SOBRE A COMISSÃO MISTA DE CONTROLE DAS ATIVIDADES DE INTELIGENCIA  (CCAI), COMISSÃO PERMANENTE DO CONGRESSO NACIONAL, ORGÃO DE CONTROLE E FISCALIZAÇÃO EXTERNOS DA ATIVIDADE DE INTELIGENCIA, PREVISTO NO ARTIGO 6 DA LEI  9.883, DE 7 DE DEZEMBRO DE 1999.
 

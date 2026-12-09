@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "1e58e823935fa5515c7fe3292dcbdb71940b98b7466905cbb5549b151efbf58f"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/b8d2f9b3-0f51-41a2-9041-35f1b0de3f25/texto (capturada em 2026-11-04T20:11:12Z, SHA-256 da fonte `97ee02f01050c54da6014d77d72e0d533f2e3aae01ac58e49db7286b65263fce`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-03-195.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43486487. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/b8d2f9b3-0f51-41a2-9041-35f1b0de3f25/texto (capturada em 2026-11-04T20:11:12Z, SHA-256 da fonte `97ee02f01050c54da6014d77d72e0d533f2e3aae01ac58e49db7286b65263fce`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-03-195.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43486487. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a permissão outorgada à Rádio FM 95 Stéreo Ltda. para explorar serviço de radiodifusão sonora em frequência modulada no Município de União da Vitória, Estado do Paraná.
 

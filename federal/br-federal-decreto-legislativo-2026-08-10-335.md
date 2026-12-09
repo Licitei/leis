@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "4019dae4a35c9fe5a3159bc6524d692cd6fc37d88e53d1da1c89b448869ff031"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/809a71c2-9ddf-45ab-885a-69a531bb628d/texto (capturada em 2026-11-04T20:08:35Z, SHA-256 da fonte `bb0dd8584ae5afbe22beb7cec9941069f5b388a944c6057d71cc97d210e0e9ff`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-10-335.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43665416. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/809a71c2-9ddf-45ab-885a-69a531bb628d/texto (capturada em 2026-11-04T20:08:35Z, SHA-256 da fonte `bb0dd8584ae5afbe22beb7cec9941069f5b388a944c6057d71cc97d210e0e9ff`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-10-335.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43665416. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Comunitária São Francisco de Assis para executar serviço de radiodifusão comunitária no Município de Abelardo Luz, Estado de Santa Catarina.
 

@@ -24,7 +24,7 @@ tabelas: 0
 imagens_omitidas: 1
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "66437b85d620812fc77adff0d22f26b75e4cb95c97f8527bf580d11e20a71a05"
-manifesto: "provas/emendas-cf1988/faixa-051-100/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/emendas-cf1988/faixa-051-100/manifesto.json"
 contrato_versao: 1
 ---
 
@@ -34,7 +34,7 @@ Presidência da República Casa Civil Subchefia para Assuntos Jurídicos
 
 <!-- nota-edicao:inicio -->
 
-> **Edição Planalto — texto autônomo da Emenda Constitucional nº 85.** Fonte: https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc85.htm (capturada em 2026-11-04T12:40:24Z, SHA-256 da fonte `949e996aa497581c1d3066bb0baa4fd89dab425e93434072619386cdcd34dd61`, SHA-256 do conteúdo sem script de proteção `b339bf53dbee300f7394afd398ab88ef1259c0d75bb602f6f7b17a5ac1efd329`). Snapshot: `provas/emendas-cf1988/faixa-051-100/fontes/planalto-emc85.htm.xz`. O acervo não certifica vigência.
+> **Edição Planalto — texto autônomo da Emenda Constitucional nº 85.** Fonte: https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc85.htm (capturada em 2026-11-04T12:40:24Z, SHA-256 da fonte `949e996aa497581c1d3066bb0baa4fd89dab425e93434072619386cdcd34dd61`, SHA-256 do conteúdo sem script de proteção `b339bf53dbee300f7394afd398ab88ef1259c0d75bb602f6f7b17a5ac1efd329`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/emendas-cf1988/faixa-051-100/fontes/planalto-emc85.htm.xz`. O acervo não certifica vigência.
 >
 > Texto autônomo do ato modificador (regras de transição, produção de efeitos, aplicação, revogações e dispositivos próprios), conforme publicado pelo Planalto — não é apenas a redação incorporada no corpo consolidado da Constituição/ADCT.
 >
@@ -46,7 +46,7 @@ Presidência da República Casa Civil Subchefia para Assuntos Jurídicos
 >
 > Este texto não substitui o publicado no DOU de 27.2.2015 e republicado em 03.03.2015
 >
-> Prova de cobertura fonte→Markdown e reconversão: `provas/emendas-cf1988/faixa-051-100/reconciliacao-br-federal-emenda-constitucional-2015-02-26-85.json`.
+> Prova de cobertura fonte→Markdown e reconversão: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/emendas-cf1988/faixa-051-100/reconciliacao-br-federal-emenda-constitucional-2015-02-26-85.json`.
 >
 > 1 imagem(ns) institucional(is) do cabeçalho da página foram omitidas do Markdown (brasão/logotipo sem texto jurídico).
 

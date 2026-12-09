@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "2620e7d980e76896a700ca147dd58cf89a49b00a0a9e0ec120e824e7c0cd3072"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/27419843/publicacao/27420078 (capturada em 2026-11-05T11:22:05Z, SHA-256 da fonte `2a695ea4681cca90e984e8274090dccdb09c5934b5315e1346a1925b483c6809`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2018-07-03-14.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/27419843. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/27419843/publicacao/27420078 (capturada em 2026-11-05T11:22:05Z, SHA-256 da fonte `2a695ea4681cca90e984e8274090dccdb09c5934b5315e1346a1925b483c6809`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2018-07-03-14.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/27419843. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Município de Hortolândia (SP) a contratar operação de crédito externo, com garantia da República Federativa do Brasil, com a Corporação Andina de Fomento (CAF), no valor de até US$ 42.000.000,00 (quarenta e dois milhões de dólares dos Estados Unidos da América).
 

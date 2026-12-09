@@ -24,7 +24,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "15b6b86a47628fb939c165120196b089ac8da019d0b23d0989e31686ec0ef90a"
-manifesto: "provas/federal-decretos-8001-9000/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/manifesto.json"
 contrato_versao: 1
 ---
 
@@ -32,13 +32,13 @@ contrato_versao: 1
 
 <!-- nota-edicao:inicio -->
 
-> **Edição histórica — Câmara dos Deputados — LegIn.** Fonte: https://www2.camara.gov.br/legin/fed/decret/2016/decreto-8937-19-dezembro-2016-784066-publicacaooriginal-151610-pe.html (capturada em 2026-11-04T20:35:14Z, SHA-256 da fonte `cde57dfae83c807464aa36ce3da761a8fe25e21679b323e5c2704e12ea6e6a36`, SHA-256 do conteúdo sem script de proteção `cde57dfae83c807464aa36ce3da761a8fe25e21679b323e5c2704e12ea6e6a36`). Snapshot: `provas/federal-decretos-8001-9000/fontes/camara-D8937.htm.xz`. O acervo não certifica vigência.
+> **Edição histórica — Câmara dos Deputados — LegIn.** Fonte: https://www2.camara.gov.br/legin/fed/decret/2016/decreto-8937-19-dezembro-2016-784066-publicacaooriginal-151610-pe.html (capturada em 2026-11-04T20:35:14Z, SHA-256 da fonte `cde57dfae83c807464aa36ce3da761a8fe25e21679b323e5c2704e12ea6e6a36`, SHA-256 do conteúdo sem script de proteção `cde57dfae83c807464aa36ce3da761a8fe25e21679b323e5c2704e12ea6e6a36`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/fontes/camara-D8937.htm.xz`. O acervo não certifica vigência.
 >
 > Página oficial da Câmara (publicação original). Notas, remissões, tabelas e trechos riscados da região normativa foram preservados literalmente.
 >
 > Texto entre `~~` é redação superada, vetada ou revogada que a fonte oficial mantém riscada; não é dispositivo em vigor. A presença deste arquivo no acervo não indica vigência.
 >
-> Prova de cobertura fonte→Markdown e reconversão: `provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2016-12-19-8937.json`.
+> Prova de cobertura fonte→Markdown e reconversão: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2016-12-19-8937.json`.
 
 <!-- nota-edicao:fim -->
 

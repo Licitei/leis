@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "4caeaf18a4748aa2c60b7e980cc1a21b0d0a5edba6c55610ae9df1aca8857423"
-manifesto: "provas/mps-pos-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pos-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:2004-07-15;199"
@@ -33,7 +33,7 @@ urn: "urn:lex:br:federal:medida.provisoria:2004-07-15;199"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 199 de 2004-07-15 — publicação original (normas.leg.br/Senado).** Fonte: https://normas.leg.br/api/public/binario/02aee4ed-15b4-4739-a7a7-059e4fdb8e74/texto (capturada em 2026-11-04T19:17:33Z, SHA-256 `97d675d9f1a006bf1e5f0bc1aaafdbb50e4cac6cbfcf435146081d7c201cefe7`). Snapshot: `provas/mps-pos-ec32/fontes/br-federal-medida-provisoria-2004-07-15-199.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 199 de 2004-07-15 — publicação original (normas.leg.br/Senado).** Fonte: https://normas.leg.br/api/public/binario/02aee4ed-15b4-4739-a7a7-059e4fdb8e74/texto (capturada em 2026-11-04T19:17:33Z, SHA-256 `97d675d9f1a006bf1e5f0bc1aaafdbb50e4cac6cbfcf435146081d7c201cefe7`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pos-ec32/fontes/br-federal-medida-provisoria-2004-07-15-199.html.xz`. O acervo não certifica vigência.
 >
 > Série pós-EC 32/2001 (numeração contínua sem reedição). Não fundir com MPs/reedições anteriores a 11/09/2001 (issue #95).
 >

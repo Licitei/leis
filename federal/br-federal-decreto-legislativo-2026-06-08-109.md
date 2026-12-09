@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "38ff7ae2c48538999015fe34e07475971b07f987c2db35bd54f9b5242eb409e0"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/362b8dec-bad6-4b7c-817a-af5c56f8ebfd/texto (capturada em 2026-11-04T20:13:21Z, SHA-256 da fonte `cda49ee6fb5be3a9c778b55e32e1b447f127ed2aee12b0cc79e105246c02d0ca`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-109.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43384679. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/362b8dec-bad6-4b7c-817a-af5c56f8ebfd/texto (capturada em 2026-11-04T20:13:21Z, SHA-256 da fonte `cda49ee6fb5be3a9c778b55e32e1b447f127ed2aee12b0cc79e105246c02d0ca`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-109.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43384679. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Rádio Comunitária de São José dos Pinhais para executar serviço de radiodifusão comunitária no Município de São José dos Pinhais, Estado do Paraná.
 

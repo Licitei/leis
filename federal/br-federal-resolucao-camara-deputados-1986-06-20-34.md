@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "f26a3fecea504cb59352a7ca694764a5b1899d73a4ce8d70ab5aa120f0ba4753"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559871/publicacao/15645474 (capturada em 2026-11-04T19:57:18Z, SHA-256 da fonte `29a3a3f5781c8c46ea52360e07ea79d73bb6b428560bf90690db522076b612f1`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1986-06-20-34.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559871. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559871/publicacao/15645474 (capturada em 2026-11-04T19:57:18Z, SHA-256 da fonte `29a3a3f5781c8c46ea52360e07ea79d73bb6b428560bf90690db522076b612f1`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1986-06-20-34.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559871. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: DISPÕE SOBRE A REGULAMENTAÇÃO DO ARTIGO 45 DA CONSTITUIÇÃO FEDERAL, NO AMBITO DA CAMARA DOS DEPUTADOS, EM DECORRENCIA DA LEI 7.295, DE 12 DE DEZEMBRO DE 1984.
 

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "91ea49f79924700edd620c1a42fe03946ae492426d212c6dd2cc1baf0ce87a2c"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/a2d97780-eb7c-4131-9f83-1cad08fbc3a5/texto (capturada em 2026-11-05T13:01:33Z, SHA-256 da fonte `2f00933b690fa5db17ddb77eea98539e2fe05cac187e63a5c5983197ba33fc9a`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-08-276.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41818129. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/a2d97780-eb7c-4131-9f83-1cad08fbc3a5/texto (capturada em 2026-11-05T13:01:33Z, SHA-256 da fonte `2f00933b690fa5db17ddb77eea98539e2fe05cac187e63a5c5983197ba33fc9a`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2025-12-08-276.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/41818129. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação de Recuperação, Conservação e Preservação da Bacia do Rio Pardo para executar serviço de radiodifusão comunitária no Município de Ribas do Rio Pardo, Estado de Mato Grosso do Sul.
 

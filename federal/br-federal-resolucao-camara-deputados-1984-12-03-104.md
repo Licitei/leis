@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "6834739654aa0345d627f820a66e715402c3d5b908bf7b50d47dc303e0fb7e2a"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560454/publicacao/15727287 (capturada em 2026-11-04T20:29:05Z, SHA-256 da fonte `9c822551a3b61d79e7bc478daaf3dcaa4a8d3609e343f2b4ca7cb3e6a234d109`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-12-03-104.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560454. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560454/publicacao/15727287 (capturada em 2026-11-04T20:29:05Z, SHA-256 da fonte `9c822551a3b61d79e7bc478daaf3dcaa4a8d3609e343f2b4ca7cb3e6a234d109`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-12-03-104.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560454. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: DA O NOME DE 'PEDRO ALEIXO', A BIBLIOTECA DA CAMARA DOS DEPUTADOS.
 

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "89c2dfb5ce7a0f9e78a810ab1f59ea322a961d62e1d295cacff043f289be8f82"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/4bdb924b-967d-449b-a4d9-20df51376af1/texto (capturada em 2026-11-04T19:51:24Z, SHA-256 da fonte `9b28a22ce7b51ddb71776b0eb4896e13a7482e956d78f2c8fb43c9621ef2d4ce`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-24-336.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43699687. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/4bdb924b-967d-449b-a4d9-20df51376af1/texto (capturada em 2026-11-04T19:51:24Z, SHA-256 da fonte `9b28a22ce7b51ddb71776b0eb4896e13a7482e956d78f2c8fb43c9621ef2d4ce`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-24-336.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43699687. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a concessão outorgada à Rádio Cultura de Apucarana Ltda. para explorar serviço de radiodifusão sonora em onda média, posteriormente adaptado para o serviço de radiodifusão sonora em frequência modulada, no Município de Apucarana, Estado do Paraná.
 

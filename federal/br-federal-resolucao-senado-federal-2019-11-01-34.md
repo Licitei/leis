@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "9cea762ce478ab258bd48cafd038dda192aeac04b1eac03a170474d78aab21de"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/31634703/publicacao/31634808 (capturada em 2026-11-04T20:26:34Z, SHA-256 da fonte `7870cdeb8af8f4b3f2ab8c9cc77d840efdd7a277841ba8c6a123a7e322112e33`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2019-11-01-34.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/31634703. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/31634703/publicacao/31634808 (capturada em 2026-11-04T20:26:34Z, SHA-256 da fonte `7870cdeb8af8f4b3f2ab8c9cc77d840efdd7a277841ba8c6a123a7e322112e33`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2019-11-01-34.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/31634703. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Cria o Grupo Parlamentar Brasil-Mercosul-Aliança do Pacífico.
 

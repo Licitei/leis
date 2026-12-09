@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "c58ef227ede14d4e2e947b32080bddbe4a445cc8763a6d004ec63e8b21309547"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/de025dcc-a881-427b-a5c3-857f5bd815c1/texto (capturada em 2026-11-04T19:51:11Z, SHA-256 da fonte `0aaad88d4e5c49068d5727f6170ed4f95ae33a40a9356025444c035f6ce15a14`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-09-03-386.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43749703. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/de025dcc-a881-427b-a5c3-857f5bd815c1/texto (capturada em 2026-11-04T19:51:11Z, SHA-256 da fonte `0aaad88d4e5c49068d5727f6170ed4f95ae33a40a9356025444c035f6ce15a14`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-09-03-386.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43749703. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Escolhe o Senhor Rodrigo Otávio Soares Pacheco para o cargo de Ministro do Tribunal de Contas da União, nos termos do inciso II do § 2º do art. 73 da Constituição Federal, do inciso II do caput do art. 105 da Lei nº 8.443, de 16 de julho de 1992, e do art. 2º do Decreto Legislativo nº 6, de 1993.
 

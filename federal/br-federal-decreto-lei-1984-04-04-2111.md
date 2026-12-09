@@ -31,7 +31,7 @@ Este texto não substitui o publicado no DOU de 5.4.1984.
 | --- | --- | --- |
 | XXV - GRATIFICAÇÃO DE FUNÇÃO POLICIAL | Devida ao funcionário integrante do Grupo-Polícia Federal pelo desgaste físico e mental decorrente do desempenho da atividade de polícia judiciária federal. | Correspondente a 20% (vinte por cento) do vencimento do cargo efetivo, a ser paga ao funcionário em efetivo exercício do cargo, cessando a concessão e o pagamento com a aposentadoria, na forma estabelecida em regulamento. |
 
-Fac-símile oficial (Câmara, edição original desta norma): `provas/identidade-federal-99-102-103/anexos/br-federal-decreto-lei-1984-04-04-2111-anexo-camara.png` (PDF https://www2.camara.leg.br/legin/fed/declei/1980-1987/decreto-lei-2111-4-abril-1984-363069-anexo-pe.pdf).
+Fac-símile oficial (Câmara, edição original desta norma): `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/identidade-federal-99-102-103/anexos/br-federal-decreto-lei-1984-04-04-2111-anexo-camara.png` (PDF https://www2.camara.leg.br/legin/fed/declei/1980-1987/decreto-lei-2111-4-abril-1984-363069-anexo-pe.pdf).
 
 Tabela HTML oficial (Planalto), referência complementar ao fac-símile da Câmara: https://www.planalto.gov.br/ccivil_03/Decreto-Lei/1965-1988/Del2111.htm
 

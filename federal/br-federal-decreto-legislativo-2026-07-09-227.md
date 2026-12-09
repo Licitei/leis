@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "948326d5d70bfe9762928a0d9454f2f423f0325f023ee7d0a68289452a86c986"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/612a5552-cfb7-40e5-808d-995c826d6b09/texto (capturada em 2026-11-04T20:10:26Z, SHA-256 da fonte `3ac3e628a1c750899d25209fcd08ecb740e3de3024a7b9a5853292cd7e3a17bd`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-09-227.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43537920. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/612a5552-cfb7-40e5-808d-995c826d6b09/texto (capturada em 2026-11-04T20:10:26Z, SHA-256 da fonte `3ac3e628a1c750899d25209fcd08ecb740e3de3024a7b9a5853292cd7e3a17bd`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-09-227.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43537920. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que outorga permissão ao Instituto de Radiodifusão Educativa da Bahia (IRDEB) para explorar serviço de radiodifusão sonora em frequência modulada no Município de Porto Seguro, Estado da Bahia.
 

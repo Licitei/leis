@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "6045ae46df0e943851037d442878c9b1a01cb0e38d46c92b9ef0958115ed3416"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/36214262/publicacao/36217168 (capturada em 2026-11-04T20:21:44Z, SHA-256 da fonte `13071938fec744e1dd9e0eb697691e674a21527eefa42b1bcc518720cef11696`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2022-08-04-18.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/36214262. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/36214262/publicacao/36217168 (capturada em 2026-11-04T20:21:44Z, SHA-256 da fonte `13071938fec744e1dd9e0eb697691e674a21527eefa42b1bcc518720cef11696`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2022-08-04-18.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/36214262. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Estado de São Paulo a contratar operação de crédito externo com a Corporação Andina de Fomento (CAF), com garantia da República Federativa do Brasil, no valor de US$ 550.000.000,00 (quinhentos e cinquenta milhões de dólares dos Estados Unidos da América).
 

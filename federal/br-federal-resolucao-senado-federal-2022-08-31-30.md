@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "5f856fb601dec22f5ab1acb0914dc6e6f29345ab5c2e444aa19854a84daa321e"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/36324591/publicacao/36324966 (capturada em 2026-11-04T20:21:11Z, SHA-256 da fonte `63efed40cf1a14f3d8d52a8deb0199913d318cc2b8cf5c87a094ee0985eceac7`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2022-08-31-30.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/36324591. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/36324591/publicacao/36324966 (capturada em 2026-11-04T20:21:11Z, SHA-256 da fonte `63efed40cf1a14f3d8d52a8deb0199913d318cc2b8cf5c87a094ee0985eceac7`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2022-08-31-30.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/36324591. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Município de Dourados (MS) a contratar operação de crédito externo com o Fundo Financeiro para o Desenvolvimento da Bacia do Prata (Fonplata), com garantia da República Federativa do Brasil, no valor de US$ 40.000.000,00 (quarenta milhões de dólares dos Estados Unidos da América).
 

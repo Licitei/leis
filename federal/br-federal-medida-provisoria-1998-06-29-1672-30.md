@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "37eaa34608a5aa5549c3ccabb920780bd2c9f423733ee128a6a3c28fdcd139df"
-manifesto: "provas/mps-pre-ec32/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "medida-provisoria-pre-ec32"
 urn: "urn:lex:br:federal:medida.provisoria:1998-06-29;1672-30"
@@ -34,7 +34,7 @@ tipo_catalogo: "MPV-cs"
 
 <!-- nota-edicao:inicio -->
 
-> **Medida Provisória nº 1672, reedição 30 de 1998-06-29 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/9596b03b-154b-4fc8-846c-dc539f49cf71/texto (capturada em 2026-11-04T20:44:24Z, SHA-256 `30d15080aaa6a3e580bebe7fbe19a60f8cc200b521f873a9b5eb4045c3a5597a`). Snapshot: `provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-06-29-1672-30.html.xz`. O acervo não certifica vigência.
+> **Medida Provisória nº 1672, reedição 30 de 1998-06-29 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/9596b03b-154b-4fc8-846c-dc539f49cf71/texto (capturada em 2026-11-04T20:44:24Z, SHA-256 `30d15080aaa6a3e580bebe7fbe19a60f8cc200b521f873a9b5eb4045c3a5597a`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/mps-pre-ec32/fontes/br-federal-medida-provisoria-1998-06-29-1672-30.html.xz`. O acervo não certifica vigência.
 >
 > Série histórica pré-EC 32/2001 (issue #95). Tipo de catálogo: `MPV-cs`. Identidade `numero[-reedicao]` preservada; não fundir com a numeração contínua pós-11/09/2001 (#84).
 >

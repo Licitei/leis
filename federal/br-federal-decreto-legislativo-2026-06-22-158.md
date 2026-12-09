@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "296f812b9ef1afda0bef0e74eff1a400678b6706cf6f4a26854ce4787e4babee"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/a36a7494-e0c6-4b35-bc90-7b143835acb2/texto (capturada em 2026-11-04T20:12:26Z, SHA-256 da fonte `187effa381d65c786e16e65e60022240500c6072f52ba2d7a0c4dcf798bc982b`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-22-158.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43446084. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/a36a7494-e0c6-4b35-bc90-7b143835acb2/texto (capturada em 2026-11-04T20:12:26Z, SHA-256 da fonte `187effa381d65c786e16e65e60022240500c6072f52ba2d7a0c4dcf798bc982b`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-22-158.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43446084. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação dos Moradores do Bairro Asa Norte e Bom Sucesso para executar serviço de radiodifusão comunitária no Município de Imperatriz, Estado do Maranhão.
 

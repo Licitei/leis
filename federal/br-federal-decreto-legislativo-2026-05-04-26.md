@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "cc15b3d6625758a7bd5b5180f8dd4fcac3dabf080d4079ebf87d89bef78661e6"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/64bc487f-f38c-4c52-8231-c44983cc26d2/texto (capturada em 2026-11-05T12:58:46Z, SHA-256 da fonte `1457fc2aab3c236c41ac3abf101def9433fbb84adf44cd5f76750eb796acb3e0`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-05-04-26.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43247954. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/64bc487f-f38c-4c52-8231-c44983cc26d2/texto (capturada em 2026-11-05T12:58:46Z, SHA-256 da fonte `1457fc2aab3c236c41ac3abf101def9433fbb84adf44cd5f76750eb796acb3e0`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-05-04-26.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43247954. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação de Difusão Comunitária Guarani para executar serviço de radiodifusão comunitária no Município de Caetés, Estado de Pernambuco.
 

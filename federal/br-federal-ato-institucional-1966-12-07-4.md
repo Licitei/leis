@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 5
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "3f44fc457a5e42661a68fad84a17ac18d83d736e40969ad1537163072553256b"
-manifesto: "provas/especies-historicas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "ato-institucional-1964-1969"
 urn: "urn:lex:br:federal:ato.institucional:1966-12-07;4"
@@ -35,7 +35,7 @@ fonte_canal: "senado-sigen"
 
 <!-- nota-edicao:inicio -->
 
-> **Ato Institucional nº 4 de 07/12/1966 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/584056/publicacao/15667590 (capturada em 2026-11-04T19:32:41Z, SHA-256 `54e9f3d49b6c19122f3a69cd0f1846d9d344fcbc497f7ecc810c2255ba1119aa`). Snapshot: `provas/especies-historicas/fontes/br-federal-ato-institucional-1966-12-07-4.html.xz`. O acervo não certifica vigência.
+> **Ato Institucional nº 4 de 07/12/1966 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/584056/publicacao/15667590 (capturada em 2026-11-04T19:32:41Z, SHA-256 `54e9f3d49b6c19122f3a69cd0f1846d9d344fcbc497f7ecc810c2255ba1119aa`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/fontes/br-federal-ato-institucional-1966-12-07-4.html.xz`. O acervo não certifica vigência.
 >
 > Espécie: `ato-institucional` / série `ato-institucional-1964-1969`. Não misturar com lei complementar nem com emendas à CF/1988. Denominação e texto seguem a fonte, sem normalização editorial de natureza jurídica. Canal de captura: `senado-sigen` (normas.leg.br não indexa a maioria destas espécies históricas).
 >

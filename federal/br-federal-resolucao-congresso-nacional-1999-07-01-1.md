@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "5527dec9c769b230024cd57072e625e837b89ad2e12bc5a44bb817fa6d0f3ba0"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/561117/publicacao/15617848 (capturada em 2026-11-04T19:47:07Z, SHA-256 da fonte `022a438b7c63db8884a1423bac31ee1f7b2108f7484680f4732bf453e4bd0abb`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-1999-07-01-1.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561117. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Congresso Nacional.** Órgão emissor: Congresso Nacional. Fonte: https://legis.senado.leg.br/norma/561117/publicacao/15617848 (capturada em 2026-11-04T19:47:07Z, SHA-256 da fonte `022a438b7c63db8884a1423bac31ee1f7b2108f7484680f4732bf453e4bd0abb`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-congresso-nacional-1999-07-01-1.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/561117. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: ALTERA A COMPOSIÇÃO DA COMISSÃO MISTA DE PLANOS, ORÇAMENTOS PÚBLICOS E FISCALIZAÇÃO - CMPOF, PREVISTA NA RESOLUÇÃO Nº 2, DE 1995-CN.
 

@@ -1,6 +1,6 @@
 <!-- nota-edicao:inicio -->
 
-> **Constituição do Estado do Paraná recuperada de fonte oficial (Sistema Legislação PR).** Fonte: https://www.legislacao.pr.gov.br/legislacao/exibirAto.do?action=iniciarProcesso&codAto=9779&codItemAto=90725. Captura em 2026-11-04T20:18:26Z. SHA-256 do conteúdo `758230952973d3f9f1edb392e11edc42f3809fd1b237f08348b43d4796bda27f`. Snapshot: `provas/constituicoes-estaduais/PR/fontes/legislacao-pr-ato-9779.html.xz`.
+> **Constituição do Estado do Paraná recuperada de fonte oficial (Sistema Legislação PR).** Fonte: https://www.legislacao.pr.gov.br/legislacao/exibirAto.do?action=iniciarProcesso&codAto=9779&codItemAto=90725. Captura em 2026-11-04T20:18:26Z. SHA-256 do conteúdo `758230952973d3f9f1edb392e11edc42f3809fd1b237f08348b43d4796bda27f`. Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/constituicoes-estaduais/PR/fontes/legislacao-pr-ato-9779.html.xz`.
 >
 > Edição: compilada-informada-pela-fonte. Trechos riscados (`<s>`/`<strike>`) convertidos para `~~…~~` quando presentes no HTML. Não certifica vigência. Lista autônoma de emendas constitucionais estaduais aplicadas permanece pendente de inventário próprio.
 

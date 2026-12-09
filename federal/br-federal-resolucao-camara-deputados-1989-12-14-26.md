@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "edf9731ab287fdc8073c941f597f021e68e5165edbe6e7d1743d8f230f3e0e3f"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559737/publicacao/15822449 (capturada em 2026-11-04T19:55:57Z, SHA-256 da fonte `41c57f814486b173157d062cf2241faf6da660bf13f95bbf9b7e75b55792726d`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1989-12-14-26.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559737. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559737/publicacao/15822449 (capturada em 2026-11-04T19:55:57Z, SHA-256 da fonte `41c57f814486b173157d062cf2241faf6da660bf13f95bbf9b7e75b55792726d`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1989-12-14-26.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559737. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: TRANSFORMA CARGOS DE ASSISTENTE LEGISLATIVO EM CARGOS DE ASSESSOR DE ORÇAMENTO E FISCALIZAÇÃO FINANCEIRA, E DA OUTRAS PROVIDENCIAS.
 

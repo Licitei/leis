@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "a16c6d53facab87c1ee8b044e9ef66585dfcb0047d8f76036bf8ae0e5d4a9d4c"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559436/publicacao/15726815 (capturada em 2026-11-04T19:57:52Z, SHA-256 da fonte `dac24fefbb23aaca537bea2cb1a643a51308da93dd10968e15a560ba6dd831a8`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1986-05-20-11.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559436. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559436/publicacao/15726815 (capturada em 2026-11-04T19:57:52Z, SHA-256 da fonte `dac24fefbb23aaca537bea2cb1a643a51308da93dd10968e15a560ba6dd831a8`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1986-05-20-11.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559436. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: AUTORIZA O SENHOR DEPUTADO EDME TAVARES A PARTICIPAR DE MISSÃO CULTURAL NO EXTERIOR.
 

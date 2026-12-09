@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "6f9b01f82ecc2962459cf292a91d5b945b05be6f797cf0313592c0fcd3bf2eaf"
-manifesto: "provas/decretos-leis-lacunas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "decreto-lei"
 urn: "urn:lex:br:federal:decreto.lei:1942-07-10;4465"
@@ -34,7 +34,7 @@ tipo_catalogo: "DEL"
 
 <!-- nota-edicao:inicio -->
 
-> **Decreto-Lei nº 4465 de 1942-07-10 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/08006650-659a-4014-8d86-70ad64493bcd/texto (capturada em 2026-11-04T20:46:07Z, SHA-256 `00eee15e7d5da75972c51366320009cee30662b79172c04f21fc9184db4bc907`). Snapshot: `provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1942-07-10-4465.html.xz`. O acervo não certifica vigência.
+> **Decreto-Lei nº 4465 de 1942-07-10 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/08006650-659a-4014-8d86-70ad64493bcd/texto (capturada em 2026-11-04T20:46:07Z, SHA-256 `00eee15e7d5da75972c51366320009cee30662b79172c04f21fc9184db4bc907`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1942-07-10-4465.html.xz`. O acervo não certifica vigência.
 >
 > Tipo de catálogo Senado: `DEL`. Subtipo `DEL-mpv` (se aplicável) é preservado; vínculos de conversão em MPV exigem evidência própria, sem fusão de documentos.
 >

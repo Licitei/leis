@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "a3596f3bdb9735fd96b04472ed6bbde8e0b621bd16c90f6e752fedf2fe4664f9"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/37605322/publicacao/37606692 (capturada em 2026-11-04T20:19:08Z, SHA-256 da fonte `6807f1575a36531ce3f1c6c405bed4e8b4b88a4a7b100e45346b83b26c769abd`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2023-09-13-23.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/37605322. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/37605322/publicacao/37606692 (capturada em 2026-11-04T20:19:08Z, SHA-256 da fonte `6807f1575a36531ce3f1c6c405bed4e8b4b88a4a7b100e45346b83b26c769abd`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2023-09-13-23.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/37605322. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Estado de Sergipe a contratar operação de crédito externo com o Banco Interamericano de Desenvolvimento (BID), com garantia da República Federativa do Brasil, no valor de US$ 36.000.000,00 (trinta e seis milhões de dólares dos Estados Unidos da América).
 

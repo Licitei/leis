@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "c5b9843182d29c70062cdc35c88465d9357621f569622615014a78a0cc76df64"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559578/publicacao/15736522 (capturada em 2026-11-04T20:27:36Z, SHA-256 da fonte `bfc156b22b1e973be964870e5331995f6dc7f4dd2376086adc3ff81893eb263b`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1985-06-19-18.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559578. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559578/publicacao/15736522 (capturada em 2026-11-04T20:27:36Z, SHA-256 da fonte `bfc156b22b1e973be964870e5331995f6dc7f4dd2376086adc3ff81893eb263b`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1985-06-19-18.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559578. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: ALTERA DISPOSITIVOS DAS RESOLUÇÕES 66, DE 17 DE MARÇO DE 1978, E 102 DE 4 DE NOVEMBRO DE 1984.
 

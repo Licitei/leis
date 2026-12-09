@@ -24,7 +24,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "38f5577bf909026499a8b6ccc39dd47c5ec62a12d92f87a838d930fe862b96f0"
-manifesto: "provas/federal-decretos-8001-9000/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/manifesto.json"
 contrato_versao: 1
 ---
 
@@ -32,13 +32,13 @@ contrato_versao: 1
 
 <!-- nota-edicao:inicio -->
 
-> **Edição histórica — Câmara dos Deputados — LegIn.** Fonte: https://www2.camara.gov.br/legin/fed/decret/2014/decreto-8297-15-agosto-2014-779231-publicacaooriginal-144789-pe.html (capturada em 2026-11-04T20:16:50Z, SHA-256 da fonte `62e2e0ad92f389c68ed5190380eb6ac5baf939a0b0ef3f9d8eac2dcdb9499972`, SHA-256 do conteúdo sem script de proteção `62e2e0ad92f389c68ed5190380eb6ac5baf939a0b0ef3f9d8eac2dcdb9499972`). Snapshot: `provas/federal-decretos-8001-9000/fontes/camara-D8297.htm.xz`. O acervo não certifica vigência.
+> **Edição histórica — Câmara dos Deputados — LegIn.** Fonte: https://www2.camara.gov.br/legin/fed/decret/2014/decreto-8297-15-agosto-2014-779231-publicacaooriginal-144789-pe.html (capturada em 2026-11-04T20:16:50Z, SHA-256 da fonte `62e2e0ad92f389c68ed5190380eb6ac5baf939a0b0ef3f9d8eac2dcdb9499972`, SHA-256 do conteúdo sem script de proteção `62e2e0ad92f389c68ed5190380eb6ac5baf939a0b0ef3f9d8eac2dcdb9499972`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/fontes/camara-D8297.htm.xz`. O acervo não certifica vigência.
 >
 > Página oficial da Câmara (publicação original). Notas, remissões, tabelas e trechos riscados da região normativa foram preservados literalmente.
 >
 > Texto entre `~~` é redação superada, vetada ou revogada que a fonte oficial mantém riscada; não é dispositivo em vigor. A presença deste arquivo no acervo não indica vigência.
 >
-> Prova de cobertura fonte→Markdown e reconversão: `provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2014-08-15-8297.json`.
+> Prova de cobertura fonte→Markdown e reconversão: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2014-08-15-8297.json`.
 
 <!-- nota-edicao:fim -->
 

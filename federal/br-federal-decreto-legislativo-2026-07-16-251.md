@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "8c7f54e730d3d8b7f3fdea62b4685f5376ac8822268a6533759837d74a35afaa"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/220bd7a8-a729-466d-ab62-4522cbbe4c74/texto (capturada em 2026-11-04T20:09:22Z, SHA-256 da fonte `a3f935f52e4d3424c6f7bd1682e1d71d5bf9a85c71eff9a290074c8465905ba7`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-16-251.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43562908. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/220bd7a8-a729-466d-ab62-4522cbbe4c74/texto (capturada em 2026-11-04T20:09:22Z, SHA-256 da fonte `a3f935f52e4d3424c6f7bd1682e1d71d5bf9a85c71eff9a290074c8465905ba7`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-16-251.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43562908. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação e Movimento Comunitário Cultural de Iracemápolis para executar serviço de radiodifusão comunitária no Município Iracemápolis, Estado de São Paulo.
 

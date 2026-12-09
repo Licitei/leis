@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "c1fe0ed3dababe1daa7e892a3003e6e90b2baaf0863e481646361445ed7e70db"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/32010702/publicacao/32010807 (capturada em 2026-11-04T20:25:48Z, SHA-256 da fonte `09128288d00caf37b8c983d78fd95eada9f4717188f26526c88173f5c6aaf7c0`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2020-03-25-1.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/32010702. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/32010702/publicacao/32010807 (capturada em 2026-11-04T20:25:48Z, SHA-256 da fonte `09128288d00caf37b8c983d78fd95eada9f4717188f26526c88173f5c6aaf7c0`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2020-03-25-1.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/32010702. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Estado de Alagoas a contratar operação de crédito externo, com garantia da República Federativa do Brasil, com a Corporação Andina de Fomento (CAF), no valor de até US$ 136.230.000,00 (cento e trinta e seis milhões, duzentos e trinta mil dólares dos Estados Unidos da América).
 

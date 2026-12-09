@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "97caca761358a994090bb940dc54b52b9e73d680bfe53b8b701074d5ffc7f5eb"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/b9051915-fd0a-4e17-9e98-ac3db94edf99/texto (capturada em 2026-11-05T12:55:57Z, SHA-256 da fonte `7ebdfd1b810404b29251427ac9dac14ac301223a70928f7530649e368328e4aa`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-131.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43385834. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/b9051915-fd0a-4e17-9e98-ac3db94edf99/texto (capturada em 2026-11-05T12:55:57Z, SHA-256 da fonte `7ebdfd1b810404b29251427ac9dac14ac301223a70928f7530649e368328e4aa`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-131.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43385834. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que outorga permissão ao Estado da Bahia - Secretaria de Comunicação Social do Estado da Bahia para explorar serviço de radiodifusão sonora em frequência modulada no Município de Itapetinga, Estado da Bahia.
 

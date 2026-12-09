@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "b866bcc18622de6d57f9b4cc345348a92ae9bc1339dc2b5b3b613fde3d81d735"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559266/publicacao/15722969 (capturada em 2026-11-04T20:35:04Z, SHA-256 da fonte `e5f5780b7df3d2181806b07441396968f0ac444656591a35402e96d148e58276`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1983-04-05-3.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559266. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559266/publicacao/15722969 (capturada em 2026-11-04T20:35:04Z, SHA-256 da fonte `e5f5780b7df3d2181806b07441396968f0ac444656591a35402e96d148e58276`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1983-04-05-3.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559266. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: DA NOVA REDAÇÃO AO ARTIGO 2 DA RESOLUÇÃO 8, DE 1982 (ESTAGIO UNIVERSITARIO).
 

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "10f762445e9899436778debc94b7e121d60ebb2b89aee8a1d306860ec05584f2"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559636/publicacao/15725662 (capturada em 2026-11-04T20:34:21Z, SHA-256 da fonte `f5d759f2e663f453604a4bd68aea967b2e6e7fd97c8b62cd966859989c368d09`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1983-06-07-21.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559636. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559636/publicacao/15725662 (capturada em 2026-11-04T20:34:21Z, SHA-256 da fonte `f5d759f2e663f453604a4bd68aea967b2e6e7fd97c8b62cd966859989c368d09`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1983-06-07-21.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559636. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: DA NOVA REDAÇÃO AO ARTIGO SEGUNDO DA RESOLUÇÃO 67, DE 13 DE ABRIL DE 1978.
 

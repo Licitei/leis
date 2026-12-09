@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "be8a00ffcd63dc0875a66a47100c8dd6043a776ae0d9ef1e1d9b51be94f28d9c"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/143fcb5a-49ef-4124-9c53-b4bb95fc97fc/texto (capturada em 2026-11-04T20:12:56Z, SHA-256 da fonte `72ceaf1b7522e8444c56f6d0ec2db2a2a51d16a275959e3406ffa3ef97198845`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-99.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43384485. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/143fcb5a-49ef-4124-9c53-b4bb95fc97fc/texto (capturada em 2026-11-04T20:12:56Z, SHA-256 da fonte `72ceaf1b7522e8444c56f6d0ec2db2a2a51d16a275959e3406ffa3ef97198845`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-06-08-99.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43384485. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que outorga autorização à Associação dos Amigos e Moradores do Bairro Cassino - ABC IX para executar serviço de radiodifusão comunitária no Município de Rio Grande, Estado do Rio Grande do Sul.
 

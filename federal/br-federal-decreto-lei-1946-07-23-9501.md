@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "64ce6cd2849f06f1c4d14d8f7c5ad19d82c99e36e7ae3a27bd6c1a5ecef4ead8"
-manifesto: "provas/decretos-leis-lacunas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "decreto-lei"
 urn: "urn:lex:br:federal:decreto.lei:1946-07-23;9501"
@@ -34,7 +34,7 @@ tipo_catalogo: "DEL"
 
 <!-- nota-edicao:inicio -->
 
-> **Decreto-Lei nº 9501 de 1946-07-23 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/b591360e-605a-4e81-a718-270fcc6e6ba2/texto (capturada em 2026-11-04T19:22:19Z, SHA-256 `48c9ae7d1bb20f4e70e44d6c50cfa89663b6d4d08db3b1172c5c3e3c206949a2`). Snapshot: `provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1946-07-23-9501.html.xz`. O acervo não certifica vigência.
+> **Decreto-Lei nº 9501 de 1946-07-23 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/b591360e-605a-4e81-a718-270fcc6e6ba2/texto (capturada em 2026-11-04T19:22:19Z, SHA-256 `48c9ae7d1bb20f4e70e44d6c50cfa89663b6d4d08db3b1172c5c3e3c206949a2`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1946-07-23-9501.html.xz`. O acervo não certifica vigência.
 >
 > Tipo de catálogo Senado: `DEL`. Subtipo `DEL-mpv` (se aplicável) é preservado; vínculos de conversão em MPV exigem evidência própria, sem fusão de documentos.
 >

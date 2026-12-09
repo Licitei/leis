@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "752b93925b8cc0ffd42b4c0de71e6e689b18ddb031c236cdcbe92fe4c39f2d10"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/35600154/publicacao/35600314 (capturada em 2026-11-04T20:22:46Z, SHA-256 da fonte `e420ddcc34ef4085078e35975d1039ad919dc10cc119ad2a51a8d3affd4ffa33`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2022-03-23-3.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/35600154. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/35600154/publicacao/35600314 (capturada em 2026-11-04T20:22:46Z, SHA-256 da fonte `e420ddcc34ef4085078e35975d1039ad919dc10cc119ad2a51a8d3affd4ffa33`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2022-03-23-3.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/35600154. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Institui, no âmbito do Senado Federal, a Frente Parlamentar de Defesa das Fronteiras Brasileiras.
 

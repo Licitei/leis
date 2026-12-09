@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "974db6688ee7f0f6596baf7081d09c151c0997c8cc62e4e1240503397bfca161"
-manifesto: "provas/decretos-leis-lacunas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "decreto-lei"
 urn: "urn:lex:br:federal:decreto.lei:1942-09-25;4741"
@@ -34,7 +34,7 @@ tipo_catalogo: "DEL"
 
 <!-- nota-edicao:inicio -->
 
-> **Decreto-Lei nº 4741 de 1942-09-25 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/7b7b51e3-defe-4012-afbd-c9f32e9ffc57/texto (capturada em 2026-11-04T20:46:04Z, SHA-256 `5f37619c97740762dc989ca81b53a46188a58efc671ac902f2ac775043bd2ad0`). Snapshot: `provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1942-09-25-4741.html.xz`. O acervo não certifica vigência.
+> **Decreto-Lei nº 4741 de 1942-09-25 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/7b7b51e3-defe-4012-afbd-c9f32e9ffc57/texto (capturada em 2026-11-04T20:46:04Z, SHA-256 `5f37619c97740762dc989ca81b53a46188a58efc671ac902f2ac775043bd2ad0`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1942-09-25-4741.html.xz`. O acervo não certifica vigência.
 >
 > Tipo de catálogo Senado: `DEL`. Subtipo `DEL-mpv` (se aplicável) é preservado; vínculos de conversão em MPV exigem evidência própria, sem fusão de documentos.
 >

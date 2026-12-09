@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "3c4af675dbc98ad6f6a8b14b3f2e8b871e7dd74c86edeaaecdb017982fadaa03"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559804/publicacao/15822211 (capturada em 2026-11-04T20:31:44Z, SHA-256 da fonte `ec8251caa15475fd225710c314632c005a84ca4260cde8118b19230b027c36d1`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-05-31-30.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559804. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559804/publicacao/15822211 (capturada em 2026-11-04T20:31:44Z, SHA-256 da fonte `ec8251caa15475fd225710c314632c005a84ca4260cde8118b19230b027c36d1`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-05-31-30.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559804. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: INSTITUI COMISSÃO PARLAMENTAR DE INQUERITO PARA INVESTIGAR A ATUAÇÃO DO SISTEMA BANCARIO E FINANCEIRO DO BRASIL.
 

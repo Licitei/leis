@@ -28,7 +28,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "7d42a877aea0ddbc86ea6fb146f3ff797f83b262eb313b49c2532f92d26b4b1b"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 status_publicacao: "publicado-corpo-parcial"
 corpo_status: "parcial-remissao-explicita"
@@ -38,7 +38,7 @@ remissoes_literais: ["O texto do Acordo acima citado está publicado no Diário 
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/63e018a6-7aae-4ccc-a97e-b704a0dbe486/texto (capturada em 2026-11-04T19:51:07Z, SHA-256 da fonte `dfc3d2cc0bc6fb3f12abdd6effb26a44d2a608c083c907948874e0cad46877a8`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-09-04-389.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43755367. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/63e018a6-7aae-4ccc-a97e-b704a0dbe486/texto (capturada em 2026-11-04T19:51:07Z, SHA-256 da fonte `dfc3d2cc0bc6fb3f12abdd6effb26a44d2a608c083c907948874e0cad46877a8`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-09-04-389.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43755367. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o texto do Acordo sobre Cooperação Cultural entre o Governo da República Federativa do Brasil e o Governo da República da Croácia, celebrado em Zagreb, em 14 de fevereiro de 2023.
 

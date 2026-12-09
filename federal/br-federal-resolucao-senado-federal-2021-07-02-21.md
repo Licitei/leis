@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "9853fd03ea5d209c40732d2374381fcfcbfdcde3466d64d9b53e7b9f26c9e221"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/34258022/publicacao/34258295 (capturada em 2026-11-04T20:23:41Z, SHA-256 da fonte `32c361ed48128e8782dbb8ded6f3f713bd6b4d3a81f2838fde025d1739c3df2b`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2021-07-02-21.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/34258022. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/34258022/publicacao/34258295 (capturada em 2026-11-04T20:23:41Z, SHA-256 da fonte `32c361ed48128e8782dbb8ded6f3f713bd6b4d3a81f2838fde025d1739c3df2b`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2021-07-02-21.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/34258022. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza o Município de Salvador (BA) a contratar operação de crédito externo, com garantia da República Federativa do Brasil, com o Banco Internacional para Reconstrução e Desenvolvimento (Bird), no valor de US$ 125.000.000,00 (cento e vinte e cinco milhões de dólares dos Estados Unidos da América).
 

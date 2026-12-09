@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "0cb55c270a9339836e98c6715db60190e34b8c7e9e300e68b5b736dc37e71f87"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559658/publicacao/15723332 (capturada em 2026-11-04T20:27:26Z, SHA-256 da fonte `db6bd6a4bcc718489ffccd426553d25cf055f88491bb230ea76c8bb181277242`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1985-06-28-22.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559658. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559658/publicacao/15723332 (capturada em 2026-11-04T20:27:26Z, SHA-256 da fonte `db6bd6a4bcc718489ffccd426553d25cf055f88491bb230ea76c8bb181277242`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1985-06-28-22.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559658. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: AUTORIZA OS SENHORES DEPUTADOS RONALDO CANEDO, JOSE JORGE, CLAUDINO SALES, GONZAGA VASCONCELOS, JOSE MOURA E NAVARRO VIEIRA A PARTICIPAREM DE MISSÃO CULTURAL NO EXTERIOR.
 

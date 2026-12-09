@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "b7f9a62e5e16c5a1ed66664e295e7af0e116689b3a5fdb578d8ccf014d1985f2"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559900/publicacao/15645672 (capturada em 2026-11-04T20:33:39Z, SHA-256 da fonte `43a833fce47e997a5a3f7e7e2dc5eadab0ccdaeb0b9a1e8fa57ed671653acd01`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1983-10-24-36.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559900. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/559900/publicacao/15645672 (capturada em 2026-11-04T20:33:39Z, SHA-256 da fonte `43a833fce47e997a5a3f7e7e2dc5eadab0ccdaeb0b9a1e8fa57ed671653acd01`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1983-10-24-36.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/559900. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: REESTRUTURA OS GRUPOS OCUPACIONAIS DA CAMARA DOS DEPUTADOS, E DA OUTRAS PROVIDENCIAS.
 

@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "f3b0d37f3dea1559f9d8615b617fd8c0f1ad7fc57b4aef7874a432b339f82cb3"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/574873/publicacao/15639800 (capturada em 2026-11-05T11:24:02Z, SHA-256 da fonte `709caf75224e3638bec092a8d470ea16f22ad5c98c79c6b6db0cfb5c20dae4f6`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2016-09-14-38.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/574873. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/574873/publicacao/15639800 (capturada em 2026-11-05T11:24:02Z, SHA-256 da fonte `709caf75224e3638bec092a8d470ea16f22ad5c98c79c6b6db0cfb5c20dae4f6`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2016-09-14-38.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/574873. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: AUTORIZA A UNIÃO A CONTRATAR OPERAÇÃO FINANCEIRA COM A REPÚBLICA DEMOCRÁTICA DO CONGO, NO VALOR DE US$ 4.761.470,98 (QUATRO MILHÕES, SETECENTOS E SESSENTA E UM MIL, QUATROCENTOS E SETENTA DÓLARES DOS ESTADOS UNIDOS DA AMÉRICA E NOVENTA E OITO CENTAVOS), PARA O REESCALONAMENTO DA DÍVIDA OFICIAL CONGOLESA COM O BRASIL.
 

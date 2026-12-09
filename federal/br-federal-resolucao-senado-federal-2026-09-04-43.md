@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "dc6fa2451e4547c1eaea776bfd5521039579d37e4c54ec455de776b0377a0b54"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/43755614/publicacao/43769909 (capturada em 2026-11-04T19:18:27Z, SHA-256 da fonte `d09b16ade706095277663122bb6cdbff59f7eb67f6efab030583b2d2827c2973`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2026-09-04-43.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43755614. O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://legis.senado.leg.br/norma/43755614/publicacao/43769909 (capturada em 2026-11-04T19:18:27Z, SHA-256 da fonte `d09b16ade706095277663122bb6cdbff59f7eb67f6efab030583b2d2827c2973`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-senado-federal-2026-09-04-43.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43755614. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Autoriza a República Federativa do Brasil, no interesse do Ministério da Fazenda, a contratar operação de crédito externo com o Banco Internacional para Reconstrução e Desenvolvimento (Bird), no valor total de US$ 1.000.000.000,00 (um bilhão de dólares dos Estados Unidos da América).
 

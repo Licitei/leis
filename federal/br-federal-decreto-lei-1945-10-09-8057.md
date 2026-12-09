@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "c3d6090a2c535027b9fd0d9e29a78e8cf1611a0b7996691009a1aa46b47175c7"
-manifesto: "provas/decretos-leis-lacunas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "decreto-lei"
 urn: "urn:lex:br:federal:decreto.lei:1945-10-09;8057"
@@ -34,7 +34,7 @@ tipo_catalogo: "DEL"
 
 <!-- nota-edicao:inicio -->
 
-> **Decreto-Lei nº 8057 de 1945-10-09 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/5fa8dc30-cbe4-4e22-ba29-1a31605f2bf6/texto (capturada em 2026-11-04T19:32:20Z, SHA-256 `79766e46dfc2c700bfb6e78b09f0bc1925c4603b0edafc4d27565e988999a2b9`). Snapshot: `provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1945-10-09-8057.html.xz`. O acervo não certifica vigência.
+> **Decreto-Lei nº 8057 de 1945-10-09 — publicação original.** Fonte: https://normas.leg.br/api/public/binario/5fa8dc30-cbe4-4e22-ba29-1a31605f2bf6/texto (capturada em 2026-11-04T19:32:20Z, SHA-256 `79766e46dfc2c700bfb6e78b09f0bc1925c4603b0edafc4d27565e988999a2b9`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/decretos-leis-lacunas/fontes/br-federal-decreto-lei-1945-10-09-8057.html.xz`. O acervo não certifica vigência.
 >
 > Tipo de catálogo Senado: `DEL`. Subtipo `DEL-mpv` (se aplicável) é preservado; vínculos de conversão em MPV exigem evidência própria, sem fusão de documentos.
 >

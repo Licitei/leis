@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "a0d0ed3476f410cbd33fe981089dc483f69bb3f5345f239691d8e4e11b19853e"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560101/publicacao/15726981 (capturada em 2026-11-04T20:31:03Z, SHA-256 da fonte `839642eaf24ca79df8818060688072986b6f93ae6aa12c4fbe36829097f0c61a`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-09-24-50.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560101. O acervo não certifica vigência.
+> **Edição oficial — Resolução da Câmara dos Deputados.** Órgão emissor: Câmara dos Deputados. Fonte: https://legis.senado.leg.br/norma/560101/publicacao/15726981 (capturada em 2026-11-04T20:31:03Z, SHA-256 da fonte `839642eaf24ca79df8818060688072986b6f93ae6aa12c4fbe36829097f0c61a`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-resolucao-camara-deputados-1984-09-24-50.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/560101. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: AUTORIZA O SENHOR DEPUTADO GASTONE RIGHI A PARTICIPAR DE MISSÃO CULTURAL NO EXTERIOR.
 

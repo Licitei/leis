@@ -28,13 +28,13 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "ad616d662d1acdd5193c9446989aa13de5f7fd75f13e451b5931ec73ce462f51"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/8a0fe6bf-e0ee-4934-ad68-0209b2d7e285/texto (capturada em 2026-11-04T20:06:51Z, SHA-256 da fonte `5bc89535f0b4c48edc6c742f825a81eab2ecb2e21fd48c9b9025278f89086183`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-24-342.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43700010. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/8a0fe6bf-e0ee-4934-ad68-0209b2d7e285/texto (capturada em 2026-11-04T20:06:51Z, SHA-256 da fonte `5bc89535f0b4c48edc6c742f825a81eab2ecb2e21fd48c9b9025278f89086183`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-08-24-342.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43700010. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o ato que renova a autorização outorgada à Associação Comunitária Popular de Jaguaruana para executar serviço de radiodifusão comunitária no Município de Jaguaruana, Estado do Ceará.
 

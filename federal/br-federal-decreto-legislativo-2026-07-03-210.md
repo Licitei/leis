@@ -28,7 +28,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "9cb4b54c601d26f92a7f6035af143042a9c4aa61606d7515764cfe609e5fe768"
-manifesto: "provas/especies-legislativas-federais/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/manifesto.json"
 contrato_versao: 1
 status_publicacao: "publicado-corpo-parcial"
 corpo_status: "parcial-remissao-explicita"
@@ -38,7 +38,7 @@ remissoes_literais: ["O texto do Acordo acima citado está publicado no Diário 
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/f2218f5c-5b55-4bcb-bc51-33a791c89046/texto (capturada em 2026-11-04T20:11:17Z, SHA-256 da fonte `5538d1843c9d05a33ed5d8bb4dd57dd48f2568037974113f006ea53ee7c11d2b`). Snapshot: `provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-03-210.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43484299. O acervo não certifica vigência.
+> **Edição oficial — Decreto Legislativo.** Órgão emissor: Congresso Nacional. Fonte: https://normas.leg.br/api/public/binario/f2218f5c-5b55-4bcb-bc51-33a791c89046/texto (capturada em 2026-11-04T20:11:17Z, SHA-256 da fonte `5538d1843c9d05a33ed5d8bb4dd57dd48f2568037974113f006ea53ee7c11d2b`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-legislativas-federais/coletas/br-federal-decreto-legislativo-2026-07-03-210.html.xz`. Registro Senado: https://legis.senado.leg.br/norma/43484299. O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Aprova o texto do Acordo de Coprodução Cinematográfica e Audiovisual entre o Governo da República Federativa do Brasil e o Governo da República Francesa, celebrado em Brasília, em 8 de maio de 2017.
 

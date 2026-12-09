@@ -25,7 +25,7 @@ tabelas: 0
 imagens_omitidas: 5
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "525241a5d2b422ffeebdb698f4bcd32d602b4b33b60fc5bb9296e4e2ea935e94"
-manifesto: "provas/especies-historicas/matriz-publicacao.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/matriz-publicacao.json"
 contrato_versao: 1
 serie_historica: "ato-complementar-1965-1978"
 urn: "urn:lex:br:federal:ato.complementar:1970-05-20;85"
@@ -35,7 +35,7 @@ fonte_canal: "senado-sigen"
 
 <!-- nota-edicao:inicio -->
 
-> **Ato Complementar nº 85 de 20/05/1970 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/372555/publicacao/15774632 (capturada em 2026-11-04T19:33:52Z, SHA-256 `096197a6870e5f7c746696ede4ec9ec37cde794f1f9b11c7d37c47c4348064b2`). Snapshot: `provas/especies-historicas/fontes/br-federal-ato-complementar-1970-05-20-85.html.xz`. O acervo não certifica vigência.
+> **Ato Complementar nº 85 de 20/05/1970 — publicação original (Senado Federal — Legislação / Sigen (publicação original)).** Fonte: https://legis.senado.leg.br/norma/372555/publicacao/15774632 (capturada em 2026-11-04T19:33:52Z, SHA-256 `096197a6870e5f7c746696ede4ec9ec37cde794f1f9b11c7d37c47c4348064b2`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/especies-historicas/fontes/br-federal-ato-complementar-1970-05-20-85.html.xz`. O acervo não certifica vigência.
 >
 > Espécie: `ato-complementar` / série `ato-complementar-1965-1978`. Não misturar com lei complementar nem com emendas à CF/1988. Denominação e texto seguem a fonte, sem normalização editorial de natureza jurídica. Canal de captura: `senado-sigen` (normas.leg.br não indexa a maioria destas espécies históricas).
 >

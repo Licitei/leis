@@ -24,7 +24,7 @@ tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
 sha256_markdown: "21d7d6dbc07a1ba998165611da484ed510caca94db45336a0a2f9d2231888cd3"
-manifesto: "provas/federal-decretos-8001-9000/manifesto.json"
+manifesto: "https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/manifesto.json"
 contrato_versao: 1
 ---
 
@@ -32,13 +32,13 @@ contrato_versao: 1
 
 <!-- nota-edicao:inicio -->
 
-> **Edição histórica — Câmara dos Deputados — LegIn.** Fonte: https://www2.camara.gov.br/legin/fed/decret/2013/decreto-8063-1-agosto-2013-776668-publicacaooriginal-140652-pe.html (capturada em 2026-11-04T20:14:12Z, SHA-256 da fonte `706f7aee9fd96487f8fee6e1d15acca487c23cb3ffdeb09e81dd468d9e887d7c`, SHA-256 do conteúdo sem script de proteção `706f7aee9fd96487f8fee6e1d15acca487c23cb3ffdeb09e81dd468d9e887d7c`). Snapshot: `provas/federal-decretos-8001-9000/fontes/camara-D8063.htm.xz`. O acervo não certifica vigência.
+> **Edição histórica — Câmara dos Deputados — LegIn.** Fonte: https://www2.camara.gov.br/legin/fed/decret/2013/decreto-8063-1-agosto-2013-776668-publicacaooriginal-140652-pe.html (capturada em 2026-11-04T20:14:12Z, SHA-256 da fonte `706f7aee9fd96487f8fee6e1d15acca487c23cb3ffdeb09e81dd468d9e887d7c`, SHA-256 do conteúdo sem script de proteção `706f7aee9fd96487f8fee6e1d15acca487c23cb3ffdeb09e81dd468d9e887d7c`). Snapshot: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/fontes/camara-D8063.htm.xz`. O acervo não certifica vigência.
 >
 > Página oficial da Câmara (publicação original). Notas, remissões, tabelas e trechos riscados da região normativa foram preservados literalmente.
 >
 > Texto entre `~~` é redação superada, vetada ou revogada que a fonte oficial mantém riscada; não é dispositivo em vigor. A presença deste arquivo no acervo não indica vigência.
 >
-> Prova de cobertura fonte→Markdown e reconversão: `provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2013-08-01-8063.json`.
+> Prova de cobertura fonte→Markdown e reconversão: `https://github.com/Licitei/leis/blob/4f5dcea855a1170ee4a1ffac202cadf4e08ad8e6/provas/federal-decretos-8001-9000/reconciliacao-br-federal-decreto-2013-08-01-8063.json`.
 
 <!-- nota-edicao:fim -->
 
