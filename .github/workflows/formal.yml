@@ -34,16 +34,19 @@ jobs:
             ${{ runner.os }}-formal-cargo-
       - name: Documentação separa o verificador dos pilotos
         run: python3 scripts/formal/testes/conferir_docs.py
+      - name: Contagens públicas, ERROS.md e COBERTURA.md batem com a contagem gerada
+        run: python3 scripts/formal/exportar_erros.py --conferir
+      - name: Proveniência derivável do dourado em dia
+        run: python3 scripts/formal/avaliacao/preencher_proveniencia.py --conferir
       - name: Testes unitários
         run: cargo test --locked --manifest-path scripts/formal/Cargo.toml
-      - name: Testes do núcleo sem Z3
-        run: cargo test --locked --no-default-features --manifest-path scripts/formal/Cargo.toml
       - name: Fixtures de lint de PL
         run: |
           cargo build --locked --manifest-path scripts/formal/Cargo.toml
           python3 scripts/formal/testes/pl/conferir.py scripts/formal/target/debug/formal "$RUNNER_TEMP/grafo" "$RUNNER_TEMP/fixtures-pl"
-      - name: Clippy (não bloqueante)
-        continue-on-error: true
+      - name: Teste de mutação (erros injetados em norma limpa)
+        run: python3 scripts/formal/testes/mutacao/conferir.py scripts/formal/target/debug/formal "$RUNNER_TEMP/mutacao"
+      - name: Clippy
         run: cargo clippy --locked --manifest-path scripts/formal/Cargo.toml --all-targets -- -D warnings
 
   kani:
@@ -57,7 +60,6 @@ jobs:
           kani-version: '0.68.0'
           command: cargo-kani
           working-directory: ./scripts/formal
-          args: --no-default-features
 
   varredura-e-avaliacao:
     runs-on: ubuntu-24.04

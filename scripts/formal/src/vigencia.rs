@@ -118,39 +118,37 @@ fn mes_num(s: &str) -> Option<i64> {
 }
 
 static RE_DATA_NUM: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"(\d{1,2})(?:º|°)?\s*[\./]\s*(\d{1,2})\s*[\./]\s*(\d{4})").unwrap()
+    crate::compilar_regex(r"(\d{1,2})(?:º|°)?\s*[\./]\s*(\d{1,2})\s*[\./]\s*(\d{4})")
 });
 static RE_DATA_EXT: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"(?i)(\d{1,2})(?:º|°)?\s+de\s+([[:alpha:]çÇ]+)\s+de\s+(\d{4})").unwrap()
+    crate::compilar_regex(r"(?i)(\d{1,2})(?:º|°)?\s+de\s+([[:alpha:]çÇ]+)\s+de\s+(\d{4})")
 });
 static RE_LINK_MD: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"\[([^\]]+)\]\([^)]+\)").unwrap());
+    LazyLock::new(|| crate::compilar_regex(r"\[([^\]]+)\]\([^)]+\)"));
 static RE_ENTRA: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"(?i)\bentra(?:rá)?\s+em\s+vigor\b").unwrap());
+    LazyLock::new(|| crate::compilar_regex(r"(?i)\bentra(?:rá)?\s+em\s+vigor\b"));
 static RE_EFEITOS: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"(?i)\bproduz(?:irá)?\s+efeitos\b").unwrap());
+    LazyLock::new(|| crate::compilar_regex(r"(?i)\bproduz(?:irá)?\s+efeitos\b"));
 static RE_N_DIAS: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(concat!(
+    crate::compilar_regex(concat!(
         r"(?i)(?:(?:decorridos|após|apos)\s+(?:até\s+)?(\d+)\s*(?:\([^)]*\))?\s+dias",
         r"|(\d+)\s*(?:\([^)]*\))?\s+dias\s+(?:após|apos))"
     ))
-    .unwrap()
 });
 static RE_N_MESES: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(concat!(
+    crate::compilar_regex(concat!(
         r"(?i)(?:(?:decorridos|após|apos)\s+(?:até\s+)?(\d+)\s*(?:\([^)]*\))?\s+m[eê]s(?:es)?",
         r"|(\d+)\s*(?:\([^)]*\))?\s+m[eê]s(?:es)?\s+(?:após|apos))"
     ))
-    .unwrap()
 });
 static RE_N_ANOS: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(concat!(
+    crate::compilar_regex(concat!(
         r"(?i)(?:(?:decorridos|após|apos)\s+(?:até\s+)?(\d+)\s*(?:\([^)]*\))?\s+anos?",
         r"|(\d+)\s*(?:\([^)]*\))?\s+anos?\s+(?:após|apos))"
     ))
-    .unwrap()
 });
-static RE_ANO_SO: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?i)\bem\s+(\d{4})\b").unwrap());
+static RE_ANO_SO: LazyLock<Regex> =
+    LazyLock::new(|| crate::compilar_regex(r"(?i)\bem\s+(\d{4})\b"));
 
 fn numero_capturado(c: &regex::Captures) -> Option<i64> {
     (1..=2)

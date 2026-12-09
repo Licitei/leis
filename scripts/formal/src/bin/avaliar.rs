@@ -127,7 +127,6 @@ fn peso_conf(conf: &str) -> u8 {
 fn teto_confianca(tipo: &str) -> &'static str {
     match tipo {
         "faixas-lacuna-fronteira" | "faixas-sobreposicao-fronteira" => "media",
-        "remissao-nao-vigente" => "baixa",
         _ => "alta",
     }
 }
@@ -302,6 +301,15 @@ fn verificados_unicos(vals: &[Value]) -> Result<(Vec<Verificado>, usize), String
         let confianca_minima = match v.get("confianca_minima") {
             None => teto_confianca(&chave.0),
             Some(valor) if veredito == "confirmado" && valor.as_str() == Some("media") => "media",
+            // Remissão a alvo revogado sem nota explícita com data exata
+            // anterior à redação remetente sai em baixa por construção.
+            Some(valor)
+                if veredito == "confirmado"
+                    && chave.0 == "remissao-nao-vigente"
+                    && valor.as_str() == Some("baixa") =>
+            {
+                "baixa"
+            }
             Some(_) => {
                 return Err(format!(
                     "{}:{id}: confiança mínima inválida no dourado",
@@ -401,9 +409,9 @@ fn caminho_existe(raiz: &Path, rel: &str) -> bool {
     }
 }
 
-fn buscar_fallback<'s>(
+fn buscar_fallback(
     v: &Verificado,
-    candidatos: &'s [(String, ResumoScan)],
+    candidatos: &[(String, ResumoScan)],
     consumidos: &HashSet<Chave>,
 ) -> Option<(Chave, &'static str)> {
     let (tipo, path, trecho) = &v.chave;
@@ -731,7 +739,10 @@ fn imprimir(r: &Relatorio<'_>, linha_base: Option<&LinhaBase>) {
             fallbacks.len()
         );
         for c in &fallbacks {
-            let mec = c.correspondencia.as_ref().unwrap().nome();
+            let Some(corr) = c.correspondencia.as_ref() else {
+                continue;
+            };
+            let mec = corr.nome();
             println!(
                 "  - id {} [{}] {} {} — {}",
                 c.verificado.id,
@@ -848,6 +859,46 @@ fn imprimir(r: &Relatorio<'_>, linha_base: Option<&LinhaBase>) {
     }
 }
 
+/// Campos de proveniência cuja cobertura é informada para os `confirmado`.
+const CAMPOS_PROVENIENCIA: [&str; 5] = [
+    "fonte_url",
+    "evidencia",
+    "introduzido_por",
+    "corrigido_depois",
+    "origem",
+];
+
+/// Um campo conta como preenchido quando é texto não vazio; em
+/// `corrigido_depois`, "desconhecido" conta como vazio.
+fn campo_preenchido(v: &Value, nome: &str) -> bool {
+    match v.get(nome) {
+        Some(Value::String(s)) => {
+            let s = s.trim();
+            !s.is_empty() && !(nome == "corrigido_depois" && s == "desconhecido")
+        }
+        Some(Value::Null) | None => false,
+        Some(_) => true,
+    }
+}
+
+/// (campo, preenchidos, total) sobre os registros `confirmado` do dourado.
+fn cobertura_campos(gold_vals: &[Value]) -> Vec<(&'static str, usize, usize)> {
+    let confirmados: Vec<&Value> = gold_vals
+        .iter()
+        .filter(|v| v.get("veredito").and_then(Value::as_str) == Some("confirmado"))
+        .collect();
+    CAMPOS_PROVENIENCIA
+        .iter()
+        .map(|&c| {
+            let n = confirmados
+                .iter()
+                .filter(|v| campo_preenchido(v, c))
+                .count();
+            (c, n, confirmados.len())
+        })
+        .collect()
+}
+
 fn main() {
     let args: Vec<String> = std::env::args().skip(1).collect();
     let cli = match interpretar(&args) {
@@ -901,6 +952,16 @@ fn main() {
         };
 
         imprimir(&rel, base.as_ref());
+
+        println!("\ncobertura dos campos nos registros confirmado do dourado:");
+        for (campo, n, total) in cobertura_campos(&gold_vals) {
+            let pct = if total == 0 {
+                0.0
+            } else {
+                100.0 * n as f64 / total as f64
+            };
+            println!("  {campo:<17} {n:>4} de {total} ({pct:.1}%)");
+        }
 
         let fp_atual = total_fp_alta(&fp_por_tipo);
         let mut falhas = Vec::new();
@@ -978,6 +1039,27 @@ fn main() {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn cobertura_conta_so_confirmados_e_ignora_desconhecido() {
+        let gold = vec![
+            serde_json::json!({"veredito": "confirmado", "fonte_url": "u", "evidencia": "e",
+                "introduzido_por": null, "corrigido_depois": "desconhecido", "origem": "lei"}),
+            serde_json::json!({"veredito": "confirmado", "fonte_url": "", "evidencia": "e",
+                "introduzido_por": "Lei 1", "corrigido_depois": "não"}),
+            serde_json::json!({"veredito": "falso-positivo", "fonte_url": "u", "evidencia": "e",
+                "introduzido_por": "Lei 2", "corrigido_depois": "não", "origem": "lei"}),
+        ];
+        let cob: std::collections::BTreeMap<_, _> = super::cobertura_campos(&gold)
+            .into_iter()
+            .map(|(c, n, t)| (c, (n, t)))
+            .collect();
+        assert_eq!(cob["fonte_url"], (1, 2));
+        assert_eq!(cob["evidencia"], (2, 2));
+        assert_eq!(cob["introduzido_por"], (1, 2));
+        assert_eq!(cob["corrigido_depois"], (1, 2));
+        assert_eq!(cob["origem"], (1, 2));
+    }
+
     use super::*;
 
     fn scan_json(tipo: &str, path: &str, trecho: &str, conf: &str) -> Value {
@@ -1238,25 +1320,48 @@ mod tests {
     #[test]
     fn readme_do_dourado_informa_o_total_de_registros() {
         let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("avaliacao");
-        let total = std::fs::read_to_string(dir.join("verificados.jsonl")).unwrap().lines()
-            .filter(|l| !l.trim().is_empty()).count();
+        let total = std::fs::read_to_string(dir.join("verificados.jsonl"))
+            .unwrap()
+            .lines()
+            .filter(|l| !l.trim().is_empty())
+            .count();
         let readme = std::fs::read_to_string(dir.join("README.md")).unwrap();
-        assert!(readme.contains(&format!("conjunto dourado com {total} achados")),
-            "avaliacao/README.md deve informar {total} achados");
+        assert!(
+            readme.contains(&format!("conjunto dourado com {total} achados")),
+            "avaliacao/README.md deve informar {total} achados"
+        );
     }
 
     #[test]
     fn id_e_unico_por_tipo_e_nao_no_dourado_inteiro() {
         let gold = [
-            gold_json(7, "data-impossivel", "federal/x.md", "31 de junho", "confirmado"),
-            gold_json(7, "citacao-data", "federal/x.md", "Lei nº 1, de 2 de março de 1990", "confirmado"),
+            gold_json(
+                7,
+                "data-impossivel",
+                "federal/x.md",
+                "31 de junho",
+                "confirmado",
+            ),
+            gold_json(
+                7,
+                "citacao-data",
+                "federal/x.md",
+                "Lei nº 1, de 2 de março de 1990",
+                "confirmado",
+            ),
         ];
         let (verificados, _) = verificados_unicos(&gold).unwrap();
         let refs: Vec<_> = verificados.iter().map(Verificado::ref_base).collect();
         assert_eq!(refs, ["data-impossivel:7", "citacao-data:7"]);
         let repetido = [
             gold[0].clone(),
-            gold_json(7, "data-impossivel", "federal/x.md", "30 de fevereiro", "confirmado"),
+            gold_json(
+                7,
+                "data-impossivel",
+                "federal/x.md",
+                "30 de fevereiro",
+                "confirmado",
+            ),
         ];
         assert!(verificados_unicos(&repetido).is_err());
     }
@@ -1302,6 +1407,12 @@ mod tests {
                 "art. 65 da Lei nº 8.666",
                 "baixa",
             ),
+            scan_json(
+                "remissao-nao-vigente",
+                "federal/x.md",
+                "art. 66 da Lei nº 8.666",
+                "baixa",
+            ),
         ];
         let gold = vec![
             gold_json(
@@ -1318,11 +1429,22 @@ mod tests {
                 "Lei nº 1.234, de 5 de março de 1990",
                 "confirmado",
             ),
+            {
+                let mut g = gold_json(
+                    13,
+                    "remissao-nao-vigente",
+                    "federal/x.md",
+                    "art. 65 da Lei nº 8.666",
+                    "confirmado",
+                );
+                g["confianca_minima"] = json!("baixa");
+                g
+            },
             gold_json(
-                13,
+                14,
                 "remissao-nao-vigente",
                 "federal/x.md",
-                "art. 65 da Lei nº 8.666",
+                "art. 66 da Lei nº 8.666",
                 "confirmado",
             ),
         ];
@@ -1342,7 +1464,12 @@ mod tests {
         assert_eq!(
             caso_remissao.estado,
             Estado::Alta,
-            "remissao-nao-vigente em baixa está no teto"
+            "remissao-nao-vigente com confianca_minima baixa é coberta em baixa"
+        );
+        let sem_minima = rel.casos.iter().find(|c| c.verificado.id == "14").unwrap();
+        assert!(
+            matches!(&sem_minima.estado, Estado::Rebaixado(_)),
+            "remissao-nao-vigente sem confianca_minima tem teto alta"
         );
     }
 

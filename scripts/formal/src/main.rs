@@ -1,11 +1,9 @@
 mod anotacoes;
-#[cfg(feature = "solver")]
 mod condicoes;
 mod estrutura;
 mod extenso;
 mod grafo;
 mod instrucoes;
-mod lean;
 mod lint_pl;
 mod nucleo;
 mod remissoes;
@@ -24,9 +22,19 @@ use std::io::{BufWriter, Write};
 use std::path::{Path, PathBuf};
 use std::sync::{LazyLock, Mutex};
 
-static RE_NUMERO_CONSULTA: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\d+").unwrap());
+pub(crate) fn compilar_regex(pat: &str) -> Regex {
+    match Regex::new(pat) {
+        Ok(re) => re,
+        Err(e) => {
+            eprintln!("regex inválida: {e}");
+            std::process::exit(2);
+        }
+    }
+}
+
+static RE_NUMERO_CONSULTA: LazyLock<Regex> = LazyLock::new(|| compilar_regex(r"\d+"));
 static NOME: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"^br-(federal|municipal-\d+|[a-z]{2})-(.+?)-(\d{4}-\d{2}-\d{2})-(.+)$").unwrap()
+    compilar_regex(r"^br-(federal|municipal-\d+|[a-z]{2})-(.+?)-(\d{4}-\d{2}-\d{2})-(.+)$")
 });
 
 struct Info {
@@ -50,7 +58,6 @@ struct Info {
     rems: Vec<Remissao>,
     cits: Vec<Citacao>,
     datas: Vec<remissoes::DataImpossivel>,
-    #[cfg(feature = "solver")]
     condicoes: Vec<condicoes::Achado>,
     extensos: Vec<extenso::Divergencia>,
     tecnicos: Vec<tecnica::Achado>,
@@ -117,7 +124,6 @@ fn processar(path: &Path) -> Option<Info> {
 
 fn processar_norma(path: &Path, n: estrutura::Norma) -> Option<Info> {
     let (rems, cits, datas) = remissoes::extrair(&n);
-    #[cfg(feature = "solver")]
     let conds = condicoes::analisar(&n);
     let extensos = extenso::analisar(&n);
 
@@ -209,7 +215,6 @@ fn processar_norma(path: &Path, n: estrutura::Norma) -> Option<Info> {
         rems,
         cits,
         datas,
-        #[cfg(feature = "solver")]
         condicoes: conds,
         extensos,
         tecnicos,
@@ -841,7 +846,7 @@ fn consulta_nao_vigente(
     n: &Info,
     r: &Remissao,
     alvo_norma: &str,
-) -> Option<(grafo::ConsultaTexto, i64, &'static str, &'static str)> {
+) -> Option<NaoVigente> {
     if !normas_grafo.contains(alvo_norma)
         || r.riscada
         || r.redacao_anterior
@@ -856,7 +861,54 @@ fn consulta_nao_vigente(
     if !matches!(c.estado.as_str(), "revogado" | "caducado-mp") {
         return None;
     }
-    Some((c, z, origem_data, "baixa"))
+    let nota = (c.estado == "revogado")
+        .then(|| g.revogacao_por_nota(alvo_norma, &r.alvo, z))
+        .flatten()
+        .map(|v| RevogacaoPorNota {
+            rotulo: v.ato_origem.rotulo.clone(),
+            norma: v.ato_origem.norma_id.clone(),
+            data: v.vigencia_inicio.data.clone(),
+            origem_data: v.vigencia_inicio.origem.clone(),
+        });
+    let conf = if nota.is_some() { "alta" } else { "baixa" };
+    Some(NaoVigente {
+        consulta: c,
+        z,
+        origem_data,
+        conf,
+        nota,
+    })
+}
+
+struct RevogacaoPorNota {
+    rotulo: String,
+    norma: String,
+    data: Option<String>,
+    origem_data: String,
+}
+
+struct NaoVigente {
+    consulta: grafo::ConsultaTexto,
+    z: i64,
+    origem_data: &'static str,
+    conf: &'static str,
+    nota: Option<RevogacaoPorNota>,
+}
+
+fn json_nao_vigente(v: &mut Value, nv: &NaoVigente) {
+    v["estado_alvo"] = json!(nv.consulta.estado);
+    v["data_referencia"] = json!(nucleo::iso(nv.z));
+    v["origem_data_referencia"] = json!(nv.origem_data);
+    v["vigencia_inicio_alvo"] = json!(nv.consulta.vigencia_inicio);
+    v["vigencia_fim_alvo"] = json!(nv.consulta.vigencia_fim);
+    if let Some(nota) = &nv.nota {
+        v["revogacao_por_nota"] = json!({
+            "ato": nota.rotulo,
+            "norma": nota.norma,
+            "data": nota.data,
+            "origem_data": nota.origem_data,
+        });
+    }
 }
 
 fn confianca_citacao(
@@ -910,10 +962,6 @@ const TIPOS_NUMERADOS: [&str; 7] = [
 #[derive(Debug)]
 enum Cli {
     Ajuda,
-    Lean {
-        saida: PathBuf,
-        normas: Vec<PathBuf>,
-    },
     Varrer {
         saida: PathBuf,
         dirs: Vec<String>,
@@ -933,7 +981,6 @@ enum Cli {
         grafo: PathBuf,
         md: Option<PathBuf>,
         jsonl: Option<PathBuf>,
-        lean: Option<PathBuf>,
         indice_reverso: Option<PathBuf>,
     },
 }
@@ -942,10 +989,7 @@ fn uso() -> &'static str {
     "uso: formal SAÍDA.jsonl [DIR ...]\n\
      varre DIR (padrão: federal estaduais municipais, a partir do diretório atual)\n\
      e grava os achados em SAÍDA.jsonl. O diretório pai da saída é criado se faltar.\n\
-     uso: formal lean SAÍDA-DIR NORMA.md [NORMA.md ...]\n\
-     exporta as remissões internas como um projeto Lean em SAÍDA-DIR.\n\
-     uso: formal lint-pl <arquivo-do-PL> --em AAAA-MM-DD [--raiz DIR] [--grafo DIR] [--md SAIDA] [--jsonl SAIDA] [--lean DIR] [--indice-reverso ARQ]\n\
-     exporta também o modelo certificado do PL quando --lean é informado."
+     uso: formal lint-pl <arquivo-do-PL> --em AAAA-MM-DD [--raiz DIR] [--grafo DIR] [--md SAIDA] [--jsonl SAIDA] [--indice-reverso ARQ]"
 }
 
 fn grafo_padrao() -> PathBuf {
@@ -1005,7 +1049,7 @@ fn interpretar_texto(args: &[String]) -> Result<Cli, (i32, String)> {
 }
 
 fn interpretar_lint(args: &[String]) -> Result<Cli, (i32, String)> {
-    let em = valor_flag(args, "--em").ok_or_else(|| (2, "uso: formal lint-pl <arquivo-do-PL> --em AAAA-MM-DD [--raiz DIR] [--grafo DIR] [--md SAIDA] [--jsonl SAIDA] [--lean DIR] [--indice-reverso ARQ]".into()))?;
+    let em = valor_flag(args, "--em").ok_or_else(|| (2, "uso: formal lint-pl <arquivo-do-PL> --em AAAA-MM-DD [--raiz DIR] [--grafo DIR] [--md SAIDA] [--jsonl SAIDA] [--indice-reverso ARQ]".into()))?;
     if vigencia::parse_iso(&em).is_none() {
         return Err((2, format!("data inválida em --em: {em}")));
     }
@@ -1032,7 +1076,6 @@ fn interpretar_lint(args: &[String]) -> Result<Cli, (i32, String)> {
             .unwrap_or_else(grafo_padrao),
         md: valor_flag(args, "--md").map(PathBuf::from),
         jsonl: valor_flag(args, "--jsonl").map(PathBuf::from),
-        lean: valor_flag(args, "--lean").map(PathBuf::from),
         indice_reverso: valor_flag(args, "--indice-reverso").map(PathBuf::from),
     })
 }
@@ -1050,15 +1093,6 @@ fn interpretar(args: &[String]) -> Result<Cli, (i32, String)> {
     let Some(saida) = args.first() else {
         return Err((2, uso().to_string()));
     };
-    if saida == "lean" {
-        let [_, diretorio, _, ..] = args else {
-            return Err((2, uso().to_string()));
-        };
-        return Ok(Cli::Lean {
-            saida: diretorio.into(),
-            normas: args[2..].iter().map(PathBuf::from).collect(),
-        });
-    }
     let dirs: Vec<String> = if args.len() > 1 {
         args[1..].to_vec()
     } else {
@@ -1101,8 +1135,26 @@ fn carregar_grafo(raiz: &Path, dir: &Path) -> grafo::Grafo {
 
 fn resolver_norma(g: &grafo::Grafo, consulta: &str) -> Result<String, String> {
     let normas = g.normas();
-    if normas.contains_key(consulta) {
+    resolver_id_norma(normas.keys().map(String::as_str), consulta)
+}
+
+/// Resolve a consulta para um id do grafo. Um id completo (`br-...`) só
+/// casa com ele mesmo: a busca aproximada por número é para consultas
+/// livres como "lei 14133" e, aplicada a um id, pegava grupos como o mês
+/// "05" e devolvia outra norma.
+fn resolver_id_norma<'a>(
+    ids: impl Iterator<Item = &'a str> + Clone,
+    consulta: &str,
+) -> Result<String, String> {
+    if ids.clone().any(|id| id == consulta) {
         return Ok(consulta.into());
+    }
+    let disponiveis = || ids.clone().collect::<Vec<_>>().join(", ");
+    if consulta.starts_with("br-") {
+        return Err(format!(
+            "norma {consulta} fora do grafo-piloto; disponíveis: {}",
+            disponiveis()
+        ));
     }
     let q = consulta.to_lowercase().replace('.', "");
     let grupos: Vec<&str> = RE_NUMERO_CONSULTA
@@ -1125,16 +1177,16 @@ fn resolver_norma(g: &grafo::Grafo, consulta: &str) -> Result<String, String> {
     } else {
         None
     };
-    let mut cands: Vec<String> = normas
-        .keys()
+    let mut cands: Vec<String> = ids
+        .clone()
         .filter(|id| id.ends_with(&format!("-{numero}")) && tipo.is_none_or(|t| id.contains(t)))
-        .cloned()
+        .map(str::to_string)
         .collect();
     cands.sort();
     match cands.len() {
         0 => Err(format!(
             "norma {consulta} fora do grafo-piloto; disponíveis: {}",
-            normas.keys().cloned().collect::<Vec<_>>().join(", ")
+            disponiveis()
         )),
         1 => Ok(cands.remove(0)),
         _ => Err(format!("consulta ambígua {consulta}: {}", cands.join(", "))),
@@ -1143,7 +1195,13 @@ fn resolver_norma(g: &grafo::Grafo, consulta: &str) -> Result<String, String> {
 
 fn imprimir_consulta(c: &grafo::ConsultaTexto, json_saida: bool) {
     if json_saida {
-        println!("{}", serde_json::to_string_pretty(c).unwrap());
+        match serde_json::to_string_pretty(c) {
+            Ok(s) => println!("{s}"),
+            Err(e) => {
+                eprintln!("erro ao serializar consulta: {e}");
+                std::process::exit(1);
+            }
+        }
         return;
     }
     println!("# {} — texto em {}", c.dispositivo_id, c.data_consulta);
@@ -1196,7 +1254,10 @@ fn comando_texto(
     cache: &Path,
     json_saida: bool,
 ) {
-    let z = vigencia::parse_iso(em).unwrap();
+    let Some(z) = vigencia::parse_iso(em) else {
+        eprintln!("data inválida em --em: {em}");
+        std::process::exit(2);
+    };
     let g = carregar_grafo(raiz, cache);
     let norma = match resolver_norma(&g, consulta_norma) {
         Ok(x) => x,
@@ -1235,10 +1296,12 @@ fn comando_lint(
     cache: &Path,
     md: Option<&Path>,
     jsonl_out: Option<&Path>,
-    lean_out: Option<&Path>,
     indice_reverso: Option<&Path>,
 ) {
-    let z = vigencia::parse_iso(em).unwrap();
+    let Some(z) = vigencia::parse_iso(em) else {
+        eprintln!("data inválida em --em: {em}");
+        std::process::exit(2);
+    };
     let texto = match std::fs::read_to_string(arquivo) {
         Ok(x) => x,
         Err(e) => {
@@ -1272,7 +1335,10 @@ fn comando_lint(
     let jsonl = lint_pl::jsonl(&rel);
     if let Some(p) = md {
         if let Some(pai) = p.parent().filter(|x| !x.as_os_str().is_empty()) {
-            let _ = std::fs::create_dir_all(pai);
+            if let Err(e) = std::fs::create_dir_all(pai) {
+                eprintln!("não foi possível criar diretório {}: {e}", pai.display());
+                std::process::exit(1);
+            }
         }
         if let Err(e) = std::fs::write(p, &markdown) {
             eprintln!("não foi possível gravar {}: {e}", p.display());
@@ -1283,19 +1349,13 @@ fn comando_lint(
     }
     if let Some(p) = jsonl_out {
         if let Some(pai) = p.parent().filter(|x| !x.as_os_str().is_empty()) {
-            let _ = std::fs::create_dir_all(pai);
+            if let Err(e) = std::fs::create_dir_all(pai) {
+                eprintln!("não foi possível criar diretório {}: {e}", pai.display());
+                std::process::exit(1);
+            }
         }
         if let Err(e) = std::fs::write(p, &jsonl) {
             eprintln!("não foi possível gravar {}: {e}", p.display());
-            std::process::exit(1);
-        }
-    }
-    if let Some(p) = lean_out {
-        if let Err(e) = lint_pl::exportar_lean(&texto, &rel, &g, z, &arquivo.to_string_lossy(), p) {
-            eprintln!(
-                "não foi possível exportar o certificado Lean em {}: {e}",
-                p.display()
-            );
             std::process::exit(1);
         }
     }
@@ -1313,13 +1373,6 @@ fn main() {
     let (saida, dirs) = match cli {
         Cli::Ajuda => {
             println!("{}", uso());
-            return;
-        }
-        Cli::Lean { saida, normas } => {
-            if let Err(e) = lean::exportar(&saida, &normas) {
-                eprintln!("{e}");
-                std::process::exit(1);
-            }
             return;
         }
         Cli::Varrer { saida, dirs } => (saida, dirs),
@@ -1341,7 +1394,6 @@ fn main() {
             grafo,
             md,
             jsonl,
-            lean,
             indice_reverso,
         } => {
             comando_lint(
@@ -1351,7 +1403,6 @@ fn main() {
                 &grafo,
                 md.as_deref(),
                 jsonl.as_deref(),
-                lean.as_deref(),
                 indice_reverso.as_deref(),
             );
             return;
@@ -1469,21 +1520,17 @@ fn main() {
                 }
                 match r.escopo {
                     Escopo::Proprio | Escopo::Relativo | Escopo::Anexo => {
-                        if let Some((consulta_alvo, z, origem_data, conf)) = grafo_scan.as_ref().and_then(|g| {
+                        if let Some(nv) = grafo_scan.as_ref().and_then(|g| {
                             consulta_nao_vigente(g, &normas_grafo, n, r, id_base(&n.id))
                         }) {
-                            let mut v = base("remissao-nao-vigente", conf);
+                            let mut v = base("remissao-nao-vigente", nv.conf);
                             v["linha"] = json!(linha_fonte(r.linha));
                             v["trecho"] = json!(r.trecho);
                             v["origem"] = json!(r.origem);
                             v["alvo"] = json!(r.alvo);
                             v["alvo_norma"] = json!(id_base(&n.id));
-                            v["estado_alvo"] = json!(consulta_alvo.estado);
-                            v["data_referencia"] = json!(nucleo::iso(z));
-                            v["origem_data_referencia"] = json!(origem_data);
-                            v["vigencia_inicio_alvo"] = json!(consulta_alvo.vigencia_inicio);
-                            v["vigencia_fim_alvo"] = json!(consulta_alvo.vigencia_fim);
-                            conta(format!("remissao-nao-vigente/{conf}"));
+                            json_nao_vigente(&mut v, &nv);
+                            conta(format!("remissao-nao-vigente/{}", nv.conf));
                             out.push(v);
                         }
                         match remissao_interna(n, r) {
@@ -1535,22 +1582,18 @@ fn main() {
                         };
                         conta("ext_resolvidas".into());
                         if let Some(g) = grafo_scan.as_ref() {
-                            if let Some((consulta_alvo, z, origem_data, conf)) =
+                            if let Some(nv) =
                                 consulta_nao_vigente(g, &normas_grafo, n, r, id_base(&a.id))
                             {
-                                let mut v = base("remissao-nao-vigente", conf);
+                                let mut v = base("remissao-nao-vigente", nv.conf);
                                 v["linha"] = json!(linha_fonte(r.linha));
                                 v["trecho"] = json!(r.trecho);
                                 v["origem"] = json!(r.origem);
                                 v["alvo"] = json!(r.alvo);
                                 v["alvo_norma"] = json!(id_base(&a.id));
                                 v["alvo_titulo"] = json!(a.titulo);
-                                v["estado_alvo"] = json!(consulta_alvo.estado);
-                                v["data_referencia"] = json!(nucleo::iso(z));
-                                v["origem_data_referencia"] = json!(origem_data);
-                                v["vigencia_inicio_alvo"] = json!(consulta_alvo.vigencia_inicio);
-                                v["vigencia_fim_alvo"] = json!(consulta_alvo.vigencia_fim);
-                                conta(format!("remissao-nao-vigente/{conf}"));
+                                json_nao_vigente(&mut v, &nv);
+                                conta(format!("remissao-nao-vigente/{}", nv.conf));
                                 out.push(v);
                             }
                         }
@@ -1651,7 +1694,6 @@ fn main() {
                 conta(format!("citacao-data/{conf}"));
                 out.push(v);
             }
-            #[cfg(feature = "solver")]
             for c in &n.condicoes {
                 let captura = matches!(c.tipo, "faixas-lacuna" | "faixas-sobreposicao") && captura_de_mp_reeditada(n);
                 let conf = if captura {
@@ -1715,7 +1757,7 @@ fn main() {
                 out.push(v);
             }
             {
-                let mut w = w_scan.lock().unwrap();
+                let mut w = w_scan.lock().unwrap_or_else(|e| e.into_inner());
                 for a in out {
                     if let Err(e) = writeln!(w, "{a}") {
                         eprintln!("erro ao escrever {}: {e}", saida.display());
@@ -1724,7 +1766,7 @@ fn main() {
                 }
             }
             {
-                let mut stats = stats_scan.lock().unwrap();
+                let mut stats = stats_scan.lock().unwrap_or_else(|e| e.into_inner());
                 for (k, v) in st {
                     *stats.entry(k).or_default() += v;
                 }
@@ -1740,7 +1782,7 @@ fn main() {
         }
     };
     let mut w_reverso = BufWriter::new(f_reverso);
-    let stats = std::mem::take(&mut *stats_scan.lock().unwrap());
+    let stats = std::mem::take(&mut *stats_scan.lock().unwrap_or_else(|e| e.into_inner()));
     for n in &normas {
         let mut vistos = HashSet::new();
         for r in &n.rems {
@@ -1759,15 +1801,40 @@ fn main() {
         eprintln!("erro ao escrever {}: {e}", indice_reverso.display());
         std::process::exit(1);
     }
-    if let Err(e) = w_scan.lock().unwrap().flush() {
+    if let Err(e) = w_scan.lock().unwrap_or_else(|e| e.into_inner()).flush() {
         eprintln!("erro ao escrever {}: {e}", saida.display());
         std::process::exit(1);
     }
-    println!("{}", serde_json::to_string_pretty(&stats).unwrap());
+    match serde_json::to_string_pretty(&stats) {
+        Ok(s) => println!("{s}"),
+        Err(e) => {
+            eprintln!("erro ao serializar resumo: {e}");
+            std::process::exit(1);
+        }
+    }
 }
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn id_completo_fora_do_grafo_nao_casa_por_numero_parcial() {
+        let ids = [
+            "br-federal-constituicao-1988-10-05",
+            "br-federal-lei-2021-04-01-14133",
+        ];
+        let r = super::resolver_id_norma(ids.iter().copied(), "br-mg-decreto-1957-05-11-5264");
+        assert!(r.is_err(), "{r:?}");
+        assert_eq!(
+            super::resolver_id_norma(ids.iter().copied(), "br-federal-lei-2021-04-01-14133")
+                .unwrap(),
+            "br-federal-lei-2021-04-01-14133"
+        );
+        assert_eq!(
+            super::resolver_id_norma(ids.iter().copied(), "lei 14.133").unwrap(),
+            "br-federal-lei-2021-04-01-14133"
+        );
+    }
+
     use super::*;
     use remissoes::{Escopo, Externa, Remissao};
 
@@ -2338,11 +2405,6 @@ mod tests {
         assert!(matches!(interpretar(&["--help".into()]), Ok(Cli::Ajuda)));
         assert!(matches!(interpretar(&["-h".into()]), Ok(Cli::Ajuda)));
         assert!(interpretar(&[]).is_err());
-        assert!(interpretar(&["lean".into(), "saida".into()]).is_err());
-        assert!(matches!(
-            interpretar(&["lean".into(), "saida".into(), "norma.md".into()]),
-            Ok(Cli::Lean { saida, normas }) if saida == Path::new("saida") && normas == [Path::new("norma.md")]
-        ));
         let err = interpretar(&[
             "saida.jsonl".into(),
             "/caminho/que/nao/existe-leis-formal".into(),

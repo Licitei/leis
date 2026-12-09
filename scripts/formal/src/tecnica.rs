@@ -1,4 +1,3 @@
-
 use crate::estrutura::Norma;
 use regex::Regex;
 use std::collections::{HashMap, HashSet};
@@ -11,54 +10,53 @@ const FUND_REAPROV: &str = "LC 95/1998, art. 12, III, c";
 const FUND_VAGO: &str = "LC 95/1998, art. 11, II, g";
 
 static RE_NOTA: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(concat!(
+    crate::compilar_regex(concat!(
         r"(?i)(?:reda[çc][ãa]o\s+dada|inclu[íi]d[oa]\s+pel|renumerad[oa]\s+pel|",
         r"acrescid[oa]\s+pel|restabelecid|transformad[oa]\s+em\s+(?:§|par[áa]grafo)|",
         r"nova\s+reda[çc][ãa]o|reda[çc][ãa]o\s+(?:de\s+acordo|(?:na\s+versao\s+)?(?:anterior|antrior|origina\.?l)))"
     ))
-    .unwrap()
 });
 static RE_ARQUIVO_MORTO: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"redacao\s+(?:na\s+versao\s+)?(?:anterior|antrior|origina\.?l|revogada)|dispositivo revogado").unwrap()
+    crate::compilar_regex(
+        r"redacao\s+(?:na\s+versao\s+)?(?:anterior|antrior|origina\.?l|revogada)|dispositivo revogado",
+    )
 });
 static RE_ROTULO: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(concat!(
+    crate::compilar_regex(concat!(
         r"(?i)^(?:art(?:igo|\.)\s*[\d.]+\s*(?:\.?[º°]|ª)?(?:[-–][A-Z]{1,2}|\s*[-–—]\s*[A-Z]{1,2}\s*[-–—])?",
         r"|§\s*\d+\s*(?:\.?[º°]|ª)?(?:\s*[-–][A-Z]{1,2})?",
         r"|par[áa]grafo\s+[úu]nico",
         r"|[IVXLCDM]+\b(?:\s*[-–][A-Z]\b)?",
         r"|[a-z][).])\s*[-–—.]?\s*"
     ))
-    .unwrap()
 });
 static RE_VAGO: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(concat!(
+    crate::compilar_regex(concat!(
         r"(?i)\b(?:artigos?|par[áa]grafos?|incisos?|al[íi]neas?|item|itens)\s+",
         r"(?:anterior(?:es)?|seguintes?|precedentes?|subseq[uü]entes?)\b",
         r"|\b(?:anterior(?:es)?|seguintes?|precedentes?|subseq[uü]entes?)\s+",
         r"(?:artigos?|par[áa]grafos?|incisos?|al[íi]neas?|item|itens)\b"
     ))
-    .unwrap()
 });
 static RE_DESIGNACAO_EXPLICITA: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"^\s+(?:\d+\b|[IVXLCDM]+\b)").unwrap());
+    LazyLock::new(|| crate::compilar_regex(r"^\s+(?:\d+\b|[IVXLCDM]+\b)"));
 static RE_ADI: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"\b(?:adins?|adis?|adcs?)\b.{0,40}\d").unwrap());
+    LazyLock::new(|| crate::compilar_regex(r"\b(?:adins?|adis?|adcs?)\b.{0,40}\d"));
 static RE_INDICIO_DECISAO: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"(?i)\b(?:inconstituciona(?:l|is)|suspensa|adins?|adis?|adcs?)\b").unwrap()
+    crate::compilar_regex(r"(?i)\b(?:inconstituciona(?:l|is)|suspensa|adins?|adis?|adcs?)\b")
 });
 static RE_DECISAO: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"\bdeclarad[oa]s?\s+inconstituciona(?:l|is)\b|\bexecucao\s+suspensa\b.*\bsenado\b")
-        .unwrap()
+    crate::compilar_regex(
+        r"\bdeclarad[oa]s?\s+inconstituciona(?:l|is)\b|\bexecucao\s+suspensa\b.*\bsenado\b",
+    )
 });
 static RE_NOTA_DECISAO: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(concat!(
+    crate::compilar_regex(concat!(
         r"(?:^|[(\[])\s*(?:(?:vide\s+)?(?:adins?|adis?|adcs?)\b",
         r"|(?:(?P<nivel>artigo|paragrafo|inciso|alinea|item|dispositivo|caput)\s+)?",
         r"(?:declarad[oa]s?\s+inconstituciona(?:l|is)\b|(?:com\s+)?execucao\s+suspensa\b)",
         r"|(?:a\s+)?(?:express(?:ao|oes)|clausula|vocabulo|trecho|parte)\b)"
     ))
-    .unwrap()
 });
 
 #[derive(Clone, Debug)]
@@ -97,7 +95,7 @@ pub fn analisar(n: &Norma, edicao: &str, data: &str) -> (Vec<Achado>, HashSet<us
     (out, bloqueados)
 }
 
-fn linha<'a>(n: &'a Norma, i: usize) -> &'a str {
+fn linha(n: &Norma, i: usize) -> &str {
     n.corpo
         .get(i.wrapping_sub(1))
         .map(String::as_str)
@@ -169,11 +167,7 @@ fn arquivo_morto(s: &str) -> bool {
 
 fn e_so_anotacao(s: &str) -> bool {
     let depois = RE_ROTULO.replace_all(s, "");
-    let f = fold(
-        depois
-            .trim()
-            .trim_start_matches(|c: char| matches!(c, '-' | '–' | '—' | '.' | ' ')),
-    );
+    let f = fold(depois.trim().trim_start_matches(['-', '–', '—', '.', ' ']));
     f.starts_with("execucao suspensa")
         || f.starts_with("declarad")
         || f.starts_with("vetad")
@@ -246,7 +240,7 @@ fn primeiro_numero(s: &str) -> Option<u32> {
 fn rotulo_quebrado(s: &str, n: u32) -> bool {
     let t = s.trim();
     static PREFIXO_NOTA: LazyLock<Regex> =
-        LazyLock::new(|| Regex::new(r"^\([^)]{0,300}\)\s*").unwrap());
+        LazyLock::new(|| crate::compilar_regex(r"^\([^)]{0,300}\)\s*"));
     let t = PREFIXO_NOTA.find(t).map_or(t, |m| &t[m.end()..]);
     if t.is_empty() {
         return false;
@@ -425,7 +419,9 @@ fn numeracao(n: &Norma, out: &mut Vec<Achado>) {
     if lisos.len() < 3 || lisos.windows(2).any(|p| p[0].0 >= p[1].0) {
         return;
     }
-    let liso_final = lisos.last().unwrap().0;
+    let Some(&(liso_final, _)) = lisos.last() else {
+        return;
+    };
     let presentes = presentes.range(lisos[0].0..=liso_final);
     let mut lacunas = presentes
         .clone()
@@ -465,9 +461,9 @@ fn numeracao(n: &Norma, out: &mut Vec<Achado>) {
 }
 
 static RE_ART_EMBUTIDO: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"(?i)[.!;]\s*art(?:igo|\.)\s*\d").unwrap());
+    LazyLock::new(|| crate::compilar_regex(r"(?i)[.!;]\s*art(?:igo|\.)\s*\d"));
 static RE_PAR_NUMERADO: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"^\s*§\s*(\d+)\s*(?:\.?[º°]|ª)?\b").unwrap());
+    LazyLock::new(|| crate::compilar_regex(r"^\s*§\s*(\d+)\s*(?:\.?[º°]|ª)?\b"));
 
 fn reinicio_de_paragrafo_no_miolo(n: &Norma, a: usize, b: usize) -> bool {
     let mut maiores = 0u32;
@@ -617,38 +613,36 @@ fn classificacao_da_nota(s: &str, nivel: &str) -> Option<(&'static str, bool)> {
         return None;
     }
     let normalizado = fold(s);
-    let mut notas = RE_NOTA_DECISAO
-        .captures_iter(&normalizado)
-        .filter_map(|c| {
-            let nivel_nota = match c.name("nivel").map(|m| m.as_str()) {
-                Some("artigo" | "caput") => "art",
-                Some("paragrafo") => "par",
-                Some("inciso") => "inc",
-                Some("alinea") => "ali",
-                Some("item") => "item",
-                _ => nivel,
-            };
-            if nivel_nota != nivel {
-                return None;
-            }
-            let nota = &normalizado[c.get(0)?.start()..];
-            if let Some(decisao) = RE_DECISAO.find(nota) {
-                let parcial = ["express", "clausula", "vocabulo", "trecho", "parte"]
-                    .iter()
-                    .any(|p| nota[..decisao.start()].contains(p))
-                    || nota.contains("em parte");
-                let situacao = if decisao.as_str().starts_with("execucao") {
-                    "execucao-suspensa"
-                } else {
-                    "inconstitucional"
-                };
-                Some((situacao, !parcial))
-            } else if RE_ADI.is_match(nota) {
-                Some(("adi-adc", false))
+    let mut notas = RE_NOTA_DECISAO.captures_iter(&normalizado).filter_map(|c| {
+        let nivel_nota = match c.name("nivel").map(|m| m.as_str()) {
+            Some("artigo" | "caput") => "art",
+            Some("paragrafo") => "par",
+            Some("inciso") => "inc",
+            Some("alinea") => "ali",
+            Some("item") => "item",
+            _ => nivel,
+        };
+        if nivel_nota != nivel {
+            return None;
+        }
+        let nota = &normalizado[c.get(0)?.start()..];
+        if let Some(decisao) = RE_DECISAO.find(nota) {
+            let parcial = ["express", "clausula", "vocabulo", "trecho", "parte"]
+                .iter()
+                .any(|p| nota[..decisao.start()].contains(p))
+                || nota.contains("em parte");
+            let situacao = if decisao.as_str().starts_with("execucao") {
+                "execucao-suspensa"
             } else {
-                None
-            }
-        });
+                "inconstitucional"
+            };
+            Some((situacao, !parcial))
+        } else if RE_ADI.is_match(nota) {
+            Some(("adi-adc", false))
+        } else {
+            None
+        }
+    });
     notas.next()
 }
 
@@ -663,7 +657,14 @@ fn marcadores(n: &Norma, out: &mut Vec<Achado>) -> HashSet<usize> {
             .get(idx + 1)
             .map_or(n.corpo.len() + 1, |p| p.linha)
             .min(d.linha + 13);
-        let nivel = d.caminho.rsplit('/').next().unwrap_or("").split(':').next().unwrap_or("");
+        let nivel = d
+            .caminho
+            .rsplit('/')
+            .next()
+            .unwrap_or("")
+            .split(':')
+            .next()
+            .unwrap_or("");
         let texto = linha(n, d.linha);
         let na_linha = if RE_INDICIO_DECISAO.is_match(texto) {
             let corpo = RE_ROTULO.replace(texto, "");
@@ -713,19 +714,39 @@ mod tests {
     #[test]
     fn notas_editoriais_e_rotulos_quebrados_do_acervo() {
         let ba = include_str!("../../../estaduais/BA/br-ba-norma-109895.md");
-        assert!(ba.lines().any(|s| s.starts_with("Redação original:") && tem_nota(s)));
-        let mt = include_str!("../../../estaduais/MT/br-mt-lei-complementar-1771a47fcb5373ad032567be006f019a.md");
-        assert!(mt.lines().any(|s| s.contains("Redação antrior") && arquivo_morto(s) && tem_nota(s)));
-        let mt = include_str!("../../../estaduais/MT/br-mt-lei-complementar-0df53d6a94cfea4e04257409004a5aaa.md");
-        assert!(mt.lines().any(|s| s.contains("Redação origina.l") && arquivo_morto(s) && tem_nota(s)));
+        assert!(ba
+            .lines()
+            .any(|s| s.starts_with("Redação original:") && tem_nota(s)));
+        let mt = include_str!(
+            "../../../estaduais/MT/br-mt-lei-complementar-1771a47fcb5373ad032567be006f019a.md"
+        );
+        assert!(mt
+            .lines()
+            .any(|s| s.contains("Redação antrior") && arquivo_morto(s) && tem_nota(s)));
+        let mt = include_str!(
+            "../../../estaduais/MT/br-mt-lei-complementar-0df53d6a94cfea4e04257409004a5aaa.md"
+        );
+        assert!(mt
+            .lines()
+            .any(|s| s.contains("Redação origina.l") && arquivo_morto(s) && tem_nota(s)));
         let mg = include_str!("../../../estaduais/MG/br-mg-decreto-1998-11-24-40083.md");
-        assert!(mg.lines().any(|s| s.starts_with("Art. Este Decreto") && rotulo_quebrado(s, 3)));
+        assert!(mg
+            .lines()
+            .any(|s| s.starts_with("Art. Este Decreto") && rotulo_quebrado(s, 3)));
         let mg = include_str!("../../../estaduais/MG/br-mg-decreto-2006-06-14-44322.md");
-        assert!(mg.lines().any(|s| s.starts_with("(Parágrafo acrescentado") && rotulo_quebrado(s, 3)));
+        assert!(mg
+            .lines()
+            .any(|s| s.starts_with("(Parágrafo acrescentado") && rotulo_quebrado(s, 3)));
         let federal = include_str!("../../../federal/br-federal-decreto-1965-05-24-56357.md");
         let n = parse(federal);
-        assert!(n.corpo.iter().any(|s| s.starts_with("ONDE SE LÊ") && eh_retificacao(s)));
-        assert!(n.corpo.iter().any(|s| s.starts_with("LEIA-SE") && eh_retificacao(s)));
+        assert!(n
+            .corpo
+            .iter()
+            .any(|s| s.starts_with("ONDE SE LÊ") && eh_retificacao(s)));
+        assert!(n
+            .corpo
+            .iter()
+            .any(|s| s.starts_with("LEIA-SE") && eh_retificacao(s)));
     }
 
     #[test]
@@ -733,13 +754,28 @@ mod tests {
         let texto = include_str!("../../../estaduais/MG/br-mg-lei-2009-06-04-18185.md");
         let n = parse(texto);
         let (_, bloqueados) = analisar(&n, "consolidada", "2009-06-04");
-        for rotulo in ["V – número de servidores", "VI – carência de pessoal", "a) as relacionadas à defesa"] {
-            let d = n.dispositivos.iter().find(|d| linha(&n, d.linha).starts_with(rotulo)).unwrap();
+        for rotulo in [
+            "V – número de servidores",
+            "VI – carência de pessoal",
+            "a) as relacionadas à defesa",
+        ] {
+            let d = n
+                .dispositivos
+                .iter()
+                .find(|d| linha(&n, d.linha).starts_with(rotulo))
+                .unwrap();
             assert!(bloqueados.contains(&d.linha), "{rotulo}");
         }
-        let nota = n.corpo.iter().find(|s| s.starts_with("(Alínea declarada")).unwrap();
+        let nota = n
+            .corpo
+            .iter()
+            .find(|s| s.starts_with("(Alínea declarada"))
+            .unwrap();
         assert_eq!(classificacao_da_nota(nota, "inc"), None);
-        assert_eq!(classificacao_da_nota(nota, "ali"), Some(("inconstitucional", true)));
+        assert_eq!(
+            classificacao_da_nota(nota, "ali"),
+            Some(("inconstitucional", true))
+        );
     }
 
     #[test]
@@ -1030,7 +1066,7 @@ Art. 3º O contribuinte observará o prazo do art. 2º deste Decreto-lei e o que
             bloqueados.contains(&linha_do_artigo("art:2")),
             "{bloqueados:?}"
         );
-        assert_eq!(arts.iter().next().unwrap().fundamento, FUND_REAPROV);
+        assert_eq!(arts.first().unwrap().fundamento, FUND_REAPROV);
         assert!(
             !bloqueados.contains(&linha_do_artigo("art:3")),
             "{bloqueados:?}"
@@ -1112,7 +1148,10 @@ Art. 5º Texto vigente da quinta disposição, para fechar a série.
     #[test]
     fn reinicio_de_paragrafo_indica_rotulo_de_artigo_perdido() {
         let t = include_str!("../../../federal/br-federal-medida-provisoria-1999-07-28-1910-8.md");
-        assert!(!tem(&achar(t, "original", "1999-07-28"), "numeracao-lacuna"));
+        assert!(!tem(
+            &achar(t, "original", "1999-07-28"),
+            "numeracao-lacuna"
+        ));
     }
 
     #[test]
