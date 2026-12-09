@@ -1101,8 +1101,26 @@ fn carregar_grafo(raiz: &Path, dir: &Path) -> grafo::Grafo {
 
 fn resolver_norma(g: &grafo::Grafo, consulta: &str) -> Result<String, String> {
     let normas = g.normas();
-    if normas.contains_key(consulta) {
+    resolver_id_norma(normas.keys().map(String::as_str), consulta)
+}
+
+/// Resolve a consulta para um id do grafo. Um id completo (`br-...`) só
+/// casa com ele mesmo: a busca aproximada por número é para consultas
+/// livres como "lei 14133" e, aplicada a um id, pegava grupos como o mês
+/// "05" e devolvia outra norma.
+fn resolver_id_norma<'a>(
+    ids: impl Iterator<Item = &'a str> + Clone,
+    consulta: &str,
+) -> Result<String, String> {
+    if ids.clone().any(|id| id == consulta) {
         return Ok(consulta.into());
+    }
+    let disponiveis = || ids.clone().collect::<Vec<_>>().join(", ");
+    if consulta.starts_with("br-") {
+        return Err(format!(
+            "norma {consulta} fora do grafo-piloto; disponíveis: {}",
+            disponiveis()
+        ));
     }
     let q = consulta.to_lowercase().replace('.', "");
     let grupos: Vec<&str> = RE_NUMERO_CONSULTA
@@ -1125,16 +1143,16 @@ fn resolver_norma(g: &grafo::Grafo, consulta: &str) -> Result<String, String> {
     } else {
         None
     };
-    let mut cands: Vec<String> = normas
-        .keys()
+    let mut cands: Vec<String> = ids
+        .clone()
         .filter(|id| id.ends_with(&format!("-{numero}")) && tipo.is_none_or(|t| id.contains(t)))
-        .cloned()
+        .map(str::to_string)
         .collect();
     cands.sort();
     match cands.len() {
         0 => Err(format!(
             "norma {consulta} fora do grafo-piloto; disponíveis: {}",
-            normas.keys().cloned().collect::<Vec<_>>().join(", ")
+            disponiveis()
         )),
         1 => Ok(cands.remove(0)),
         _ => Err(format!("consulta ambígua {consulta}: {}", cands.join(", "))),
@@ -1768,6 +1786,25 @@ fn main() {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn id_completo_fora_do_grafo_nao_casa_por_numero_parcial() {
+        let ids = [
+            "br-federal-constituicao-1988-10-05",
+            "br-federal-lei-2021-04-01-14133",
+        ];
+        let r = super::resolver_id_norma(ids.iter().copied(), "br-mg-decreto-1957-05-11-5264");
+        assert!(r.is_err(), "{r:?}");
+        assert_eq!(
+            super::resolver_id_norma(ids.iter().copied(), "br-federal-lei-2021-04-01-14133")
+                .unwrap(),
+            "br-federal-lei-2021-04-01-14133"
+        );
+        assert_eq!(
+            super::resolver_id_norma(ids.iter().copied(), "lei 14.133").unwrap(),
+            "br-federal-lei-2021-04-01-14133"
+        );
+    }
+
     use super::*;
     use remissoes::{Escopo, Externa, Remissao};
 
