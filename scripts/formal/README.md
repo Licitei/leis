@@ -122,9 +122,10 @@ exportados são reduzidos pelo kernel durante a prova.
 Na CI, `lake build` compila tanto o exemplo em `lean/` quanto o projeto
 gerado por `piloto_lean.py`. O piloto usa links para manter a edição e o
 caminho relativo sem copiar o acervo. O script confere as quebras contra
-a varredura Rust e registra ID do caso dourado, linha, alvo e eventual
-deslocamento. A auditoria inclui teoremas privados e segue dependências
-transitivas.
+a varredura Rust e identifica cada caso dourado por `tipo:id`, caminho,
+alvo, eventual deslocamento e trecho revisado; a linha não é fixada,
+porque edições do acervo deslocam o trecho, e só aparece na saída. A
+auditoria inclui teoremas privados e segue dependências transitivas.
 
 ### Domínio semântico da CF/88
 
@@ -331,7 +332,9 @@ também integram a base confiável. Nenhum certificado usa
 - **Extenso.** Grupos de até 999 e escalas usam ordem decrescente.
   Zero vale isoladamente e 10 a 19 encerram o grupo. A leitura aceita
   escalas compostas históricas e reconhece o ponto decimal em
-  agrupamentos válidos. Valores em cruzeiros ficam fora da leitura
+  agrupamentos válidos. Depois de "inteiros", dez a noventa e nove
+  "décimos" são lidos como centésimos ("um inteiro e setenta e três
+  décimos" = 1,73), única leitura que não excede a unidade. Valores em cruzeiros ficam fora da leitura
   de reais. Glosas, frações capturadas parcialmente e percentuais
   junto a remissões exigem cautela. Em achados já revisados, a chave
   mantém o trecho capturado.
@@ -340,7 +343,8 @@ também integram a base confiável. Nenhum certificado usa
   e caminho. Ela tolera espaços, pontuação, prefixo comum de pelo
   menos 30 caracteres, algarismos equivalentes ou o mesmo conjunto
   de limites normalizados. Cada achado cobre no máximo um caso
-  dourado. IDs da linha de base são únicos por tipo. Linhas de base
+  dourado. IDs do dourado e da linha de base são únicos por tipo
+  (`tipo:id`), não no arquivo inteiro. Linhas de base
   antigas sem a lista de confirmados tolerados aplicam a regra estrita.
 
 ## Técnica legislativa

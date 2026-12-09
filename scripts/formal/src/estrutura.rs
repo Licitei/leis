@@ -46,7 +46,10 @@ static RE_INC: LazyLock<Regex> =
 static RE_INC_SOLTO: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"^([IVXLCDM]{1,6})\s+(\S)").unwrap());
 static RE_INC_INLINE: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"(?:^|[^A-Za-z0-9])([IVXLCDM]{1,6})\s+[-–—]\s+").unwrap());
+    LazyLock::new(|| Regex::new(r"(?:^|[^A-Za-z0-9])([IVXLCDM]{1,6})\s*[-–—]\s+").unwrap());
+static RE_CITACAO_INLINE: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r#":\s*([“"])\s*(?:(?:Art\.|Artigo)\s*\d|§\s*\d)"#).unwrap()
+});
 static RE_PAR_INLINE: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"§\s*\d+\s*[º°]").unwrap());
 static RE_ALTERACAO: LazyLock<Regex> = LazyLock::new(|| {
@@ -124,6 +127,9 @@ pub struct Norma {
     pub linhas_fonte: Vec<usize>,
     pub artigos_seq: Vec<u32>,
     pub linha_anexo: Option<usize>,
+    /// Trecho de redação citada aberto no meio da linha (`...redação: “Art. 164 ...`),
+    /// em bytes de `corpo[linha - 1]`; vai até o fim da linha quando não fecha nela.
+    pub citacoes_inline: HashMap<usize, (usize, usize)>,
 }
 
 impl Norma {
@@ -231,6 +237,51 @@ fn abre_citacao(s: &str) -> bool {
     true
 }
 
+/// O texto anterior encerra um dispositivo: termina em `.`/`;`, ou em `.`/`;`/`:`
+/// seguido apenas de anotações como "(Acrescentado pela EC nº 92 ...)".
+fn termina_dispositivo(s: &str) -> bool {
+    let s = s.trim_end();
+    if s.ends_with(['.', ';']) {
+        return true;
+    }
+    let mut texto = s;
+    while let Some(prefixo) = texto.strip_suffix(')') {
+        let mut nivel = 1;
+        let Some((inicio, _)) = prefixo.char_indices().rev().find(|&(_, c)| {
+            nivel += i32::from(c == ')') - i32::from(c == '(');
+            nivel == 0
+        }) else { return false };
+        texto = prefixo[..inicio].trim_end();
+    }
+    texto.len() < s.len() && texto.ends_with(['.', ';', ':'])
+}
+
+/// Citação de redação aberta no meio da linha de um artigo, depois de um comando de
+/// alteração (`Art. 1º O art. 164 passa a vigorar ... com a seguinte redação: “Art. 164 ...`). Devolve o início
+/// da citação e o fim (exclusivo), ou `None` no fim quando ela segue nas próximas linhas.
+fn citacao_inline(s: &str) -> Option<(usize, Option<usize>)> {
+    let c = RE_CITACAO_INLINE.captures(s)?;
+    let aspa = c.get(1)?;
+    if !RE_ALTERACAO.is_match(&s[..aspa.start()]) {
+        return None;
+    }
+    let abre = aspa.as_str().chars().next()?;
+    let mut nivel = 0i32;
+    for (k, ch) in s[aspa.start()..].char_indices() {
+        let k = aspa.start() + k;
+        let fecha = if abre == '“' { ch == '”' } else { ch == '"' && k > aspa.start() };
+        if abre == '“' && ch == '“' {
+            nivel += 1;
+        } else if fecha {
+            nivel -= 1;
+            if abre == '"' || nivel == 0 {
+                return Some((aspa.start(), Some(k + ch.len_utf8())));
+            }
+        }
+    }
+    Some((aspa.start(), None))
+}
+
 fn sem_anotacoes_finais(s: &str) -> &str {
     let aparar = |c: char| c.is_whitespace() || matches!(c, '.' | ';' | ',');
     let mut texto = s.trim_end_matches(aparar);
@@ -302,7 +353,7 @@ fn partes_dispositivos_inline(s: &str) -> Vec<String> {
         incisos.iter().filter(|(_, _, conjunto)| *conjunto).map(|(p, _, _)| *p).collect()
     };
     for m in RE_PAR_INLINE.find_iter(s) {
-        if m.start() == 0 || !s[..m.start()].trim_end().ends_with(['.', ';']) {
+        if m.start() == 0 || !termina_dispositivo(&s[..m.start()]) {
             continue;
         }
         let depois = s[m.end()..].trim_start_matches([' ', '-', '–', '—']);
@@ -505,6 +556,7 @@ fn parse_com(texto: &str, exigir_artigo_em_alteracao: bool) -> Norma {
         linhas_fonte,
         artigos_seq: Vec::new(),
         linha_anexo: None,
+        citacoes_inline: HashMap::new(),
     };
 
     let mut seg = 0usize;
@@ -581,6 +633,17 @@ fn parse_com(texto: &str, exigir_artigo_em_alteracao: bool) -> Norma {
         alheio = Cursor::default();
 
         let texto = RE_PROVENIENCIA.replace(&s, "");
+        let mut proprio = texto.clone();
+        if let Some((inicio, fim)) = artigo(&texto).and_then(|_| citacao_inline(&texto)) {
+            n.citacoes_inline.insert(i, (inicio, fim.unwrap_or(s.len()).min(s.len())));
+            let resto = fim.map_or("", |f| &texto[f..]);
+            if fim.is_none() {
+                em_citacao = true;
+                abertura = texto[inicio..].chars().next().unwrap();
+                citacao_multipla = false;
+            }
+            proprio = format!("{} {resto}", &texto[..inicio]).into();
+        }
         if cur.art.is_some() && !riscada {
             let titulo = texto.trim_start_matches('#').trim_start();
             if RE_ANEXO.is_match(titulo) {
@@ -599,7 +662,7 @@ fn parse_com(texto: &str, exigir_artigo_em_alteracao: bool) -> Norma {
         let tinha_art = cur.art.is_some();
 
         let mut leu_algum = false;
-        for parte in partes_dispositivos_inline(&texto) {
+        for parte in partes_dispositivos_inline(&proprio) {
             let parte = parte.trim();
             if parte.is_empty() {
                 continue;
@@ -747,6 +810,26 @@ mod tests {
         let normalizado = crate::grafo::normalizar_fonte_para_grafo(&texto);
         let n = parse(&normalizado);
         assert!(n.caminhos[0].contains("art:1636"));
+    }
+
+    #[test]
+    fn constituicao_de_mato_grosso_resiste_a_cabecalho_e_emendas_anexadas() {
+        let n = acervo("estaduais/MT/br-mt-constituicao-1989.md");
+        let c = &n.caminhos[0];
+        // § 1º depois de "(Acrescentado pela EC nº 92 ...)", com cabeçalho de página
+        // entre os incisos II e III; "IV-" sem espaço antes do travessão.
+        for k in ["art:140-A/par:1/inc:2", "art:140-A/par:1/inc:3", "art:248/inc:3", "art:248/inc:5"] {
+            assert!(c.contains(k), "falta {k}");
+        }
+        assert!(!c.contains("art:140-A/inc:3"));
+        // EC nº 82 transcreve os §§ 15 a 20 do art. 164 no meio da linha do seu art. 1º.
+        let (linha, _) = n.corpo.iter().enumerate()
+            .find(|(_, s)| s.starts_with("Art. 1º Fica alterado o art. 164")).unwrap();
+        let (inicio, fim) = n.citacoes_inline[&(linha + 1)];
+        assert!(n.corpo[linha][inicio..fim].starts_with("“Art. 164"));
+        assert!(n.corpo[linha + 1..].iter().find(|s| s.starts_with("IV - fiscalizada"))
+            .is_some_and(|s| s.ends_with('”')));
+        assert!(n.linhas_citadas.contains(&(linha + 5)));
     }
 
     #[test]

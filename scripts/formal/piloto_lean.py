@@ -15,31 +15,33 @@ EDICOES = [
     "federal/edicoes/br-federal-lei-complementar-2006-12-14-123-planalto.md",
     "federal/br-federal-constituicao-1988-10-05.md",
 ]
+# Casos confirmados do dourado: (id, alvo, encontrado_em). A chave do dourado é
+# (tipo, id) e a linha não participa: edições do acervo deslocam o trecho.
 CONFIRMADOS = {
     "estaduais/AC/br-ac-norma-4167.md": [
-        (0, 23, "art:10", None),
+        (0, "art:10", None),
     ],
     "estaduais/BA/br-ba-norma-112434.md": [
-        (2, 57, "art:1/inc:2", "art:1/par:unico/inc:2"),
+        (2, "art:1/inc:2", "art:1/par:unico/inc:2"),
     ],
     "estaduais/GO/br-go-norma-111980.md": [
-        (16, 237, "art:8/par:1", None),
-        (17, 257, "art:8/par:1", None),
+        (16, "art:8/par:1", None),
+        (17, "art:8/par:1", None),
     ],
     "estaduais/MG/br-mg-decreto-2014-12-15-46668.md": [
-        (36, 535, "art:70/inc:2/ali:c", None),
-        (37, 537, "art:70/inc:1/ali:b", None),
+        (36, "art:70/inc:2/ali:c", None),
+        (37, "art:70/inc:1/ali:b", None),
     ],
     "estaduais/PE/br-pe-norma-60965.md": [
-        (50, 85, "art:3-A/inc:1/ali:c", None),
-        (51, 89, "art:3/inc:2/ali:c", None),
+        (50, "art:3-A/inc:1/ali:c", None),
+        (51, "art:3/inc:2/ali:c", None),
     ],
     "federal/br-federal-lei-2023-06-14-14596.md": [
-        (85, 239, "art:16/inc:1", "art:16/par:2/inc:1"),
+        (85, "art:16/inc:1", "art:16/par:2/inc:1"),
     ],
     "municipais/5218805/br-municipal-5218805-norma-115923.md": [
-        (117, 57, "art:30", None),
-        (118, 279, "art:3/inc:9", None),
+        (117, "art:30", None),
+        (118, "art:3/inc:9", None),
     ],
 }
 TIPOS = {"interna-inexistente", "interna-deslocada", "interna-revogada", "interna-vetada"}
@@ -98,33 +100,34 @@ def conferir_teoremas(saida, certificados):
 
 
 def conferir_confirmados(certificados, golden):
+    revisados = {}
     if golden is not None:
-        ids = {
-            (r["norma_arquivo"], r["id"]) for r in golden
-            if r["veredito"] == "confirmado" and r["norma_arquivo"] in CONFIRMADOS
-            and r["tipo"] in TIPOS - {"interna-vetada"}
-        }
+        for r in golden:
+            if r["veredito"] == "confirmado" and r["norma_arquivo"] in CONFIRMADOS and r["tipo"] in TIPOS:
+                revisados[(r["tipo"], r["id"])] = r
+        ids = {(r["norma_arquivo"], r["id"]) for (tipo, _), r in revisados.items() if tipo != "interna-vetada"}
         esperados = {(path, caso[0]) for path, casos in CONFIRMADOS.items() for caso in casos}
         if ids != esperados:
             raise SystemExit(f"cobertura do golden divergente: {ids ^ esperados}")
     for path, amostra in CONFIRMADOS.items():
-        for numero, linha, alvo, outro in amostra:
+        for numero, alvo, outro in amostra:
             tipo = "interna-deslocada" if outro else "interna-inexistente"
+            revisado = revisados.get((tipo, numero))
+            if golden is not None and (
+                revisado is None
+                or (revisado["norma_arquivo"], revisado.get("alvo"), revisado.get("encontrado_em"))
+                != (path, alvo, outro)
+            ):
+                raise SystemExit(f"golden {tipo}:{numero}: divergência com o registro revisado")
             iguais = [
                 r for r in certificados
-                if (r["path"], r["linha"], r["tipo"], r["alvo"], r["encontrado_em"])
-                == (path, linha, tipo, alvo, outro)
+                if (r["path"], r["tipo"], r["alvo"], r["encontrado_em"]) == (path, tipo, alvo, outro)
+                and (revisado is None or r["trecho"] == revisado["trecho"])
             ]
-            if len(iguais) != 1:
-                raise SystemExit(f"golden {numero}: esperada uma quebra para {path}:{linha}")
-            if golden is not None and not any(
-                r["id"] == numero and r["veredito"] == "confirmado"
-                and (r["norma_arquivo"], r["tipo"], r.get("alvo"), r.get("encontrado_em"), r["trecho"])
-                == (path, tipo, alvo, outro, iguais[0]["trecho"])
-                for r in golden
-            ):
-                raise SystemExit(f"golden {numero}: divergência com o registro revisado")
-            print(f"golden {numero} → {iguais[0]['teorema']}")
+            if not iguais:
+                raise SystemExit(f"golden {tipo}:{numero}: esperada uma quebra para {path} → {alvo}")
+            linhas = ", ".join(str(r["linha"]) for r in iguais)
+            print(f"golden {tipo}:{numero} → {iguais[0]['teorema']} (linha {linhas})")
 
 
 PLS = {
