@@ -13,7 +13,8 @@ CIDADE DE ARACAJU
 CÂMARA MUNICIPAL DE ARACAJU
 LEI ORGÂNICA DO MUNICÍPIO DE
 ARACAJU
-19902
+1990
+
 LEI ORGÂNICA DO MUNICÍPIO DE ARACAJU
 PREÂMBULO
 Nós, representantes do povo do Município de Aracaju,
@@ -25,7 +26,8 @@ democracia participativa, de proteger e estimular a prática da
 cidadania, sob o fundamento dos ideais de liberdade e justiça
 popular, em consonância com a construção do estado de direito
 e de uma cidade justa, humana e solidária, promulgamos sob a
-proteção de Deus, a seguinte Lei Orgânica Municipal:3
+proteção de Deus, a seguinte Lei Orgânica Municipal:
+
 SUMÁRIO
 PREÂMBULO
 TÍTULO I - Dos princípios fundamentais (Art. 1º a 6º-A)
@@ -55,7 +57,8 @@ Subseção II – Da Câmara Municipal (art. 83 a 89)
 Subseção III – Das Atribuições da Câmara Municipal (art. 90 a 91)
 Subseção IV – Dos Vereadores (art. 92 a 99)
 Subseção V – Das Comissões (art. 100 a 101)
-Subseção VI – Do Processo Legislativo (art. 102 a 111)4
+Subseção VI – Do Processo Legislativo (art. 102 a 111)
+
 Seção II
 Do Poder Executivo
 Subseção I – Das Disposições Gerais (art. 112 a 119)
@@ -87,7 +90,8 @@ Seção VI – Da Política Habitacional (art. 245 a 249)
 CAPÍTULO III - Da Política Rural (art. 250 a 254)
 CAPÍTULO IV - Da Política Ambiental (art. 255 a 279)
 CAPÍTULO V - Da Política de Abastecimento (art. 280 a 283)
-TÍTULO V - Da Ordem Social5
+TÍTULO V - Da Ordem Social
+
 CAPÍTULO I - Das Disposições Gerais (art. 284)
 CAPÍTULO II - Da Política Municipal de Saúde e Saneamento Básico (art.
 285 a 292)
@@ -100,7 +104,8 @@ CAPÍTULO VIII - Da Juventude (art. 335-A a 335-B)
 TÍTULO VI - Das Disposições Gerais (art. 336 a 337)
 ATO DAS DISPOSIÇÕES TRANSITÓRIAS (art. 1º a 32)
 TÍTULO I
-DOS PRINCÍPIOS FUNDAMENTAIS6
+DOS PRINCÍPIOS FUNDAMENTAIS
+
 Art. 1º O Município de Aracaju integra, com autonomia político-
 administrativa e financeira, o Estado de Sergipe, membro da República Federativa do
 Brasil.
@@ -136,7 +141,8 @@ VI – ação fiscalizadora sobre a administração pública.
 representantes eleitos pelo sufrágio universal e pelo voto direto e secreto, com igual
 valor para todos, na forma da Legislação Federal.
 Art. 4º O Município reconhece, protege e estimula as organizações sociais e de
-massa, surgidas no processo histórico das lutas de nosso povo e que agrupam os7
+massa, surgidas no processo histórico das lutas de nosso povo e que agrupam os
+
 diferentes setores da população, representam interesses gerais e específicos e os que
 incorporam o trabalho de edificação, consolidação e defesa da sociedade democrática.
 Art. 5º O Município concorrerá, nos limites de sua competência, para a
@@ -172,7 +178,8 @@ assistência aos desamparados, ao transporte, à habitação e ao meio ambiente
 equilibrado.
 Art. 7º É assegurado a todo habitante do Município, nos termos das
 Constituições Federal, Estadual e desta Lei Orgânica, o direito à educação, à saúde,
-ao trabalho, ao lazer, à segurança, à previdência social, à proteção à maternidade, à8
+ao trabalho, ao lazer, à segurança, à previdência social, à proteção à maternidade, à
+
 assistência aos desamparados, ao transporte, à habitação, ao meio ambiente
 equilibrado e ao acesso universalizado à internet.
  Modificado pela Emenda à Lei Orgânica nº 62/2019.
@@ -206,7 +213,8 @@ Art. 13. O Poder Público Municipal proibirá todo e qualquer ato
 discriminatório em seus órgãos e entidades, combatendo toda e qualquer prática
 racista, e estabelecerá formas de punição.
 Parágrafo único. O disposto no caput deste artigo aplicar-se-á, também, a
-outros estabelecimentos de uso público que pratiquem tais atos.9
+outros estabelecimentos de uso público que pratiquem tais atos.
+
 Art. 14. O Poder Público assegurará a participação de organizações e
 lideranças populares na elaboração de políticas, planos, programas e projetos de
 desenvolvimento urbano, a qual será viabilizada mediante os seguintes instrumentos:
@@ -240,7 +248,8 @@ III – organização de seu Governo e Administração;
 IV – eleição de Vereadores.
  Inserido pela Emenda à Lei Orgânica nº 61/2018.
 Seção II
-Da Competência do Município10
+Da Competência do Município
+
 Art. 19. Compete ao Município, além de outras atribuições:
 I – legislar sobre assuntos de interesse local;
 II – suplementar as legislações federal e estadual, no que couber;
@@ -281,7 +290,8 @@ particularmente, melhor aproveitamento da terra;
 XV – fiscalizar a produção, a conservação, o comércio e o transporte de
 gêneros alimentícios e produtos farmacêuticos destinados ao abastecimento público,
 bem como de substâncias potencialmente nocivas ao meio ambiente, à saúde, à
-segurança e ao bem-estar da população;11
+segurança e ao bem-estar da população;
+
 XVI – acompanhar e fiscalizar as concessões de direitos de pesquisas e
 exploração de recursos hídricos e minerais em seu território;
 XVII – fiscalizar quaisquer atividades passíveis de licença pelo Município;
@@ -323,7 +333,8 @@ XXII – participar, autorizado por lei municipal, de criação de entidades
 intermunicipais, para realização de obras, exercício de atividade ou execução de
 serviço específico de interesse comum;
 XXXIII – associar-se a outros municípios do mesmo complexo geoeconômico-
-social, mediante convênio previamente aprovado pela Câmara, para gestão de12
+social, mediante convênio previamente aprovado pela Câmara, para gestão de
+
 funções públicas ou serviços de interesse comum, de forma permanente ou
 transitória;
 XXXIV – denominar seus logradouros, ficando vedada a utilização de nomes
@@ -362,7 +373,8 @@ inventário analítico em cada unidade administrativa, com escrituração sinté
 § 4º Os bens serão avaliados pelos respectivos valores do mercado.
 § 5º Para fins de atualização física e monetária e de controle, os bens serão
 inventariados:
-a) de modo geral e anualmente, todos os bens móveis e imóveis;13
+a) de modo geral e anualmente, todos os bens móveis e imóveis;
+
 b) quando da substituição dos respectivos responsáveis pelos bens móveis.
 § 6º Ficam excluídos deste inventário os bens cuja vida provável seja inferior a
 dois anos.
@@ -401,7 +413,8 @@ b) cessão não onerosa;
 c) doação.
 § 4º A ocupação gratuita de imóvel do domínio do Município, ou sob sua
 guarda ou responsabilidade, só é permitida a servidores que a isso sejam obrigados,
-por força das próprias funções, enquanto as exercerem, e de acordo com disposição14
+por força das próprias funções, enquanto as exercerem, e de acordo com disposição
+
 expressa em lei, onde se garantirá à Fazenda Pública o ressarcimento de quaisquer
 prejuízos decorrentes da ocupação, uma vez cessado o seu fundamento.
 § 5º Ao órgão do Patrimônio Municipal incumbem, na forma que prescrever o
@@ -440,7 +453,8 @@ responsabilidade dos funcionários envolvidos.
 cassará a autorização, indiciando o Prefeito em crime de responsabilidade.
 Art. 25. A autoridade que, por descaso administrativo ou omissão, permitir
 que os bens públicos sejam turbados por terceiros através de qualquer meio, assim
-como deixar de contestar usucapião nos imóveis do Município, responderá por crime15
+como deixar de contestar usucapião nos imóveis do Município, responderá por crime
+
 de responsabilidade, sem prejuízo de outras medidas judiciais ou administrativas
 cabíveis.
 Parágrafo único. A mesma penalidade será aplicada à autoridade que permitir
@@ -475,7 +489,8 @@ e deve ser precedida de projetos elaborados segundo as normas técnicas adequada
 devidamente licenciados.
 § 2º A construção de edifícios e obras públicas deve obedecer aos princípios de
 economicidade, simplicidade e adequação ao espaço circunvizinho e ao meio
-ambiente e só se sujeitará às exigências e limitações constantes na legislação.16
+ambiente e só se sujeitará às exigências e limitações constantes na legislação.
+
 Art. 30. As obras públicas poderão ser executadas diretamente pela Prefeitura,
 por suas autarquias e entidades paraestatais e, indiretamente, por terceiros, mediante
 licitação.
@@ -512,7 +527,8 @@ ou servidor do Município que comandar a operação será responsável pela soli
 obra, por um prazo de cinco anos, salvo hipóteses de casos fortuito, ou força maior.
 Parágrafo único. Constatada a falta de solidez a que se refere o caput deste
 artigo, os órgãos jurídicos do Município, sob pena de responsabilidade de seus
-dirigentes, promoverão o ressarcimento dos prejuízos.17
+dirigentes, promoverão o ressarcimento dos prejuízos.
+
 Art. 34. Não será permitida a urbanização que impeça o livre e franco acesso
 público às praias, ao mar, rios e canais.
 Art. 35. Abertura, alargamento, alinhamento ou nivelamento de vias públicas
@@ -545,7 +561,8 @@ que se revelarem insuficientes para o atendimento dos usuários.
 Parágrafo único. A retomada ou encampação dos serviços podem ser
 declaradas por ato unilateral do Prefeito, com a autorização da Câmara Municipal.
 Art. 41. O Prefeito poderá decretar intervenção na empresa concessionária ou
-permissionária nos seguintes casos:18
+permissionária nos seguintes casos:
+
 I – irregularidade administrativa na empresa concessionária ou permissionária
 que comprometa os serviços prestados aos usuários;
 II – descumprimento das cláusulas contratuais;
@@ -581,7 +598,8 @@ Da Licitação
 Art. 46. Todos os órgãos da Administração Pública Municipal, direta e indireta,
 ficam obrigados a proceder a licitação para a execução de obras, realização de
 compras e contratação de serviços, ressalvados os casos de isenções ou dispensa
-prevista em lei.19
+prevista em lei.
+
 § 1º A licitação obedecerá às disposições das legislações pertinentes federal e
 estadual.
 § 2º Transcorridos quinze dias da homologação do resultado da licitação, o
@@ -619,7 +637,8 @@ serviços, para execução de atividades permanentes que possam ser exercidas po
 servidores públicos, se não existir no órgão ou entidade o cargo cujas atribuições
 forem o objeto da contratação, ou se, existindo esse cargo, a quantidade dos seus
 ocupantes, com expressa justificação, não seja suficiente para executar as atividades
-necessárias.20
+necessárias.
+
 Parágrafo único. A contratação de serviços de pessoal de terceiros de que
 trata o caput deste artigo não atingirá as atividades fim com funções que exijam
 curso de nível superior, nível técnico e de 2º grau. No cumprimento previsto neste
@@ -656,7 +675,8 @@ I - obter empréstimos bancários cuja liquidação do débito ultrapasse o
 exercício financeiro anual;
 II - conceder aumento salarial cuja majoração, escalonamento ou parcela
 entrem em vigor após o exercício financeiro anual, ressalvando o previsto no artigo
-95 e artigo 119 desta Lei.21
+95 e artigo 119 desta Lei.
+
 Parágrafo único. Serão nulos os atos praticados em desacordo com o presente
 artigo, responsabilizado o administrador pelo dano que causar ao Município sem
 prejuízo de outras sanções legais.
@@ -694,7 +714,8 @@ Municipal Popular.
 Art. 53. A publicidade das leis e atos municipais será feita no Diário Oficial do
 Município e, se não o houver, no órgão oficial do Estado.
 Parágrafo único. A publicidade dos atos, programas, obras, serviços e
-campanhas dos órgãos públicos deverá ter caráter educativo, informativo ou de22
+campanhas dos órgãos públicos deverá ter caráter educativo, informativo ou de
+
 orientação social, dela não podendo constar nomes, símbolos ou imagens que
 caracterizem promoção pessoal de autoridades ou servidores públicos.
 Art. 54. Os atos administrativos de competência do Prefeito devem ser
@@ -733,7 +754,8 @@ Parágrafo único. As certidões podem ser apensadas a cópias de contratos e
 fundamentos de decisões, se assim pleitear o requerente.
 Art. 56. Os cargos em comissão de livre nomeação e exoneração são aqueles
 subordinados diretamente aos Secretários Municipais e ao Prefeito.
-§ 1º São os seguintes os cargos caracterizados neste artigo:23
+§ 1º São os seguintes os cargos caracterizados neste artigo:
+
 I – secretários municipais;
 II – chefes de departamentos;
 III – diretores de autarquias;
@@ -770,7 +792,8 @@ II – empresa pública;
 III – sociedade de economia mista;
 IV – fundação pública;
 V – demais entidades de direito privado sob o controle direto e indireto do
-Município.24
+Município.
+
 Art. 60. A exploração de atividade econômica pelo Município, através das
 empresas públicas, de economia mista e outras entidades somente é permitida
 quando necessária e justificada por relevante interesse coletivo, com autorização e
@@ -807,7 +830,8 @@ feitas pelo Poder Legislativo.
 § 2º É vedada a realização de consulta popular nos quatro meses que
 antecedem as eleições para qualquer nível de Governo.
 § 3º As consultas serão regulamentadas no âmbito de cada Poder.
- Modificado pela Emenda à Lei Orgânica nº 15/1994.25
+ Modificado pela Emenda à Lei Orgânica nº 15/1994.
+
 Art. 64. O Prefeito Municipal proclamará o resultado da consulta popular, que
 será considerada como decisão sobre a questão proposta, devendo o governo
 municipal, quando couber, adotar as providências legais para a sua consecução.
@@ -844,7 +868,8 @@ Art. 67. O Município deverá proporcionar treinamento, desenvolvimento e
 capacitação de recursos humanos, devendo a Lei Orçamentária definir o percentual
 que para isto será destinado.
 Art. 68. Os vencimentos do funcionalismo público serão reajustados visando a
-manter o seu real valor, de acordo com a política salarial vigente, não sendo26
+manter o seu real valor, de acordo com a política salarial vigente, não sendo
+
 permitida remuneração inferior ao piso nacional de salário ou quaisquer formas para
 completá-lo.
 § 1º O Executivo Municipal deve elaborar calendário de pagamento que não
@@ -881,7 +906,8 @@ I – com as vantagens da comissão ou função gratificada, em cujo exercício 
 achar, desde que o esteja exercendo há mãos de cinco anos ininterruptos;
 II – com idênticas vantagens, desde que o exercício do cargo em comissão ou
 da função gratificada tenha compreendido um período de dês anos, ininterruptos ou
-não, desde quando no ato da aposentadoria se encontre no exercício efetivo do cargo.27
+não, desde quando no ato da aposentadoria se encontre no exercício efetivo do cargo.
+
 I – serão incorporadas aos proventos do servidor público, quando do ato de
 sua aposentadoria, as vantagens pecuniárias do cargo em comissão ou função
 gratificada, desde que os tenha exercido durante cinco anos ininterruptos ou oito
@@ -916,7 +942,8 @@ de 1998.
 Art. 74. O quadro de pessoal do município, na administração direta e indireta,
 obedecerá à proporção limite de ter um servidor para cada cinquenta habitantes.
 Art. 75. O Município poderá instituir contribuição cobrada de seus servidores
-para custeio, em benefício destes, de sistema de previdência e assistência social.28
+para custeio, em benefício destes, de sistema de previdência e assistência social.
+
 Art. 76. Fica assegurado o acesso das entidades representativas dos servidores
 do Município à contabilidade da Prefeitura, bem como a qualquer informação de
 interesse dos servidores.
@@ -954,7 +981,8 @@ buscar, quando possível, a eficiência através de metas de desempenho, sendo v
 a percepção de remuneração ou subsídio, incluídas as vantagens pessoais ou outras
 de qualquer natureza, acima do limite de que trata o §12, art. 37, da Constituição
 Federal.
- Acrescido pela Emenda à Lei Orgânica nº 68/2022.29
+ Acrescido pela Emenda à Lei Orgânica nº 68/2022.
+
 CAPÍTULO II
 DA ORGANIZAÇÃO DOS PODERES
 Seção I
@@ -987,7 +1015,8 @@ Art. 82. As deliberações da Câmara serão proferidas por maioria simples,
 estando presente a maioria absoluta dos seus membros, salvo disposições contrárias
 inseridas nesta Lei Orgânica.
 Subseção II
-Da Câmara Municipal30
+Da Câmara Municipal
+
 Art. 83. Imediatamente depois da posse, os Vereadores reunir-se-ão, sob à
 Presidência do mais votado entre os presentes e, havendo maioria absoluta dos
 membros da Câmara, elegerão os componentes da Mesa Diretora.
@@ -1021,7 +1050,8 @@ disposições desta Lei Orgânica e o que a respeito estabelecer o Regimento Int
 Câmara Municipal.
  Modificado pela Emenda à Lei Orgânica nº 61/2018.
 Art. 84. A eleição para renovação da Mesa Diretora realizar-se-á em Sessão
-Especial, até o dia 31 de dezembro do segundo ano da legislatura, observadas as31
+Especial, até o dia 31 de dezembro do segundo ano da legislatura, observadas as
+
 demais disposições desta Lei Orgânica e o que a respeito estabelecer o Regimento
 Interno da Câmara Municipal.
  Modificado pela Emenda à Lei Orgânica nº 66/2021.
@@ -1055,7 +1085,8 @@ de qualquer de seus membros para o mesmo cargo.
 Art. 87. Caberá ao Regimento Interno definir a competência da Mesa Diretora
 e da Presidência da Câmara.
 Art. 88. A Câmara Municipal reunir-se-á, anualmente, em sua sede, na cidade
-de Aracaju, de 15 de fevereiro a 30 de junho e de 1º de agosto a 15 de dezembro.32
+de Aracaju, de 15 de fevereiro a 30 de junho e de 1º de agosto a 15 de dezembro.
+
 Art. 88. A Câmara Municipal de Aracaju reunir-se-á, anualmente, em sua sede,
 na Cidade de Aracaju, de 2 de fevereiro a 17 de julho e de 1º de agosto a 22 de
 dezembro.
@@ -1093,7 +1124,8 @@ d) delimitação do perímetro urbano;
 e) criação, transformação e extinção de cargos, empregos e funções públicas na
 administração direta, autárquica e fundacional e fixação da remuneração e do quadro
 funcional e de empregos, observados os pagamentos estabelecidos na Lei de
-Diretrizes Orçamentárias;33
+Diretrizes Orçamentárias;
+
 f) criação, estruturação e definição de atribuições, das Secretarias Municipais e
 cargos de direção de outros órgãos da administração direta e indireta;
 g) denominação de ruas, vias e logradouros;
@@ -1133,7 +1165,8 @@ legislatura subsequente;
 Modificado pela Emenda à Lei Orgânica nº 61/2018.
 IX – sustar os atos normativos do Executivo Municipal que exorbitem do
 poder regulamentar ou dos limites de delegação legislativa;
-X – deliberar sobre veto do Prefeito;34
+X – deliberar sobre veto do Prefeito;
+
 XI – julgar contas prestadas pelo Governo Municipal e apreciar relatórios
 sobre execução do plano do Executivo Municipal;
 XII – fiscalizar e controlar, diretamente, os atos do Executivo, da
@@ -1173,7 +1206,8 @@ Legislativo Municipal;
 II – nomear, exonerar, promover, admitir, suspender e demitir funcionários da
 Câmara Municipal de Aracaju, conceder-lhes férias, licenças, abono de faltas,
 acréscimos de vencimentos determinados por lei e promover-lhes a responsabilidade
-administrativa, civil e criminal;35
+administrativa, civil e criminal;
+
 III – superintender os serviços da Secretaria da Câmara e ordenar, nos limites
 do orçamento, as suas despesas e requisitar o numerário ao Poder Executivo
 Municipal;
@@ -1215,7 +1249,8 @@ IV – anotar o tempo e o número de vezes que cada Vereador falar sobre o
 assunto em discussão;
 V- auxiliar o Primeiro Secretário na verificação da votação nominal e nas
 eleições.
- Inseridos pela Emenda à Lei Orgânica nº 46/2010.36
+ Inseridos pela Emenda à Lei Orgânica nº 46/2010.
+
 Subseção IV
 Dos Vereadores
 Art. 92. O Vereador é inviolável por suas opiniões, palavras e votos, no
@@ -1253,7 +1288,8 @@ cinco por cento daquela estabelecida, em espécie, a qualquer título, para os
 Deputados Estaduais.
  Inserido pela Emenda à Lei Orgânica nº 20/1994.
 § 4º Os índices aplicados no reajuste do funcionalismo municipal, e que
-servem para o limite de que trata o artigo 13, inciso VI, letra “c” da Constituição do37
+servem para o limite de que trata o artigo 13, inciso VI, letra “c” da Constituição do
+
 Estado, serão computados desde o momento em que a Resolução que fixar a dita
 remuneração for aprovada.
  Inserido pela Emenda à Lei Orgânica nº 23/1995.
@@ -1292,7 +1328,8 @@ mista ou empresa concessionária de serviço público;
 II – desde a posse:
 a) ser proprietário, controlador ou diretor de empresa que goze de favor
 decorrente de contrato com pessoa jurídica de direito público ou nela exercer função
-remunerada;38
+remunerada;
+
 b) patrocinar causas em que sejam interessadas quaisquer das entidades a que
 se refere o inciso anterior;
 c) exercer cargo, função ou emprego remunerado, inclusive os que sejam
@@ -1331,7 +1368,8 @@ da coletividade;
 IV – incorrer em outros casos definidos no Regimento Interno.
 Art. 99. Não perderá o mandato o Vereador:
 I – investido no cargo de Ministro de Estado, Secretário de Estado, Secretário
-do Município ou Prefeito, na hipótese prevista no artigo 114 desta lei.39
+do Município ou Prefeito, na hipótese prevista no artigo 114 desta lei.
+
 I – investido no cargo de Ministro de Estado, Secretário de Estado, Secretário
 do Município, Prefeito ou Diretor de Autarquia, Empresa Pública ou Fundação
 Pública, Federal, Estadual ou Municipal, Procurador de Justiça e Procurador Geral
@@ -1370,7 +1408,8 @@ Ministério Público para que promova a responsabilidade civil ou criminal dos
 indiciados.
 § 2º Todos os órgãos do Município têm a obrigação de prestar, no prazo de
 quinze dias, informações solicitadas pelas comissões de inquérito, bem como
-fornecer os documentos solicitados.40
+fornecer os documentos solicitados.
+
 Subseção VI
 Do Processo Legislativo
 Art. 102. O Processo Legislativo compreende a elaboração de:
@@ -1408,7 +1447,8 @@ de eleitorado municipal.
 § 1º A lei ordinária estabelecerá os parâmetros para disciplinar o veto popular.
 § 2º Os projetos de lei apresentados por iniciativa popular terão prioridade de
 inscrição na ordem do dia, com a garantia da participação de representante dos
-eleitores subscritores na defesa em plenário da matéria apresentada.41
+eleitores subscritores na defesa em plenário da matéria apresentada.
+
 § 3º Em caso de parecer contrário à tramitação da matéria, por parte das
 comissões onde deva tramitar, a propositura de iniciativa popular deve ir ao plenário
 para decisão final.
@@ -1445,7 +1485,8 @@ projetos de leis complementares.
 recesso da Câmara Municipal.
  Modificado pela Emenda à Lei Orgânica nº 56/2013.
 Art. 109. Depois de concluída a votação, a Câmara Municipal enviará o projeto
-ao Prefeito o qual, aquiescendo, sancioná-lo-á.42
+ao Prefeito o qual, aquiescendo, sancioná-lo-á.
+
 § 1º Se o Prefeito considerar o projeto, no todo ou em parte, inconstitucional
 ou contrário ao interesse público, vetá-lo-á, total ou parcialmente, no prazo de quinze
 dias úteis, contados da data do recebimento, e comunicará, dentro de quarenta e oito
@@ -1483,7 +1524,8 @@ assuntos, para que se ultime a votação.
 Seção II
 Do Poder Executivo
 Subseção I
-Das Disposições Gerais43
+Das Disposições Gerais
+
 Art. 112. O Prefeito e o Vice-Prefeito serão eleitos, simultaneamente, dentre
 brasileiros, no exercício de seus direitos políticos, por eleição direta, em sufrágio
 universal secreto, até noventa dias antes do término do mandato vigente, aplicadas
@@ -1517,7 +1559,8 @@ Art. 116. O Prefeito e o Vice-Prefeito não poderão, sem licença da Câmara
 Municipal, ausentar-se do Município por mais de dez dias consecutivos, sob pena de
 perda do cargo.
 Parágrafo único. Em caso de licença por mais de dez dias do Prefeito, assume
-o Vice-Prefeito e, de ambos, serão sucessivamente chamados ao exercício da chefia44
+o Vice-Prefeito e, de ambos, serão sucessivamente chamados ao exercício da chefia
+
 do Executivo Municipal o Presidente, o Vice-Presidente e o Primeiro Secretário da
 Câmara Municipal.
 § 1º Em caso de licença por mais de dez dias do Prefeito assume o Vice-
@@ -1554,7 +1597,8 @@ a) ser proprietário, controlador ou diretor de empresa que goze favor
 decorrente de contrato com pessoa jurídica de direito público ou nela exercer função
 remunerada;
 b) patrocinar causas em que sejam interessadas quaisquer das entidades a que
-se refere a alínea “a” do inciso I.45
+se refere a alínea “a” do inciso I.
+
 Art. 119. A remuneração do Prefeito e do Vice-Prefeito será fixada pela
 Câmara Municipal em cada legislatura, para a subsequente, observando o que
 dispõem as Constituições Federal e Estadual.
@@ -1593,7 +1637,8 @@ XI – enviar à Câmara Municipal o plano plurianual de investimentos, o projet
 de Lei de Diretrizes Orçamentárias e proposta de orçamento previstos nesta Lei
 Orgânica;
 XII – prestar contas, no prazo de cento e vinte dias, contados do encerramento
-do exercício financeiro;46
+do exercício financeiro;
+
 XIII – contrair empréstimos e realizar outras operações de crédito, depois de
 autorizados pela Câmara Municipal;
 XIV – celebrar e autorizar convênios e acordos com entidades públicas;
@@ -1631,7 +1676,8 @@ III – por abandono do cargo, salvo por motivo justificado;
 IV – quando perder ou tiver suspensos os direitos políticos;
 V – quando o procedimento for declarado incompatível com o decoro
 administrativo.
-§ 1º É considerado comportamento indecoroso:47
+§ 1º É considerado comportamento indecoroso:
+
 I – proceder publicamente contra os bons costumes e os valores de
 convivência social;
 II – o abuso de prerrogativas asseguradas ao Chefe do Executivo Municipal;
@@ -1668,7 +1714,8 @@ fornecimento de declarações falsas;
 VI – praticar atos pertinentes às atribuições que lhe forem outorgadas ou
 delegadas pelo Prefeito;
 VII – cessar, através de poder de polícia administrativa, obras e serviços que
-atentam contra a legislação municipal.48
+atentam contra a legislação municipal.
+
 Art. 128. O Secretário Municipal será ordenador de despesa, sendo
 responsável civil e penalmente pela aplicação dos recursos que lhes forem conferidos.
 Parágrafo único. A responsabilidade de Secretário Municipal não ilide
@@ -1702,7 +1749,8 @@ controle externo e pelo sistema de controle interno de cada Poder.
 Parágrafo único. Prestará contas qualquer pessoa física ou entidade pública
 que utilize, arrecade, guarde, gerencie ou administre dinheiro, bens e valores
 públicos ou pelos quais o Município responda ou que, ainda em nome deste, assuma
-obrigações de natureza pecuniária.49
+obrigações de natureza pecuniária.
+
 Art. 130. O controle externo a cargo de Câmara Municipal será exercido com o
 auxílio do Tribunal de Contas do Estado e compreenderá a apreciação das contas do
 Prefeito, o desempenho das funções de auditoria financeira e orçamentária, bem
@@ -1737,7 +1785,8 @@ servidores municipais serão transferidos, imediatamente, para o órgão
 previdenciário.
 Parágrafo único. Se o órgão previdenciário se recusar a receber as
 contribuições por motivo de dívida, os recursos arrecadados serão colocados em
-cadernetas de poupança especial, de banco oficial, até a solução do litígio.50
+cadernetas de poupança especial, de banco oficial, até a solução do litígio.
+
 Art. 135. Todos os recursos do Município de Aracaju, inclusive as
 transferências, subvenções ou doações, serão depositados preferencialmente em
 estabelecimentos oficiais, ressalvados os casos previstos em lei.
@@ -1772,7 +1821,8 @@ IV – vendas a varejo de combustíveis líquidos e gasosos, exceto óleo diesel
 Parágrafo único. O imposto previsto no inciso II não incide sobre a
 transmissão dos bens ou direitos, quando incorporados ao patrimônio da pessoa
 jurídica, em realização de capital, nem sobre a transmissão de bens ou direitos
-decorrentes de fusão, incorporação, cisão ou extinção de pessoa jurídica, salvo se,51
+decorrentes de fusão, incorporação, cisão ou extinção de pessoa jurídica, salvo se,
+
 nesses casos a atividade preponderante do adquirente for a compra e venda desses
 bens ou direitos, locação de bens imóveis ou rendimento mercantil.
 Art. 140. O valor mínimo para a base de cálculo do imposto sobre transmissão
@@ -1806,7 +1856,8 @@ previdenciária só poderá ser concedida através de lei municipal específica.
 Art. 144. É vedado ao Município estabelecer diferenças tributárias entre bens e
 serviços de qualquer natureza, desde que não especificadas por lei.
 Art. 145. Qualquer isenção, redução de alíquota de tributo ou incentivos fiscais
-só poderão ser concedidos através de lei municipal.52
+só poderão ser concedidos através de lei municipal.
+
 Parágrafo único. A autoridade municipal que permitir a isenção tácita ou da
 base de cálculo responderá por crime de responsabilidade, sem prejuízo de outras
 sanções legais.
@@ -1840,7 +1891,8 @@ tenha, no máximo, cem metros quadrados.
 Art. 150. Os trabalhadores de baixa renda ou proprietários de única moradia
 com padrão mínimo de construção, através de critérios definidos em lei, podem ser,
 total ou parcialmente, dos impostos incidentes sobre os seus respectivos imóveis
-urbanos.53
+urbanos.
+
 Art. 150. Os trabalhadores de baixa renda ou proprietários de única moradia,
 com padrão mínimo de construção, através de critérios definidos em lei, são isentos,
 total ou parcialmente, dos impostos incidentes sobre os respectivos imóveis urbanos.
@@ -1873,7 +1925,8 @@ Orçamentária para apreciação do Poder Legislativo.
 Art. 156. O Poder Executivo terá a iniciativa das leis que estabelecerão:
 I – os planos plurianuais de investimentos;
 II – os orçamentos anuais;
-III – a Lei de Diretrizes Orçamentárias.54
+III – a Lei de Diretrizes Orçamentárias.
+
 Parágrafo único. A lei que instituir o plano plurianual estabelecerá, de forma
 regionalizada, as diretrizes, objetivos e metas da administração pública na órbita
 municipal.
@@ -1912,7 +1965,8 @@ regionalizados, contendo receita e despesa, inclusive com detalhamento das recei
 de aplicações em mercado de capital aberto ou qualquer outra receita de natureza
 financeira, tributária e creditícia.
 Parágrafo único. A lei orçamentária anual não conterá dispositivos estranhos
-à previsão da receita e à fixação da despesa, não se incluindo, nas proibições, a55
+à previsão da receita e à fixação da despesa, não se incluindo, nas proibições, a
+
 autorização para a abertura, desde que configurado o limite de créditos
 suplementares e contratação de operações financeiras por antecipação de receita, até
 o limite constitucional.
@@ -1950,7 +2004,8 @@ a) dotação para pessoal e seus encargos;
 b) serviço da dívida.
 III – sejam relacionados:
 a) com correção de erros ou omissões;
-b) com os dispositivos do texto do projeto de lei.56
+b) com os dispositivos do texto do projeto de lei.
+
 § 3º As emendas individuais de caráter impositivo ao projeto de lei
 orçamentária anual serão aprovadas no limite de 1,2% (um inteiro e dois décimos
 por cento) da receita corrente líquida prevista no projeto encaminhado pelo Poder
@@ -1992,7 +2047,8 @@ diretrizes orçamentárias, o montante previsto no § 5º deste artigo poderá s
 reduzido em até a mesma proporção da limitação incidente sobre o conjunto das
 demais despesas discricionárias.
 § 10º Eventuais remanejamentos referentes a emendas individuais de caráter
-impositivo somente podem ocorrer por manifestação expressa do autor, se ainda57
+impositivo somente podem ocorrer por manifestação expressa do autor, se ainda
+
 detentor do mandato de Vereador, ou, em não sendo, por deliberação do Plenário da
 Câmara Municipal.
  Acrescido pela Emenda à Lei Orgânica nº 69/2022.
@@ -2029,7 +2085,8 @@ I – autorização para abertura de créditos adicionais, devendo o Executivo
 atender, face às necessidades de adequação orçamentária;
 II – organização dos serviços administrativos de cada criação, transformação
 ou extinção de seus cargos ou função, adequando à realidade orçamentária da
-Câmara e fixação das respectivas remunerações.58
+Câmara e fixação das respectivas remunerações.
+
 Art. 168. Se o Executivo não enviar, dentro do prazo legal, o projeto de lei
 orçamentária, para apreciação do Legislativo, este poderá elaborar o seu próprio
 orçamento e adaptá-lo ao orçamento vigente, com os acréscimos que se fizerem
@@ -2063,7 +2120,8 @@ CAPÍTULO I
 DOS PRINCÍPIOS GERAIS
 Art. 171. A ordem econômica, fundamentada na valorização do trabalho
 humano e na livre iniciativa, tem por fim assegurar a todos existência digna,
-conforme os ditames da justiça social, observados os seguintes princípios:59
+conforme os ditames da justiça social, observados os seguintes princípios:
+
 I – autonomia municipal;
 II – propriedade privada;
 III – função social da propriedade;
@@ -2099,7 +2157,8 @@ Constituição Federal, é orientada pelas diretrizes e demais dispositivos cons
 desta lei.
 Art. 175. Para os efeitos desta Lei entende-se por:
 I – política urbana – o conjunto de princípios e ações que tenham como
-objetivo assegurar a todos o direito à cidade e a interação desta com o meio rural;60
+objetivo assegurar a todos o direito à cidade e a interação desta com o meio rural;
+
 II – direito à cidade – o conjunto de medidas que promovam a melhoria da
 qualidade de vida, mediante adequada ordenação de espaço urbano, e a fruição dos
 bens, serviços e equipamentos comunitários por todos os cidadãos;
@@ -2135,7 +2194,8 @@ I – retenção especulativa de solo não construído ou qualquer outra forma d
 deixá-lo subutilizado ou não utilizado;
 II – construção ou reconstrução com padrões inferiores aos estabelecidos no
 plano diretor de desenvolvimento urbano;
-III – desrespeito à preservação ambiental.61
+III – desrespeito à preservação ambiental.
+
 Art. 179. O desrespeito à função social da propriedade, conforme definido no
 artigo anterior, será punido pelo Poder Municipal, mediante aplicação sucessiva dos
 instrumentos anunciados, nesta Lei.
@@ -2174,7 +2234,8 @@ construído;
 XI – proteção, preservação e recuperação do patrimônio cultural, histórico,
 artístico, paisagístico e arqueológico;
 XII – cumprimento da função social da propriedade imobiliária, prevalecendo
-o coletivo sobre o exercício do direito de propriedade individual;62
+o coletivo sobre o exercício do direito de propriedade individual;
+
 XIII – racionalização do sistema viário mediante formulação e execução de
 planos específicos, através do plano diretor de desenvolvimento urbano e projetos
 setoriais;
@@ -2213,7 +2274,8 @@ IV – administrativos:
 a) reserva de áreas para utilização pública;
 b) regularização fundiária;
 c) regulamentar e licenciar as construções, obedecido o Plano Diretor de
-Desenvolvimento Urbano;63
+Desenvolvimento Urbano;
+
 d) regulamentar e autorizar o parcelamento ou remembramento do solo para
 fins urbanos, em observância ao Plano Diretor de Desenvolvimento Urbano;
 e) regulamentar e licenciar a afixação de cartazes, anúncios, emblemas e
@@ -2250,7 +2312,8 @@ obedecendo aos seguintes critérios:
 I – o prazo para parcelamento ou utilização não pode ser superior a 5 anos a
 partir da notificação;
 II – o prazo para edificação não pode ser superior a 10 anos a partir da
-notificação.64
+notificação.
+
 § 1º A lei complementar definirá, com base no Plano Diretor de
 Desenvolvimento Urbano, os critérios e parâmetros para o atendimento do disposto
 nos incisos I e II deste artigo.
@@ -2290,7 +2353,8 @@ Diretor de Desenvolvimento Urbano.
 observar os preceitos do Plano Diretor de Desenvolvimento Urbano e providenciar o
 respectivo registro no cartório da circunscrição imobiliária competente.
 § 4º A utilização da requisição urbanística prevista no caput deste artigo
-depende de autorização legislativa.65
+depende de autorização legislativa.
+
 Art. 187. Para proceder à requisição, o Município notificará o proprietário,
 cientificando-o dos termos e condições em que deve executar o empreendimento
 urbanístico.
@@ -2327,7 +2391,8 @@ urbanístico, salvo calamidade pública, obriga o Município a indenizar o propr
 pelos prejuízos causados.
 Art. 191. Na aplicação da requisição urbanística, o Município deverá garantir o
 acompanhamento pelos interessados, assegurando-lhes o acesso à documentação e
-projetos pertinentes.66
+projetos pertinentes.
+
 Art. 192. Fica permitida a requisição urbanística para fins de reurbanização,
 desde que o empreendimento seja aceito por dois terços dos proprietários atingidos,
 aplicando-se no que couber, as disposições contidas nesta Lei.
@@ -2362,7 +2427,8 @@ artigo as áreas destinadas a garagem coberta, na proporção de uma vaga por
 unidade habitacional.
 Art. 197. Toda vez que uma edificação ou estrutura proporcionar uma área de
 piso coberta, em qualquer nível, maior do que três vezes a área do terreno natural
-primitivo, haverá criação de solo.67
+primitivo, haverá criação de solo.
+
 Parágrafo único. Excluem-se do cômputo da área prevista no caput deste
 artigo as áreas destinadas a garagens e outras que venham a ser regulamentadas no
 Plano Diretor de Desenvolvimento Urbano.
@@ -2401,7 +2467,8 @@ municipais, por metro quadrado de área construída, além do coeficiente único
 equivalente a:
 I – para o coeficiente maior do que 03 e menor ou igual a 02 – isento;
 II – para o coeficiente maior do que 02 ou menor ou igual a 03 – 10% do valor
-de lançamento fiscal do metro quadrado de terreno objeto da construção;68
+de lançamento fiscal do metro quadrado de terreno objeto da construção;
+
 III - para o coeficiente maior do que 03 e menor ou igual a 06 – 25% do valor
 de lançamento fiscal por metro quadrado de terreno objeto da construção;
 IV – para o coeficiente maior que 06 – 50% do valor de lançamento fiscal por
@@ -2441,7 +2508,8 @@ no artigo 200;
 II – por doações ou legados provenientes de terceiros;
 III – por auxílio, subvenção ou contribuições de outros órgãos públicos;
 IV – pela importância que lhe foi destinada pelo Município;
-V – pelos recursos provenientes de sua aplicação;69
+V – pelos recursos provenientes de sua aplicação;
+
 VI – pela importância proveniente das multas administrativas, por atos lesivos
 ao meio ambiente e das taxas incidentes sobre a utilização dos recursos ambientais.
 § 3º O Fundo de Áreas Verdes, deve ser utilizado, com exclusividade, para
@@ -2478,7 +2546,8 @@ Art. 205. Fica criado o Conselho de Desenvolvimento Urbano, com o objetivo
 de propor diretrizes de política urbana e acompanhar o sistema de planejamento
 municipal.
 Parágrafo único. A lei definirá a composição e as competências do Conselho
-citado no caput deste artigo.70
+citado no caput deste artigo.
+
 Seção III
 Plano Diretor de Desenvolvimento Urbano
 Art. 206. O Município de Aracaju deve ter obrigatoriamente o Plano Diretor de
@@ -2514,7 +2583,8 @@ população e de suas atividades, num período subsequente de dez anos.
 III – exigir que os projetos de conversão de áreas rurais em urbanas, na forma
 da legislação em vigor, sejam previamente submetidos ao Conselho de
 Desenvolvimento Urbano e analisado à luz do Plano Diretor de Desenvolvimento
-Urbano;71
+Urbano;
+
 IV – designar as unidades de preservação ambiental e outras áreas protegidas
 por lei, discriminando as de preservação permanente;
 V – exigir, para aprovação de quaisquer projetos de lei que impliquem
@@ -2555,7 +2625,8 @@ c) áreas históricas ou naturais, em deterioração ou impróprias para tal uso
 d) áreas de preservação ambiental;
 e) áreas reservadas para fins especiais.
 XV – fixar limites mínimos e máximos para a reserva, pelo Poder Público, de
-áreas destinadas à ordenação do terreno do território, à implantação de72
+áreas destinadas à ordenação do terreno do território, à implantação de
+
 equipamentos urbanos e comunitários, áreas de acesso à moradia e nos projetos de
 incorporação de novas áreas à estrutura urbana;
 XVI – implantar a unificação das bases cadastrais do Município, de acordo
@@ -2590,7 +2661,8 @@ Art. 216. São áreas de renovação urbana as que se destinam à melhoria de
 condições urbanas deterioradas ou à adequação das funções previstas no Plano
 Diretor de Desenvolvimento Urbano.
 Art. 217. São áreas de urbanização restrita as que apresentam uma ou mais das
-seguintes características:73
+seguintes características:
+
 I – vulnerabilidade e intempéries, calamidades e outras condições adversas,
 como deslocamentos geológicos e movimentos aquáticos;
 II – necessidade de preservação do patrimônio cultural, histórico, artístico,
@@ -2627,7 +2699,8 @@ inclusive audiências públicas, a ampla participação popular por meio de asso
 comunitárias, entidades profissionais, diretórios de partidos políticos, sindicatos e
 outras representações locais.
 Parágrafo único. Durante a fase de elaboração do Plano Diretor de
-Desenvolvimento Urbano previsto no caput deste artigo, a Prefeitura Municipal74
+Desenvolvimento Urbano previsto no caput deste artigo, a Prefeitura Municipal
+
 encaminhará, mensalmente, à Câmara Municipal, relatório circunstanciado sobre as
 citadas atividades.
 Art. 221. É assegurada a participação popular, também na discussão de
@@ -2663,7 +2736,8 @@ legislações.
 V – registrar títulos relativos a imóveis e averbar edificações, contrariando
 dispositivos vigentes das leis federal, estadual ou municipal;
 VI – infringir, não cumprir ou permitir que não se cumpra determinações da
-legislação urbanística referente ao uso e ocupação do solo;75
+legislação urbanística referente ao uso e ocupação do solo;
+
 VII – veicular propaganda sobre venda de imóveis não licenciados pelo Poder
 Público Municipal;
 VIII – causar danos ao meio ambiente, ao patrimônio artístico, histórico,
@@ -2700,7 +2774,8 @@ deixarem de aplicar punição prevista em Lei, a seus subordinados, ou quando n�
 derem conhecimento ao Ministério Público, da existência de fato que constitua
 ilícito penal, praticado em detrimento da administração pública ou por seus
 servidores, quando no exercício das funções.
- Modificado pela Emenda à Lei Orgânica nº 24/1996.76
+ Modificado pela Emenda à Lei Orgânica nº 24/1996.
+
 Art. 229. Os servidores públicos municipais da administração direta ou
 indireta que, no exercício de suas funções, tenham praticado ou contribuído para a
 prática de qualquer das infrações urbanísticas desta seção, incorrerão em ilícito
@@ -2733,7 +2808,8 @@ II – contratar, se conveniente, empresas operadoras, mediante remuneração
 baseada na quilometragem rodada, através de licitação e autorização legislativa;
 III – instituir mecanismos que assegurem a reposição periódica da frota;
 IV – assegurar gestão democrática do sistema, mediante participação
-comunitária no planejamento e no controle;77
+comunitária no planejamento e no controle;
+
 V – incentivar, através de isenções, empresas que mantenham serviços
 próprios de transporte coletivo que atenda às necessidades do deslocamento de seus
 trabalhadores;
@@ -2771,7 +2847,8 @@ enquadrarem no disposto na legislação Federal e Estadual.
 Art. 235. O Município garantirá às pessoas com deficiência, nos termos da lei,
 no que diz respeito a transporte, pelo menos:
 a) o direito ao transporte e segurança por meio, entre outros, da sonorização,
-de semáforo e da adequação dos meios de transporte;78
+de semáforo e da adequação dos meios de transporte;
+
 b) sistema especial de transporte para a frequência às escolas e clínicas
 especializadas, quando impossibilitados de usar o sistema de transporte comum;
 c) a entrada em circulação de novos ônibus municipais, desde que
@@ -2809,7 +2886,8 @@ manutenção das creches municipais.
 público, após a retirada dos custos de operação do sistema, serão destinados a ações
 relativas à manutenção de creches municipais e incentivo a ações destinadas às
 crianças e adolescentes.
- Modificado pela Emenda à Lei Orgânica nº 33/1998.79
+ Modificado pela Emenda à Lei Orgânica nº 33/1998.
+
 Art. 239. O equilíbrio econômico-financeiro dos serviços de transporte coletivo
 deve ser assegurado pela compensação entre a receita auferida e o custo total do
 sistema.
@@ -2844,7 +2922,8 @@ coletivos, a fim de diminuir congestionamento nos horários de maior circulaçã
 veículos.
 Art. 243. O Poder Público deve construir terminais de transporte coletivo
 urbano, para onde possam convergir as linhas de ônibus dos principais corredores de
-transporte da cidade.80
+transporte da cidade.
+
 Art. 244. Nenhuma tecnologia nova no sistema de transporte coletivo pode ser
 implantada no Município, sem prévia autorização legislativa.
 § 1º Considera-se o ônibus como tecnologia aprovada para o sistema.
@@ -2882,7 +2961,8 @@ Art. 246. Os assentamentos precários de baixa renda, a urbanização de áreas
 faveladas e demais atividades congêneres, promovidos pelo Município de Aracaju e
 que impliquem titulação, devem obrigatoriamente conter cláusulas de
 inalienabilidade, por prazo mínimo de cinco anos.
- Modificado pela Emenda à Lei Orgânica nº 47/2011.81
+ Modificado pela Emenda à Lei Orgânica nº 47/2011.
+
 Art. 247. Na implantação de conjunto habitacional, deve-se incentivar a
 integração de atividades econômicas que promovam a geração de empregos para a
 população residente.
@@ -2916,7 +2996,8 @@ V – garantir a perpetuação de bancos genéticos;
 VI – implantar projetos florestais;
 VII – implantar parques naturais;
 VIII – ampliar as atividades agrícolas;
-IX – promover e estimular os pequenos agricultores comunitários.82
+IX – promover e estimular os pequenos agricultores comunitários.
+
 Art. 252. O Município deve atuar na fiscalização dos processos de
 beneficiamento, industrialização e comercialização de produtos agrícolas de origem
 animal ou vegetal, visando à preservação da saúde pública.
@@ -2949,7 +3030,8 @@ subsolo, a fauna e a flora.
 Art. 257. As paisagens e ecossistemas de significado especial serão definidos e
 garantidos por meio de controle e fiscalização, sobretudo aqueles definidos em lei,
 tais como nascentes, margens de rios, manguezais, restingas, dunas e encostas.
-Art. 258. Cabe ao Poder Municipal, entre outras atribuições:83
+Art. 258. Cabe ao Poder Municipal, entre outras atribuições:
+
 I – promover a educação ambiental multidisciplinar, em todos os níveis das
 escolas municipais e disseminar as informações necessárias ao desenvolvimento da
 consciência crítica da população para a preservação do meio ambiente;
@@ -2991,7 +3073,8 @@ de acordo com os parâmetros estabelecidos no Plano Diretor de Desenvolvimento
 Urbano;
 XV – inspecionar o teor de tóxicos na alimentação e estudar alternativas
 menos prejudiciais para a utilização de inseticidas, sejam eles inseticidas, fungicidas,
-herbicidas, ou quaisquer outros em utilização descabida na região;84
+herbicidas, ou quaisquer outros em utilização descabida na região;
+
 XVI – incentivar a comunidade para incorporar à cidade e seus arredores
 superfícies verdes tais como jardins, parques, conjuntos habitacionais entremeados,
 na medida do possível, com a vegetação própria dos locais;
@@ -3028,7 +3111,8 @@ Parágrafo único. Às concessionárias ou permissionárias de serviços públic
 municipais, no caso de infração às normas de proteção ambiental, não é admitida
 renovação de concessão ou permissão, enquanto perdurar a situação de
 irregularidade.
-Art. 263. São vedados no território municipal:85
+Art. 263. São vedados no território municipal:
+
 I – a produção, distribuição e venda de aerossóis que contenham
 clorofluorcarbono;
 II – o armazenamento e eliminação inadequada de resíduos tóxicos ou
@@ -3064,7 +3148,8 @@ Art. 268. É proibida a retirada de areia das dunas e outras áreas de proteçã
 permanente, sob pena das sanções legais previstas em lei.
 Art. 269. É proibida a instalação de reatores nucleares, com exceção daqueles
 destinados à pesquisa científica e ao uso terapêutico, cuja localização e especificação
-serão definidas em lei.86
+serão definidas em lei.
+
 Art. 270. O Poder Público Municipal será assessorado pelo Conselho
 Municipal de Proteção de Defesa do Meio Ambiente, órgão colegiado autônomo e
 consultivo, composto paritariamente por representantes do Poder Público, entidades
@@ -3099,7 +3184,8 @@ reservas ecológicas e espaços tombados do Município, ressalvadas as construç
 estritamente necessárias à preservação e ao aperfeiçoamento das mencionadas áreas.
 Art. 275. São áreas de proteção permanentes:
 I – os manguezais;
-II – as áreas de proteção das nascentes de rios;87
+II – as áreas de proteção das nascentes de rios;
+
 III – as áreas que abriguem exemplares raros da fauna e da flora, como
 aquelas que sirvam como local de pouso ou reprodução de espécies migratórias;
 IV – as áreas estuarinas;
@@ -3135,7 +3221,8 @@ tratamento e destinação final dos resíduos sólidos.
 § 2º A lei complementar regulamentará o disposto neste artigo, observando a
 legislação pertinente.
 CAPÍTULO V
-DA POLÍTICA DE ABASTECIMENTO88
+DA POLÍTICA DE ABASTECIMENTO
+
 Art. 280. Cabe ao Município de Aracaju promover a política de abastecimento,
 obedecendo ao Plano Diretor de Desenvolvimento Urbano e aos seguintes aspectos:
 I – incentivo a feiras livres e outras formas de comércio direto produtor
@@ -3168,7 +3255,8 @@ Art. 284. A ordem social tem como base o primado do trabalho e como
 objetivo a promoção humana, o bem-estar e a justiça social.
 CAPÍTULO II
 DA SAÚDE
-DA POLÍTICA MUNICIPAL DE SAÚDE E SANEAMENTO BÁSICO89
+DA POLÍTICA MUNICIPAL DE SAÚDE E SANEAMENTO BÁSICO
+
 Art. 285. A saúde é direito de todos e dever do Município e será garantida
 mediante política social, econômica e ambiental que visem à qualidade de vida,
 redução dos riscos de doenças e outros agravos, e acesso universal e igualitário a
@@ -3209,7 +3297,8 @@ estatal prestadora dos serviços de saneamento básico para o setor privado, no
 saúde pública, compreendem o abastecimento de água, coleta, tratamento e
 disposição adequada do esgoto e do lixo, drenagem urbana de águas pluviais,
 controle de vetores transmissores de doenças e atividades relevantes para a
-promoção da qualidade de vida.90
+promoção da qualidade de vida.
+
  Modificado pela Emenda à Lei Orgânica nº 39/2002.
 Art. 286. As ações e serviços da saúde integram uma rede regionalizada,
 hierarquizada e constituem o Sistema Municipal da Saúde, organizado com as
@@ -3247,7 +3336,8 @@ geográfica, grau de complexidade e articulação do sistema.
 Art. 289. A integralidade das ações de saúde será assegurada pelos seguintes
 direitos fundamentais:
 I – garantia de gratuidade dos serviços de saúde prestados, vedada a cobrança
-de despesas sob quaisquer pretextos;91
+de despesas sob quaisquer pretextos;
+
 II – acesso universal e igualitário de todos os habitantes do Município às ações
 e serviços de promoção, proteção e recuperação da saúde, sem quaisquer
 discriminações;
@@ -3287,7 +3377,8 @@ assim com situações emergenciais;
 XIV – o acompanhamento, avaliação e divulgação dos indicadores de
 morbimortalidade, no âmbito do Município;
 XV – a administração e execução das ações e serviços da saúde e de promoção
-nutricional, de abrangência municipal ou intermunicipal;92
+nutricional, de abrangência municipal ou intermunicipal;
+
 XVI – a complementação das normas referentes às relações com o setor
 privado e a celebração de contratos com serviços privados, de abrangência municipal;
 XVII – a celebração de consórcios intermunicipais para formação do Sistema
@@ -3326,7 +3417,8 @@ desempenho.
 § 2º O gestor do SUS (Sistema Único de Saúde) não poderá exercer,
 concomitantemente, a direção do SUS e a direção de entidade da saúde de caráter
 privado.
-CAPÍTULO III93
+CAPÍTULO III
+
 DA CIÊNCIA E TECNOLOGIA
 Art. 293. Compete ao Município promover e incentivar o estudo, a pesquisa e
 o desenvolvimento da ciência e da tecnologia, democratizando seu acesso à
@@ -3362,7 +3454,8 @@ rede municipal;
 V – valorização dos profissionais do ensino público municipal, garantindo-
 lhes, na forma da lei, planos de carreira para o Magistério Público, com piso salarial;
 VI – gestão participativa e democrática do ensino público municipal, na forma
-da lei;94
+da lei;
+
 VII – o acesso ao magistério público municipal deverá ser através de concurso
 público;
 VIII – garantia do padrão de qualidade.
@@ -3401,7 +3494,8 @@ Municipal, em forma de cessão de recursos humanos, equipamentos e/ou material
 bem como de repasse de recursos financeiros pertencentes ao Município destinados à
 educação infantil.
 § 2º Decreto do Prefeito regulamentará o repasse de recursos financeiros às
-escolas comunitárias, confessionais ou filantrópicas e estabelecerá, além de outras95
+escolas comunitárias, confessionais ou filantrópicas e estabelecerá, além de outras
+
 exigências a serem atendidas, aquelas relacionadas às atividades didático-
 pedagógicas, prestação de contas e valorização do profissional do magistério.
  Modificado pela Emenda à Lei Orgânica nº 38/2002.
@@ -3434,7 +3528,8 @@ escolar e ensino fundamental ou sua existência não suprir a demanda da popula�
 o Município estabelecerá convênios com entidades sociais particulares, de caráter
 filantrópico e sem fins lucrativos, como preceitua a lei, para suprir tais necessidades.
 Art. 306. O ensino religioso e musical, de matrícula facultativa, constituirá
-disciplina dos horários normais das escolas municipais.96
+disciplina dos horários normais das escolas municipais.
+
 Parágrafo único. O Conselho Municipal da Educação formará uma comissão
 interconfessional que deverá elaborar o Currículo para Educação Religiosa.
 Art. 307. Compete ao Município, anualmente, recensear os educandos no
@@ -3469,7 +3564,8 @@ indiretamente, no processo educacional do Município.
 Parágrafo único. A composição a que se refere este artigo observará o critério
 de representação do ensino privado com duas vagas, devendo uma ser preenchida
 por representante do Sindicato Patronal e outra por representante do Sindicato dos
-Professores.97
+Professores.
+
 Art. 314. A lei assegurará, na gestão das escolas da Rede Municipal, a
 participação efetiva de todos os segmentos sociais envolvidos no processo
 educacional, ficando, para esse fim, instituído o Conselho Escolar em cada unidade
@@ -3504,7 +3600,8 @@ IV – criar, manter e abrir espaços públicos, devidamente equipados e capazes
 de garantir a produção e o consumo das manifestações culturais e artísticas;
 V – estimular o intercâmbio cultural.
 Parágrafo único. As artes, as letras e as ciências em suas diversas
-manifestações, incluídas as respectivas academias, terão o amparo do Poder Público98
+manifestações, incluídas as respectivas academias, terão o amparo do Poder Público
+
 Municipal, que lhes proporcionará condições materiais e culturais de livre
 criatividade e de efetiva participação popular.
 Art. 320. Constituem patrimônio cultural os bens de natureza material,
@@ -3540,7 +3637,8 @@ VI – construção e manutenção de campos de pelada, em convênio com clubes
 esportivos ou associações de moradores.
 Parágrafo único. O Município, a fim de cumprir o que prevê o inciso II deste
 artigo, deve incentivar e promover a realização de jogos escolares no âmbito
-municipal.99
+municipal.
+
 Art. 323. Nas construções de unidades escolares, será obrigatória a
 implantação de, pelo menos, uma quadra polivalente para a prática de esportes
 olímpicos, obedecidas, nas suas demarcações, as dimensões oficiais.
@@ -3572,7 +3670,8 @@ programas de assistência, ao menor em condições de elevada carência social.
 Parágrafo único. Na elaboração dos programas sociais inseridos no caput
 deste artigo, deverá haver a presença obrigatória de assistente social.
 Art. 329. Aos alunos com deficiência física ou mental, matriculados em sua
-rede de ensino, o Poder Público oferecerá transporte escolar gratuito.100
+rede de ensino, o Poder Público oferecerá transporte escolar gratuito.
+
 Art. 330. Ao Município compete a criação de centro de formação profissional
 para o adolescente, bem como a criação de bibliotecas municipais nos bairros onde as
 comunidades são carentes.
@@ -3606,7 +3705,8 @@ II – amparo e proteção às crianças e adolescentes carentes;
 III – habilitação e reabilitação das pessoas com deficiência e a promoção de
 sua integração comunitária.
 Art. 335. O Município assegurará a gratuidade de transporte coletivo urbano
-ao idoso carente, de acordo com o estabelecido em lei complementar.101
+ao idoso carente, de acordo com o estabelecido em lei complementar.
+
 CAPÍTULO VIII
 DA JUVENTUDE
 Art. 335-A. Compete ao Município promover programas de assistência ao
@@ -3641,7 +3741,8 @@ carentes.
 Art. 337. O feriado municipal comemorativo a Nossa Senhora da Conceição,
 padroeira de Aracaju, será comemorado no dia 8 de dezembro sem qualquer
 antecipação ou adiamento.
-ATO DAS DISPOSIÇÕES TRANSITÓRIAS102
+ATO DAS DISPOSIÇÕES TRANSITÓRIAS
+
 Art. 1º O Prefeito e os Vereadores prestarão o compromisso de manter,
 defender e cumprir a Lei Orgânica, no ato e na data de sua promulgação.
 Art. 2º O Poder Executivo submeterá à aprovação da Câmara Municipal, no
@@ -3676,7 +3777,8 @@ outro.
 da carreira do Magistério Municipal, com jornada de trabalho de cento e vinte cinco
 horas.
 Art. 7º A Câmara Municipal criará, no prazo de quinze dias da data da
-promulgação desta Lei, uma comissão especial para proceder à revisão do seu103
+promulgação desta Lei, uma comissão especial para proceder à revisão do seu
+
 Regimento Interno, observando, na composição da comissão, a proporcionalidade de
 representação partidária.
 Parágrafo único. A comissão referida no caput deste artigo terá o prazo de
@@ -3710,7 +3812,8 @@ edificações em desacordo com a legislação.
 Art. 13. Até que seja aprovado o Plano Diretor de Desenvolvimento Urbano, as
 licenças concedidas pelo Município terão validade de seis meses, podendo ser
 prorrogadas por iguais períodos, até a aprovação do Plano Diretor de
-Desenvolvimento Urbano, sem ônus, até o limite de dois anos.104
+Desenvolvimento Urbano, sem ônus, até o limite de dois anos.
+
 Art. 14. Até a aprovação do Plano Diretor de Desenvolvimento Urbano, terão,
 obrigatoriamente, que possuir anuência prévia formal, emitida pelo órgão de
 desenvolvimento urbano, os seguintes itens:
@@ -3744,7 +3847,8 @@ Vereadores, no prazo de noventa dias a contar da promulgação desta Lei Orgâni
 relação dos bens públicos imóveis, discriminando as formas de utilização
 acompanhada da documentação pertinente.
 Art. 19. A Câmara Municipal, em um prazo de seis meses após a promulgação
-desta Lei, deverá aprovar a Lei Orçamentária do Município de Aracaju.105
+desta Lei, deverá aprovar a Lei Orçamentária do Município de Aracaju.
+
 Art. 20. O Município, no prazo de dois anos, fará adaptação dos logradouros
 dos edifícios de uso público e no prazo de cinco anos determinará a dos veículos de
 transporte coletivo, a fim de garantir acesso adequado às pessoas portadoras com
@@ -3779,7 +3883,8 @@ conveniência ao interesse público e, comprovada a ilegalidade e havendo intere
 público, os bens reverterão ao patrimônio do Município.
 Art. 27. Fica revogada a Lei nº 957, de 8 de dezembro de 1983, que estabelece
 critérios para a instalação e funcionamento de estabelecimentos do ramo da
-panificação.106
+panificação.
+
 Art. 28. O Poder Executivo fica obrigado, no prazo de três meses após a
 promulgação desta Lei Orgânica, a instituir o que determina o artigo 66 e seus
 parágrafos 1º e 2º.
@@ -3811,9 +3916,10 @@ Edvaldo Nogueira Emannuel Nascimento Isaac Freire
 Vereador Vereador Vereador
 Jackson Barreto Jidenal Santos José Félix da Silva
 Vereador Vereador Vereador
-José Lopes Jorge Araújo Laércio Miranda107
+José Lopes Jorge Araújo Laércio Miranda
+
 Vereador Vereador Vereador
 Madalena de Goes Mário Costa Nazaré Carvalho
 Vereadora Vereador Vereadora
 Pedro Firmino Rosalvo Alexandre Sérgio Goes
-Vereador Vereador Vereador
+Vereador Vereador Vereador

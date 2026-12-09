@@ -1,0 +1,32 @@
+name: Texto do acervo
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/acervo-texto.yml'
+      - 'scripts/acervo/**'
+      - 'federal/**'
+      - 'estaduais/**'
+      - 'municipais/**'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/acervo-texto.yml'
+      - 'scripts/acervo/**'
+      - 'federal/**'
+      - 'estaduais/**'
+      - 'municipais/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  caracteres-de-controle:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - name: Testes da checagem
+        run: python3 scripts/acervo/conferir_caracteres.py --testar
+      - name: Nenhum caractere de controle fora de \t \n \r nos .md
+        run: python3 scripts/acervo/conferir_caracteres.py federal estaduais municipais

@@ -18,7 +18,7 @@ Câmara Municipal de Curitiba
  - Atualizada com a Emenda à Lei Orgânica n° 15, de 20 de dezembro de 2011 -
 
                           Diretoria de Informática                              1
-
+
          LEI ORGÂNICA MUNICIPAL                                                                        Câmara Municipal de Curitiba
                                                                SUMÁRIO
 
@@ -73,7 +73,7 @@ CAPÍTULO III
 III - DO PODER EXECUTIVO (arts. 65º a 75º)..........................................................................30
 
                                                      Diretoria de Informática                                                                       2
-
+
          LEI ORGÂNICA MUNICIPAL                                                                        Câmara Municipal de Curitiba
 Seção I
 I - Disposição Geral......................................................................................................................30
@@ -128,7 +128,7 @@ Seção IV
 IV - Do Abastecimento e Defesa do Consumidor.........................................................................70
 Seção V
                                                      Diretoria de Informática                                                                       3
-
+
          LEI ORGÂNICA MUNICIPAL                                                                        Câmara Municipal de Curitiba
 V - Do Saneamento Básico...........................................................................................................71
 CAPÍTULO III
@@ -158,7 +158,7 @@ TÍTULO DO ATO
 ATO DAS DISPOSIÇÕES TRANSITÓRIAS (arts. 1º a 15º e 215º)...........................................83
 
                                                      Diretoria de Informática                                                                       4
-
+
       LEI ORGÂNICA MUNICIPAL                                                 Câmara Municipal de Curitiba
                                                TÍTULO I
 
@@ -214,7 +214,7 @@ VIII - a garantia da universalização dos serviços públicos e a materializaç
 fundamentais, em especial o acesso dos seus habitantes aos bens, serviços e condições de vida
 indispensáveis a uma existência humana com dignidade; (NR)
                                        Diretoria de Informática                                      5
-
+
       LEI ORGÂNICA MUNICIPAL                                                 Câmara Municipal de Curitiba
 IX - a defesa e a preservação do território, dos recursos naturais e do meio ambiente e a
 preservação dos valores históricos e culturais municipais, objetivando a construção de uma
@@ -267,7 +267,7 @@ Parágrafo único. O dia 29 de março é a data magna de Curitiba. (NR)
 (Redação dada pela Emenda à Lei Orgânica n° 15, de 20 de dezembro de 2011)
 
                                        Diretoria de Informática                                      6
-
+
       LEI ORGÂNICA MUNICIPAL                                                 Câmara Municipal de Curitiba
                                              CAPÍTULO II
 
@@ -322,7 +322,7 @@ podendo, quanto aos estabelecimentos e às atividades industriais, comerciais e 
 serviços:
 
                                        Diretoria de Informática                                      7
-
+
       LEI ORGÂNICA MUNICIPAL                                                 Câmara Municipal de Curitiba
 VII - promover o adequado ordenamento territorial, mediante o controle do uso e ocupação do
 solo e o respeito às exigências ambientais, dispondo sobre parcelamento, zoneamento e
@@ -378,7 +378,7 @@ b) os itinerários e pontos de parada dos veículos de transporte coletivo;
 
 c) os limites e a sinalização das áreas de silêncio;
                                        Diretoria de Informática                                      8
-
+
        LEI ORGÂNICA MUNICIPAL                                                    Câmara Municipal de Curitiba
 d) os serviços de carga e descarga, e a tonelagem máxima permitida;
 
@@ -435,7 +435,7 @@ pertinente. (NR)
 (Redação dada pela Emenda à Lei Orgânica n° 15, de 20 de dezembro de 2011)
 
                                           Diretoria de Informática                                                   9
-
+
       LEI ORGÂNICA MUNICIPAL                                                 Câmara Municipal de Curitiba
 XXV - exercer o poder de polícia em tudo o que for de seu peculiar interesse. (NR)
 (Redação dada pela Emenda à Lei Orgânica n° 15, de 20 de dezembro de 2011)
@@ -491,7 +491,7 @@ notáveis e sítios geológicos e arqueológicos. (NR)
 V - proporcionar meios de acesso à cultura, à educação e à ciência.
 
                                        Diretoria de Informática                                       10
-
+
       LEI ORGÂNICA MUNICIPAL                                                 Câmara Municipal de Curitiba
 VI. proteger o meio ambiente e combater a poluição em qualquer de suas formas.
 
@@ -544,7 +544,7 @@ público. (NR)
 (Redação dada pela Emenda à Lei Orgânica n° 15, de 20 de dezembro de 2011)
 
                                        Diretoria de Informática                                        11
-
+
        LEI ORGÂNICA MUNICIPAL                                                  Câmara Municipal de Curitiba
                                                  TÍTULO II
 
@@ -600,7 +600,7 @@ complementar.(AC)
 (Acrescido pela Emenda à Lei Orgânica n° 02, de 20 de maio de 1996)
 (Lei complementar nº 51, de 08 de julho de 2004, fixou em 38 o número de vereadores)
                                          Diretoria de Informática                                      12
-
+
       LEI ORGÂNICA MUNICIPAL                                                 Câmara Municipal de Curitiba
 Art. 18. O número de Vereadores será estabelecido em lei complementar, observadas as normas
 constitucionais quanto à proporcionalidade em relação à população. (NR)
@@ -656,7 +656,7 @@ Art. 20. Compete privativamente à Câmara Municipal:
 I - eleger sua Mesa e destituí-la.
 
                                        Diretoria de Informática                                      13
-
+
       LEI ORGÂNICA MUNICIPAL                                                 Câmara Municipal de Curitiba
 II. votar o seu Regimento Interno.
 
@@ -712,7 +712,7 @@ XIII - convocar Secretário do Município ou quaisquer titulares de órgãos mun
 prestarem, pessoalmente, informações sobre assunto previamente determinado, importando
 
                                        Diretoria de Informática                                      14
-
+
       LEI ORGÂNICA MUNICIPAL                                                 Câmara Municipal de Curitiba
 crime de responsabilidade a ausência sem justificação adequada, bem como o fornecimento de
 informações inverídicas, atendendo o princípio da fé pública. (NR)
@@ -769,7 +769,7 @@ pelas comissões processantes, de inquérito e especial. (NR)
 XXVI - receber e fiscalizar o plano de metas do Governo Municipal, que o Prefeito será
 obrigado a entregar à Câmara Municipal de Curitiba até 90 dias após a data de sua posse. (NR)
                                        Diretoria de Informática                                      15
-
+
       LEI ORGÂNICA MUNICIPAL                                                 Câmara Municipal de Curitiba
 (Redação dada pela Emenda à Lei Orgânica n° 15, de 20 de dezembro de 2011)
 
@@ -825,7 +825,7 @@ b) aceitar ou exercer cargo, função ou emprego remunerado, inclusive os que se
 II - desde a posse:
 
                                        Diretoria de Informática                                      16
-
+
        LEI ORGÂNICA MUNICIPAL                                                  Câmara Municipal de Curitiba
 a) ser proprietário, controlador ou diretor de empresa que goze de favor decorrente de contrato
 com o Município, ou nele exercer função remunerada;
@@ -880,7 +880,7 @@ I - investido no cargo de Secretário Municipal, presidente de entidade da admin
 ou na chefia de comissão temporária de caráter cultural ou de interesse do Município.
 
                                         Diretoria de Informática                                       17
-
+
        LEI ORGÂNICA MUNICIPAL                                                Câmara Municipal de Curitiba
 I - investido no cargo de Ministro de Estado, Secretário Municipal, Estadual e Nacional,
 presidente, superintendente ou diretor de entidade da administração pública indireta do
@@ -936,7 +936,7 @@ Artigo 24. É proibido ao vereador fixar domicílio fora do Município. (NR)
 Art. 25. O Vereador é inviolável, no exercício do mandato e na circunscrição do Município, por
 suas opiniões, palavras e votos.
                                         Diretoria de Informática                                     18
-
+
       LEI ORGÂNICA MUNICIPAL                                                 Câmara Municipal de Curitiba
 Parágrafo único. No exercício do mandato, mesmo sem prévio aviso, o Vereador possui livre
 acesso às repartições públicas municipais, podendo diligenciar pessoalmente junto aos órgãos da
@@ -992,7 +992,7 @@ instalação, na forma regulada no Regimento Interno. (NR)
 § 4º A sessão legislativa não será interrompida sem a aprovação do projeto de lei de diretrizes
 orçamentárias. (NR)
                                        Diretoria de Informática                                       19
-
+
        LEI ORGÂNICA MUNICIPAL                                                   Câmara Municipal de Curitiba
 (Redação dada pela Emenda à Lei Orgânica n° 15, de 20 de dezembro de 2011)
 
@@ -1048,7 +1048,7 @@ presentes, os Vereadores prestarão compromisso e tomarão posse. (NR)
 Art. 33. O Presidente prestará o seguinte compromisso:
 
                                          Diretoria de Informática                                                   20
-
+
        LEI ORGÂNICA MUNICIPAL                                                Câmara Municipal de Curitiba
 "PROMETO CUMPRIR A CONSTITUIÇÃO DA REPÚBLICA FEDERATIVA DO BRASIL,
 A CONSTITUIÇÃO DO ESTADO DO PARANÁ, A LEI ORGÂNICA DO MUNICÍPIO DE
@@ -1103,7 +1103,7 @@ votação, considerando-se eleito o mais votado ou, no caso de empate, o mais id
 trabalhos convocará sessões diárias até que haja "quorum" exigido e seja eleita a Mesa.
 
                                         Diretoria de Informática                                     21
-
+
        LEI ORGÂNICA MUNICIPAL                                                Câmara Municipal de Curitiba
                                                 Subseção II
 
@@ -1159,7 +1159,7 @@ Art. 41. Compete ao Presidente da Câmara Municipal, entre outras atribuições:
 I - representar a Câmara Municipal em juízo ou fora dele.
 
                                         Diretoria de Informática                                     22
-
+
       LEI ORGÂNICA MUNICIPAL                                                 Câmara Municipal de Curitiba
 II - baixar as resoluções e decretos legislativos aprovados pela Câmara Municipal.
 
@@ -1215,7 +1215,7 @@ requerimento de um terço dos Vereadores, para apuração de fato determinado e 
 sendo suas conclusões, se for o caso, encaminhadas ao Ministério Público, para que promova a
 responsabilidade civil ou criminal dos infratores.
                                        Diretoria de Informática                                      23
-
+
       LEI ORGÂNICA MUNICIPAL                                                 Câmara Municipal de Curitiba
                                                 Seção IX
 
@@ -1271,7 +1271,7 @@ maioria simples de votos, presente a maioria absoluta dos Vereadores.
 Art. 49. Será nula a votação, que não for processada nos termos desta Lei.
 
                                        Diretoria de Informática                                      24
-
+
        LEI ORGÂNICA MUNICIPAL                                         Câmara Municipal de Curitiba
                                              Seção X
 
@@ -1325,7 +1325,7 @@ sessenta dias, pela maioria dos membros da Câmara ou por cinco por cento do ele
 Município, ficando a promulgação sob condição suspensiva.
 
                                     Diretoria de Informática                                       25
-
+
       LEI ORGÂNICA MUNICIPAL                                                 Câmara Municipal de Curitiba
 § 6º A emenda à Lei Orgânica aprovada será promulgada pela Mesa da Câmara Municipal, com
 o respectivo número de ordem.
@@ -1381,7 +1381,7 @@ fontes de recursos.
 
 Parágrafo único. Não é admitido aumento de despesa prevista:
                                        Diretoria de Informática                                      26
-
+
        LEI ORGÂNICA MUNICIPAL                                                    Câmara Municipal de Curitiba
 I - nos projetos de iniciativa privativa do Prefeito, ressalvadas as emendas aos projetos previstos
 nos incisos I, II, III do art. 125, desta Lei Orgânica, observado disposto no art. 129.
@@ -1432,7 +1432,7 @@ Art. 58. A elaboração de resoluções e decretos legislativos obedecerá ao di
 Interno da Câmara Municipal.
 
                                           Diretoria de Informática                                                   27
-
+
       LEI ORGÂNICA MUNICIPAL                                                 Câmara Municipal de Curitiba
                                                 Seção XI
 
@@ -1488,7 +1488,7 @@ sustação. (NR)
 § 3º No caso de contrato, o ato de sustação será adotado diretamente pela Câmara Municipal, que
 solicitará, de imediato, ao Poder Executivo as medidas cabíveis.
                                        Diretoria de Informática                                      28
-
+
       LEI ORGÂNICA MUNICIPAL                                                 Câmara Municipal de Curitiba
 § 4º Se a Câmara Municipal ou o Poder Executivo, no prazo de noventa dias, não efetivar as
 medidas cabíveis, o Tribunal decidirá a respeito, e as decisões de que resulte imputação de débito
@@ -1544,7 +1544,7 @@ Art. 63. Qualquer cidadão, partido político, associação ou entidade sindical
 nos termos da lei, denunciar irregularidades ou ilegalidades ao Tribunal de Contas.
 
                                        Diretoria de Informática                                       29
-
+
        LEI ORGÂNICA MUNICIPAL                                                   Câmara Municipal de Curitiba
 Art. 63. Qualquer cidadão, partido político, associação ou entidade sindical é parte legítima para,
 nos termos da Lei, denunciar irregularidades ou ilegalidades ao Tribunal de Contas e outros
@@ -1600,7 +1600,7 @@ couber. (NR)
 Art. 65. O Poder Executivo é exercido pelo Prefeito.
 
                                          Diretoria de Informática                                                   30
-
+
       LEI ORGÂNICA MUNICIPAL                                                 Câmara Municipal de Curitiba
 Art. 65. O Poder Executivo é exercido pelo Prefeito, auxiliado pelos secretários municipais.
 (NR)
@@ -1655,7 +1655,7 @@ votados. (NR)
 (Redação dada pela Emenda à Lei Orgânica n° 15, de 20 de dezembro de 2011)
 
                                        Diretoria de Informática                                              31
-
+
       LEI ORGÂNICA MUNICIPAL                                                 Câmara Municipal de Curitiba
 Parágrafo Único. O Presidente, 1º e 2º Vice-Presidentes da Câmara Municipal, não poderão se
 recusar a assumir o cargo de Prefeito, sob pena de perda de seu cargo legislativo, salvo se do
@@ -1711,7 +1711,7 @@ IV - a serviço ou em missão de representação do Município." (NR)
 (Redação dada pela Emenda à Lei Orgânica n° 11, de 31 de março de 2008)
 
                                        Diretoria de Informática                                      32
-
+
        LEI ORGÂNICA MUNICIPAL                                                    Câmara Municipal de Curitiba
                                                    Seção IV
 
@@ -1767,7 +1767,7 @@ XII - enviar à Câmara Plano Plurianual, Projeto de Lei de Diretrizes Orçament
 Orçamento Anual.
 
                                           Diretoria de Informática                                                   33
-
+
       LEI ORGÂNICA MUNICIPAL                                                 Câmara Municipal de Curitiba
 XIII - celebrar convênios com entidades públicas ou particulares, na forma desta Lei.
 
@@ -1823,7 +1823,7 @@ XXVIII - desapropriar bens, mediante a expedição de atos de declaração de ut
 necessidade públicas, ou de interesse social, inclusive para fins de moradia. (NR)
 (Redação dada pela Emenda à Lei Orgânica n° 15, de 20 de dezembro de 2011)
                                        Diretoria de Informática                                      34
-
+
       LEI ORGÂNICA MUNICIPAL                                                 Câmara Municipal de Curitiba
 XXIX - solicitar auxílio aos órgãos de segurança e determinar à guarda municipal o
 cumprimento de seus atos. (NR)
@@ -1879,7 +1879,7 @@ Município. (NR)
 § 2º Os Procuradores do Município, organizados em carreira própria, típica de Estado, na qual o
 ingresso depende de concurso público de provas e títulos, realizado pela Procuradoria-Geral do
                                        Diretoria de Informática                                        35
-
+
       LEI ORGÂNICA MUNICIPAL                                                 Câmara Municipal de Curitiba
 Município, assegurada a participação da Ordem dos Advogados do Brasil em todas as suas fases.
 (NR)
@@ -1935,7 +1935,7 @@ nos delitos desta mesma natureza conexos com aquelas. (NR).
                                           Disposições Gerais
 
                                        Diretoria de Informática                                      36
-
+
        LEI ORGÂNICA MUNICIPAL                                                   Câmara Municipal de Curitiba
 Art. 76. O governo do Município é exercido pelo Prefeito, a quem incumbe, com o auxílio dos
 Secretários Municipais e Presidentes das entidades da administração indireta, a direção superior
@@ -1991,7 +1991,7 @@ por representantes populares dos usuários dos serviços públicos, disciplinand
 e funcionamento, compreendidas nas suas prerrogativas, entre outras:
 
                                          Diretoria de Informática                                                   37
-
+
       LEI ORGÂNICA MUNICIPAL                                                 Câmara Municipal de Curitiba
 I - a participação, mediante propostas e discussões, de planos, programas e projetos, a partir do
 Plano Diretor de Desenvolvimento Integrado, do Plano Plurianual, das Diretrizes Orçamentárias
@@ -2045,7 +2045,7 @@ III - a Administração Municipal realizará, nas áreas onde houver necessidade
 públicos.
 
                                        Diretoria de Informática                                      38
-
+
       LEI ORGÂNICA MUNICIPAL                                                 Câmara Municipal de Curitiba
 III - a Administração Municipal realizará, nas áreas onde houver necessidade, concursos
 públicos, que terão validade pelo prazo máximo e preferencial de dois anos, prorrogável uma vez
@@ -2101,7 +2101,7 @@ XII - a lei assegurará aos servidores municipais isonomia de vencimentos para o
 atribuições iguais ou assemelhados do mesmo Poder ou entre os servidores dos Poderes
 
                                        Diretoria de Informática                                      39
-
+
       LEI ORGÂNICA MUNICIPAL                                                 Câmara Municipal de Curitiba
 Executivo e Legislativo, ressalvadas as vantagens de caráter individual e as relativas à natureza
 ou ao local de trabalho.
@@ -2158,7 +2158,7 @@ anterior, assim como a participação de qualquer delas em empresa privada.
 XIX - ressalvados os casos especificados na legislação, as obras, serviços, compras e alienações
 serão contratados mediante processo de licitação que assegure igualdade de condições aos
                                        Diretoria de Informática                                      40
-
+
       LEI ORGÂNICA MUNICIPAL                                                 Câmara Municipal de Curitiba
 concorrentes, com cláusulas que estabeleçam as obrigações de pagamento, mantidas as
 condições efetivas da proposta nos termos da lei, e com exigências apenas de qualificação
@@ -2214,7 +2214,7 @@ a) de vereadores; (NR)
 (Redação dada pela Emenda à Lei Orgânica n° 15, de 20 de dezembro de 2011)
 
                                        Diretoria de Informática                                      41
-
+
       LEI ORGÂNICA MUNICIPAL                                                 Câmara Municipal de Curitiba
 b) do Prefeito, do Vice-Prefeito, do Procurador Geral do Município, de Secretários Municipais,
 de presidentes e demais dirigentes de entidades da Administração Indireta. (NR)
@@ -2268,7 +2268,7 @@ fará movimentação e as aplicações financeiras em estabelecimentos ou bancos
 ressalvadas as hipóteses previstas.
 
                                        Diretoria de Informática                                      42
-
+
       LEI ORGÂNICA MUNICIPAL                                                 Câmara Municipal de Curitiba
                                               Subseção III
 
@@ -2324,7 +2324,7 @@ XI - licença à gestante, sem prejuízo do emprego e dos vencimentos, e com dur
 XII - licença-paternidade, nos termos fixados em lei.
 
                                        Diretoria de Informática                                      43
-
+
       LEI ORGÂNICA MUNICIPAL                                                 Câmara Municipal de Curitiba
 XIII - proteção do trabalho da mulher, nos termos da lei.
 
@@ -2379,7 +2379,7 @@ c) após trinta anos de serviço, se homem, e após vinte e cinco anos, se mulhe
 proporcionais a esse tempo;
 
                                        Diretoria de Informática                                      44
-
+
       LEI ORGÂNICA MUNICIPAL                                                 Câmara Municipal de Curitiba
 d) após sessenta e cinco anos de idade, se homem, e após sessenta anos, se mulher, com
 proventos proporcionais ao tempo de serviço.
@@ -2435,7 +2435,7 @@ Art. 93. Aos servidores públicos eleitos para os cargos de direção sindical s
 os direitos inerentes ao cargo. (NR)
 (Redação dada pela Emenda à Lei Orgânica n° 15, de 20 de dezembro de 2011)
                                       Diretoria de Informática                                       45
-
+
       LEI ORGÂNICA MUNICIPAL                                                 Câmara Municipal de Curitiba
 Parágrafo único. São assegurados os mesmos direitos, até um ano após a eleição, aos candidatos
 não eleitos.
@@ -2491,7 +2491,7 @@ médica expressa do órgão competente de Saúde dos Servidores Municipais. (NR)
 Art. 97. Ao servidor municipal é assegurada a percepção de auxílio para alimentação e
 transporte, nas condições que a lei estabelecer.
                                        Diretoria de Informática                                      46
-
+
       LEI ORGÂNICA MUNICIPAL                                                 Câmara Municipal de Curitiba
 Art. 98. Nenhum servidor poderá ser diretor ou integrar conselho de empresa fornecedora ou que
 realize qualquer modalidade de contrato com o Município, sob pena de demissão.
@@ -2548,7 +2548,7 @@ por meio de licitação, os serviços públicos de sua competência, disciplinan
 mediante lei que disporá sobre:
 
                                        Diretoria de Informática                                         47
-
+
        LEI ORGÂNICA MUNICIPAL                                                Câmara Municipal de Curitiba
 I - o regime das empresas concessionárias e permissionárias de serviços públicos, o caráter
 especial de seu contrato e de sua prorrogação, bem como as condições de caducidade,
@@ -2602,7 +2602,7 @@ composição, seu caráter e funcionamento. (NR)
 (Redação dada pela Emenda à Lei Orgânica n° 15, de 20 de dezembro de 2011)
 
                                        Diretoria de Informática                                      48
-
+
       LEI ORGÂNICA MUNICIPAL                                                 Câmara Municipal de Curitiba
                                                Subseção V
 
@@ -2658,7 +2658,7 @@ casos: (NR)
 a) dação em pagamento; (NR)
 (Redação dada pela Emenda à Lei Orgânica n° 15, de 20 de dezembro de 2011)
                                        Diretoria de Informática                                       49
-
+
       LEI ORGÂNICA MUNICIPAL                                                 Câmara Municipal de Curitiba
 b) doação, permitida exclusivamente para outro órgão ou entidade da administração pública, de
 qualquer esfera de governo; (NR)
@@ -2716,7 +2716,7 @@ f) venda de materiais e equipamentos para outros órgãos ou entidades da Admini
 sem utilização previsível por quem deles dispõe. (NR)
 (Redação dada pela Emenda à Lei Orgânica n° 15, de 20 de dezembro de 2011)
                                       Diretoria de Informática                                       50
-
+
       LEI ORGÂNICA MUNICIPAL                                                 Câmara Municipal de Curitiba
 Parágrafo único. Os imóveis doados com base na alínea "b" do inciso I deste artigo, cessadas as
 razões que justificaram a sua doação, reverterão ao patrimônio da pessoa jurídica doadora,
@@ -2773,7 +2773,7 @@ precário, por decreto. (NR)
 atividades específicas e transitórias. (NR)
 (Redação dada pela Emenda à Lei Orgânica n° 15, de 20 de dezembro de 2011)
                                       Diretoria de Informática                                       51
-
+
       LEI ORGÂNICA MUNICIPAL                                                 Câmara Municipal de Curitiba
 Art. 118. As avaliações previstas neste capítulo serão apresentadas em forma de laudo técnico
 elaborado:
@@ -2800,7 +2800,7 @@ culturais, educacionais, esportivas e recreativas, na forma da lei. (NR)
 (Redação dada pela Emenda à Lei Orgânica n° 15, de 20 de dezembro de 2011)
 
                                        Diretoria de Informática                                      52
-
+
       LEI ORGÂNICA MUNICIPAL                                                 Câmara Municipal de Curitiba
                                               TÍTULO III
 
@@ -2853,7 +2853,7 @@ conforme a Constituição Federal. (NR)
 (Redação dada pela Emenda à Lei Orgânica n° 15, de 20 de dezembro de 2011)
 
                                        Diretoria de Informática                                      53
-
+
       LEI ORGÂNICA MUNICIPAL                                                 Câmara Municipal de Curitiba
                                              CAPÍTULO II
 
@@ -2907,7 +2907,7 @@ direta e indireta, instituídos e mantidos pelo Poder Público Municipal, estima
 Tesouro Municipal.
 
                                        Diretoria de Informática                                      54
-
+
       LEI ORGÂNICA MUNICIPAL                                                 Câmara Municipal de Curitiba
 I - o orçamento fiscal referente aos Poderes do Município, seus fundos, órgãos e entidades da
 administração direta e indireta, inclusive fundações instituídas e mantidas pelo Poder Público;
@@ -2963,7 +2963,7 @@ Orçamentárias. (NR)
 serão convocadas sessões extraordinárias pelo Presidente da Câmara Municipal até que se ultime
 a votação, sobrestando as demais matérias em trâmite. (NR)
                                        Diretoria de Informática                                      55
-
+
       LEI ORGÂNICA MUNICIPAL                                                 Câmara Municipal de Curitiba
 (Redação dada pela Emenda à Lei Orgânica n° 15, de 20 de dezembro de 2011)
 
@@ -3020,7 +3020,7 @@ excluídas as que incidem sobre:
 
 a) dotações para pessoal e seus encargos;
                                        Diretoria de Informática                                      56
-
+
        LEI ORGÂNICA MUNICIPAL                                                    Câmara Municipal de Curitiba
 b) serviço da dívida; ou
 
@@ -3077,7 +3077,7 @@ I - o início de programas ou projetos não incluídos na Lei dos Orçamentos An
 II - a realização de despesas ou a assunção de obrigações diretas que excedam os créditos
 orçamentários ou adicionais.
                                           Diretoria de Informática                                                   57
-
+
       LEI ORGÂNICA MUNICIPAL                                                 Câmara Municipal de Curitiba
 III. a realização de operações de crédito que excedam o montante das despesas de capital, com
 ressalva das autorizadas mediante créditos suplementares ou especiais, com finalidade precisa,
@@ -3131,7 +3131,7 @@ orçamento do exercício financeiro subsequente. (NR)
 (Redação dada pela Emenda à Lei Orgânica n° 15, de 20 de dezembro de 2011)
 
                                        Diretoria de Informática                                       58
-
+
       LEI ORGÂNICA MUNICIPAL                                                 Câmara Municipal de Curitiba
 Parágrafo único. A abertura de crédito extraordinário somente será admitida para atender às
 despesas imprevistas e urgentes, como as decorrentes de guerra, comoção interna ou calamidade
@@ -3187,14 +3187,14 @@ Art. 137. O Município divulgará no Órgão de Imprensa Oficial do Município e
 eletrônico no sítio da internet, até o último dia do mês subsequente ao da arrecadação, os
 
                                        Diretoria de Informática                                      59
-
+
       LEI ORGÂNICA MUNICIPAL                                                 Câmara Municipal de Curitiba
 montantes de cada um dos tributos arrecadados e os recursos recebidos das outras entidades
 públicas. (NR)
 (Redação dada pela Emenda à Lei Orgânica n° 15, de 20 de dezembro de 2011)
 
                                        Diretoria de Informática                                      60
-
+
       LEI ORGÂNICA MUNICIPAL                                                 Câmara Municipal de Curitiba
                                               TÍTULO IV
 
@@ -3248,7 +3248,7 @@ Art. 144. O Município promoverá e incentivará o turismo como fator de desenvo
 econômico e social.
 
                                        Diretoria de Informática                                      61
-
+
       LEI ORGÂNICA MUNICIPAL                                                 Câmara Municipal de Curitiba
                                                  Seção II
 
@@ -3303,7 +3303,7 @@ IV - A criação e a manutenção de parques de interesse urbanístico, social, 
 de utilização pública.
 
                                        Diretoria de Informática                                      62
-
+
       LEI ORGÂNICA MUNICIPAL                                                 Câmara Municipal de Curitiba
 V - A utilização racional do território e dos recursos naturais, mediante controle da implantação
 e funcionamento de atividades industriais, comerciais, residenciais e viárias.
@@ -3360,7 +3360,7 @@ IV - proteção ambiental nos aspectos da sustentabilidade urbana e da conserva�
 natural; (NR)
 (Redação dada pela Emenda à Lei Orgânica n° 15, de 20 de dezembro de 2011)
                                        Diretoria de Informática                                      63
-
+
       LEI ORGÂNICA MUNICIPAL                                                 Câmara Municipal de Curitiba
 Parágrafo único. O controle do uso e ocupação do solo urbano implica, entre outras, nas
 seguintes medidas:
@@ -3416,7 +3416,7 @@ levadas em consideração, entre outras, as seguintes diretrizes: (NR)
 (Redação dada pela Emenda à Lei Orgânica n° 15, de 20 de dezembro de 2011)
 
                                        Diretoria de Informática                                      64
-
+
       LEI ORGÂNICA MUNICIPAL                                                 Câmara Municipal de Curitiba
 I - o planejamento global do Município, com vistas a: (NR)
 (Redação dada pela Emenda à Lei Orgânica n° 15, de 20 de dezembro de 2011)
@@ -3472,7 +3472,7 @@ III - A economia de custos, a funcionalidade e a comodidade urbanas, em especial
 planejamento e regulamentação de:
 
                                        Diretoria de Informática                                      65
-
+
       LEI ORGÂNICA MUNICIPAL                                                 Câmara Municipal de Curitiba
 a) sistemas viários ou vias novas em determinadas regiões, com liberação concomitante de
 loteamentos, com projeção coincidente de vias e com a cobrança obrigatória da contribuição de
@@ -3528,7 +3528,7 @@ equilibrado, harmonizando-o com o planejamento estadual e nacional. (NR)
 (Redação dada pela Emenda à Lei Orgânica n° 15, de 20 de dezembro de 2011)
 
                                        Diretoria de Informática                                        66
-
+
       LEI ORGÂNICA MUNICIPAL                                                 Câmara Municipal de Curitiba
 Art. 152. A promulgação do Plano Diretor se fará por lei municipal específica, aprovada por
 maioria de dois terços dos votos dos membros da Câmara Municipal, em duas votações,
@@ -3584,7 +3584,7 @@ Art. 157. A saúde é direito de todos os cidadãos e o Município, como integra
 à eliminação do risco de doenças e de outros agravos, bem como ao acesso geral e igualitário às
 ações e serviços para promoção, proteção e recuperação da saúde.
                                        Diretoria de Informática                                       67
-
+
       LEI ORGÂNICA MUNICIPAL                                                 Câmara Municipal de Curitiba
 Art. 157. A saúde é direito de todos os cidadãos e o Município, como integrante do Sistema
 Único de Saúde, implementará políticas sociais e econômicas que visem a prevenção, a redução,
@@ -3640,7 +3640,7 @@ orçamentários da seguridade social da União, do Estado e do Município, além
 § 1º O volume de recursos destinados ao Fundo de Saúde será definido na Lei Orçamentária.
 
                                        Diretoria de Informática                                      68
-
+
       LEI ORGÂNICA MUNICIPAL                                                 Câmara Municipal de Curitiba
 § 1º O volume de recursos destinados ao Fundo de Saúde será definido na Lei Orçamentária,
 observado o piso constitucional aprovado. (NR)
@@ -3697,7 +3697,7 @@ vida comunitária. (NR)
 Art. 163. As ações na área social serão custeadas na forma do art. 195 da Constituição Federal e
 organizadas com base nos seguintes princípios:
                                        Diretoria de Informática                                      69
-
+
       LEI ORGÂNICA MUNICIPAL                                                 Câmara Municipal de Curitiba
 I - coordenação e execução dos programas de sua esfera pelo Município.
 
@@ -3753,7 +3753,7 @@ V - promover ações de combate às situações de insegurança alimentar e nutr
 (Redação dada pela Emenda à Lei Orgânica n° 15, de 20 de dezembro de 2011)
 
                                        Diretoria de Informática                                      70
-
+
       LEI ORGÂNICA MUNICIPAL                                                 Câmara Municipal de Curitiba
 VI - favorecer o acesso a uma alimentação adequada às pessoas com necessidades alimentares
 especiais; (NR)
@@ -3810,7 +3810,7 @@ variados, como forma de evitar a poluição dos mananciais de água e do meio am
 Art. 168. O Poder Público Municipal organizará o serviço de manejo dos resíduos sólidos,
 implantando o Plano Municipal de Gestão Integrada de Resíduos Sólidos, contendo a origem, o
                                        Diretoria de Informática                                      71
-
+
       LEI ORGÂNICA MUNICIPAL                                                 Câmara Municipal de Curitiba
 volume, a caracterização dos resíduos e as formas de destinação e disposição final adotadas.
 (NR)
@@ -3866,7 +3866,7 @@ de transferências.
 Art. 175. O ensino será ministrado com base nos seguintes princípios:
 
                                        Diretoria de Informática                                      72
-
+
       LEI ORGÂNICA MUNICIPAL                                                 Câmara Municipal de Curitiba
 I- igualdade para acesso e permanência na escola.
 
@@ -3920,7 +3920,7 @@ XII - atendimento, em creche e pré-escola, das crianças de zero a seis anos de
 dos portadores de deficiência.
 
                                        Diretoria de Informática                                       73
-
+
       LEI ORGÂNICA MUNICIPAL                                                 Câmara Municipal de Curitiba
 XIII - atendimento educacional especializado aos portadores de excepcionalidade,
 preferencialmente na rede regular de ensino, ou em escolas especiais, ou ainda em escolas
@@ -3976,7 +3976,7 @@ democrática os diferentes tipos de manifestação cultural.
 
 Art. 178. A lei estabelecerá:
                                        Diretoria de Informática                                      74
-
+
       LEI ORGÂNICA MUNICIPAL                                          Câmara Municipal de Curitiba
 I. A administração, a gestão da documentação e as providências para franquear a consulta a
 quantos dela necessitem.
@@ -4031,7 +4031,7 @@ IV - instalação de equipamentos adequados à prática de exercícios físicos 
 deficiência física ou mental, em centros de criatividade ou em escolas especiais, públicas ou
 conveniadas.
                                     Diretoria de Informática                                          75
-
+
       LEI ORGÂNICA MUNICIPAL                                                 Câmara Municipal de Curitiba
 IV - instalação de equipamentos adequados à prática de exercícios físicos a pessoa com
 deficiência, em centros de criatividade ou em escolas especiais, públicas ou conveniadas. (NR)
@@ -4087,7 +4087,7 @@ recuperação e o uso racional do meio ambiente e de seu patrimônio natural, es
 normas, incentivos e restrições ao seu uso e ocupação, visando a conservação da natureza e a
 sustentabilidade da cidade, para as presentes e futuras gerações. (NR)
                                        Diretoria de Informática                                      76
-
+
       LEI ORGÂNICA MUNICIPAL                                                 Câmara Municipal de Curitiba
 (Redação dada pela Emenda à Lei Orgânica n° 15, de 20 de dezembro de 2011)
 
@@ -4144,7 +4144,7 @@ causadoras de degradação do meio ambiente, do qual se dará publicidade. (NR)
 VII - controlar a produção, comercialização e emprego de técnicas, métodos ou substâncias que
 comportem riscos para a vida, para a qualidade de vida e para o meio ambiente. (NR)
                                        Diretoria de Informática                                           77
-
+
       LEI ORGÂNICA MUNICIPAL                                                 Câmara Municipal de Curitiba
 (Redação dada pela Emenda à Lei Orgânica n° 15, de 20 de dezembro de 2011)
 
@@ -4200,7 +4200,7 @@ deste bioma. (NR)
 (Redação dada pela Emenda à Lei Orgânica n° 15, de 20 de dezembro de 2011)
 
                                        Diretoria de Informática                                       78
-
+
       LEI ORGÂNICA MUNICIPAL                                                 Câmara Municipal de Curitiba
 Art. 195. O Município criará o Conselho Municipal do Meio Ambiente, com atribuições e
 composição que a lei estabelecer.
@@ -4256,7 +4256,7 @@ políticas específicas, visando assegurar-lhes: (NR)
 (Redação dada pela Emenda à Lei Orgânica n° 15, de 20 de dezembro de 2011)
 
                                        Diretoria de Informática                                      79
-
+
       LEI ORGÂNICA MUNICIPAL                                                 Câmara Municipal de Curitiba
 a) formação profissional e o desenvolvimento da cultura; (NR)
 (Redação dada pela Emenda à Lei Orgânica n° 15, de 20 de dezembro de 2011)
@@ -4313,7 +4313,7 @@ lares.
 (Redação dada pela Emenda à Lei Orgânica n° 15, de 20 de dezembro de 2011)
 
                                        Diretoria de Informática                                       80
-
+
        LEI ORGÂNICA MUNICIPAL                                                Câmara Municipal de Curitiba
 Art. 202. Compete ao Município, em consonância com a Constituição Federal, criar mecanismos
 para garantir a execução de uma política de combate e prevenção à violência contra a mulher,
@@ -4366,7 +4366,7 @@ e dos veículos de transporte coletivo atualmente existentes, a fim de garantir 
 pessoas portadoras de deficiência, conforme disposto no art. 244 da Constituição Federal.
 
                                         Diretoria de Informática                                     81
-
+
        LEI ORGÂNICA MUNICIPAL                                                    Câmara Municipal de Curitiba
 Art. 205. A lei municipal disporá sobre a adaptação dos logradouros, dos edifícios de uso público
 e dos veículos de transporte coletivo atualmente existentes, a fim de garantir acesso adequado à
@@ -4416,7 +4416,7 @@ Art. 214. Continuam em vigor as normas da legislação ordinária compatíveis c
 Lei Orgânica.
 
                                           Diretoria de Informática                                                   82
-
+
       LEI ORGÂNICA MUNICIPAL                                             Câmara Municipal de Curitiba
                                      TÍTULO DO ATO
                            ATO DAS DISPOSIÇÕES TRANSITÓRIAS
@@ -4471,7 +4471,7 @@ I. O projeto do Plano Plurianual, para vigência até o final do primeiro exerc�
 mandato do Prefeito subsequente, será encaminhado até três meses antes do encerramento do
 primeiro exercício financeiro e devolvido para sanção até o encerramento da Sessão Legislativa.
                                        Diretoria de Informática                                        83
-
+
       LEI ORGÂNICA MUNICIPAL                                        Câmara Municipal de Curitiba
 (Revogado pela Emenda à Lei Orgânica nº 15, de 20 de dezembro de 2011)
 
@@ -4512,7 +4512,7 @@ Art. 215. Esta Lei Orgânica entra em vigor na data de sua publicação no órg�
 Município.
 
                                    Diretoria de Informática                                        84
-
+
       LEI ORGÂNICA MUNICIPAL                                   Câmara Municipal de Curitiba
                             ÍNDICE ALFABÉTICO-REMISSIVO
 
@@ -4567,7 +4567,7 @@ ATO ADMINISTRATIVO
 - motivos indicados como determinantes do, art. 85, 2a parte
 - obrigatoriedade de publicação de efeitos externos, art. 86
                                     Diretoria de Informática                           85
-
+
       LEI ORGÂNICA MUNICIPAL                                            Câmara Municipal de Curitiba
 
 AUTORIZAÇÃO
@@ -4622,7 +4622,7 @@ CÂMARA MUNICIPAL
 CARGO PÚBLICO
 - acessibilidade a, art. 80, I
                                      Diretoria de Informática                                   86
-
+
       LEI ORGÂNICA MUNICIPAL                                         Câmara Municipal de Curitiba
 - concurso público para investidura em, art. 80, II
 - preterência para exercício de cargo em comissão, art. 80, V e VI
@@ -4677,7 +4677,7 @@ CONCESSÃO
 - administrativa de bens públicos, art. 117
 
                                       Diretoria de Informática                                 87
-
+
       LEI ORGÂNICA MUNICIPAL                                         Câmara Municipal de Curitiba
 CONCURSO PÚBLICO
 - para investidura em cargo ou emprego público, art. 80, II
@@ -4732,7 +4732,7 @@ DELIBERAÇÃO DA CÂMARA
 - por maioria absoluta de dois terços, art. 47, § 2º
 - por maioria absoluta, art. 47 § 3º
                                      Diretoria de Informática                                88
-
+
       LEI ORGÂNICA MUNICIPAL                                            Câmara Municipal de Curitiba
 - par maioria simples, art. 48
 - nulidade, art. 49
@@ -4787,7 +4787,7 @@ EDUCAÇÃO
 ELEIÇÃO
 
                                        Diretoria de Informática                                 89
-
+
       LEI ORGÂNICA MUNICIPAL                                          Câmara Municipal de Curitiba
 - da Mesa da Câmara, art. 35
 - do Ouvidor, art. 64, § 2º
@@ -4842,7 +4842,7 @@ FUNDAÇÕES
 GESTANTE
 - licença a servidora, art. 89, XI
                                      Diretoria de Informática                                 90
-
+
        LEI ORGÂNICA MUNICIPAL                                         Câmara Municipal de Curitiba
 
 GOVERNO MUNICIPAL
@@ -4897,7 +4897,7 @@ JORNADA DE TRABALHO
 
                                                  -L-
                                     Diretoria de Informática                                  91
-
+
       LEI ORGÂNICA MUNICIPAL                                    Câmara Municipal de Curitiba
 LEGISLATURA
 - criação, art. 29
@@ -4951,7 +4951,7 @@ MANDATO
 - do Prefeito e do Vice-Prefeito, vacância, art. 70
 
                                      Diretoria de Informática                           92
-
+
       LEI ORGÂNICA MUNICIPAL                                           Câmara Municipal de Curitiba
 MEIO AMBIENTE
 - normas programáticas sobre preservação do, art. 149, II
@@ -5006,7 +5006,7 @@ OBRAS PÚBLICAS
 OPERAÇÕES DE CRÉDITO
 
                                       Diretoria de Informática                                   93
-
+
       LEI ORGÂNICA MUNICIPAL                                          Câmara Municipal de Curitiba
 - na Lei Orçamentária, autorização, art. 125, § 4º
 - vedação a que exceder no montante das despesas de capital, art. 132, III
@@ -5061,7 +5061,7 @@ PODERES
 - atos de colaboração, art. 16, parágrafo único
 
                                       Diretoria de Informática                                94
-
+
       LEI ORGÂNICA MUNICIPAL                                         Câmara Municipal de Curitiba
 POLÍTICA URBANA
 - objetivos, art. 145 "caput" e art. 147
@@ -5114,7 +5114,7 @@ Transitórias
 Transitórias
 
                                       Diretoria de Informática                                       95
-
+
       LEI ORGÂNICA MUNICIPAL                                       Câmara Municipal de Curitiba
 PREÇOS PÚBLICOS
 - competência do Prefeito para fixá-los, art. 72, XX
@@ -5169,7 +5169,7 @@ PUBLICIDADE
 - competência do Município sobre publicidade externa, art. 11, X
 
                                       Diretoria de Informática                             96
-
+
       LEI ORGÂNICA MUNICIPAL                                         Câmara Municipal de Curitiba
                                                   -Q-
 
@@ -5223,7 +5223,7 @@ RESÍDUOS SÓLIDOS
 
                                                   -S-
                                       Diretoria de Informática                                    97
-
+
       LEI ORGÂNICA MUNICIPAL                                           Câmara Municipal de Curitiba
 SANÇÃO
 - das leis pelo Prefeito, art. 57
@@ -5278,7 +5278,7 @@ SESSÃO
 - Legislativa, duração, art. 29, § 1°
 - da Câmara, art. 29, § 3º
                                         Diretoria de Informática                                      98
-
+
       LEI ORGÂNICA MUNICIPAL                                          Câmara Municipal de Curitiba
 - legislativa extraordinária, art. 30
 - de instalação da legislatura, art. 32
@@ -5332,7 +5332,7 @@ TRIBUNAL DE CONTAS
 - denúncia a ele de irregularidades, art. 63
 
                                       Diretoria de Informática                                    99
-
+
       LEI ORGÂNICA MUNICIPAL                                             Câmara Municipal de Curitiba
 TRIBUTOS
 - espécies, art. 121
@@ -5387,7 +5387,7 @@ VIAS PUBLICAS
 VISTORIA DE CONCLUSÃO DE OBRAS
 - art. 11, VII, b
                                       Diretoria de Informática                                   100
-
+
       LEI ORGÂNICA MUNICIPAL                                        Câmara Municipal de Curitiba
 
 VOTAÇÃO

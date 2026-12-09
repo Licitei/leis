@@ -13,3 +13,7 @@ Pendências e contribuições são acompanhadas nas [issues](https://github.com/
 ## Verificação formal
 
 O [verificador formal](scripts/formal/) confere estrutura, remissões, condições numéricas, datas e técnica legislativa do acervo, com certificados SMT-LIB e Lean 4 conferidos por kernel. Uso, regras de contagem de prazos e limites do modelo estão no [README da ferramenta](scripts/formal/README.md).
+
+## Checagem de texto
+
+[`scripts/acervo/conferir_caracteres.py`](scripts/acervo/conferir_caracteres.py) falha se algum `.md` em `federal/`, `estaduais/` ou `municipais/` tiver caractere de controle fora de `\t`, `\n` e `\r` (form feed do `pdftotext`, lixo de PDFs sem camada de texto). Roda no workflow [`acervo-texto.yml`](.github/workflows/acervo-texto.yml); `--testar` roda os casos embutidos.
