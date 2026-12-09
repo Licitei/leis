@@ -4,7 +4,7 @@
 Regras:
 - o README abre com a seção "O que é checado", antes de qualquer outra `##`;
 - toda `tipo` presente no conjunto dourado aparece no README como `tipo`;
-- Kani e os módulos Lean de piloto só aparecem no README dentro da seção
+- os módulos Lean de piloto só aparecem no README dentro da seção
   final "Experimentos e pilotos", que aponta para EXPERIMENTOS.md;
 - EXPERIMENTOS.md começa com o aviso "Experimental";
 - todo link relativo de README.md e EXPERIMENTOS.md aponta para arquivo
@@ -22,8 +22,6 @@ from pathlib import Path
 
 SECAO_EXPERIMENTOS = "## Experimentos e pilotos"
 TERMOS_DE_PILOTO = [
-    "Kani",
-    "kani",
     "Constituicao.lean",
     "Nucleo.lean",
     "Licitacoes.lean",

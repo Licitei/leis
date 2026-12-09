@@ -401,9 +401,9 @@ fn caminho_existe(raiz: &Path, rel: &str) -> bool {
     }
 }
 
-fn buscar_fallback<'s>(
+fn buscar_fallback(
     v: &Verificado,
-    candidatos: &'s [(String, ResumoScan)],
+    candidatos: &[(String, ResumoScan)],
     consumidos: &HashSet<Chave>,
 ) -> Option<(Chave, &'static str)> {
     let (tipo, path, trecho) = &v.chave;
@@ -731,7 +731,10 @@ fn imprimir(r: &Relatorio<'_>, linha_base: Option<&LinhaBase>) {
             fallbacks.len()
         );
         for c in &fallbacks {
-            let mec = c.correspondencia.as_ref().unwrap().nome();
+            let Some(corr) = c.correspondencia.as_ref() else {
+                continue;
+            };
+            let mec = corr.nome();
             println!(
                 "  - id {} [{}] {} {} — {}",
                 c.verificado.id,
@@ -1309,25 +1312,48 @@ mod tests {
     #[test]
     fn readme_do_dourado_informa_o_total_de_registros() {
         let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("avaliacao");
-        let total = std::fs::read_to_string(dir.join("verificados.jsonl")).unwrap().lines()
-            .filter(|l| !l.trim().is_empty()).count();
+        let total = std::fs::read_to_string(dir.join("verificados.jsonl"))
+            .unwrap()
+            .lines()
+            .filter(|l| !l.trim().is_empty())
+            .count();
         let readme = std::fs::read_to_string(dir.join("README.md")).unwrap();
-        assert!(readme.contains(&format!("conjunto dourado com {total} achados")),
-            "avaliacao/README.md deve informar {total} achados");
+        assert!(
+            readme.contains(&format!("conjunto dourado com {total} achados")),
+            "avaliacao/README.md deve informar {total} achados"
+        );
     }
 
     #[test]
     fn id_e_unico_por_tipo_e_nao_no_dourado_inteiro() {
         let gold = [
-            gold_json(7, "data-impossivel", "federal/x.md", "31 de junho", "confirmado"),
-            gold_json(7, "citacao-data", "federal/x.md", "Lei nº 1, de 2 de março de 1990", "confirmado"),
+            gold_json(
+                7,
+                "data-impossivel",
+                "federal/x.md",
+                "31 de junho",
+                "confirmado",
+            ),
+            gold_json(
+                7,
+                "citacao-data",
+                "federal/x.md",
+                "Lei nº 1, de 2 de março de 1990",
+                "confirmado",
+            ),
         ];
         let (verificados, _) = verificados_unicos(&gold).unwrap();
         let refs: Vec<_> = verificados.iter().map(Verificado::ref_base).collect();
         assert_eq!(refs, ["data-impossivel:7", "citacao-data:7"]);
         let repetido = [
             gold[0].clone(),
-            gold_json(7, "data-impossivel", "federal/x.md", "30 de fevereiro", "confirmado"),
+            gold_json(
+                7,
+                "data-impossivel",
+                "federal/x.md",
+                "30 de fevereiro",
+                "confirmado",
+            ),
         ];
         assert!(verificados_unicos(&repetido).is_err());
     }

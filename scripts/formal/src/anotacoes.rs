@@ -45,24 +45,22 @@ pub struct LinhaAnotada {
     pub notas: Vec<NotaEditorial>,
 }
 
-static LINK: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\[([^\]]*)\]\(([^)]*)\)").unwrap());
-static HTML: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"</?[a-zA-Z][^>]*>").unwrap());
-static ESCAPE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\\([-.*_()\[\]#+!>|`])").unwrap());
-static PAREN: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\(([^()]*)\)").unwrap());
+static LINK: LazyLock<Regex> = LazyLock::new(|| crate::compilar_regex(r"\[([^\]]*)\]\(([^)]*)\)"));
+static HTML: LazyLock<Regex> = LazyLock::new(|| crate::compilar_regex(r"</?[a-zA-Z][^>]*>"));
+static ESCAPE: LazyLock<Regex> = LazyLock::new(|| crate::compilar_regex(r"\\([-.*_()\[\]#+!>|`])"));
+static PAREN: LazyLock<Regex> = LazyLock::new(|| crate::compilar_regex(r"\(([^()]*)\)"));
 static ATO: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(concat!(
+    crate::compilar_regex(concat!(
         r"(?i)(Lei\s+Complementar|Lcp|Lei|Emenda\s+Constitucional|Medida\s+Provis[óo]ria|Decreto-Lei|Decreto)",
         r"\s*n?[º°o.]?\s*([\d.]+(?:-\d+)?)(?:\s*,\s*de\s*([^\),;]+))?"
     ))
-    .unwrap()
 });
 static OP_ATO: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(concat!(
+    crate::compilar_regex(concat!(
         r"(?i)(reda[çc][ãa]o\s+dada|inclu[íi]d[oa]|acrescid[oa]|revogad[oa])",
         r"\s+pel[ao]\s+(Lei\s+Complementar|Lcp|Lei|Emenda\s+Constitucional|Medida\s+Provis[óo]ria|Decreto-Lei|Decreto)",
         r"\s*n?[º°o.]?\s*([\d.]+(?:-\d+)?)(?:\s*,\s*de\s*([^\),;]+))?"
     ))
-    .unwrap()
 });
 
 fn editorial(s: &str) -> bool {
@@ -147,7 +145,10 @@ pub fn atos_em_nota(nota: &str) -> Vec<NotaEditorial> {
         } else {
             OperacaoAnotacao::Inclusao
         };
-        let bruto = c.get(0).unwrap().as_str().to_string();
+        let Some(m0) = c.get(0) else {
+            continue;
+        };
+        let bruto = m0.as_str().to_string();
         out.push(NotaEditorial {
             operacao,
             ato: Some(ato(&c[2], &c[3], c.get(4), bruto.clone())),
@@ -180,9 +181,9 @@ pub fn atos_em_nota(nota: &str) -> Vec<NotaEditorial> {
         } else {
             OperacaoAnotacao::Outra
         };
-        let ato_encontrado = ATO.captures(nota).map(|c| {
-            let bruto = c.get(0).unwrap().as_str().to_string();
-            ato(&c[1], &c[2], c.get(3), bruto)
+        let ato_encontrado = ATO.captures(nota).and_then(|c| {
+            let bruto = c.get(0)?.as_str().to_string();
+            Some(ato(&c[1], &c[2], c.get(3), bruto))
         });
         out.push(NotaEditorial {
             operacao,
@@ -306,7 +307,9 @@ pub fn mapa_linhas(texto: &str, n: &Norma) -> BTreeMap<String, Vec<LinhaAnotada>
         let prefixo = match d.rotulo_segmento {
             Some(RotuloSegmento::Corpo) | None => String::new(),
             Some(RotuloSegmento::Adct) => "adct/".to_string(),
-            Some(RotuloSegmento::Anexo | RotuloSegmento::Regulamento) => format!("anexo:{}/", d.seg),
+            Some(RotuloSegmento::Anexo | RotuloSegmento::Regulamento) => {
+                format!("anexo:{}/", d.seg)
+            }
         };
         let caminho = format!("{}{}", prefixo, d.caminho);
         mapa.entry(caminho.clone()).or_default().push(LinhaAnotada {

@@ -5,8 +5,8 @@ verificador em `scripts/formal` ou a documentação.
 
 ## Números públicos
 
-- Todo número publicado (README.md, README.en.md, ERROS.md, COBERTURA.md,
-  scripts/formal/README.md) sai de contagem gerada em `results/counts.json`
+- Todo número publicado (`README.md`, `README.en.md`, `ERROS.md`, `COBERTURA.md`,
+  `scripts/formal/README.md`) sai de contagem gerada em `results/counts.json`
   por `scripts/formal/exportar_erros.py`. Nos READMEs, o número fica entre
   marcadores `<!-- n:CHAVE -->valor<!-- /n -->`.
 - Depois de mudar o acervo ou o dourado, rode
@@ -14,17 +14,28 @@ verificador em `scripts/formal` ou a documentação.
   se algum número divergir.
 - Não escreva número à mão. Se a contagem não existe, crie a contagem.
 
-## O que é prova e o que não é
+## O que é prova e o que não é (separação de camadas)
 
-- Não chame de "prova formal" o que não é. Hoje só `condicao-impossivel` e
-  `faixas-*` têm certificado (SMT-LIB gerado com Z3 e revalidado no cvc5).
+- Não chame de "prova formal" o que não é. Só `condicao-impossivel` e
+  `faixas-*` têm certificado (fórmula SMT-LIB 2 `QF_LIA` emitida diretamente
+  pelo Rust e validada no `cvc5`).
 - Os demais tipos são regex/parser + testes + conferência manual na fonte
-  oficial (conjunto dourado). Diga isso por achado ou por tipo.
-- Cada camada tem um trabalho só, sem redundância: o Rust varre e emite
-  achados; o cvc5 revalida os certificados SMT; o Kani prova a aritmética de
-  calendário e intervalos do núcleo; o Lean só entra quando prova algo que o
-  Rust não prova (pilotos em `scripts/formal/EXPERIMENTOS.md`). Não adicione
-  um teorema Lean que apenas recarimba um resultado do Rust.
+  oficial (conjunto dourado). Diga isso explicitamente por achado ou por tipo.
+- Cada camada tem um trabalho só, sem redundância:
+  - **Rust (`scripts/formal/src/`):** varre o acervo em Markdown, detecta
+    achados e emite diretamente fórmulas SMT-LIB 2 (`QF_LIA`) usando as
+    funções puras de `src/nucleo.rs`, sem Z3.
+  - **SMT / `cvc5` (`scripts/formal/revalidar_smt2.py`):** único solver SMT;
+    certifica independentemente `condicao-impossivel` (`unsat`) e `faixas-*`
+    (`sat` com testemunha).
+  - **Kani (`scripts/formal/src/nucleo.rs`):** prova a aritmética pura de
+    calendário, romanos, formatação em reais e intervalos. Não prova regexes,
+    parsers nem leitura do texto legal.
+  - **Lean 4 (`scripts/formal/lean/`, ver `scripts/formal/EXPERIMENTOS.md`):**
+    fica exclusivamente onde prova propriedades semânticas normativas que Rust,
+    `cvc5` e Kani não provam, com trava de ponte
+    (`scripts/formal/verificar_ponte_lean.py`) contra `federal/`. Não adicione
+    teorema Lean que apenas recarimba resultado do Rust.
 
 ## Erros confirmados e proveniência
 
@@ -40,14 +51,13 @@ verificador em `scripts/formal` ou a documentação.
 
 - Suíte completa local (o GitHub Actions está desligado no repositório):
   - `cargo test --release --locked` em `scripts/formal`;
-  - varredura e `avaliar` com portão ok;
-  - `revalidar_smt2.py` com cvc5;
-  - piloto Lean e `lake build`, como em `.github/workflows/formal-lean.yml`;
-  - scripts de `scripts/acervo/` e `scripts/formal/testes/`.
-- Rode o ohmyrust gate em `scripts/formal`:
-  `node ~/.cache/ohmyrust/skills/ohmyrust/scripts/gate.mjs --cwd scripts/formal --json`.
-  Relate o resultado como ele sai; não declare aprovado o que saiu
-  `degraded` ou `fail`.
+  - varredura completa e `avaliar` com portão ok;
+  - `revalidar_smt2.py` com `cvc5`;
+  - `lake build` em `scripts/formal/lean` e `python3 scripts/formal/verificar_ponte_lean.py`, como em `.github/workflows/formal-lean.yml`;
+  - scripts de `scripts/acervo/` e `scripts/formal/testes/` (`conferir_docs.py`, `exportar_erros.py --conferir`, `preencher_proveniencia.py --conferir`, `pl/conferir.py`, `mutacao/conferir.py`).
+- Rode `ohmyrust gate --cwd scripts/formal` (binário instalado via
+  `cargo install ohmyrust`). Relate o resultado exatamente como ele sai; não
+  declare aprovado o que saiu `degraded` ou `fail`.
 
 ## Repositório irmão
 

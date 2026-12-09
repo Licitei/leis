@@ -1,11 +1,9 @@
 mod anotacoes;
-#[cfg(feature = "solver")]
 mod condicoes;
 mod estrutura;
 mod extenso;
 mod grafo;
 mod instrucoes;
-mod lean;
 mod lint_pl;
 mod nucleo;
 mod remissoes;
@@ -24,9 +22,19 @@ use std::io::{BufWriter, Write};
 use std::path::{Path, PathBuf};
 use std::sync::{LazyLock, Mutex};
 
-static RE_NUMERO_CONSULTA: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\d+").unwrap());
+pub(crate) fn compilar_regex(pat: &str) -> Regex {
+    match Regex::new(pat) {
+        Ok(re) => re,
+        Err(e) => {
+            eprintln!("regex inválida: {e}");
+            std::process::exit(2);
+        }
+    }
+}
+
+static RE_NUMERO_CONSULTA: LazyLock<Regex> = LazyLock::new(|| compilar_regex(r"\d+"));
 static NOME: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"^br-(federal|municipal-\d+|[a-z]{2})-(.+?)-(\d{4}-\d{2}-\d{2})-(.+)$").unwrap()
+    compilar_regex(r"^br-(federal|municipal-\d+|[a-z]{2})-(.+?)-(\d{4}-\d{2}-\d{2})-(.+)$")
 });
 
 struct Info {
@@ -50,7 +58,6 @@ struct Info {
     rems: Vec<Remissao>,
     cits: Vec<Citacao>,
     datas: Vec<remissoes::DataImpossivel>,
-    #[cfg(feature = "solver")]
     condicoes: Vec<condicoes::Achado>,
     extensos: Vec<extenso::Divergencia>,
     tecnicos: Vec<tecnica::Achado>,
@@ -117,7 +124,6 @@ fn processar(path: &Path) -> Option<Info> {
 
 fn processar_norma(path: &Path, n: estrutura::Norma) -> Option<Info> {
     let (rems, cits, datas) = remissoes::extrair(&n);
-    #[cfg(feature = "solver")]
     let conds = condicoes::analisar(&n);
     let extensos = extenso::analisar(&n);
 
@@ -209,7 +215,6 @@ fn processar_norma(path: &Path, n: estrutura::Norma) -> Option<Info> {
         rems,
         cits,
         datas,
-        #[cfg(feature = "solver")]
         condicoes: conds,
         extensos,
         tecnicos,
@@ -910,10 +915,6 @@ const TIPOS_NUMERADOS: [&str; 7] = [
 #[derive(Debug)]
 enum Cli {
     Ajuda,
-    Lean {
-        saida: PathBuf,
-        normas: Vec<PathBuf>,
-    },
     Varrer {
         saida: PathBuf,
         dirs: Vec<String>,
@@ -933,7 +934,6 @@ enum Cli {
         grafo: PathBuf,
         md: Option<PathBuf>,
         jsonl: Option<PathBuf>,
-        lean: Option<PathBuf>,
         indice_reverso: Option<PathBuf>,
     },
 }
@@ -942,10 +942,7 @@ fn uso() -> &'static str {
     "uso: formal SAÍDA.jsonl [DIR ...]\n\
      varre DIR (padrão: federal estaduais municipais, a partir do diretório atual)\n\
      e grava os achados em SAÍDA.jsonl. O diretório pai da saída é criado se faltar.\n\
-     uso: formal lean SAÍDA-DIR NORMA.md [NORMA.md ...]\n\
-     exporta as remissões internas como um projeto Lean em SAÍDA-DIR.\n\
-     uso: formal lint-pl <arquivo-do-PL> --em AAAA-MM-DD [--raiz DIR] [--grafo DIR] [--md SAIDA] [--jsonl SAIDA] [--lean DIR] [--indice-reverso ARQ]\n\
-     exporta também o modelo certificado do PL quando --lean é informado."
+     uso: formal lint-pl <arquivo-do-PL> --em AAAA-MM-DD [--raiz DIR] [--grafo DIR] [--md SAIDA] [--jsonl SAIDA] [--indice-reverso ARQ]"
 }
 
 fn grafo_padrao() -> PathBuf {
@@ -1005,7 +1002,7 @@ fn interpretar_texto(args: &[String]) -> Result<Cli, (i32, String)> {
 }
 
 fn interpretar_lint(args: &[String]) -> Result<Cli, (i32, String)> {
-    let em = valor_flag(args, "--em").ok_or_else(|| (2, "uso: formal lint-pl <arquivo-do-PL> --em AAAA-MM-DD [--raiz DIR] [--grafo DIR] [--md SAIDA] [--jsonl SAIDA] [--lean DIR] [--indice-reverso ARQ]".into()))?;
+    let em = valor_flag(args, "--em").ok_or_else(|| (2, "uso: formal lint-pl <arquivo-do-PL> --em AAAA-MM-DD [--raiz DIR] [--grafo DIR] [--md SAIDA] [--jsonl SAIDA] [--indice-reverso ARQ]".into()))?;
     if vigencia::parse_iso(&em).is_none() {
         return Err((2, format!("data inválida em --em: {em}")));
     }
@@ -1032,7 +1029,6 @@ fn interpretar_lint(args: &[String]) -> Result<Cli, (i32, String)> {
             .unwrap_or_else(grafo_padrao),
         md: valor_flag(args, "--md").map(PathBuf::from),
         jsonl: valor_flag(args, "--jsonl").map(PathBuf::from),
-        lean: valor_flag(args, "--lean").map(PathBuf::from),
         indice_reverso: valor_flag(args, "--indice-reverso").map(PathBuf::from),
     })
 }
@@ -1050,15 +1046,6 @@ fn interpretar(args: &[String]) -> Result<Cli, (i32, String)> {
     let Some(saida) = args.first() else {
         return Err((2, uso().to_string()));
     };
-    if saida == "lean" {
-        let [_, diretorio, _, ..] = args else {
-            return Err((2, uso().to_string()));
-        };
-        return Ok(Cli::Lean {
-            saida: diretorio.into(),
-            normas: args[2..].iter().map(PathBuf::from).collect(),
-        });
-    }
     let dirs: Vec<String> = if args.len() > 1 {
         args[1..].to_vec()
     } else {
@@ -1161,7 +1148,13 @@ fn resolver_id_norma<'a>(
 
 fn imprimir_consulta(c: &grafo::ConsultaTexto, json_saida: bool) {
     if json_saida {
-        println!("{}", serde_json::to_string_pretty(c).unwrap());
+        match serde_json::to_string_pretty(c) {
+            Ok(s) => println!("{s}"),
+            Err(e) => {
+                eprintln!("erro ao serializar consulta: {e}");
+                std::process::exit(1);
+            }
+        }
         return;
     }
     println!("# {} — texto em {}", c.dispositivo_id, c.data_consulta);
@@ -1214,7 +1207,10 @@ fn comando_texto(
     cache: &Path,
     json_saida: bool,
 ) {
-    let z = vigencia::parse_iso(em).unwrap();
+    let Some(z) = vigencia::parse_iso(em) else {
+        eprintln!("data inválida em --em: {em}");
+        std::process::exit(2);
+    };
     let g = carregar_grafo(raiz, cache);
     let norma = match resolver_norma(&g, consulta_norma) {
         Ok(x) => x,
@@ -1253,10 +1249,12 @@ fn comando_lint(
     cache: &Path,
     md: Option<&Path>,
     jsonl_out: Option<&Path>,
-    lean_out: Option<&Path>,
     indice_reverso: Option<&Path>,
 ) {
-    let z = vigencia::parse_iso(em).unwrap();
+    let Some(z) = vigencia::parse_iso(em) else {
+        eprintln!("data inválida em --em: {em}");
+        std::process::exit(2);
+    };
     let texto = match std::fs::read_to_string(arquivo) {
         Ok(x) => x,
         Err(e) => {
@@ -1290,7 +1288,10 @@ fn comando_lint(
     let jsonl = lint_pl::jsonl(&rel);
     if let Some(p) = md {
         if let Some(pai) = p.parent().filter(|x| !x.as_os_str().is_empty()) {
-            let _ = std::fs::create_dir_all(pai);
+            if let Err(e) = std::fs::create_dir_all(pai) {
+                eprintln!("não foi possível criar diretório {}: {e}", pai.display());
+                std::process::exit(1);
+            }
         }
         if let Err(e) = std::fs::write(p, &markdown) {
             eprintln!("não foi possível gravar {}: {e}", p.display());
@@ -1301,19 +1302,13 @@ fn comando_lint(
     }
     if let Some(p) = jsonl_out {
         if let Some(pai) = p.parent().filter(|x| !x.as_os_str().is_empty()) {
-            let _ = std::fs::create_dir_all(pai);
+            if let Err(e) = std::fs::create_dir_all(pai) {
+                eprintln!("não foi possível criar diretório {}: {e}", pai.display());
+                std::process::exit(1);
+            }
         }
         if let Err(e) = std::fs::write(p, &jsonl) {
             eprintln!("não foi possível gravar {}: {e}", p.display());
-            std::process::exit(1);
-        }
-    }
-    if let Some(p) = lean_out {
-        if let Err(e) = lint_pl::exportar_lean(&texto, &rel, &g, z, &arquivo.to_string_lossy(), p) {
-            eprintln!(
-                "não foi possível exportar o certificado Lean em {}: {e}",
-                p.display()
-            );
             std::process::exit(1);
         }
     }
@@ -1331,13 +1326,6 @@ fn main() {
     let (saida, dirs) = match cli {
         Cli::Ajuda => {
             println!("{}", uso());
-            return;
-        }
-        Cli::Lean { saida, normas } => {
-            if let Err(e) = lean::exportar(&saida, &normas) {
-                eprintln!("{e}");
-                std::process::exit(1);
-            }
             return;
         }
         Cli::Varrer { saida, dirs } => (saida, dirs),
@@ -1359,7 +1347,6 @@ fn main() {
             grafo,
             md,
             jsonl,
-            lean,
             indice_reverso,
         } => {
             comando_lint(
@@ -1369,7 +1356,6 @@ fn main() {
                 &grafo,
                 md.as_deref(),
                 jsonl.as_deref(),
-                lean.as_deref(),
                 indice_reverso.as_deref(),
             );
             return;
@@ -1669,7 +1655,6 @@ fn main() {
                 conta(format!("citacao-data/{conf}"));
                 out.push(v);
             }
-            #[cfg(feature = "solver")]
             for c in &n.condicoes {
                 let captura = matches!(c.tipo, "faixas-lacuna" | "faixas-sobreposicao") && captura_de_mp_reeditada(n);
                 let conf = if captura {
@@ -1733,7 +1718,7 @@ fn main() {
                 out.push(v);
             }
             {
-                let mut w = w_scan.lock().unwrap();
+                let mut w = w_scan.lock().unwrap_or_else(|e| e.into_inner());
                 for a in out {
                     if let Err(e) = writeln!(w, "{a}") {
                         eprintln!("erro ao escrever {}: {e}", saida.display());
@@ -1742,7 +1727,7 @@ fn main() {
                 }
             }
             {
-                let mut stats = stats_scan.lock().unwrap();
+                let mut stats = stats_scan.lock().unwrap_or_else(|e| e.into_inner());
                 for (k, v) in st {
                     *stats.entry(k).or_default() += v;
                 }
@@ -1758,7 +1743,7 @@ fn main() {
         }
     };
     let mut w_reverso = BufWriter::new(f_reverso);
-    let stats = std::mem::take(&mut *stats_scan.lock().unwrap());
+    let stats = std::mem::take(&mut *stats_scan.lock().unwrap_or_else(|e| e.into_inner()));
     for n in &normas {
         let mut vistos = HashSet::new();
         for r in &n.rems {
@@ -1777,11 +1762,17 @@ fn main() {
         eprintln!("erro ao escrever {}: {e}", indice_reverso.display());
         std::process::exit(1);
     }
-    if let Err(e) = w_scan.lock().unwrap().flush() {
+    if let Err(e) = w_scan.lock().unwrap_or_else(|e| e.into_inner()).flush() {
         eprintln!("erro ao escrever {}: {e}", saida.display());
         std::process::exit(1);
     }
-    println!("{}", serde_json::to_string_pretty(&stats).unwrap());
+    match serde_json::to_string_pretty(&stats) {
+        Ok(s) => println!("{s}"),
+        Err(e) => {
+            eprintln!("erro ao serializar resumo: {e}");
+            std::process::exit(1);
+        }
+    }
 }
 
 #[cfg(test)]
@@ -2375,11 +2366,6 @@ mod tests {
         assert!(matches!(interpretar(&["--help".into()]), Ok(Cli::Ajuda)));
         assert!(matches!(interpretar(&["-h".into()]), Ok(Cli::Ajuda)));
         assert!(interpretar(&[]).is_err());
-        assert!(interpretar(&["lean".into(), "saida".into()]).is_err());
-        assert!(matches!(
-            interpretar(&["lean".into(), "saida".into(), "norma.md".into()]),
-            Ok(Cli::Lean { saida, normas }) if saida == Path::new("saida") && normas == [Path::new("norma.md")]
-        ));
         let err = interpretar(&[
             "saida.jsonl".into(),
             "/caminho/que/nao/existe-leis-formal".into(),

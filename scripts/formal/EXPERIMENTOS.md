@@ -8,317 +8,72 @@
 
 Conteúdo:
 
-1. [Provas Kani do núcleo de calendário](#provas-kani-do-núcleo-de-calendário)
-2. [Lean: reconferência das remissões exportadas pelo Rust](#lean-reconferência-das-remissões-exportadas-pelo-rust)
-3. [Lean: piloto da CF/88 (`Constituicao.lean`)](#domínio-semântico-da-cf88)
-4. [Lean: aplicação de patches de PL](#aplicação-certificada-de-patches-de-pl)
-5. [Auditoria de substância do Lean](#auditoria-de-substância-do-piloto-lean)
-6. [Lean: semântica da Lei 14.133 e da LC 123 (#147)](#arquitetura-semântica-em-camadas-nucleo-parametros14133-licitacoes-dispensameepp)
+1. [Provas Kani do núcleo puro (`src/nucleo.rs`)](#provas-kani-do-núcleo-puro-srcnucleors)
+2. [O que foi removido por redundância](#o-que-foi-removido-por-redundância)
+3. [Lean: semântica da Lei 14.133, Decretos do art. 182 e LC 123/LC 238](#arquitetura-semântica-em-camadas-nucleo-parametros14133-licitacoes-dispensameepp)
 
-## Provas Kani do núcleo de calendário
+## Provas Kani do núcleo puro (`src/nucleo.rs`)
 
-Situação: experimental. As funções provadas são as mesmas que a varredura usa
-para validar datas e intersectar limites, mas as provas cobrem só essa
-aritmética. Elas não dizem nada sobre a leitura do texto legal.
+As funções provadas em `src/nucleo.rs` são as mesmas que a varredura usa para
+validar datas, intervalos de vigência, algarismos romanos, formatação em reais
+e condições/faixas (`src/condicoes.rs`). As provas cobrem só essa aritmética
+pura — não dizem nada sobre regexes, parsers ou leitura do texto legal.
 
-O núcleo puro em `src/nucleo.rs` não depende de regex nem de Z3. A feature
-`solver` habilita as verificações de condições e faixas e a emissão dos
-certificados SMT. As provas do núcleo rodam com:
+As provas rodam diretamente sem feature flag (após a remoção do Z3):
 
 ```sh
-cargo kani --no-default-features
+cargo kani --manifest-path scripts/formal/Cargo.toml
 ```
 
 As provas cobrem, para todo valor do domínio declarado:
 
-- conversão de data civil para dias desde 1970-01-01 e conversão inversa;
-- validade de datas do calendário gregoriano, inclusive bissextos;
-- continuidade do calendário na virada de mês e de ano;
-- conjunção de limites de intervalo (`mais_restritivo` / `satisfaz`).
+- conversão de data civil para dias desde 1970-01-01 e conversão inversa (algoritmo de Howard Hinnant);
+- validade de datas do calendário gregoriano, inclusive bissextos, e continuidade na virada de mês e de ano;
+- soma de meses (Lei 810/1949), vacatio em dias e intervalos semiabertos de vigência (`em_intervalo_half_open`);
+- conjunção de limites (`mais_restritivo` / `satisfaz`), vacuidade (`intervalo_vazio`), interseção exata (`intervalo_intersecao`) e lacuna (`intervalo_buraco`) de intervalos inteiros 1D;
+- conversão canônica de romanos (1 a 3999) e formatação em reais.
 
-Os domínios são os mesmos usados pelo verificador: anos de 1500 inclusive a 2200 exclusive e os tipos inteiros concretos do código. A conversão civil usa o algoritmo de Howard Hinnant. Os testes exaustivos verificam a conversão de romanos de 1 a 3999 e a rejeição de grafias alternativas em sequências de até seis letras romanas. Kani não prova os parsers de texto nem a interpretação jurídica das frases.
+## O que foi removido por redundância
 
-## Lean: reconferência das remissões exportadas pelo Rust
+Para manter uma única responsabilidade por camada (Rust detecta, `cvc5`
+certifica SMT-LIB 2, Kani prova `src/nucleo.rs` e Lean prova apenas semântica
+normativa que nenhuma outra camada cobre), foram removidos os caminhos mortos
+ou redundantes abaixo:
 
-Situação: piloto, 11 normas. **O Lean não descobre remissões quebradas.** O
-Rust (`src/lean.rs`) resolve cada remissão, decide se está quebrada e exporta
-uma tabela com o enunciado pronto; o kernel Lean só reconfere a busca nessa
-tabela com `decide +kernel`. Isso protege contra erro na exportação e na busca,
-não contra erro do parser que montou a tabela.
+- **Z3 em `src/condicoes.rs` e feature `solver` em `Cargo.toml`:** o Rust já
+  calculava intervalos 1D com `nucleo.rs` e o `cvc5` já validava o `.smt2`; o
+  Z3 duplicava a mesma checagem linear só para serializar uma fórmula de 4
+  linhas. Agora `src/condicoes.rs` decide via funções provadas pelo Kani em
+  `src/nucleo.rs` e emite SMT-LIB 2 (`QF_LIA`) diretamente para o `cvc5`.
+- **Recertificação Lean de remissões internas (`src/lean.rs`, subcomando
+  `formal lean`, `Formal/Basico.lean`, `Formal.Exemplo` em `Formal.lean`):**
+  100% das 1.287 remissões/quebras já eram descobertas pelo Rust
+  (`remissao_interna`); o Lean apenas reconferia busca em lista sobre a tabela
+  exportada.
+- **Recertificação Lean de patches de PL (`exportar_lean` e flag `--lean` em
+  `src/lint_pl.rs`, `Formal/PatchPL.lean`, `piloto_lean.py`):** o lint Rust já
+  extraía instruções, pré-filtrava trechos de técnica legislativa e decidia os
+  enunciados; o Lean apenas reaplicava IDs inteiros para confirmar o resultado
+  do Rust.
+- **Piloto `Formal/Constituicao.lean`:** 14 de 27 teoremas eram tautologias ou
+  tabelas-verdade booleanas (`PropostaEmendaArt60Par4`, `18 < 21`, `Iff.rfl`),
+  continha código morto (`saltoDiaUtilArt66`), duplicava primitivas de
+  calendário de `Formal/Nucleo.lean` e não descobria nem refutava contradições
+  no acervo.
 
-Os módulos exportados por `formal lean` certificam a resolução ou a quebra de cada
-remissão incluída no catálogo. A confiança integra o catálogo como metadado.
-A exportação preserva designações duplicadas do acervo e não inclui teoremas
-de `designacao_unica`.
+### Estado atual dos módulos Lean
 
-O modelo Lean distingue anexos e reinícios sem cabeçalho pelo identificador
-do segmento. Cada linha pertence ao artigo e ao segmento que a armazenam.
-A consulta percorre todos os grupos com a chave pedida, inclusive chaves
-repetidas. Blocos pequenos limitam o percurso de cada prova. Os dados
-exportados são reduzidos pelo kernel durante a prova.
+Todos os 53 teoremas declarados restantes em `scripts/formal/lean/` são
+categoria **(a) semântica real**, sem `sorry`, sem `native_decide` e sem
+importar saídas do Rust:
 
-Na CI, `lake build` compila tanto o exemplo em `lean/` quanto o projeto
-gerado por `piloto_lean.py`. O piloto usa links para manter a edição e o
-caminho relativo sem copiar o acervo. O script confere as quebras contra
-a varredura Rust e identifica cada caso dourado por `tipo:id`, caminho,
-alvo, eventual deslocamento e trecho revisado; a linha não é fixada,
-porque edições do acervo deslocam o trecho, e só aparece na saída. A
-auditoria inclui teoremas privados e segue dependências transitivas.
-
-## Domínio semântico da CF/88
-
-Situação: piloto. Não lê o acervo: as regras foram escritas à mão em
-`lean/Formal/Constituicao.lean`. Dos 27 teoremas declarados, 14 são
-tautologias ou eco de constantes (cláusulas pétreas como tabela-verdade de
-booleanos, idades mínimas como `18 < 21`); a classificação está na
-[auditoria](#auditoria-de-substância-do-piloto-lean). Nenhum desses teoremas
-encontra erro no acervo.
-
-`Formal/Constituicao.lean` é um piloto de regras substantivas, não uma
-formalização completa da Constituição. Os nomes das definições indicam o
-dispositivo modelado. O módulo representa:
-
-- o quórum qualificado de presença e a maioria simples do art. 47, a
-  maioria absoluta usada pelo art. 69, os dois terços dos arts. 51, I, e
-  86 e os três quintos em dois turnos em cada Casa exigidos pelo art. 60,
-  § 2º;
-- o prazo de 60 dias da medida provisória, prorrogado uma única vez por
-  igual período quando a votação não se encerra nas duas Casas (art. 62,
-  §§ 3º e 7º, com a duração como parâmetro `prorrogada`), a suspensão
-  desse prazo durante o recesso do Congresso Nacional, calculada dia a
-  dia a partir dos intervalos recessuais fixados pelo art. 57 (18 a 31
-  de julho e 23 de dezembro a 1º de fevereiro, na redação da EC 50/2006),
-  e o trancamento da pauta após 45 dias somente se a medida não foi
-  apreciada, conforme o art. 62, §§ 4º e 6º;
-- os 15 dias úteis da sanção ou veto presidencial e da sanção tácita do
-  art. 66, §§ 1º e 3º, com um calendário que desconta sábados, domingos
-  e os feriados fornecidos como parâmetro ao modelo;
-- as idades mínimas do art. 14, § 3º, VI, e a vedação material das
-  cláusulas pétreas do art. 60, § 4º, como predicado sobre propostas de
-  emenda.
-
-Os teoremas provam consequências aritméticas e fatos fixos desse modelo:
-três quintos e dois terços implicam maioria absoluta; uma PEC aprovada
-nos quatro turnos do art. 60, § 2º, também atinge maioria absoluta em
-cada turno; a maioria simples do art. 47 não vale quando os presentes
-são só metade dos membros e a abstenção não conta como voto contrário;
-cada inciso do art. 60, § 4º, isoladamente torna a emenda vedada; a
-idade do senador é a mesma do presidente e a do vereador é menor que a
-do deputado. As datas usam o mesmo dia serial do núcleo Rust.
-
-O recesso do art. 57 é calculado dentro do kernel: os intervalos
-recessuais de cada ano são derivados das datas de sessão legislativa,
-e a contagem do prazo da MP avança dia a dia saltando os dias de
-recesso, na leitura do art. 62, § 4º, e do art. 18 da Resolução nº 1,
-de 2002-CN, que suspende os prazos durante o recesso sem prejuízo da
-eficácia da medida. Para a MP 1.166/2023, publicada em 23/3/2023 e
-prorrogada, a contagem honesta com recesso efetivo daria 3/8/2023 como
-último dia (14 dias de suspensão pelo recesso de 18 a 31/7); para a MP
-1.167/2023, publicada em 31/3/2023, daria 11/8/2023. Os Atos
-Declaratórios do Presidente da Mesa do Congresso Nacional nº 50 e nº 51,
-de 2023, porém, encerraram as vigências em 20/7/2023 e 28/7/2023, sem
-nenhum dia de suspensão. A divergência se explica: em 2023 o projeto de
-lei de diretrizes orçamentárias (PLN 4/2023) não foi aprovado antes de
-17/7 e, nos termos do art. 57, § 2º, da Constituição, a sessão
-legislativa não podia ser interrompida; o recesso de julho de 2023 foi
-informal ("recesso branco"), sem efeito suspensivo, e o prazo correu
-normalmente. Os teoremas das duas MPs usam, portanto, o recesso vazio,
-e reproduzem as datas oficiais; outros dois teoremas computam as datas
-hipotéticas com o recesso constitucional efetivo, mostrando a suspensão
-que o art. 62, § 4º, descreve. Fontes: texto do art. 57 com redação da
-EC 50/2006 neste acervo; Resolução nº 1, de 2002-CN, arts. 10, 14,
-parágrafo único, e 18; Atos Declaratórios nº 50 e 51/2023 publicados no
-DOU de 4/8/2023; cobertura da Agência Senado sobre o recesso branco de
-julho de 2023.
-
-O modelo não extrai do calendário legislativo quando houve recesso
-efetivo; a escolha do predicado de recesso é declarada em cada teorema.
-Os teoremas de quórum
-tratam apenas da aritmética de votos declarada na entrada, sem modelar
-quórum de instalação de sessão, deliberação em turno suplementar,
-matérias reservadas, maioria qualificada especial ou impedimentos de
-votação. As idades são requisitos mínimos abstratos e não uma decisão
-sobre a data exata de aferição da elegibilidade.
-
-## Aplicação certificada de patches de PL
-
-Situação: piloto, 5 PLs sintéticos e o PL 4315/2025. O lint em Rust
-(`src/lint_pl.rs`) extrai as instruções, reconstrói o texto e decide quais
-teoremas emitir; o Lean refaz a aplicação sobre identificadores inteiros e
-confirma a consistência com o resultado do Rust. Não lê o texto do PL.
-
-`formal lint-pl ... --lean DIR` exporta um projeto Lean independente para
-um PL com uma única norma-alvo resolvida. O módulo gerado contém o
-instantâneo vigente da norma na data-base, os caminhos históricos
-revogados ou vetados, as instruções extraídas, as remissões internas do
-texto final reconstruído e os alvos de remissões efetivamente achados
-pelo lint. Os caminhos do acervo são traduzidos para inteiros, e
-`modelo-pl.jsonl` guarda a correspondência, com o caminho literal do
-alvo em texto cru.
-
-`Formal/PatchPL.lean` reaplica as instruções dentro do kernel. Para a
-renumeração implícita de parágrafo único, o exportador emite o par de
-caminhos antigo e novo. Em seguida, cada projeto prova ou refuta, por
-`decide +kernel`:
-
-- `precondicoesCumpridasPL`: cada nova redação atinge dispositivo
-  existente, ou subdispositivo coberto pela substituição do artigo
-  inteiro; cada acréscimo usa caminho livre; cada revogação atinge
-  dispositivo vivo; cada renumeração implícita parte de designação viva
-  e cada substituição de trecho atinge dispositivo vivo;
-- `semReusoNumeroRevogadoVetadoLC95Art12IIIc`: nenhum acréscimo reutiliza
-  número presente no histórico inicial de revogados ou vetados nem número
-  revogado por instrução anterior do próprio PL;
-- `tecnicaLc95SemErroPL`: o kernel refaz a busca por subcadeias sobre
-  `trechosTecnica`, as linhas do texto do PL que mencionam as expressões
-  relevantes; há cláusula de vigência, não há revogação genérica e não
-  há bloco de nova redação sem `(NR)`;
-- `estadoConsistente`: a máscara de bits final corresponde à lista de
-  dispositivos vivos;
-- `designacaoUnicaPosPL`: a lista final é ordenada e não tem caminhos
-  repetidos entre dispositivos vivos;
-- `integridadeReferencialEstritaPL`: toda remissão interna do texto final
-  resolve em dispositivo vivo;
-- `coberturaAchadosRemissaoPL`: cobertura dos achados, não certificado
-  de integridade; cada remissão interna do texto final resolve ou
-  aparece como alvo estruturado de um achado
-  `pl-remissao-interna-quebrada` emitido pelo lint — uma remissão morta
-  listada nos achados satisfaz o predicado sem reparar o snapshot, e por
-  isso ele não integra `aplicacaoCorretaPL`;
-- `aplicacaoCorretaPL`: a conjunção das propriedades positivas acima.
-
-O piloto cobre os cinco PLs sintéticos de `testes/pl/` e o inteiro teor
-do PL 4315/2025. Os casos inválidos geram teoremas negativos da violação
-esperada e da violação da aplicação correta; o PL 4315/2025 gera o
-teorema positivo `aplicacao_correta`. `piloto_lean.py` confere se os
-teoremas esperados existem, agrega os módulos em `certificados-lean/pl`
-e a CI executa `lake build` nesse projeto. A compilação falha se uma
-prova esperada for falsa, se a aplicação Lean não sustentar as remissões
-e invariantes exportados ou se o lint deixar de reportar uma remissão
-final quebrada.
-
-A prova certifica a consequência do modelo exportado, não a correção da
-extração. Permanecem na base confiável o parser de instruções, o grafo
-Rust, a data-base, os metadados do corpus, a classificação dos achados,
-a seleção das linhas do PL exportadas em `trechosTecnica` (o kernel
-refaz a busca por subcadeias sobre essas linhas, mas quem garante que
-nenhuma linha relevante ficou de fora é o exportador), e a tradução de
-caminhos para inteiros. O piloto exige uma única
-norma-alvo resolvida, rejeita blocos com reticências preservadas e rejeita
-achados ainda não representados no modelo.
-O kernel Lean, o elaborador que produz os termos e os três axiomas
-permitidos pela auditoria (`propext`, `Quot.sound` e `Classical.choice`)
-também integram a base confiável. Nenhum certificado usa
-`native_decide`.
-
-## Auditoria de substância do piloto Lean
-
-Para medir o piloto Lean contra a crítica de que formalizações jurídicas
-costumam esconder checagens rasas sob contagem inflada de teoremas, cada
-módulo e teorema foi classificado em três categorias:
-
-- **(a) semântica real**: a regra jurídica vira tipo/predicado/função com
-  conteúdo e o teorema afirma propriedade não trivial que poderia ser falsa;
-- **(b) checagem estrutural**: existência/ausência em lista ou árvore,
-  índice válido, busca de subcadeia ou invariante de representação;
-- **(c) tautologia/decorativo**: corolário imediato (`+ 1`, `rfl`), eco de
-  constantes recém-declaradas ou tabela-verdade booleana.
-
-### Resumo por módulo
-
-| Módulo | Teoremas declarados | `thmInfo` auditados | (a) Semântica real | (b) Estrutural | (c) Tautologia/decorativo | Origem do achado / observação |
-|---|---:|---:|---:|---:|---:|---|
-| `Formal/Auditoria.lean` | 0 | 0 | 0 | 0 | 0 | Metaprograma `#auditar_axiomas`. Antes desta auditoria imprimia o total de `thmInfo` (incluindo `sizeOf_spec`, `mk.inj`, `_proof_*`), inflando `Constituicao` de 27 para 68 e `PatchPL` de 3 para 30; agora reporta declarados e total auditado separadamente. |
-| `Formal/Basico.lean` | 0 | — | 0 | 0 | 0 | Apenas tipos e instâncias `Decidable` de estrutura de árvore/remissão; `Remissao.trecho : String` é metadado morto não lido por nenhum predicado. |
-| `Formal.lean` (`Formal.Exemplo`) | 8 | 8 | 0 | 8 | 0 | Fixture manual de 8 testes unitários sobre `Formal/Basico.lean`. |
-| `Formal.Normas.*` (gerado por `src/lean.rs`, 11 normas) | 1.287 | 2.574 | 0 | 1.287 | 0 | **100% descoberto pelo Rust** (`remissao_interna`); o Lean só reconfere busca em tabela exportada. |
-| `Formal/PatchPL.lean` (`ExemplosInternos`) | 3 | 30 | 0 | 3 | 0 | 3 fixtures sintéticos do motor de patch sobre IDs inteiros. |
-| `Formal.Projetos.PL_*` (gerado por `src/lint_pl.rs`, 6 PLs) | 18 | 36 | 0 | 18 | 0 | **100% descoberto pelo Rust** (`lint_pl.rs`); `tecnicaLc95SemErroPL` é busca de 6 subcadeias em linhas pré-filtradas pelo Rust. |
-| `Formal/Constituicao.lean` (piloto anterior) | 27 | 68 | 13 | 0 | 14 | Semântica aritmética/calendário real em 13 teoremas, mas 14 são tautologias/decorativos e **nenhum** descobre ou refuta contradição normativa no acervo. |
-| `Formal/Nucleo.lean` (#147) | 17 | 115 | 17 | 0 | 0 | Núcleo jurídico reutilizável (calendário unificado, motor de regras Nível 2 com conflito explícito, camada operacional Nível 3 com políticas nomeadas e relógio bitemporal de 3 ponteiros); `[propext, Classical.choice, Quot.sound]`. |
-| `Formal/Parametros14133.lean` (#147) | 6 | 81 | 6 | 0 | 0 | Cadeia bitemporal oficial do art. 182 (Lei 14.133 + Decretos 10.922 a 12.807) e eficácia diferida da LC 238/2026 (2026/2027/2028); apenas `[propext, Quot.sound]`. |
-| `Formal/Licitacoes.lean` (#147) | 22 | 231 | 22 | 0 | 0 | **Achados derivados e refutados pelo kernel Lean** (`decide +kernel` / `omega`) sobre a Lei nº 14.133/2021, agora conectados ao motor Nível 2/Nível 3 de `Formal/Nucleo.lean` com provas de sensibilidade entre políticas e avaliador de calendário arts. 55/164/183; `[propext, Classical.choice, Quot.sound]`. |
-| `Formal/DispensaMEEPP.lean` (#147) | 8 | 84 | 8 | 0 | 0 | Segundo cliente independente do núcleo cruzando Lei 14.133 (arts. 4º, 75, 189, 193) × LC 123/2006 (arts. 3º, 44, 48, 49) × LC 238/2026 (arts. 8º, 10) × Decreto 12.807/2025; apenas `[propext, Quot.sound]`. |
-
-### Classificação teorema a teorema (piloto anterior)
-
-- **`Formal.lean` (`Formal.Exemplo`, 8 teoremas)**: `resolve`, `revogada`,
-  `vetada`, `ausente`, `deslocada`, `adct`, `designacoes`, `duplicata` —
-  todos **(b)**.
-- **`Formal.Normas.*` (1.287 teoremas gerados)**: todos os `remissao_l*` —
-  todos **(b)**.
-- **`Formal/PatchPL.lean` (`ExemplosInternos`, 3 teoremas)**:
-  `renumeracao_aplicada_corretamente`,
-  `renumeracao_sem_origem_viola_precondicoes`,
-  `reuso_apos_revogacao_vedado` — todos **(b)**.
-- **`Formal.Projetos.PL_*` (18 teoremas gerados em 6 PLs)**:
-  `cobertura_achados_remissao` (6×), `violacao_precondicoes` (2×),
-  `violacao_designacao_unica` (1×), `violacao_integridade_referencial` (2×),
-  `violacao_tecnica_lc95` (1×), `aplicacao_violada` (5×),
-  `aplicacao_correta` (1×) — todos **(b)**.
-- **`Formal/Constituicao.lean` (27 teoremas declarados)**:
-
-| Teorema | Cat. | Justificativa honesta |
-|---|---:|---|
-| `tresQuintos_implica_maioriaAbsoluta_art60par2_art69` | (a) | Implicação universal (`omega`) entre frações constitucionais (`3/5 → >1/2`). |
-| `pec_aprovada_tambem_tem_maioriaAbsoluta_art60par2_art69` | (a) | Aplicação universal nos 4 turnos (corolário direto do anterior, limítrofe). |
-| `doisTercos_implica_maioriaAbsoluta_art51i_art69` | (a) | Implicação universal (`omega`, `2/3 → >1/2`). |
-| `maioria_simples_metade_presentes_nao_vale_art47` | (a) | Captura desigualdade estrita (`2 * presentes > membros`) sobre o art. 47. |
-| `abstencao_nao_vira_voto_contrario_art47` | (a) | Testemunha concreta distinguindo abstenção de voto contrário no art. 47. |
-| `mp1166_2023_vigencia_encerrada_ato_declarativo_mesa_50_art62` | (a) | Contagem de calendário conferida contra o Ato Declaratório nº 50/2023; o recesso vazio `(fun _ => false)` vem de escolha externa. |
-| `mp1166_2023_caducidade_exclusiva_art62par3` | (c) | Apenas `+ 1` sobre o teorema anterior (`20/7 + 1 = 21/7`). |
-| `mp1167_2023_vigencia_encerrada_ato_declarativo_mesa_51_art62` | (a) | Contagem conferida contra o Ato Declaratório nº 51/2023. |
-| `mp1167_2023_caducidade_exclusiva_art62par3` | (c) | Apenas `+ 1` sobre o teorema anterior (`28/7 + 1 = 29/7`). |
-| `mp1166_2023_recesso_julho_suspenderia_prazo_art62par4` | (a) | Computa suspensão dia a dia sobre o recesso do art. 57. |
-| `mp1167_2023_recesso_julho_suspenderia_prazo_art62par4` | (a) | Idem para MP 1.167/2023. |
-| `recesso_julho_2023_suspende_14_dias_mp1166_art57_art62par4` | (c) | Subtração redundante de constantes já provadas dois teoremas acima. |
-| `mp_nao_prorrogada_caduce_no_60o_dia_art62par3` | (a) | Contagem inclusiva de 60 dias numa data concreta. |
-| `mp_prorrogada_dura_o_dobro_da_nao_prorrogada_art62par7` | (c) | Calcula `(p + 119) - (p + 59) = 60` numa data fixa sem recesso; nem vale universalmente com recesso. |
-| `trancamento_mp1166_46o_dia_art62par6` | (a) | Fronteira exata de 45 dias; porém `trancamentoPautaMPArt62Par6` omite a suspensão por recesso. |
-| `mp_apreciada_nao_tranca_pauta_art62par6` | (c) | Prova `¬ (true = false ∧ ...)` por `Bool.noConfusion`. |
-| `sancao_tacita_15o_dia_util_sem_feriado_art66par3` | (a) | Contagem real de 15 dias úteis descontando fins de semana (embora em data única). |
-| `feriado_tiradentes_empurra_sancao_tacita_art66par1` | (a) | Deslocamento real por feriado na contagem de dias úteis. |
-| `senador_mesma_idade_que_presidente_art14par3vi` | (c) | `Iff.rfl` ecoando que dois ramos da tabela retornam `35`. |
-| `vereador_menor_idade_que_deputado_art14par3vi` | (c) | Prova `18 < 21` de constantes da mesma tabela. |
-| `elegivel_deputado_aos_25_nao_elegivel_governador_art14par3vi` | (c) | Prova `25 ≥ 21 ∧ ¬ (25 ≥ 30)` de constantes da tabela. |
-| `elegivel_vereador_aos_18_nao_elegivel_deputado_art14par3vi` | (c) | Prova `18 ≥ 18 ∧ ¬ (18 ≥ 21)` de constantes da tabela. |
-| `abolir_forma_federativa_isolada_vedada_art60par4inc1` | (c) | `Or.inl rfl` sobre booleano pré-rotulado. |
-| `abolir_voto_direto_isolado_vedada_art60par4inc2` | (c) | `Or.inr (Or.inl rfl)` sobre booleano pré-rotulado. |
-| `abolir_separacao_poderes_isolada_vedada_art60par4inc3` | (c) | `Or.inr (Or.inr (Or.inl rfl))` sobre booleano pré-rotulado. |
-| `abolir_direitos_individuais_isolado_vedada_art60par4inc4` | (c) | `Or.inr (Or.inr (Or.inr rfl))` sobre booleano pré-rotulado. |
-| `preservar_todas_clausulas_nao_vedada_art60par4` | (c) | `¬ (false ∨ false ∨ false ∨ false)` — fecha a tabela-verdade do `OR` de 4 bits. |
-
-### Onde estamos tão rasos quanto o alvo da crítica e onde o Lean só carimba o Rust
-
-1. **Cláusulas pétreas e idades (`Constituicao.lean`)**: `PropostaEmendaArt60Par4`
-   troca strings por 4 booleanos já rotulados de fora e prova a tabela-verdade
-   de um `∨` quádruplo; `idadeMinimaArt14Par3VI` prova `Iff.rfl` e `18 < 21`.
-   Isso tem exatamente a mesma substância rasa de `Evidence.check` com `q != ""`.
-   Além disso, `saltoDiaUtilArt66` é código morto no módulo e
-   `trancamentoPautaMPArt62Par6` não recebe o predicado de recesso.
-2. **Técnica legislativa por subcadeia (`PatchPL.lean`)**: `tecnicaLc95SemErroPL`
-   repete em Lean a busca pelas 6 subcadeias que `src/lint_pl.rs` já usou para
-   filtrar `trechosTecnica`. Qualquer ocorrência de `"entra em vigor"` na
-   justificação do PL, ou um único `(NR)` num bloco cobrindo outro bloco sem
-   `(NR)`, satisfaz o predicado.
-3. **Remissões internas (`Formal/Basico.lean` + `Formal.Normas.*`)**: equivale à
-   metade puramente estrutural de `Coverage.ok`/`Evidence.check` (`.missing`,
-   `.inactive`). Nenhum dispositivo contém norma substantiva; `trecho : String`
-   não entra em prova nenhuma; `src/lean.rs` já resolve tudo via
-   `remissao_interna`, já calcula `encontrado_em`, omite `Sombra` e
-   `QualificadorIncompativel`, achata `Inconstitucional` em `.vivo` e emite o
-   enunciado pronto para o Lean apenas carimbar com `decide +kernel`.
-4. **Patches de PL (`Formal.Projetos.PL_*`)**: `src/lint_pl.rs::exportar_lean`
-   já rodou o lint, já extraiu `remissoesFinais` do texto reconstruído em Rust e
-   já decidiu quais teoremas `violacao_*` emitir. O Lean certifica consistência
-   da simulação sobre IDs inteiros contra o resultado do Rust, mas não descobre
-   achados novos nem lê o texto do PL.
-5. **Contagem de teoremas inflada (`Auditoria.lean`, corrigida no #147)**:
-   `#auditar_axiomas` imprimia `68 teorema(s)` para `Constituicao.lean` (27
-   declarados + 41 lemas internos gerados pelo elaborador) e `30 teorema(s)`
-   para `PatchPL.lean` (3 declarados + 27 gerados). Agora a saída distingue
-   `N teorema(s) declarado(s) (M thmInfo auditados)` mantendo a auditoria de
-   axiomas sobre todos os `M` constantes.
+| Módulo | Teoremas declarados | `thmInfo` auditados | Axiomas | Papel exclusivo do Lean |
+|---|---:|---:|---|---|
+| `Formal/Auditoria.lean` | 0 | 0 | — | Metaprograma `#auditar_axiomas` (separa declarados de `thmInfo` gerados). |
+| `Formal/Nucleo.lean` | 17 | 115 | `[propext, Classical.choice, Quot.sound]` | Calendário unificado, motor Nível 2 com conflito explícito, políticas Nível 3 e relógio bitemporal de 3 ponteiros. |
+| `Formal/Parametros14133.lean` | 6 | 81 | `[propext, Quot.sound]` | Cadeia bitemporal oficial do art. 182 (2021–2026) e eficácia diferida da LC 238/2026 (2026/2027/2028). |
+| `Formal/Licitacoes.lean` | 22 | 231 | `[propext, Classical.choice, Quot.sound]` | Antinomias do art. 55, políticas Nível 3 + calendário arts. 55/164/183 e lacunas/impossibilidades dos arts. 155–167 da Lei 14.133/2021. |
+| `Formal/DispensaMEEPP.lean` | 8 | 84 | `[propext, Quot.sound]` | Cruzamento Lei 14.133 × LC 123 × LC 238/2026 × Decreto 12.807/2025 (colisão deôntica art. 48 I/IV, meio centavo, `<` vs `≤`, remissão à Lei 8.666). |
 
 ## Arquitetura semântica em camadas (`Nucleo`, `Parametros14133`, `Licitacoes`, `DispensaMEEPP`)
 
@@ -335,9 +90,9 @@ de embutir escolhas interpretativas silenciosas no modelo literal, o pacote Lean
 passou a se organizar em três níveis explícitos (alinhados à taxonomia de
 formalização de domínios informais):
 
-- **Nível 1 (estrutural):** `Formal/Basico.lean`, `Formal.Normas.*`,
-  `Formal/PatchPL.lean` e `Formal.Projetos.PL_*` — integridade de árvores,
-  remissões e aplicação de patches de PL.
+- **Nível 1 (estrutural — responsabilidade exclusiva do Rust):** o scanner Rust
+  verifica remissões, estrutura e patches de PL, sem recertificação redundante
+  em Lean.
 - **Nível 2 (proposições literais com conflito explícito):**
   `Formal/Nucleo.lean` separa a codificação literal de cada norma
   (`Regra α β`, com `id`, `fonte : Fonte` contendo caminho e linhas no acervo, e
@@ -590,9 +345,8 @@ sendo **o elo fraco assumido** da pilha: o kernel Lean prova consequências
 lógicas do modelo, nunca que a modelagem capturou todas as nuances semânticas ou
 jurisprudenciais da prosa legal. Para reduzir erros de transcrição e deslocamento
 de linhas sem fingir que isso fecha o abismo semântico,
-`scripts/formal/verificar_ponte_lean.py` (também executado por
-`piloto_lean.py`) confere automaticamente contra os arquivos Markdown oficiais
-em `federal/`:
+`scripts/formal/verificar_ponte_lean.py` (executado em `.github/workflows/formal-lean.yml`)
+confere automaticamente contra os arquivos Markdown oficiais em `federal/`:
 
 ```sh
 python3 scripts/formal/verificar_ponte_lean.py

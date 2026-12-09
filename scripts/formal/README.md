@@ -13,33 +13,22 @@ confere números, datas e referências que dá para checar mecanicamente.
 | Remissão a dispositivo da própria norma que não existe, foi revogado ou vetado, foi declarado inconstitucional ou está em outro ponto do artigo | `interna-inexistente`, `interna-revogada`, `interna-vetada`, `interna-inconstitucional`, `interna-deslocada` | não | Regex/parser + testes + conferência manual na fonte (dourado) |
 | Remissão a dispositivo de outra norma federal do acervo que não existe, ou que já não vigorava na data | `externa-inexistente`, `remissao-nao-vigente` | não | Regex/parser + grafo de vigência + testes + conferência na fonte |
 | Citação de ato com data que não bate com o ato de mesmo número no acervo | `citacao-data` | não | Regex + índice de atos do acervo + testes + conferência na fonte |
-| Data que não existe no calendário (31 de abril, 29 de fevereiro em ano comum) | `data-impossivel` | não | Regex + validade de calendário (provada à parte; ver [Experimentos](#experimentos-e-pilotos)) + testes + conferência na fonte |
+| Data que não existe no calendário (31 de abril, 29 de fevereiro em ano comum) | `data-impossivel` | não | Regex + validade de calendário em `src/nucleo.rs` + testes + conferência na fonte |
 | Valor em algarismos diferente do valor por extenso | `extenso-divergente` | não | Regex + leitura do extenso + testes + conferência na fonte |
-| Condição que nenhum valor ou data satisfaz ("superior a X e inferior a Y" com X ≥ Y) | `condicao-impossivel` | SMT-LIB, revalidado no cvc5 | Fórmula SMT-LIB `unsat`, gerada com Z3 e revalidada com cvc5 |
-| Faixas irmãs (incisos de uma tabela de valores ou datas) com buraco ou sobreposição | `faixas-lacuna`, `faixas-sobreposicao`, `faixas-lacuna-fronteira`, `faixas-sobreposicao-fronteira` | SMT-LIB, revalidado no cvc5 | Fórmula SMT-LIB `sat` com o valor-testemunha, revalidada com cvc5 |
+| Condição que nenhum valor ou data satisfaz ("superior a X e inferior a Y" com X ≥ Y) | `condicao-impossivel` | SMT-LIB, validado no cvc5 | Fórmula SMT-LIB (`QF_LIA`, `unsat`) emitida pelo Rust e certificada no cvc5 |
+| Faixas irmãs (incisos de uma tabela de valores ou datas) com buraco ou sobreposição | `faixas-lacuna`, `faixas-sobreposicao`, `faixas-lacuna-fronteira`, `faixas-sobreposicao-fronteira` | SMT-LIB, validado no cvc5 | Fórmula SMT-LIB (`QF_LIA`, `sat` com testemunha) emitida pelo Rust e certificada no cvc5 |
 | Técnica legislativa da LC 95/1998 (artigo duplicado, número pulado, parágrafo único com irmãos etc.) | `designacao-duplicada`, `numeracao-lacuna`, `numero-reaproveitado`, `paragrafo-unico-com-irmaos`, `remissao-anterior-seguinte`, `marcador-inconstitucional` | não | Regex/parser + testes + amostras revisadas à mão |
 
-Em resumo:
+## Arquitetura em quatro camadas
 
-- **Só condições e faixas têm certificado.** A fórmula SMT-LIB vai no campo
-  `smt2` do achado, e a CI a reexecuta no cvc5, um solver independente do Z3
-  que a produziu. O certificado prova a fórmula; não prova que ela foi
-  extraída corretamente do texto.
-- **O resto é sustentado por testes e pelo conjunto dourado**: <!-- n:dourado.registros -->728<!-- /n --> registros
-  conferidos à mão contra a fonte oficial, usados pela CI como catraca (um
-  confirmado não pode sumir nem cair de confiança). O parser não tem prova
-  formal.
-- **O Lean não participa da varredura nem gera achado.** Para 11
-  normas-piloto, o Rust exporta a tabela de remissões que já resolveu, e o
-  kernel Lean reconfere a busca nessa tabela: confere a exportação, não o
-  parser. Os demais usos de Lean (modelos escritos à mão de trechos da CF/88
-  e da Lei 14.133) e as provas de calendário estão em
-  [Experimentos e pilotos](#experimentos-e-pilotos).
-- **Erros confirmados publicados:** a lista com fonte, evidência e
-  proveniência está em [`ERROS.md`](../../ERROS.md), gerada por
-  [`exportar_erros.py`](exportar_erros.py) junto com
-  [`results/counts.json`](../../results/counts.json). Os números entre
-  marcadores nesta página saem dessa contagem, e a CI falha se divergirem.
+Cada camada tem um único trabalho, sem sobreposição:
+
+- **Rust (`src/`):** varre o acervo em Markdown, extrai estrutura, remissões, datas, extensos e intervalos, e detecta os achados. Para condições e faixas, decide com as funções puras de `src/nucleo.rs` e emite diretamente a fórmula SMT-LIB 2 (`QF_LIA`) no campo `smt2`, sem Z3.
+- **SMT / `cvc5` (`revalidar_smt2.py`):** único solver SMT; certifica independentemente cada achado de `condicao-impossivel` (`unsat`) e `faixas-*` (`sat` com a testemunha). O certificado prova a fórmula emitida, não a extração do texto.
+- **Kani (`src/nucleo.rs`):** prova a aritmética pura de datas, algarismos romanos, formatação em reais e intervalos (`mais_restritivo`, `satisfaz`, `intervalo_vazio`, `intervalo_intersecao`, `intervalo_buraco`) usada pelo verificador. Não prova regexes, parsers nem interpretação de frases.
+- **Lean 4 (`lean/`, ver [`EXPERIMENTOS.md`](EXPERIMENTOS.md)):** fora da varredura e sem recertificar saídas do Rust; reservado apenas a provas semânticas sobre regras jurídicas interconectadas que Rust, `cvc5` e Kani não provam, com trava de ponte (`verificar_ponte_lean.py`) contra `federal/`.
+
+Fora condições e faixas, nenhum achado tem certificado SMT: a garantia é regex/parser, testes unitários e o conjunto dourado (<!-- n:dourado.registros -->728<!-- /n --> registros conferidos na fonte oficial, usados como catraca na CI). A lista de erros confirmados com fonte, evidência e proveniência está em [`ERROS.md`](../../ERROS.md), gerada por [`exportar_erros.py`](exportar_erros.py) junto com [`results/counts.json`](../../results/counts.json). Os números entre marcadores nesta página saem dessa contagem, e a CI falha se divergirem.
 
 ### Exemplo
 
@@ -89,9 +78,9 @@ cargo run --release --manifest-path scripts/formal/Cargo.toml --bin avaliar -- \
 
 O comando falha quando um `confirmado` presente no checkout some ou sai de `alta`, ou quando falsos positivos conhecidos em `alta` aumentam acima da linha de base. Detalhes em [`avaliacao/README.md`](avaliacao/README.md).
 
-## Revalidação dos certificados SMT-LIB
+## Validação dos certificados SMT-LIB
 
-O campo `smt2` contém um certificado SMT-LIB 2 que pode ser verificado com Z3 ou cvc5. Em um achado de condição impossível, a consulta testa a fórmula dos limites e deve produzir `unsat`. Em uma lacuna ou sobreposição, a consulta acrescenta uma igualdade que fixa a testemunha indicada no achado. O resultado `sat` certifica que aquele valor satisfaz a fórmula. O comentário final registra o resultado esperado.
+O campo `smt2` contém uma fórmula SMT-LIB 2 (`QF_LIA`) emitida diretamente pelo Rust. Em um achado de condição impossível, a consulta testa a fórmula dos limites e deve produzir `unsat`. Em uma lacuna ou sobreposição, a consulta acrescenta uma igualdade que fixa a testemunha indicada no achado, e o resultado `sat` certifica que aquele valor satisfaz a fórmula. O comentário final registra o resultado esperado.
 
 ```sh
 python3 scripts/formal/revalidar_smt2.py achados.jsonl --solver /caminho/para/cvc5
@@ -109,7 +98,7 @@ certos e não é provado aqui:
   testes unitários e o conjunto dourado; podem perder erros reais e produzir
   falsos positivos;
 - a classificação de confiança e a montagem dos achados;
-- o Z3, que decide e serializa as fórmulas, e o cvc5, que as revalida;
+- o cvc5, ao certificar `sat`/`unsat` nas fórmulas SMT-LIB 2 emitidas;
 - a captura do acervo em Markdown e seus metadados;
 - a conferência manual do conjunto dourado contra as fontes oficiais.
 
@@ -180,8 +169,8 @@ a expectativa das redações históricas revisadas.
   adjacente pode produzir uma lacuna independente. Cada par de
   irmãos pode produzir sobreposição. A testemunha é o menor ponto
   inteiro da lacuna ou interseção, com limites estritos ajustados
-  em um ponto para dentro do intervalo. Z3 confirma esse ponto antes da
-  emissão. Menos de R$ 1,00 ou até um dia recebe confiança média.
+  em um ponto para dentro do intervalo pelas funções puras de `src/nucleo.rs`,
+  e a fórmula `smt2` correspondente é validada pelo cvc5. Menos de R$ 1,00 ou até um dia recebe confiança média.
 - **Designação duplicada.** Artigos vigentes repetidos com conteúdo
   distinto saem em alta; repetições com o mesmo prefixo textual permanecem
   em baixa porque indicam duplicação da conversão. A promoção decorreu de
@@ -360,12 +349,12 @@ e conta todas as ocorrências dos achados.
 
 ## Experimentos e pilotos
 
-Ficam em [`EXPERIMENTOS.md`](EXPERIMENTOS.md), fora do verificador principal.
-Nenhum deles alimenta a varredura, os achados ou o conjunto dourado:
+Ficam em [`EXPERIMENTOS.md`](EXPERIMENTOS.md), fora da varredura principal.
+Nenhum deles alimenta os achados em JSONL ou o conjunto dourado:
 
-- provas Kani da aritmética de calendário e de intervalos em `src/nucleo.rs`;
-- reconferência em Lean das remissões exportadas pelo Rust (11 normas);
-- piloto `Constituicao.lean` (CF/88), em boa parte de teoremas triviais;
-- aplicação de patches de PL reconferida em Lean;
-- modelos semânticos em Lean da Lei 14.133/2021 e da LC 123/2006 (#147) e a
-  auditoria de substância de todos os módulos Lean.
+- detalhamento das provas Kani do núcleo puro (`src/nucleo.rs`);
+- modelos semânticos em Lean 4 da Lei 14.133/2021, Decretos do art. 182,
+  LC 123/2006 e LC 238/2026 (`lean/`, teoremas semânticos + trava de ponte
+  `verificar_ponte_lean.py`);
+- registro dos pilotos redundantes removidos (Z3 em `condicoes.rs`,
+  recertificação Lean de tabelas/patches do Rust e `Constituicao.lean`).
