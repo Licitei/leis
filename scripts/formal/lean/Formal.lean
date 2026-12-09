@@ -6,6 +6,7 @@ import Formal.Constituicao
 import Formal.Licitacoes
 import Formal.DispensaMEEPP
 import Formal.PatchPL
+import Formal.ReformaTributaria
 
 namespace Formal.Exemplo
 
