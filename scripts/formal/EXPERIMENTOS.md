@@ -148,12 +148,13 @@ reimplementar nenhuma alíquota ou regra legal em Python ou Rust.
 
 | Teorema | O que o modelo afirma | Dispositivo |
 |---|---|---|
-| `cf_art24_par4_suspensao_no_contrario` | lei federal de normas gerais superveniente e contrária suspende apenas a lei estadual plena no tópico contrário; tópico compatível permanece eficaz | CF/88, art. 24, § 4º |
-| `cf_art24_par1_par2_coexistencia_suplementar` | lei federal de normas gerais e lei estadual suplementar ativas coexistem como eficazes | CF/88, art. 24, §§ 1º e 2º |
-| `cf_art22_privativa_e_delegacao_lc` | em matéria privativa da União, lei estadual só é eficaz com delegação por LC e lei municipal é ineficaz | CF/88, art. 22, caput e p.ú. |
-| `cf_art30_II_suplementar_municipal_cede_a_superior_contraria` | lei municipal suplementar é ineficaz quando não couber ou quando há lei federal ou estadual ativa, não suspensa e contrária no mesmo tópico | CF/88, art. 30, II |
+| `cf_art24_par3_plena_sem_federal_no_topico` | sem norma geral federal ativa no tópico e atendidas as peculiaridades, a lei estadual plena é eficaz | CF/88, art. 24, § 3º |
+| `cf_art24_par4_suspensao_no_contrario` | lei federal de normas gerais superveniente e contrária suspende apenas a lei estadual plena no tópico contrário; tópico sem federal ativa permanece eficaz | CF/88, art. 24, § 4º |
+| `cf_art24_par2_coexistencia_suplementar` | lei federal de normas gerais e lei estadual suplementar compatível coexistem como eficazes | CF/88, art. 24, § 2º |
+| `cf_art22_privativa_e_delegacao_lc` | em matéria privativa da União, lei estadual só é eficaz com delegação por LC; municipal e distrital são ineficazes | CF/88, art. 22, caput e p.ú. |
+| `cf_art30_II_suplementar_municipal_cede_a_superior_contraria` | lei municipal suplementar é ineficaz quando não couber ou quando há lei superior eficaz e contrária no mesmo tópico | CF/88, art. 30, II |
 | `cf_art25_par1_art32_par1_residual_estado_e_df` | em matéria residual, Estados e DF são eficazes se e somente se a competência não lhes for vedada | CF/88, art. 25, § 1º; art. 32, § 1º |
-| `cf_art23_comum_nao_altera_competencia_legislativa` | o modelo assume que a competência administrativa comum é ortogonal à competência legislativa | CF/88, art. 23, caput |
+| `cf_art23_comum_nao_altera_competencia_legislativa` | para qualquer conjunto de leis, alternar `comumArt23` não altera `eficaciaEm` (o modelo assume ortogonalidade) | CF/88, art. 23, caput |
 | `exemplo_ilustrativo_suspensao_parcial_art24_par4` | exemplo ilustrativo (`decide`): suspensão parcial da lei estadual plena no tópico contrário | CF/88, art. 24, § 4º |
 
 ## Trava de ponte (`verificar_ponte_lean.py`)
