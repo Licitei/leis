@@ -82,7 +82,7 @@ Todos os **58 teoremas declarados (579 `thmInfo` auditados)** restantes em
 | `Formal/Licitacoes.lean` | 22 | 231 | `[propext, Classical.choice, Quot.sound]` | Antinomias do art. 55, políticas Nível 3 + calendário arts. 55/164/183 e lacunas/impossibilidades dos arts. 155–167 da Lei 14.133/2021. |
 | `Formal/DispensaMEEPP.lean` | 8 | 84 | `[propext, Quot.sound]` | Cruzamento Lei 14.133 × LC 123 × LC 238/2026 × Decreto 12.807/2025 (colisão deôntica art. 48 I/IV, meio centavo, `<` vs `≤`, remissão à Lei 8.666). |
 | `Formal/ReformaTributaria.lean` | 8 | 73 | `[propext, Classical.choice, Quot.sound]` | Cruzamento EC 132/2023 (ADCT arts. 125, 127, 128) × LC 214/2025 (arts. 343–347, 501, 508): confluência 2026–2028/2029–2032, neutralidade da soma 2026–2028, assimetria de combustíveis na CBS e vacuidade fora das janelas. |
-| `Formal/Lindb.lean` | 9 | 65 | `[propext, Classical.choice, Quot.sound]` | Vigência/vacatio (LC 95/1998 art. 8º § 1º + LINDB art. 1º caput e § 3º, contraste com dias úteis, exemplo concreto da Lei 13.964/2019) e repristinação/disposição a par (LINDB art. 2º caput e §§ 1º–3º). |
+| `Formal/Lindb.lean` | 9 | 79 | `[propext, Classical.choice, Quot.sound]` | Vigência/vacatio (LC 95/1998 art. 8º § 1º + LINDB art. 1º caput e § 3º, contraste com dias úteis, exemplo concreto da Lei 13.964/2019) e repristinação/disposição a par (LINDB art. 2º caput e §§ 1º–3º). |
 
 ## Arquitetura semântica em camadas (`Nucleo`, `Parametros14133`, `Licitacoes`, `DispensaMEEPP`)
 
@@ -435,7 +435,7 @@ responsabilidade do Rust e do conjunto dourado.
 ## Lean: LINDB e LC 95/1998 (`Formal/Lindb.lean`)
 
 Situação: experimental. `lean/Formal/Lindb.lean` (9 teoremas declarados,
-65 `thmInfo` auditados, axiomas `[propext, Classical.choice, Quot.sound]`)
+79 `thmInfo` auditados, axiomas `[propext, Classical.choice, Quot.sound]`)
 modela contagem de vacatio em dias corridos (LC 95/1998 art. 8º § 1º; LINDB
 art. 1º caput e § 3º), contraste com `avancarDiasUteis` de `Formal/Nucleo.lean`,
 exemplo concreto ancorado da Lei nº 13.964/2019 (publicação em 24/12/2019 +

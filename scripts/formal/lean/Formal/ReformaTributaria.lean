@@ -137,16 +137,27 @@ def somaCombustivelLC214 (ref : Nat) (ano : Int) : Nat :=
     | j => valorJuizo ref j
   ibsEst + ibsMun + cbs
 
+/-- Garante, para qualquer alíquota de referência `ref`, que em 2026 a soma IBS estadual (0,1%)
++ CBS (0,9%) no modelo é exatamente 1,0% (`100` centésimos de ponto percentual); não garante
+regras de compensação com PIS/Cofins nem substitui a leitura humana do ADCT art. 125 e da LC 214. -/
 theorem soma_ibs_cbs_2026_um_por_cento (ref : Nat) :
     somaTransicao ref 2026 false = 100 := by
   rfl
 
+/-- Garante, para qualquer alíquota de referência `ref ≥ 10` e ano em `{2027, 2028}` fora do
+regime específico de combustíveis, que IBS estadual (0,05%) + IBS municipal (0,05%) + CBS
+(`ref - 0,10%`) = `ref`; não garante regimes diferenciados ou compensações nem substitui a
+leitura humana do ADCT art. 127 e da LC 214 arts. 344 e 347. -/
 theorem soma_ibs_cbs_2027_2028_neutra (ref : Nat) (href : ref ≥ 10)
     (ano : Int) (hano : ano = 2027 ∨ ano = 2028) :
     somaTransicao ref ano false = ref := by
   rcases hano with rfl | rfl <;>
     (change 5 + 5 + (ref - 10) = ref; omega)
 
+/-- Garante, para qualquer alíquota de referência `ref` e ano em `{2027, 2028}`, que na leitura
+literal da LC 214 (art. 347 exclui combustíveis da redução; art. 344, p.ú., III mantém o IBS)
+a soma resulta em `ref + 10` centésimos; não garante inconstitucionalidade nem modela a dedução
+do art. 347, § 2º (fidelidade ao texto depende de leitura humana). -/
 theorem soma_combustivel_2027_2028_excede_referencia (ref : Nat)
     (ano : Int) (hano : ano = 2027 ∨ ano = 2028) :
     somaCombustivelLC214 ref ano = ref + 10 := by
