@@ -159,6 +159,8 @@ def existeSuperiorContraria (leis : List Lei) (l : Lei) (t : Int) : Bool :=
 
 /-- Decide o status de eficácia de `l` na data `t` dado o conjunto `leis` de leis do ordenamento,
 segundo a repartição de competências da CF/88 (arts. 22, 23, 24, 25 § 1º, 30 II e 32 § 1º).
+Escolha do modelo (sem dispositivo específico na CF): `legislativa = none` devolve `.ineficaz`
+para representar matérias sem competência legislativa atribuída no modelo.
 Não modela controle de constitucionalidade (ADI) nem jurisprudência do STF. -/
 def eficaciaEm (l : Lei) (leis : List Lei) (t : Int) : StatusEficacia :=
   if !ativaEm l t then
