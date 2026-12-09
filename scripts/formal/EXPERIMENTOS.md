@@ -11,6 +11,7 @@ Conteúdo:
 1. [Provas Kani do núcleo puro (`src/nucleo.rs`)](#provas-kani-do-núcleo-puro-srcnucleors)
 2. [O que foi removido por redundância](#o-que-foi-removido-por-redundância)
 3. [Lean: semântica da Lei 14.133, Decretos do art. 182 e LC 123/LC 238](#arquitetura-semântica-em-camadas-nucleo-parametros14133-licitacoes-dispensameepp)
+4. [Lean: reforma tributária, EC 132/2023 × LC 214/2025](#lean-reforma-tributária-ec-1322023--lc-2142025)
 
 ## Provas Kani do núcleo puro (`src/nucleo.rs`)
 
@@ -60,10 +61,16 @@ ou redundantes abaixo:
   continha código morto (`saltoDiaUtilArt66`), duplicava primitivas de
   calendário de `Formal/Nucleo.lean` e não descobria nem refutava contradições
   no acervo.
+- **Parte 3 do rascunho de `Formal/ReformaTributaria.lean` (#151):** cortados
+  antes do merge os três teoremas que apenas recarimbavam achados do Rust já no
+  dourado (`data-impossivel:146`, `interna-deslocada:91` via o extinto
+  `Formal.Basico`, e `citacao-data:180` sobre lista constante conferida em
+  Python). Ficaram apenas os cinco teoremas semânticos do cruzamento EC 132 ×
+  LC 214.
 
 ### Estado atual dos módulos Lean
 
-Todos os **53 teoremas declarados (511 `thmInfo` auditados)** restantes em
+Todos os **58 teoremas declarados (579 `thmInfo` auditados)** restantes em
 `scripts/formal/lean/` são categoria **(a) semântica real**, sem `sorry`, sem
 `native_decide` e sem importar saídas do Rust ou de LLM:
 
@@ -74,6 +81,7 @@ Todos os **53 teoremas declarados (511 `thmInfo` auditados)** restantes em
 | `Formal/Parametros14133.lean` | 6 | 81 | `[propext, Quot.sound]` | Cadeia bitemporal oficial do art. 182 (2021–2026) e eficácia diferida da LC 238/2026 (2026/2027/2028). |
 | `Formal/Licitacoes.lean` | 22 | 231 | `[propext, Classical.choice, Quot.sound]` | Antinomias do art. 55, políticas Nível 3 + calendário arts. 55/164/183 e lacunas/impossibilidades dos arts. 155–167 da Lei 14.133/2021. |
 | `Formal/DispensaMEEPP.lean` | 8 | 84 | `[propext, Quot.sound]` | Cruzamento Lei 14.133 × LC 123 × LC 238/2026 × Decreto 12.807/2025 (colisão deôntica art. 48 I/IV, meio centavo, `<` vs `≤`, remissão à Lei 8.666). |
+| `Formal/ReformaTributaria.lean` | 5 | 68 | `[propext, Classical.choice, Quot.sound]` | Cruzamento EC 132/2023 (ADCT arts. 125, 127, 128) × LC 214/2025 (arts. 343–347, 501, 508): confluência 2026–2028/2029–2032, assimetria de combustíveis na CBS e vacuidade fora das janelas. |
 
 ## Arquitetura semântica em camadas (`Nucleo`, `Parametros14133`, `Licitacoes`, `DispensaMEEPP`)
 
@@ -350,16 +358,18 @@ python3 scripts/formal/verificar_ponte_lean.py
 
 O verificador checa atualmente:
 
-- todas as **31 `Fonte`s** declaradas em `Parametros14133.lean`,
-  `Licitacoes.lean` e `DispensaMEEPP.lean` (existência do arquivo, faixa de
-  linhas válida e não vazia, além dos prazos numéricos `"N (... dias úteis)"` em
-  cada cláusula de `regrasArt55`);
+- todas as **41 `Fonte`s** declaradas em `Parametros14133.lean`,
+  `Licitacoes.lean`, `DispensaMEEPP.lean` e `ReformaTributaria.lean` (existência
+  do arquivo, faixa de linhas válida e não vazia, além dos prazos numéricos
+  `"N (... dias úteis)"` em cada cláusula de `regrasArt55`);
 - todos os **50 valores monetários** em centavos das 6 tabelas do art. 182
   (Lei nº 14.133/2021 + Decretos nº 10.922/2021 a 12.807/2025), convertidos para
   `"R$ X.XXX,XX"` e conferidos no span exato de cada decreto/artigo;
 - **12 âncoras literais** de valores, datas de eficácia e remissões da LC nº
   123/2006, LC nº 238/2026, Lei nº 14.133/2021 (art. 189) e Decreto nº
-  12.807/2025.
+  12.807/2025;
+- **24 âncoras literais** de alíquotas, exceção de combustíveis (art. 347 caput
+  e § 2º) e proporções de redução da EC nº 132/2023 e da LC nº 214/2025.
 
 Honestidade sobre o alcance da trava: ela garante que coordenadas, prazos
 numéricos e valores monetários em Lean batem literalmente com o texto oficial no
@@ -392,3 +402,28 @@ Critérios doutrinários ou jurisprudenciais de resolução de antinomias e lacu
 **não** são omitidos nem embutidos silenciosamente: só entram como valores
 explícitos de `Politica` no Nível 3, sempre auditáveis por teoremas de
 sensibilidade contra `politicaNeutra`.
+
+## Lean: reforma tributária, EC 132/2023 × LC 214/2025
+
+Situação: experimental (#151). `lean/Formal/ReformaTributaria.lean` (5 teoremas
+declarados, 68 `thmInfo` auditados, axiomas `[propext, Classical.choice, Quot.sound]`)
+é um modelo escrito à mão sobre `Formal/Nucleo.lean`, cruzando a EC nº 132/2023
+(ADCT, arts. 125, 127 e 128) com a LC nº 214/2025 (arts. 343, 344, 346, 347,
+501 e 508). `verificar_ponte_lean.py` confere 24 âncoras literais (alíquotas,
+tributos, anos, exceção de combustíveis do art. 347 e proporções de redução)
+contra `federal/`.
+
+| Teorema | O que o kernel Lean prova (e seu escopo) |
+|---|---|
+| `transicao_2026_2028_ec132_e_lc214_confluem` | Fora dos combustíveis do regime específico, ADCT (arts. 125 e 127) e LC 214 (arts. 343, 344, 346 e 347) confluem nas mesmas alíquotas de 2026 a 2028; em 2026 não há IBS municipal (`.vazio`). |
+| `transicao_cbs_combustivel_2027_2028_so_adct127` | Para combustíveis do regime específico (arts. 172–180), a redução de 0,1 p.p. da CBS em 2027–2028 tem apenas a fonte constitucional (ADCT, art. 127, p.ú.): o art. 347 da LC 214 os exclui e prevê no § 2º dedução do IBS recolhido. O modelo prova essa assimetria literal; não julga constitucionalidade. |
+| `transicao_vazia_fora_2026_2028` | Universal (`omega`): fora de 2026–2028 nenhuma regra de transição dispara. |
+| `reducao_icms_iss_2029_2032_adct128_e_lc214_confluem` | "9/10 das alíquotas" (ADCT, art. 128) e "reduzidas em 10%" (LC 87, art. 31-A, e LC 116, art. 8º-B, via LC 214, arts. 501 e 508) retêm os mesmos 90, 80, 70 e 60% em 2029–2032 para ICMS e ISS. |
+| `reducao_vazia_fora_2029_2032` | Universal (`omega`): fora de 2029–2032 nenhuma regra de redução dispara. |
+
+Ficam fora do modelo (e das provas): diferença de base entre as alíquotas
+vigentes em 31/12/2028 (LC 214) e as "fixadas nas respectivas legislações"
+(ADCT, art. 128), extinção em 2033 (ADCT, art. 129), compensações e regimes
+diferenciados. Os três defeitos textuais da LC 214 (`data-impossivel:146`,
+`interna-deslocada:91` e `citacao-data:180`) permanecem exclusivamente sob
+responsabilidade do Rust e do conjunto dourado.

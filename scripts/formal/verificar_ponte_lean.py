@@ -31,7 +31,7 @@ def checar_fontes_em_modulos() -> int:
     padrao_direto = re.compile(r'⟨"(federal/[^"]+)",\s*"([^"]+)",\s*(\d+),\s*(\d+)⟩')
     padrao_14133 = re.compile(r'clausulaRegraArt55\s+"([^"]+)"\s+"([^"]+)"\s+(\d+)\s+(\d+)\s+\.\w+\s+(\d+)')
     total = 0
-    for nome in ("Parametros14133.lean", "Licitacoes.lean", "DispensaMEEPP.lean"):
+    for nome in ("Parametros14133.lean", "Licitacoes.lean", "DispensaMEEPP.lean", "ReformaTributaria.lean"):
         texto = (LEAN_DIR / nome).read_text(encoding="utf-8")
         for m in padrao_direto.finditer(texto):
             rel, disp, ini, fim = m.group(1), m.group(2), int(m.group(3)), int(m.group(4))
@@ -133,11 +133,77 @@ def checar_constantes_lc123_lc238() -> int:
     return len(ancoras)
 
 
+EC132 = "federal/br-federal-emenda-constitucional-2023-12-20-132.md"
+LC214 = "federal/br-federal-lei-complementar-2025-01-16-214.md"
+
+
+def exigir(rel: str, ini: int, fim: int, *esperados: str) -> None:
+    span = trecho_span(rel, ini, fim)
+    for esperado in esperados:
+        if esperado not in span:
+            raise SystemExit(f"ReformaTributaria.lean: '{esperado}' ausente em {rel}:{ini}-{fim}")
+
+
+def percentual(centesimos: int) -> str:
+    inteiro, resto = divmod(centesimos, 100)
+    return f"{inteiro},{resto:02d}".rstrip("0") if resto else str(inteiro)
+
+
+def checar_reforma_tributaria() -> int:
+    texto = (LEAN_DIR / "ReformaTributaria.lean").read_text(encoding="utf-8")
+    n = 0
+
+    padrao = re.compile(
+        r'regraTransicao "([^"]+)"\s*⟨"(federal/[^"]+)", "[^"]+", (\d+), (\d+)⟩\s*'
+        r"\.(\w+) (\d+) (\d+) \(\.(fixa|referenciaMenos) (\d+)\)"
+    )
+    palavra = {"ibsEstadual": ("estadual",), "ibsMunicipal": ("municipal",), "cbs": ("195, V", "CBS")}
+    regras = list(padrao.finditer(texto))
+    if len(regras) != 10:
+        raise SystemExit(f"ReformaTributaria.lean: esperadas 10 regras de transição, achadas {len(regras)}")
+    for m in regras:
+        rel, ini, fim = m.group(2), int(m.group(3)), int(m.group(4))
+        trib, a0, a1, tipo, v = m.group(5), m.group(6), m.group(7), m.group(8), int(m.group(9))
+        span = trecho_span(rel, ini, fim)
+        valor = f"{percentual(v)}% (" if tipo == "fixa" else f"reduzida em {percentual(v)} (um décimo) ponto percentual"
+        if valor not in span or a0 not in span or a1 not in span:
+            raise SystemExit(f"ReformaTributaria.lean: {m.group(1)} espera '{valor}', {a0} e {a1} em {rel}:{ini}-{fim}")
+        if not any(p in span for p in palavra[trib]):
+            raise SystemExit(f"ReformaTributaria.lean: {m.group(1)} não menciona {palavra[trib]} em {rel}:{ini}-{fim}")
+        n += 1
+    exigir(LC214, 5439, 5439, "exceto em relação aos combustíveis sujeitos ao regime específico", "arts. 172 a 180")
+    exigir(LC214, 5447, 5447, "§ 2º", "deduzido do montante da CBS")
+    n += 2
+
+    def tabela(nome: str) -> list[tuple[int, int, int]]:
+        m = re.search(rf"def {nome} : List \(Int × Nat × Nat\) :=\s*\[(.*?)\]", texto, re.S)
+        if not m:
+            raise SystemExit(f"ReformaTributaria.lean: tabela {nome} ausente")
+        return [tuple(map(int, t)) for t in re.findall(r"\((\d+), (\d+), (\d+)\)", m.group(1))]
+
+    for ano, decimos, linha in tabela("tabelaADCT128"):
+        exigir(EC132, linha, linha, f"{decimos}/10 (", f"em {ano}")
+        n += 1
+    exigir(EC132, 633, 633, "Art. 128", "De 2029 a 2032", "155, II, e 156, III")
+    for nome, caput, art in (("tabelaLC87Art31A", 7953, "Art. 31-A"), ("tabelaLC116Art8B", 8021, "Art. 8º-B")):
+        exigir(LC214, caput, caput, art, "de 1º de janeiro de 2029 a 31 de dezembro de 2032", "serão reduzidas")
+        for ano, reducao, linha in tabela(nome):
+            exigir(LC214, linha, linha, f"{reducao}% (", f"em {ano}")
+            n += 1
+    exigir(LC214, 7951, 7951, "Art. 501", "Lei Complementar nº 87")
+    exigir(LC214, 8019, 8019, "Art. 508", "Lei Complementar nº 116")
+    return n
+
+
 def main() -> None:
     fontes = checar_fontes_em_modulos()
     valores = checar_valores_art182()
     ancoras = checar_constantes_lc123_lc238()
-    print(f"ponte texto -> Lean ok: {fontes} fontes, {valores} valores art. 182 e {ancoras} âncoras LC 123/LC 238 conferidos contra o acervo")
+    reforma = checar_reforma_tributaria()
+    print(
+        f"ponte texto -> Lean ok: {fontes} fontes, {valores} valores art. 182, {ancoras} âncoras LC 123/LC 238 "
+        f"e {reforma} âncoras da reforma tributária conferidos contra o acervo"
+    )
 
 
 if __name__ == "__main__":

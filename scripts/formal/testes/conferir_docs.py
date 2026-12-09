@@ -27,6 +27,7 @@ TERMOS_DE_PILOTO = [
     "Licitacoes.lean",
     "DispensaMEEPP",
     "Parametros14133",
+    "ReformaTributaria",
     "PatchPL",
     "Auditoria de substância",
 ]
