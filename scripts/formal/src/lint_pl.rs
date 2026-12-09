@@ -1,3 +1,30 @@
+//! `formal lint-pl`: aplica um projeto de lei sobre o grafo vigente.
+//!
+//! Instruções de alteração podem conter vários blocos independentes no
+//! mesmo artigo. O ano identifica o ato quando o comando omite a data
+//! completa. No `lint-pl`, um bloco que substitui o caput substitui o
+//! artigo inteiro e remove os subdispositivos omitidos. Renumeração
+//! implícita auxilia a instrução original e não duplica o diagnóstico. O
+//! lint resolve os identificadores das normas-alvo e carrega ou constrói no
+//! cache apenas as normas necessárias. Artigos do PL sem número (`Art. .`)
+//! entram como dispositivos sintéticos e não são aplicados à árvore
+//! vigente. Listas multilinha de revogação, como um inciso que enumera
+//! dezenas de dispositivos de outra lei, ainda ficam fora da gramática
+//! quando o comando inicial não nomeia a norma-alvo. `testes/pl/conferir.py
+//! <binário-formal> <cache-do-grafo> [diretório-de-saída]` compara os
+//! fixtures com o grafo previamente materializado na data-base de 1º de
+//! dezembro de 2025.
+//!
+//! No `lint-pl`, o índice reverso alimenta `pl-remissao-externa-quebrada`
+//! quando o projeto revoga ou renumera um dispositivo. O diagnóstico lista
+//! normas do acervo que citam o alvo impactado, exceto a própria norma
+//! alterada, remissões riscadas e remissões expressamente históricas. O
+//! mesmo código também continua marcando remissão externa incluída pelo
+//! próprio PL quando o dispositivo citado não vigora na data-base.
+//! Exemplo: `formal lint-pl projeto.md --em 2025-12-01
+//! --raiz . --grafo ~/.cache/ci-tmp/leis-formal/grafo --indice-reverso
+//! ~/.cache/ci-tmp/leis-formal/remissoes-reversas.jsonl`.
+
 use crate::estrutura;
 use crate::extenso;
 use crate::grafo::{EstadoDispositivo, Grafo, VersaoDispositivo};

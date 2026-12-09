@@ -1,3 +1,26 @@
+//! Parser da estrutura (artigos, parágrafos, incisos, alíneas) e das redações citadas.
+//!
+//! O parser mantém a linha original, inclusive após remover o preâmbulo
+//! YAML ou dividir uma linha HTML com vários dispositivos. Artigos,
+//! parágrafos, incisos e alíneas têm caminhos estáveis dentro de cada
+//! segmento. Anexos e ADCT podem reiniciar a numeração. Itens sem rótulo
+//! tornam a estrutura incerta. Uma lista do caput pode continuar após um
+//! parágrafo sem lista própria quando a sequência e o início do texto
+//! confirmam a retomada. A continuidade de alíneas pode desambiguar uma
+//! letra que também é algarismo romano. Incisos e parágrafos embutidos em
+//! uma mesma linha são separados quando a sequência ou a pontuação os
+//! delimita; a normalização também recupera travessões preservados em
+//! codificação Windows-1252. Um bloco riscado como redação anterior é
+//! registrado como revogado, mas não move a posição hierárquica da redação
+//! vigente intercalada.
+//!
+//! Redações citadas: Dispositivos de outra norma ficam separados da
+//! estrutura própria e tornam incerta uma acusação de remissão quebrada. A
+//! aspa encerra a citação. A alteração pode se estender até o próximo
+//! artigo próprio, inclusive sem aspas. Em uma consolidação, `(NR)` e
+//! `(AC)` registram proveniência. Histórico, veto e revogação são tratados
+//! separadamente.
+
 use regex::Regex;
 use std::collections::{HashMap, HashSet};
 use std::sync::LazyLock;

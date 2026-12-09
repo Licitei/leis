@@ -1,3 +1,15 @@
+//! Remissões internas e externas (`interna-*`, `externa-inexistente`).
+//!
+//! O scanner distingue alvo inexistente, revogado, vetado, deslocado e com
+//! marcador integral de inconstitucionalidade. O alvo deslocado conserva a
+//! designação subordinada em outra parte do mesmo artigo. Homônimos em
+//! outros segmentos, redações antigas, saltos na sequência e itens sem
+//! rótulo reduzem a confiança. Remissões externas buscam atos federais do
+//! acervo e exigem indicação federal explícita quando a origem é estadual
+//! ou municipal. Uma edição sem consolidação pode anteceder a remissão e
+//! limita a confiança a média. Listas ambíguas de subdispositivos exigem
+//! contexto adicional.
+
 use crate::estrutura::{chave, romano, sem_milhar, Norma, ORD};
 pub use crate::nucleo::data_valida;
 use crate::nucleo::{ANO_MAX, ANO_MIN};

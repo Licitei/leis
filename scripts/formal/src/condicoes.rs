@@ -1,3 +1,19 @@
+//! Condições e faixas (`condicao-impossivel`, `faixas-*`).
+//!
+//! Limites encadeados na mesma frase são intersectados, mantendo
+//! contradições. O domínio usa centavos ou dias desde 1970-01-01 e rejeita
+//! conversões que excedem o tipo inteiro. Dispositivos revogados, vetados e
+//! riscados ficam fora. Uma partição candidata exige ao menos dois irmãos
+//! do mesmo nível e segmento, cada qual iniciando com uma faixa da mesma
+//! grandeza e qualificador. Pelo menos uma faixa tem dois limites, pontas
+//! sem limite só ficam nos extremos e os limites crescem na ordem do texto.
+//! Cada par adjacente pode produzir uma lacuna independente. Cada par de
+//! irmãos pode produzir sobreposição. A testemunha é o menor ponto inteiro
+//! da lacuna ou interseção, com limites estritos ajustados em um ponto para
+//! dentro do intervalo pelas funções puras de `src/nucleo.rs`, e a fórmula
+//! `smt2` correspondente é validada pelo cvc5. Menos de R$ 1,00 ou até um
+//! dia recebe confiança média.
+
 use crate::estrutura::{Norma, ORD};
 use crate::nucleo::{
     civil, dias, formatar_reais, intervalo_buraco, intervalo_intersecao, intervalo_vazio,

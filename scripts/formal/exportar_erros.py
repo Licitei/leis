@@ -11,7 +11,8 @@ Gera, a partir de arquivos versionados:
 Entradas:
 - scripts/formal/avaliacao/verificados.jsonl (só leitura);
 - results/status-normas.json, quando existe (gerado por status_normas.py com o
-  grafo de vigência; sem ele a coluna de status fica vazia);
+  grafo de vigência). A coluna de status vai sempre para o CSV; em ERROS.md só
+  aparece quando alguma norma com erro confirmado tem status;
 - os arquivos do acervo, para as contagens.
 
 Números nos READMEs: cada número público fica entre marcadores
@@ -22,7 +23,7 @@ um marcador apontar para chave inexistente.
 
 Uso:
     exportar_erros.py              # grava os arquivos e preenche os marcadores
-    exportar_erros.py --conferir   # só confere (CI)
+    exportar_erros.py --conferir   # só confere; rode antes do merge
 """
 
 from __future__ import annotations
@@ -45,27 +46,30 @@ SAIDA_CSV = RAIZ / "results/erros-confirmados.csv"
 SAIDA_COUNTS = RAIZ / "results/counts.json"
 SAIDA_ERROS = RAIZ / "ERROS.md"
 SAIDA_COBERTURA = RAIZ / "COBERTURA.md"
-READMES = [RAIZ / "README.md", RAIZ / "README.en.md", RAIZ / "scripts/formal/README.md"]
+READMES = [
+    RAIZ / "README.md",
+    RAIZ / "README.en.md",
+    RAIZ / "scripts/formal/README.md",
+    RAIZ / "scripts/formal/avaliacao/README.md",
+]
 
 VEREDITOS = ("confirmado", "falso-positivo", "erro-de-captura", "inconclusivo")
 MARCADOR = re.compile(r"<!-- n:([\w.\-]+) -->(.*?)<!-- /n -->", re.S)
 
-# Como cada tipo de achado é sustentado. "SMT": fórmula SMT-LIB 2 (QF_LIA)
-# emitida diretamente pelo Rust e certificada no cvc5. "Kani": a validade de
-# data do calendário usado pela regex tem prova Kani (experimental, ver
-# scripts/formal/EXPERIMENTOS.md). "regex": parser e expressões regulares,
-# com testes e conferência manual na fonte oficial (dourado).
+# Como cada tipo de achado é sustentado. "SMT": o Rust emite uma fórmula que o
+# cvc5 certifica. "regex": parser e expressões regulares, com testes e
+# conferência manual na fonte oficial (dourado). O alcance de cada camada
+# (inclusive o que o Kani prova) está em scripts/formal/README.md; o Kani não
+# prova nenhum achado, por isso não aparece como método.
 METODO = {
     "condicao-impossivel": "SMT",
     "faixas-lacuna": "SMT",
     "faixas-sobreposicao": "SMT",
     "faixas-lacuna-fronteira": "SMT",
     "faixas-sobreposicao-fronteira": "SMT",
-    "data-impossivel": "regex+Kani",
 }
 METODO_DESCRICAO = {
-    "SMT": "fórmula SMT-LIB 2 (QF_LIA) emitida pelo Rust e certificada no cvc5 (prova a fórmula emitida, não a extração do texto)",
-    "regex+Kani": "regex + calendário em src/nucleo.rs (Kani prova apenas a aritmética pura de datas, não a regex); sem certificado por achado",
+    "SMT": "certificado do cvc5 para a conta, mais conferência manual na fonte oficial",
     "regex": "regex/parser + testes + conferência manual na fonte oficial; sem certificado",
 }
 COLUNAS = [
@@ -196,8 +200,7 @@ def gerar_erros_md(c: dict, linhas: list[dict], meta_status: dict) -> str:
         f"{fmt(pv['falso-positivo'])} falsos positivos, {fmt(pv['erro-de-captura'])} erros de captura "
         f"(o erro está na cópia local, não na fonte) e {fmt(pv['inconclusivo'])} inconclusivos.",
         f"- **{fmt(e['registros'])} registros confirmados** correspondem a **{fmt(e['unicos'])} casos únicos** "
-        "pela chave (tipo, arquivo, trecho). O `avaliar` conta casos únicos: é ele que reporta "
-        f"\"confirmados presentes no checkout: {fmt(e['unicos'])}\" quando todas as normas estão no checkout.",
+        "pela chave (tipo, arquivo, trecho), que é a contagem do `avaliar`.",
         "- A tabela de precisão mede só o dourado, uma amostra revisada; não é a precisão sobre todos os",
         "  achados da varredura.",
         "",
@@ -206,6 +209,11 @@ def gerar_erros_md(c: dict, linhas: list[dict], meta_status: dict) -> str:
     ]
     for m, desc in METODO_DESCRICAO.items():
         out.append(f"- **{m}**: {desc}.")
+    out += [
+        "",
+        "O que cada camada prova e o que fica sem prova: "
+        "[`scripts/formal/README.md`](scripts/formal/README.md#o-que-fica-sem-prova).",
+    ]
     out += [
         "",
         "## Precisão por tipo no dourado",
@@ -243,11 +251,13 @@ def gerar_erros_md(c: dict, linhas: list[dict], meta_status: dict) -> str:
         "`introduzido_por` e `corrigido_depois` só são preenchidos a partir da fonte: de uma nota",
         "\"(Redação dada pela …)\" / \"(Revogado pela …)\" no próprio dispositivo ou da conferência",
         "registrada no dourado. Sem nota, ficam vazios. `origem` é `lei` quando a evidência afirma",
-        "que o erro está na publicação oficial e `captura` para erro de captura; fica vazio quando a",
-        "fonte não permite saber.",
+        "que o erro está na publicação oficial; fica vazio quando a fonte não permite saber. Erro de",
+        "conversão (a cópia local errou e a fonte oficial não) não entra nesta lista: fica no dourado",
+        f"com veredito `erro-de-captura` ({fmt(pv['erro-de-captura'])} registros).",
         "",
     ]
-    if meta_status:
+    com_status = any(l["status_norma"] for l in linhas)
+    if com_status:
         out += [
             "`status_norma` vem do grafo de vigência do verificador, consultado em "
             f"{meta_status.get('data')} por `scripts/formal/status_normas.py`. O grafo cobre só "
@@ -256,23 +266,20 @@ def gerar_erros_md(c: dict, linhas: list[dict], meta_status: dict) -> str:
             "Para as demais a coluna fica vazia; o status não é adivinhado.",
             "",
         ]
-    else:
-        out += [
-            "`status_norma` fica vazio: results/status-normas.json não foi gerado.",
-            "",
-        ]
     out += [
         "## Lista",
         "",
-        "| Ref | Tipo | Esfera | Norma | Trecho | Fonte | Introduzido por | Corrigido depois | Origem | Método | Status da norma |",
-        "|---|---|---|---|---|---|---|---|---|---|---|",
+        "| Ref | Tipo | Esfera | Norma | Trecho | Fonte | Introduzido por | Corrigido depois | Origem | Método |"
+        + (" Status da norma |" if com_status else ""),
+        "|---|---|---|---|---|---|---|---|---|---|" + ("---|" if com_status else ""),
     ]
     for l in linhas:
         fonte = f"[fonte]({l['fonte_url']})" if l["fonte_url"] else ""
         out.append(
             f"| {l['ref']} | `{l['tipo']}` | {l['esfera']} | [{celula(Path(l['norma']).stem)}]({l['norma']}) | "
             f"{celula(l['trecho'], 160)} | {fonte} | {celula(l['introduzido_por'], 80)} | "
-            f"{celula(l['corrigido_depois'], 80)} | {l['origem']} | {l['metodo']} | {l['status_norma']} |"
+            f"{celula(l['corrigido_depois'], 80)} | {l['origem']} | {l['metodo']} |"
+            + (f" {l['status_norma']} |" if com_status else "")
         )
     out += ["", "A evidência completa de cada registro está no CSV e no dourado."]
     return "\n".join(out) + "\n"

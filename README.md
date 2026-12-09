@@ -1,51 +1,45 @@
 # Leis brasileiras em Markdown
 
-Acervo público da [Licitei](https://www.licitei.com.br) com legislação brasileira em Markdown, organizado por esfera:
+A [Lei Complementar nº 214/2025](federal/br-federal-lei-complementar-2025-01-16-214.md), da reforma tributária, mandava o Comitê Gestor do IBS enviar uma metodologia ao Tribunal de Contas da União "até 31 de junho de 2026". Junho só tem 30 dias: a data não existe. O erro está no [texto oficial no Planalto](https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm), e o inciso foi revogado depois pela Lei Complementar nº 227/2026.
 
-- [Federal](federal/), incluindo edições alternativas em [federal/edicoes/](federal/edicoes/).
-- [Estadual e distrital](estaduais/), por unidade federativa.
-- [Municipal](municipais/), por código IBGE do município.
+Um programa acha erros assim; uma pessoa confere cada um na fonte oficial. Hoje são <!-- n:erros_confirmados.registros -->621<!-- /n --> registros confirmados (<!-- n:erros_confirmados.unicos -->612<!-- /n --> casos únicos), cada um com link para a fonte e o trecho em [ERROS.md](ERROS.md).
 
-Os textos são obtidos de fontes oficiais e podem representar edições originais, históricas ou atualizadas, conforme a fonte e o registro de cada arquivo. A cobertura é parcial; há peças e anexos pendentes e reproduções em fac-símile ainda sem transcrição integral. A presença de um documento não certifica sua integralidade nem sua vigência. Consulte a fonte oficial, as alterações e eventuais revogações para cada uso.
+**"Isso não é erro da conversão do PDF?"** Não nesses casos: cada erro foi conferido no texto oficial. Quando o defeito estava só na nossa cópia, o caso fica fora da lista (<!-- n:dourado.por_veredito.erro-de-captura -->42<!-- /n --> casos assim). A coluna "Origem" do [ERROS.md](ERROS.md) marca `lei` quando a fonte mostra que o erro está na publicação oficial (<!-- n:erros_confirmados.por_origem.lei -->211<!-- /n --> registros) e fica vazia quando a fonte não permite saber.
 
-English summary: [README.en.md](README.en.md). Decisões e precedentes do STF e de outros tribunais estão no repositório irmão [Licitei/precedentes](https://github.com/Licitei/precedentes); o cruzamento das ADI, ADC, ADPF e súmulas vinculantes com as normas deste acervo, com método e limites, está em [scripts/acervo/PRECEDENTES.md](scripts/acervo/PRECEDENTES.md).
+## O que tem aqui
 
-Pendências e contribuições são acompanhadas nas [issues](https://github.com/Licitei/leis/issues). O [registro histórico de peças pendentes](https://github.com/Licitei/leis/issues/83#issuecomment-6691992396) deve ser conferido caso a caso.
+Leis, decretos e outros atos copiados de fontes oficiais, em edições originais, históricas ou atualizadas (inclusive [federal/edicoes/](federal/edicoes/)): <!-- n:acervo.normas_total -->232.848<!-- /n --> normas, sendo <!-- n:acervo.normas_por_esfera.federal -->100.035<!-- /n --> [federais](federal/), <!-- n:acervo.normas_por_esfera.estaduais -->119.964<!-- /n --> [estaduais e distritais](estaduais/) e <!-- n:acervo.normas_por_esfera.municipais -->12.849<!-- /n --> [municipais](municipais/), de <!-- n:acervo.municipios_com_normas -->27<!-- /n --> municípios ([COBERTURA.md](COBERTURA.md)). A cobertura é parcial e ter o arquivo aqui não garante que o texto esteja completo nem em vigor: confira a fonte oficial. Seu município não está? [Abra uma issue](https://github.com/Licitei/leis/issues).
 
-## Números
+## O que o verificador procura
 
-Contagens geradas por [`scripts/formal/exportar_erros.py`](scripts/formal/exportar_erros.py) em [`results/counts.json`](results/counts.json); a CI falha se um número desta página divergir da contagem.
-
-- Normas no acervo: <!-- n:acervo.normas_total -->232.848<!-- /n --> (<!-- n:acervo.normas_por_esfera.federal -->100.035<!-- /n --> federais, <!-- n:acervo.normas_por_esfera.estaduais -->119.964<!-- /n --> estaduais e distritais, <!-- n:acervo.normas_por_esfera.municipais -->12.849<!-- /n --> municipais em <!-- n:acervo.municipios_com_normas -->27<!-- /n --> municípios). Detalhe por UF e ano em [COBERTURA.md](COBERTURA.md).
-- Erros confirmados na fonte oficial: <!-- n:erros_confirmados.registros -->621<!-- /n --> registros (<!-- n:erros_confirmados.unicos -->612<!-- /n --> casos únicos), listados com fonte e evidência em [ERROS.md](ERROS.md) e [`results/erros-confirmados.csv`](results/erros-confirmados.csv).
-
-| Tipo de erro confirmado | O que é | Registros |
+| Tipo | Exemplo | Confirmados |
 |---|---|---:|
-| `extenso-divergente` | algarismos que divergem do valor por extenso | <!-- n:erros_confirmados.por_tipo.extenso-divergente -->202<!-- /n --> |
-| `citacao-data` | citação de ato com data errada | <!-- n:erros_confirmados.por_tipo.citacao-data -->170<!-- /n --> |
-| `data-impossivel` | data que não existe no calendário | <!-- n:erros_confirmados.por_tipo.data-impossivel -->139<!-- /n --> |
-| `interna-inexistente` | remissão a dispositivo inexistente da própria norma | <!-- n:erros_confirmados.por_tipo.interna-inexistente -->68<!-- /n --> |
-| `faixas-lacuna-fronteira` | faixas de valores com lacuna na fronteira | <!-- n:erros_confirmados.por_tipo.faixas-lacuna-fronteira -->15<!-- /n --> |
-| `interna-deslocada` | remissão ao dispositivo errado do mesmo artigo | <!-- n:erros_confirmados.por_tipo.interna-deslocada -->14<!-- /n --> |
-| `conflito-constitucional` | regra que contraria a CF emendada (âncoras em [CONSTITUICAO.md](scripts/formal/CONSTITUICAO.md)) | <!-- n:erros_confirmados.por_tipo.conflito-constitucional -->9<!-- /n --> |
-| `remissao-nao-vigente` | remissão a dispositivo de outra norma já revogado na data | <!-- n:erros_confirmados.por_tipo.remissao-nao-vigente -->3<!-- /n --> |
-| `condicao-impossivel` | condição que nenhum valor satisfaz | <!-- n:erros_confirmados.por_tipo.condicao-impossivel -->1<!-- /n --> |
+| `extenso-divergente` | "R$ 20,70 (sete reais e setenta centavos)" | <!-- n:erros_confirmados.por_tipo.extenso-divergente -->202<!-- /n --> |
+| `citacao-data` | cita outro ato com a data errada | <!-- n:erros_confirmados.por_tipo.citacao-data -->170<!-- /n --> |
+| `data-impossivel` | "31 de abril", "31 de junho" | <!-- n:erros_confirmados.por_tipo.data-impossivel -->139<!-- /n --> |
+| `interna-inexistente` | remete a um inciso que a própria norma não tem | <!-- n:erros_confirmados.por_tipo.interna-inexistente -->68<!-- /n --> |
+| `faixas-lacuna-fronteira` | "até R$ 5.000,00" e "de R$ 5.001,00 até R$ 20.000,00": R$ 5.000,50 fica sem faixa | <!-- n:erros_confirmados.por_tipo.faixas-lacuna-fronteira -->15<!-- /n --> |
+| `interna-deslocada` | remete a um inciso que existe, mas em outro ponto do mesmo artigo | <!-- n:erros_confirmados.por_tipo.interna-deslocada -->14<!-- /n --> |
+| `conflito-constitucional` | constituição estadual que ainda manda aposentar aos 70 anos | <!-- n:erros_confirmados.por_tipo.conflito-constitucional -->9<!-- /n --> |
+| `remissao-nao-vigente` | remete a um dispositivo que já estava revogado | <!-- n:erros_confirmados.por_tipo.remissao-nao-vigente -->3<!-- /n --> |
+| `condicao-impossivel` | condição que nenhum valor satisfaz: "superior a R$ 1.440.000,00 e igual ou inferior a R$ 13.000,00" | <!-- n:erros_confirmados.por_tipo.condicao-impossivel -->1<!-- /n --> |
 
-A precisão por tipo no conjunto revisado está em [ERROS.md](ERROS.md#precisão-por-tipo-no-dourado).
+## Como funciona
 
-## Verificação formal
+- A maior parte dos tipos é achada por expressões regulares e um parser da estrutura da norma, e cada caso listado em ERROS.md é confirmado à mão na fonte oficial ([taxa de acerto por tipo](ERROS.md#precisão-por-tipo-no-dourado)).
+- Só `condicao-impossivel` e `faixas-*` têm certificado do solver cvc5: ele confere a conta emitida pelo programa, não a leitura do texto. O Kani prova só a aritmética de datas, algarismos romanos, valores em reais e intervalos.
+- Lean é experimental, separado da detecção: prova propriedades de modelos escritos à mão de trechos de leis (Lei 14.133, LC 123/LC 238, EC 132/LC 214, LINDB/LC 95).
+- Detalhes, comandos e limites: [scripts/formal/README.md](scripts/formal/README.md). Para recontar os números desta página: `python3 scripts/formal/exportar_erros.py --conferir`.
 
-O [verificador](scripts/formal/) organiza-se em quatro camadas sem sobreposição, cada uma com escopo explícito (detalhes em [scripts/formal/README.md](scripts/formal/README.md)):
+## Projetos parecidos e créditos
 
-- **Rust (`scripts/formal/src/`):** varre o acervo por regex/parser e emite fórmulas SMT-LIB 2 (`QF_LIA`) para `condicao-impossivel` e `faixas-*`; os demais tipos (remissões, citações, datas, extenso, conflito constitucional e técnica legislativa) não têm certificado e são sustentados por testes e conferência manual na fonte oficial.
-- **`cvc5` (`revalidar_smt2.py`):** único solver SMT; certifica apenas `unsat`/`sat` na fórmula `QF_LIA` emitida para `condicao-impossivel` e `faixas-*` (não prova a extração do texto).
-- **Kani (`src/nucleo.rs`):** prova apenas a aritmética pura de datas, romanos, reais e intervalos; não prova regexes nem parsers.
-- **Lean 4 (`scripts/formal/lean/`, experimental em [EXPERIMENTOS.md](scripts/formal/EXPERIMENTOS.md)):** fora da varredura; prova apenas consequências semânticas de modelos escritos à mão (Lei 14.133, art. 182, LC 123/LC 238, EC 132/LC 214 e LINDB/LC 95), com trava de ponte para coordenadas e valores contra `federal/`.
-
-## Checagem de texto
-
-[`scripts/acervo/conferir_caracteres.py`](scripts/acervo/conferir_caracteres.py) falha se algum `.md` em `federal/`, `estaduais/` ou `municipais/` tiver caractere de controle fora de `\t`, `\n` e `\r` (form feed do `pdftotext`, lixo de PDFs sem camada de texto, controles C1 U+0080–U+009F deixados por cp1252 mal convertido). Roda no workflow [`acervo-texto.yml`](.github/workflows/acervo-texto.yml); `--testar` roda os casos embutidos.
+- [Lexifina](https://github.com/lexifina) ([lean-us-law](https://github.com/lexifina/lean-us-law), [lean-brazil-law](https://github.com/lexifina/lean-brazil-law)): leis em vigor em Lean 4; inspirou o formato.
+- [Catala](https://catala-lang.org): linguagem para escrever lei como programa.
+- [OpenFisca](https://openfisca.org): motor para modelar regras tributárias e de benefícios.
+- [lean-brazilian-civil-code](https://github.com/renoirvieir4/lean-brazilian-civil-code) e [lean-brazilian-criminal-code](https://github.com/renoirvieir4/lean-brazilian-criminal-code): Código Civil e Código Penal em Lean 4.
+- [br-tax-lean](https://github.com/kalbornoz-vibe/br-tax-lean): reforma tributária (LC 214/2025) em Lean 4.
+- Decisões do STF ligadas às normas daqui: [Licitei/precedentes](https://github.com/Licitei/precedentes) ([método](scripts/acervo/PRECEDENTES.md)). English: [README.en.md](README.en.md).
 
 ## Licença
 
-Código e organização do acervo sob [MIT](LICENSE). Os textos normativos são atos oficiais, sem proteção de direito autoral (Lei 9.610/1998, art. 8º, IV).
+Código e organização sob [MIT](LICENSE). Os textos normativos são atos oficiais, sem proteção de direito autoral (Lei 9.610/1998, art. 8º, IV).

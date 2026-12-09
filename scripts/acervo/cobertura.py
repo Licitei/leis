@@ -11,8 +11,8 @@ As contagens saem só dos arquivos `.md` em federal/, estaduais/ e municipais/
   contados à parte como "sem data no nome", sem tentar adivinhar o ano.
 
 Alvo de cobertura: o repositório não define meta de quantas normas deveriam
-existir por esfera ou UF. A coluna "alvo" fica vazia até que uma meta com
-fonte seja registrada em ALVOS; nada é inventado.
+existir por esfera ou UF. As colunas "Alvo" e "Lacuna" só aparecem quando uma
+meta com fonte for registrada em ALVOS; nada é inventado.
 
 Uso:
     cobertura.py            # imprime as contagens em JSON
@@ -84,6 +84,7 @@ def fmt(n: int) -> str:
 
 
 def renderizar(c: dict) -> str:
+    com_alvo = bool(ALVOS)  # colunas de alvo só existem quando há meta com fonte
     linhas = [
         "# Cobertura do acervo",
         "",
@@ -93,34 +94,33 @@ def renderizar(c: dict) -> str:
         "normas que a varredura do verificador lê. A presença de um arquivo não certifica",
         "integralidade nem vigência.",
         "",
-        "**Alvo:** o repositório não define meta de cobertura por esfera ou UF. A coluna",
-        "\"alvo\" fica vazia até existir uma meta com fonte; a lacuna em relação ao alvo",
-        "não é calculada.",
-        "",
         "## Por esfera",
         "",
-        "| Esfera | Normas | Alvo | Lacuna |",
-        "|---|---:|---:|---:|",
+        "| Esfera | Normas | Alvo | Lacuna |" if com_alvo else "| Esfera | Normas |",
+        "|---|---:|---:|---:|" if com_alvo else "|---|---:|",
     ]
     for e, n in c["normas_por_esfera"].items():
-        alvo = ALVOS.get(e, {}).get("normas")
-        linhas.append(f"| {e} | {fmt(n)} | {fmt(alvo) if alvo else ''} | {fmt(alvo - n) if alvo else ''} |")
-    linhas.append(f"| **total** | **{fmt(c['normas_total'])}** | | |")
+        if com_alvo:
+            alvo = ALVOS.get(e, {}).get("normas")
+            linhas.append(f"| {e} | {fmt(n)} | {fmt(alvo) if alvo else ''} | {fmt(alvo - n) if alvo else ''} |")
+        else:
+            linhas.append(f"| {e} | {fmt(n)} |")
+    linhas.append(f"| **total** | **{fmt(c['normas_total'])}** |" + (" | |" if com_alvo else ""))
     linhas += [
         "",
-        f"## Por UF",
+        "## Por UF",
         "",
         f"Estaduais: {c['ufs_estaduais_com_normas']} UFs com normas. Municipais: "
         f"{c['municipios_com_normas']} municípios com normas, agrupados pela UF do código IBGE.",
         "",
-        "| UF | Estaduais | Municipais | Alvo |",
-        "|---|---:|---:|---:|",
+        "| UF | Estaduais | Municipais | Alvo |" if com_alvo else "| UF | Estaduais | Municipais |",
+        "|---|---:|---:|---:|" if com_alvo else "|---|---:|---:|",
     ]
     ufs = sorted(set(c["normas_por_uf"]["estaduais"]) | set(c["normas_por_uf"]["municipais"]))
     for uf in ufs:
         est = c["normas_por_uf"]["estaduais"].get(uf, 0)
         mun = c["normas_por_uf"]["municipais"].get(uf, 0)
-        linhas.append(f"| {uf} | {fmt(est)} | {fmt(mun)} | |")
+        linhas.append(f"| {uf} | {fmt(est)} | {fmt(mun)} |" + (" |" if com_alvo else ""))
     linhas += [
         "",
         "## Por ano",

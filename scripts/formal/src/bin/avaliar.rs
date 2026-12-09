@@ -1329,10 +1329,22 @@ mod tests {
             .lines()
             .filter(|l| !l.trim().is_empty())
             .count();
+        // O número vem de results/counts.json por marcador (exportar_erros.py),
+        // com separador de milhar em ponto.
+        let digitos = total.to_string();
+        let mut total_fmt = String::new();
+        for (i, c) in digitos.chars().enumerate() {
+            if i > 0 && (digitos.len() - i) % 3 == 0 {
+                total_fmt.push('.');
+            }
+            total_fmt.push(c);
+        }
         let readme = std::fs::read_to_string(dir.join("README.md")).unwrap();
         assert!(
-            readme.contains(&format!("conjunto dourado com {total} achados")),
-            "avaliacao/README.md deve informar {total} achados"
+            readme.contains(&format!(
+                "conjunto dourado com <!-- n:dourado.registros -->{total_fmt}<!-- /n --> achados"
+            )),
+            "avaliacao/README.md deve informar {total_fmt} achados no marcador dourado.registros"
         );
     }
 

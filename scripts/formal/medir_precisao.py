@@ -1,4 +1,14 @@
 #!/usr/bin/env python3
+"""Mede a reconstrução do caput da Lei 14.133/2021 contra a consolidada.
+
+`medir_precisao.py` reconstrói o caput da Lei 14.133/2021 a partir da
+edição original e dos blocos que expressamente a alteram. A consolidada é o
+gabarito independente. Veto e caput grafado apenas com reticências preservam
+o texto anterior. Subdispositivos só entram na reconstrução quando o bloco
+substitui o artigo inteiro. A comparação estrita mede em conjunto o extrator
+e o grafo.
+"""
+
 import json
 import re
 import sys
