@@ -290,7 +290,13 @@ fn pct_extenso(s: &str, unidade_fora: bool) -> Option<Decimal> {
         (None, _) => {
             if let Some(p) = corpo.iter().position(|w| matches!(*w, "inteiro" | "inteiros")) {
                 let restante = corpo[p + 1..].strip_prefix(&["e"])?;
-                (numero(&corpo[..p])?, fracao_extenso(restante)?)
+                // "um inteiro e setenta e três décimos" só é coerente lido como
+                // centésimos: dez ou mais décimos excederiam a unidade já dita.
+                let fracao = match fracao_extenso(restante)? {
+                    (n, 1) if (10..100).contains(&n) => (n, 2),
+                    f => f,
+                };
+                (numero(&corpo[..p])?, fracao)
             } else if let Some(f) = fracao_extenso(corpo) {
                 (0, f)
             } else {
@@ -511,6 +517,8 @@ mod tests {
             "0,1526% (mil quinhentos e vinte e seis décimos de milésimo por cento)",
             "0,0041% (zero vírgula zero zero quarenta e um por cento)",
             "188, 37% (cento e oitenta e oito inteiros e trinta e sete centésimos por cento)",
+            "1,73% (um inteiro e setenta e três décimos por cento)",
+            "2,50% (dois inteiros e cinqüenta décimos por cento)",
             "R$ 0,0094 (noventa e quatro décimos de milésimos de real)",
             "R$ 3.039.000,000 (três milhões e trinta e nove mil reais)",
             "R$ 10,50 (mil e cinquenta centavos)",
@@ -523,6 +531,16 @@ mod tests {
             "R$ 1 (milhões de reais)",
         ] {
             assert!(analisar(&parse(trecho)).is_empty(), "{trecho}");
+        }
+        // Menos de dez décimos continua sendo décimos; a releitura como
+        // centésimos não esconde divergência real nos algarismos.
+        for (trecho, lido) in [
+            ("3,04% (três inteiros e quatro décimos por cento)", 340),
+            ("1,37% (um inteiro e setenta e três décimos por cento)", 173),
+        ] {
+            let d = analisar(&parse(trecho));
+            assert_eq!(d.len(), 1, "{trecho}");
+            assert_eq!(d[0].extenso.unwrap().em_centesimos(), Some(lido), "{trecho}");
         }
         let d = analisar(&parse("0,002% (um milésimo por cento) e R$ 0,0093 (noventa e quatro décimos de milésimos de real) e 31% (trinta) por cento"));
         assert_eq!(d.len(), 3, "{d:?}");
