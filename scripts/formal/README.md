@@ -136,12 +136,17 @@ dispositivo modelado. O módulo representa:
   maioria absoluta usada pelo art. 69, os dois terços dos arts. 51, I, e
   86 e os três quintos em dois turnos em cada Casa exigidos pelo art. 60,
   § 2º;
-- o prazo de 60 dias prorrogável uma vez da medida provisória, a
-  suspensão desse prazo durante o recesso e o trancamento da pauta após
-  45 dias, conforme o art. 62, §§ 3º, 4º, 6º e 7º;
+- o prazo de 60 dias da medida provisória, prorrogado uma única vez por
+  igual período quando a votação não se encerra nas duas Casas (art. 62,
+  §§ 3º e 7º, com a duração como parâmetro `prorrogada`), a suspensão
+  desse prazo durante o recesso do Congresso Nacional, calculada dia a
+  dia a partir dos intervalos recessuais fixados pelo art. 57 (18 a 31
+  de julho e 23 de dezembro a 1º de fevereiro, na redação da EC 50/2006),
+  e o trancamento da pauta após 45 dias somente se a medida não foi
+  apreciada, conforme o art. 62, §§ 4º e 6º;
 - os 15 dias úteis da sanção ou veto presidencial e da sanção tácita do
-  art. 66, §§ 1º e 3º, com um calendário que desconta sábados e domingos,
-  mas não feriados nem suspensões regimentais;
+  art. 66, §§ 1º e 3º, com um calendário que desconta sábados, domingos
+  e os feriados fornecidos como parâmetro ao modelo;
 - as idades mínimas do art. 14, § 3º, VI, e a vedação material das
   cláusulas pétreas do art. 60, § 4º, como predicado sobre propostas de
   emenda.
@@ -149,17 +154,40 @@ dispositivo modelado. O módulo representa:
 Os teoremas provam consequências aritméticas e fatos fixos desse modelo:
 três quintos e dois terços implicam maioria absoluta; uma PEC aprovada
 nos quatro turnos do art. 60, § 2º, também atinge maioria absoluta em
-cada turno; o prazo de MP é postergado pelo recesso e o trancamento é
-monotônico na data de publicação; o prazo da sanção tácita é monotônico
-na data de recebimento. As datas usam o mesmo dia serial do núcleo Rust.
-Para a MP 1.166/2023, publicada em 23/3/2023, o modelo fixa 20/7/2023
-como último dia de eficácia e 21/7/2023 como primeiro dia fora da
-vigência, em consonância com o ADC 50/2023. Para a MP 1.167/2023,
-publicada em 31/3/2023, fixa 28/7/2023 e 29/7/2023, em consonância com
-o ADC 51/2023. Essas igualdades são decidas pelo kernel.
+cada turno; a maioria simples do art. 47 não vale quando os presentes
+são só metade dos membros e a abstenção não conta como voto contrário;
+cada inciso do art. 60, § 4º, isoladamente torna a emenda vedada; a
+idade do senador é a mesma do presidente e a do vereador é menor que a
+do deputado. As datas usam o mesmo dia serial do núcleo Rust.
 
-O recesso é um número de dias fornecido ao modelo; o módulo não extrai
-do calendário legislativo quando houve recesso. Os teoremas de quórum
+O recesso do art. 57 é calculado dentro do kernel: os intervalos
+recessuais de cada ano são derivados das datas de sessão legislativa,
+e a contagem do prazo da MP avança dia a dia saltando os dias de
+recesso, na leitura do art. 62, § 4º, e do art. 18 da Resolução nº 1,
+de 2002-CN, que suspende os prazos durante o recesso sem prejuízo da
+eficácia da medida. Para a MP 1.166/2023, publicada em 23/3/2023 e
+prorrogada, a contagem honesta com recesso efetivo daria 3/8/2023 como
+último dia (14 dias de suspensão pelo recesso de 18 a 31/7); para a MP
+1.167/2023, publicada em 31/3/2023, daria 11/8/2023. Os Atos
+Declaratórios do Presidente da Mesa do Congresso Nacional nº 50 e nº 51,
+de 2023, porém, encerraram as vigências em 20/7/2023 e 28/7/2023, sem
+nenhum dia de suspensão. A divergência se explica: em 2023 o projeto de
+lei de diretrizes orçamentárias (PLN 4/2023) não foi aprovado antes de
+17/7 e, nos termos do art. 57, § 2º, da Constituição, a sessão
+legislativa não podia ser interrompida; o recesso de julho de 2023 foi
+informal ("recesso branco"), sem efeito suspensivo, e o prazo correu
+normalmente. Os teoremas das duas MPs usam, portanto, o recesso vazio,
+e reproduzem as datas oficiais; outros dois teoremas computam as datas
+hipotéticas com o recesso constitucional efetivo, mostrando a suspensão
+que o art. 62, § 4º, descreve. Fontes: texto do art. 57 com redação da
+EC 50/2006 neste acervo; Resolução nº 1, de 2002-CN, arts. 10, 14,
+parágrafo único, e 18; Atos Declaratórios nº 50 e 51/2023 publicados no
+DOU de 4/8/2023; cobertura da Agência Senado sobre o recesso branco de
+julho de 2023.
+
+O modelo não extrai do calendário legislativo quando houve recesso
+efetivo; a escolha do predicado de recesso é declarada em cada teorema.
+Os teoremas de quórum
 tratam apenas da aritmética de votos declarada na entrada, sem modelar
 quórum de instalação de sessão, deliberação em turno suplementar,
 matérias reservadas, maioria qualificada especial ou impedimentos de
@@ -174,7 +202,8 @@ instantâneo vigente da norma na data-base, os caminhos históricos
 revogados ou vetados, as instruções extraídas, as remissões internas do
 texto final reconstruído e os alvos de remissões efetivamente achados
 pelo lint. Os caminhos do acervo são traduzidos para inteiros, e
-`modelo-pl.jsonl` guarda a correspondência.
+`modelo-pl.jsonl` guarda a correspondência, com o caminho literal do
+alvo em texto cru.
 
 `Formal/PatchPL.lean` reaplica as instruções dentro do kernel. Para a
 renumeração implícita de parágrafo único, o exportador emite o par de
@@ -184,21 +213,27 @@ caminhos antigo e novo. Em seguida, cada projeto prova ou refuta, por
 - `precondicoesCumpridasPL`: cada nova redação atinge dispositivo
   existente, ou subdispositivo coberto pela substituição do artigo
   inteiro; cada acréscimo usa caminho livre; cada revogação atinge
-  dispositivo vivo;
+  dispositivo vivo; cada renumeração implícita parte de designação viva
+  e cada substituição de trecho atinge dispositivo vivo;
 - `semReusoNumeroRevogadoVetadoLC95Art12IIIc`: nenhum acréscimo reutiliza
   número presente no histórico inicial de revogados ou vetados nem número
   revogado por instrução anterior do próprio PL;
-- `tecnicaLc95SemErroPL`: há cláusula de vigência, não há revogação
-  genérica e não há bloco de nova redação sem `(NR)` no texto do PL;
+- `tecnicaLc95SemErroPL`: o kernel refaz a busca por subcadeias sobre
+  `trechosTecnica`, as linhas do texto do PL que mencionam as expressões
+  relevantes; há cláusula de vigência, não há revogação genérica e não
+  há bloco de nova redação sem `(NR)`;
 - `estadoConsistente`: a máscara de bits final corresponde à lista de
   dispositivos vivos;
 - `designacaoUnicaPosPL`: a lista final é ordenada e não tem caminhos
   repetidos entre dispositivos vivos;
 - `integridadeReferencialEstritaPL`: toda remissão interna do texto final
   resolve em dispositivo vivo;
-- `integridadeReferencialComAchadosPL`: toda remissão interna do texto
-  final resolve ou aparece como alvo estruturado de um achado
-  `pl-remissao-interna-quebrada` emitido pelo lint;
+- `coberturaAchadosRemissaoPL`: cobertura dos achados, não certificado
+  de integridade; cada remissão interna do texto final resolve ou
+  aparece como alvo estruturado de um achado
+  `pl-remissao-interna-quebrada` emitido pelo lint — uma remissão morta
+  listada nos achados satisfaz o predicado sem reparar o snapshot, e por
+  isso ele não integra `aplicacaoCorretaPL`;
 - `aplicacaoCorretaPL`: a conjunção das propriedades positivas acima.
 
 O piloto cobre os cinco PLs sintéticos de `testes/pl/` e o inteiro teor
@@ -214,8 +249,10 @@ final quebrada.
 A prova certifica a consequência do modelo exportado, não a correção da
 extração. Permanecem na base confiável o parser de instruções, o grafo
 Rust, a data-base, os metadados do corpus, a classificação dos achados,
-as heurísticas que reconhecem cláusula de vigência, revogação genérica e
-`(NR)`, e a tradução de caminhos para inteiros. O piloto exige uma única
+a seleção das linhas do PL exportadas em `trechosTecnica` (o kernel
+refaz a busca por subcadeias sobre essas linhas, mas quem garante que
+nenhuma linha relevante ficou de fora é o exportador), e a tradução de
+caminhos para inteiros. O piloto exige uma única
 norma-alvo resolvida, rejeita blocos com reticências preservadas e rejeita
 achados ainda não representados no modelo.
 O kernel Lean, o elaborador que produz os termos e os três axiomas
