@@ -637,7 +637,9 @@
       "origem": 211
     },
     "status_norma": {
-      "sem status": 621
+      "nao-informada": 335,
+      "revogada": 191,
+      "sem-revogacao-expressa": 95
     }
   }
 }

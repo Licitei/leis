@@ -1,84 +1,91 @@
 #!/usr/bin/env python3
-"""Status de vigência das normas com erro confirmado, pelo grafo do verificador.
+"""Situação das normas com erro confirmado, consultada na fonte oficial.
 
-Para cada norma distinta dos registros `confirmado` do dourado, pergunta ao
-grafo de vigência (`formal texto --em DATA <norma>`) se há texto vigente na
-data. O grafo cobre só as normas-piloto; para as demais o status fica
-ausente, sem tentar adivinhar.
+Para cada norma distinta dos registros `confirmado` do dourado:
 
-- "vigente": o grafo devolve ao menos um dispositivo vigente na data;
-- "revogada": a norma está no grafo e não tem dispositivo vigente na data.
+- federal: consulta os dados abertos do Senado pela URN montada do nome do
+  arquivo (`/dadosabertos/legislacao/urn?urn=...`). A resposta só é aceita
+  quando a URN devolvida em `urlDocumento` é a consultada. O campo
+  `identificacao.situacao` igual a "R" é o que o Senado mostra como "Norma
+  revogada expressamente": vira `revogada`. Sem `situacao`, o Senado não
+  registra revogação expressa: vira `sem-revogacao-expressa` (não é afirmação
+  de vigência). Outro código fica com o próprio código; norma não achada fica
+  `nao-informada`.
+- estadual e municipal: fora do arquivo; exportar_erros.py as marca
+  `nao-informada`. As fontes oficiais usadas no dourado (ALMG, Casa Civil GO,
+  Alesp…) não foram consultadas sobre situação.
 
-Uso:
-    status_normas.py <binário-formal> <dir-do-grafo> [--em AAAA-MM-DD]
-
-Grava results/status-normas.json, lido por exportar_erros.py.
+Grava results/status-normas.json (uma norma federal por linha, com URL e data
+da consulta), lido por exportar_erros.py. Uso:
+    status_normas.py
 """
 
 from __future__ import annotations
 
+import datetime
 import json
 import re
-import subprocess
 import sys
+import time
+import urllib.parse
+import urllib.request
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[2]
 DOURADO = RAIZ / "scripts/formal/avaliacao/verificados.jsonl"
 SAIDA = RAIZ / "results/status-normas.json"
-DISPOSITIVO = re.compile(r"^(Art\.|§|Parágrafo|[IVXLC]+ [-–—]|[a-z]\))", re.M)
+SENADO = "https://legis.senado.leg.br/dadosabertos/legislacao/urn?urn="
+FEDERAL = re.compile(r"^federal/br-federal-([a-z-]+?)-(\d{4}-\d\d-\d\d)-([\w-]+)\.md$")
 
 
-def status(binario: str, grafo: str, norma_id: str, em: str) -> str | None:
-    p = subprocess.run(
-        [binario, "texto", "--em", em, norma_id, "--raiz", str(RAIZ), "--grafo", grafo],
-        capture_output=True, text=True, timeout=600,
-    )
-    saida = p.stdout + p.stderr
-    if "fora do grafo" in saida or p.returncode != 0:
+def urn(caminho: str) -> str | None:
+    m = FEDERAL.match(caminho)
+    if not m:
         return None
-    # O grafo pode resolver o id para outra norma; só aceita a resposta
-    # quando o cabeçalho é a própria norma consultada.
-    if not p.stdout.startswith(f"# {norma_id} "):
-        return None
-    return "vigente" if DISPOSITIVO.search(p.stdout) else "revogada"
+    tipo, data, numero = m.groups()
+    return f"urn:lex:br:federal:{tipo.replace('-', '.')}:{data};{numero}"
 
 
-def main(argv: list[str]) -> int:
-    if len(argv) < 2:
-        print(__doc__)
-        return 2
-    binario, grafo = argv[0], argv[1]
-    em = argv[argv.index("--em") + 1] if "--em" in argv else None
-    if em is None:
-        print("informe --em AAAA-MM-DD (a data entra no arquivo gerado)")
-        return 2
+def consultar(u: str) -> tuple[str, str | None]:
+    url = SENADO + urllib.parse.quote(u, safe=":;")
+    req = urllib.request.Request(url, headers={"Accept": "application/json", "User-Agent": "leis-status-normas"})
+    for tentativa in range(3):
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                d = json.load(r)
+            break
+        except (OSError, ValueError):
+            if tentativa == 2:
+                raise
+            time.sleep(5)
+    docs = d["DetalheDocumento"].get("documentos", {}).get("documento", [])
+    ident = docs[0]["identificacao"] if len(docs) == 1 else {}
+    if not ident.get("urlDocumento", "").endswith("urn=" + u):
+        return url, None
+    return url, ident.get("situacao") or ""
+
+
+def main() -> int:
     registros = [json.loads(l) for l in DOURADO.read_text(encoding="utf-8").splitlines() if l.strip()]
     normas = sorted({r["norma_arquivo"] for r in registros if r["veredito"] == "confirmado"})
-    resultado: dict[str, str] = {}
+    hoje = datetime.date.today().isoformat()
+    resultado: dict[str, dict] = {}
     for caminho in normas:
-        s = status(binario, grafo, Path(caminho).stem, em)
-        if s:
-            resultado[caminho] = s
-    SAIDA.parent.mkdir(parents=True, exist_ok=True)
-    SAIDA.write_text(
-        json.dumps(
-            {
-                "data": em,
-                "fonte": "grafo de vigência do verificador (formal texto), normas-piloto",
-                "normas_consultadas": len(normas),
-                "normas_no_grafo": len(resultado),
-                "normas": resultado,
-            },
-            ensure_ascii=False,
-            indent=2,
-        )
-        + "\n",
-        encoding="utf-8",
-    )
-    print(f"{len(resultado)} de {len(normas)} normas com status no grafo")
+        u = urn(caminho)
+        if u is None:
+            continue
+        url, codigo = consultar(u)
+        situacao = {None: "nao-informada", "": "sem-revogacao-expressa", "R": "revogada"}.get(codigo, codigo)
+        resultado[caminho] = {"situacao": situacao, "senado_situacao": codigo, "fonte_url": url, "consultado_em": hoje}
+        time.sleep(0.3)
+    linhas = ",\n".join(f"  {json.dumps(k)}: {json.dumps(v, ensure_ascii=False)}" for k, v in resultado.items())
+    SAIDA.write_text(f'{{\n "fonte": "{SENADO.split("?")[0]}",\n "normas": {{\n{linhas}\n }}\n}}\n', encoding="utf-8")
+    contagem: dict[str, int] = {}
+    for v in resultado.values():
+        contagem[v["situacao"]] = contagem.get(v["situacao"], 0) + 1
+    print(f"{len(resultado)} normas federais de {len(normas)}: {contagem}")
     return 0
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv[1:]))
+    sys.exit(main())
