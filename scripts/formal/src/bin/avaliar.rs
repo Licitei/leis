@@ -126,7 +126,11 @@ fn peso_conf(conf: &str) -> u8 {
 
 fn teto_confianca(tipo: &str) -> &'static str {
     match tipo {
-        "faixas-lacuna-fronteira" | "faixas-sobreposicao-fronteira" => "media",
+        // conflito-constitucional: regex estreita sobre texto local; a vigência
+        // da norma e o alcance do trecho dependem de conferência na fonte.
+        "faixas-lacuna-fronteira" | "faixas-sobreposicao-fronteira" | "conflito-constitucional" => {
+            "media"
+        }
         "remissao-nao-vigente" => "baixa",
         _ => "alta",
     }
@@ -1302,6 +1306,18 @@ mod tests {
                 "art. 65 da Lei nº 8.666",
                 "baixa",
             ),
+            scan_json(
+                "conflito-constitucional",
+                "federal/x.md",
+                "compulsoriamente, aos setenta anos de idade",
+                "media",
+            ),
+            scan_json(
+                "conflito-constitucional",
+                "federal/x.md",
+                "vedada a reeleição",
+                "baixa",
+            ),
         ];
         let gold = vec![
             gold_json(
@@ -1325,6 +1341,20 @@ mod tests {
                 "art. 65 da Lei nº 8.666",
                 "confirmado",
             ),
+            gold_json(
+                14,
+                "conflito-constitucional",
+                "federal/x.md",
+                "compulsoriamente, aos setenta anos de idade",
+                "confirmado",
+            ),
+            gold_json(
+                15,
+                "conflito-constitucional",
+                "federal/x.md",
+                "vedada a reeleição",
+                "confirmado",
+            ),
         ];
         let rel = avaliar(&scan, &gold, &f);
         let caso_faixas = rel.casos.iter().find(|c| c.verificado.id == "11").unwrap();
@@ -1343,6 +1373,17 @@ mod tests {
             caso_remissao.estado,
             Estado::Alta,
             "remissao-nao-vigente em baixa está no teto"
+        );
+        let caso_conflito = rel.casos.iter().find(|c| c.verificado.id == "14").unwrap();
+        assert_eq!(
+            caso_conflito.estado,
+            Estado::Alta,
+            "conflito-constitucional em media está no teto"
+        );
+        let caso_conflito_baixa = rel.casos.iter().find(|c| c.verificado.id == "15").unwrap();
+        assert!(
+            matches!(&caso_conflito_baixa.estado, Estado::Rebaixado(_)),
+            "conflito-constitucional em baixa fica abaixo do teto"
         );
     }
 

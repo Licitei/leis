@@ -353,6 +353,19 @@ A varredura semanal de segunda-feira às 04h17 UTC detecta mudanças no
 acervo. A revalidação resolve certificados SMT2 idênticos uma única vez
 e conta todas as ocorrências dos achados.
 
+## Conflito com a Constituição Federal emendada
+
+`conflito-constitucional` aponta norma estadual ou municipal cujo texto
+vigente na cópia local ainda traz redação incompatível com a CF emendada:
+aposentadoria compulsória aos setenta anos (EC 88/2015 c/c LC 152/2015),
+estabilidade após dois anos (EC 19/1998), licença prévia para processar
+deputado estadual (EC 35/2001 c/c art. 27, § 1º), admissão da acusação contra
+governador por crime comum (STF, ADIs 4.764, 4.797, 4.798 e 5.540) e vedação de
+reeleição do chefe do Executivo (EC 16/1997). São expressões regulares
+estreitas, com confiança `media` ou `baixa`; o achado só vira confirmado depois
+de conferido na fonte oficial da norma local. Âncoras, padrões, exclusões e a
+amostra conferida estão em [`CONSTITUICAO.md`](CONSTITUICAO.md).
+
 ## Experimentos e pilotos
 
 Ficam em [`EXPERIMENTOS.md`](EXPERIMENTOS.md), fora do verificador principal.

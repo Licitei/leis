@@ -1,6 +1,7 @@
 mod anotacoes;
 #[cfg(feature = "solver")]
 mod condicoes;
+mod constituicao;
 mod estrutura;
 mod extenso;
 mod grafo;
@@ -54,6 +55,7 @@ struct Info {
     condicoes: Vec<condicoes::Achado>,
     extensos: Vec<extenso::Divergencia>,
     tecnicos: Vec<tecnica::Achado>,
+    constitucionais: Vec<constituicao::Achado>,
 }
 
 #[derive(Default)]
@@ -142,6 +144,11 @@ fn processar_norma(path: &Path, n: estrutura::Norma) -> Option<Info> {
         &edicao
     };
     let (tecnicos, inconstitucionais) = tecnica::analisar(&n, edicao_tecnica, &get("norma_data"));
+    let constitucionais = if matches!(get("esfera").as_str(), "estadual" | "municipal") {
+        constituicao::analisar(&n, &get("norma_tipo"), &get("norma_data"), &base)
+    } else {
+        Vec::new()
+    };
     let mut segmentos: Vec<_> = n
         .caminhos
         .into_iter()
@@ -213,6 +220,7 @@ fn processar_norma(path: &Path, n: estrutura::Norma) -> Option<Info> {
         condicoes: conds,
         extensos,
         tecnicos,
+        constitucionais,
     })
 }
 
@@ -1712,6 +1720,21 @@ fn main() {
                 v["trecho"] = json!(a.trecho);
                 v["detalhe"] = json!(a.detalhe);
                 conta(format!("{}/{}", a.tipo, a.confianca));
+                out.push(v);
+            }
+            for a in &n.constitucionais {
+                let ancora = constituicao::ANCORAS.iter().find(|x| x.id == a.ancora);
+                let mut v = base("conflito-constitucional", a.confianca);
+                v["ancora"] = json!(a.ancora);
+                v["fonte"] = json!(ancora.map(|x| x.fonte.as_str()));
+                v["fonte_url"] = json!(ancora.map(|x| x.fonte_url.as_str()));
+                v["dispositivo_cf"] = json!(ancora.map(|x| x.dispositivo_cf.as_str()));
+                v["linha"] = json!(linha_fonte(a.linha));
+                v["caminho"] = json!(a.caminho);
+                v["trecho"] = json!(a.trecho);
+                v["detalhe"] = json!(a.detalhe);
+                v["anotado"] = json!(a.anotado);
+                conta(format!("conflito-constitucional/{}/{}", a.ancora, a.confianca));
                 out.push(v);
             }
             {

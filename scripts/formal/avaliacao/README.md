@@ -1,6 +1,6 @@
 # Conjunto dourado de avaliação
 
-`verificados.jsonl` é um conjunto dourado com 728 achados conferidos manualmente contra fontes oficiais. Cada registro guarda, entre outros campos:
+`verificados.jsonl` é um conjunto dourado com 739 achados conferidos manualmente contra fontes oficiais. Cada registro guarda, entre outros campos:
 
 - `id`: número do caso **dentro do tipo**. Os lotes de revisão numeraram seus casos a partir de zero, então o mesmo `id` aparece em tipos diferentes; a referência estável é `tipo:id` (a mesma da linha de base). O avaliador recusa um dourado com `tipo:id` repetido;
 - `tipo`: o tipo de achado emitido pelo scanner;
@@ -33,7 +33,7 @@ Um achado da varredura nunca cobre dois registros dourados: uma vez consumido, p
 
 ## Tetos de confiança por tipo
 
-Alguns tipos têm a confiança limitada por construção: `faixas-lacuna-fronteira` e `faixas-sobreposicao-fronteira` são sempre emitidos em `media`, porque uma lacuna ou sobreposição menor que R$ 1,00 ou 1 dia é quase sempre diferença de redação (ver `fronteira` em `condicoes.rs`). `remissao-nao-vigente` é sempre emitido em `baixa`: a vigência da redação citante frequentemente depende de fallback e cláusulas de transição podem preservar expressamente o regime revogado. Um `confirmado` desses tipos encontrado no respectivo teto conta como coberto, não como rebaixado. Para todos os outros tipos o teto é `alta`.
+Alguns tipos têm a confiança limitada por construção: `faixas-lacuna-fronteira` e `faixas-sobreposicao-fronteira` são sempre emitidos em `media`, porque uma lacuna ou sobreposição menor que R$ 1,00 ou 1 dia é quase sempre diferença de redação (ver `fronteira` em `condicoes.rs`). `remissao-nao-vigente` é sempre emitido em `baixa`: a vigência da redação citante frequentemente depende de fallback e cláusulas de transição podem preservar expressamente o regime revogado. `conflito-constitucional` tem teto `media`: é uma expressão regular sobre a cópia local, e só a conferência na fonte oficial mostra se a norma ainda vigora com aquele texto (ver [`../CONSTITUICAO.md`](../CONSTITUICAO.md)). Um `confirmado` desses tipos encontrado no respectivo teto conta como coberto, não como rebaixado. Para todos os outros tipos o teto é `alta`.
 
 O avaliador informa:
 
