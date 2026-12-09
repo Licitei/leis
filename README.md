@@ -8,7 +8,7 @@ Um programa acha erros assim; uma pessoa confere cada um na fonte oficial. Hoje 
 
 ## O que tem aqui
 
-Leis, decretos e outros atos copiados de fontes oficiais: <!-- n:acervo.normas_total -->232.848<!-- /n --> normas, sendo <!-- n:acervo.normas_por_esfera.federal -->100.035<!-- /n --> [federais](federal/), <!-- n:acervo.normas_por_esfera.estaduais -->119.964<!-- /n --> [estaduais e distritais](estaduais/) e <!-- n:acervo.normas_por_esfera.municipais -->12.849<!-- /n --> [municipais](municipais/), de <!-- n:acervo.municipios_com_normas -->27<!-- /n --> municípios ([COBERTURA.md](COBERTURA.md)). A cobertura é parcial e ter o arquivo aqui não garante que o texto esteja completo nem em vigor: confira a fonte oficial. Seu município não está? [Abra uma issue](https://github.com/Licitei/leis/issues).
+Leis, decretos e outros atos copiados de fontes oficiais, em edições originais, históricas ou atualizadas (inclusive [federal/edicoes/](federal/edicoes/)): <!-- n:acervo.normas_total -->232.848<!-- /n --> normas, sendo <!-- n:acervo.normas_por_esfera.federal -->100.035<!-- /n --> [federais](federal/), <!-- n:acervo.normas_por_esfera.estaduais -->119.964<!-- /n --> [estaduais e distritais](estaduais/) e <!-- n:acervo.normas_por_esfera.municipais -->12.849<!-- /n --> [municipais](municipais/), de <!-- n:acervo.municipios_com_normas -->27<!-- /n --> municípios ([COBERTURA.md](COBERTURA.md)). A cobertura é parcial e ter o arquivo aqui não garante que o texto esteja completo nem em vigor: confira a fonte oficial. Seu município não está? [Abra uma issue](https://github.com/Licitei/leis/issues).
 
 ## O que o verificador procura
 
@@ -26,7 +26,7 @@ Leis, decretos e outros atos copiados de fontes oficiais: <!-- n:acervo.normas_t
 
 ## Como funciona
 
-- A maior parte dos tipos é achada por expressões regulares e um parser da estrutura da norma, e cada caso é confirmado à mão na fonte oficial ([taxa de acerto por tipo](ERROS.md#precisão-por-tipo-no-dourado)).
+- A maior parte dos tipos é achada por expressões regulares e um parser da estrutura da norma, e cada caso listado em ERROS.md é confirmado à mão na fonte oficial ([taxa de acerto por tipo](ERROS.md#precisão-por-tipo-no-dourado)).
 - Só `condicao-impossivel` e `faixas-*` têm certificado do solver cvc5: ele confere a conta emitida pelo programa, não a leitura do texto. O Kani prova só a aritmética de datas, algarismos romanos, valores em reais e intervalos.
 - Lean é experimental, separado da detecção: prova propriedades de modelos escritos à mão de trechos de leis.
 - Detalhes, comandos e limites: [scripts/formal/README.md](scripts/formal/README.md). Para recontar os números desta página: `python3 scripts/formal/exportar_erros.py --conferir`.

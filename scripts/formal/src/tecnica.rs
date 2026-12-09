@@ -5,19 +5,18 @@
 //! `designacao-duplicada` aponta dois artigos vigentes com a mesma
 //! designação e sem nota de redação (art. 10, I). O parser não trata
 //! reinícios de parágrafos, incisos ou alíneas sob rubricas como
-//! duplicatas. Repetições com conteúdo distinto saem em `media` (numa
-//! amostra independente de 30, semente 2026, 21 se sustentaram; os demais
-//! eram reinício em disposições transitórias, decreto citado lido como
-//! artigo próprio, colagem ou número trocado com o vizinho); repetições com
-//! o mesmo prefixo textual saem em `baixa` por indicarem duplicação da
-//! conversão.
+//! duplicatas. Repetições com conteúdo distinto saem em `media` (na
+//! amostra revisada, parte era reinício em disposições transitórias,
+//! decreto citado lido como artigo próprio, colagem ou número trocado com o
+//! vizinho); repetições com o mesmo prefixo textual saem em `baixa` por
+//! indicarem duplicação da conversão.
 //!
 //! `numeracao-lacuna` aponta um artigo faltante na edição original. Veto e
 //! revogação mantêm a designação ocupada. Acréscimos usam sufixos (art. 12,
 //! III, b e c). Retificações, rótulos danificados, inversões de ordem e
 //! listas subordinadas ficam fora da regra. Permanece em `media`: a
-//! reamostra de 20 encontrou rótulos de artigo embutidos ou perdidos na
-//! transcrição, abaixo do limiar de publicação.
+//! reamostra revisada encontrou rótulos de artigo embutidos ou perdidos na
+//! transcrição.
 //!
 //! `numero-reaproveitado` aponta comando novo com designação antes ocupada
 //! por marcador integral de veto, revogação, inconstitucionalidade ou

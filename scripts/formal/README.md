@@ -28,7 +28,7 @@ Os erros confirmados, com fonte, evidência e precisão por tipo, estão em
 Cada camada tem um único trabalho, sem sobreposição:
 
 - **Rust (`src/`):** varre o acervo, extrai estrutura, remissões, datas, extensos e intervalos, e detecta os achados. Para condições e faixas, decide com as funções de `src/nucleo.rs` e emite a fórmula SMT-LIB 2 (`QF_LIA`) no campo `smt2`.
-- **`cvc5` (`revalidar_smt2.py`):** único solver SMT; certifica cada achado de `condicao-impossivel` (`unsat`) e `faixas-*` (`sat` com a testemunha).
+- **`cvc5` (`revalidar_smt2.py`):** único solver SMT; certifica a fórmula de cada achado de `condicao-impossivel` (`unsat`) e `faixas-*` (`sat` com a testemunha).
 - **Kani (`src/nucleo.rs`):** prova a aritmética pura de datas, algarismos romanos, formatação em reais e intervalos usada pelo verificador.
 - **Lean 4 (`lean/`):** experimental e fora da varredura; ver a última seção.
 
