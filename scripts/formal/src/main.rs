@@ -459,6 +459,23 @@ fn remissao_interna(n: &Info, r: &Remissao) -> Interna {
                 c => c,
             }
         };
+        let ancestral_revogado = {
+            let mut acc = String::new();
+            let mut encontrou = false;
+            let partes: Vec<&str> = prefixo.split('/').collect();
+            for parte in partes.iter().take(partes.len().saturating_sub(1)) {
+                if !acc.is_empty() {
+                    acc.push('/');
+                }
+                acc.push_str(parte);
+                if n.segmentos[segmento].estados.get(&acc) == Some(&EstadoDispositivo::Revogado) {
+                    encontrou = true;
+                    break;
+                }
+            }
+            encontrou
+        };
+        let confianca = if ancestral_revogado { "baixa" } else { confianca };
         let deslocada = deslocamento(caminhos, &r.alvo);
         let quebra = QuebraInterna::Ausente { prefixo, deslocada, renumerado };
         return Interna::Quebrada { segmento, quebra, confianca: rebaixar_riscada(confianca, r.riscada) };

@@ -22,6 +22,8 @@ static RE_RISCO_HTML: LazyLock<Regex> = LazyLock::new(|| {
 });
 static RE_TAG_VETO: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"(?i)<vetado\b[^>]*>").unwrap());
+static RE_TAG_REVOG: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"(?i)<revogad[oa]\b[^>]*>").unwrap());
 static RE_ROTULO_LETRA: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"(?i)^(?:[ivxlcdm]+|[a-z]|\d+)(?:[).]|\s*[-–—])$").unwrap());
 static RE_PROVENIENCIA: LazyLock<Regex> =
@@ -41,6 +43,12 @@ static RE_PAR_UNICO: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"^(?:P(?i:ar[áa]grafo\s+[úu]nico)\b|§\s*(?i:[úu]nico)\b)").unwrap());
 static RE_INC: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"^([IVXLCDMivxlcdm]+)(?:[-–]([A-Z]))?\s*(?:[-–—]\s*|\.\s+)(\S)").unwrap());
+static RE_INC_SOLTO: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"^([IVXLCDM]{1,6})\s+(\S)").unwrap());
+static RE_INC_INLINE: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"(?:^|[^A-Za-z0-9])([IVXLCDM]{1,6})\s+[-–—]\s+").unwrap());
+static RE_PAR_INLINE: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"§\s*\d+\s*[º°]").unwrap());
 static RE_ALTERACAO: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(concat!(
         r"(?i)(?:(?:acrescentad[oa]|acrescid[oa]|inclu[íi]d[oa])\s+[oa]\s+seguinte\s*|",
@@ -68,7 +76,7 @@ static RE_REGULAMENTO: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(r"(?i)^regulamento(?:\s*$|\s+d[aeo]s?\s+)").unwrap()
 });
 static RE_ALI: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"^([a-zA-Z])(?:[-–]([A-Z]))?(?:[).]\s+|\s+[-–—]\s+)(\S)").unwrap()
+    Regex::new(r"^([a-zA-Z])(?:[-–]([A-Z]))?(?:[).](?:\s+[-–—]?\s*|[-–—]\s*)|\s+[-–—]\s+)(\S)").unwrap()
 });
 static RE_ITEM: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"^(\d+)\)\s*(\S)").unwrap());
 static RE_REVOG: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?i)\(Revogad[oa]").unwrap());
@@ -192,6 +200,8 @@ fn limpar(ln: &str, em_riscado: &mut bool) -> (String, bool) {
         .map(|c| match c {
             '\u{a0}' | '\u{2002}'..='\u{200a}' => ' ',
             '\u{2010}' | '\u{2011}' | '\u{2212}' => '-',
+            '\u{96}' => '–',
+            '\u{97}' => '—',
             c => c,
         })
         .collect();
@@ -249,8 +259,72 @@ fn item_de_alteracao(s: &str) -> bool {
         return false;
     }
     RE_INC.captures(s).or_else(|| RE_ALI.captures(s)).is_some_and(|c| {
-        c.get(3).is_some_and(|m| RE_ITEM_ALTERACAO.is_match(&s[m.start()..]))
+        c.get(3).is_some_and(|m| {
+            let resto = &s[m.start()..];
+            RE_ITEM_ALTERACAO.is_match(resto)
+                || resto.get(..5).is_some_and(|p| p.eq_ignore_ascii_case("parte"))
+                || resto.get(..5).is_some_and(|p| p.eq_ignore_ascii_case("anexo"))
+        })
     })
+}
+
+fn primeira_palavra(s: &str) -> Option<String> {
+    let palavra: String = s.trim_start_matches(|c: char| !c.is_alphanumeric())
+        .chars().take_while(|c| c.is_alphanumeric()).flat_map(char::to_lowercase).collect();
+    (!palavra.is_empty()).then_some(palavra)
+}
+
+fn palavra_final(prefixo: &str) -> String {
+    prefixo.trim_end_matches(|c: char| !c.is_alphabetic()).chars().rev()
+        .take_while(|c| c.is_alphabetic()).collect::<String>().chars().rev()
+        .flat_map(char::to_lowercase).collect()
+}
+
+fn partes_dispositivos_inline(s: &str) -> Vec<String> {
+    let mut incisos = Vec::new();
+    for c in RE_INC_INLINE.captures_iter(s) {
+        let Some(m) = c.get(1) else { continue };
+        let Some(valor) = romano(&c[1]) else { continue };
+        let anterior = palavra_final(&s[..m.start()]);
+        if matches!(anterior.as_str(), "anexo" | "inciso" | "artigo" | "art" | "parte" | "capitulo" | "capítulo" | "titulo" | "título" | "paragrafo" | "parágrafo") {
+            continue;
+        }
+        let fim = s[..m.start()].trim_end().to_lowercase();
+        let conjunto = fim.ends_with("; e") || fim.ends_with("; ou") || fim.ends_with(". e");
+        incisos.push((m.start(), valor, conjunto));
+    }
+    let sequencial = incisos.len() > 1 && incisos.windows(2).all(|w| w[1].1 == w[0].1 + 1) && s.len() > 100;
+    let mut posicoes: Vec<usize> = if sequencial {
+        incisos.iter().map(|(p, _, _)| *p).collect()
+    } else {
+        incisos.iter().filter(|(_, _, conjunto)| *conjunto).map(|(p, _, _)| *p).collect()
+    };
+    for m in RE_PAR_INLINE.find_iter(s) {
+        if m.start() == 0 || !s[..m.start()].trim_end().ends_with(['.', ';']) {
+            continue;
+        }
+        let depois = s[m.end()..].trim_start_matches([' ', '-', '–', '—']);
+        if depois.chars().next().is_some_and(|c| c.is_uppercase()) {
+            posicoes.push(m.start());
+        }
+    }
+    posicoes.sort_unstable();
+    posicoes.dedup();
+    if posicoes.is_empty() {
+        return vec![s.to_string()];
+    }
+    let mut out = Vec::new();
+    let mut inicio = 0;
+    for pos in posicoes {
+        if pos > inicio && !s[inicio..pos].trim().is_empty() {
+            out.push(s[inicio..pos].trim().to_string());
+        }
+        inicio = pos;
+    }
+    if !s[inicio..].trim().is_empty() {
+        out.push(s[inicio..].trim().to_string());
+    }
+    if out.is_empty() { vec![s.to_string()] } else { out }
 }
 
 fn artigo(s: &str) -> Option<(u32, Option<&str>, &str)> {
@@ -272,6 +346,7 @@ struct Cursor {
     inc: Option<String>,
     ali: Option<String>,
     ult_inc_caput: u32,
+    incipit_caput: Option<String>,
 }
 
 impl Cursor {
@@ -314,20 +389,34 @@ impl Cursor {
                     return None;
                 }
             }
-            Some((c, r))
+            Some((c.get(2).map(|m| m.as_str().to_string()), c.get(3)?.start(), r))
+        }).or_else(|| {
+            let c = RE_INC_SOLTO.captures(s)?;
+            let r = romano(&c[1])?;
+            let anterior = self.inc.as_deref().and_then(|i| i.split('-').next());
+            let proximo = anterior.and_then(|i| i.parse::<u32>().ok()).unwrap_or(0) + 1;
+            (r == proximo).then(|| (None, c.get(2).unwrap().start(), r))
         });
-        if let Some((c, r)) = inciso {
-            if self.par.is_some() && self.inc.is_none() && r > 1 && r == self.ult_inc_caput + 1 {
+        if let Some((sufixo, inicio_resto, r)) = inciso {
+            let resto = &s[inicio_resto..];
+            let incipit = primeira_palavra(resto);
+            if self.par.is_some() && r > 1 && r == self.ult_inc_caput + 1
+                && (self.inc.is_none()
+                    || self.incipit_caput.as_deref().is_some_and(|caput| Some(caput) == incipit.as_deref()))
+            {
                 self.par = None;
             }
-            if self.par.is_none() && c.get(2).is_none() {
+            if self.par.is_none() && sufixo.is_none() {
                 self.ult_inc_caput = r;
+                if incipit.is_some() {
+                    self.incipit_caput = incipit;
+                }
             }
-            let k = chave(r, c.get(2).map(|m| m.as_str()));
+            let k = chave(r, sufixo.as_deref());
             let cam = format!("{}/inc:{k}", self.base()?);
             self.inc = Some(k);
             self.ali = None;
-            return Some((cam, None, &s[c.get(3)?.start()..]));
+            return Some((cam, None, resto));
         }
         if let Some(c) = RE_ALI.captures(s) {
             let al = chave(&c[1], c.get(2).map(|m| m.as_str())).to_lowercase();
@@ -426,6 +515,7 @@ fn parse_com(texto: &str, exigir_artigo_em_alteracao: bool) -> Norma {
     let mut citacao_multipla = false;
     let mut em_alteracao = false;
     let mut em_riscado = false;
+    let mut cursor_vivo = None;
     let mut ultimo_art = 0u32;
 
     for (i0, bruto) in corpo.lines().enumerate() {
@@ -439,6 +529,13 @@ fn parse_com(texto: &str, exigir_artigo_em_alteracao: bool) -> Norma {
             n.linhas_riscadas.insert(i);
         }
         corrigir_ocr_inciso(&mut s);
+        if riscada {
+            if cursor_vivo.is_none() {
+                cursor_vivo = Some(cur.clone());
+            }
+        } else if let Some(vivo) = cursor_vivo.take() {
+            cur = vivo;
+        }
 
         let citada = em_citacao || abre_citacao(&s);
         if citada {
@@ -466,7 +563,7 @@ fn parse_com(texto: &str, exigir_artigo_em_alteracao: bool) -> Norma {
         let fora = citada
             || (em_alteracao && !item_de_alteracao(&s))
             || s.starts_with(['º', '°'])
-            || s.len() > 4000;
+            || (s.len() > 4000 && partes_dispositivos_inline(&s).len() == 1);
         if fora {
             n.linhas_citadas.insert(i);
             let t = s.trim_start_matches(['“', '"', '„', '«', '”', '\'', '‘']).trim_start();
@@ -499,32 +596,44 @@ fn parse_com(texto: &str, exigir_artigo_em_alteracao: bool) -> Norma {
         }
         let tinha_art = cur.art.is_some();
 
-        if let Some((c, art_info, resto)) = cur.ler(&texto) {
-            let vetado = RE_VETADO.is_match(&texto) || RE_SO_VETADO.is_match(resto) || RE_TAG_VETO.is_match(bruto);
-            let revogado = riscada || RE_REVOG.is_match(&texto);
-            if let Some((num, sufixo)) = art_info {
-                if num == 1 && !sufixo && !revogado && !vetado && ultimo_art >= 1 && tinha_art {
-                    seg += 1;
-                    n.caminhos.push(HashSet::new());
-                    rotulo_segmento = proximo_rotulo.take();
-                }
-                if !sufixo && !(num == 1 && (revogado || vetado) && tinha_art) {
-                    ultimo_art = num;
-                    if seg == 0 {
-                        n.artigos_seq.push(num);
+        let mut leu_algum = false;
+        for parte in partes_dispositivos_inline(&texto) {
+            let parte = parte.trim();
+            if parte.is_empty() {
+                continue;
+            }
+            if let Some((c, art_info, resto)) = cur.ler(parte) {
+                leu_algum = true;
+                let vetado = RE_VETADO.is_match(parte) || RE_SO_VETADO.is_match(resto) || RE_TAG_VETO.is_match(bruto);
+                let revogado = riscada || RE_REVOG.is_match(parte) || RE_TAG_REVOG.is_match(bruto);
+                if let Some((num, sufixo)) = art_info {
+                    if num == 1 && !sufixo && !revogado && !vetado && ultimo_art >= 1 && tinha_art {
+                        seg += 1;
+                        n.caminhos.push(HashSet::new());
+                        rotulo_segmento = proximo_rotulo.take();
+                    }
+                    if !sufixo && !(num == 1 && (revogado || vetado) && tinha_art) {
+                        ultimo_art = num;
+                        if seg == 0 {
+                            n.artigos_seq.push(num);
+                        }
                     }
                 }
+                n.caminhos[seg].insert(c.clone());
+                n.dispositivos.push(Dispositivo { caminho: c, seg, rotulo_segmento, linha: i, revogado, vetado });
             }
-            n.caminhos[seg].insert(c.clone());
-            n.dispositivos.push(Dispositivo { caminho: c, seg, rotulo_segmento, linha: i, revogado, vetado });
-        } else if s.starts_with(['-', '–', '—']) && s.len() > 3 {
+        }
+        if !leu_algum && s.starts_with(['-', '–', '—']) && s.len() > 3 {
             if let Some(b) = cur.base() {
                 n.incertos.insert(b);
             }
         }
+        let introduz_em_nivel_superior =
+            !(RE_INC.is_match(&texto) || RE_ALI.is_match(&texto)) || item_de_alteracao(&texto);
         if cur.art.is_some()
             && texto.contains(':')
             && (!exigir_artigo_em_alteracao || artigo(&texto).is_some())
+            && introduz_em_nivel_superior
             && RE_ALTERACAO.is_match(sem_anotacoes_finais(&texto))
         {
             em_alteracao = true;
@@ -875,5 +984,17 @@ mod tests {
         let n = parse("Art. 1º Texto.\ni - recomendar, para aprovação do Presidente da República.\nii - segundo inciso.\n");
         assert!(n.caminhos[0].contains("art:1/inc:1") && n.caminhos[0].contains("art:1/inc:2"));
         assert!(RE_ANEXO.is_match("ANEXOS") && RE_ANEXO.is_match("Anexo I - Quadro"));
+    }
+
+    #[test]
+    fn hierarquia_de_incisos_e_alineas_do_acervo_goiano() {
+        let n = acervo("estaduais/GO/br-go-norma-104724.md");
+        assert!(n.caminhos[0].contains("art:2/par:2/inc:3/ali:e"), "{:?}", n.caminhos[0]);
+    }
+
+    #[test]
+    fn redacao_intercalada_preserva_alinea_do_acervo_paulista() {
+        let n = acervo("municipais/3550308/br-municipal-3550308-lei-1977-11-21-8645.md");
+        assert!(n.caminhos[0].contains("art:17/par:2/inc:2/ali:c"), "{:?}", n.caminhos[0].iter().filter(|c| c.starts_with("art:17")).collect::<Vec<_>>());
     }
 }
