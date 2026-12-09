@@ -1,0 +1,98 @@
+[
+  {
+    "id": "aposentadoria-compulsoria-75",
+    "fonte": "EC 88/2015 c/c LC 152/2015",
+    "fonte_url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc88.htm",
+    "fontes_complementares": [
+      "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp152.htm",
+      "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+    ],
+    "dispositivo_cf": "art. 40, § 1º, II",
+    "data_ec": "2015-05-07",
+    "publicacao_ec": "DOU 8.5.2015",
+    "vigencia_mudanca": "2015-12-04",
+    "texto_antigo": "II - compulsoriamente, aos setenta anos de idade, com proventos proporcionais ao tempo de serviço;",
+    "texto_antigo_fonte": "CF/88, redação original do art. 40, II (Planalto, constituicao.htm); a EC 20/1998 manteve os setenta anos",
+    "texto_novo": "II - compulsoriamente, com proventos proporcionais ao tempo de contribuição, aos 70 (setenta) anos de idade, ou aos 75 (setenta e cinco) anos de idade, na forma de lei complementar;",
+    "trecho_ec": "II - compulsoriamente, com proventos proporcionais ao tempo de contribuição, aos 70 (setenta) anos de idade, ou aos 75 (setenta e cinco) anos de idade, na forma de lei complementar;",
+    "trecho_complementar": "LC 152/2015, art. 2º: \"Serão aposentados compulsoriamente, com proventos proporcionais ao tempo de contribuição, aos 75 (setenta e cinco) anos de idade: I - os servidores titulares de cargos efetivos da União, dos Estados, do Distrito Federal e dos Municípios, incluídas suas autarquias e fundações;\" (DOU 4.12.2015)",
+    "nota": "A EC 88 não fixou 75 anos para todos: deixou a idade à lei complementar e, até ela, aplicou 75 anos só a ministros do STF, dos tribunais superiores e do TCU (ADCT, art. 100). A LC 152/2015, publicada em 4.12.2015, estendeu os 75 anos a servidores efetivos de União, Estados, DF e Municípios e a membros do Judiciário, do Ministério Público, das Defensorias e dos Tribunais de Contas. Norma local que ainda diz setenta anos não foi adaptada; a regra nacional prevalece. Por isso vigencia_mudanca é a publicação da LC 152, não a da EC.",
+    "acervo": [
+      "federal/br-federal-emenda-constitucional-2015-05-07-88.md",
+      "federal/br-federal-lei-complementar-2015-12-03-152.md"
+    ]
+  },
+  {
+    "id": "estabilidade-tres-anos",
+    "fonte": "EC 19/1998",
+    "fonte_url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc19.htm",
+    "fontes_complementares": ["https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"],
+    "dispositivo_cf": "art. 41",
+    "data_ec": "1998-06-04",
+    "publicacao_ec": "DOU 5.6.1998",
+    "vigencia_mudanca": "1998-06-05",
+    "texto_antigo": "Art. 41. São estáveis, após dois anos de efetivo exercício, os servidores nomeados em virtude de concurso público.",
+    "texto_antigo_fonte": "CF/88, redação original do art. 41 (Planalto, constituicao.htm)",
+    "texto_novo": "Art. 41. São estáveis após três anos de efetivo exercício os servidores nomeados para cargo de provimento efetivo em virtude de concurso público.",
+    "trecho_ec": "Art. 6º [...] \"Art. 41. São estáveis após três anos de efetivo exercício os servidores nomeados para cargo de provimento efetivo em virtude de concurso público.\"",
+    "trecho_complementar": "EC 19/1998, art. 28: \"É assegurado o prazo de dois anos de efetivo exercício para aquisição da estabilidade aos atuais servidores em estágio probatório, sem prejuízo da avaliação a que se refere o § 4º do art. 41 da Constituição Federal.\"",
+    "nota": "A transição do art. 28 da EC 19 é legítima e fica fora do padrão. A vitaliciedade de magistrados e membros do Ministério Público continua em dois anos (arts. 95, I, e 128, § 5º, I, a) e também fica fora. A duração do estágio probatório em si não é coberta pelo padrão.",
+    "acervo": ["federal/br-federal-emenda-constitucional-1998-06-04-19.md"]
+  },
+  {
+    "id": "imunidade-processual-deputado-estadual",
+    "fonte": "EC 35/2001",
+    "fonte_url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc35.htm",
+    "fontes_complementares": ["https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"],
+    "dispositivo_cf": "art. 53, §§ 1º e 3º, c/c art. 27, § 1º",
+    "data_ec": "2001-12-20",
+    "publicacao_ec": "DOU 21.12.2001",
+    "vigencia_mudanca": "2001-12-21",
+    "texto_antigo": "§ 1º - Desde a expedição do diploma, os membros do Congresso Nacional não poderão ser presos, salvo em flagrante de crime inafiançável, nem processados criminalmente, sem prévia licença de sua Casa.",
+    "texto_antigo_fonte": "CF/88, redação original do art. 53, § 1º (Planalto, constituicao.htm)",
+    "texto_novo": "§ 3º Recebida a denúncia contra o Senador ou Deputado, por crime ocorrido após a diplomação, o Supremo Tribunal Federal dará ciência à Casa respectiva, que, por iniciativa de partido político nela representado e pelo voto da maioria de seus membros, poderá, até a decisão final, sustar o andamento da ação.",
+    "trecho_ec": "§ 1º Os Deputados e Senadores, desde a expedição do diploma, serão submetidos a julgamento perante o Supremo Tribunal Federal. [...] § 3º Recebida a denúncia contra o Senador ou Deputado, por crime ocorrido após a diplomação, o Supremo Tribunal Federal dará ciência à Casa respectiva, que, por iniciativa de partido político nela representado e pelo voto da maioria de seus membros, poderá, até a decisão final, sustar o andamento da ação.",
+    "trecho_complementar": "CF, art. 27, § 1º: \"Será de quatro anos o mandato dos Deputados Estaduais, aplicando-se-lhes as regras desta Constituição sobre sistema eleitoral, inviolabilidade, imunidades, remuneração, perda de mandato, licença, impedimentos e incorporação às Forças Armadas.\"",
+    "nota": "A EC 35 trata de deputados federais e senadores. Ela alcança deputados estaduais só pelo art. 27, § 1º, que lhes aplica as regras federais de imunidade. A EC 35 não trata de governador.",
+    "acervo": ["federal/br-federal-emenda-constitucional-2001-12-20-35.md"]
+  },
+  {
+    "id": "autorizacao-previa-processo-governador",
+    "fonte": "STF, ADIs 4.764, 4.797 e 4.798 (j. 4.5.2017) e ADI 5.540 (j. 3.5.2017)",
+    "fonte_url": "https://portal.stf.jus.br/processos/detalhe.asp?incidente=4995078",
+    "fontes_complementares": [
+      "https://portal.stf.jus.br/processos/detalhe.asp?incidente=4230056",
+      "https://portal.stf.jus.br/processos/detalhe.asp?incidente=4258984",
+      "https://portal.stf.jus.br/processos/detalhe.asp?incidente=4258992"
+    ],
+    "dispositivo_cf": "arts. 25, 105, I, a, e simetria do art. 86 (interpretação do STF; nenhuma EC)",
+    "data_ec": null,
+    "publicacao_ec": null,
+    "vigencia_mudanca": "2017-05-03",
+    "texto_antigo": "Admitida a acusação contra o Governador do Estado, por dois terços da Assembléia Legislativa, [...] perante o Superior Tribunal de Justiça, nas infrações penais comuns",
+    "texto_antigo_fonte": "Constituição do Acre, art. 81, citada na decisão da ADI 4.764",
+    "texto_novo": "não há necessidade de autorização prévia da Assembleia Legislativa para o recebimento de denúncia e instauração de ação penal contra Governador de Estado, por crime comum",
+    "trecho_ec": null,
+    "trecho_decisao": "ADI 5.540, decisão de 3.5.2017 (aba Decisões do portal do STF): \"(i) dar interpretação conforme ao art. 92, § 1º, I, da Constituição do Estado de Minas Gerais, para consignar que não há necessidade de autorização prévia da Assembleia Legislativa para o recebimento de denúncia e instauração de ação penal contra Governador de Estado, por crime comum, cabendo ao Superior Tribunal de Justiça, no ato de recebimento da denúncia ou no curso do processo, dispor, fundamentadamente, sobre a aplicação de medidas cautelares penais, inclusive afastamento do cargo\"",
+    "trecho_complementar": "ADI 4.764, decisão de 4.5.2017: declarou a inconstitucionalidade, entre outras, da expressão do art. 81, caput, primeira parte (\"Admitida a acusação contra o Governador do Estado, por dois terços da Assembléia Legislativa\") da Constituição do Acre; o Tribunal fixou tese a figurar como proposta de súmula vinculante que começa por \"É vedado às unidades federativas instituírem normas que condicionem a insta[uração...]\" (o portal trunca o texto nesse ponto; o restante não foi conferido).",
+    "nota": "Âncora jurisprudencial, não emenda. A EC 35/2001 alterou só o art. 53 (parlamentares) e não é a base desta regra. A admissão da acusação por crime de responsabilidade não foi afastada nesses termos e fica fora do padrão, que exige menção a infrações penais comuns ou crime comum.",
+    "acervo": []
+  },
+  {
+    "id": "reeleicao-chefe-executivo",
+    "fonte": "EC 16/1997",
+    "fonte_url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc16.htm",
+    "fontes_complementares": ["https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"],
+    "dispositivo_cf": "art. 14, § 5º",
+    "data_ec": "1997-06-04",
+    "publicacao_ec": "DOU 5.6.1997",
+    "vigencia_mudanca": "1997-06-05",
+    "texto_antigo": "§ 5º São inelegíveis para os mesmos cargos, no período subseqüente, o Presidente da República, os Governadores de Estado e do Distrito Federal, os Prefeitos e quem os houver sucedido, ou substituído nos seis meses anteriores ao pleito.",
+    "texto_antigo_fonte": "CF/88, redação original do art. 14, § 5º (Planalto, constituicao.htm)",
+    "texto_novo": "§ 5º O Presidente da República, os Governadores de Estado e do Distrito Federal, os Prefeitos e quem os houver sucedido, ou substituído no curso dos mandatos poderão ser reeleitos para um único período subseqüente.",
+    "trecho_ec": "§ 5º O Presidente da República, os Governadores de Estado e do Distrito Federal, os Prefeitos e quem os houver sucedido, ou substituído no curso dos mandatos poderão ser reeleitos para um único período subseqüente.",
+    "trecho_complementar": null,
+    "nota": "O padrão cobre a vedação de reeleição do governador ou do prefeito. Vedação de reeleição para Mesa, tribunais, conselhos e outros cargos segue regras próprias e fica fora. Permissão de mais de uma reeleição consecutiva não é procurada.",
+    "acervo": ["federal/br-federal-emenda-constitucional-1997-06-04-16.md"]
+  }
+]

@@ -9,8 +9,8 @@ a mesma lista está em [`results/erros-confirmados.csv`](results/erros-confirmad
 
 ## O que cada contagem significa
 
-- **731 registros** no dourado: 612 confirmados, 75 falsos positivos, 42 erros de captura (o erro está na cópia local, não na fonte) e 2 inconclusivos.
-- **612 registros confirmados** correspondem a **603 casos únicos** pela chave (tipo, arquivo, trecho). O `avaliar` conta casos únicos: é ele que reporta "confirmados presentes no checkout: 603" quando todas as normas estão no checkout.
+- **742 registros** no dourado: 621 confirmados, 77 falsos positivos, 42 erros de captura (o erro está na cópia local, não na fonte) e 2 inconclusivos.
+- **621 registros confirmados** correspondem a **612 casos únicos** pela chave (tipo, arquivo, trecho). O `avaliar` conta casos únicos: é ele que reporta "confirmados presentes no checkout: 612" quando todas as normas estão no checkout.
 - A tabela de precisão mede só o dourado, uma amostra revisada; não é a precisão sobre todos os
   achados da varredura.
 
@@ -26,6 +26,7 @@ a mesma lista está em [`results/erros-confirmados.csv`](results/erros-confirmad
 |---|---|---:|---:|---:|---:|---:|---:|
 | `citacao-data` | regex | 170 | 7 | 5 | 1 | 183 | 96% |
 | `condicao-impossivel` | SMT | 1 | 0 | 1 | 0 | 2 | 100% |
+| `conflito-constitucional` | regex | 9 | 2 | 0 | 0 | 11 | 82% |
 | `data-impossivel` | regex+Kani | 139 | 9 | 7 | 1 | 156 | 94% |
 | `extenso-divergente` | regex | 202 | 7 | 28 | 0 | 237 | 97% |
 | `externa-inexistente` | regex | 0 | 7 | 0 | 0 | 7 | 0% |
@@ -36,21 +37,21 @@ a mesma lista está em [`results/erros-confirmados.csv`](results/erros-confirmad
 | `interna-deslocada` | regex | 14 | 9 | 0 | 0 | 23 | 61% |
 | `interna-inexistente` | regex | 68 | 30 | 0 | 0 | 98 | 69% |
 | `remissao-nao-vigente` | regex | 3 | 0 | 0 | 0 | 3 | 100% |
-| **total** | | **612** | **75** | **42** | **2** | **731** | |
+| **total** | | **621** | **77** | **42** | **2** | **742** | |
 
 A última coluna exclui erro de captura e inconclusivo: o erro de captura não diz se a regra
 acertou sobre a lei, só que a cópia local estava errada. Tipos sem registro decidido ficam vazios.
 
 ## Proveniência
 
-Cobertura dos campos nos 612 registros confirmados:
+Cobertura dos campos nos 621 registros confirmados:
 
 | Campo | Preenchido |
 |---|---:|
-| `fonte_url` | 612 |
-| `evidencia` | 612 |
+| `fonte_url` | 621 |
+| `evidencia` | 621 |
 | `introduzido_por` | 231 |
-| `corrigido_depois` | 312 |
+| `corrigido_depois` | 321 |
 | `origem` | 211 |
 
 `introduzido_por` e `corrigido_depois` só são preenchidos a partir da fonte: de uma nota
@@ -677,5 +678,14 @@ fonte não permite saber.
 | remissao-nao-vigente:1 | `remissao-nao-vigente` | federal | [br-federal-lei-2019-11-11-13898](federal/br-federal-lei-2019-11-11-13898.md) | incisos I e II do § 14 do art. 166 da Constituição | [fonte](https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2019/lei/l13898.htm) |  | não |  | regex |  |
 | remissao-nao-vigente:2 | `remissao-nao-vigente` | federal | [br-federal-lei-2019-11-11-13898](federal/br-federal-lei-2019-11-11-13898.md) | inciso I do § 14 do art. 166 da Constituição | [fonte](https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2019/lei/l13898.htm) |  | não |  | regex |  |
 | remissao-nao-vigente:3 | `remissao-nao-vigente` | federal | [br-federal-lei-2019-11-11-13898](federal/br-federal-lei-2019-11-11-13898.md) | inciso II do § 14 do art. 166 da Constituição | [fonte](https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2019/lei/l13898.htm) |  | não |  | regex |  |
+| conflito-constitucional:0 | `conflito-constitucional` | estadual | [br-am-constituicao-1989](estaduais/AM/br-am-constituicao-1989.md) | compulsoriamente, aos setenta anos de idade | [fonte](https://sapl.al.am.leg.br/media/sapl/public/normajuridica/2018/10048/constituicao_atualizada_-_compilada_ate_a_ec_137.pdf) |  | não |  | regex |  |
+| conflito-constitucional:1 | `conflito-constitucional` | municipal | [br-municipal-2304400-lei-organica](municipais/2304400/br-municipal-2304400-lei-organica.md) | compulsoriamente, aos 70 (setenta) anos de idade | [fonte](https://legislacao.pgm.fortaleza.ce.gov.br/index.php/Lei_Org%C3%A2nica_do_Munic%C3%ADpio) |  | não |  | regex |  |
+| conflito-constitucional:4 | `conflito-constitucional` | estadual | [br-rj-constituicao-1989](estaduais/RJ/br-rj-constituicao-1989.md) | São estáveis, após dois anos de efetivo exercício | [fonte](https://www2.alerj.rj.gov.br/biblioteca/assets/documentos/pdf/constituicoes/rio_de_janeiro/constituicao_1989/Constituicao_1989.pdf) |  | não |  | regex |  |
+| conflito-constitucional:5 | `conflito-constitucional` | municipal | [br-municipal-2800308-lei-organica-1990](municipais/2800308/br-municipal-2800308-lei-organica-1990.md) | estabilidade no serviço após dois anos de efetivo exercício | [fonte](https://www.aracaju.se.leg.br/institucional/legislacao/LeiOrgnicaAtualizadaataEmenda72.pdf) |  | não |  | regex |  |
+| conflito-constitucional:6 | `conflito-constitucional` | estadual | [br-go-constituicao-1989](estaduais/GO/br-go-constituicao-1989.md) | Admitida a acusação contra o Governador, por dois terços | [fonte](https://legisla.casacivil.go.gov.br/api/v1/arquivos/17142) |  | não |  | regex |  |
+| conflito-constitucional:7 | `conflito-constitucional` | estadual | [br-pe-constituicao-1989](estaduais/PE/br-pe-constituicao-1989.md) | Admitida a acusação contra o Governador, por dois terços | [fonte](https://legis.alepe.pe.gov.br/texto.aspx?tiponorma=12&numero=1989&complemento=0&ano=1989) |  | não |  | regex |  |
+| conflito-constitucional:8 | `conflito-constitucional` | estadual | [br-pi-constituicao-1989](estaduais/PI/br-pi-constituicao-1989.md) | O Governador, admitida a acusação pelo voto de dois terços | [fonte](https://sapl.al.pi.leg.br/ta/42/text) |  | não |  | regex |  |
+| conflito-constitucional:9 | `conflito-constitucional` | estadual | [br-pe-constituicao-1989](estaduais/PE/br-pe-constituicao-1989.md) | Deputados não poderão ser presos, salvo em flagrante de crime inafiançável, nem processados criminalmente, sem prévia licença da Assembléia | [fonte](https://legis.alepe.pe.gov.br/texto.aspx?tiponorma=12&numero=1989&complemento=0&ano=1989) |  | não |  | regex |  |
+| conflito-constitucional:10 | `conflito-constitucional` | estadual | [br-mt-constituicao-1989](estaduais/MT/br-mt-constituicao-1989.md) | vedada a reeleição | [fonte](https://storage.al.mt.gov.br/api/v1/download/default/639107) |  | não |  | regex |  |
 
 A evidência completa de cada registro está no CSV e no dourado.

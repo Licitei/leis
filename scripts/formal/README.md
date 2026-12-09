@@ -28,7 +28,7 @@ Cada camada tem um único trabalho, sem sobreposição:
 - **Kani (`src/nucleo.rs`):** prova a aritmética pura de datas, algarismos romanos, formatação em reais e intervalos (`mais_restritivo`, `satisfaz`, `intervalo_vazio`, `intervalo_intersecao`, `intervalo_buraco`) usada pelo verificador. Não prova regexes, parsers nem interpretação de frases.
 - **Lean 4 (`lean/`, ver [`EXPERIMENTOS.md`](EXPERIMENTOS.md)):** fora da varredura e sem recertificar saídas do Rust; reservado apenas a provas semânticas sobre regras jurídicas interconectadas que Rust, `cvc5` e Kani não provam, com trava de ponte (`verificar_ponte_lean.py`) contra `federal/`.
 
-Fora condições e faixas, nenhum achado tem certificado SMT: a garantia é regex/parser, testes unitários e o conjunto dourado (<!-- n:dourado.registros -->731<!-- /n --> registros conferidos na fonte oficial, usados como catraca na CI). A lista de erros confirmados com fonte, evidência e proveniência está em [`ERROS.md`](../../ERROS.md), gerada por [`exportar_erros.py`](exportar_erros.py) junto com [`results/counts.json`](../../results/counts.json). Os números entre marcadores nesta página saem dessa contagem, e a CI falha se divergirem.
+Fora condições e faixas, nenhum achado tem certificado SMT: a garantia é regex/parser, testes unitários e o conjunto dourado (<!-- n:dourado.registros -->742<!-- /n --> registros conferidos na fonte oficial, usados como catraca na CI). A lista de erros confirmados com fonte, evidência e proveniência está em [`ERROS.md`](../../ERROS.md), gerada por [`exportar_erros.py`](exportar_erros.py) junto com [`results/counts.json`](../../results/counts.json). Os números entre marcadores nesta página saem dessa contagem, e a CI falha se divergirem.
 
 ### Exemplo
 
@@ -349,6 +349,19 @@ formal lint-pl projeto.md --em 2025-12-01 --raiz . --grafo ~/.cache/ci-tmp/leis-
 A varredura semanal de segunda-feira às 04h17 UTC detecta mudanças no
 acervo. A revalidação resolve certificados SMT2 idênticos uma única vez
 e conta todas as ocorrências dos achados.
+
+## Conflito com a Constituição Federal emendada
+
+`conflito-constitucional` aponta norma estadual ou municipal cujo texto
+vigente na cópia local ainda traz redação incompatível com a CF emendada:
+aposentadoria compulsória aos setenta anos (EC 88/2015 c/c LC 152/2015),
+estabilidade após dois anos (EC 19/1998), licença prévia para processar
+deputado estadual (EC 35/2001 c/c art. 27, § 1º), admissão da acusação contra
+governador por crime comum (STF, ADIs 4.764, 4.797, 4.798 e 5.540) e vedação de
+reeleição do chefe do Executivo (EC 16/1997). São expressões regulares
+estreitas, com confiança `media` ou `baixa`; o achado só vira confirmado depois
+de conferido na fonte oficial da norma local. Âncoras, padrões, exclusões e a
+amostra conferida estão em [`CONSTITUICAO.md`](CONSTITUICAO.md).
 
 ## Experimentos e pilotos
 

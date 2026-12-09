@@ -17,7 +17,7 @@ Pendências e contribuições são acompanhadas nas [issues](https://github.com/
 Contagens geradas por [`scripts/formal/exportar_erros.py`](scripts/formal/exportar_erros.py) em [`results/counts.json`](results/counts.json); a CI falha se um número desta página divergir da contagem.
 
 - Normas no acervo: <!-- n:acervo.normas_total -->232.848<!-- /n --> (<!-- n:acervo.normas_por_esfera.federal -->100.035<!-- /n --> federais, <!-- n:acervo.normas_por_esfera.estaduais -->119.964<!-- /n --> estaduais e distritais, <!-- n:acervo.normas_por_esfera.municipais -->12.849<!-- /n --> municipais em <!-- n:acervo.municipios_com_normas -->27<!-- /n --> municípios). Detalhe por UF e ano em [COBERTURA.md](COBERTURA.md).
-- Erros confirmados na fonte oficial: <!-- n:erros_confirmados.registros -->612<!-- /n --> registros (<!-- n:erros_confirmados.unicos -->603<!-- /n --> casos únicos), listados com fonte e evidência em [ERROS.md](ERROS.md) e [`results/erros-confirmados.csv`](results/erros-confirmados.csv).
+- Erros confirmados na fonte oficial: <!-- n:erros_confirmados.registros -->621<!-- /n --> registros (<!-- n:erros_confirmados.unicos -->612<!-- /n --> casos únicos), listados com fonte e evidência em [ERROS.md](ERROS.md) e [`results/erros-confirmados.csv`](results/erros-confirmados.csv).
 
 | Tipo de erro confirmado | O que é | Registros |
 |---|---|---:|
@@ -27,8 +27,9 @@ Contagens geradas por [`scripts/formal/exportar_erros.py`](scripts/formal/export
 | `interna-inexistente` | remissão a dispositivo inexistente da própria norma | <!-- n:erros_confirmados.por_tipo.interna-inexistente -->68<!-- /n --> |
 | `faixas-lacuna-fronteira` | faixas de valores com lacuna na fronteira | <!-- n:erros_confirmados.por_tipo.faixas-lacuna-fronteira -->15<!-- /n --> |
 | `interna-deslocada` | remissão ao dispositivo errado do mesmo artigo | <!-- n:erros_confirmados.por_tipo.interna-deslocada -->14<!-- /n --> |
-| `condicao-impossivel` | condição que nenhum valor satisfaz | <!-- n:erros_confirmados.por_tipo.condicao-impossivel -->1<!-- /n --> |
+| `conflito-constitucional` | regra que contraria a CF emendada (âncoras em [CONSTITUICAO.md](scripts/formal/CONSTITUICAO.md)) | <!-- n:erros_confirmados.por_tipo.conflito-constitucional -->9<!-- /n --> |
 | `remissao-nao-vigente` | remissão a dispositivo de outra norma já revogado na data | <!-- n:erros_confirmados.por_tipo.remissao-nao-vigente -->3<!-- /n --> |
+| `condicao-impossivel` | condição que nenhum valor satisfaz | <!-- n:erros_confirmados.por_tipo.condicao-impossivel -->1<!-- /n --> |
 
 Só `condicao-impossivel` e `faixas-*` têm certificado (SMT-LIB revalidado com cvc5). Os outros tipos são detectados por regex/parser e confirmados por conferência manual na fonte oficial. A precisão por tipo no conjunto revisado está em [ERROS.md](ERROS.md#precisão-por-tipo-no-dourado).
 
