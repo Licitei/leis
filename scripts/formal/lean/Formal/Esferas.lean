@@ -1,4 +1,3 @@
-import Init.Omega
 import Lean.Elab.Tactic.Decide
 import Formal.Auditoria
 import Formal.Nucleo
@@ -87,6 +86,8 @@ inductive TipoLei where
   | local
   deriving DecidableEq
 
+/-- Cada `Lei` representa uma disposição/tópico de um diploma normativo; a suspensão parcial
+do art. 24, § 4º ("no que lhe for contrário") é modelada com uma `Lei` por tópico. -/
 structure Lei where
   id : String
   ente : Ente
@@ -101,6 +102,9 @@ structure Lei where
   delegadaPorLC : Bool := false
   deriving DecidableEq
 
+/-- Status de eficácia no modelo. Nota: `.ineficaz` agrupa três sentidos distintos — (i) lei fora
+da janela temporal `[inicio, fim)`, (ii) ente sem competência legislativa para a matéria/tipo, e
+(iii) lei incompatível com norma superior (ex.: federal anterior no § 3º ou superior contrária no art. 30, II). -/
 inductive StatusEficacia where
   | eficaz
   | suspensa
@@ -145,8 +149,11 @@ def superiorEficaz (leis : List Lei) (s : Lei) (t : Int) : Bool :=
   match s.materia.legislativa, s.ente, s.tipo with
   | some .concorrente, .uniao, .normaGeral => true
   | some .concorrente, .estado, .plena =>
-    s.atendePeculiaridades && !existeFederalGeralAtivaNoTopico leis s t
+    s.atendePeculiaridades &&
+    !existeFederalGeralSupervenienteContraria leis s t &&
+    !existeFederalGeralAnteriorAtivaNoTopico leis s t
   | some .concorrente, .estado, .suplementar =>
+    !existeFederalGeralSupervenienteContraria leis s t &&
     !existeFederalGeralContraria leis s t
   | some (.residualEstado false), .estado, _ => true
   | _, _, _ => false
@@ -162,6 +169,8 @@ def existeSuperiorContraria (leis : List Lei) (l : Lei) (t : Int) : Bool :=
 
 /-- Decide o status de eficácia de `l` na data `t` dado o conjunto `leis` de leis do ordenamento,
 segundo a repartição de competências da CF/88 (arts. 22, 23, 24, 25 § 1º, 30 II e 32 § 1º).
+Assume que `leis` já vem filtrada para um único arranjo federativo (a União, um Estado e os seus
+Municípios), pois o modelo não representa território (relevante sobretudo no art. 30, II).
 Escolha do modelo (sem dispositivo específico na CF): `legislativa = none` devolve `.ineficaz`
 para representar matérias sem competência legislativa atribuída no modelo.
 Não modela controle de constitucionalidade (ADI) nem jurisprudência do STF. -/
@@ -389,15 +398,17 @@ theorem cf_art24_par4_suspensao_no_contrario
   · unfold eficaciaEm
     simp [hcp_at, hcp_comp, hcp_ente, hcp_tipo, hcp_pec, hcp_noSup, hcp_noAnt]
 
-/-- Garante, para quaisquer leis `lf` (União, norma geral) e `le` (Estado, suplementar) ativas em
-`t` sobre matéria concorrente, que ambas coexistem como `.eficaz` quando `le` é compatível com
-toda norma geral federal ativa no mesmo tópico em `leis` (CF/88 art. 24, § 2º); não garante
+/-- Garante, para quaisquer leis `lf ∈ leis` (União, norma geral) e `le` (Estado, suplementar)
+ativas em `t` sobre matéria concorrente e mesmo tópico (`lf.topico = le.topico`) com regra
+compatível (`lf.regra = le.regra`), que ambas coexistem como `.eficaz` quando `le` é compatível
+com toda norma geral federal ativa no mesmo tópico em `leis` (CF/88 art. 24, § 2º); não garante
 ausência de conflito interpretativo no caso concreto (fidelidade ao texto depende de leitura
 humana). -/
 theorem cf_art24_par2_coexistencia_suplementar
     (lf le : Lei) (leis : List Lei) (t : Int)
     (hcomp : lf.materia.legislativa = some .concorrente)
     (hmat : le.materia.legislativa = some .concorrente)
+    (_hlf_mem : lf ∈ leis) (_htop : lf.topico = le.topico) (_hreg : lf.regra = le.regra)
     (hlf_ente : lf.ente = .uniao) (hlf_tipo : lf.tipo = .normaGeral) (hlf_at : ativaEm lf t = true)
     (hle_ente : le.ente = .estado) (hle_tipo : le.tipo = .suplementar) (hle_at : ativaEm le t = true)
     (hcompat : ∀ f ∈ leis, f.ente = .uniao → mesmaMateriaLegislativa f.materia le.materia = true →
