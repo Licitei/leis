@@ -125,6 +125,9 @@ def federalGeralAtivaNoTopico (f l : Lei) (t : Int) : Bool :=
 def existeFederalGeralAtivaNoTopico (leis : List Lei) (l : Lei) (t : Int) : Bool :=
   leis.any fun f => federalGeralAtivaNoTopico f l t
 
+def existeFederalGeralAnteriorAtivaNoTopico (leis : List Lei) (l : Lei) (t : Int) : Bool :=
+  leis.any fun f => federalGeralAtivaNoTopico f l t && decide (f.inicio ≤ l.inicio)
+
 def federalGeralContraria (f l : Lei) (t : Int) : Bool :=
   federalGeralAtivaNoTopico f l t && decide (f.regra ≠ l.regra)
 
@@ -178,11 +181,13 @@ def eficaciaEm (l : Lei) (leis : List Lei) (t : Int) : StatusEficacia :=
     | some .concorrente, .df, .plena =>
       if !l.atendePeculiaridades then .ineficaz
       else if existeFederalGeralSupervenienteContraria leis l t then .suspensa
-      else if existeFederalGeralAtivaNoTopico leis l t then .ineficaz
+      else if existeFederalGeralAnteriorAtivaNoTopico leis l t then .ineficaz
       else .eficaz
     | some .concorrente, .estado, .suplementar
     | some .concorrente, .df, .suplementar =>
-      if existeFederalGeralContraria leis l t then .ineficaz else .eficaz
+      if existeFederalGeralSupervenienteContraria leis l t then .suspensa
+      else if existeFederalGeralContraria leis l t then .ineficaz
+      else .eficaz
     | some .concorrente, .municipio, .suplementar =>
       if !l.noQueCouber then .ineficaz
       else if existeSuperiorContraria leis l t then .ineficaz
@@ -240,6 +245,17 @@ private theorem existeFederalGeralContraria_eq_false
     · simp [hm]
   · simp [he]
 
+private theorem existeFederalGeralAnteriorAtivaNoTopico_eq_false_of_no_ativa
+    (leis : List Lei) (l : Lei) (t : Int)
+    (h : existeFederalGeralAtivaNoTopico leis l t = false) :
+    existeFederalGeralAnteriorAtivaNoTopico leis l t = false := by
+  unfold existeFederalGeralAtivaNoTopico at h
+  rw [List.any_eq_false] at h
+  unfold existeFederalGeralAnteriorAtivaNoTopico
+  rw [List.any_eq_false]
+  intro f hf
+  simp [h f hf]
+
 private theorem existeFederalGeralSupervenienteContraria_eq_false_of_no_ativa
     (leis : List Lei) (l : Lei) (t : Int)
     (h : existeFederalGeralAtivaNoTopico leis l t = false) :
@@ -251,6 +267,51 @@ private theorem existeFederalGeralSupervenienteContraria_eq_false_of_no_ativa
   intro f hf
   unfold federalGeralSupervenienteContraria federalGeralContraria
   simp [h f hf]
+
+private theorem existeFederalGeralSupervenienteContraria_eq_false_of_compat
+    (leis : List Lei) (l : Lei) (t : Int)
+    (h : ∀ f ∈ leis, f.ente = .uniao → mesmaMateriaLegislativa f.materia l.materia = true →
+      f.tipo = .normaGeral → ativaEm f t = true → f.topico = l.topico → l.inicio < f.inicio →
+      f.regra = l.regra) :
+    existeFederalGeralSupervenienteContraria leis l t = false := by
+  unfold existeFederalGeralSupervenienteContraria
+  rw [List.any_eq_false]
+  intro f hf
+  unfold federalGeralSupervenienteContraria federalGeralContraria federalGeralAtivaNoTopico
+  by_cases he : f.ente = .uniao
+  · by_cases hm : mesmaMateriaLegislativa f.materia l.materia = true
+    · by_cases htp : f.tipo = .normaGeral
+      · by_cases hat : ativaEm f t = true
+        · by_cases htop : f.topico = l.topico
+          · by_cases hsup : l.inicio < f.inicio
+            · simp [he, hm, htp, hat, htop, hsup, h f hf he hm htp hat htop hsup]
+            · simp [hsup]
+          · simp [htop]
+        · simp [hat]
+      · simp [htp]
+    · simp [hm]
+  · simp [he]
+
+private theorem existeFederalGeralAnteriorAtivaNoTopico_eq_false
+    (leis : List Lei) (l : Lei) (t : Int)
+    (h : ∀ f ∈ leis, f.ente = .uniao → mesmaMateriaLegislativa f.materia l.materia = true →
+      f.tipo = .normaGeral → ativaEm f t = true → f.topico = l.topico → ¬ f.inicio ≤ l.inicio) :
+    existeFederalGeralAnteriorAtivaNoTopico leis l t = false := by
+  unfold existeFederalGeralAnteriorAtivaNoTopico
+  rw [List.any_eq_false]
+  intro f hf
+  unfold federalGeralAtivaNoTopico
+  by_cases he : f.ente = .uniao
+  · by_cases hm : mesmaMateriaLegislativa f.materia l.materia = true
+    · by_cases htp : f.tipo = .normaGeral
+      · by_cases hat : ativaEm f t = true
+        · by_cases htop : f.topico = l.topico
+          · simp [he, hm, htp, hat, htop, h f hf he hm htp hat htop]
+          · simp [htop]
+        · simp [hat]
+      · simp [htp]
+    · simp [hm]
+  · simp [he]
 
 /-- Garante, para qualquer `leis` e data `t` em matéria concorrente, que inexistindo lei federal
 ativa de normas gerais no tópico e atendidas as peculiaridades (`atendePeculiaridades = true`),
@@ -265,20 +326,23 @@ theorem cf_art24_par3_plena_sem_federal_no_topico
       f.tipo = .normaGeral → ativaEm f t = true → f.topico ≠ le.topico) :
     eficaciaEm le leis t = .eficaz := by
   have hnoAt := existeFederalGeralAtivaNoTopico_eq_false leis le t hsem
+  have hnoAnt := existeFederalGeralAnteriorAtivaNoTopico_eq_false_of_no_ativa leis le t hnoAt
   have hnoSup := existeFederalGeralSupervenienteContraria_eq_false_of_no_ativa leis le t hnoAt
   unfold eficaciaEm
-  simp [hat, hcomp, hente, htipo, hpec, hnoSup, hnoAt]
+  simp [hat, hcomp, hente, htipo, hpec, hnoSup, hnoAnt]
 
 /-- Garante, para quaisquer leis e data `t` em matéria concorrente, que a superveniência
 (`le.inicio < lf.inicio`) de lei federal de normas gerais ativa e contrária no mesmo tópico
-suspende a eficácia da lei estadual plena (`.suspensa`, CF/88 art. 24, § 4º), enquanto outra
-lei estadual plena em tópico sem lei federal de normas gerais ativa permanece `.eficaz`.
+suspende a eficácia da lei estadual plena (`.suspensa`, CF/88 art. 24, § 4º), ao passo que
+(i) outra lei estadual plena em tópico sem lei federal de normas gerais ativa permanece `.eficaz`
+e (ii) outra lei estadual plena no mesmo tópico, sem federal anterior e com regra compatível à
+federal superveniente, também permanece `.eficaz` ("no que lhe for contrário").
 Nota: como `ativaEm` é temporal, no modelo a suspensão cessa quando a lei federal sai da
 janela `[inicio, fim)` — leitura operacional de "suspende", não texto explícito da L847; não
 garante delimitação jurisprudencial de "norma geral" (fidelidade ao texto depende de leitura
 humana). -/
 theorem cf_art24_par4_suspensao_no_contrario
-    (le leOutroTopico lf : Lei) (leis : List Lei) (t : Int)
+    (le leOutroTopico leCompat lf : Lei) (leis : List Lei) (t : Int)
     (hcomp : le.materia.legislativa = some .concorrente)
     (hente : le.ente = .estado) (htipo : le.tipo = .plena)
     (hpec : le.atendePeculiaridades = true) (hat : ativaEm le t = true)
@@ -293,19 +357,37 @@ theorem cf_art24_par4_suspensao_no_contrario
     (hc_at : ativaEm leOutroTopico t = true)
     (hc_semFed : ∀ f ∈ leis, f.ente = .uniao →
       mesmaMateriaLegislativa f.materia leOutroTopico.materia = true →
-      f.tipo = .normaGeral → ativaEm f t = true → f.topico ≠ leOutroTopico.topico) :
-    eficaciaEm le leis t = .suspensa ∧ eficaciaEm leOutroTopico leis t = .eficaz := by
+      f.tipo = .normaGeral → ativaEm f t = true → f.topico ≠ leOutroTopico.topico)
+    (hcp_comp : leCompat.materia.legislativa = some .concorrente)
+    (hcp_ente : leCompat.ente = .estado)
+    (hcp_tipo : leCompat.tipo = .plena) (hcp_pec : leCompat.atendePeculiaridades = true)
+    (hcp_at : ativaEm leCompat t = true)
+    (hcp_semAnt : ∀ f ∈ leis, f.ente = .uniao →
+      mesmaMateriaLegislativa f.materia leCompat.materia = true →
+      f.tipo = .normaGeral → ativaEm f t = true → f.topico = leCompat.topico →
+      ¬ f.inicio ≤ leCompat.inicio)
+    (hcp_compat : ∀ f ∈ leis, f.ente = .uniao →
+      mesmaMateriaLegislativa f.materia leCompat.materia = true →
+      f.tipo = .normaGeral → ativaEm f t = true → f.topico = leCompat.topico →
+      leCompat.inicio < f.inicio → f.regra = leCompat.regra) :
+    eficaciaEm le leis t = .suspensa ∧
+    eficaciaEm leOutroTopico leis t = .eficaz ∧
+    eficaciaEm leCompat leis t = .eficaz := by
   have hex : existeFederalGeralSupervenienteContraria leis le t = true := by
     unfold existeFederalGeralSupervenienteContraria
     rw [List.any_eq_true]
     exact ⟨lf, hlf_mem, by
       unfold federalGeralSupervenienteContraria federalGeralContraria federalGeralAtivaNoTopico
       simp [hlf_ente, hlf_mat, hlf_tipo, hlf_sup, hlf_at, hlf_top, hlf_contr]⟩
-  constructor
+  have hcp_noSup := existeFederalGeralSupervenienteContraria_eq_false_of_compat leis leCompat t hcp_compat
+  have hcp_noAnt := existeFederalGeralAnteriorAtivaNoTopico_eq_false leis leCompat t hcp_semAnt
+  refine ⟨?_, ?_, ?_⟩
   · unfold eficaciaEm
     simp [hat, hcomp, hente, htipo, hpec, hex]
   · exact cf_art24_par3_plena_sem_federal_no_topico leOutroTopico leis t
       hc_comp hc_ente hc_tipo hc_pec hc_at hc_semFed
+  · unfold eficaciaEm
+    simp [hcp_at, hcp_comp, hcp_ente, hcp_tipo, hcp_pec, hcp_noSup, hcp_noAnt]
 
 /-- Garante, para quaisquer leis `lf` (União, norma geral) e `le` (Estado, suplementar) ativas em
 `t` sobre matéria concorrente, que ambas coexistem como `.eficaz` quando `le` é compatível com
@@ -322,11 +404,19 @@ theorem cf_art24_par2_coexistencia_suplementar
       f.tipo = .normaGeral → ativaEm f t = true → f.topico = le.topico → f.regra = le.regra) :
     eficaciaEm lf leis t = .eficaz ∧ eficaciaEm le leis t = .eficaz := by
   have hnoContr := existeFederalGeralContraria_eq_false leis le t hcompat
+  have hnoSup : existeFederalGeralSupervenienteContraria leis le t = false := by
+    unfold existeFederalGeralContraria at hnoContr
+    rw [List.any_eq_false] at hnoContr
+    unfold existeFederalGeralSupervenienteContraria
+    rw [List.any_eq_false]
+    intro f hf
+    unfold federalGeralSupervenienteContraria
+    simp [hnoContr f hf]
   constructor
   · unfold eficaciaEm
     simp [hlf_at, hcomp, hlf_ente, hlf_tipo]
   · unfold eficaciaEm
-    simp [hle_at, hmat, hle_ente, hle_tipo, hnoContr]
+    simp [hle_at, hmat, hle_ente, hle_tipo, hnoSup, hnoContr]
 
 /-- Garante, para qualquer `leis` e `t` com leis ativas em matéria privativa da União (CF/88
 art. 22, caput e parágrafo único), que lei estadual só é `.eficaz` com delegação por lei
@@ -393,9 +483,10 @@ theorem cf_art23_comum_nao_altera_competencia_legislativa
     let l' : Lei := { l with materia := { l.materia with comumArt23 := b } }
     eficaciaEm l leis t = eficaciaEm l' leis t := by
   dsimp only
-  unfold eficaciaEm ativaEm existeFederalGeralSupervenienteContraria existeFederalGeralAtivaNoTopico
-    existeFederalGeralContraria existeSuperiorContraria federalGeralSupervenienteContraria
-    federalGeralContraria federalGeralAtivaNoTopico superiorContraria mesmaMateriaLegislativa
+  unfold eficaciaEm ativaEm existeFederalGeralSupervenienteContraria
+    existeFederalGeralAnteriorAtivaNoTopico existeFederalGeralContraria existeSuperiorContraria
+    federalGeralSupervenienteContraria federalGeralContraria federalGeralAtivaNoTopico
+    superiorContraria mesmaMateriaLegislativa
   rfl
 
 /-- Exemplo ilustrativo (sem valores de norma específica) checado por `decide`: mostra que,
