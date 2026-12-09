@@ -13,10 +13,11 @@ confere números, datas e referências que dá para checar mecanicamente.
 | Remissão a dispositivo da própria norma que não existe, foi revogado ou vetado, foi declarado inconstitucional ou está em outro ponto do artigo | `interna-inexistente`, `interna-revogada`, `interna-vetada`, `interna-inconstitucional`, `interna-deslocada` | não | Regex/parser + testes + conferência manual na fonte (dourado) |
 | Remissão a dispositivo de outra norma federal do acervo que não existe, ou que já não vigorava na data | `externa-inexistente`, `remissao-nao-vigente` | não | Regex/parser + grafo de vigência + testes + conferência na fonte |
 | Citação de ato com data que não bate com o ato de mesmo número no acervo | `citacao-data` | não | Regex + índice de atos do acervo + testes + conferência na fonte |
-| Data que não existe no calendário (31 de abril, 29 de fevereiro em ano comum) | `data-impossivel` | não | Regex + validade de calendário em `src/nucleo.rs` + testes + conferência na fonte |
+| Data que não existe no calendário (31 de abril, 29 de fevereiro em ano comum) | `data-impossivel` | não | Regex + calendário em `src/nucleo.rs` (Kani prova apenas a aritmética pura de datas, não a regex) + testes + conferência na fonte |
 | Valor em algarismos diferente do valor por extenso | `extenso-divergente` | não | Regex + leitura do extenso + testes + conferência na fonte |
-| Condição que nenhum valor ou data satisfaz ("superior a X e inferior a Y" com X ≥ Y) | `condicao-impossivel` | SMT-LIB, validado no cvc5 | Fórmula SMT-LIB (`QF_LIA`, `unsat`) emitida pelo Rust e certificada no cvc5 |
-| Faixas irmãs (incisos de uma tabela de valores ou datas) com buraco ou sobreposição | `faixas-lacuna`, `faixas-sobreposicao`, `faixas-lacuna-fronteira`, `faixas-sobreposicao-fronteira` | SMT-LIB, validado no cvc5 | Fórmula SMT-LIB (`QF_LIA`, `sat` com testemunha) emitida pelo Rust e certificada no cvc5 |
+| Condição que nenhum valor ou data satisfaz ("superior a X e inferior a Y" com X ≥ Y) | `condicao-impossivel` | SMT-LIB, validado no cvc5 | Fórmula SMT-LIB 2 (`QF_LIA`, `unsat`) emitida pelo Rust e certificada no cvc5 (prova a fórmula emitida, não a extração) |
+| Faixas irmãs (incisos de uma tabela de valores ou datas) com buraco ou sobreposição | `faixas-lacuna`, `faixas-sobreposicao`, `faixas-lacuna-fronteira`, `faixas-sobreposicao-fronteira` | SMT-LIB, validado no cvc5 | Fórmula SMT-LIB 2 (`QF_LIA`, `sat` com testemunha) emitida pelo Rust e certificada no cvc5 (prova a fórmula emitida, não a extração) |
+| Texto estadual ou municipal incompatível com a CF emendada (âncoras em [`CONSTITUICAO.md`](CONSTITUICAO.md)) | `conflito-constitucional` | não | Regex estreita (`media`/`baixa`) + testes + conferência manual na fonte oficial |
 | Técnica legislativa da LC 95/1998 (artigo duplicado, número pulado, parágrafo único com irmãos etc.) | `designacao-duplicada`, `numeracao-lacuna`, `numero-reaproveitado`, `paragrafo-unico-com-irmaos`, `remissao-anterior-seguinte`, `marcador-inconstitucional` | não | Regex/parser + testes + amostras revisadas à mão |
 
 ## Arquitetura em quatro camadas
@@ -80,31 +81,25 @@ O comando falha quando um `confirmado` presente no checkout some ou sai de `alta
 
 ## Validação dos certificados SMT-LIB
 
-O campo `smt2` contém uma fórmula SMT-LIB 2 (`QF_LIA`) emitida diretamente pelo Rust. Em um achado de condição impossível, a consulta testa a fórmula dos limites e deve produzir `unsat`. Em uma lacuna ou sobreposição, a consulta acrescenta uma igualdade que fixa a testemunha indicada no achado, e o resultado `sat` certifica que aquele valor satisfaz a fórmula. O comentário final registra o resultado esperado.
+Em `condicao-impossivel`, o campo `smt2` testa a fórmula dos limites (`unsat`); em `faixas-*`, fixa a testemunha indicada no achado (`sat`). O comentário final registra o resultado esperado. O `cvc5` certifica apenas a fórmula `QF_LIA` emitida — não a extração do texto.
 
 ```sh
 python3 scripts/formal/revalidar_smt2.py achados.jsonl --solver /caminho/para/cvc5
 ```
 
-O script roda fora da CI e não depende de pacotes Python externos.
+O script não depende de pacotes Python externos.
 
 ## O que fica sem prova
 
-Base confiável, isto é, o que precisa estar certo para os achados estarem
-certos e não é provado aqui:
+Base confiável — o que precisa estar certo para os achados estarem certos e **não** é provado por `cvc5`, Kani ou Lean:
 
-- o parser de estrutura, as expressões regulares de remissões, datas,
-  citações, valores e percentuais, e a leitura de números por extenso: só
-  testes unitários e o conjunto dourado; podem perder erros reais e produzir
-  falsos positivos;
+- o parser de estrutura, as expressões regulares (remissões, datas, citações, valores, percentuais, conflito constitucional) e a leitura de números por extenso: só testes unitários e o conjunto dourado; podem perder erros reais e produzir falsos positivos;
 - a classificação de confiança e a montagem dos achados;
-- o cvc5, ao certificar `sat`/`unsat` nas fórmulas SMT-LIB 2 emitidas;
+- o próprio `cvc5`, ao certificar `sat`/`unsat` nas fórmulas `QF_LIA` emitidas;
 - a captura do acervo em Markdown e seus metadados;
 - a conferência manual do conjunto dourado contra as fontes oficiais.
 
-O conjunto dourado não prova correção. Ele é um oráculo empírico congelado:
-mostra se uma mudança apagou ou rebaixou um erro já confirmado e se uma classe
-conhecida de falso positivo voltou a aparecer em `alta`.
+O conjunto dourado não prova correção: é um oráculo empírico congelado que impede regressões em confirmados e o retorno de falsos positivos conhecidos em `alta`.
 
 ### Detalhe de `extenso-divergente`
 
@@ -171,12 +166,6 @@ a expectativa das redações históricas revisadas.
   inteiro da lacuna ou interseção, com limites estritos ajustados
   em um ponto para dentro do intervalo pelas funções puras de `src/nucleo.rs`,
   e a fórmula `smt2` correspondente é validada pelo cvc5. Menos de R$ 1,00 ou até um dia recebe confiança média.
-- **Designação duplicada.** Artigos vigentes repetidos com conteúdo
-  distinto saem em alta; repetições com o mesmo prefixo textual permanecem
-  em baixa porque indicam duplicação da conversão. A promoção decorreu de
-  amostra manual de 20 casos com 20 confirmados. `numeracao-lacuna`
-  permanece em média: a reamostra de 20 encontrou rótulos de artigo
-  embutidos ou perdidos na transcrição, abaixo do limiar de publicação.
 - **Origem provável de captura.** Divergências por extenso e faixas em
   medidas provisórias federais de 1999–2000, incluindo reedições, saem em
   confiança média com `origem_provavel: "captura"`. Esse bloco do acervo
@@ -194,14 +183,9 @@ a expectativa das redações históricas revisadas.
   de reais. Glosas, frações capturadas parcialmente e percentuais
   junto a remissões exigem cautela. Em achados já revisados, a chave
   mantém o trecho capturado.
-- **Avaliação.** O primeiro passe reserva todas as correspondências
-  exatas. A busca aproximada usa candidatos disponíveis do mesmo tipo
-  e caminho. Ela tolera espaços, pontuação, prefixo comum de pelo
-  menos 30 caracteres, algarismos equivalentes ou o mesmo conjunto
-  de limites normalizados. Cada achado cobre no máximo um caso
-  dourado. IDs do dourado e da linha de base são únicos por tipo
-  (`tipo:id`), não no arquivo inteiro. Linhas de base
-  antigas sem a lista de confirmados tolerados aplicam a regra estrita.
+- **Avaliação.** Correspondência exata, fallback e unicidade por `tipo:id`
+  estão em [`avaliacao/README.md`](avaliacao/README.md). Linhas de base antigas
+  sem a lista de confirmados tolerados aplicam a regra estrita.
 
 ## Técnica legislativa
 
@@ -210,14 +194,17 @@ Os achados mecânicos da LC 95/1998 citam o dispositivo em `fundamento`.
 - `designacao-duplicada` aponta dois artigos vigentes com a mesma
   designação e sem nota de redação (art. 10, I). O parser não trata
   reinícios de parágrafos, incisos ou alíneas sob rubricas como duplicatas.
-  Fica em `media`: numa amostra independente de 30 (semente 2026), 21 se
-  sustentaram; os demais eram reinício em disposições transitórias, decreto
-  citado lido como artigo próprio, colagem ou número trocado com o vizinho.
+  Repetições com conteúdo distinto saem em `media` (numa amostra independente
+  de 30, semente 2026, 21 se sustentaram; os demais eram reinício em
+  disposições transitórias, decreto citado lido como artigo próprio, colagem ou
+  número trocado com o vizinho); repetições com o mesmo prefixo textual saem em
+  `baixa` por indicarem duplicação da conversão.
 - `numeracao-lacuna` aponta um artigo faltante na edição original.
   Veto e revogação mantêm a designação ocupada. Acréscimos usam
   sufixos (art. 12, III, b e c). Retificações, rótulos danificados,
   inversões de ordem e listas subordinadas ficam fora da regra.
-  Lacunas e duplicatas têm confiança média pela ambiguidade editorial.
+  Permanece em `media`: a reamostra de 20 encontrou rótulos de artigo embutidos
+  ou perdidos na transcrição, abaixo do limiar de publicação.
 - `numero-reaproveitado` aponta comando novo com designação antes
   ocupada por marcador integral de veto, revogação, inconstitucionalidade
   ou suspensão, sem nota de acréscimo ou nova redação. Redações
@@ -250,10 +237,8 @@ títulos e as regras de clareza e ordem lógica dependentes de interpretação.
   ou no primeiro dia do mês seguinte se aquele dia não existir
   (Lei 810/1949, arts. 2º e 3º). A entrada em vigor no dia após o
   vencimento aplica a LC 95 por analogia.
-- Os intervalos de vigência incluem o início e excluem o fim. Revogação
-  diferida estende a versão vigente até a data diferida. Caducidade de
-  MP encerra as versões originadas nela, preservando substituições
-  posteriores, como a da LC 198/2023 sobre a MP 1.167/2023.
+- Intervalos de vigência são semiabertos (incluem o início e excluem o fim), e
+  revogação diferida estende a versão vigente até a data diferida.
 - Instruções de alteração podem conter vários blocos independentes no
   mesmo artigo. O ano identifica o ato quando o comando omite a data
   completa. No `lint-pl`, um bloco que substitui o caput substitui o
@@ -297,13 +282,12 @@ calcular o prazo de 120 dias a partir da apresentação/publicação; essa data
 é operacional para o grafo, mas não substitui o ato declaratório. O cache
 do grafo guarda uma impressão da tabela e é reconstruído quando ela muda.
 
-No grafo, caducidade e rejeição encerram as versões cuja redação foi
-introduzida pela MP. O intervalo é semiaberto: se o encerramento ocorreu em
-D, a redação da MP vale até D inclusive e deixa de valer em D + 1. A redação
-anterior reabre quando ainda era a última redação eficaz antes da MP;
-alterações posteriores independentes, como uma conversão legislativa que
-conservou ou alterou o texto, não são apagadas. Em conversão, a lei
-conversora passa a sustentar a redação a partir de sua vigência.
+No grafo, caducidade e rejeição encerram as versões originadas na MP no
+intervalo semiaberto (encerramento em D vale até D inclusive e termina em D + 1).
+A redação anterior reabre se era a última eficaz antes da MP, preservando
+substituições posteriores independentes (como a da LC 198/2023 sobre a
+MP 1.167/2023). Em conversão, a lei conversora sustenta a redação a partir de
+sua vigência.
 
 A varredura grava `~/.cache/ci-tmp/leis-formal/remissoes-reversas.jsonl`.
 Cada linha registra quem cita cada dispositivo: citante, arquivo, linha,
@@ -352,16 +336,12 @@ e conta todas as ocorrências dos achados.
 
 ## Conflito com a Constituição Federal emendada
 
-`conflito-constitucional` aponta norma estadual ou municipal cujo texto
-vigente na cópia local ainda traz redação incompatível com a CF emendada:
-aposentadoria compulsória aos setenta anos (EC 88/2015 c/c LC 152/2015),
-estabilidade após dois anos (EC 19/1998), licença prévia para processar
-deputado estadual (EC 35/2001 c/c art. 27, § 1º), admissão da acusação contra
-governador por crime comum (STF, ADIs 4.764, 4.797, 4.798 e 5.540) e vedação de
-reeleição do chefe do Executivo (EC 16/1997). São expressões regulares
-estreitas, com confiança `media` ou `baixa`; o achado só vira confirmado depois
-de conferido na fonte oficial da norma local. Âncoras, padrões, exclusões e a
-amostra conferida estão em [`CONSTITUICAO.md`](CONSTITUICAO.md).
+`conflito-constitucional` usa expressões regulares estreitas sobre normas
+estaduais e municipais contra cinco âncoras oficiais em
+[`dados/ancoras-constitucionais.json`](dados/ancoras-constitucionais.json)
+(confiança máxima `media`, sem prova formal; exige conferência na fonte oficial
+da norma local). Âncoras, padrões, exclusões e a amostra conferida estão em
+[`CONSTITUICAO.md`](CONSTITUICAO.md).
 
 ## Experimentos e pilotos
 

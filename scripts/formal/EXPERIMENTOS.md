@@ -63,9 +63,9 @@ ou redundantes abaixo:
 
 ### Estado atual dos módulos Lean
 
-Todos os 53 teoremas declarados restantes em `scripts/formal/lean/` são
-categoria **(a) semântica real**, sem `sorry`, sem `native_decide` e sem
-importar saídas do Rust:
+Todos os **53 teoremas declarados (511 `thmInfo` auditados)** restantes em
+`scripts/formal/lean/` são categoria **(a) semântica real**, sem `sorry`, sem
+`native_decide` e sem importar saídas do Rust ou de LLM:
 
 | Módulo | Teoremas declarados | `thmInfo` auditados | Axiomas | Papel exclusivo do Lean |
 |---|---:|---:|---|---|
@@ -128,10 +128,6 @@ formalização de domínios informais):
   (`divergencia_contagem_meses_lei810_vs_art183par3`) entre o art. 183, § 3º, da
   Lei nº 14.133/2021 (último dia do mês: `28/02/2025` e `29/02/2024`) e o
   art. 3º da Lei nº 810/1949 (primeiro dia subsequente: `01/03`).
-
-Ao todo, os quatro módulos semânticos adicionados no #147 reúnem **53 teoremas
-declarados (511 `thmInfo` auditados)**, todos categoria **(a)**, sem
-`native_decide`, sem `sorry` e sem importar resultados do Rust ou de LLM.
 
 ### Cadeia bitemporal do art. 182 e eficácia da LC nº 238/2026 (`Formal/Parametros14133.lean`)
 
