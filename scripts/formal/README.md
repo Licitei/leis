@@ -2,6 +2,15 @@
 
 `formal` varre o corpus em Markdown e aponta erros lógicos: remissões quebradas, citações com data divergente, datas impossíveis, algarismos que divergem do valor por extenso, condições impossíveis e faixas com lacuna ou sobreposição.
 
+`extenso-divergente` também cobre um número por extenso malformado quando o
+parêntese só contém vocabulário numérico e a unidade esperada. Nesse caso,
+`motivo` é `extenso-malformado` e `extenso` é nulo. Redações históricas e
+leituras ambíguas por omissão da unidade monetária saem com confiança média,
+assim como um `mil` duplicado cuja remoção recupera o valor em algarismos.
+No conjunto dourado, um confirmado com `confianca_minima: "media"` continua
+sujeito à catraca se desaparecer ou cair abaixo de média. Esse campo registra
+a expectativa das redações históricas revisadas.
+
 Na raiz do repositório:
 
 ```sh

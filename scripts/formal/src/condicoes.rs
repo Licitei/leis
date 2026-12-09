@@ -522,6 +522,17 @@ mod tests {
     use crate::estrutura::parse;
 
     #[test]
+    fn faixas_em_html_denso_no_decreto_goiano() {
+        let texto = include_str!("../../../estaduais/GO/br-go-norma-105074.md");
+        let n = crate::estrutura::parse(texto);
+        let achados = analisar(&n);
+        assert!(achados.iter().any(|a| a.caminho == "art:3"
+            && a.tipo == "faixas-lacuna-fronteira"
+            && n.linhas_fonte[a.linha - 1] == 7
+            && a.trecho.contains("inc:4: > R$ 150.000,00")));
+    }
+
+    #[test]
     fn datas_civis() {
         assert_eq!(civil(dias(1982, 12, 31)), (1982, 12, 31));
         assert_eq!(dias(1970, 1, 1), 0);

@@ -64,6 +64,7 @@ struct Info {
     contigua: bool,
     max_art: u32,
     linha_anexo: Option<usize>,
+    linhas_fonte: Vec<usize>,
     caminhos_unificados: Option<HashSet<String>>,
     segmentos: Vec<Segmento>,
     sombra: HashSet<String>,
@@ -202,6 +203,7 @@ fn processar_norma(path: &Path, n: estrutura::Norma) -> Option<Info> {
         contigua,
         max_art: n.artigos_seq.iter().copied().max().unwrap_or(0),
         linha_anexo: n.linha_anexo,
+        linhas_fonte: n.linhas_fonte,
         caminhos_unificados,
         segmentos,
         sombra: n.sombra,
@@ -814,6 +816,7 @@ fn main() {
                 json!({"tipo": tipo, "confianca": conf, "norma": n.id, "path": n.path, "titulo": n.titulo,
                        "esfera": n.esfera, "data_norma": n.data})
             };
+            let linha_fonte = |linha: usize| n.linhas_fonte.get(linha.saturating_sub(1)).copied().unwrap_or(linha);
             let mut vistos = HashSet::new();
 
             for r in &n.rems {
@@ -829,7 +832,7 @@ fn main() {
                         Interna::Resolvida { segmento } => {
                             if !r.riscada && n.segmentos[segmento].estados.get(&r.alvo) == Some(&EstadoDispositivo::Inconstitucional) {
                                 let mut v = base("interna-inconstitucional", "baixa");
-                                v["linha"] = json!(r.linha);
+                                v["linha"] = json!(linha_fonte(r.linha));
                                 v["trecho"] = json!(r.trecho);
                                 v["origem"] = json!(r.origem);
                                 v["alvo"] = json!(r.alvo);
@@ -840,7 +843,7 @@ fn main() {
                         Interna::Quebrada { segmento, quebra, confianca } => {
                             let tipo = quebra.tipo();
                             let mut v = base(tipo, confianca);
-                            v["linha"] = json!(r.linha);
+                            v["linha"] = json!(linha_fonte(r.linha));
                             v["trecho"] = json!(r.trecho);
                             v["origem"] = json!(r.origem);
                             v["alvo"] = json!(r.alvo);
@@ -894,7 +897,7 @@ fn main() {
                         }
                         let conf = rebaixar_riscada(conf, r.riscada);
                         let mut v = base("externa-inexistente", conf);
-                        v["linha"] = json!(r.linha);
+                        v["linha"] = json!(linha_fonte(r.linha));
                         v["trecho"] = json!(r.trecho);
                         v["origem"] = json!(r.origem);
                         v["alvo"] = json!(r.alvo);
@@ -959,7 +962,7 @@ fn main() {
                     v["erro_em"] = json!("numero");
                     v["numero_alternativo"] = json!(numero);
                 }
-                v["linha"] = json!(c.linha);
+                v["linha"] = json!(linha_fonte(c.linha));
                 v["trecho"] = json!(c.trecho);
                 v["citada"] = json!(format!("{} {}", e.tipo, e.numero));
                 v["data_citada"] = json!(d);
@@ -979,7 +982,7 @@ fn main() {
                     _ => "media",
                 };
                 let mut v = base(c.tipo, conf);
-                v["linha"] = json!(c.linha);
+                v["linha"] = json!(linha_fonte(c.linha));
                 v["caminho"] = json!(c.caminho);
                 v["trecho"] = json!(c.trecho);
                 v["grandeza"] = json!(c.grandeza);
@@ -990,21 +993,25 @@ fn main() {
                 out.push(v);
             }
             for d in &n.extensos {
-                let mut v = base("extenso-divergente", "alta");
-                v["linha"] = json!(d.linha);
+                let conf = if d.redacao_historica || matches!(d.motivo, Some("unidade-reais-omitida" | "mil-repetido")) { "media" } else { "alta" };
+                let mut v = base("extenso-divergente", conf);
+                v["linha"] = json!(linha_fonte(d.linha));
                 v["trecho"] = json!(d.trecho);
                 v["grandeza"] = json!(d.tipo);
                 if d.redacao_historica {
                     v["redacao_historica"] = json!(true);
                 }
                 v["algarismos"] = json!(d.algarismos.formatar(d.tipo == "reais"));
-                v["extenso"] = json!(d.extenso.formatar(d.tipo == "reais"));
-                conta("extenso-divergente/alta".into());
+                v["extenso"] = json!(d.extenso.map(|ext| ext.formatar(d.tipo == "reais")));
+                if let Some(motivo) = d.motivo {
+                    v["motivo"] = json!(motivo);
+                }
+                conta(format!("extenso-divergente/{conf}"));
                 out.push(v);
             }
             for d in &n.datas {
                 let mut v = base("data-impossivel", d.confianca);
-                v["linha"] = json!(d.linha);
+                v["linha"] = json!(linha_fonte(d.linha));
                 v["trecho"] = json!(d.trecho);
                 conta(format!("data-impossivel/{}", d.confianca));
                 out.push(v);
@@ -1012,7 +1019,7 @@ fn main() {
             for a in &n.tecnicos {
                 let mut v = base(a.tipo, a.confianca);
                 v["fundamento"] = json!(a.fundamento);
-                v["linha"] = json!(a.linha);
+                v["linha"] = json!(linha_fonte(a.linha));
                 v["caminho"] = json!(a.caminho);
                 v["trecho"] = json!(a.trecho);
                 v["detalhe"] = json!(a.detalhe);
@@ -1050,6 +1057,20 @@ mod tests {
 
     fn norma_do_acervo(path: &str) -> Info {
         processar(&Path::new(env!("CARGO_MANIFEST_DIR")).join("../..").join(path)).unwrap()
+    }
+
+    #[test]
+    fn inciso_deslocado_da_lei_paulista_15684() {
+        let n = norma_do_acervo("estaduais/SP/br-sp-norma-173975.md");
+        let r = n.rems.iter().find(|r| r.trecho == "inciso II do § 4° deste artigo").unwrap();
+        assert!(matches!(
+            remissao_interna(&n, r),
+            Interna::Quebrada {
+                quebra: QuebraInterna::Ausente { deslocada: Some(ref alvo), .. },
+                confianca: "alta",
+                ..
+            } if alvo == "art:14/inc:2"
+        ));
     }
 
     #[test]

@@ -50,7 +50,7 @@ static RE_NOTA: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(concat!(
         r"(?i)(?:reda[çc][ãa]o\s+dada|inclu[íi]d[oa]\s+pel|renumerad[oa]\s+pel|",
         r"acrescid[oa]\s+pel|restabelecid|transformad[oa]\s+em\s+(?:§|par[áa]grafo)|",
-        r"nova\s+reda[çc][ãa]o|reda[çc][ãa]o\s+(?:de\s+acordo|anterior|original))"
+        r"nova\s+reda[çc][ãa]o|reda[çc][ãa]o\s+(?:de\s+acordo|(?:na\s+versao\s+)?(?:anterior|antrior|origina\.?l)))"
     ))
     .unwrap()
 });
@@ -90,7 +90,7 @@ static RE_DECISAO: LazyLock<Regex> = LazyLock::new(|| {
 static RE_NOTA_DECISAO: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(concat!(
         r"(?:^|[(\[])\s*(?:(?:vide\s+)?(?:adins?|adis?|adcs?)\b",
-        r"|(?:(?:artigo|paragrafo|inciso|alinea|item|dispositivo|caput)\s+)?",
+        r"|(?:(?P<nivel>artigo|paragrafo|inciso|alinea|item|dispositivo|caput)\s+)?",
         r"(?:declarad[oa]s?\s+inconstituciona(?:l|is)\b|(?:com\s+)?execucao\s+suspensa\b)",
         r"|(?:a\s+)?(?:express(?:ao|oes)|clausula|vocabulo|trecho|parte)\b)"
     ))
@@ -158,7 +158,7 @@ fn fold(s: &str) -> String {
 }
 
 fn tem_nota(s: &str) -> bool {
-    RE_NOTA.is_match(s)
+    RE_NOTA.is_match(&fold(s))
 }
 
 /// Nota de alteração na própria linha ou nas linhas seguintes, até o próximo dispositivo.
@@ -637,15 +637,26 @@ fn remissao_vaga(n: &Norma, out: &mut Vec<Achado>) {
     }
 }
 
-fn classificacao_da_nota(s: &str) -> Option<(&'static str, bool)> {
+fn classificacao_da_nota(s: &str, nivel: &str) -> Option<(&'static str, bool)> {
     if !RE_INDICIO_DECISAO.is_match(s) {
         return None;
     }
     let normalizado = fold(s);
     let mut notas = RE_NOTA_DECISAO
-        .find_iter(&normalizado)
-        .filter_map(|encontro| {
-            let nota = &normalizado[encontro.start()..];
+        .captures_iter(&normalizado)
+        .filter_map(|c| {
+            let nivel_nota = match c.name("nivel").map(|m| m.as_str()) {
+                Some("artigo" | "caput") => "art",
+                Some("paragrafo") => "par",
+                Some("inciso") => "inc",
+                Some("alinea") => "ali",
+                Some("item") => "item",
+                _ => nivel,
+            };
+            if nivel_nota != nivel {
+                return None;
+            }
+            let nota = &normalizado[c.get(0)?.start()..];
             if let Some(decisao) = RE_DECISAO.find(nota) {
                 let parcial = ["express", "clausula", "vocabulo", "trecho", "parte"]
                     .iter()
@@ -675,19 +686,20 @@ fn marcadores(n: &Norma, out: &mut Vec<Achado>) -> HashSet<usize> {
         let fim = n
             .dispositivos
             .get(idx + 1)
-            .map_or(d.linha + 3, |p| p.linha)
-            .min(d.linha + 3);
+            .map_or(n.corpo.len() + 1, |p| p.linha)
+            .min(d.linha + 13);
+        let nivel = d.caminho.rsplit('/').next().unwrap_or("").split(':').next().unwrap_or("");
         let texto = linha(n, d.linha);
         let na_linha = if RE_INDICIO_DECISAO.is_match(texto) {
             let corpo = RE_ROTULO.replace(texto, "");
-            classificacao_da_nota(corpo.trim_start_matches([' ', '-', '–', '—', '.']))
+            classificacao_da_nota(corpo.trim_start_matches([' ', '-', '–', '—', '.']), nivel)
         } else {
             None
         };
         let anotacao = na_linha.or_else(|| {
             (d.linha + 1..fim)
                 .filter(|i| !n.linhas_citadas.contains(i) && !no_anexo(n, *i))
-                .find_map(|i| classificacao_da_nota(linha(n, i)))
+                .find_map(|i| classificacao_da_nota(linha(n, i), nivel))
         });
         let Some((anotacao, integral)) = anotacao else {
             continue;
@@ -728,9 +740,9 @@ mod tests {
         let ba = include_str!("../../../estaduais/BA/br-ba-norma-109895.md");
         assert!(ba.lines().any(|s| s.starts_with("Redação original:") && tem_nota(s)));
         let mt = include_str!("../../../estaduais/MT/br-mt-lei-complementar-1771a47fcb5373ad032567be006f019a.md");
-        assert!(mt.lines().any(|s| s.contains("Redação antrior") && arquivo_morto(s)));
+        assert!(mt.lines().any(|s| s.contains("Redação antrior") && arquivo_morto(s) && tem_nota(s)));
         let mt = include_str!("../../../estaduais/MT/br-mt-lei-complementar-0df53d6a94cfea4e04257409004a5aaa.md");
-        assert!(mt.lines().any(|s| s.contains("Redação origina.l") && arquivo_morto(s)));
+        assert!(mt.lines().any(|s| s.contains("Redação origina.l") && arquivo_morto(s) && tem_nota(s)));
         let mg = include_str!("../../../estaduais/MG/br-mg-decreto-1998-11-24-40083.md");
         assert!(mg.lines().any(|s| s.starts_with("Art. Este Decreto") && rotulo_quebrado(s, 3)));
         let mg = include_str!("../../../estaduais/MG/br-mg-decreto-2006-06-14-44322.md");
@@ -739,6 +751,20 @@ mod tests {
         let n = parse(federal);
         assert!(n.corpo.iter().any(|s| s.starts_with("ONDE SE LÊ") && eh_retificacao(s)));
         assert!(n.corpo.iter().any(|s| s.starts_with("LEIA-SE") && eh_retificacao(s)));
+    }
+
+    #[test]
+    fn notas_de_decisao_alcancam_o_dispositivo_do_mesmo_nivel() {
+        let texto = include_str!("../../../estaduais/MG/br-mg-lei-2009-06-04-18185.md");
+        let n = parse(texto);
+        let (_, bloqueados) = analisar(&n, "consolidada", "2009-06-04");
+        for rotulo in ["V – número de servidores", "VI – carência de pessoal", "a) as relacionadas à defesa"] {
+            let d = n.dispositivos.iter().find(|d| linha(&n, d.linha).starts_with(rotulo)).unwrap();
+            assert!(bloqueados.contains(&d.linha), "{rotulo}");
+        }
+        let nota = n.corpo.iter().find(|s| s.starts_with("(Alínea declarada")).unwrap();
+        assert_eq!(classificacao_da_nota(nota, "inc"), None);
+        assert_eq!(classificacao_da_nota(nota, "ali"), Some(("inconstitucional", true)));
     }
 
     #[test]

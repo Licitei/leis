@@ -1,21 +1,6 @@
 {
   "confirmados_fora_de_alta": [
-    "extenso-divergente:1",
-    "extenso-divergente:110",
-    "extenso-divergente:120",
-    "extenso-divergente:121",
-    "extenso-divergente:133",
-    "extenso-divergente:161",
-    "extenso-divergente:162",
-    "extenso-divergente:234",
-    "extenso-divergente:252",
-    "extenso-divergente:253",
-    "extenso-divergente:42",
-    "extenso-divergente:45",
-    "extenso-divergente:59",
-    "extenso-divergente:87",
-    "faixas-lacuna-fronteira:12",
-    "interna-inexistente:55"
+    "extenso-divergente:121"
   ],
   "criterio": "catraca: falha se um confirmado fora de `confirmados_fora_de_alta` sai de alta (ou do teto do tipo), se falsos positivos em alta crescem no total ou por tipo, ou se erros de captura em alta crescem; reduções são sempre aceitas",
   "erro_de_captura_em_alta": 33,

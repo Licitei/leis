@@ -15,6 +15,12 @@ const NUM_ART: &str = r"\d{1,3}(?:\.\d{3})+|\d+";
 
 static LINK: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\[([^\]]*)\]\([^)]*\)").unwrap());
 static HTML: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"</?[a-zA-Z][^>]*>").unwrap());
+static RE_FIM_BLOCO_HTML: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"(?i)</(?:p|li|div)>|<br\s*/?>").unwrap());
+static RE_RISCO_EM_BLOCO_HTML: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"(?i)~~|</?(?:del|s|strike|revogado|vetado)\b").unwrap());
+static RE_INCISOS_EM_LINHA: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"\b[IVXLCDM]+\s+[-–—]\s+").unwrap());
 static ESCAPE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\\([-.*_()\[\]#+!>|`])").unwrap());
 static RE_RISCO_HTML: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(r"(?i)^[\s*_]*(?:<[^>]+>[\s*_]*)*<(?:del|s|strike|revogado)\b[^>]*>").unwrap()
@@ -122,6 +128,8 @@ pub struct Norma {
     pub linhas_citadas: HashSet<usize>,
     pub linhas_riscadas: HashSet<usize>,
     pub corpo: Vec<String>,
+    /// Presente somente quando uma linha HTML foi dividida em blocos.
+    pub linhas_fonte: Vec<usize>,
     pub artigos_seq: Vec<u32>,
     /// primeiro cabeçalho de anexo em texto simples depois do texto articulado
     pub linha_anexo: Option<usize>,
@@ -382,9 +390,42 @@ fn corrigir_ocr_inciso(s: &mut String) {
     }
 }
 
+// O HTML exportado pode reunir uma sequência inteira de dispositivos numa linha.
+fn separar_blocos_html(corpo: &str) -> (std::borrow::Cow<'_, str>, Vec<usize>) {
+    if !corpo.lines().any(linha_html_densa) {
+        return (std::borrow::Cow::Borrowed(corpo), Vec::new());
+    }
+    let mut separado = String::new();
+    let mut linhas_fonte = Vec::new();
+    for (idx, linha) in corpo.lines().enumerate() {
+        if linha_html_densa(linha) {
+            let linha = RE_FIM_BLOCO_HTML.replace_all(linha, "\n");
+            for bloco in linha.split('\n') {
+                separado.push_str(&bloco.replace("&nbsp;", " "));
+                separado.push('\n');
+                linhas_fonte.push(idx + 1);
+            }
+        } else {
+            separado.push_str(linha);
+            separado.push('\n');
+            linhas_fonte.push(idx + 1);
+        }
+    }
+    (std::borrow::Cow::Owned(separado), linhas_fonte)
+}
+
+fn linha_html_densa(linha: &str) -> bool {
+    linha.len() > 4000
+        && RE_FIM_BLOCO_HTML.find_iter(linha).nth(3).is_some()
+        // A segmentação não deve destacar trechos de um bloco histórico ou vetado.
+        && !RE_RISCO_EM_BLOCO_HTML.is_match(linha)
+        && RE_INCISOS_EM_LINHA.find_iter(&HTML.replace_all(linha, "")).nth(2).is_some()
+}
+
 pub fn parse(texto: &str) -> Norma {
     let (meta, corpo) = separar_front(texto);
     let corpo = tirar_nota(&corpo);
+    let (corpo, linhas_fonte) = separar_blocos_html(&corpo);
     let mut n = Norma {
         meta,
         dispositivos: Vec::new(),
@@ -394,6 +435,7 @@ pub fn parse(texto: &str) -> Norma {
         linhas_citadas: HashSet::new(),
         linhas_riscadas: HashSet::new(),
         corpo: Vec::new(),
+        linhas_fonte,
         artigos_seq: Vec::new(),
         linha_anexo: None,
     };
@@ -791,6 +833,17 @@ mod tests {
         ));
         assert_eq!(n.dispositivos.iter().map(|d| (d.seg, d.caminho.as_str())).collect::<Vec<_>>(),
             [(0, "art:1"), (0, "art:3"), (0, "art:3/par:unico"), (0, "art:204-A")]);
+    }
+
+    #[test]
+    fn revogacao_em_tag_no_acervo_baiano() {
+        for (arquivo, alvo) in [
+            ("estaduais/BA/br-ba-norma-112482.md", "art:38-B"),
+            ("estaduais/BA/br-ba-norma-119405.md", "art:92"),
+        ] {
+            let n = acervo(arquivo);
+            assert!(n.dispositivos.iter().any(|d| d.caminho == alvo && d.revogado), "{arquivo}: {alvo}");
+        }
     }
 
     #[test]

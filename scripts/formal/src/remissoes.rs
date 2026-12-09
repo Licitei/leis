@@ -83,6 +83,9 @@ static RE_REL: LazyLock<Regex> = LazyLock::new(|| {
 static RE_INC_REL: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(&format!(r"\b{}\s+(?i:d[eê]ste\s+artigo)\b", lista_incisos())).unwrap()
 });
+static RE_RUBRICA_ORCAMENTARIA: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"^(?:ANULAÇÃO|SUPLEMENTAÇÃO|CANCELAMENTO)\b.*\bDOTAÇ(?:ÃO|ÕES) ORÇAMENTÁRIA").unwrap()
+});
 static RE_CIT: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(&format!(r"\b(?P<xt>{TIPOS})(?P<fed>\s+(?i:federal))?\s+{MARCA_NUMERO}(?P<xn>{NUMERO_NORMA}){}", data_re())).unwrap()
 });
@@ -322,6 +325,15 @@ fn alvo(c: &Captures, linha: &str, permite_implicito: bool) -> Option<(Escopo, O
     })
 }
 
+// No RIPI, a norma antecede o dispositivo dentro da mesma referência.
+fn norma_antes_do_artigo(prefixo: &str) -> Option<Externa> {
+    let (_, prefixo) = prefixo.rsplit_once('(')?;
+    let c = RE_CIT.captures(prefixo)?;
+    let m = c.get(0)?;
+    (prefixo[..m.start()].trim().is_empty() && prefixo[m.end()..].trim() == ",")
+        .then(|| externa(&c))
+}
+
 /// Monta um sufixo "/par:../inc:../ali:.." por item explicitamente citado.
 fn sub_caminhos(c: &Captures) -> Option<Vec<String>> {
     let g = |k: &str| c.name(k).map(|m| m.as_str());
@@ -405,7 +417,20 @@ pub fn extrair(n: &Norma) -> (Vec<Remissao>, Vec<Citacao>, Vec<DataImpossivel>) 
                 }
                 let art = chave(sem_milhar(&c["art"]), c.name("arts").map(|m| m.as_str()));
                 let Some(subs) = sub_caminhos(&c) else { continue };
-                let Some((escopo, ext)) = alvo(&c, s, posposta && origem.is_some()) else { continue };
+                let prefixo = &s[..c.get(0).unwrap().start()];
+                let externa_anteposta = posposta.then(|| norma_antes_do_artigo(prefixo)).flatten();
+                let (escopo, ext) = if let Some(ext) = externa_anteposta {
+                    (Escopo::Externo, Some(ext))
+                } else {
+                    let Some(alvo) = alvo(&c, s, posposta && origem.is_some()) else { continue };
+                    alvo
+                };
+                if escopo == Escopo::Proprio && posposta && c.name("inc").is_some()
+                    && n.linha_anexo.is_some_and(|anexo| i > anexo)
+                    && RE_RUBRICA_ORCAMENTARIA.is_match(s)
+                {
+                    continue;
+                }
                 let qualificador = c.name("self").or_else(|| c.name("anexo")).map(|m| m.as_str().to_lowercase());
                 let composta = posposta || subs.len() > 1 || c.name("inc_pos").is_some();
                 for sub in subs {
@@ -518,15 +543,21 @@ fn artigos_da_lista(lista: &str) -> Vec<(String, bool)> {
         let n = sem_milhar(&m[1]);
         let faixa = m.get(0).unwrap().range();
         let sufixo = m.get(2).map(|m| m.as_str());
+        let mut composta = false;
         if let Some((p, fim, None)) = anterior {
-            if sufixo.is_none() && matches!(lista[fim..faixa.start].trim(), "a" | "até")
-                && n > p && n - p <= 1000
-            {
-                itens.extend((p + 1..n).map(|k: u32| (k.to_string(), n - p > 50)));
+            if sufixo.is_none() && matches!(lista[fim..faixa.start].trim(), "a" | "até") && n > p {
+                if n - p > 50 {
+                    if let Some((_, inicio_composto)) = itens.last_mut() {
+                        *inicio_composto = true;
+                    }
+                    composta = true;
+                } else {
+                    itens.extend((p + 1..n).map(|k: u32| (k.to_string(), false)));
+                }
             }
         }
         anterior = Some((n, faixa.end, sufixo));
-        itens.push((chave(n, sufixo), false));
+        itens.push((chave(n, sufixo), composta));
     }
     itens
 }
@@ -714,8 +745,34 @@ mod tests {
         let (rems, _, _) = extrair(&parse("arts. 68 a 71 e 100, 101 e 104 desta Lei"));
         let alvos: Vec<_> = rems.iter().map(|r| r.alvo.as_str()).collect();
         assert_eq!(alvos, ["art:68", "art:69", "art:70", "art:71", "art:100", "art:101", "art:104"]);
-        assert_eq!(artigos_da_lista("1 até 60").len(), 60);
+        assert_eq!(artigos_da_lista("1 até 60"), [("1".into(), true), ("60".into(), true)]);
         assert_eq!(artigos_da_lista("1-A a 4"), [("1-A".into(), false), ("4".into(), false)]);
+    }
+
+    #[test]
+    fn inciso_posposto_respeita_a_norma_citada_no_ripi() {
+        let texto = include_str!("../../../federal/br-federal-decreto-2010-06-15-7212.md");
+        let (rems, _, _) = extrair(&parse(texto));
+        let r = rems.iter().filter(|r| r.trecho == "art. 33, § 2º, inciso III").collect::<Vec<_>>();
+        assert!(!r.is_empty());
+        assert!(r.iter().all(|r| r.escopo == Escopo::Externo
+            && r.ext.as_ref().is_some_and(|ext| ext.numero == "9430")));
+    }
+
+    #[test]
+    fn rubrica_do_anexo_orcamentario_nao_exige_inciso() {
+        let texto = include_str!("../../../estaduais/MG/br-mg-decreto-2001-05-03-41655.md");
+        let (rems, _, _) = extrair(&parse(texto));
+        assert!(rems.iter().all(|r| !r.trecho.contains("ART. 2º, INCISO I, DESTE DECRETO")));
+    }
+
+    #[test]
+    fn intervalo_largo_da_mp_627_so_consulta_extremos() {
+        let texto = include_str!("../../../federal/br-federal-medida-provisoria-2013-11-11-627.md");
+        let (rems, _, _) = extrair(&parse(texto));
+        let alvos = rems.iter().filter(|r| r.trecho.contains("arts. 1º a 66 desta Medida Provisória"))
+            .map(|r| (r.alvo.as_str(), r.composta)).collect::<Vec<_>>();
+        assert_eq!(alvos, [("art:1", true), ("art:66", true)]);
     }
 
     #[test]

@@ -288,6 +288,7 @@ struct Verificado {
     id: String,
     veredito: String,
     chave: Chave,
+    confianca_minima: &'static str,
     algarismos: Option<String>,
 }
 
@@ -313,9 +314,16 @@ fn verificados_unicos(vals: &[Value]) -> Result<(Vec<Verificado>, usize), String
             .get("id")
             .map(|x| x.to_string())
             .unwrap_or_else(|| "?".into());
+        let veredito = campo(v, "veredito", "verificado")?;
+        let confianca_minima = match v.get("confianca_minima") {
+            None => teto_confianca(&chave.0),
+            Some(valor) if veredito == "confirmado" && valor.as_str() == Some("media") => "media",
+            Some(_) => return Err(format!("{}:{id}: confiança mínima inválida no dourado", chave.0)),
+        };
         out.push(Verificado {
             id,
-            veredito: campo(v, "veredito", "verificado")?.into(),
+            veredito: veredito.into(),
+            confianca_minima,
             chave,
             algarismos: v
                 .get("algarismos")
@@ -499,7 +507,7 @@ fn avaliar_dados<'a>(
             consumidos.insert(v.chave.clone());
             casos.push(Caso {
                 verificado: v,
-                estado: estado_de(scan.exato[&v.chave].melhor_conf.clone(), &v.chave.0),
+                estado: estado_de(scan.exato[&v.chave].melhor_conf.clone(), v.confianca_minima),
                 correspondencia: Some(Correspondencia::Exata),
             });
         } else {
@@ -520,7 +528,7 @@ fn avaliar_dados<'a>(
                 consumidos.insert(chave_scan.clone());
                 let conf = scan.exato[&chave_scan].melhor_conf.clone();
                 (
-                    estado_de(conf, &v.chave.0),
+                    estado_de(conf, v.confianca_minima),
                     Some(Correspondencia::Fallback(mecanismo)),
                 )
             }
@@ -562,9 +570,9 @@ fn avaliar_dados<'a>(
 
 /// Um achado presente conta como coberto quando atinge o teto de confiança
 /// do seu tipo: para a maioria dos tipos o teto é `alta`; para os tipos de
-/// fronteira, emitidos sempre em `media` por construção, o teto é `media`.
-fn estado_de(conf: String, tipo: &str) -> Estado {
-    if peso_conf(&conf) >= peso_conf(teto_confianca(tipo)) {
+/// fronteira e para confirmações com mínimo explícito, o teto é `media`.
+fn estado_de(conf: String, minima: &str) -> Estado {
+    if peso_conf(&conf) >= peso_conf(minima) {
         Estado::Alta
     } else {
         Estado::Rebaixado(conf)
@@ -1199,6 +1207,19 @@ mod tests {
             rel.casos[0].correspondencia,
             Some(Correspondencia::Fallback("limites-de-faixas"))
         ));
+    }
+
+    #[test]
+    fn minimo_de_confianca_explicito_exige_deteccao_e_preserva_a_catraca_de_fp() {
+        let trecho = "85% (oitenta e seis por cento)";
+        let path = "estaduais/GO/br-go-norma-108381.md";
+        let mut gold = gold_json(15, "extenso-divergente", path, trecho, "confirmado");
+        gold["confianca_minima"] = json!("media");
+        let (verificados, _) = verificados_unicos(&[gold.clone()]).unwrap();
+        assert_eq!(estado_de("media".into(), verificados[0].confianca_minima), Estado::Alta);
+        assert_eq!(estado_de("baixa".into(), verificados[0].confianca_minima), Estado::Rebaixado("baixa".into()));
+        gold["veredito"] = json!("falso-positivo");
+        assert!(verificados_unicos(&[gold]).is_err());
     }
 
     #[test]
