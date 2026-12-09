@@ -2952,7 +2952,7 @@ do Estado importará a do Vice-Governador com ele registrado.
 e o Vice-Governador do Estado tomarão posse no dia 1º de janeiro do ano
 subsequente ao da eleição, em sessão solene da Assembleia Legislativa ou, se
 esta não se reunir, perante o Tribunal de Justiça do Estado, prestando o
-seguinte compromisso: Prometo manter, defender e cumprir as Constituições da
+seguinte compromisso: “Prometo manter, defender e cumprir as Constituições da
 República Federativa do Brasil e do Estado de Sergipe, as leis vigentes no
 País, servindo com honra, lealdade e dedicação ao povo, promovendo o bem geral
 do Estado, defendendo sua integridade e autonomia dentro do regime democrático
@@ -2962,7 +2962,7 @@ Art. 76
 O Governador e o Vice-Governador do Estado tomarão posse no dia 06 de janeiro
 do ano subsequente ao da eleição, em sessão solene da Assembleia Legislativa
 ou, se esta não se reunir, perante o Tribunal de Justiça do Estado, prestando o
-seguinte compromisso: Prometo manter, defender e cumprir as Constituições da
+seguinte compromisso: “Prometo manter, defender e cumprir as Constituições da
 República Federativa do Brasil e do Estado de Sergipe, as leis vigentes no
 País, servindo com honra, lealdade e dedicação ao povo, promovendo o bem geral
 do Estado, defendendo sua integridade e autonomia dentro do regime democrático
@@ -4555,7 +4555,7 @@ destinatário não for contribuinte dele.
 
 ~~§ 5º~~ ~~ Caberá ao
 Estado da localização do destinatário o imposto que resultar da diferença entre
-as alíquotas interna e interestadual, na hipótese da letra a do parágrafo
+as alíquotas interna e interestadual, na hipótese da letra “a” do parágrafo
 anterior.~~
 
 § 5º Caberá
@@ -4747,7 +4747,7 @@ Secretaria de Estado da Fazenda efetuará mensalmente o cálculo das quotas
 referentes ao Imposto sobre Operações relativas à Circulação de Mercadorias e
 sobre Prestações de Serviços de Transporte Interestadual e Intermunicipal e de
 Comunicações - ICMS para cada Município, sem prejuízo do disposto no inciso
-XIII do caput do art. 68 desta Constituição. (Redação
+XIII do “caput” do art. 68 desta Constituição. (Redação
 dada pela Emenda Constitucional nº 57, de 21 de dezembro de 2022)
 
 Art. 144 O Estado e os
@@ -4981,16 +4981,16 @@ de 2023~~ . (Dispositivo
 incluído pela Emenda Constitucional nº 48, de 26 de junho de 2019)
 
 II
- no mínimo o equivalente a 0,40% (zero vírgula quarenta por cento) da receita
+– no mínimo o equivalente a 0,40% (zero vírgula quarenta por cento) da receita
 corrente líquida estimada, a partir do exercício de 2023; (Redação
 dada pela Emenda Constitucional nº 56, de 14 de dezembro de 2022)
 
-III  no
+III – no
 mínimo o equivalente a 0,45% (zero vírgula quarenta e cinco por cento) da
 receita corrente líquida estimada, a partir do exercício de 2024; (Dispositivo
 incluído pela Emenda Constitucional nº 56, de 14 de dezembro de 2022)
 
-IV  no mínimo o equivalente a 0,50% (zero vírgula cinquenta por
+IV – no mínimo o equivalente a 0,50% (zero vírgula cinquenta por
 cento) da receita corrente líquida estimada, a partir do exercício de 2025. 
  (Dispositivo
 incluído pela Emenda Constitucional nº 56, de 14 de dezembro de 2022)
@@ -7512,7 +7512,7 @@ janeiro de 1991.
 Parágrafo Único. O Município
 de Jenipapo fica desmembrado do Município de Lagarto e passa a ter os seguintes
 limites: inicia na estrada para a Fazenda Passagem no limite com São Domingos;
-limite municipal São Domingos, Campo do Brito, Itaporanga dAjuda e Salgado até
+limite municipal São Domingos, Campo do Brito, Itaporanga d’Ajuda e Salgado até
 o Alto da Preguiça na estrada Comboeiros para Aracaju; estrada Comboeiros para
 Aracaju até o riacho Urubu; riacho Urubu até a estrada para a Fazenda Passagem;
 estrada para a Fazenda Passagem até o ponto inicial.
@@ -7550,7 +7550,7 @@ do Prefeito, do Vice-Prefeito e Vereadores, mas não antes de 1º de janeiro de
 Município de Rosa Elze fica desmembrado do Município de São Cristóvão e passa a
 ter os seguintes limites: inicia no rio Pitanga no limite municipal com
 Aracaju; rio Pitanga até a BR-101; BR-101 até o limite municipal com Itaporanga
-DAjuda no rio Vaza-Barris, limite municipal com Itaporanga DAjuda, Areia
+D’Ajuda no rio Vaza-Barris, limite municipal com Itaporanga D’Ajuda, Areia
 Branca, Laranjeiras, Nossa Senhora do Socorro e Aracaju até o ponto inicial.~~
 
 Parágrafo

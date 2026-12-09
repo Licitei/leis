@@ -15,8 +15,8 @@ com as alterações adotadas
 pelas Emendas Constitucionais de n.º 1, de 1991, a 86, de 2026.
 
 Atualizada pelo Departamento de
-Assessoramento Legislativo e pelo Gabinete de Consultoria Legislativa 
-Superintendência Legislativa 
+Assessoramento Legislativo e pelo Gabinete de Consultoria Legislativa –
+Superintendência Legislativa –
 
 Assembleia Legislativa do Estado do Rio
 Grande do Sul.
@@ -100,7 +100,7 @@ Estado.~~ (Redação dada pela Emenda Constitucional n.º 11, de 03/10/95 )
 considerado feriado no Estado. (Renumerado pela Emenda
 Constitucional n.º 83, de 28/09/23 )
 
-§ 2.º Os símbolos do Estado de que trata o caput
+§ 2.º Os símbolos do Estado de que trata o “caput”
 deste artigo são protegidos por esta Constituição e sua alteração somente se
 dará mediante os critérios estabelecidos em lei que disponha sobre a forma e a
 apresentação dos símbolos do Estado, aprovada por maioria absoluta dos membros
@@ -441,7 +441,7 @@ públicos .
 serviços, e as campanhas dos órgãos e entidades da administração pública, ainda
 que não custeadas diretamente por esta, deverão ter caráter educativo,
 informativo ou de orientação social, nelas não podendo constar símbolos,
-expressões, nomes, slogans ideológicos político-partidários ou imagens que
+expressões, nomes, “slogans” ideológicos político-partidários ou imagens que
 caracterizem promoção pessoal de autoridade ou de servidores públicos. (Redação dada pela Emenda Constitucional n.º 26, de
 30/06/99 )
 
@@ -569,17 +569,17 @@ pela Emenda Constitucional n.º 31, de
 
 ~~§ 4.º A
 alienação, transferência do controle acionário, cisão, incorporação, fusão ou
-extinção da Companhia Estadual de Energia Elétrica  CEEE, Companhia
-Rio-grandense de Mineração  CRM, Companhia de Gás do Estado do Rio Grande do
-Sul  SULGÁS e Companhia Estadual de Silos e Armazéns  CESA, somente poderão
+extinção da Companhia Estadual de Energia Elétrica – CEEE, Companhia
+Rio-grandense de Mineração – CRM, Companhia de Gás do Estado do Rio Grande do
+Sul – SULGÁS e Companhia Estadual de Silos e Armazéns – CESA, somente poderão
 ser realizadas após manifestação favorável da população expressa em consulta
 plebiscitária.~~ (Incluído pela Emenda Constitucional n.º 33, de
 19/11/02 ) ~~~~
 
 ~~§ 4.º A alienação, transferência do controle
 acionário, cisão, incorporação, fusão ou extinção da Companhia Estadual de
-Energia Elétrica  CEEE , Companhia Rio-grandense de Mineração  CRM  e da
-Companhia de Gás do Estado do Rio Grande do Sul  SULGÁS  somente poderão ser
+Energia Elétrica – CEEE –, Companhia Rio-grandense de Mineração – CRM – e da
+Companhia de Gás do Estado do Rio Grande do Sul – SULGÁS – somente poderão ser
 realizadas após manifestação favorável da população expressa em consulta
 plebiscitária.~~ (Redação dada pela Emenda Constitucional n.º 71, de
 23/02/16 ) (REVOGADO pela Emenda
@@ -596,7 +596,7 @@ sob forma de plebiscito.~~ (Incluído pela Emenda Constitucional n.º 47, de
 
 ~~§ 6.º O
 disposto no § 4.º não será aplicável relativamente à reestruturação societária
-da Companhia Estadual de Energia Elétrica  CEEE , que venha a ser procedida
+da Companhia Estadual de Energia Elétrica – CEEE –, que venha a ser procedida
 para atender ao que estabelece a Lei Federal n.º 10.848, de 15 de março de
 2004, no que se refere à necessidade de segregação das atividades de
 distribuição de energia elétrica das demais atividades por ela exercidas,
@@ -685,7 +685,7 @@ da candidatura até um ano após o término do mandato.
 
 § 2.º É assegurada a
 eleição de, no mínimo, um delegado sindical em cada uma das entidades
-mencionadas no caput.
+mencionadas no “caput”.
 
 Art. 26 . Os servidores
 públicos e empregados da administração direta e indireta, quando assumirem
@@ -733,7 +733,7 @@ participação paritária de representantes dos servidores públicos e empregado
 da administração pública, na forma da lei.
 
 § 3.º Aos
-representantes de que trata o inciso II do caput fica assegurada a
+representantes de que trata o inciso II do “caput” fica assegurada a
 remuneração do cargo, vedado o pagamento de vantagens de caráter temporário ou
 vinculadas ao exercício de função de confiança ou de cargo em comissão. (Incluído
 pela Emenda Constitucional n.º 78, de 03/02/20 )
@@ -847,7 +847,7 @@ poderá criar cargo de provimento efetivo isolado quando o número, no respectiv
 quadro, não comportar a organização em carreira.
 
 § 5.º Aos cargos
-isolados aplicar-se-á o disposto no caput.
+isolados aplicar-se-á o disposto no “caput”.
 
 § 6.º As promoções de grau a grau, nos cargos
 organizados em carreiras, ocorrerão em momento definido mediante juízo de
@@ -1149,7 +1149,7 @@ pela Emenda Constitucional n.º 9, de 12/07/95 )
 
 Art.
 38. Os servidores públicos vinculados ao
-Regime Próprio de Previdência Social do Estado do Rio Grande do Sul  RPPS/RS 
+Regime Próprio de Previdência Social do Estado do Rio Grande do Sul – RPPS/RS –
 serão aposentados aos 62 (sessenta e dois) anos de idade, se mulher, e aos 65
 (sessenta e cinco) anos de idade, se homem, observados o tempo de contribuição
 e os demais requisitos estabelecidos em lei complementar. (Redação dada pela Emenda Constitucional
@@ -1261,7 +1261,7 @@ Constitucional n.º 16, de 21/05/97 )
 ~~ ~~
 
 ~~§ 1.º~~ ~~ A direção do órgão ou entidade a que se
-refere o caput será composta paritariamente por representantes dos segurados
+refere o “caput” será composta paritariamente por representantes dos segurados
 e do Estado, na forma da lei a que se refere este artigo.~~ (Redação dada pela Emenda Constitucional n.º 16, de 21/05/97 ) ~~~~
 
 ~~ ~~
@@ -1299,7 +1299,7 @@ individual de pensão com a perda da qualidade de pensionista.~~ (Redação dada
 ~~ ~~
 
 ~~§ 5.º~~ ~~ 
-O órgão ou entidade a que se refere o caput não poderá retardar o início do pagamento de benefícios por mais
+O órgão ou entidade a que se refere o “caput” não poderá retardar o início do pagamento de benefícios por mais
 de quarenta dias após o protocolo de requerimento, comprovada a evidência do
 fato gerador.~~
 
@@ -1343,7 +1343,7 @@ Estado manterá órgão ou entidade de assistência à saúde aos seus servidore
 dependentes, mediante contribuição, na forma da lei. (Incluído pela Emenda Constitucional n.º 78, de 03/02/20 )
 
 Parágrafo único. O órgão ou a entidade de que trata o
-caput poderá, mediante a devida contrapartida, baseada em cálculo atuarial
+“caput” poderá, mediante a devida contrapartida, baseada em cálculo atuarial
 que assegure o equilíbrio financeiro, verificado anualmente mediante revisão
 dos termos contratuais, firmar contrato para a prestação de cobertura
 assistencial à saúde, na forma da lei, aos servidores, empregados ou filiados,
@@ -1354,7 +1354,7 @@ I - entidades ou dos órgãos integrantes da
 Administração Direta ou Indireta da União, do Estado e dos municípios; e (Incluído pela Emenda Constitucional n.º 78, de 03/02/20 )
 
 II - entidades de registro e fiscalização
-profissional, inclusive as de natureza autárquica sui generis. (Incluído pela Emenda Constitucional n.º 78, de 03/02/20 )
+profissional, inclusive as de natureza autárquica “sui generis”. (Incluído pela Emenda Constitucional n.º 78, de 03/02/20 )
 
 Art. 42 . 
  Ao servidor público, quando adotante, ficam estendidos os direitos que
@@ -1419,7 +1419,7 @@ Federal. (Redação dada pela Emenda Constitucional n.º 78, de
 ~~ ~~
 
 ~~§ 2.º ~~ O servidor militar que for morto em serviço será
-promovido post mortem ao posto ou graduação imediatamente superior .
+promovido “post mortem” ao posto ou graduação imediatamente superior .
 
 § 2.º Lei Complementar disporá sobre a promoção
 extraordinária do servidor militar que morrer ou ficar permanentemente inválido
@@ -1456,7 +1456,7 @@ União, no exercício de sua competência, editar, bem como o disposto nos arts.
 Art. 47. Aplicam-se aos servidores militares do Estado
 as normas pertinentes da Constituição Federal e as gerais que a União, no
 exercício de sua competência, editar, bem como o disposto nos arts. 29, I, II,
-III, V, IX, X, XI, XII e XIII; 31, §§ 6.º e 7.º; 32, § 1.º; 33, caput e §§
+III, V, IX, X, XI, XII e XIII; 31, §§ 6.º e 7.º; 32, § 1.º; 33, “caput” e §§
 1.º, 2.º, 3.º, 4.º, 9.º e 10; 35; 36; 37; 38, § 3.º; 40; 41; 42; 43; 44 e 45
 desta Constituição. (Redação dada pela
 Emenda Constitucional n.º 78, de 03/02/20 )
@@ -1469,7 +1469,7 @@ estaduais.
 
 Parágrafo único . Os titulares dos cargos previstos neste
 artigo manterão a condição de servidor público militar e estarão sujeitos a
-regime peculiar decorrente da exonerabilidade ad nutum.
+regime peculiar decorrente da exonerabilidade “ad nutum”.
 
 TÍTULO III
 
@@ -1622,7 +1622,7 @@ determinando providências para punição dos que forem encontrados em culpa;
 IV - autorizar o
 Governador e o Vice-Governador a afastar-se do Estado por mais de quinze dias, ou do País por
 qualquer tempo ; (Declarada
-a inconstitucionalidade da expressão ou do País por qualquer tempo na ADI n.º
+a inconstitucionalidade da expressão “ou do País por qualquer tempo” na ADI n.º
 775/STF, DJE de 25/04/14)
 
 ~~V - autorizar,
@@ -1689,7 +1689,7 @@ XX - solicitar
 informações aos Poderes Executivo e Judiciário, por escrito, nos termos da lei,
 sobre fatos relacionados com cada um deles e sobre matéria legislativa em
 tramitação na Assembleia Legislativa ou sujeita a fiscalização desta; (Conferida interpretação conforme à Constituição à expressão
-sobre fatos relacionados com cada um deles, de modo a excluir os atos
+“sobre fatos relacionados com cada um deles”, de modo a excluir os atos
 jurisdicionais na ADI n.º 134, DJE de 03/09/04)
 
 XXI - convocar
@@ -2097,7 +2097,7 @@ Art. 67 .
  As leis vigorarão a partir do décimo dia de sua publicação oficial,
 salvo se, para tanto, estabelecerem outro prazo.
 
-§ 1.º O disposto no caput não se aplica às leis
+§ 1.º O disposto no “caput” não se aplica às leis
 que alteram normas para a apuração dos índices de participação dos municípios
 na arrecadação de impostos estaduais, que produzirão efeitos a razão de 1/5 (um
 quinto) das alterações instituídas, a cada ano, durante cinco anos, a partir de
@@ -2246,8 +2246,8 @@ pelo Tribunal de Contas, na forma de sua Lei Orgânica, terão, quando em
 substituição a Conselheiro, as mesmas garantias, impedimentos, vencimentos e
 vantagens do titular e, quando no exercício das demais atribuições da
 judicatura, os dos Juízes do Tribunal de Alçada.~~ (Declarada a
-inconstitucionalidade da expressão e, quando no exercício das demais atribuições
-da judicatura, os dos Juízes do Tribunal de Alçada na ADI n.º 134, DJE de
+inconstitucionalidade da expressão “e, quando no exercício das demais atribuições
+da judicatura, os dos Juízes do Tribunal de Alçada” na ADI n.º 134, DJE de
 03/09/04)
 
 ~~§ 2.º Os
@@ -2265,9 +2265,9 @@ número de sete, nomeados pelo Governador após aprovação em concurso público
 provas e de títulos realizado pelo Tribunal de Contas, na forma de sua Lei
 Orgânica, terão, quando em substituição a Conselheiro, as mesmas garantias,
 impedimentos, vencimentos e vantagens do titular ~~e, quando no exercício das
-demais atribuições da judicatura, os dos Juízes do Tribunal de Alçada.~~ (Declarada a inconstitucionalidade da expressão e, quando
+demais atribuições da judicatura, os dos Juízes do Tribunal de Alçada.~~ (Declarada a inconstitucionalidade da expressão “e, quando
 no exercício das demais atribuições da judicatura, os dos Juízes do Tribunal de
-Alçada na ADI n.º 134, DJE de 03/09/04) (Redação retornou seus efeitos, a
+Alçada” na ADI n.º 134, DJE de 03/09/04) (Redação retornou seus efeitos, a
 contar de 05/05/24, nos termos da decisão na ADI n.º 6472/STF, DJE de 05/05/23)
 
 Art. 75 . 
@@ -2334,16 +2334,16 @@ Legislativa e o do Tribunal de Justiça do Estado.
 far-se-á nova eleição noventa dias depois de aberta a segunda vaga, e os
 eleitos completarão os períodos de seus antecessores, ~~salvo se a segunda
 vaga ocorrer a menos de um ano do término do quadriênio, caso em que se
-continuará observando o disposto no parágrafo anterior~~ . (Declarada a inconstitucionalidade da expressão salvo se a
+continuará observando o disposto no parágrafo anterior~~ . (Declarada a inconstitucionalidade da expressão “salvo se a
 segunda vaga ocorrer a menos de um ano do término do quadriênio, caso em que se
-continuará observando o disposto no parágrafo anterior na ADI n.º 7138/STF,
+continuará observando o disposto no parágrafo anterior” na ADI n.º 7138/STF,
 DJE de 06/03/25)
 
 Art. 81 . 
  O Governador e o Vice-Governador não poderão, sem licença da Assembleia
 Legislativa, ausentar-se do País, por qualquer tempo , nem do Estado, por mais de quinze dias, sob pena
 de perda do cargo. (Declarada a inconstitucionalidade
-da expressão por qualquer tempo na ADI n.º 775/STF, DJE de 25/04/14)
+da expressão “por qualquer tempo” na ADI n.º 775/STF, DJE de 25/04/14)
 
 Seção II
 
@@ -2462,7 +2462,7 @@ do Estado, ~~admitida a acusação pelo voto de dois terços dos Deputados~~ ,
 será submetido a julgamento perante o Superior Tribunal de Justiça, nas
 infrações penais comuns, ou perante a Assembleia Legislativa, nos crimes de
 responsabilidade. (Declarada a inconstitucionalidade da
-expressão admitida a acusação pelo voto de dois terços dos Deputados na ADI
+expressão “admitida a acusação pelo voto de dois terços dos Deputados” na ADI
 n.º 4674/STF, DJE de 15/08/17)
 
 § 1.º O
@@ -2615,7 +2615,7 @@ dada pela Emenda Constitucional n.º 22, de
 
 II - o Tribunal Militar do Estado; (Redação dada pela Emenda Constitucional n.º 22, de
 11/12/97 ) (Declarada a constitucionalidade do dispositivo, aditando-lhe a
-expressão instituído(s) por lei, na ADI n.º 4360/STF, DJE de 08/01/24)
+expressão “instituído(s) por lei”, na ADI n.º 4360/STF, DJE de 08/01/24)
 
 III - os Juízes de Direito; (Redação
 dada pela Emenda Constitucional n.º 22, de
@@ -2627,7 +2627,7 @@ dada pela Emenda Constitucional n.º 22, de
 
 V - os Conselhos de Justiça Militar; (Redação dada pela Emenda Constitucional n.º 22, de
 11/12/97 ) (Declarada a constitucionalidade do dispositivo, aditando-lhe a
-expressão instituído(s) por lei, na ADI n.º 4360/STF, DJE de 08/01/24)
+expressão “instituído(s) por lei”, na ADI n.º 4360/STF, DJE de 08/01/24)
 
 VI - os Juizados Especiais e de Pequenas Causas; (Redação dada pela Emenda Constitucional n.º 22, de
 11/12/97 )
@@ -2655,7 +2655,7 @@ Parágrafo único.
  As decisões administrativas, bem como as de concurso em fase recursal
 para ingresso na magistratura de carreira, serão públicas e motivadas, sendo as
 disciplinares tomadas pela maioria absoluta dos membros dos órgãos especiais
-referidos no caput.
+referidos no “caput”.
 
 Art. 93 . Compete aos
 Tribunais de segunda instância, além do que lhes for conferido em lei:
@@ -2682,7 +2682,7 @@ b) os embargos de declaração apresentados a suas
 decisões;
 
 c) os mandados de segurança, mandados de injunção e
-habeas data contra atos do próprio Tribunal, de seu Presidente e de suas
+“habeas data” contra atos do próprio Tribunal, de seu Presidente e de suas
 Câmaras ou Juízes;
 
 d) os embargos infringentes de seus julgados e os
@@ -2722,7 +2722,7 @@ Seccional da Ordem dos Advogados do Brasil e à Procuradoria-Geral do Estado; (R
 VIII - processar e julgar, nos feitos de sua
 competência recursal:
 
-a) os habeas corpus e os mandados de segurança
+a) os “habeas corpus” e os mandados de segurança
 contra os atos dos juízes de primeira instância;
 
 b) os conflitos de competência entre os Juízes de
@@ -2836,14 +2836,14 @@ incisos VI e VII do art. 53;
 
 XII - processar e julgar:
 
-a) os habeas corpus, quando o coator ou o paciente
+a) os “habeas corpus”, quando o coator ou o paciente
 for membro do Poder Legislativo estadual, servidor ou autoridade cujos atos
 estejam diretamente submetidos à jurisdição do Tribunal de Justiça, quando se
 tratar de crime sujeito a esta mesma jurisdição em única instância, ou quando
 houver perigo de se consumar a violência antes que outro Juiz ou Tribunal possa
 conhecer do pedido;
 
-b) os mandados de segurança, os habeas data e os
+b) os mandados de segurança, os “habeas data” e os
 mandados de injunção contra atos ou omissões do Governador do Estado, da
 Assembleia Legislativa e seus órgãos, dos Secretários de Estado, do Tribunal de
 Contas do Estado e seus órgãos, dos Juízes de primeira instância, dos membros
@@ -2857,7 +2857,7 @@ fins de intervenção do Estado nos Municípios;
 d) a ação direta da inconstitucionalidade de lei ou ato
 normativo estadual perante esta Constituição, e de municipal perante esta e a Constituição
 Federal , inclusive por omissão; (Declarada
-a inconstitucionalidade da expressão e a Constituição Federal na ADI n.º
+a inconstitucionalidade da expressão “e a Constituição Federal” na ADI n.º
 409/STF, DJE de 26/04/02)
 
 e) os mandados de injunção contra atos ou omissões dos
@@ -3124,7 +3124,7 @@ Art.
  A Justiça Militar, organizada com observância dos preceitos da
 Constituição Federal, terá como órgãos de primeiro grau os Conselhos de Justiça
 e como órgão de segundo grau o Tribunal Militar do Estado. (Declarada a constitucionalidade do dispositivo,
-aditando-lhe a expressão instituído(s) por lei, na ADI n.º 4360/STF, DJE de 08/01/24)
+aditando-lhe a expressão “instituído(s) por lei”, na ADI n.º 4360/STF, DJE de 08/01/24)
 
 ~~§ 1.º O
 Tribunal Militar do Estado compor-se-á de sete Juízes, sendo quatro militares e
@@ -3641,7 +3641,7 @@ promoção extraordinária do servidor integrante dos quadros da Polícia Civil,
 Instituto-Geral de Perícias e dos serviços penitenciários que morrer ou ficar
 permanentemente inválido em virtude de lesão sofrida em serviço, bem como, na
 mesma situação, praticar ato de bravura.~~ (Incluído pela Emenda Constitucional n.º 18, de 16/07/97 ) (Declarada a inconstitucionalidade da
-expressão do Instituto-Geral de Perícias na ADI n.º 2827/STF, DJE de
+expressão “do Instituto-Geral de Perícias” na ADI n.º 2827/STF, DJE de
 14/11/14)
 
 Art. 127. O policial civil e militar, o bombeiro
@@ -4048,7 +4048,7 @@ nesta Constituição, em leis complementares e ordinárias, e nas leis orgânica
 municipais.
 
 § 1.º O sistema
-tributário a que se refere o caput compreende
+tributário a que se refere o “caput” compreende
 os seguintes tributos:
 
 I - impostos;
@@ -4132,8 +4132,8 @@ Estado instituir:
 
 I - impostos sobre:
 
-a) transmissão causa
-mortis e doação, de quaisquer bens ou direitos;
+a) transmissão “causa
+mortis” e doação, de quaisquer bens ou direitos;
 
 b) operações relativas
 à circulação de mercadorias e sobre prestações de serviços de transporte
@@ -4437,7 +4437,7 @@ observadas as normas de finanças públicas, recursos e ações destinadas ao
 fomento do turismo, da cultura e do desporto, reconhecendo-os como vetores
 estratégicos de desenvolvimento econômico e social do Estado e utilizando como
 critério orientador o potencial de arrecadação do Imposto sobre Bens e Serviços
- IBS  decorrente do consumo nos destinos que atraiam eventos e festividades
+– IBS – decorrente do consumo nos destinos que atraiam eventos e festividades
 de grande fluxo de visitantes regionais e internacionais. (Incluído pela Emenda Constitucional n.º 86, de 12/06/26 )
 
 Art.
@@ -4845,7 +4845,7 @@ dos recursos naturais renováveis e não-renováveis em seu território.
 
 §
 1.º As determinações resultantes do
-planejamento previsto no caput são de execução compulsória por parte dos
+planejamento previsto no “caput” são de execução compulsória por parte dos
 proprietários das áreas onde se localizam os recursos naturais.
 
 §
@@ -5074,7 +5074,7 @@ trabalhadores, das entidades e cooperativas afins, tendo seu funcionamento
 disciplinado em lei complementar.
 
 §
-1.º Ao órgão mencionado no caput
+1.º Ao órgão mencionado no “caput”
 caberá a concessão de autorização para a exploração de recursos pesqueiros nas
 bacias hidrográficas e áreas de estuários do Estado.
 
@@ -5190,7 +5190,7 @@ XI
 
 XII
 - preservar as zonas de proteção de aeródromos, incluindo-as no planejamento e
-ordenação referidos no caput.
+ordenação referidos no “caput”.
 
 XIII
 - promover, em conjunto com o órgão a que se refere o art. 235 desta
@@ -5484,7 +5484,7 @@ pequeno porte, com vista à diminuição do preço final das mercadorias e produ
 na venda ao consumidor.
 
 Parágrafo
-único. Para os efeitos do caput e das
+único. Para os efeitos do “caput” e das
 leis vigentes e subsequentes, os produtores rurais da Agricultura Familiar
 poderão participar de licitações públicas para comercialização de seus produtos
 com a inscrição estadual de produtor rural. (Incluído
@@ -5496,7 +5496,7 @@ Art. 188 .
 recursos para os assentamentos agrários e a concessão de crédito fundiário.
 
 Parágrafo
-único. Os recursos referidos no caput
+único. Os recursos referidos no “caput”
 serão destinados com base no cadastro geral dos trabalhadores sem terra do Rio
 Grande do Sul, que será criado e regulado em lei.
 
@@ -5721,7 +5721,7 @@ investir prioritariamente na expansão de sua rede na localidade.
 
 § 2.º A lei disciplinará os critérios e a forma de
 concessão dos recursos e de fiscalização, pela comunidade, das entidades
-mencionadas no caput a fim de verificar o cumprimento dos requisitos dos
+mencionadas no “caput” a fim de verificar o cumprimento dos requisitos dos
 incisos I e II .
 
 ~~§ 3.º O Estado aplicará meio por cento da receita
@@ -5970,7 +5970,7 @@ superdotados.~~
 
 § 1.º É assegurada a
 implementação de programas governamentais para a formação, qualificação e
-ocupação dos sujeitos a que se refere o caput deste artigo. (Redação dada pela
+ocupação dos sujeitos a que se refere o “caput” deste artigo. (Redação dada pela
 Emenda Constitucional n.º 68, de
 24/06/14 )
 
@@ -6325,7 +6325,7 @@ aplicação no fomento ao ensino e à pesquisa científica e tecnológica.
 
 Parágrafo único. Lei complementar disciplinará as condições e
 a periodicidade do repasse, bem como o gerenciamento e o controle democráticos
-da dotação prevista no caput .
+da dotação prevista no “caput” .
 
 Seção V
 
@@ -6468,8 +6468,8 @@ municipal para dispor sobre a gestão de suas receitas e despesas. (Redação da
 § 3.º As iniciativas previstas neste artigo, em
 conjunto com as políticas públicas de desenvolvimento rural e de fomento a
 produtos gaúchos com controle de origem, poderão ser incentivadas e financiadas
-por fundo próprio e, inclusive, pelo Fundo de Desenvolvimento do Turismo 
-FUNDETUR  a que se refere o § 4.º deste artigo, e estender-se-ão e serão
+por fundo próprio e, inclusive, pelo Fundo de Desenvolvimento do Turismo –
+FUNDETUR – a que se refere o § 4.º deste artigo, e estender-se-ão e serão
 incentivadas no meio rural, em especial junto às agroindústrias, visando à
 diversificação, à agregação de valor econômico, à permanência de famílias no
 campo e à valorização dos produtos, das paisagens e da cultura local, com a
@@ -6482,12 +6482,12 @@ Constitucional n.º 86, de
 12/06/26 )
 
 § 4.º Fica estabelecido em nível constitucional o
-Fundo de Desenvolvimento do Turismo  FUNDETUR, com o objetivo de promover e
+Fundo de Desenvolvimento do Turismo – FUNDETUR, com o objetivo de promover e
 financiar, de forma continuada e sustentável, programas, projetos e ações de
 desenvolvimento, promoção mercadológica, inteligência de mercado,
 infraestrutura dedicada, qualificação das atividades nos territórios vinculados
 ao turismo, incluído o apoio às operações e ao ordenamento de Instâncias de
-Governança Regional  IGRs, observado o que segue: (Incluído
+Governança Regional – IGRs, observado o que segue: (Incluído
 pela Emenda Constitucional n.º 86, de
 12/06/26 )
 
@@ -6547,7 +6547,7 @@ pela Emenda Constitucional n.º 86, de
 Art. 240-A. Fica reconhecida a centralidade turística do
 princípio do destino, introduzido pela Emenda Constitucional Federal n.º 132,
 de 20 de dezembro de 2023, cabendo ao Estado adotar medidas para assegurar que
-o Imposto sobre Bens e Serviços  IBS  tenha potencializada sua arrecadação
+o Imposto sobre Bens e Serviços – IBS – tenha potencializada sua arrecadação
 derivada do fluxo turístico, seja este internacional, regional ou local,
 abrangendo viagens, bem como eventos e festividades culturais e desportivas,
 incrementando o consumo local e regional, observadas as seguintes diretrizes: (Incluído pela Emenda Constitucional n.º 86, de
@@ -6557,7 +6557,7 @@ I - adoção de ações de
 formação e qualificação direcionadas à população, em conjunto ou em parceria
 com instituições nacionais de formação vinculadas ao Sistema S, com especial
 atenção à integração de alunos do ensino fundamental, do ensino médio e da Educação
-de Jovens e Adultos  EJA, com o objetivo de capacitá-los para o aprimoramento
+de Jovens e Adultos – EJA, com o objetivo de capacitá-los para o aprimoramento
 e a colaboração na elevação da qualidade dos serviços oferecidos aos
 visitantes; (Incluído pela Emenda Constitucional n.º 86, de
 12/06/26 )
@@ -6891,7 +6891,7 @@ ecológica e paisagística, provoquem extinção de espécie ou submetam os anim
 a crueldade;~~
 
 VII - proteger a flora, a fauna e a
-paisagem natural, especialmente os cursos dágua, vedadas as práticas que
+paisagem natural, especialmente os cursos d’água, vedadas as práticas que
 coloquem em risco sua função ecológica e paisagística, provoquem extinção de
 espécie ou submetam os animais a crueldade; (Redação
 dada pela Emenda Constitucional n.º 38, de
@@ -7250,7 +7250,7 @@ Art.
 proteção ao consumidor, de modo a garantir-lhe a segurança e a saúde, e a
 defesa de seus interesses econômicos.
 
-Parágrafo único. Para atender ao disposto no caput , poderá o Estado, na forma da lei,
+Parágrafo único. Para atender ao disposto no “caput” , poderá o Estado, na forma da lei,
 intervir no domínio econômico quando indispensável para assegurar o equilíbrio
 entre produção e consumo.
 
@@ -7389,7 +7389,7 @@ até 9 de janeiro de 1964 e que não detenham esta condição.
 
 Parágrafo único. A Companhia Estadual de Energia Elétrica terá
 noventa dias, a partir da promulgação da Constituição Estadual, para fazer os
-ajustes necessários, em cumprimento ao disposto no caput.
+ajustes necessários, em cumprimento ao disposto no “caput”.
 
 Art. 8.º É assegurada a anistia aos servidores públicos
 e empregados bem como aos dirigentes e representantes sindicais ou de entidades
@@ -7494,7 +7494,7 @@ Constituição, o Estado promoverá as ações discriminatórias das terras devo
 rurais e urbanas.
 
 Parágrafo único. Os imóveis advindos das ações
-discriminatórias referidas no caput destinar-se-ão a projetos de
+discriminatórias referidas no “caput” destinar-se-ão a projetos de
 assentamentos agrários e a comunidades indígenas despojadas de terras em
 território tradicional, na zona rural, e projetos de moradia popular, na zona
 urbana, ressalvada a indisponibilidade das áreas necessárias à proteção dos
@@ -7558,7 +7558,7 @@ Art. 21. As vagas de Conselheiro do Tribunal de Contas
 serão preenchidas: a primeira e a segunda por indicação da Assembleia
 Legislativa; a terceira e a quarta por indicação do Governador do Estado,
 conforme o art. 74; a quinta, a sexta e a sétima por indicação da
-Assembleia Legislativa; após, repetir-se-á a mesma ordem. (Declarada a inconstitucionalidade da expressão e a sétima
+Assembleia Legislativa; após, repetir-se-á a mesma ordem. (Declarada a inconstitucionalidade da expressão “e a sétima”
 na ADI n.º 892/STF, DJE de 26/04/02)
 
 Art. 22. Fica provisoriamente atribuída aos Municípios
@@ -7604,7 +7604,7 @@ Legislativa projeto de lei complementar dispondo sobre a organização e
 funcionamento da Coordenadoria-Geral de Perícias.
 
 § 2.º Aos servidores públicos admitidos mediante
-concurso público, lotados e em exercício nos Institutos referidos no caput à época da promulgação da Constituição,
+concurso público, lotados e em exercício nos Institutos referidos no “caput” à época da promulgação da Constituição,
 será facultada a opção, de forma irretratável, entre as carreiras de igual
 padrão e nível desses Institutos e da Coordenadoria-Geral de Perícias, nos
 termos da lei complementar.
@@ -7814,7 +7814,7 @@ Art. 44 . No prazo de
 noventa dias da promulgação da Constituição, o Estado regulamentará o Sistema
 Estadual de Defesa do Consumidor, estabelecendo sua composição mediante
 consulta às entidades representativas da sociedade civil, conforme previsto no
-caput e inciso I do art. 267.
+“caput” e inciso I do art. 267.
 
 ~~Art. 45. É criado o
 Município de ANA RECH, nos termos de consulta plebiscitária realizada em 24 de
@@ -7973,7 +7973,7 @@ quando se submeterem a concurso público para fins de efetivação. ~~~~
 ~~ ~~
 
 § 2.º Ficam excluídas da previsão
-do caput as pessoas contratadas por empresas prestadoras de serviços ou
+do “caput” as pessoas contratadas por empresas prestadoras de serviços ou
 vinculadas a outros entes públicos. ~~~~
 
 ~~ ~~
@@ -7981,7 +7981,7 @@ vinculadas a outros entes públicos. ~~~~
 § 3.º As atividades nos estabelecimentos de ensino público estadual somente
 serão atribuídas a servidores públicos concursados, ressalvados aqueles que
 desempenhavam, na data da instalação da Assembl eia Constituinte do Estado, as
-atividades referidas no caput.
+atividades referidas no “caput”.
 
 ~~Art. 50. Dentro
 de três anos da promulgação da Constituição, o Estado do Rio Grande do Sul
@@ -8096,7 +8096,7 @@ alteração que lhe foi dada pela Lei n.º 8.198, de
 03-11-1986 .
 
 Art. 59. Aplica-se, aos servidores militares reformados
-na forma que era prevista nos arts. 53, § 1.º, alínea c, in fine, e 77 do
+na forma que era prevista nos arts. 53, § 1.º, alínea c, “in fine”, e 77 do
 Decreto-Lei n.º 830, de 06-07-45, no art. 123 da Lei n.º 6.195-71 e no art. 80,
 n.º 4, da Lei n.º 6.196, de 15-01- 71,
  a vantagem pecuniária prevista no art. 114, § 2.º e
@@ -8132,7 +8132,7 @@ inconstitucionalidade do dispositivo na
 ADI n.º 179/STF, DJE de 28/03/14)
 
 ~~Parágrafo único. 
-A partir da vigência da lei prevista no caput, o perímetro urbano do
+A partir da vigência da lei prevista no “caput”, o perímetro urbano do
 distrito de CR-1, criado pela Lei municipal n.º 079-85, passará à administração
 do Município de Palmares do Sul.~~ (Declarada a inconstitucionalidade do dispositivo na ADI n.º 179/STF, DJE de 28/03/14)
 
@@ -8159,7 +8159,7 @@ sindicais, associações de moradores e a outras entidades da sociedade civil,
 para facilitar o acesso dos cidadãos ao texto constitucional rio-grandense.
 
 Art. 68. Para o exercício fiscal de 2027, e em virtude
-da integração do Imposto sobre Serviços de Qualquer Natureza  ISSQN  na base
+da integração do Imposto sobre Serviços de Qualquer Natureza – ISSQN – na base
 de cálculo do IBS pela Emenda Constitucional Federal n.º 132/23, o Estado do
 Rio Grande do Sul terá como meta orçamentária destinar montante de suas
 receitas próprias para o fomento do turismo, tomando como referência a
@@ -8267,7 +8267,7 @@ parágrafo único do artigo 200 do Regimento Interno, promulga a seguinte Emenda
 Constitucional:
 
 Art. 1.º O
-caput do artigo 22 da Constituição do Estado do Rio Grande do Sul passa a ter
+“caput” do artigo 22 da Constituição do Estado do Rio Grande do Sul passa a ter
 a seguinte redação:
 
 "Art. 22. 
@@ -8319,7 +8319,7 @@ da Constituição do Estado passa a ter a seguinte redação:
 pólos industriais, de indústria carbo ou petroquímicas, bem como de
 empreendimentos, definidos em lei, que possam alterar significativa ou
 irreversivelmente uma região ou a vida de uma comunidade, dependerá de
-aprovação da Assembleia Legislativa.
+aprovação da Assembleia Legislativa.”
 
 Art. 2.º Esta
 emenda entra em vigor na data de sua publicação.
@@ -8512,7 +8512,7 @@ municípios, visando à promoção do bem público e à prestação de serviços
 comunidade e aos indivíduos que a compõe, observará os princípios da
 legalidade, da moralidade, da impessoalidade, da publicidade, da legitimidade,
 da participação, da razoabilidade, da economicidade, da motivação e o seguinte:
-/.../.
+/.../.”
 
 Art. 2.º Esta
 emenda entra em vigor na data de sua publicação.
@@ -8560,7 +8560,7 @@ seguinte redação:
 " Art. 144. A
 receita proveniente de multas por infração de trânsito, nas vias públicas
 municipais, será do município onde estas se verificarem, sendo repassadas no
-mês subsequente ao da efetiva arrecadação.
+mês subsequente ao da efetiva arrecadação.”
 
 Art. 2.º Esta
 emenda entra em vigor na data da sua publicação.
@@ -8712,10 +8712,10 @@ Art. 1.º O
 parágrafo único do artigo 6.º da Constituição do Estado, passa a vigorar com a
 seguinte redação:
 
-Art. 6.º ..............................
+“Art. 6.º ..............................
 
 Parágrafo único. O dia 20 de setembro é a data magna, sendo
-considerado feriado no Estado.
+considerado feriado no Estado.”
 
 Art. 2.º Esta
 Emenda Constitucional entra em vigor na data de sua publicação.
@@ -8759,7 +8759,7 @@ Constitucional:
 Art. 1.º O
 artigo 20 da Constituição do Estado fica acrescido dos seguintes parágrafos:
 
-Parágrafo 4.º 
+“Parágrafo 4.º 
  Os cargos em comissão destinam-se à transmissão das diretrizes políticas
 para a execução administrativa e ao assessoramento.
 
@@ -8787,16 +8787,16 @@ Conselheiros, no âmbito do Tribunal de Contas do Estado;
 VI - dos Presidentes, Diretores-Gerais, ou titulares
 de cargos equivalentes, e dos Vice-Presidentes, ou equivalentes, no âmbito da
 respectiva autarquia, fundação instituída ou mantida pelo Poder Público,
-empresa pública ou sociedade de economia mista.
+empresa pública ou sociedade de economia mista.”
 
 Art. 2.º O
-caput do artigo 32 da Constituição do Estado passa a ter a seguinte redação:
+“caput” do artigo 32 da Constituição do Estado passa a ter a seguinte redação:
 
-Art. 32. Os
+“Art. 32. Os
 cargos em comissão, criados por lei em número e com remuneração certos e com
 atribuições definidas de direção, chefia ou assessoramento, são de livre
 nomeação e exoneração, observados os requisitos gerais de provimento em cargos
-estaduais.
+estaduais.”
 
 Art. 3.º São
 revogados os parágrafos 3.º, 4.º e 5.º do artigo 32 da Constituição do Estado.
@@ -8805,7 +8805,7 @@ revogados os parágrafos 3.º, 4.º e 5.º do artigo 32 da Constituição do Est
 
 ~~Art. 4.º Ficam extintos os
 cargos em comissão que não atendam às disposições do parágrafo 4.º do artigo 20
-e do artigo 32, caput, da Constituição do Estado.~~ (Declarada
+e do artigo 32, “caput”, da Constituição do Estado.~~ (Declarada
 a inconstitucionalidade do dispositivo na ADI n.º 1521/STF, DJE de 06/09/13)
 
 Art. 5.º Ficam
@@ -8820,8 +8820,8 @@ o Presidente do Tribunal de Contas do Estado, no âmbito das suas respectivas
 instituições, emitirão os atos administrativos declaratórios de atendimento das
 disposições dos artigos 4.º e 5.º desta emenda constitucional, ~~inclusive de
 extinção de cargos em comissão e de exoneração~~ . (Declarada
-a inconstitucionalidade das expressões 4º e e inclusive de extinção de
-cargos em comissão e de exoneração na ADI n.º 1521/STF, DJE de 06/09/13)
+a inconstitucionalidade das expressões “4º e” e “inclusive de extinção de
+cargos em comissão e de exoneração” na ADI n.º 1521/STF, DJE de 06/09/13)
 
 Parágrafo único. 
  O Governador do Estado poderá delegar atribuições para a prática dos
@@ -8883,13 +8883,13 @@ Art. 1.º O
 inciso XIV do artigo 95 da Constituição do Estado passa a ter a seguinte
 redação:
 
-Art. 95 ..............................
+“Art. 95 ..............................
 
 .............................................
 
 XIV - prestar, por escrito, através de seu presidente,
 no prazo máximo de trinta dias, todas as informações que a Assembleia
-Legislativa solicitar a respeito da administração dos Tribunais.
+Legislativa solicitar a respeito da administração dos Tribunais.”
 
 Art. 2.º Esta
 emenda constitucional entra em vigor na data de sua publicação.
@@ -8926,17 +8926,17 @@ __________________________________________________
 
 EMENDA CONSTITUCIONAL N.º 14
 
-Altera a alínea a do artigo 7.º da Emenda
+Altera a alínea “a” do artigo 7.º da Emenda
 Constitucional n.º 12, de 14 de dezembro de 1995.
 
 Art. 1.º A
-alínea a do artigo 7.º da Emenda Constitucional n.º 12, de 14 de dezembro de
+alínea “a” do artigo 7.º da Emenda Constitucional n.º 12, de 14 de dezembro de
 1995, passa a vigorar com a seguinte redação:
 
-Art. 7.º ...............................
+“Art. 7.º ...............................
 
 a) o artigo 4.º entra em vigor vinte e quatro (24)
-meses após a data de sua publicação.
+meses após a data de sua publicação”.
 
 Art. 2.º Esta
 emenda constitucional entra em vigor na data de sua publicação.
@@ -8976,11 +8976,11 @@ parágrafo único do artigo 203 do Regimento Interno, promulga a seguinte Emenda
 Constitucional:
 
 Art. 1.º O
-caput e o parágrafo único do artigo 41 do Ato das Disposições Constitucionais
+“caput” e o parágrafo único do artigo 41 do Ato das Disposições Constitucionais
 Transitórias da Constituição do Estado, suprimidos os seus parágrafos, passam a
 ter a seguinte redação:
 
-Art. 41. O
+“Art. 41. O
 Estado manterá, em sua administração indireta, instituição de fomento ao seu
 desenvolvimento econômico e social, tendo como principais objetivos:
 
@@ -9011,7 +9011,7 @@ Parágrafo único.
  A Caixa Estadual S.A. - Agência de Desenvolvimento poderá, ainda,
 realizar quaisquer outras operações compatíveis com a sua natureza de
 instituição de fomento, observadas as normas aplicáveis à matéria,
-especialmente aquelas fixadas pelo Banco Central do Brasil.
+especialmente aquelas fixadas pelo Banco Central do Brasil.”
 
 Art. 2.º Esta
 Emenda Constitucional entra em vigor na data de sua publicação.
@@ -9047,16 +9047,16 @@ parágrafo único do artigo 203 do Regimento Interno, promulga a seguinte Emenda
 Constitucional:
 
 Art. 1.º O
-caput e os parágrafos 1.º, 2.º, 3.º, 4.º e 6.º do artigo 41 da Constituição
+“caput” e os parágrafos 1.º, 2.º, 3.º, 4.º e 6.º do artigo 41 da Constituição
 do Estado, passam a ter a seguinte redação:
 
-Art. 41. O
+“Art. 41. O
 Estado manterá órgão ou entidade de previdência e assistência à saúde para seus
 servidores e dependentes, mediante contribuição, na forma da lei previdenciária
 própria.
 
 Parágrafo 1.º A
-direção do órgão ou entidade a que se refere o caput será composta
+direção do órgão ou entidade a que se refere o “caput” será composta
 paritariamente por representantes dos segurados e do Estado, na forma da lei a
 que se refere este artigo.
 
@@ -9090,7 +9090,7 @@ Parágrafo 6.º O
 benefício da pensão por morte de segurado do Estado não será retirado de seu
 cônjuge ou companheiro em função de nova união ou casamento destes, vedada a
 acumulação de percepção do benefício, mas facultada a opção pela pensão mais
-conveniente, no caso de ter direito a mais de uma.
+conveniente, no caso de ter direito a mais de uma.”
 
 Art. 2.º Esta
 emenda constitucional entra em vigor na data de sua publicação.
@@ -9131,12 +9131,12 @@ Art. 1.º O
 parágrafo 2.º do artigo 46 da Constituição do Estado passa a ter a seguinte
 redação:
 
-Art. 46. ............................
+“Art. 46. ............................
 
 § 2.º Lei
 Complementar disporá sobre a promoção extraordinária do servidor militar que
 morrer ou ficar permanentemente inválido em virtude de lesão sofrida em
-serviço, bem como, na mesma situação, praticar ato de bravura.
+serviço, bem como, na mesma situação, praticar ato de bravura”.
 
 Art. 2.º Esta
 Emenda Constitucional entra em vigor na data de sua publicação.
@@ -9180,15 +9180,15 @@ Art. 1.º Fica
 introduzido um parágrafo no artigo 127 da Constituição do Estado, com a
 seguinte redação:
 
-Art. 127. ............................
+“Art. 127. ............................
 
 Parágrafo único. 
  Lei Complementar disporá sobre a promoção extraordinária do servidor
 integrante dos quadros da Polícia Civil, ~~do Instituto-Geral de Perícias~~ 
 e dos serviços penitenciários que morrer ou ficar permanentemente inválido em
 virtude de lesão sofrida em serviço, bem como, na mesma situação, praticar ato
-de bravura. (Declarada a inconstitucionalidade da
-expressão do Instituto-Geral de Perícias na ADI n.º 2827/STF, DJE de
+de bravura.” (Declarada a inconstitucionalidade da
+expressão “do Instituto-Geral de Perícias” na ADI n.º 2827/STF, DJE de
 14/11/14)
 
 Art. 2.º Esta
@@ -9244,28 +9244,28 @@ introduzidas as seguintes alterações no Título IV da Constituição do Estado
 ~~I - O inciso III do artigo 124 passa a vigorar com a
 seguinte redação:~~
 
-~~ Art. 124. ~~ ~~ ............................~~
+~~ “Art. 124. ~~ ~~ ............................~~
 
 ~~ ~~
 
-~~III - Instituto-Geral de Perícias.~~
+~~III - Instituto-Geral de Perícias.”~~
 
 ~~ ~~
 
 ~~II - A Seção IV passa a ter o seguinte título:~~
 
-~~Seção
+~~“Seção
 IV~~
 
 ~~DO INSTITUTO-GERAL DE
-PERÍCIAS~~
+PERÍCIAS”~~
 
 ~~ ~~
 
 ~~III - O artigo 136 e seus parágrafos passam a vigorar
 com a seguinte redação:~~
 
-~~ Art. 136. Ao
+~~ “Art. 136. Ao
 Instituto-Geral de Perícias incumbem as perícias médico-legais e
 criminalísticas, os serviços de identificação e o desenvolvimento de estudos e
 pesquisas em sua área de atuação.~~
@@ -9338,9 +9338,9 @@ Constitucional:
 Art. 1.º O
 artigo 9.º da Constituição do Estado passa a vigorar com a seguinte redação:
 
-Art. 9.º A
+“Art. 9.º A
 criação, incorporação, fusão ou desmembramento de Municípios, far-se-ão por lei
-estadual.
+estadual.”
 
 Art. 2.º Esta
 emenda constitucional entra em vigor na data de sua publicação.
@@ -9382,10 +9382,10 @@ Art. 1.º Ficam
 acrescentados os parágrafos 1.º e 2.º ao artigo 67 da Constituição do Estado do
 Rio Grande do Sul, com a seguinte redação:
 
-Art. 67. .............................
+“Art. 67. .............................
 
 § 1.º O
-disposto no caput não se aplica às leis que alteram normas para a apuração
+disposto no “caput” não se aplica às leis que alteram normas para a apuração
 dos índices de participação dos municípios na arrecadação de impostos
 estaduais, que produzirão efeitos a razão de 1/5 (um quinto) das alterações
 instituídas, a cada ano, durante cinco anos, a partir de 1.º de janeiro do ano
@@ -9393,7 +9393,7 @@ subsequente ao da aprovação da respectiva lei.
 
 § 2.º O
 disposto no parágrafo anterior não se aplica às leis que tratam de criação,
-incorporação, fusão, desmembramento, anexação e extinção de municípios.
+incorporação, fusão, desmembramento, anexação e extinção de municípios.”
 
 Art. 2.º Esta
 emenda constitucional entra em vigor na data de sua publicação.
@@ -9431,11 +9431,11 @@ Art. 1.º O
 Tribunal de Alçada é incorporado ao Tribunal de Justiça do Estado.
 
 Art. 2.º O
-caput dos artigos 91 e 92; os incisos V alíneas a) e g), VII e XIII do artigo
+“caput” dos artigos 91 e 92; os incisos V alíneas a) e g), VII e XIII do artigo
 95 e o artigo 102 da Constituição do Estado do Rio Grande do Sul passam a ter a
 seguinte redação:
 
-Art. 91. São
+“Art. 91. São
 órgãos do Poder Judiciário do Estado:
 
 I - o Tribunal de Justiça;
@@ -9450,15 +9450,15 @@ V - os Conselhos de Justiça Militar;
 
 VI - os Juizados Especiais e de Pequenas Causas;
 
-VII - os Juízes Togados com Jurisdição limitada.
+VII - os Juízes Togados com Jurisdição limitada.”
 
-Art. 92. No
+“Art. 92. No
 Tribunal de Justiça será constituído órgão especial, com no mínimo de onze e o
 máximo de vinte e cinco membros, para exercício das atribuições administrativas
 e jurisdicionais de competência do Tribunal Pleno, exceto a eleição dos órgãos
-dirigentes do Tribunal.
+dirigentes do Tribunal.”
 
-Art. 95. .............................
+“Art. 95. .............................
 
 V - .......................................
 
@@ -9475,10 +9475,10 @@ dentro dos limites estipulados conjuntamente com os demais Poderes, na lei de
 diretrizes orçamentárias.
 
 XIII - julgar, em grau de recurso, matéria cível e
-penal de sua competência.
+penal de sua competência.”
 
-Art. 102. Os
-Juizados Especiais terão composição e competência definidos em lei.
+“Art. 102. Os
+Juizados Especiais terão composição e competência definidos em lei.”
 
 ~~Art. 3.º Fica suprimida a
 Seção III do Capítulo III e revogados os artigos 96 e 97 da Constituição
@@ -9516,12 +9516,12 @@ Art. 6.º O
 parágrafo 5.º do art. 104 da Constituição do Estado do Rio Grande do Sul passa
 a ter a seguinte redação:
 
-Art. 104. ............................
+“Art. 104. ............................
 
 Parágrafo 5.º 
  Os Juízes do Tribunal Militar do Estado terão vencimento, vantagens,
 direitos, garantias, prerrogativas e impedimentos iguais aos Desembargadores do
-Tribunal de Justiça.
+Tribunal de Justiça.”
 
 Art. 7.º Esta
 emenda constitucional entra em vigor na data de sua publicação, ressalvado o
@@ -9555,15 +9555,15 @@ Constitucional:
 
 Art. 1.º No
 artigo 152, inciso II, parágrafo 3.º da Constituição Estadual, fica
-acrescentada a alínea d, com a seguinte redação:
+acrescentada a alínea “d”, com a seguinte redação:
 
-Parágrafo 3.º 
+“Parágrafo 3.º 
  .....................
 
 II - .......................................
 
 d) dotações para investimentos de interesse regional,
-aprovadas em consulta direta à população na forma da lei.
+aprovadas em consulta direta à população na forma da lei.”
 
 Art. 2.º Esta
 emenda entra em vigor na data de sua publicação.
@@ -9604,9 +9604,9 @@ Art. 1.º O
 artigo 3.º da Emenda Constitucional n.º 22, de 11 de dezembro de 1997, passa a
 vigorar com a seguinte redação:
 
-Art. 3.º Fica
+“Art. 3.º Fica
 suprimida a Seção III do Capítulo III e revogados os artigos 96 e 97 da
-Constituição Estadual.
+Constituição Estadual.”
 
 Art. 2.º Esta
 Emenda Constitucional entra em vigor na data de sua publicação.
@@ -9651,7 +9651,7 @@ Constituição do Estado do Rio Grande do Sul, Título VII, Capítulo III - Da
 Saúde e Saneamento Básico. Seção I - Da Saúde e acrescenta-se mais um
 parágrafo, com a seguinte redação:
 
-Art. 244. O Sistema Único
+“Art. 244. O Sistema Único
 de Saúde no âmbito do Estado será financiado, dentre outros, com recursos da
 seguridade social e fiscal da União, dos Estados e dos Municípios.
 
@@ -9663,7 +9663,7 @@ Parágrafo 3.º O
 Estado deverá aplicar em ações e serviços de saúde, no mínimo 10% (dez por
 cento) da sua Receita Tributária Líquida, excluídos os repasses federais
 oriundos do Sistema Único de Saúde, considerando ações e serviços de saúde os
-Programas Saúde no Orçamento do Estado.
+Programas Saúde no Orçamento do Estado.”
 
 Art. 2.º Esta
 Emenda Constitucional entra em vigor na data de sua publicação.
@@ -9709,7 +9709,7 @@ Parágrafo 1.º A
 publicidade dos atos, programas obras e serviços, e as campanhas dos órgãos e
 entidades da administração pública, ainda que não custeadas diretamente por
 esta, deverão ter caráter educativo, informativo ou de orientação social, nelas
-não podendo constar símbolos, expressões, nomes, slogans ideológicos
+não podendo constar símbolos, expressões, nomes, “slogans” ideológicos
 político-partidários ou imagens que caracterizem promoção pessoal de autoridade
 ou de servidores públicos.
 
@@ -9750,7 +9750,7 @@ Art. 1.º Fica
 acrescentado § 4.º ao artigo 163 da Constituição Estadual, com a seguinte
 redação:
 
-Art. 163. ............................
+“Art. 163. ............................
 
 § 1.º ....................................
 
@@ -9765,7 +9765,7 @@ assegurado o equilíbrio econômico-financeiro dos contratos de concessão e
 permissão, vedada a estipulação de quaisquer benefícios tarifários a uma classe
 ou coletividade de usuários, sem a correspondente e imediata readequação do
 valor das tarifas, resultante da repercussão financeira dos benefícios
-concedidos.
+concedidos.”
 
 Art. 2.º Esta
 emenda constitucional entra em vigor na data de sua publicação.
@@ -9806,7 +9806,7 @@ Constitucional:
 Art. 1.º O art.
 16 da Constituição do Estado e seus parágrafos passam a ter a seguinte redação:
 
-Art. 16. O Estado, para
+“Art. 16. O Estado, para
 integrar a organização, o planejamento e a execução de funções públicas de seu
 interesse e de Municípios limítrofes do mesmo complexo geoeconômico e social
 poderá, mediante lei complementar, instituir região metropolitana, aglomerações
@@ -9824,19 +9824,19 @@ em lei complementar.
 § 3.º Para o
 atingimento dos objetivos de que tratam este artigo e seus parágrafos, serão
 destinados, obrigatoriamente, os recursos financeiros necessários e específicos
-no orçamento do Estado e dos Municípios.(NR)
+no orçamento do Estado e dos Municípios.”(NR)
 
 Art. 2.º O art.
 17 da Constituição do Estado passa a ter a seguinte redação:
 
-Art. 17. As
+“Art. 17. As
 leis complementares previstas no artigo anterior só terão efeitos após a edição
-da lei municipal que aprove a inclusão do Município na entidade criada.(NR)
+da lei municipal que aprove a inclusão do Município na entidade criada.”(NR)
 
 Art. 3.º O art.
 166 da Constituição do Estado passa a ter a seguinte redação:
 
-Art. 166. A
+“Art. 166. A
 política de desenvolvimento estadual e regional, em consonância com os
 princípios da ordem econômica, tem por objetivo promover:
 
@@ -9856,7 +9856,7 @@ termos dos arts. 16, 17 e 18 desta Constituição;
 
 V - a integração e a descentralização das ações
 públicas setoriais em nível regional, através do planejamento
-regionalizado.(NR)
+regionalizado.”(NR)
 
 Art. 4.º Esta
 Emenda Constitucional entra em vigor na data de sua publicação.
@@ -9895,11 +9895,11 @@ Constitucional:
 Art. 1.º O §
 3.º do art. 201 da Constituição Estadual passa a ter a seguinte redação:
 
-§ 3.º O Estado aplicará 0,5% (meio por cento) da
+“§ 3.º O Estado aplicará 0,5% (meio por cento) da
 receita líquida de impostos próprios na manutenção e desenvolvimento do ensino
 superior comunitário, através de crédito educativo e de bolsa de estudos,
 integral ou parcial, cabendo à lei complementar regular a alocação e
-fiscalização desse recurso. (NR)
+fiscalização desse recurso.” (NR)
 
 Art. 2.º Esta
 Emenda Constitucional entra em vigor na data da sua publicação.
@@ -9939,17 +9939,17 @@ Constitucional:
 4.º do art. 149 da Constituição Estadual passa a vigorar com a seguinte
 redação: ~~
 
-~~§ 4.º Os
+~~“§ 4.º Os
 orçamentos anuais, de execução obrigatória, compatibilizados com o plano
 plurianual, elaborados com participação popular na forma da lei, e em
-conformidade com a lei de diretrizes orçamentárias, serão os seguintes:. (NR)~~ (Declarada a
+conformidade com a lei de diretrizes orçamentárias, serão os seguintes:”. (NR)~~ (Declarada a
 inconstitucionalidade do dispositivo na ADI n.º 2680/STF, DJE de 24/06/20)
 
 ~~Art. 2.º Ficam
 acrescentados os §§ 11 e 12 ao art. 149 da Constituição Estadual, com a
 seguinte redação:~~
 
-~~ § 11. Na impossibilidade ou inconveniência da
+~~ “§ 11. Na impossibilidade ou inconveniência da
 execução integral dos orçamentos previstos no § 4.º, o Poder Executivo enviará,
 até 31 de outubro de cada ano, projeto de lei à Assembleia Legislativa, que
 será apreciado de acordo com o disposto no art. 62, solicitando autorização
@@ -9964,7 +9964,7 @@ de existência de eventuais saldos de dotações orçamentárias não executadas
 o final do exercício, o Poder Executivo apresentará, juntamente com a mensagem
 prevista no inciso IX do art. 82, relatório por função e grupo de despesa,
 acompanhado de justificativa com as razões que impossibilitaram a sua
-execução. (NR)~~ (Declarada a inconstitucionalidade do dispositivo na ADI n.º
+execução.” (NR)~~ (Declarada a inconstitucionalidade do dispositivo na ADI n.º
 2680/STF, DJE de 24/06/20) ~~~~
 
 ~~ ~~
@@ -10008,7 +10008,7 @@ parágrafo único do art. 22 da Constituição do Estado do Rio Grande do Sul pa
 a ser o § 1.º e são inseridos dois parágrafos, o 2.º e o 3.º, com as seguintes
 redações:
 
-§ 1.º ..................................
+“§ 1.º ..................................
 
 § 2.º 
  Especialmente no caso das Sociedades de Economia Mista Banco do Estado
@@ -10022,7 +10022,7 @@ fica obrigado a manter o poder de gestão, exercendo o direito de maioria de
 votos na assembleia geral, de eleger a maioria dos administradores da
 companhia, de dirigir as atividades sociais e de orientar o funcionamento dos
 órgãos da companhia, sendo vedado qualquer tipo de acordo ou avença que
-implique em abdicar ou restringir seus direitos.
+implique em abdicar ou restringir seus direitos.”
 
 Art. 2.º Esta
 Emenda Constitucional entra em vigor na data de sua publicação.
@@ -10072,7 +10072,7 @@ Constitucional:~~
 1.º O inciso XIII do § 1.º do art. 251
 da Constituição do Estado do Rio Grande do Sul passa a ter a seguinte redação:~~
 
-~~Art. 251. ~~ ~~ .............................~~
+~~“Art. 251. ~~ ~~ .............................~~
 
 ~~ ~~
 
@@ -10084,7 +10084,7 @@ da Constituição do Estado do Rio Grande do Sul passa a ter a seguinte redaçã
 que, se peculiaridades locais justificarem o emprego do fogo em práticas
 agropastoris ou florestais, ocorra permissão estabelecida em ato do poder
 público municipal, estadual ou federal circunscrevendo as áreas e estabelecendo
-normas de precaução.~~
+normas de precaução.”~~
 
 ~~ ~~
 
@@ -10123,17 +10123,17 @@ Art.1.º Fica
 acrescentado um novo parágrafo ao art. 22 da Constituição do Estado do Rio
 Grande do Sul com a seguinte redação:
 
-Art. 22. ............................
+“Art. 22. ............................
 
 ............................................
 
 § 4.º A
 alienação, transferência do controle acionário, cisão, incorporação, fusão ou
-extinção da Companhia Estadual de Energia Elétrica  CEEE, Companhia
-Rio-grandense de Mineração  CRM, Companhia de Gás do Estado do Rio Grande do
-Sul  SULGÁS e Companhia Estadual de Silos e Armazéns  CESA, somente poderão
+extinção da Companhia Estadual de Energia Elétrica – CEEE, Companhia
+Rio-grandense de Mineração – CRM, Companhia de Gás do Estado do Rio Grande do
+Sul – SULGÁS e Companhia Estadual de Silos e Armazéns – CESA, somente poderão
 ser realizadas após manifestação favorável da população expressa em consulta
-plebiscitária.
+plebiscitária.”
 
 Assembleia Legislativa do Estado, em Porto Alegre , 19 de
 novembro de 2002.
@@ -10164,7 +10164,7 @@ Art. 1.º O
 inciso I do § 8.º do art. 152 da Constituição do Estado do Rio Grande do Sul
 passa a vigorar com a seguinte redação:
 
-Art. 152. ............................
+“Art. 152. ............................
 
 .............................................
 
@@ -10174,7 +10174,7 @@ passa a vigorar com a seguinte redação:
 I - o projeto de lei do plano
 plurianual até 15 de maio do primeiro ano do mandato do Governador;
 
-.............................................
+.............................................”
 
 Art. 2.º Esta
 Emenda Constitucional entra em vigor na data de sua publicação.
@@ -10214,14 +10214,14 @@ Art. 1.º O
 inciso II do art. 13 da Constituição do Estado do Rio Grande do Sul passa a ter
 a seguinte redação:
 
-Art. 13. ............................
+“Art. 13. ............................
 
 ............................................
 
 II - dispor sobre o horário e dias de funcionamento do
 comércio local;
 
-...........................................
+...........................................”
 
 Art. 2.º Esta
 Emenda Constitucional entra em vigor na data de sua publicação.
@@ -10255,17 +10255,17 @@ parágrafo único do art. 203 do Regimento Interno, promulga a seguinte Emenda
 Constitucional:
 
 Art. 1.º A
-alínea e do inciso V do art. 221 da Constituição do Estado passa a vigorar
+alínea “e” do inciso V do art. 221 da Constituição do Estado passa a vigorar
 com a seguinte redação:
 
-Art. 221. ............................
+“Art. 221. ............................
 
 .............................................
 
 e) os conjuntos urbanos e sítios de valor histórico,
 paisagístico, artístico, arqueológico, paleontológico, científico e ecológico.
 
-.............................................
+.............................................”
 
 Art. 2.º Esta
 Emenda Constitucional entra em vigor na data de sua publicação.
@@ -10298,11 +10298,11 @@ Constitucional:
 Art. 1.º Acrescenta-se ao art. 267 da Constituição do
 Estado um inciso, que será o VIII, com a seguinte redação:
 
-Art. 267. ...........................
+“Art. 267. ...........................
 
 ............................................
 
-VIII - estimular o consumo sustentável.
+VIII - estimular o consumo sustentável.”
 
 Art. 2.º Esta
 Emenda Constitucional entra em vigor na data de sua publicação.
@@ -10336,16 +10336,16 @@ Art. 1.º O
 inciso VII do § 1.º do art. 251 da Constituição do Estado passa a vigorar com a
 seguinte redação:
 
-Art. 251. ...........................
+“Art. 251. ...........................
 
 ............................................
 
 VII - proteger a flora, a fauna e a paisagem natural,
-especialmente os cursos dágua, vedadas as práticas que coloquem em risco sua
+especialmente os cursos d’água, vedadas as práticas que coloquem em risco sua
 função ecológica e paisagística, provoquem extinção de espécie ou submetam os
 animais a crueldade;
 
-...........................................
+...........................................”
 
 Art. 2.º Esta
 Emenda Constitucional entra em vigor na data de sua publicação.
@@ -10421,7 +10421,7 @@ Contas e do Ministério Público do Estado, para fins do disposto no art. 37, XI
 da Constituição Federal, o subsídio mensal, em espécie, dos Desembargadores do
 Tribunal de Justiça do Estado, limitado a noventa inteiros e vinte e cinco
 centésimos por cento do subsídio mensal, em espécie, dos Ministros do Supremo
-Tribunal Federal.
+Tribunal Federal.”
 
 Art. 2.º Esta
 Emenda Constitucional entra em vigor na data de sua publicação.
@@ -10455,26 +10455,26 @@ Art. 1.º O §
 3.º do art. 50 da Constituição do Estado do Rio Grande do Sul passa a vigorar
 com a seguinte redação:
 
-Art. 50. ............................
+“Art. 50. ............................
 
 ............................................
 
 § 3.º A convocação da Assembleia Legislativa,
 na situação prevista no inciso I, destina-se à apreciação de matéria relevante,
-plenamente justificada.
+plenamente justificada.”
 
 Art. 2.º O art.
 50 da Constituição do Estado do Rio Grande do Sul fica acrescido de um
 parágrafo, que será o 4.º, com a seguinte redação:
 
-Art. 50. 
+“Art. 50. 
  ............................
 
 ............................................
 
 § 4.º A sessão
 legislativa extraordinária ocorrerá sem
-ônus adicional para o Estado.
+ônus adicional para o Estado.”
 
 Art. 3.º Esta
 Emenda Constitucional entra em vigor na data de sua publicação.
@@ -10512,7 +10512,7 @@ Art. 1.º O
 inciso VII do art. 267 da Constituição do Estado passa a vigorar com a seguinte
 redação:
 
-Art. 267. ..........................
+“Art. 267. ..........................
 
 ............................................
 
@@ -10521,7 +10521,7 @@ como seus preços, pesos e medidas e as disposições de proteção do consumido
 especialmente aquelas relativas às informações que lhe são devidas, observada a
 competência da União;
 
-...........................................
+...........................................”
 
 Art. 2.º Esta
 Emenda Constitucional entra em vigor na data de sua publicação.
@@ -10555,13 +10555,13 @@ Art. 1.º
  Acrescenta-se inciso ao art. 251 da Constituição do Estado, com a
 seguinte redação:
 
-Art. 251. 
+“Art. 251. 
  ............................
 
 .............................................
 
 XIV - promover a adoção de formas alternativas
-renováveis de energia.
+renováveis de energia.”
 
 Art. 2.º Esta
 Emenda Constitucional entra em vigor na data de sua publicação.
@@ -10593,28 +10593,28 @@ parágrafo único do art. 203 do Regimento Interno, promulga a seguinte Emenda
 Constitucional:
 
 Art. 1.º O art.
-177, caput, da Constituição do Estado passa a vigorar com a seguinte redação:
+177, “caput”, da Constituição do Estado passa a vigorar com a seguinte redação:
 
-Art. 177. Os
+“Art. 177. Os
 planos diretores, obrigatórios para as cidades com população de mais de vinte
 mil habitantes e para todos os Municípios integrantes da região metropolitana e
 das aglomerações urbanas, além de contemplar os aspectos de interesse local, de
 respeitar a vocação ecológica, o meio ambiente e o patrimônio cultural, serão
 compatibilizados com as diretrizes do planejamento do desenvolvimento
-regional.
+regional”.
 
 Art. 2.º O §
 1.º do art. 177 da Constituição do Estado passa a vigorar com a seguinte
 redação:
 
-Art. 177. ..........................
+“Art. 177. ..........................
 
 § 1.º Os demais
 Municípios deverão elaborar diretrizes gerais de ocupação do território que
 garantam, através de lei, as funções sociais da cidade e da propriedade, nestas
 incluídas a vocação ecológica, o meio ambiente e o patrimônio cultural.
 
-............................................
+............................................”
 
 Art. 3.º Esta
 Emenda Constitucional entra em vigor 1 (um) ano após sua publicação.
@@ -10649,10 +10649,10 @@ Art. 1.º O
 parágrafo único do art. 223 da Constituição do Estado passa a vigorar com a
 seguinte redação:
 
-Parágrafo único. 
+“Parágrafo único. 
  Os planos diretores e as diretrizes gerais de ocupação dos territórios
 municipais disporão, necessariamente, sobre a proteção do patrimônio histórico
-e cultural.
+e cultural.”
 
 Art. 2.º Esta
 Emenda Constitucional entra em vigor 1 (um) ano após sua publicação.
@@ -10687,12 +10687,12 @@ Constitucional:
 Art. 1.º Acrescenta-se inciso ao art. 251 da
 Constituição do Estado, com a seguinte redação:
 
-Art. 251. ...........................
+“Art. 251. ...........................
 
 .............................................
 
 XV - estimular a criação de Reservas Particulares do
-Patrimônio Natural (RPPNs).
+Patrimônio Natural (RPPNs).”
 
 Art. 2.º Esta
 Emenda Constitucional entra em vigor na data de sua publicação.
@@ -10728,7 +10728,7 @@ Art. 1.º Fica
 acrescentado um parágrafo que será o 5.º, ao art. 22 da Constituição do Estado
 do Rio Grande do Sul, com a seguinte redação:
 
-Art. 22. 
+“Art. 22. 
  ............................
 
 ............................................
@@ -10737,7 +10737,7 @@ do Rio Grande do Sul, com a seguinte redação:
 alienação ou transferência do controle acionário, bem como a extinção, fusão,
 incorporação ou cisão da Companhia de Processamento de Dados do Estado do Rio
 Grande do Sul - PROCERGS -, dependerá de manifestação favorável da população,
-sob forma de plebiscito.
+sob forma de plebiscito”.
 
 Art. 2.º Esta
 Emenda Constitucional entra em vigor na data de sua publicação.
@@ -10770,13 +10770,13 @@ Art. 1.º
  Acrescenta inciso ao art. 251 da Constituição do Estado, que será o XVI,
 com a seguinte redação:
 
-Art. 251. ..........................
+“Art. 251. ..........................
 
 ............................................
 
 XVI - valorizar
 e preservar o Pampa Gaúcho, sua cultura, patrimônio genético, diversidade de
-fauna e vegetação nativa, garantindo-se a denominação de origem.
+fauna e vegetação nativa, garantindo-se a denominação de origem.”
 
 Art. 2.º Esta
 Emenda Constitucional entra em vigor na data de sua publicação.
@@ -10813,32 +10813,32 @@ Art. 1.º Fica
 acrescentado ao art. 157 da Constituição Estadual um inciso, com a seguinte
 redação:
 
-Art. 157 
+“Art. 157 
  ............................
 
 .............................................
 
-XII - promoção da segurança alimentar e nutricional.
+XII - promoção da segurança alimentar e nutricional.”
 
 Art. 2.º Fica
 acrescentado ao art. 159 da Constituição Estadual um inciso, com a seguinte
 redação:
 
-Art. 159 ...........................
+“Art. 159 ...........................
 
 ............................................
 
-X - a fome.
+X - a fome.”
 
 Art. 3.º O
-caput do art. 190 da Constituição Estadual passa a ter a seguinte redação:
+“caput” do art. 190 da Constituição Estadual passa a ter a seguinte redação:
 
-Art. 190. A
+“Art. 190. A
 Segurança Social é garantida por um conjunto de ações do Estado, dos Municípios
 e da sociedade, destinadas a tornar efetivos os direitos ao trabalho, à
 educação, à alimentação, à cultura, ao desporto, ao lazer, à saúde, à habitação
 e à assistência social, assegurados ao indivíduo pela Constituição Federal,
-guardadas as peculiaridades locais.
+guardadas as peculiaridades locais.”
 
 Art. 4.º Esta
 Emenda Constitucional entra em vigor na data de sua publicação.
@@ -10871,7 +10871,7 @@ Art. 1.º O
 inciso VII do art. 53 da Constituição do Estado passa a vigorar com a seguinte
 redação:
 
-Art. 53. 
+“Art. 53. 
  .............................
 
 .............................................
@@ -10880,12 +10880,12 @@ VII - processar e julgar o Procurador-Geral de
 Justiça, o Procurador-Geral do Estado e o Defensor Público-Geral do Estado nos
 crimes de responsabilidade;
 
-............................................
+...........................................”.
 
 Art. 2.º O
 inciso XIV do art. 82 da Constituição do Estado passa a ter a seguinte redação:
 
-Art. 82. 
+“Art. 82. 
  ............................
 
 ............................................
@@ -10894,12 +10894,12 @@ XIV - nomear o Procurador-Geral do Estado, o
 Procurador-Geral de Justiça e o Defensor Público-Geral do Estado, na forma
 prevista nesta Constituição;
 
-...........................................
+..........................................”.
 
 Art. 3.º O
 inciso VII do art. 93 da Constituição do Estado passa a ter a seguinte redação:
 
-Art. 93. 
+“Art. 93. 
  ............................
 
 ............................................
@@ -10908,13 +10908,13 @@ VII - representar, quando for o caso, aos Conselhos da
 Magistratura, do Ministério Público e da Defensoria Pública do Estado, à
 Seccional da Ordem dos Advogados do Brasil e à Procuradoria-Geral do Estado;
 
-............................................
+...........................................”.
 
 Art. 4.º O
 inciso IV do § 1.º e o inciso VIII do § 2.º do art. 95 da Constituição do
 Estado passam a vigorar com a seguinte redação:
 
-Art. 95. ............................
+“Art. 95. ............................
 
 ............................................
 
@@ -10932,13 +10932,13 @@ IV - o Defensor Público-Geral do Estado;
 
 VIII - o Defensor Público-Geral do Estado;
 
-...........................................
+..........................................”.
 
 Art. 5.º Ficam
 acrescidos ao art. 120 da Constituição do Estado os §§ 1.º, 2.º, 3.º e 4.º,
 renumerando-se o parágrafo único, que passa a ser o § 5.º:
 
-Art. 120. A
+“Art. 120. A
 Defensoria Pública é instituição essencial à função jurisdicional do Estado,
 incumbindo-lhe a orientação jurídica e a defesa, em todos os graus, dos
 necessitados, na forma do art. 5.º, LXXIV, da Constituição Federal,
@@ -10969,13 +10969,13 @@ Defensoria Pública.
 
 § 5.º São
 princípios institucionais da Defensoria Pública a unidade, a indivisibilidade e
-a independência funcional..
+a independência funcional.”.
 
 Art. 6.º Ficam
 acrescidos ao art. 121 da Constituição do Estado os §§ 1.º e incisos I, II,
 III, IV e V, 2.º e 3.º:
 
-Art. 121. ..........................
+“Art. 121. ..........................
 
 § 1.º À
 Defensoria Pública é assegurada autonomia funcional, administrativa e
@@ -11003,16 +11003,16 @@ das vantagens inerentes aos cargos da carreira e dos serviços auxiliares,
 previstos em lei, dar-se-ão por ato do Defensor Público-Geral do Estado.
 
 § 3.º - A Defensoria Pública elaborará sua proposta
-orçamentária dentro dos limites da Lei de Diretrizes Orçamentárias..
+orçamentária dentro dos limites da Lei de Diretrizes Orçamentárias.”.
 
 Art. 7.º O art.
 156 da Constituição do Estado passa a vigorar com a seguinte redação:
 
-Art. 156. Os
+“Art. 156. Os
 recursos correspondentes às dotações orçamentárias destinados aos órgãos dos
 Poderes Legislativo e Judiciário, ao Ministério Público e à Defensoria Pública
 do Estado, incluídos os créditos suplementares e especiais, ser-lhes-ão
-entregues até o dia 20 (vinte) de cada mês..
+entregues até o dia 20 (vinte) de cada mês.”.
 
 Art. 8.º Esta
 Emenda Constitucional entra em vigor na data de sua publicação.
@@ -11058,7 +11058,7 @@ Constitucional:~~
 2.º do art. 74 da Constituição do Estado do Rio Grande do Sul passa a vigorar
 com a seguinte redação:~~
 
-~~Art. 74. .............................~~
+~~“Art. 74. .............................~~
 
 ~~.............................................~~
 
@@ -11070,7 +11070,7 @@ Governador do Estado após aprovação em concurso público de provas e títulos
 realizado pelo Tribunal de Contas, na forma de sua Lei Orgânica, terão as
 mesmas garantias e impedimentos dos Conselheiros, e subsídios que
 corresponderão a noventa e cinco por cento dos subsídios de Conselheiros, e
-quando em substituição a esses, também os mesmos vencimentos do titular.~~
+quando em substituição a esses, também os mesmos vencimentos do titular.”~~
 
 ~~ ~~
 
@@ -11105,15 +11105,15 @@ parágrafo único do art. 203 do Regimento Interno, promulga a seguinte Emenda
 Constitucional:
 
 Art. 1.º O
-caput do art. 50 da Constituição do Estado do Rio Grande do Sul passa a
+“caput” do art. 50 da Constituição do Estado do Rio Grande do Sul passa a
 vigorar com a seguinte redação:
 
-Art. 50. A
+“Art. 50. A
 Assembleia Legislativa reunir-se-á, anualmente, na Capital do Estado, de 1.º de
 fevereiro a 16 de julho e de 1.º de agosto a 22 de dezembro, salvo prorrogação,
 ou convocação extraordinária.
 
-............................................
+............................................”
 
 Art. 2.º Esta
 Emenda Constitucional entra em vigor na data da sua publicação.
@@ -11149,7 +11149,7 @@ Art. 1.º Fica
 acrescentado um parágrafo, que será o 6.º e seus incisos I, II e III, ao art.
 22 da Constituição do Estado do Rio Grande do Sul, com a seguinte redação:
 
-Art. 22. 
+“Art. 22. 
  .............................
 
 .............................................
@@ -11175,7 +11175,7 @@ jurídica em qualquer das empresas referidas no inciso anterior;
 
 III - as empresas resultantes, sucessoras ou
 remanescentes da segregação das atividades da CEEE ficarão sujeitas à consulta
-plebiscitária prevista no § 4.º.
+plebiscitária prevista no § 4.º.”
 
 Art. 2.º Esta
 Emenda Constitucional entra em vigor na data de sua publicação.
@@ -11211,7 +11211,7 @@ Art. 1.º Os
 incisos XXVIII e XXX do art. 53 da Constituição do Estado passam a vigorar com
 a seguinte redação:
 
-Art. 53 
+“Art. 53 
  ..............................
 
 .............................................
@@ -11224,7 +11224,7 @@ escolha de:
 XXX - destituir, por maioria absoluta, o
 Procurador-Geral de Justiça;
 
-.............................................
+.............................................”
 
 Art. 2.º Esta
 Emenda Constitucional entra em vigor na data de sua publicação.
@@ -11254,16 +11254,16 @@ DO ESTADO DO RIO GRANDE DO SUL, nos termos do inciso X do art. 53 da
 Constituição do Estado e parágrafo único do art. 203 do Regimento Interno,
 promulga a seguinte Emenda Constitucional:
 
-Art. 1.º O caput do art. 127 da Constituição do
+Art. 1.º O “caput” do art. 127 da Constituição do
 Estado do Rio Grande do Sul passa a vigorar com a seguinte redação:
 
- Art. 127. O policial civil ou
+“ Art. 127. O policial civil ou
 militar, e os integrantes dos quadros dos servidores penitenciários e do
 Instituto-Geral de Perícias, quando feridos em serviço, terão direito ao
 custeio integral, pelo Estado, das despesas médicas, hospitalares e de
 reabilitação para o exercício de atividades que lhes garantam a subsistência.
 
-.............................................
+.............................................”
 
 Art. 2.º Esta Emenda Constitucional entra em vigor na
 data de sua publicação.
@@ -11303,7 +11303,7 @@ Art. 1.º
  Acrescenta inciso ao art. 13 da Constituição do Estado do Rio Grande do
 Sul, com a seguinte redação:
 
-Art. 13. 
+“Art. 13. 
  ...................................
 
 ...................................................
@@ -11311,7 +11311,7 @@ Sul, com a seguinte redação:
 IX - promover a acessibilidade nas edificações e
 logradouros de uso público e seus entornos, bem como a adaptação dos
 transportes coletivos, para permitir o acesso das pessoas portadoras de
-deficiências ou com mobilidade reduzida.
+deficiências ou com mobilidade reduzida.”
 
 Art. 2.º Esta
 Emenda Constitucional entra em vigor na data de sua publicação.
@@ -11349,7 +11349,7 @@ Art. 1.º Ficam introduzidas alterações nos §§ 1.º e 7.º
 do art. 33 da Constituição do Estado do Rio Grande do Sul, que passam a vigorar
 com a seguinte redação:
 
-Art. 33. .............................
+“Art. 33. .............................
 
 § 1.º A remuneração dos servidores públicos do
 Estado e os subsídios dos membros de qualquer dos Poderes, do Tribunal de
@@ -11369,13 +11369,13 @@ Constituição Federal, fica fixado como limite único, no âmbito de qualquer d
 Poderes, do Ministério Público e do Tribunal de Contas, o subsídio mensal, em
 espécie, dos Desembargadores do Tribunal de Justiça do Estado do Rio Grande do
 Sul, não se aplicando o disposto neste parágrafo aos subsídios dos Deputados
-Estaduais.
+Estaduais.”
 
 Art. 2.º Os incisos XXXI e XXXV do art. 53 da
 Constituição do Estado do Rio Grande do Sul passam a vigorar com a seguinte
 redação:
 
-Art. 53. .............................
+“Art. 53. .............................
 
 .............................................
 
@@ -11392,7 +11392,7 @@ extinção dos cargos, empregos e funções de seus serviços, e a iniciativa de
 para fixação da respectiva remuneração, observados os parâmetros estabelecidos
 na lei de diretrizes orçamentárias, bem como elaborar sua folha de pagamento;
 
-.............................................
+.............................................”
 
 Art. 3.º Esta Emenda Constitucional entra em vigor na
 data de sua publicação.
@@ -11476,7 +11476,7 @@ Art. 1.º O
 inciso I do § 8.º do art. 152 da Constituição do Estado do Rio Grande do Sul
 passa a vigorar com a seguinte redação:
 
-Art. 152. ..........................
+“Art. 152. ..........................
 
 ............................................
 
@@ -11485,14 +11485,14 @@ passa a vigorar com a seguinte redação:
 I - o projeto de lei
 do plano plurianual até 1.º de agosto do primeiro ano do mandato do Governador;
 
-............................................
+............................................”
 
 Art.
 2.º O inciso I do § 9.º do art. 152 da
 Constituição do Estado do Rio Grande do Sul passa a vigorar com a seguinte
 redação:
 
-Art.
+“Art.
 152. ..........................
 
 ............................................
@@ -11503,7 +11503,7 @@ I - o projeto de lei
 do plano plurianual até 1.º outubro do primeiro ano do mandato do Governador, e
 o projeto de lei de diretrizes orçamentárias até 15 de julho de cada ano;
 
-............................................
+............................................”
 
 Art. 3.º Esta Emenda Constitucional entra em vigor na
 data de sua publicação.
@@ -11546,7 +11546,7 @@ Art. 1.º O parágrafo único do art. 142 da Constituição
 do Estado passa a viger como § 1.º, com a seguinte redação, incluindo-se,
 igualmente, o § 2.º no mesmo artigo:
 
-Art. 142. 
+“Art. 142. 
  ..........................
 
 § 1.º O Estado
@@ -11562,7 +11562,7 @@ Natureza, como disposto no Código Tributário Nacional.
 fornecimento das informações disponíveis para os municípios ocorrerá de forma
 continuada, por meio eletrônico, contendo rol de todas as operações com cartões
 de crédito, de débito e outros, ocorridas em seus respectivos territórios, por
-administradora de cartões, na forma do convênio..
+administradora de cartões, na forma do convênio.”.
 
 Art. 2.º Esta
 Emenda Constitucional entra em vigor na data de sua publicação.
@@ -11604,26 +11604,26 @@ introduzidas as seguintes alterações no Título VII da Constituição do Estad
 
 I - o Capítulo V passa a ter o seguinte título:
 
-CAPÍTULO V
+“CAPÍTULO V
 
 DA FAMÍLIA, DA CRIANÇA, DO ADOLESCENTE,
 
 DOS JOVENS, DO IDOSO, DOS ÍNDIOS E DA DEFESA DO
-CONSUMIDOR;
+CONSUMIDOR”;
 
 II - a Seção I do Capítulo V passa a ter o seguinte
 título:
 
- Seção I
+“ Seção I
 
 Da Família, da Criança, do Adolescente,
-da Juventude e do Idoso ;
+da Juventude e do Idoso ”;
 
 III - no art. 260 da Constituição do Estado ficam
-modificados o caput, os incisos II e III e o § 2.º, e acrescentado um inciso,
+modificados o “caput”, os incisos II e III e o § 2.º, e acrescentado um inciso,
 que será o VIII, com a seguinte redação:
 
-Art. 260. O
+“Art. 260. O
 Estado desenvolverá política e programas de assistência social e proteção à
 criança, ao adolescente, ao jovem e ao idoso, portadores ou não de deficiência,
 com a participação de entidades civis, obedecendo aos seguintes preceitos:
@@ -11645,13 +11645,13 @@ deficiência física, sensorial, mental ou múltipla;
 VIII - atenção à juventude, na faixa etária
 compreendida entre 15 e 29 anos, especialmente aqueles em situação de
 vulnerabilidade social, por meio de políticas de fomento à educação, à cultura,
-ao esporte, ao lazer e à geração de oportunidades de trabalho e renda.
+ao esporte, ao lazer e à geração de oportunidades de trabalho e renda.”
 
 § 2.º Ficam
 instituídos o Conselho Estadual do Idoso, o Conselho Estadual da Juventude e o
 Conselho Estadual da Criança e do Adolescente.
 
-.............................................
+.............................................”
 
 Art. 2.º Esta
 Emenda Constitucional entra em vigor na data de sua publicação.
@@ -11692,7 +11692,7 @@ Art. 1.º
  O inciso VI do art. 199 da Constituição do Estado passa a ter a seguinte
 redação:
 
-Art. 199. 
+“Art. 199. 
  ..........................
 
 .............................................
@@ -11700,7 +11700,7 @@ redação:
 VI - prover meios para que, progressivamente, seja
 oferecido horário integral aos alunos do ensino fundamental;
 
-.............................................
+............................................”.
 
 Art. 2.º Esta
 Emenda Constitucional entra em vigor na data de sua publicação.
@@ -11741,14 +11741,14 @@ Art. 1.º Ao
 art. 187 da Constituição do Estado fica incluído um parágrafo, que será o
 único, com a seguinte redação:
 
-Art. 187. 
+“Art. 187. 
  ..........................
 
 Parágrafo único. 
- Para os efeitos do caput e das leis vigentes e subsequentes, os
+ Para os efeitos do “caput” e das leis vigentes e subsequentes, os
 produtores rurais da Agricultura Familiar poderão participar de licitações
 públicas para comercialização de seus produtos com a inscrição estadual de
-produtor rural..
+produtor rural.”.
 
 Art. 2.º 
  Esta Emenda Constitucional entra em vigor na data de sua publicação.
@@ -11787,17 +11787,17 @@ Constitucional:
 Art. 1.º Acrescenta o inciso IX ao art. 199 da
 Constituição do Estado, com a redação abaixo:
 
-Art. 199. ...........................
+“Art. 199. ...........................
 
 .............................................
 
 IX - prover meios para a
-oferta de cursos regulares no ensino superior público..
+oferta de cursos regulares no ensino superior público.”.
 
 Art. 2.º O art. 206 da Constituição do Estado passa a
 ter a seguinte redação:
 
-Art. 206. O sistema estadual de ensino compreende:
+“Art. 206. O sistema estadual de ensino compreende:
 
 I - as instituições de
 ensino mantidas pelo Poder Público Est adual;
@@ -11818,7 +11818,7 @@ regime de colaboração com os sistemas municipais e federal.
 
 § 2.º Na organização do Sistema Estadual de Ensino,
 o Estado definirá com os municípios formas de colaboração, de modo a assegurar
-a universalização do ensino obrigatório..
+a universalização do ensino obrigatório.”.
 
 Art. 3.º Esta Emenda Constitucional entra em vigor na
 data de sua publicação.
@@ -11904,7 +11904,7 @@ promulga a seguinte Emenda Constitucional:
 Art. 1.º O § 3.º do art. 201 da Constituição do Estado
 passa a ter a seguinte redação:
 
-Art. 201. ...........................
+“Art. 201. ...........................
 
 .........................................
 
@@ -11912,7 +11912,7 @@ passa a ter a seguinte redação:
 receita líquida de impostos próprios na manutenção e desenvolvimento do ensino
 superior público e, através de crédito educativo e de bolsa de estudos,
 integral ou parcial, no ensino superior comunitário, cabendo à lei complementar
-regular a alocação e fiscalização deste recurso..
+regular a alocação e fiscalização deste recurso.”.
 
 Art. 2.º Esta Emenda Constitucional entra em vigor na
 data de sua publicação.
@@ -12158,13 +12158,13 @@ Art. 1.º No art. 214 da Constituição do Estado do Rio Grande do
 Sul, ficam alterados o "caput" e os §§ 1.º e 2.º, e acrescentado o §
 4.º, como segue:
 
-Art. 214. O Poder Público garantirá educação especial às
+“Art. 214. O Poder Público garantirá educação especial às
 pessoas com deficiência, em qualquer idade, bem como às pessoas com altas
 habilidades, nas modalidades que se lhes adequarem.
 
 § 1.º É assegurada a implementação de programas
 governamentais para a formação, qualificação e ocupação dos sujeitos a que se
-refere o caput deste artigo.
+refere o “caput” deste artigo.
 
 § 2.º O Poder Público complementará o atendimento
 educacional através de convênios com entidades mantenedoras de escolas que
@@ -12172,13 +12172,13 @@ ofertem educação básica na modalidade educação especial, com igualdade da
 oferta educacional especial, observado o disposto no art. 213 da Constituição
 Federal.
 
-§ 3.º .................................
+§ 3.º ….................................
 
 § 4.º O Poder Executivo fará constar, na lei
 orçamentária anual, os recursos financeiros para apoiar as entidades
 mantenedoras na consecução dos objetivos a que se refere o § 2.º deste artigo,
 inclusive para a cobertura de despesas de custeio parametrizadas pelo número de
-alunos matriculados.
+alunos matriculados.”
 
 Art.
 2.º Esta Emenda Constitucional entra em
@@ -12214,13 +12214,13 @@ Constitucional:
 Art. 1.º Fica acrescentado o inciso XIII ao art.
 176 da Constituição do Estado do Rio Grande do Sul, como segue:
 
-Art. 176. .............................
+“Art. 176. .............................
 
 ..............................................
 
 XIII - promover, em conjunto com o órgão a que se
 refere o art. 235 desta Constituição, a inclusão social, inclusive a
-disponibilização de acesso gratuito e livre à Internet..
+disponibilização de acesso gratuito e livre à Internet.”.
 
 Art. 2.º Esta Emenda Constitucional entra em vigor
 na data de sua publicação.
@@ -12253,7 +12253,7 @@ promulga a seguinte Emenda Constitucional:
 Art. 1.º Fica acrescentado o art. 148-A na Constituição do
 Estado do Rio Grande do Sul, com a seguinte redação:
 
-Art. 148-A. As receitas recebidas da União pelo Estado,
+“Art. 148-A. As receitas recebidas da União pelo Estado,
 decorrentes da participação no resultado ou da compensação financeira pela
 exploração de petróleo e gás natural de que trata o § 1.º do art. 20 da Constituição
 Federal, constituirão um Fundo Estadual para o Desenvolvimento Social, na forma
@@ -12262,7 +12262,7 @@ da lei.
 Parágrafo único. O Estado aplicará os recursos do Fundo de que
 trata este artigo no montante de 75% (setenta e cinco por cento) na área da
 educação pública, com prioridade para a educação básica, e 25% (vinte e cinco
-por cento) na área da saúde..
+por cento) na área da saúde.”.
 
 Art. 2.º Esta Emenda Constitucional entra em vigor na data de
 sua publicação.
@@ -12307,19 +12307,19 @@ Art. 1.º O
 § 4.º do art. 22 da Constituição do Estado do Rio Grande do Sul passa a ter a
 seguinte redação:
 
-Art. 22.
+“Art. 22.
 ..........................
 
 ..........................................
 
 § 4.º A
 alienação, transferência do controle acionário, cisão, incorporação, fusão ou
-extinção da Companhia Estadual de Energia Elétrica  CEEE , Companhia
-Rio-grandense de Mineração  CRM  e da Companhia de Gás do Estado do Rio
-Grande do Sul  SULGÁS  somente poderão ser realizadas após manifestação
+extinção da Companhia Estadual de Energia Elétrica – CEEE –, Companhia
+Rio-grandense de Mineração – CRM – e da Companhia de Gás do Estado do Rio
+Grande do Sul – SULGÁS – somente poderão ser realizadas após manifestação
 favorável da população expressa em consulta plebiscitária.
 
-...........................................
+..........................................”.
 
 Art. 2.º
 Esta Emenda Constitucional entra em vigor na data de sua publicação.
@@ -12361,11 +12361,11 @@ do art. 53 da Constituição do Estado e parágrafo único do art. 203 do Regime
 Interno, promulga a seguinte Emenda Constitucional:
 
 Art. 1.º
-Fica inserido o Capítulo III  Do Instituto-Geral de Perícias  no Título IV 
-Da Ordem Pública  da Constituição do Estado do Rio Grande do Sul, conforme
+Fica inserido o Capítulo III – Do Instituto-Geral de Perícias – no Título IV –
+Da Ordem Pública – da Constituição do Estado do Rio Grande do Sul, conforme
 segue:
 
-TÍTULO IV
+“TÍTULO IV
 
 DA ORDEM
 PÚBLICA
@@ -12394,7 +12394,7 @@ integrantes das carreiras do quadro de pessoal do Instituto-Geral de Perícias
 terão regime de trabalho de tempo integral.
 
 § 3.º Lei
-Complementar organizará o Instituto-Geral de Perícias..
+Complementar organizará o Instituto-Geral de Perícias.”.
 
 Art. 2.º
 Esta Emenda Constitucional entra em vigor na data de sua publicação.
@@ -12433,11 +12433,11 @@ promulga a seguinte Emenda Constitucional:
 Art. 1.º O art. 129 da Constituição
 do Estado do Rio Grande do Sul passa a ter a seguinte redação:
 
-Art. 129. À Brigada
+“Art. 129. À Brigada
 Militar, dirigida pelo Comandante-Geral, oficial da ativa do quadro da Polícia
 Militar, do último posto da carreira, de livre escolha, nomeação e exoneração
 pelo Governador do Estado, incumbem a polícia ostensiva, a preservação da ordem
-pública e a polícia judiciária militar..
+pública e a polícia judiciária militar.”.
 
 Art. 2.º Esta Emenda Constitucional
 entra em vigor na data de sua publicação.
@@ -12479,13 +12479,13 @@ Art. 1.º Fica acrescentado o § 3.º
 ao art. 209 da Constituição do Estado do Rio Grande do Sul, com a seguinte
 redação:
 
-Art. 209. ....................................
+“Art. 209. ....................................
 
 ......................................................
 
 § 3.º O ensino da língua
 espanhola, de matrícula facultativa, constituirá disciplina obrigatória das
-escolas públicas de ensino fundamental e médio..
+escolas públicas de ensino fundamental e médio.”.
 
 Art. 2.º Esta Emenda Constitucional entra em vigor na data de sua
 publicação.
@@ -12528,7 +12528,7 @@ servidores estaduais, alterando o § 4.º e incluindo o § 5.º ao art. 33 da
 Constituição do Estado do Rio Grande do Sul, renumerando-se os demais, com a
 seguinte redação:
 
-Art. 33.
+“Art. 33.
 ...............................
 
 ...............................................
@@ -12546,7 +12546,7 @@ anos, contado da data de requerimento do pedido pelo servidor, para a concessão
 da licença capacitação, sendo que, em caso de descumprimento do prazo, haverá a
 conversão em pecúnia.
 
-................................................
+...............................................”.
 
 Art. 2.º Ficam asseguradas ao servidor as
 licenças-prêmio já adquiridas, bem como a integralização, com base no regime
@@ -12594,14 +12594,14 @@ promulga a seguinte Emenda Constitucional:
 Art. 1.º O art. 37 da
 Constituição do Estado passa a ter a seguinte redação:
 
-Art. 37. O tempo de
+“Art. 37. O tempo de
 contribuição federal, estadual ou municipal será contado para efeito de
 aposentadoria e o tempo de serviço correspondente para efeito de
 disponibilidade.
 
 Parágrafo único. A lei
 não poderá estabelecer qualquer forma de contagem de tempo de contribuição
-fictício, ressalvado o direito adquirido..
+fictício, ressalvado o direito adquirido.”.
 
 Art. 2.º Fica
 assegurada a contagem integral do tempo de serviço público federal, estadual e
@@ -12704,21 +12704,21 @@ do Rio Grande do Sul, ficam introduzidas as seguintes modificações:
 I - fica acrescido o § 3.º ao art.
 27, com a seguinte redação:
 
-Art. 27. .............................
+“Art. 27. .............................
 
 .............................................
 
 .............................................
 
 § 3.º Aos
-representantes de que trata o inciso II do caput fica assegurada a
+representantes de que trata o inciso II do “caput” fica assegurada a
 remuneração do cargo, vedado o pagamento de vantagens de caráter temporário ou
-vinculadas ao exercício de função de confiança ou de cargo em comissão.;
+vinculadas ao exercício de função de confiança ou de cargo em comissão.”;
 
-II - os incisos I e V do caput do
+II - os incisos I e V do “caput” do
 art. 29 passam a ter a seguinte redação:
 
-Art. 29. ............................
+“Art. 29. ............................
 
 I - remuneração total
 nunca inferior ao salário mínimo fixado pela União para os trabalhadores
@@ -12729,12 +12729,12 @@ urbanos e rurais;
 V - salário-família ou
 abono familiar para os dependentes do servidor de baixa renda, na forma da lei;
 
-.............................................;
+.............................................”;
 
 III - ficam acrescidos
 os §§ 6.º e 7.º ao art. 31, com a seguinte redação:
 
-Art. 31. 
+“Art. 31. 
  ............................
 
 .............................................
@@ -12750,12 +12750,12 @@ preterição, na forma da lei.
 § 7.º As progressões de nível dentro de uma mesma
 classe da carreira ocorrerão em momento definido mediante juízo de conveniência
 e oportunidade da Administração Pública, ressalvadas aquelas decorrentes de
-critérios exclusivamente objetivos, na forma da lei.;
+critérios exclusivamente objetivos, na forma da lei.”;
 
 IV - ficam acrescidos os §§ 9.º e
 10 ao art. 33, com a seguinte redação:
 
-Art. 33. .............................
+“Art. 33. .............................
 
 .............................................
 
@@ -12766,13 +12766,13 @@ acréscimos ulteriores.
 § 10. É vedada a incorporação de vantagens de
 caráter temporário ou vinculadas ao exercício de função de confiança ou de
 cargo em comissão à remuneração do cargo efetivo ou aos proventos de
-inatividade.;
+inatividade.”;
 
 V - o art. 38 passa a ter a
 seguinte redação:
 
-Art. 38. Os servidores públicos vinculados ao Regime
-Próprio de Previdência Social do Estado do Rio Grande do Sul  RPPS/RS  serão
+“Art. 38. Os servidores públicos vinculados ao Regime
+Próprio de Previdência Social do Estado do Rio Grande do Sul – RPPS/RS – serão
 aposentados aos 62 (sessenta e dois) anos de idade, se mulher, e aos 65
 (sessenta e cinco) anos de idade, se homem, observados o tempo de contribuição
 e os demais requisitos estabelecidos em lei complementar.
@@ -12796,28 +12796,28 @@ requisitos ou critérios diferenciados.
 § 4.º Leis disciplinarão as regras para a concessão
 de aposentadoria, pensão por morte, abono de permanência, bem como disporão
 sobre as contribuições para o custeio do RPPS/RS e a forma de cálculo e de
-reajuste dos benefícios previdenciários.;
+reajuste dos benefícios previdenciários.”;
 
 VI - o art. 39 passa a ter a
 seguinte redação:
 
-Art. 39. Os ocupantes do cargo de professor, desde que
+“Art. 39. Os ocupantes do cargo de professor, desde que
 comprovem tempo de efetivo exercício das funções de magistério na educação
 infantil e no ensino fundamental e médio, estabelecidos em lei complementar,
 terão idade mínima à aposentadoria reduzida em 5 (cinco) anos em relação às
 idades mínimas exigidas aos demais servidores públicos, observado o disposto na
-Constituição Federal.;
+Constituição Federal.”;
 
 VII - o art. 40 passa
 a ter a seguinte redação:
 
-Art. 40. Lei estabelecerá as normas e os prazos para
-análise dos requerimentos de aposentadoria.;
+“Art. 40. Lei estabelecerá as normas e os prazos para
+análise dos requerimentos de aposentadoria.”;
 
 VIII - o art. 41 passa a ter a
 seguinte redação:
 
-Art. 41. O RPPS/RS tem caráter contributivo e
+“Art. 41. O RPPS/RS tem caráter contributivo e
 solidário, mediante a contribuição do Estado e dos servidores civis e dos
 militares, ativos, inativos e pensionistas, observados critérios que preservem
 o equilíbrio financeiro e atuarial.
@@ -12831,16 +12831,16 @@ Federal.
 
 § 2.º Os órgãos colegiados do órgão gestor único
 serão compostos paritariamente por representantes dos segurados e do Estado, na
-forma da lei.;
+forma da lei.”;
 
 IX - fica acrescido o art. 41-A,
 com a seguinte redação:
 
-Art. 41-A. O Estado manterá órgão ou entidade de
+“Art. 41-A. O Estado manterá órgão ou entidade de
 assistência à saúde aos seus servidores e dependentes, mediante contribuição,
 na forma da lei.
 
-Parágrafo único. O órgão ou a entidade de que trata o caput
+Parágrafo único. O órgão ou a entidade de que trata o “caput”
 poderá, mediante a devida contrapartida, baseada em cálculo atuarial que
 assegure o equilíbrio financeiro, verificado anualmente mediante revisão dos
 termos contratuais, firmar contrato para a prestação de cobertura assistencial
@@ -12852,13 +12852,13 @@ I - entidades ou dos
 dos municípios; e
 
 II - entidades de
-registro e fiscalização profissional, inclusive as de natureza autárquica sui
-generis.;
+registro e fiscalização profissional, inclusive as de natureza autárquica “sui
+generis”.”;
 
-X - o inciso I do caput e o § 1.º
+X - o inciso I do “caput” e o § 1.º
 do art. 46 passam a ter a seguinte redação:
 
-Art. 46. .............................
+“Art. 46. .............................
 
 I - remuneração
 especial do trabalho que exceder à jornada de 40 (quarenta) horas semanais e
@@ -12870,16 +12870,16 @@ outras vantagens que a lei determinar;
 disposto no art. 42, § 1.º, da Constituição Federal, sobre as matérias do art.
 142, § 3.º, inciso X, da Constituição Federal.
 
-.............................................;
+.............................................”;
 
 XI - o art. 47 passa a ter a
 seguinte redação:
 
-Art. 47. Aplicam-se aos servidores militares do Estado
+“Art. 47. Aplicam-se aos servidores militares do Estado
 as normas pertinentes da Constituição Federal e as gerais que a União, no
 exercício de sua competência, editar, bem como o disposto nos arts. 29, I, II,
-III, V, IX, X, XI, XII e XIII; 31, §§ 6.º e 7.º; 32, § 1.º; 33,  caput e §§ 1.º, 2.º, 3.º, 4.º, 9.º e
-10; 35; 36; 37; 38, § 3.º; 40; 41; 42; 43; 44 e 45 desta Constituição..
+III, V, IX, X, XI, XII e XIII; 31, §§ 6.º e 7.º; 32, § 1.º; 33, “ caput” e §§ 1.º, 2.º, 3.º, 4.º, 9.º e
+10; 35; 36; 37; 38, § 3.º; 40; 41; 42; 43; 44 e 45 desta Constituição.”.
 
 Art. 2.º Até que entre em vigor a lei complementar de
 que trata o § 1.º do art. 46 da Constituição do Estado, aplicam-se aos
@@ -12919,7 +12919,7 @@ a entrada em vigor desta Emenda Constitucional, observado o disposto nos §§ 1.
 e 2.º deste artigo.
 
 § 1.º As vantagens por tempo de serviço de que trata o
-caput deste artigo cujo período aquisitivo esteja em curso serão concedidas,
+“caput” deste artigo cujo período aquisitivo esteja em curso serão concedidas,
 em percentual igual ao tempo de serviço em anos, à razão de 1% (um por cento)
 ao ano, computados até a data de entrada em vigor desta Emenda Constitucional,
 cabendo o pagamento somente ao implemento do tempo de serviço público
@@ -12930,7 +12930,7 @@ como um ano completo.
 § 2.º Em caso de novo provimento de cargo efetivo,
 inclusive mediante promoção, ou de cargo em comissão, após a entrada em vigor
 desta Emenda Constitucional, as vantagens temporais adquiridas, nos termos da
-parte final do caput e do § 1.º deste artigo, incidirão, observado o
+parte final do “caput” e do § 1.º deste artigo, incidirão, observado o
 percentual correspondente, sobre o vencimento básico do cargo que venha a ser
 ocupado, exceto quanto àqueles remunerados por meio de subsídio.
 
@@ -12948,7 +12948,7 @@ equivalentes à remuneração integral do cargo efetivo e tenham ingressado no
 serviço público até 31 de dezembro de 2003, vedada a incorporação à remuneração
 do servidor em atividade, bem como a percepção de proventos em valor superior
 ao da remuneração do cargo efetivo acrescida das parcelas de que trata o
-caput percebidas no momento da aposentadoria.
+“caput” percebidas no momento da aposentadoria.
 
 Art. 5.º A concessão de aposentadoria ao servidor público
 vinculado ao RPPS/RS e de pensão por morte aos respectivos dependentes será
@@ -12961,7 +12961,7 @@ data em que foram atendidos os requisitos para a concessão da aposentadoria ou
 da pensão por morte.
 
 Parágrafo único. Os proventos de aposentadoria devidos ao
-servidor público a que se refere o caput deste artigo e as pensões por morte
+servidor público a que se refere o “caput” deste artigo e as pensões por morte
 devidas aos seus dependentes serão calculados e reajustados de acordo com a
 legislação em vigor à época em que foram atendidos os requisitos nela
 estabelecidos para a concessão desses benefícios.
@@ -13037,10 +13037,10 @@ da Constituição do Estado e parágrafo único do art. 203 do Regimento Interno
 promulga a seguinte Emenda Constitucional:
 
 Art. 1.º Na Constituição do Estado do Rio Grande do
-Sul, no art. 19, é dada nova redação ao caput e acrescido o § 3.º, conforme
+Sul, no art. 19, é dada nova redação ao “caput” e acrescido o § 3.º, conforme
 segue:
 
-Art. 19. A administração pública direta e indireta de
+“Art. 19. A administração pública direta e indireta de
 qualquer dos Poderes do Estado e dos municípios, visando à promoção do bem
 público e à prestação de serviços à comunidade e aos indivíduos que a compõem,
 observará os princípios da legalidade, da moralidade, da impessoalidade, da
@@ -13054,7 +13054,7 @@ economicidade, da motivação, da transparência e o seguinte:
 § 3.º Cabe à administração pública, na forma da
 lei, gerenciar a documentação governamental, desenvolver plataformas digitais e
 adotar as providências para franquear sua consulta a quem dela necessite, bem
-como realizar os procedimentos administrativos com ampla transparência..
+como realizar os procedimentos administrativos com ampla transparência.”.
 
 Art. 2.º Esta Emenda Constitucional entra em vigor na
 data de sua publicação.
@@ -13138,11 +13138,11 @@ Constitucional:
 Art. 1.º Na Constituição do Estado do Rio Grande do
 Sul, o art. 259 passa a ter a seguinte redação:
 
-Art. 259. As unidades estaduais públicas de
+“Art. 259. As unidades estaduais públicas de
 conservação são consideradas patrimônio público inalienável, permitidas
 concessões para iniciativa privada, atividades ou empreendimentos públicos ou
 privados, cuja gestão deverá observar o princípio da sustentabilidade e
-respeitar seus planos de manejo..
+respeitar seus planos de manejo.”.
 
 Art. 2.º Esta Emenda Constitucional entra em vigor na
 data de sua publicação.
@@ -13182,19 +13182,19 @@ I
 - no art.
 124, fica incluído o inciso V, com a seguinte redação:
 
-Art.
+“Art.
 124 . ........................
 
 ..........................................
 
 V
-- Polícia Penal.;
+- Polícia Penal.”;
 
 II
 - o art. 127
 passa a ter a seguinte redação:
 
-Art.
+“Art.
 127. O policial civil e militar, o
 bombeiro militar e os servidores dos quadros do Instituto-Geral de Perícias e
 da Polícia Penal, quando feridos em serviço, terão direito ao custeio integral,
@@ -13206,12 +13206,12 @@ Parágrafo
 extraordinária do servidor integrante dos quadros da Polícia Civil, do
 Instituto-Geral de Perícias e da Polícia Penal que morrer ou ficar
 permanentemente inválido em virtude de lesão sofrida em serviço, bem como, na
-mesma situação, praticar ato de bravura.;
+mesma situação, praticar ato de bravura.”;
 
 III - no Título IV, em seu Capítulo I, ficam incluídos
 a Seção V e o art. 136-A, com a seguinte redação:
 
-TÍTULO IV
+“TÍTULO IV
 
 DA ORDEM PÚBLICA
 
@@ -13240,12 +13240,12 @@ concurso público de provas ou de provas e títulos.
 
 § 2.º Poderão
 ser objeto de execução indireta as atividades materiais acessórias,
-instrumentais ou complementares desenvolvidas em estabelecimentos penais.;
+instrumentais ou complementares desenvolvidas em estabelecimentos penais.”;
 
 IV
 - o art. 137 passa a ter a seguinte redação:
 
-Art.
+“Art.
 137. A política penitenciária do Estado,
 cujo objetivo é a reintegração social das pessoas presas, terá como
 prioridades:
@@ -13278,21 +13278,21 @@ de trabalho e educação às pessoas presas e aos egressos.
 §
 2.º Na medida de suas possibilidades, a
 pessoa presa ressarcirá ao Estado as despesas decorrentes da execução da pena e
-da medida de segurança.;
+da medida de segurança.”;
 
 V
 - o art. 138
 passa a ter a seguinte redação:
 
-Art.
+“Art.
 138. Lei disporá acerca dos requisitos
-para o cargo de diretor de estabelecimento penal..
+para o cargo de diretor de estabelecimento penal.”.
 
 Art.
 2.º A Polícia Penal, vinculada ao órgão
 administrador do sistema penal do Estado, encarregada da segurança dos
 estabelecimentos penais, será estruturada a partir da transformação da
-Superintendência dos Serviços Penitenciários  Susepe , na forma da lei.
+Superintendência dos Serviços Penitenciários – Susepe , na forma da lei.
 
 Art. 3.º O
 preenchimento dos cargos dos quadros de servidores da Polícia Penal será feito,
@@ -13350,15 +13350,15 @@ II
 - fica incluído o § 2.º, com a seguinte
 redação:
 
-Art. 6.º .............................
+“Art. 6.º .............................
 
 § 1.º ...................................
 
-§ 2.º Os símbolos do Estado de que trata o caput
+§ 2.º Os símbolos do Estado de que trata o “caput”
 deste artigo são protegidos por esta Constituição e sua alteração somente se
 dará mediante os critérios estabelecidos em lei que disponha sobre a forma e a
 apresentação dos símbolos do Estado, aprovada por maioria absoluta dos membros
-da Assembleia Legislativa..
+da Assembleia Legislativa.”.
 
 Art.
 2.º Esta
@@ -13397,11 +13397,11 @@ Art. 1.º Na
 Constituição do Estado do Rio Grande do Sul, fica incluído o art. 163-A, com a
 seguinte redação:
 
-Art. 163-A. 
+“Art. 163-A. 
  Compete ao Estado explorar, na forma da lei, diretamente ou mediante
 concessão, permissão ou autorização, a infraestrutura e os serviços de
 transporte ferroviário que não transponham os limites de seu território, nem
-interliguem diretamente portos brasileiros..
+interliguem diretamente portos brasileiros.”.
 
 Art. 2.º Esta
 Emenda Constitucional entra em vigor na data de sua publicação.
@@ -13439,14 +13439,14 @@ Art. 1.º Na
 Constituição do Estado do Rio Grande do Sul, o parágrafo único do art. 235
 passa a ter a seguinte redação:
 
-Art. 235. 
+“Art. 235. 
  .........................................
 
 Parágrafo único. 
  A política e a pesquisa científica e tecnológica basear-se-ão no
 respeito à vida, à saúde, à dignidade humana, à integridade mental do ser
 humano e aos valores culturais do povo, na proteção, controle e recuperação do
-meio ambiente, e no aproveitamento dos recursos naturais..
+meio ambiente, e no aproveitamento dos recursos naturais.”.
 
 Art. 2.º Esta Emenda
 Constitucional entra em vigor na data de sua publicação.
@@ -13483,7 +13483,7 @@ promulga a seguinte Emenda Constitucional:
 Art. 1.º Na Constituição do Estado do Rio Grande do
 Sul, fica incluído o § 13 no art. 149, com a seguinte redação:
 
-Art. 149. ...........................
+“Art. 149. ...........................
 
 .............................................
 
@@ -13494,25 +13494,25 @@ observadas as normas de finanças públicas, recursos e ações destinadas ao
 fomento do turismo, da cultura e do desporto, reconhecendo-os como vetores
 estratégicos de desenvolvimento econômico e social do Estado e utilizando como
 critério orientador o potencial de arrecadação do Imposto sobre Bens e Serviços
- IBS  decorrente do consumo nos destinos que atraiam eventos e festividades
-de grande fluxo de visitantes regionais e internacionais..
+– IBS – decorrente do consumo nos destinos que atraiam eventos e festividades
+de grande fluxo de visitantes regionais e internacionais.”.
 
 Art. 2.º No art. 227 da Constituição do Estado do Rio Grande do
 Sul, fica acrescentado o parágrafo único, com a seguinte redação:
 
-Art. 227. ...........................
+“Art. 227. ...........................
 
 Parágrafo único. O Estado incentivará e apoiará a realização de
 eventos e manifestações culturais que possuam reconhecido potencial de atração
 de público externo, podendo, para tanto, destinar recursos provenientes de leis
 de incentivo à cultura para projetos que visem a esse objetivo, em articulação
-com a política estadual de turismo..
+com a política estadual de turismo.”.
 
 Art. 3.º No art. 232 da Constituição do Estado do Rio
 Grande do Sul, o parágrafo único passa a ser o § 1.º e fica acrescentado o §
 2.º, com a seguinte redação:
 
-Art. 232. ............................
+“Art. 232. ............................
 
 ..............................................
 
@@ -13522,13 +13522,13 @@ Grande do Sul, o parágrafo único passa a ser o § 1.º e fica acrescentado o �
 eventos desportivos com grande potencial de atração de público externo,
 podendo, para tanto, destinar recursos orçamentários para incentivo ao esporte
 e para projetos que visem a esse objetivo, em articulação com a política estadual
-de turismo..
+de turismo.”.
 
 Art. 4.º No art. 240 da Constituição do Estado do Rio
 Grande do Sul, fica incluído o inciso VIII ao § 1.º, é dada nova redação ao §
 2.º e ficam acrescentados os §§ 3.º e 4.º, conforme segue:
 
-Art. 240.
+“Art. 240.
 .............................
 
 § 1.º .....................................
@@ -13560,8 +13560,8 @@ municipal para dispor sobre a gestão de suas receitas e despesas.
 § 3.º As iniciativas previstas neste artigo, em
 conjunto com as políticas públicas de desenvolvimento rural e de fomento a
 produtos gaúchos com controle de origem, poderão ser incentivadas e financiadas
-por fundo próprio e, inclusive, pelo Fundo de Desenvolvimento do Turismo 
-FUNDETUR  a que se refere o § 4.º deste artigo, e estender-se-ão e serão
+por fundo próprio e, inclusive, pelo Fundo de Desenvolvimento do Turismo –
+FUNDETUR – a que se refere o § 4.º deste artigo, e estender-se-ão e serão
 incentivadas no meio rural, em especial junto às agroindústrias, visando à
 diversificação, à agregação de valor econômico, à permanência de famílias no
 campo e à valorização dos produtos, das paisagens e da cultura local, com a
@@ -13572,12 +13572,12 @@ com o objetivo de aumentar o fluxo turístico e a geração de renda nas
 comunidades rurais.
 
 § 4.º Fica estabelecido em nível constitucional o
-Fundo de Desenvolvimento do Turismo  FUNDETUR, com o objetivo de promover e
+Fundo de Desenvolvimento do Turismo – FUNDETUR, com o objetivo de promover e
 financiar, de forma continuada e sustentável, programas, projetos e ações de
 desenvolvimento, promoção mercadológica, inteligência de mercado,
 infraestrutura dedicada, qualificação das atividades nos territórios vinculados
 ao turismo, incluído o apoio às operações e ao ordenamento de Instâncias de
-Governança Regional  IGRs, observado o que segue:
+Governança Regional – IGRs, observado o que segue:
 
 I - lei específica, em
 conformidade com o art. 146 desta Constituição e a legislação de
@@ -13610,13 +13610,13 @@ sociedade civil e com o apoio das instituições, promoverá a integração dos
 calendários de festividades culturais e de eventos de grande porte, inclusive
 os desportivos, visando à potencialização dos recursos orçamentários alocados
 setorialmente e os respectivos benefícios fiscais, a fim de incentivar o fluxo
-turístico e as viagens regionais e internacionais..
+turístico e as viagens regionais e internacionais.”.
 
 Art. 5.º No Título VII, o Capítulo II da Constituição
 do Estado do Rio Grande do Sul passa a vigorar acrescido da Seção VII e do art.
 240-A, com a seguinte redação:
 
-Seção VII
+“Seção VII
 
 Da Transversalidade da Estratégia Fiscal Setorial
 
@@ -13625,7 +13625,7 @@ para o Desenvolvimento Econômico e Social
 Art. 240-A. Fica reconhecida a centralidade turística do
 princípio do destino, introduzido pela Emenda Constitucional Federal n.º 132,
 de 20 de dezembro de 2023, cabendo ao Estado adotar medidas para assegurar que
-o Imposto sobre Bens e Serviços  IBS  tenha potencializada sua arrecadação
+o Imposto sobre Bens e Serviços – IBS – tenha potencializada sua arrecadação
 derivada do fluxo turístico, seja este internacional, regional ou local,
 abrangendo viagens, bem como eventos e festividades culturais e desportivas,
 incrementando o consumo local e regional, observadas as seguintes diretrizes:
@@ -13634,7 +13634,7 @@ I - adoção de ações de
 formação e qualificação direcionadas à população, em conjunto ou em parceria
 com instituições nacionais de formação vinculadas ao Sistema S, com especial
 atenção à integração de alunos do ensino fundamental, do ensino médio e da Educação
-de Jovens e Adultos  EJA, com o objetivo de capacitá-los para o aprimoramento
+de Jovens e Adultos – EJA, com o objetivo de capacitá-los para o aprimoramento
 e a colaboração na elevação da qualidade dos serviços oferecidos aos
 visitantes;
 
@@ -13690,14 +13690,14 @@ presente Seção por meio de lei complementar, estabelecendo os critérios e
 mecanismos de controle social para garantir a efetividade e a transparência na
 aplicação dos recursos, bem como para monitorar os resultados alcançados em
 termos de desenvolvimento turístico, cultural, desportivo e econômico do
-Estado..
+Estado.”.
 
 Art. 6.º No Ato das Disposições Constitucionais
 Transitórias da Constituição do Estado, fica acrescentado o art. 68, com a
 seguinte redação:
 
-Art. 68. Para o exercício fiscal de 2027, e em virtude
-da integração do Imposto sobre Serviços de Qualquer Natureza  ISSQN  na base
+“Art. 68. Para o exercício fiscal de 2027, e em virtude
+da integração do Imposto sobre Serviços de Qualquer Natureza – ISSQN – na base
 de cálculo do IBS pela Emenda Constitucional Federal n.º 132/23, o Estado do
 Rio Grande do Sul terá como meta orçamentária destinar montante de suas
 receitas próprias para o fomento do turismo, tomando como referência a
@@ -13711,7 +13711,7 @@ estrita observância às normas de finanças públicas e responsabilidade fiscal
 não vinculação de receitas e à autonomia municipal, terão como parâmetro base,
 para o orçamento fiscal do exercício de 2027, até um quinto do montante
 programado para as receitas dos municípios gaúchos advindas do ISSQN, no
-exercício fiscal de 2026..
+exercício fiscal de 2026.”.
 
 Art. 7.º Esta Emenda Constitucional entra em vigor na
 data de sua publicação, produzindo efeitos orçamentários e financeiros
@@ -13850,7 +13850,7 @@ da AL (art.54, § 1.º)
 (art. 53)
 
 - fixação da remuneração dos
-Deputados, Governador, Vice  Governador e Secretários (art. 53, XXXI)
+Deputados, Governador, Vice – Governador e Secretários (art. 53, XXXI)
 
 - Mesa (art. 53, XXXIII e 54,
 §§ 1.º e 2.º)
@@ -13915,7 +13915,7 @@ civis (A.D.C.T., art.60)
 - fixação e modificação do
 efetivo: competência (art. 52, IV)
 
-- nomeação do Comandante 
+- nomeação do Comandante –
 Geral (art. 129)
 
 - organização (art.131)
@@ -13940,7 +13940,7 @@ Calamidade
 pública
 
 - programas de prevenção e
-socorro (art. 164, caput)
+socorro (art. 164, “caput”)
 
 - sistema estadual de Defesa
 Civil (art. 164, § único)
@@ -14419,7 +14419,7 @@ pertinentes às sociedades de economia mista (art. 21, § 1.º)
 sindical (art. 25, § 2.º)
 
 - representantes dos
-empregados na diretoria (art. 25, caput)
+empregados na diretoria (art. 25, “caput”)
 
 Estabilidade
 
@@ -14583,12 +14583,12 @@ Governador
 (arts. 53, IV, e 81)
 
 - competência (arts. 52; 58,
-II; 59, caput; 60; 62; 66, §§ 1.º e 5.º e 82)
+II; 59, “caput”; 60; 62; 66, §§ 1.º e 5.º e 82)
 
 - eleição e posse (art. 79)
 
 - impedimento e substituição
-(art. 80, caput e § 1.º)
+(art. 80, “caput” e § 1.º)
 
 - julgamento (art. 84)
 
@@ -14726,7 +14726,7 @@ Isonomia
 de remuneração entre Polícia Civil e Brigada Militar (art. 46, § 5.º)
 
 -
-de vencimentos (arts 31, caput e 33, caput e § 1.º)
+de vencimentos (arts 31, “caput” e 33, “caput” e § 1.º)
 
 J
 
@@ -15066,7 +15066,7 @@ Patrimônio
 público
 
 -
-unidades estaduais públicas de conservação: inalienabilidade (art. 259, caput)
+unidades estaduais públicas de conservação: inalienabilidade (art. 259, “caput”)
 
 Penitenciárias
 
@@ -15214,7 +15214,7 @@ Legislativo
 - ver também ASSEMBLEIA
 LEGISLATIVA
 
-- ano legislativo (art. 50, caput )
+- ano legislativo (art. 50, “caput” )
 
 - censo de servidores: em
 1991 (A.D.C.T., art. 64)
@@ -15253,14 +15253,14 @@ competência (art. 134, § único)
 133, § único)
 
 - Chefe de Polícia: nomeação
-e exoneração (art.133, caput)
+e exoneração (art.133, “caput”)
 
 - Delegado de Polícia:
 carreira, vencimentos (art. 135)
 
 - organização, garantias,
 direitos e deveres: lei complementar (art. 134, 
- caput)
+ “caput”)
 
 - policial ferido em serviço
 (art. 127)
@@ -15350,7 +15350,7 @@ femininas (art. 139)
 - direção dos
 estabelecimentos penais (art. 138)
 
-- objetivo (art. 137, caput)
+- objetivo (art. 137, “caput”)
 
 - prioridades (art.137, I, II
 e III)
@@ -15448,7 +15448,7 @@ de Justiça
 - destituição (art. 108, §
 2.º)
 
-- nomeação (art. 108, caput
+- nomeação (art. 108, “caput”
 e § 1.º)
 
 - parecer nas ações de
@@ -15460,7 +15460,7 @@ inconstitucionalidade (art. 95, § 3.º)
 Procurador(es)
 do Estado
 
-- carreira (art. 116, caput
+- carreira (art. 116, “caput”
 e § 1.º)
 
 - prerrogativas (art. 118)
@@ -15474,12 +15474,12 @@ Procurador-Geral
 do Estado
 
 - chefe da Procuradoria-Geral
-do Estado (art. 117, caput)
+do Estado (art. 117, “caput”)
 
 - nomeação (arts. 82, XIV e
-117, caput)
+117, “caput”)
 
-- prerrogativas (art. 117, caput)
+- prerrogativas (art. 117, “caput”)
 
 - representa o Estado nas
 citações (art. 117, § único)
@@ -15714,7 +15714,7 @@ Serviços
 públicos
 
 - prestação: diretamente pelo
-Estado ou por particulares, através de licitação (art. 163, caput)
+Estado ou por particulares, através de licitação (art. 163, “caput”)
 
 Servidor
 público
@@ -15804,7 +15804,7 @@ de classificação dos cargos públicos (arts. 31 e 33, §§ 1.º a 3.º)
 pensionistas (art. 36)
 
 - pagamento da remuneração
-mensal até o último dia do mês trabalhado (art. 35, caput)
+mensal até o último dia do mês trabalhado (art. 35, “caput”)
 
 - participação paritária de
 representantes na formulação da política salarial (art. 27, § 2.º)
@@ -15816,7 +15816,7 @@ representantes na formulação da política salarial (art. 27, § 2.º)
 3.º, 4.º e 6.º)
 
 - previdência social e
-assistência médica (art. 41, caput e
+assistência médica (art. 41, “caput” e
 §§ 1.º e 2.º)
 
 - proíbe a discriminação
@@ -15947,7 +15947,7 @@ de economia mista
 sindical (art. 25, § 2.º)
 
 - representantes dos
-empregados na diretoria (art. 25, caput)
+empregados na diretoria (art. 25, “caput”)
 
 T
 

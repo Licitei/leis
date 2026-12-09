@@ -28,5 +28,7 @@ jobs:
       - uses: actions/checkout@ea165f8d65b6e75b540449e92b4886f43607fa02
       - name: Testes da checagem
         run: python3 scripts/acervo/conferir_caracteres.py --testar
-      - name: Nenhum caractere de controle fora de \t \n \r nos .md
+      - name: Nenhum caractere de controle (C0 fora de \t \n \r, DEL, C1) nos .md
         run: python3 scripts/acervo/conferir_caracteres.py federal estaduais municipais
+      - name: Transcrições manuais presentes
+        run: python3 scripts/acervo/conferir_transcricoes.py

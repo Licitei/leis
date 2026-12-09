@@ -32,6 +32,8 @@ jobs:
           key: ${{ runner.os }}-formal-cargo-${{ hashFiles('scripts/formal/Cargo.lock') }}
           restore-keys: |
             ${{ runner.os }}-formal-cargo-
+      - name: Documentação separa o verificador dos pilotos
+        run: python3 scripts/formal/testes/conferir_docs.py
       - name: Testes unitários
         run: cargo test --locked --manifest-path scripts/formal/Cargo.toml
       - name: Testes do núcleo sem Z3

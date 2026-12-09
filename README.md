@@ -12,11 +12,11 @@ Pendências e contribuições são acompanhadas nas [issues](https://github.com/
 
 ## Verificação formal
 
-O [verificador formal](scripts/formal/) confere estrutura, remissões, condições numéricas, datas e técnica legislativa do acervo, com certificados SMT-LIB e Lean 4 conferidos por kernel. Uso, regras de contagem de prazos e limites do modelo estão no [README da ferramenta](scripts/formal/README.md).
+O [verificador formal](scripts/formal/) aponta remissões quebradas, datas de citação divergentes, datas impossíveis, algarismos que divergem do extenso, condições impossíveis, faixas com lacuna ou sobreposição e falhas de técnica legislativa no acervo. Só os achados de condições e faixas levam certificado (SMT-LIB revalidado com cvc5); os demais são sustentados por testes e por um conjunto de achados conferidos à mão. O [README da ferramenta](scripts/formal/README.md) diz o que é checado e como; pilotos em Lean e Kani estão em [EXPERIMENTOS.md](scripts/formal/EXPERIMENTOS.md).
 
 ## Checagem de texto
 
-[`scripts/acervo/conferir_caracteres.py`](scripts/acervo/conferir_caracteres.py) falha se algum `.md` em `federal/`, `estaduais/` ou `municipais/` tiver caractere de controle fora de `\t`, `\n` e `\r` (form feed do `pdftotext`, lixo de PDFs sem camada de texto). Roda no workflow [`acervo-texto.yml`](.github/workflows/acervo-texto.yml); `--testar` roda os casos embutidos.
+[`scripts/acervo/conferir_caracteres.py`](scripts/acervo/conferir_caracteres.py) falha se algum `.md` em `federal/`, `estaduais/` ou `municipais/` tiver caractere de controle fora de `\t`, `\n` e `\r` (form feed do `pdftotext`, lixo de PDFs sem camada de texto, controles C1 U+0080–U+009F deixados por cp1252 mal convertido). Roda no workflow [`acervo-texto.yml`](.github/workflows/acervo-texto.yml); `--testar` roda os casos embutidos.
 
 ## Licença
 
