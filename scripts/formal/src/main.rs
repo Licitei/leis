@@ -1605,6 +1605,7 @@ mod tests {
             redacao_anterior: false,
             redacao_posterior: false,
             composta: false,
+            faixa: false,
         };
         let mut b = a.clone();
         b.ext.as_mut().unwrap().tipo = "decreto".into();

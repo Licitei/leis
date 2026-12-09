@@ -160,6 +160,7 @@ pub struct Remissao {
     pub redacao_anterior: bool,
     pub redacao_posterior: bool,
     pub composta: bool,
+    pub faixa: bool,
 }
 
 #[derive(Debug)]
@@ -421,6 +422,7 @@ pub fn extrair(n: &Norma) -> (Vec<Remissao>, Vec<Citacao>, Vec<DataImpossivel>) 
                         redacao_anterior,
                         redacao_posterior,
                         composta,
+                        faixa: false,
                     });
                 }
             }
@@ -431,7 +433,7 @@ pub fn extrair(n: &Norma) -> (Vec<Remissao>, Vec<Citacao>, Vec<DataImpossivel>) 
                 let lista = &c["lista"];
                 let Some((escopo, ext)) = alvo(&c, s, false) else { continue };
                 let qualificador = c.name("self").or_else(|| c.name("anexo")).map(|m| m.as_str().to_lowercase());
-                for (it, composta) in artigos_da_lista(lista) {
+                for (it, composta, faixa) in artigos_da_lista(lista) {
                     rems.push(Remissao {
                         linha: i,
                         trecho: c[0].to_string(),
@@ -444,6 +446,7 @@ pub fn extrair(n: &Norma) -> (Vec<Remissao>, Vec<Citacao>, Vec<DataImpossivel>) 
                         redacao_anterior,
                         redacao_posterior,
                         composta,
+                        faixa,
                     });
                 }
             }
@@ -465,6 +468,7 @@ pub fn extrair(n: &Norma) -> (Vec<Remissao>, Vec<Citacao>, Vec<DataImpossivel>) 
                             redacao_anterior,
                             redacao_posterior,
                             composta,
+                            faixa: false,
                         });
                     }
                 }
@@ -509,28 +513,33 @@ pub fn extrair(n: &Norma) -> (Vec<Remissao>, Vec<Citacao>, Vec<DataImpossivel>) 
     (rems, cits, datas)
 }
 
-fn artigos_da_lista(lista: &str) -> Vec<(String, bool)> {
-    let mut itens = Vec::new();
+fn artigos_da_lista(lista: &str) -> Vec<(String, bool, bool)> {
+    let mut itens: Vec<(String, bool, bool)> = Vec::new();
     let mut anterior = None;
     for m in RE_ITEM.captures_iter(lista) {
         let n = sem_milhar(&m[1]);
         let faixa = m.get(0).unwrap().range();
         let sufixo = m.get(2).map(|m| m.as_str());
         let mut composta = false;
+        let mut em_faixa = false;
         if let Some((p, fim, None)) = anterior {
             if sufixo.is_none() && matches!(lista[fim..faixa.start].trim(), "a" | "até") && n > p {
+                em_faixa = true;
+                if let Some(item) = itens.last_mut() {
+                    item.2 = true;
+                }
                 if n - p > 50 {
-                    if let Some((_, inicio_composto)) = itens.last_mut() {
+                    if let Some((_, inicio_composto, _)) = itens.last_mut() {
                         *inicio_composto = true;
                     }
                     composta = true;
                 } else {
-                    itens.extend((p + 1..n).map(|k: u32| (k.to_string(), false)));
+                    itens.extend((p + 1..n).map(|k: u32| (k.to_string(), false, true)));
                 }
             }
         }
         anterior = Some((n, faixa.end, sufixo));
-        itens.push((chave(n, sufixo), composta));
+        itens.push((chave(n, sufixo), composta, em_faixa));
     }
     itens
 }
@@ -701,8 +710,8 @@ mod tests {
         let (rems, _, _) = extrair(&parse("arts. 68 a 71 e 100, 101 e 104 desta Lei"));
         let alvos: Vec<_> = rems.iter().map(|r| r.alvo.as_str()).collect();
         assert_eq!(alvos, ["art:68", "art:69", "art:70", "art:71", "art:100", "art:101", "art:104"]);
-        assert_eq!(artigos_da_lista("1 até 60"), [("1".into(), true), ("60".into(), true)]);
-        assert_eq!(artigos_da_lista("1-A a 4"), [("1-A".into(), false), ("4".into(), false)]);
+        assert_eq!(artigos_da_lista("1 até 60"), [("1".into(), true, true), ("60".into(), true, true)]);
+        assert_eq!(artigos_da_lista("1-A a 4"), [("1-A".into(), false, false), ("4".into(), false, false)]);
     }
 
     #[test]

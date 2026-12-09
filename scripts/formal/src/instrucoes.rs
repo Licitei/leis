@@ -14,6 +14,7 @@ pub enum OperacaoInstrucao {
     Revogacao,
     RenumeracaoImplicita,
     SubstituicaoTrecho,
+    ReorganizacaoAgrupamentos,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -62,7 +63,7 @@ static RE_LINK_MD: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"\[([^\]]+)\]\([^)]+\)").unwrap());
 
 static RE_INICIO_ART: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r#"^["“”]?\s*(?:Art\.|Artigo)\s*(?:\d|\.)"#).unwrap());
+    LazyLock::new(|| Regex::new(r#"^["“”]?\s*(?:Art\.|Ar\.|Artigo)\s*(?:\d|\.)"#).unwrap());
 static RE_INICIO_PAR: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r#"^["“”]?\s*(?:§\s*\d|Par[áa]grafo\s+[úÚ]nico)"#).unwrap());
 static RE_PAR_REMISSIVO: LazyLock<Regex> = LazyLock::new(|| {
@@ -127,14 +128,14 @@ static RE_COMANDO: LazyLock<Regex> = LazyLock::new(|| {
 static RE_ART_PL: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r#"(?i)^\s*Art\.\s*(\d+)(?:º|°)?"#).unwrap());
 static RE_NOVO_BLOCO_ART: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r#"^["“”]\s*Art\.\s*(?:\d|\.)"#).unwrap());
+    LazyLock::new(|| Regex::new(r#"^["“”]\s*(?:Art\.|Ar\.)\s*(?:\d|\.)"#).unwrap());
 
 fn novo_bloco_art(s: &str) -> bool {
     RE_NOVO_BLOCO_ART.is_match(s) || (RE_ART_BLOCO.is_match(s) && s.contains("...."))
 }
 static RE_ART_BLOCO: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(
-        r#"^["“”]?\s*Art\.\s*(\d{1,3}(?:\.\d{3})+|\d+)(?:º|°)?(?:[-–]\s*([A-Z]{1,2}))?\.?\s*(.*)$"#,
+        r#"^["“”]?\s*(?:Art\.|Ar\.)\s*(\d{1,3}(?:\.\d{3})+|\d+)(?:º|°)?(?:[-–]\s*([A-Z]{1,2}))?\.?\s*(.*)$"#,
     )
     .unwrap()
 });
@@ -322,7 +323,7 @@ fn operacao_modo(modo: &str) -> OperacaoInstrucao {
 
 static RE_REVOGA_ALVO: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(concat!(
-        r"(?i)(?P<tipo>Lei\s+Complementar|Lei|Decreto-Lei|Decreto|Medida\s+Provis[óo]ria|Emenda\s+Constitucional)",
+        r"(?i)(?P<tipo>Lei\s+Complementar|Decreto-Lei|Medida\s+Provis[óo]ria|Emenda\s+Constitucional|Lei|Decreto)",
         r"\s+n[º°o.]?\s*(?P<num>[\d.]+)(?:\s*,\s*de\s+(?P<data>[^,\.;]+))?"
     ))
     .unwrap()
@@ -400,6 +401,294 @@ fn caminho_revogado(prefixo: &str) -> Vec<String> {
     out
 }
 
+static RE_ART_TOKEN_LISTA: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"(\d{1,3}(?:\.\d{3})+|\d+)(?:º|°)?(?:[-–]([A-Z]{1,2}))?").unwrap()
+});
+static RE_ROMANO_TOKEN_LISTA: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"\b([IVXLCDM]{1,8})\b").unwrap());
+static RE_NUMERO_TOKEN_LISTA: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"\b(\d{1,2})\s*(?:º|°)?").unwrap());
+
+fn separador_e_faixa(sep: &str) -> bool {
+    let x = sep.trim().to_lowercase();
+    x == "a" || x == "ao" || x == "até" || x == "ate" || x.ends_with(" ao") || x.ends_with(" a") || x.ends_with(" até")
+}
+
+fn expandir_artigos_expr(expr: &str) -> Vec<String> {
+    let mut out = Vec::new();
+    let mut anterior: Option<(u32, Option<String>, usize)> = None;
+    for c in RE_ART_TOKEN_LISTA.captures_iter(expr) {
+        let n = sem_milhar(&c[1]);
+        let suf = c.get(2).map(|m| m.as_str().to_string());
+        let pos = c.get(0).unwrap().start();
+        let mut incluir = true;
+        if let Some((p, ps, fim)) = anterior {
+            if suf.is_none() && ps.is_none() && n > p && separador_e_faixa(&expr[fim..pos]) {
+                for k in p + 1..n {
+                    let x = k.to_string();
+                    if !out.contains(&x) {
+                        out.push(x);
+                    }
+                }
+            }
+        }
+        let x = chave(n, suf.as_deref());
+        if incluir && !out.contains(&x) {
+            out.push(x);
+        }
+        incluir = false;
+        let _ = incluir;
+        anterior = Some((n, suf, c.get(0).unwrap().end()));
+    }
+    out
+}
+
+fn expandir_romanos_lista(texto: &str) -> Vec<u32> {
+    let mut out = Vec::new();
+    let mut anterior: Option<(u32, usize)> = None;
+    for c in RE_ROMANO_TOKEN_LISTA.captures_iter(texto) {
+        let Some(n) = romano(&c[1]) else {
+            continue;
+        };
+        let pos = c.get(0).unwrap().start();
+        if let Some((p, fim)) = anterior {
+            if n > p && separador_e_faixa(&texto[fim..pos]) {
+                out.extend(p + 1..n);
+            }
+        }
+        if !out.contains(&n) {
+            out.push(n);
+        }
+        anterior = Some((n, c.get(0).unwrap().end()));
+    }
+    out
+}
+
+fn expandir_numeros_lista(texto: &str) -> Vec<u32> {
+    let mut out = Vec::new();
+    let mut anterior: Option<(u32, usize)> = None;
+    for c in RE_NUMERO_TOKEN_LISTA.captures_iter(texto) {
+        let Ok(n) = c[1].parse::<u32>() else {
+            continue;
+        };
+        let pos = c.get(0).unwrap().start();
+        if let Some((p, fim)) = anterior {
+            if n > p && separador_e_faixa(&texto[fim..pos]) {
+                out.extend(p + 1..n);
+            }
+        }
+        if !out.contains(&n) {
+            out.push(n);
+        }
+        anterior = Some((n, c.get(0).unwrap().end()));
+    }
+    out
+}
+
+fn limpar_segmento_revogado(s: &str) -> &str {
+    s.trim()
+        .trim_start_matches(|c: char| c.is_whitespace())
+        .trim_start_matches("e ")
+        .trim_end_matches(['.', ',', ' '])
+}
+
+fn caminhos_segmento_revogado(segmento: &str) -> Vec<String> {
+    let segmento = limpar_segmento_revogado(segmento);
+    if segmento.is_empty() {
+        return Vec::new();
+    }
+    let (expr, qualificadores) = match segmento.split_once(',') {
+        Some((a, b)) => (a, b),
+        None => (segmento, ""),
+    };
+    let artigos = expandir_artigos_expr(expr);
+    if artigos.is_empty() {
+        return Vec::new();
+    }
+    if qualificadores.trim().is_empty() {
+        return artigos.into_iter().map(|a| format!("art:{a}")).collect();
+    }
+    let lower = qualificadores.to_lowercase();
+    let par_unico = lower.contains("parágrafo único") || lower.contains("paragrafo unico");
+    let pos_par = lower.find('§');
+    let pos_inc = lower.find("inciso");
+    let pars = pos_par
+        .map(|p| expandir_numeros_lista(&qualificadores[p..]))
+        .unwrap_or_default();
+    let incs = pos_inc
+        .map(|p| expandir_romanos_lista(&qualificadores[p..]))
+        .unwrap_or_default();
+    let itens = lower
+        .find("itens")
+        .or_else(|| lower.find("item "))
+        .map(|p| expandir_numeros_lista(&qualificadores[p..]))
+        .unwrap_or_default();
+    let mut out = Vec::new();
+    for art in artigos {
+        let base = format!("art:{art}");
+        let mut adicionou = false;
+        if par_unico {
+            out.push(format!("{base}/par:unico"));
+            adicionou = true;
+        }
+        for p in &pars {
+            out.push(format!("{base}/par:{p}"));
+            adicionou = true;
+        }
+        let inc_sob_par = pos_par.is_some_and(|pp| pos_inc.is_some_and(|pi| pp < pi)) && pars.len() == 1;
+        let mut caminhos_inc = Vec::new();
+        for i in &incs {
+            if inc_sob_par {
+                caminhos_inc.push(format!("{base}/par:{}/inc:{i}", pars[0]));
+            } else {
+                caminhos_inc.push(format!("{base}/inc:{i}"));
+            }
+        }
+        if itens.is_empty() {
+            for cam in caminhos_inc {
+                out.push(cam);
+                adicionou = true;
+            }
+        } else {
+            for inc in caminhos_inc {
+                for item in &itens {
+                    out.push(format!("{inc}/item:{item}"));
+                    adicionou = true;
+                }
+            }
+        }
+        if !adicionou {
+            out.push(base);
+        }
+    }
+    out
+}
+
+fn caminhos_revogados_multilinha(prefixo: &str) -> Vec<String> {
+    let lower = prefixo.to_lowercase();
+    let Some(pos) = lower.rfind("art.") .or_else(|| lower.rfind("arts.")) else {
+        return Vec::new();
+    };
+    let mut lista = &prefixo[pos..];
+    if let Some(p) = lista.find(char::is_whitespace) {
+        lista = &lista[p..];
+    }
+    let mut out = Vec::new();
+    for parte in lista.split(';') {
+        out.extend(caminhos_segmento_revogado(parte));
+    }
+    out.sort();
+    out.dedup();
+    out
+}
+
+fn instrucao_revogacao_item(
+    item: &str,
+    linha: usize,
+    ordem: usize,
+    artigo_pl: Option<String>,
+) -> Option<Instrucao> {
+    let mut alvos = RE_REVOGA_ALVO.captures_iter(item).collect::<Vec<_>>();
+    let a = alvos.pop()?;
+    let alvo = alvo(&a);
+    let ini = a.get(0).map(|m| m.start()).unwrap_or(0);
+    let prefixo = &item[..ini];
+    let mut cams = caminhos_revogados_multilinha(prefixo);
+    if cams.is_empty() {
+        if prefixo.to_lowercase().contains("art") {
+            return None;
+        }
+        cams.push("integral".into());
+    }
+    let dispositivos = cams
+        .into_iter()
+        .map(|caminho| DispositivoInstrucao {
+            caminho,
+            texto: String::new(),
+            linha,
+            reticencias: false,
+            reticencias_apos: false,
+            vetado: false,
+        })
+        .collect::<Vec<_>>();
+    Some(Instrucao {
+        ordem,
+        artigo_pl,
+        operacao: OperacaoInstrucao::Revogacao,
+        alvo,
+        comando: item.trim().to_string(),
+        dispositivos,
+        linha,
+    })
+}
+
+fn instrucao_agrupamentos(
+    item: &str,
+    linha: usize,
+    ordem: usize,
+    artigo_pl: Option<String>,
+) -> Option<Instrucao> {
+    let lower = item.to_lowercase();
+    if !(lower.contains("agrupamentos de artigos") && lower.contains("livro iv")) {
+        return None;
+    }
+    let a = RE_REVOGA_ALVO.captures_iter(item).last()?;
+    Some(Instrucao {
+        ordem,
+        artigo_pl,
+        operacao: OperacaoInstrucao::ReorganizacaoAgrupamentos,
+        alvo: alvo(&a),
+        comando: item.trim().to_string(),
+        dispositivos: vec![DispositivoInstrucao {
+            caminho: "livro:iv/agrupamentos".into(),
+            texto: item.trim().to_string(),
+            linha,
+            reticencias: false,
+            reticencias_apos: false,
+            vetado: false,
+        }],
+        linha,
+    })
+}
+
+fn revogacoes_multilinha(
+    linhas: &[String],
+    inicio: usize,
+    ordem_base: usize,
+) -> Option<(Vec<Instrucao>, usize)> {
+    let ln = &linhas[inicio];
+    if !ln.to_lowercase().contains("revogam-se:") {
+        return None;
+    }
+    let artigo_pl = RE_ART_PL.captures(ln).map(|x| x[1].to_string());
+    let mut itens = Vec::new();
+    let mut j = inicio + 1;
+    while j < linhas.len() {
+        let x = &linhas[j];
+        let lower = x.to_lowercase();
+        if lower.starts_with("justificação") || RE_ART_PL.is_match(x) {
+            break;
+        }
+        if RE_INICIO_INC.is_match(x) || lower.starts_with("parágrafo único") || lower.starts_with("paragrafo unico") {
+            itens.push(x.clone());
+        } else if let Some(ult) = itens.last_mut() {
+            ult.push(' ');
+            ult.push_str(x);
+        }
+        j += 1;
+    }
+    let mut out = Vec::new();
+    for item in itens {
+        let ordem = ordem_base + out.len() + 1;
+        if let Some(x) = instrucao_agrupamentos(&item, inicio + 1, ordem, artigo_pl.clone()) {
+            out.push(x);
+        } else if let Some(x) = instrucao_revogacao_item(&item, inicio + 1, ordem, artigo_pl.clone()) {
+            out.push(x);
+        }
+    }
+    Some((out, j))
+}
+
 fn revogacoes_na_linha(ln: &str, linha: usize, ordem_base: usize) -> Vec<Instrucao> {
     let Some(verbo) = RE_VERBO_REVOGA.find(ln) else {
         return Vec::new();
@@ -462,7 +751,10 @@ pub fn extrair(texto: &str) -> Vec<Instrucao> {
                 bloco.push(b);
                 j += 1;
                 if fecha {
-                    if j < linhas.len() && novo_bloco_art(&linhas[j]) {
+                    if j < linhas.len()
+                        && (novo_bloco_art(&linhas[j])
+                            || linhas[j].trim_start().starts_with(['“', '"']))
+                    {
                         continue;
                     }
                     break;
@@ -475,18 +767,25 @@ pub fn extrair(texto: &str) -> Vec<Instrucao> {
                 .map(|x| x[1].to_string());
             let operacao = operacao_modo(modo);
             let dispositivos = parse_bloco(&bloco, i + 2);
-            let renumera = operacao == OperacaoInstrucao::NovaRedacao
-                && dispositivos
-                    .iter()
-                    .any(|d| d.caminho.matches('/').count() == 0 && d.caminho.starts_with("art:"))
-                && dispositivos.iter().any(|d| d.caminho.ends_with("/par:1"))
-                && !dispositivos
-                    .iter()
-                    .any(|d| d.caminho.ends_with("/par:unico"));
-            let artigo_renumera = dispositivos
+            let mut artigos_renumera = Vec::new();
+            if operacao == OperacaoInstrucao::NovaRedacao {
+                for d in dispositivos.iter().filter(|d| d.caminho.ends_with("/par:1")) {
+                    if let Some(art) = d.caminho.split('/').next() {
+                        let unico = format!("{art}/par:unico");
+                        if !dispositivos.iter().any(|x| x.caminho == unico)
+                            && !artigos_renumera.iter().any(|x| x == art)
+                        {
+                            artigos_renumera.push(art.to_string());
+                        }
+                    }
+                }
+            }
+            let total_artigos = dispositivos
                 .iter()
-                .find(|d| d.caminho.matches('/').count() == 0 && d.caminho.starts_with("art:"))
-                .map(|d| d.caminho.clone());
+                .filter_map(|d| d.caminho.split('/').next())
+                .collect::<std::collections::HashSet<_>>()
+                .len();
+            let renumera = !artigos_renumera.is_empty() && total_artigos <= 3;
             out.push(Instrucao {
                 ordem: out.len() + 1,
                 artigo_pl: artigo_pl.clone(),
@@ -497,12 +796,12 @@ pub fn extrair(texto: &str) -> Vec<Instrucao> {
                 linha: i + 1,
             });
             if renumera {
-                if let Some(art) = artigo_renumera {
+                for art in artigos_renumera {
                     out.push(Instrucao {
                         ordem: out.len() + 1,
-                        artigo_pl,
+                        artigo_pl: artigo_pl.clone(),
                         operacao: OperacaoInstrucao::RenumeracaoImplicita,
-                        alvo,
+                        alvo: alvo.clone(),
                         comando: ln.clone(),
                         dispositivos: vec![DispositivoInstrucao {
                             caminho: format!("{art}/par:unico"),
@@ -521,6 +820,11 @@ pub fn extrair(texto: &str) -> Vec<Instrucao> {
         }
         let lower = ln.to_lowercase();
         if lower.contains("revog") && RE_ART_PL.is_match(ln) {
+            if let Some((xs, j)) = revogacoes_multilinha(&linhas, i, out.len()) {
+                out.extend(xs);
+                i = j;
+                continue;
+            }
             out.extend(revogacoes_na_linha(ln, i + 1, out.len()));
         }
         i += 1;
@@ -776,6 +1080,46 @@ mod tests {
             ins.iter().any(|x| {
                 x.operacao == OperacaoInstrucao::RenumeracaoImplicita
                     && x.dispositivos[0].caminho == "art:10/par:unico"
+            }),
+            "{ins:?}"
+        );
+    }
+
+    #[test]
+    fn revogacao_multilinha_expande_normas_dispositivos_faixas_e_agrupamentos() {
+        let t = "Art. 20. Revogam-se:\nI - a Lei nº 8.971, de 29 de dezembro de 1994;\nVII - os arts. 447, § 1º e incisos I, II, III e IV; 610; 639; 733; 734, §§ 1º, 2º e 3º; 760, incisos I e II e §§ 1º e 2º, todos da Lei nº 13.105, de 16 de março de 2015 (Código de Processo Civil);\nX - os arts. 181 e 182 do Decreto-Lei nº 2.848, de 7 de dezembro de 1940 (Código Penal); e\nXI - os arts. 1.039 ao 1.041; 1.783-A, §§ 4º ao 5; e 2.042, todos da Lei nº 10.406, de 10 de janeiro de 2002 (Código Civil).\nParágrafo único. Ficam suprimidos todos os agrupamentos de artigos do Livro IV da Parte Especial da Lei nº 10.406, de 10 de janeiro de 2002 (Código Civil), existentes até a vigência desta Lei, sejam Títulos, Subtítulos, Capítulos ou Seções, passando o referido Livro IV a vigorar com os agrupamentos constantes do art. 1º desta Lei.\nJUSTIFICAÇÃO";
+        let ins = extrair(t);
+        assert!(ins.iter().any(|x| x.alvo.numero == "8971" && x.dispositivos.iter().any(|d| d.caminho == "integral")), "{ins:?}");
+        let cpc = ins.iter().find(|x| x.alvo.numero == "13105").unwrap_or_else(|| panic!("{ins:?}"));
+        let cams: Vec<_> = cpc.dispositivos.iter().map(|d| d.caminho.as_str()).collect();
+        for esperado in ["art:447/par:1", "art:447/par:1/inc:1", "art:610", "art:734/par:3", "art:760/inc:2", "art:760/par:2"] {
+            assert!(cams.contains(&esperado), "{esperado} ausente em {cams:?}");
+        }
+        let cp = ins.iter().find(|x| x.alvo.numero == "2848").unwrap_or_else(|| panic!("{ins:?}"));
+        assert_eq!(cp.alvo.tipo, "decreto-lei", "{cp:?}");
+        let cc = ins.iter().filter(|x| x.alvo.numero == "10406" && x.operacao == OperacaoInstrucao::Revogacao).last().unwrap_or_else(|| panic!("{ins:?}"));
+        let cams: Vec<_> = cc.dispositivos.iter().map(|d| d.caminho.as_str()).collect();
+        for esperado in ["art:1039", "art:1040", "art:1041", "art:1783-A/par:4", "art:1783-A/par:5", "art:2042"] {
+            assert!(cams.contains(&esperado), "{esperado} ausente em {cams:?}");
+        }
+        assert!(ins.iter().any(|x| x.operacao == OperacaoInstrucao::ReorganizacaoAgrupamentos), "{ins:?}");
+    }
+
+    #[test]
+    fn renumeracao_implicita_em_bloco_misto_acompanha_o_artigo_com_paragrafos() {
+        let t = "Art. 1º A Lei nº 14.133, de 1º de abril de 2021, passa a vigorar com a seguinte redação:\n“Art. 5. Texto preservado.\nParágrafo único. Texto.”\n“Art. 10. Texto.\n§ 1º Novo texto.\n§ 2º Outro.” (NR)";
+        let ins = extrair(t);
+        assert!(
+            ins.iter().any(|x| {
+                x.operacao == OperacaoInstrucao::RenumeracaoImplicita
+                    && x.dispositivos[0].caminho == "art:10/par:unico"
+            }),
+            "{ins:?}"
+        );
+        assert!(
+            !ins.iter().any(|x| {
+                x.operacao == OperacaoInstrucao::RenumeracaoImplicita
+                    && x.dispositivos[0].caminho == "art:5/par:unico"
             }),
             "{ins:?}"
         );

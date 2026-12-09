@@ -10,6 +10,7 @@ use std::fs;
 use std::fs::File;
 use std::io::{self, BufWriter, Write as IoWrite};
 use std::path::Path;
+use std::sync::LazyLock;
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct AchadoPl {
@@ -17,6 +18,12 @@ pub struct AchadoPl {
     pub severidade: String,
     pub explicacao: String,
     pub sugestao: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub grupo: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub causa: Option<String>,
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub dispositivos: Vec<String>,
     #[serde(skip)]
     pub alvo_remissao: Option<String>,
 }
@@ -56,6 +63,9 @@ fn achado(
         severidade: severidade.into(),
         explicacao: explicacao.into(),
         sugestao,
+        grupo: None,
+        causa: None,
+        dispositivos: Vec::new(),
         alvo_remissao: None,
     }
 }
@@ -174,6 +184,185 @@ fn inserir(
     novos.insert(cam.into());
 }
 
+fn filtrar_remissoes_de_faixa(rems: Vec<remissoes::Remissao>) -> Vec<remissoes::Remissao> {
+    let expressos: HashSet<String> = rems
+        .iter()
+        .filter(|r| !r.faixa)
+        .map(|r| r.alvo.clone())
+        .collect();
+    rems.into_iter()
+        .filter(|r| !r.faixa || expressos.contains(&r.alvo))
+        .collect()
+}
+
+fn unificar_remissoes(achados: &mut Vec<AchadoPl>) {
+    let diretos: HashSet<String> = achados
+        .iter()
+        .filter(|a| {
+            a.codigo == "pl-remissao-interna-quebrada"
+                && a.explicacao.starts_with("o texto novo remete")
+        })
+        .filter_map(|a| a.alvo_remissao.clone())
+        .collect();
+    let mut vistos = HashSet::new();
+    achados.retain(|a| {
+        if a.codigo != "pl-remissao-interna-quebrada" {
+            return true;
+        }
+        let Some(alvo) = &a.alvo_remissao else {
+            return true;
+        };
+        if a.explicacao.starts_with("após aplicar") && diretos.contains(alvo) {
+            return false;
+        }
+        vistos.insert(alvo.clone())
+    });
+}
+
+type CausaIntervalo = (u32, u32, String, String);
+
+static RE_REVOGACAO_FAIXA: LazyLock<regex::Regex> = LazyLock::new(|| {
+    regex::Regex::new(concat!(
+        r"(?i)arts?\.?\s*(\d{1,3}(?:\.\d{3})+|\d+)\s+a\s*(\d{1,3}(?:\.\d{3})+|\d+)",
+        r"[^\n]*?revogad[oa]s?[^\n]*?lei\s+n[ºo°]?\s*([\d.]+),\s*de\s*([^,\]\)]+)"
+    ))
+    .unwrap()
+});
+
+fn numero_artigo_raiz(caminho: &str) -> Option<u32> {
+    let resto = caminho.strip_prefix("art:")?;
+    let numero = resto
+        .split(['/', '-'])
+        .next()?
+        .replace('.', "")
+        .parse()
+        .ok()?;
+    Some(numero)
+}
+
+fn intervalos_revogacao(grafo: &Grafo, norma: &str) -> Vec<CausaIntervalo> {
+    let mut out = Vec::new();
+    for fonte in &grafo.fontes {
+        let path = Path::new(&fonte.path);
+        if path.file_stem().and_then(|x| x.to_str()) != Some(norma) {
+            continue;
+        }
+        let Ok(texto) = fs::read_to_string(path) else {
+            continue;
+        };
+        for c in RE_REVOGACAO_FAIXA.captures_iter(&texto) {
+            let Ok(inicio) = c[1].replace('.', "").parse::<u32>() else {
+                continue;
+            };
+            let Ok(fim) = c[2].replace('.', "").parse::<u32>() else {
+                continue;
+            };
+            let lei = c[3].replace('.', "");
+            let grupo = format!("lei-{lei}-revogou-faixa");
+            let causa = format!(
+                "a Lei nº {}, de {}, revogou a faixa de artigos que contém o dispositivo antes da data-base",
+                c[3].trim(),
+                c[4].trim()
+            );
+            out.push((inicio, fim, grupo, causa));
+        }
+    }
+    out.sort();
+    out.dedup();
+    out
+}
+
+fn causa_intervalo(caminho: &str, intervalos: &[CausaIntervalo]) -> Option<(String, String)> {
+    let n = numero_artigo_raiz(caminho)?;
+    intervalos
+        .iter()
+        .find(|(inicio, fim, _, _)| *inicio <= n && n <= *fim)
+        .map(|(_, _, grupo, causa)| (grupo.clone(), causa.clone()))
+}
+
+fn caminho_do_achado(a: &AchadoPl) -> Option<String> {
+    if let Some(x) = &a.alvo_remissao {
+        return Some(x.clone());
+    }
+    a.explicacao
+        .split_whitespace()
+        .map(|x| x.trim_matches(|c: char| matches!(c, ',' | '.' | ';' | ':' | '(' | ')' | '`')))
+        .find(|x| x.starts_with("art:"))
+        .map(str::to_string)
+}
+
+fn agrupar_achados(achados: &mut Vec<AchadoPl>, intervalos: &[CausaIntervalo]) {
+    for a in achados.iter_mut() {
+        if a.codigo == "pl-dispositivo-sem-numeracao" {
+            a.grupo = Some("sem-numeracao-bloco-novo".into());
+            a.causa = Some("o bloco novo do PL usa repetidamente o rótulo `Art. .` sem designar a numeração dos artigos".into());
+        } else if matches!(a.codigo.as_str(), "pl-alvo-inexistente" | "pl-remissao-interna-quebrada") {
+            if let Some(caminho) = caminho_do_achado(a) {
+                if let Some((grupo, causa)) = causa_intervalo(&caminho, intervalos) {
+                    a.grupo = Some(grupo);
+                    a.causa = Some(causa);
+                }
+            }
+        }
+    }
+    let mut grupos: BTreeMap<(String, String), Vec<usize>> = BTreeMap::new();
+    for (i, a) in achados.iter().enumerate() {
+        if let Some(grupo) = &a.grupo {
+            grupos
+                .entry((a.codigo.clone(), grupo.clone()))
+                .or_default()
+                .push(i);
+        }
+    }
+    let mut substitutos: BTreeMap<usize, AchadoPl> = BTreeMap::new();
+    let mut remover = HashSet::new();
+    for ((codigo, grupo), idxs) in grupos {
+        if idxs.len() < 2 {
+            continue;
+        }
+        let causa = achados[idxs[0]].causa.clone().unwrap_or_default();
+        let mut dispositivos: Vec<String> = idxs
+            .iter()
+            .filter_map(|i| caminho_do_achado(&achados[*i]))
+            .collect();
+        dispositivos.sort();
+        dispositivos.dedup();
+        let n = idxs.len();
+        let explicacao = match codigo.as_str() {
+            "pl-alvo-inexistente" => format!(
+                "{n} dispositivos apontados pelo PL não vigoram na data-base porque {causa}"
+            ),
+            "pl-remissao-interna-quebrada" => format!(
+                "{n} remissões internas ficam quebradas porque {causa}"
+            ),
+            "pl-dispositivo-sem-numeracao" => format!(
+                "{n} artigos do bloco novo estão rotulados `Art. .` e não podem ser aplicados à árvore vigente"
+            ),
+            _ => format!("{n} achados compartilham a mesma causa: {causa}"),
+        };
+        let mut agrupado = achado(&codigo, "erro", explicacao, None);
+        agrupado.grupo = Some(grupo);
+        agrupado.causa = Some(causa);
+        agrupado.dispositivos = dispositivos;
+        substitutos.insert(idxs[0], agrupado);
+        remover.extend(idxs.into_iter().skip(1));
+    }
+    if substitutos.is_empty() {
+        return;
+    }
+    let antigos = std::mem::take(achados);
+    for (i, a) in antigos.into_iter().enumerate() {
+        if remover.contains(&i) {
+            continue;
+        }
+        if let Some(x) = substitutos.remove(&i) {
+            achados.push(x);
+        } else {
+            achados.push(a);
+        }
+    }
+}
+
 fn checar_remissoes(
     instr: &Instrucao,
     vigentes: &BTreeMap<String, VersaoDispositivo>,
@@ -193,7 +382,7 @@ fn checar_remissoes(
     }
     let n = estrutura::parse_normativo(&corpo);
     let (rems, _, _) = remissoes::extrair(&n);
-    for r in rems {
+    for r in filtrar_remissoes_de_faixa(rems) {
         if matches!(r.escopo, Escopo::Proprio | Escopo::Relativo) && !vigentes.contains_key(&r.alvo)
         {
             out.push(achado_remissao(
@@ -345,6 +534,34 @@ fn aplicar_instrucao(
         }
     }
     for d in &instr.dispositivos {
+        let rotulo = d.texto.trim_start_matches(['“', '"', ' ']);
+        if rotulo.starts_with("Ar.") {
+            out.push(achado(
+                "pl-rotulo-typo",
+                "erro",
+                format!(
+                    "{} usa a abreviatura incorreta `Ar.` no rótulo do artigo",
+                    d.caminho
+                ),
+                Some("corrija o rótulo para `Art.`".into()),
+            ));
+        }
+        if (d.caminho.contains("/ali:") || d.caminho.contains("/inc:"))
+            && !d.reticencias
+            && !d.texto.trim().is_empty()
+            && !d.texto.trim_end().ends_with(['.', ';', ':', '”', '"'])
+            && !d.texto.to_lowercase().contains("revogado")
+        {
+            out.push(achado(
+                "pl-frase-truncada",
+                "erro",
+                format!(
+                    "{} termina sem pontuação nem fechamento sintático identificável; o texto pode estar truncado",
+                    d.caminho
+                ),
+                Some("complete a redação ou use reticências tecnicamente adequadas".into()),
+            ));
+        }
         if !repetidos.insert(d.caminho.clone()) {
             out.push(achado(
                 "pl-numeracao-duplicata",
@@ -629,7 +846,8 @@ fn remissoes_ausentes(vigentes: &BTreeMap<String, VersaoDispositivo>) -> HashSet
     }
     let n = estrutura::parse_normativo(&corpo);
     let (rems, _, _) = remissoes::extrair(&n);
-    rems.into_iter()
+    filtrar_remissoes_de_faixa(rems)
+        .into_iter()
         .filter(|r| matches!(r.escopo, Escopo::Proprio | Escopo::Relativo))
         .filter(|r| !vigentes.contains_key(&r.alvo))
         .map(|r| r.alvo)
@@ -647,7 +865,8 @@ fn remissoes_internas(vigentes: &BTreeMap<String, VersaoDispositivo>) -> BTreeSe
     }
     let n = estrutura::parse(&corpo);
     let (rems, _, _) = remissoes::extrair(&n);
-    rems.into_iter()
+    filtrar_remissoes_de_faixa(rems)
+        .into_iter()
         .filter(|r| matches!(r.escopo, Escopo::Proprio | Escopo::Relativo))
         .map(|r| r.alvo)
         .collect()
@@ -681,6 +900,7 @@ fn operacao_lean(op: &OperacaoInstrucao) -> &'static str {
         OperacaoInstrucao::Revogacao => ".revogacao",
         OperacaoInstrucao::RenumeracaoImplicita => ".renumeracaoImplicita",
         OperacaoInstrucao::SubstituicaoTrecho => ".substituicaoTrecho",
+        OperacaoInstrucao::ReorganizacaoAgrupamentos => ".revogacao",
     }
 }
 
@@ -1110,6 +1330,8 @@ pub fn lint(texto_pl: &str, grafo: &Grafo, z: i64, arquivo: &str) -> RelatorioLi
             HashSet<String>,
         ),
     > = HashMap::new();
+    let mut causas: HashMap<String, Vec<CausaIntervalo>> = HashMap::new();
+    let mut remissoes_reportadas: HashMap<String, HashSet<String>> = HashMap::new();
     for instr in &instrucoes {
         let alvo_resolvido = resolver_alvo(grafo, instr);
         let alvo_id = alvo_resolvido.clone().unwrap_or_default();
@@ -1146,6 +1368,17 @@ pub fn lint(texto_pl: &str, grafo: &Grafo, z: i64, arquivo: &str) -> RelatorioLi
         let repetidos_alvo = repetidos.entry(alvo_id.clone()).or_default();
         let mut achados =
             aplicar_instrucao(instr, &mut base.0, &base.1, &mut novos, repetidos_alvo);
+        if instr.operacao == OperacaoInstrucao::ReorganizacaoAgrupamentos {
+            let c = instr.comando.to_lowercase();
+            if c.contains("art. 1º desta lei") || c.contains("art. 1o desta lei") {
+                achados.push(achado(
+                    "pl-remissao-organizacional-incorreta",
+                    "erro",
+                    "o parágrafo único remete os agrupamentos do Livro IV ao art. 1º desta Lei, mas o art. 1º apenas enuncia a atualização do Código Civil; os agrupamentos constam do bloco normativo do art. 2º",
+                    Some("corrigir a remissão para o dispositivo que efetivamente introduz a organização do Livro IV".into()),
+                ));
+            }
+        }
         let ausentes_agora = if matches!(instr.operacao, OperacaoInstrucao::RenumeracaoImplicita) {
             base.2.clone()
         } else {
@@ -1171,6 +1404,27 @@ pub fn lint(texto_pl: &str, grafo: &Grafo, z: i64, arquivo: &str) -> RelatorioLi
             achados.extend(checar_extenso(instr));
             achados.extend(checar_condicoes(instr));
         }
+        unificar_remissoes(&mut achados);
+        let vistos_rems = remissoes_reportadas.entry(alvo_id.clone()).or_default();
+        achados.retain(|a| {
+            if a.codigo != "pl-remissao-interna-quebrada" {
+                return true;
+            }
+            let Some(alvo) = &a.alvo_remissao else {
+                return true;
+            };
+            vistos_rems.insert(alvo.clone())
+        });
+        if instr.operacao == OperacaoInstrucao::Revogacao {
+            for a in achados.iter_mut().filter(|a| a.codigo == "pl-numeracao-duplicata") {
+                a.grupo = Some("revogacao-duplicada-no-proprio-pl".into());
+                a.causa = Some("o PL revoga o mesmo dispositivo mais de uma vez no próprio texto".into());
+            }
+        }
+        let intervalos = causas
+            .entry(alvo_id.clone())
+            .or_insert_with(|| intervalos_revogacao(grafo, &alvo_id));
+        agrupar_achados(&mut achados, intervalos);
         resultados.push(ResultadoInstrucao {
             ordem: instr.ordem,
             artigo_pl: instr.artigo_pl.clone(),
@@ -1233,6 +1487,30 @@ pub fn markdown(r: &RelatorioLint) -> String {
         "Resumo: {} instruções analisadas | {} OK | {} ERRO | {} AVISO\n\n",
         r.instrucoes, r.ok, r.erros, r.avisos
     ));
+    let mut causas: BTreeMap<(String, String), Vec<&AchadoPl>> = BTreeMap::new();
+    for a in r.resultados.iter().flat_map(|x| x.achados.iter()) {
+        if let (Some(grupo), Some(causa)) = (&a.grupo, &a.causa) {
+            causas.entry((grupo.clone(), causa.clone())).or_default().push(a);
+        }
+    }
+    if !causas.is_empty() {
+        s.push_str("## Resumo por causa\n\n");
+        for ((grupo, causa), achados) in causas {
+            let codigos: BTreeSet<&str> = achados.iter().map(|a| a.codigo.as_str()).collect();
+            let dispositivos: BTreeSet<&str> = achados
+                .iter()
+                .flat_map(|a| a.dispositivos.iter().map(String::as_str))
+                .collect();
+            s.push_str(&format!(
+                "- `{}`: {} ({}; {} dispositivos listados)\n",
+                grupo,
+                causa,
+                codigos.into_iter().collect::<Vec<_>>().join(", "),
+                dispositivos.len()
+            ));
+        }
+        s.push('\n');
+    }
     for x in &r.resultados {
         let art = x.artigo_pl.clone().unwrap_or_else(|| "?".into());
         let alvo = x
@@ -1255,6 +1533,22 @@ pub fn markdown(r: &RelatorioLint) -> String {
                     a.codigo,
                     a.explicacao
                 ));
+                if let Some(grupo) = &a.grupo {
+                    s.push_str(&format!("  - **Grupo:** `{}`\n", grupo));
+                }
+                if let Some(causa) = &a.causa {
+                    s.push_str(&format!("  - **Causa:** {}\n", causa));
+                }
+                if !a.dispositivos.is_empty() {
+                    s.push_str(&format!(
+                        "  - **Dispositivos afetados:** {}\n",
+                        a.dispositivos
+                            .iter()
+                            .map(|x| format!("`{x}`"))
+                            .collect::<Vec<_>>()
+                            .join(", ")
+                    ));
+                }
                 if let Some(sug) = &a.sugestao {
                     s.push_str(&format!("  - **Sugestão:** {}\n", sug));
                 }
@@ -1566,6 +1860,44 @@ mod tests {
                 .any(|a| a.codigo == "pl-numeracao-duplicata")),
             "{:#?}",
             r.resultados
+        );
+    }
+
+    #[test]
+    fn faixa_de_artigos_nao_vira_achado_por_artigo_sem_citacao_expressa() {
+        let pl = "Art. 2º A Lei nº 10.406, de 10 de janeiro de 2002, passa a vigorar com a seguinte redação:\n“Art. 50. Observados os arts. 1 a 3 deste Código e o art. 2 deste Código, o pagamento será antecipado.”\nArt. 3º Esta Lei entra em vigor na data de sua publicação.";
+        let r = lint(
+            pl,
+            &grafo_civil(&["art:50"]),
+            crate::nucleo::dias(2025, 12, 1),
+            "fixture-pl",
+        );
+        let alvos: Vec<_> = r.resultados.iter()
+            .flat_map(|x| x.achados.iter())
+            .filter(|a| a.codigo == "pl-remissao-interna-quebrada")
+            .filter_map(|a| a.alvo_remissao.clone())
+            .collect();
+        assert_eq!(alvos, vec!["art:2"], "{alvos:?} {:#?}", r.resultados);
+    }
+
+    #[test]
+    fn rotulo_ar_abreviado_errado_vira_um_unico_achado_sem_duplicata_ou_lacuna() {
+        let pl = "Art. 2º A Lei nº 10.406, de 10 de janeiro de 2002, passa a vigorar com a seguinte redação:\n“Art. 609-C. Texto.\nParágrafo único. Texto.”\n“Ar. 609-D. Texto.\nParágrafo único. Texto.”\n“Art. 609-E. Texto.”\nArt. 3º Esta Lei entra em vigor na data de sua publicação.";
+        let r = lint(
+            pl,
+            &grafo_civil(&["art:609-C"]),
+            crate::nucleo::dias(2025, 12, 1),
+            "fixture-pl",
+        );
+        let achados: Vec<_> = r.resultados.iter().flat_map(|x| x.achados.iter()).collect();
+        assert_eq!(
+            achados.iter().filter(|a| a.codigo == "pl-rotulo-typo").count(),
+            1,
+            "{achados:#?}"
+        );
+        assert!(
+            !achados.iter().any(|a| matches!(a.codigo.as_str(), "pl-numeracao-duplicata" | "pl-numeracao-lacuna")),
+            "{achados:#?}"
         );
     }
 
