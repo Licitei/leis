@@ -35,7 +35,9 @@ AMPARO AO IDOSO
 -Gratuidade nos transportes coletivos – art. 154, § único
 -Participação da União e do Estado: art. 154
 1
-Baixado Em: 04/11/2026ANUÊNCIA
+Baixado Em: 04/11/2026
+
+ANUÊNCIA
 -Direito de transferência do servidor para outro órgão – art. 88
 ÁREAS
 -De bens públicos – de uso comum: vedada a cessão, a autorização,
@@ -66,7 +68,9 @@ BENEFÍCIOS
 BIBLIOTECA
 -Criação em cada bairro: art. 147
 2
-Baixado Em: 04/11/2026BENS MUNICIPAIS
+Baixado Em: 04/11/2026
+
+BENS MUNICIPAIS
 -Autorização: art. 12. § 2°
 -Cessão de uso: art.12, § 1°
 -Integrantes do patrimônio ecológico – art. 164
@@ -98,7 +102,9 @@ CONTROLE EXTERNO DO MUNICÍPIO
 CONTROLE INTERNO DOS PODERES LEGISLATIVO E EXECUTIVO
 -Finalidades – art. 44
 3
-Baixado Em: 04/11/2026CONVÊNIO
+Baixado Em: 04/11/2026
+
+CONVÊNIO
 -Firmado com entidade pública ou privada – art. 129, II
 -Na área da educação; acordos e ajustes com instituições com fins não
 lucrativos – art. 138
@@ -128,7 +134,9 @@ DESENVOLVIMENTO RURAL
 -Princípios – art. 113
 DESENVOLVIMENTO URBANO
 4
-Baixado Em: 04/11/2026-Criação e execução de política do desenvolvimento urbano: incumbência do
+Baixado Em: 04/11/2026
+
+-Criação e execução de política do desenvolvimento urbano: incumbência do
 Poder
 Público - art. 106
 DESPESAS COM PESSOAL
@@ -160,7 +168,9 @@ EMENDAS
 -Proibição: aumento de despesas nos projetos de Lei e Resolução – art. 33
 EXPOSIÇÃO
 5
-Baixado Em: 04/11/2026-Exclusividade de exposição de murais, cartazes e similares, diretrizes da
+Baixado Em: 04/11/2026
+
+-Exclusividade de exposição de murais, cartazes e similares, diretrizes da
 inclusão obrigatória do Plano Diretor – art. 106, III
 F
 FAVELA
@@ -190,7 +200,9 @@ L
 LAZER
 -Incentivo do Poder Público Municipal – art. 151
 6
-Baixado Em: 04/11/2026LEI
+Baixado Em: 04/11/2026
+
+LEI
 -Iniciativa do Poder Executivo – art. 74
 LEI ORDINÁRIA
 -Iniciativa; competência – art. 32
@@ -225,7 +237,9 @@ MUNICÍPIO
 -Símbolo - art. 4°
 -Transferência temporária da sede – art. 18, VII
 7
-Baixado Em: 04/11/2026P
+Baixado Em: 04/11/2026
+
+P
 PAGAMENTO
 -Das pensões devidas pelo Município e da remuneração mensal dos
 servidores – art. 86
@@ -258,7 +272,9 @@ PLANO PLURIANUAL
 -Elaboração e organização – art. 75
 -Instituição: iniciativa do Poder Executivo – art. 74, §1°
 8
-Baixado Em: 04/11/2026PLANOS E PROGRAMAS MUNICIPAIS DE DESENVOLVIMENTO URBANO
+Baixado Em: 04/11/2026
+
+PLANOS E PROGRAMAS MUNICIPAIS DE DESENVOLVIMENTO URBANO
 -Competência da CMM com a sanção do Prefeito – art. 19, III
 PODER EXECUTIVO
 -Prazo para a publicação do relatório da Execução Orçamentária – art. 74, §
@@ -295,7 +311,9 @@ Beneficio da pensão por morte – art. 89, § 4°
 -Cobertura de eventos de doença, invalidez e morte, acidente de trabalho,
 velhice e reclusão – art. 89, § 1°, I
 9
-Baixado Em: 04/11/2026-Custeio da previdência – art. 89, §2°
+Baixado Em: 04/11/2026
+
+-Custeio da previdência – art. 89, §2°
 -Licença especial, averbação do período não gozado pêra aposentadoria – art.
 89, 7°
 -Pensão por morte – art. 89, 5°
@@ -330,7 +348,9 @@ REGIME INTERNO
 -Deliberação: competência da CMM – art. 26, I, b
 -Elaboração: competência da CMM – art. 18, I
 10
-Baixado Em: 04/11/2026REGIÕES ADMINISTRATIVAS
+Baixado Em: 04/11/2026
+
+REGIÕES ADMINISTRATIVAS
 -Criação – art. 97
 -Constituição: competência do Municipio – art. 98
 RELATÓRIO
@@ -361,7 +381,9 @@ TERRITÓRIO MUNICIPAL
 -Divisão em distritos e subdistritos – art. 90
 -Divisão em regiões administrativas – art. 95
 11
-Baixado Em: 04/11/2026TRANSPORTES COLETIVOS
+Baixado Em: 04/11/2026
+
+TRANSPORTES COLETIVOS
 -Fixação e revisão de tarifas – art. 100, § 2°
 -Gratuidade para maiores de 60 anos – art. 100, § 3°, III
 -Planejamento e controle com a participação da comunidade – art. 100, § 1°
@@ -393,7 +415,9 @@ Z
 ZONEAMENTO ECOLÓGICO
 -Do território municipal, prazo – art. 176
 12
-Baixado Em: 04/11/2026LEI ORGÂNICA DO MUNICÍPIO DE MACEIÓ
+Baixado Em: 04/11/2026
+
+LEI ORGÂNICA DO MUNICÍPIO DE MACEIÓ
 A CÂMARA MUNICIPAL DE MACEIÓ, exercendo a competência
 que lhe é conferida pelo art. 11, parágrafo único, de Ato das Disposições
 Transitórias da Constituição da Republica Federativa do Brasil e tendo em
@@ -424,7 +448,9 @@ I - promover, com a permanente e efetiva participação da
 comunidade e a colaboração da União Federal e do Estado de Alagoas, a
 sedimentação e o desenvolvimento de uma sociedade livre, justa e solidária,
 13
-Baixado Em: 04/11/2026fundada na cidadania, na dignidade da pessoa humana, nos valores sociais
+Baixado Em: 04/11/2026
+
+fundada na cidadania, na dignidade da pessoa humana, nos valores sociais
 do trabalho, na livre iniciativa e no pluralismo partidário;
 II - desenvolver ações e programas voltados à erradicação das
 desigualdades sociais e regionais, no âmbito do território municipal, de modo
@@ -459,7 +485,9 @@ condições de não utilização, subutilização ou utilização inadequada,
 inclusive mediante a instituição de impostos progressivos e programas de
 parcelamento ou edificações compulsórios;
 14
-Baixado Em: 04/11/2026XII - conceber, desenvolver, implantar e executar programas
+Baixado Em: 04/11/2026
+
+XII - conceber, desenvolver, implantar e executar programas
 permanentes e preventivos contra calamidades públicas;
 XIII - exercitar o poder de policia administrativa, instituindo e
 organizando os serviços imprescindíveis à consecução de seus objetivos;
@@ -493,7 +521,9 @@ dignidade humana, inclusive no que toca ao atendimento, aos núcleos
 residenciais, por serviços adequados de transportes coletivos e de
 saneamento básico;
 15
-Baixado Em: 04/11/2026VII - combater as causas da pobreza e os fatores de marginalização,
+Baixado Em: 04/11/2026
+
+VII - combater as causas da pobreza e os fatores de marginalização,
 promovendo a integração social dos setores e segmentos desfavorecidos;
 VIII - registrar, acompanhar e fiscalizar as concessões de direito de
 pesquisa e exploração de recursos hídricos e minerais, em seu território;
@@ -525,7 +555,9 @@ de retrocessão, sob pena de nulidade do ato, salvo quando for donatária
 pessoa jurídica de direito público;
 b) permuta;
 16
-Baixado Em: 04/11/2026c) dação em pagamento
+Baixado Em: 04/11/2026
+
+c) dação em pagamento
 d) investidura;
 e) venda, quando realizada para atender a finalidade de
 regularização fundiária, implantação de conjuntos residenciais para pessoas
@@ -559,7 +591,9 @@ a revogabilidade, a qualquer tempo, por iniciativa da administração.
 concorrência pública, formalizando-se, ao final, mediante contrato
 administrativo.
 17
-Baixado Em: 04/11/2026Art. 13. O Município, visando a promover a remoção de favelas e
+Baixado Em: 04/11/2026
+
+Art. 13. O Município, visando a promover a remoção de favelas e
 assim atender as necessidades habitacionais de segmentos carentes da
 coletividade, poderá proceder, mediante autorização legislativa, o
 parcelamento de imóveis de seu patrimônio, cujos lotes serão alienados pelo
@@ -594,7 +628,9 @@ interna;
 III - dispor, através de Decreto Legislativo, sobre a criação, a
 transformação, a classificação e a extinção de cargos e funções de seus
 18
-Baixado Em: 04/11/2026serviços, bem assim fixar-Ihes e majorar-lhes os respectivos padrões
+Baixado Em: 04/11/2026
+
+serviços, bem assim fixar-Ihes e majorar-lhes os respectivos padrões
 remuneratórios, observadas as disponibilidades orçamentárias;
 IV - eleger e destituir a Mesa Diretora, na forma regimental;
 V - autorizar o Prefeito Municipal a se ausentar do território do
@@ -625,7 +661,9 @@ XVI - Fixar normas gerais para a alienação de bens imóveis do
 patrimônio Municipal, bem assim a concessão, sobre eles, de direito real de
 uso;
 19
-Baixado Em: 04/11/2026XVII - representar perante o Ministério Público, por deliberação de
+Baixado Em: 04/11/2026
+
+XVII - representar perante o Ministério Público, por deliberação de
 pelo menos dois terços dos membros da corporação legislativa, em razão da
 prática, pelo Prefeito, pelo Vice-Prefeito e por Secretário Municipal, de crime
 contra Administração Pública;
@@ -654,7 +692,9 @@ VII - alienações de bens imóveis e concessão de direito real de uso;
 VIII - o plano Diretor do Município;
 IX - isenção de tributos e outros benefícios fiscais;
 20
-Baixado Em: 04/11/2026X - divisão territorial do Município;
+Baixado Em: 04/11/2026
+
+X - divisão territorial do Município;
 XI - estabelecimento e alteração da estrutura organizacional da
 administração Municipal.
 Secção II
@@ -682,7 +722,9 @@ d) exercer outro cargo eletivo municipal, federal ou estadual;
 e) suprimida (Redação dada pela Emenda nº 32, de 15.06.11).
 Art. 22. Perderá o mandato o Vereador que:
 21
-Baixado Em: 04/11/2026I - infringir quaisquer das proibições estabelecidas no artigo
+Baixado Em: 04/11/2026
+
+I - infringir quaisquer das proibições estabelecidas no artigo
 anterior;
 II - cujo procedimento for declarado incompatível com o decoro
 parlamentar;
@@ -716,7 +758,9 @@ Sociedade de Economia Mista ou Fundação, controladas ou mantidas pelo
 Poder Público da União, dos Estados, do Distrito Federal e dos Municípios,
 eleito Vereador e investido nos cargos citados no item I ou em cargo de
 22
-Baixado Em: 04/11/2026Direção da Administração Pública, poderá optar pela remuneração de seu
+Baixado Em: 04/11/2026
+
+Direção da Administração Pública, poderá optar pela remuneração de seu
 cargo ou emprego de origem, de Vereador, ou do cargo de Direção para o qual
 foi convocado, sem prejuízo de seus direitos e vantagens, cuja retribuição
 pecuniária será suportada pelo Município. (Redação dada pela Emenda nº 06, de
@@ -748,7 +792,9 @@ sessão legislativa anual, de 15 de fevereiro a 30 de junho e de 1º de agosto a
 para o primeiro dia útil subsequente, quando recaírem em sábados,
 domingos ou feriados.
 23
-Baixado Em: 04/11/2026§ 2°. A sessão legislativa não será interrompida enquanto não
+Baixado Em: 04/11/2026
+
+§ 2°. A sessão legislativa não será interrompida enquanto não
 tenha a Câmara Municipal deliberado sobre o projeto de lei de diretrizes
 orçamentárias.
 § 3°. A convocação extraordinária da Câmara Municipal será
@@ -780,7 +826,9 @@ f) a abertura de créditos suplementares, especiais e extraordinários;
 g) a autorização para a contratação de abertura de crédito com
 instituições privadas.
 24
-Baixado Em: 04/11/2026Art. 27. A Câmara Municipal, a requerimento de qualquer de seus
+Baixado Em: 04/11/2026
+
+Art. 27. A Câmara Municipal, a requerimento de qualquer de seus
 membros ou mediante provocação de entidade representativa de segmento da
 coletividade, poderá, conforme dispuser o Regimento Interno, convocar
 reuniões especiais para debate público sobre matérias de relevante interesse
@@ -810,7 +858,9 @@ IV - receber petições, reclamações, representações ou queixas
 formuladas por entidades ou pessoas, contra atos ou omissões de
 autoridades, órgãos ou entidades da administração municipal;
 25
-Baixado Em: 04/11/2026V - solicitar depoimento de qualquer autoridade municipal ou
+Baixado Em: 04/11/2026
+
+V - solicitar depoimento de qualquer autoridade municipal ou
 cidadão;
 VI - apreciar programas, obras e planos municipais de
 desenvolvimento e sobre eles emitir parecer.
@@ -840,7 +890,9 @@ Secção V
 DO PROCESSO LEGISLATIVO
 Art. 30. O processo legislativo compreende a elaboração de:
 26
-Baixado Em: 04/11/2026I - Emendas à Lei Orgânica do Município;
+Baixado Em: 04/11/2026
+
+I - Emendas à Lei Orgânica do Município;
 II - Leis ordinárias;
 III - Decretos Legislativos;
 IV - Resoluções.
@@ -869,7 +921,9 @@ na forma e nos casos previstos nesta Lei Orgânica.
 § 1°. São de iniciativa privativa do Prefeito Municipal os projetos de
 Lei que:
 27
-Baixado Em: 04/11/2026I - disponham sobre a criação de cargos, funções e empregos
+Baixado Em: 04/11/2026
+
+I - disponham sobre a criação de cargos, funções e empregos
 públicos, na administração direta, autárquica e fundacional pública;
 II - tratem do Regime Jurídico dos Servidores Públicos Municipais,
 provimentos de cargos, estabilidade, aposentadoria, fixação, revisão e
@@ -899,7 +953,9 @@ mensagem correspondente, será a proposição incluída na ordem do dia,
 sobrestando a deliberação quanto aos demais assuntos, até que se ultime a
 votação.
 28
-Baixado Em: 04/11/2026Parágrafo Único. O prazo de que trata este artigo não flui nos
+Baixado Em: 04/11/2026
+
+Parágrafo Único. O prazo de que trata este artigo não flui nos
 períodos em que esteja a Câmara em recesso, nem se aplica aos projetos de
 código.
 Art. 36. Câmara, uma vez concluída a votação, remeterá o projeto
@@ -930,7 +986,9 @@ Art. 37. A matéria constante de projeto de lei rejeitado somente
 poderá constituir objeto de novo projeto, na mesma sessão legislativa,
 mediante proposta da maioria absoluta dos membros da Câmara.
 29
-Baixado Em: 04/11/2026Art. 38. Os Decretos Legislativos e as Resoluções serão elaborados
+Baixado Em: 04/11/2026
+
+Art. 38. Os Decretos Legislativos e as Resoluções serão elaborados
 e expedidos na conformidade de que dispuser o Regimento Interno da
 Câmara Municipal.
 Secção VI
@@ -964,7 +1022,9 @@ sessenta (60) dias, o exame das contas apresentadas, podendo qualquer
 deles questionar-Ihe a legitimidade, mediante petição por escrito e assinada
 perante a Câmara Municipal.
 30
-Baixado Em: 04/11/2026Parágrafo Único. Acolhendo a Câmara Municipal, por deliberação
+Baixado Em: 04/11/2026
+
+Parágrafo Único. Acolhendo a Câmara Municipal, por deliberação
 de seus membros, a impugnação formulada, fará dela remessa ao Tribunal
 de Contas, para a sua apreciação, e ainda ao Prefeito Municipal, para os
 esclarecimentos que reputar pertinente.
@@ -993,7 +1053,9 @@ recursos públicos municipais por entidades de direito privado;
 III - exercer o controle das operações de crédito, avais e garantias,
 bem como dos direitos e dos haveres do Município;
 31
-Baixado Em: 04/11/2026IV - apoiar o controle externo no exercício de sua missão
+Baixado Em: 04/11/2026
+
+IV - apoiar o controle externo no exercício de sua missão
 institucional.
 § 1º. Os responsáveis pelo controle interno, ao tomarem
 conhecimento de qualquer irregularidade ou ilegalidade, dela darão ciência
@@ -1025,7 +1087,9 @@ manter, cumprir e fazer cumprir as Constituições da República e do Estado
 de Alagoas, esta Lei Orgânica e as leis em geral, bem assim de promover o
 bem geral da comunidade do Município de Maceió.
 32
-Baixado Em: 04/11/2026Parágrafo Único. Decorridos dez (10) dias, a contar da data fixada
+Baixado Em: 04/11/2026
+
+Parágrafo Único. Decorridos dez (10) dias, a contar da data fixada
 para a posse, sem que o Prefeito ou o Vice-Prefeito, salvo motivo de força
 maior, tenha assumido o cargo para que eleito, será este declarado vago pela
 Câmara Municipal.
@@ -1057,7 +1121,9 @@ III - O pedido de registro será obrigatoriamente instruído com os
 seguintes documentos, individualmente apresentados pelos candidatos a
 Prefeito e o Vice-Prefeito: (Redação dada pela Emenda nº 04, de 06.03.92).
 33
-Baixado Em: 04/11/2026a) Cópia autenticada da Carteira de Identidade; (Redação dada pela
+Baixado Em: 04/11/2026
+
+a) Cópia autenticada da Carteira de Identidade; (Redação dada pela
 Emenda nº 04, de 06.03.92).
 b) Certidão fornecida pela Justiça Eleitoral, comprobatória do
 domicílio eleitoral no Município de Maceió; (Redação dada pela Emenda nº 04, de
@@ -1088,7 +1154,9 @@ dada pela Emenda nº 04, de 06.03.92).
 IX - Os trabalhos da Eleição serão encerrados com a proclamação
 dos eleitos; (Redação dada pela Emenda nº 04, de 06.03.92).
 34
-Baixado Em: 04/11/2026X - Os casos omissos serão resolvidos pelo Plenário, respeitada, no
+Baixado Em: 04/11/2026
+
+X - Os casos omissos serão resolvidos pelo Plenário, respeitada, no
 que couber, a disciplina do Regimento Interno da Câmara Municipal de
 Maceió. (Redação dada pela Emenda nº 04, de 06.03.92).
 § 2º. Os candidatos eleitos tomarão posse, perante a Câmara
@@ -1120,7 +1188,9 @@ II - nomear e exonerar os Secretários Municipais;
 III - exercer, com o auxílio dos Secretários Municipais, a direção
 superior da administração municipal;
 35
-Baixado Em: 04/11/2026IV - iniciar o processo legislativo, na forma e nos casos previstos
+Baixado Em: 04/11/2026
+
+IV - iniciar o processo legislativo, na forma e nos casos previstos
 nesta lei Orgânica;
 V - sancionar, promulgar e fazer publicar as leis, bem como expedir
 decretos e regulamentos para suas fiéis execuções;
@@ -1151,7 +1221,9 @@ I - Conselho Municipal de Educação;
 II - Conselho Municipal de Cultura;
 III - Conselho Municipal de Assistência aos Deficientes;
 36
-Baixado Em: 04/11/2026IV - Conselho Municipal dos Direitos da Mulher - CODIM; (Redação
+Baixado Em: 04/11/2026
+
+IV - Conselho Municipal dos Direitos da Mulher - CODIM; (Redação
 dada pela Emenda nº 41, de 12.06.2017).
 V - Conselho Municipal de Defesa da Criança e do Adolescente;
 VI - Conselho Municipal de Proteção Ambiental;
@@ -1184,7 +1256,9 @@ Comissão Especial destinada a promover a apuração dos fatos apontados,
 assinalando-lhes prazo de trinta (30) dias para o oferecimento de parecer
 conclusivo.
 37
-Baixado Em: 04/11/2026§ 2°. Apresentado o parecer e submetido ao plenário, a Câmara
+Baixado Em: 04/11/2026
+
+§ 2°. Apresentado o parecer e submetido ao plenário, a Câmara
 Municipal, caso julgadas procedentes as acusações, promoverá o envio do
 processo à Procuradoria Geral da Justiça, para o fim de que promova a
 responsabilidade. Inacolhida a denúncia, será ordenado o arquivamento do
@@ -1213,7 +1287,9 @@ outorgadas ou delegadas pelo Prefeito;
 § 2°. a lei disporá sobre a criação, a estruturação e as atribuições
 das Secretarias Municipais.
 38
-Baixado Em: 04/11/2026§ 3°. Todos os órgãos da Administração Municipal serão vinculados
+Baixado Em: 04/11/2026
+
+§ 3°. Todos os órgãos da Administração Municipal serão vinculados
 a uma Secretaria de Estado ou sujeitos a sua supervisão.
 § 4°. A Chefia do Gabinete do Prefeito terá estrutura de Secretaria
 Municipal.
@@ -1243,7 +1319,9 @@ VIII – de redução à condição análoga à de escravo;
 IX – contra a vida e a dignidade sexual;
 X – praticados por organização criminosa, quadrilha ou bando;
 39
-Baixado Em: 04/11/2026XI – os que forem condenados, em decisão transitada em julgado
+Baixado Em: 04/11/2026
+
+XI – os que forem condenados, em decisão transitada em julgado
 ou proferida por órgão da Justiça Eleitoral, por corrupção eleitoral, por
 captação ilícita de sufrágio, por doação, captação ou gastos ilícitos de
 recursos de campanha ou por conduta vedada aos agentes públicos em
@@ -1274,7 +1352,9 @@ provas e lindos, de cuja realização participará representante da Ordem dos
 Advogados do Brasil, Secção de Alagoas, observada a ordem final de
 classificação.
 40
-Baixado Em: 04/11/2026Parágrafo Único. Aos ocupantes do Poder Legislativo a que
+Baixado Em: 04/11/2026
+
+Parágrafo Único. Aos ocupantes do Poder Legislativo a que
 correspondam idênticas ou assemelhadas atribuições àquela dos
 Procuradores Municipais, é assegurada isonomia remuneratória em relação a
 estes.
@@ -1304,7 +1384,9 @@ que desenvolva, nos termos da lei.
 IV - incompatibilidade, para efeito de cobrança de taxa, de base de
 cálculo própria de imposto;
 41
-Baixado Em: 04/11/2026V - vedação ao estabelecimento de empréstimo compulsório e de
+Baixado Em: 04/11/2026
+
+V - vedação ao estabelecimento de empréstimo compulsório e de
 instituição de contribuições sociais, de intervenção no domínio econômico e
 de interesse de categorias profissionais ou econômicas;
 VI - estrita observância às regras gerais que forem estabelecidas em
@@ -1331,7 +1413,9 @@ tributos intermunicipais, ressalvadas a cobrança de pedágio pela utilização
 de vias conservadas pelo Poder Público Municipal.
 II - instituir impostos sobre:
 42
-Baixado Em: 04/11/2026a) patrimônio, renda ou serviços da União, dos Estados e dos
+Baixado Em: 04/11/2026
+
+a) patrimônio, renda ou serviços da União, dos Estados e dos
 outros Municípios;
 b) templo de qualquer culto;
 c) patrimônio, renda ou serviços dos partidos políticos, inclusive
@@ -1361,7 +1445,9 @@ seus servidores, para custeio, em beneficio destes, de sistema previdenciário
 e de assistência social, estando dispensados desta contribuição os inativos e
 pensionistas.
 43
-Baixado Em: 04/11/2026Secção II
+Baixado Em: 04/11/2026
+
+Secção II
 DOS IMPOSTOS, TAXAS E CONTRIBUIÇÕES DE MELHORIA
 Art. 67. Compete ao Município instituir impostos sobre:
 I - propriedade predial e territorial urbana;
@@ -1391,7 +1477,9 @@ poderão ultrapassar os limites superiores estabelecidos em lei complementar
 federal.
 Art. 68. Poderá o Município instituir e cobrar taxas:
 44
-Baixado Em: 04/11/2026I - regulatórias, em razão do exercício do poder de policia;
+Baixado Em: 04/11/2026
+
+I - regulatórias, em razão do exercício do poder de policia;
 II - remuneratórias, pela utilização, efetiva ou potencial, de serviços
 específicos e divisíveis, prestados ao contribuinte ou postos à sua disposição.
 Art. 69. Cada contribuição de melhoria, necessariamente vinculada
@@ -1424,7 +1512,9 @@ I - o plano plurianual;
 II - as diretrizes orçamentárias;
 III - os orçamentos anuais.
 45
-Baixado Em: 04/11/2026§ 1º. A lei que instituir o plano plurianual estabelecerá as
+Baixado Em: 04/11/2026
+
+§ 1º. A lei que instituir o plano plurianual estabelecerá as
 diretrizes, objetivos e metas da administração pública municipal para as
 despesas de capital e outras dela decorrentes, bem como as relativas aos
 programas de duração continuada e seu projeto deverá ser encaminhado a
@@ -1456,7 +1546,9 @@ anistias, remissões e benefícios de natureza financeira e tributária.
 § 6º. Os orçamentos fiscais e de investimentos, de que trata o § 5°
 inciso I e II, compatibilizados com o plano plurianual, terão entre as suas
 46
-Baixado Em: 04/11/2026funções a de reduzir desigualdades regionais, observado o critério
+Baixado Em: 04/11/2026
+
+funções a de reduzir desigualdades regionais, observado o critério
 populacional.
 § 7°. A lei orçamentária anual não conterá dispositivos estranhos
 à provisão da receita e à fixação da despesa, não se incluindo na proibição a
@@ -1490,7 +1582,9 @@ Emenda nº 33, de 11.01.12).
 § 6º. O disposto no artigo 74-A será cumpridos nas condições
 fixadas em Lei Complementar a ser editada no prazo de 120 (cento e vinte
 47
-Baixado Em: 04/11/2026dias) contados da promulgação desta Emenda. (Redação dada pela Emenda nº 33, de
+Baixado Em: 04/11/2026
+
+dias) contados da promulgação desta Emenda. (Redação dada pela Emenda nº 33, de
 11.01.12).
 § 7º - Esta Emenda entra em vigor no primeiro dia útil do ano
 subsequente a sua publicação. (Redação dada pela Emenda nº 33, de 11.01.12).
@@ -1522,7 +1616,9 @@ ou com os dispositivos do texto do projeto de lei.
 § 1°. O Prefeito Municipal poderá enviar mensagem à Câmara,
 objetivando a modificação dos projetos mencionados neste artigo, enquanto
 48
-Baixado Em: 04/11/2026não iniciada a votação, na Comissão Permanente de Orçamento e Finanças,
+Baixado Em: 04/11/2026
+
+não iniciada a votação, na Comissão Permanente de Orçamento e Finanças,
 da parte cuja alteração é proposta.
 § 2°. Aplicam- se aos projetos referidos neste artigo, no que não
 contrariem o disposto nesta secção, as demais normas relativas ao processo
@@ -1550,7 +1646,9 @@ montante das despesas de capital, ressalvadas as autorizadas mediante
 créditos suplementares ou especiais aprovados pelo Poder Legislativo por 2/3
 (dois terços) dos seus membros;
 49
-Baixado Em: 04/11/2026IV - a vinculação de receita de impostos a órgão, fundo ou despesa,
+Baixado Em: 04/11/2026
+
+IV - a vinculação de receita de impostos a órgão, fundo ou despesa,
 ressalvada a destinação de recursos para a manutenção e desenvolvimento
 do ensino e a prestação de garantia às operações de crédito por antecipação
 de receita;
@@ -1579,7 +1677,9 @@ comoção interna e calamidade pública.
 Art. 79. As despesas com pessoal ativo e inativo do Município, não
 poderão exceder os limites estabelecidos em lei complementar federal.
 50
-Baixado Em: 04/11/2026Parágrafo Único. A concessão de qualquer vantagem ou aumento
+Baixado Em: 04/11/2026
+
+Parágrafo Único. A concessão de qualquer vantagem ou aumento
 de remuneração, criação ou alteração de estrutura de carreiras, bem como a
 admissão, a qualquer titulo, de pessoal pelos órgãos da administração
 centralizada e descentralizada, inclusive fundações públicas, só poderão ser
@@ -1612,7 +1712,9 @@ ou de orientação social, vedada a inclusão de imagens, nomes ou símbolos
 que caracterizem a promoção pessoal de autoridade ou de servidores
 públicos;
 51
-Baixado Em: 04/11/2026IV - responsabilidade, pelas pessoas jurídicas de direito público,
+Baixado Em: 04/11/2026
+
+IV - responsabilidade, pelas pessoas jurídicas de direito público,
 bem assim pelas de natureza privada prestadoras de serviços públicos, pelos
 danos que seus agentes, nesta qualidade, causarem a terceiros, assegurado o
 direito de regresso contra o agente direto, nos casos de culpa ou dolo;
@@ -1644,7 +1746,9 @@ Administração Municipal, em defesa de direitos ou contra ilegalidade ou
 abusos de poder, respeitados os prazos decadenciais ou prescricionais que a
 lei estabelecer.
 52
-Baixado Em: 04/11/2026Parágrafo Único. Serão expedidas, dentro do prazo máximo de (5)
+Baixado Em: 04/11/2026
+
+Parágrafo Único. Serão expedidas, dentro do prazo máximo de (5)
 cinco dias, as certidões requeridas às repartições públicas municipais, para a
 defesa de direitos e esclarecimentos de situação de interesse pessoal.
 CAPÍTULO II
@@ -1674,7 +1778,9 @@ aplicação dos índices oficiais relativos à inflação ocorrida no período q
 mediar entre o último dia do mês findo a aquele em que for o pagamento
 efetivado.
 53
-Baixado Em: 04/11/2026§ 2°. A remuneração e o subsídio dos ocupantes de cargos, funções
+Baixado Em: 04/11/2026
+
+§ 2°. A remuneração e o subsídio dos ocupantes de cargos, funções
 e empregos públicos da administração direta, autárquica e fundacional, dos
 detentores de mandato eletivo e dos demais agentes políticos e os proventos,
 pensões ou outra espécie remuneratória, percebidos cumulativamente ou
@@ -1706,7 +1812,9 @@ transferência para o quadro de pessoal de outro Poder, mediante solicitação
 daquele para o qual pretenda ser transferido e anuência daquele em que for
 originalmente lotado.
 54
-Baixado Em: 04/11/2026Art. 89. O Município, diretamente ou através de órgão
+Baixado Em: 04/11/2026
+
+Art. 89. O Município, diretamente ou através de órgão
 previdenciário que instituir ou com que venha a conveniar, prestará
 previdência social aos seus servidores e aos familiares dependentes destes.
 § 1°. Os planos de previdência social, mediante contribuição
@@ -1735,7 +1843,9 @@ sobrevindas ao cargo.
 anterior, por seu valor integral, se o cônjuge supertiste for servidor público
 municipal.
 55
-Baixado Em: 04/11/2026§ 6º. Os proventos e pensões pagos pelo Município não poderão ter
+Baixado Em: 04/11/2026
+
+§ 6º. Os proventos e pensões pagos pelo Município não poderão ter
 seus valores inferiores as remunerações recebidas pelos ocupantes de cargos
 semelhantes, em atividade.
 § 7º. É assegurada aos servidores públicos municipais Licença
@@ -1769,7 +1879,9 @@ Câmara Municipal de Maceió, editará ato administrativo constituindo
 Comissão Certificadora para fornecer certidões nos casos de extravio de
 documentos, solicitados para concessão de benefícios de natureza
 56
-Baixado Em: 04/11/2026previdenciária ou garantir qualquer direito do servidor; (Redação dada pela
+Baixado Em: 04/11/2026
+
+previdenciária ou garantir qualquer direito do servidor; (Redação dada pela
 Emenda nº 35, de 09.05.13).
 V – A comissão Certificadora será composta por 03 (três) servidores
 do quadro efetivo, lotados em setores diretamente ligados aos
@@ -1802,7 +1914,9 @@ Art. 91. Cada distrito terá a denominação da localidade que lhe
 constituir a sede, assumindo esta a categoria de vila.
 Art. 92. A lei organizará os distritos e seus administradores.
 57
-Baixado Em: 04/11/2026§ 1º. Cada distrito terá um Conselho Comunitário, constituído
+Baixado Em: 04/11/2026
+
+§ 1º. Cada distrito terá um Conselho Comunitário, constituído
 através de eleição convoca da pela Câmara Municipal e do qual participarão
 todos os eleitores com residência em seu território.
 § 2°. Os conselheiros cumprirão mandato de dois anos, admitida a
@@ -1829,7 +1943,9 @@ Art. 96. Será contínua e área territorial de cada Região
 Administrativa.
 Art. 97. São condições para a criação de Região Administrativa:
 58
-Baixado Em: 04/11/2026I - nas áreas urbanas, possua o espaço a ser constituído em
+Baixado Em: 04/11/2026
+
+I - nas áreas urbanas, possua o espaço a ser constituído em
 Regiões Administrativas pelo menos 50.000 (cinquenta mil) habitantes;
 II - nas áreas de expansão urbana, possua o espaço a ser
 constituído em Região Administrativa pelo menos 20.000 (vinte mil)
@@ -1858,7 +1974,9 @@ feitos executar mediante permissão, na forma do que estabelecer a lei.
 planejamento e controle da execução dos serviços de transporte coletivo,
 inclusive, mediante integração, ao Conselho Municipal de Transportes
 59
-Baixado Em: 04/11/2026Coletivos, de membros indicados pelas associações de moradores ou de
+Baixado Em: 04/11/2026
+
+Coletivos, de membros indicados pelas associações de moradores ou de
 bairros, sindicatos e outros organismos representativos da coletividade.
 §2º. A fixação e a revisão das tarifas em Transportes Coletivos ficam
 condicionadas à apreciação e aprovação da Câmara Municipal de Maceió, e o
@@ -1887,7 +2005,9 @@ dada pela Emenda nº 10, de 28.12.93).
 Art.101. A lei disciplinará o exercício do direito de reclamação
 contra a ineficiência ou a irregularidade da prestação dos serviços públicos.
 60
-Baixado Em: 04/11/2026Art.102. O município poderá intervir na prestação dos serviços
+Baixado Em: 04/11/2026
+
+Art.102. O município poderá intervir na prestação dos serviços
 públicos permitidos ou concedidos, para corrigir distorções ou abusos, bem
 como para retomá-los, a qualquer tempo, sem indenização ao delegatário,
 desde que executados em desconformidade com o contrato ou ato ou quando
@@ -1918,7 +2038,9 @@ exumações, cremações e transladação de cadáveres;
 VIII - dos mercados públicos e, no que couber, dos instrumentos de
 pesar e de medir.
 61
-Baixado Em: 04/11/2026§ 1º - São atributos do poder de polícia e coercibidade, a
+Baixado Em: 04/11/2026
+
+§ 1º - São atributos do poder de polícia e coercibidade, a
 discricionariedade e auto executoriedade.
 § 2º - A lei disporá sobre as sanções aplicáveis em razão do
 exercício do poder de polícia, sempre que ocorrente inobservância das
@@ -1947,7 +2069,9 @@ garantia do bem-estar dos seus habitantes.
 Parágrafo Único. São diretrizes de inclusão obrigatória no Plano
 Diretor:
 62
-Baixado Em: 04/11/2026I - exigibilidade, para a comercialização de lotes em parcelamentos
+Baixado Em: 04/11/2026
+
+I - exigibilidade, para a comercialização de lotes em parcelamentos
 urbanos de arborização das áreas verdes e da implantação de todos os
 equipamentos e comunitários previstos, a cargo do empreendedor;
 II - inadmissibilidade de cessões, permissões ou concessões de uso
@@ -1976,7 +2100,9 @@ consecutivos, área pública urbana de até duzentos e cinquenta metros
 quadrados, utilizando-a para sua moradia ou de sua família, adquirir-Ihe-á
 o domínio, desde que não seja proprietário de outro imóvel urbano ou rural.
 63
-Baixado Em: 04/11/2026§ 1º. O titulo de domínio e a concessão do uso serão conferidos ao
+Baixado Em: 04/11/2026
+
+§ 1º. O titulo de domínio e a concessão do uso serão conferidos ao
 homem ou à mulher, ou a ambos, independentemente do estado civil.
 § 2º. Esse direito não será reconhecido ao mesmo possuidor de
 mais de uma gleba.
@@ -2007,7 +2133,9 @@ Art.112. O Município desenvolverá programas de desenvolvimento
 rural, destinado a fomentar a produção agropecuária, orgm1izar o
 abastecimento alimentar e fixar o homem no campo, compatibilizado com as
 64
-Baixado Em: 04/11/2026ações similares postas em prática pelos governos da União e do Estado de
+Baixado Em: 04/11/2026
+
+ações similares postas em prática pelos governos da União e do Estado de
 Alagoas.
 Parágrafo Único. Os programas de que trata este artigo terão por
 objetivo precípuo garantir tratamento especial, à propriedade agrícola, de
@@ -2038,7 +2166,9 @@ desenvolvimento de atividades agrícolas, observado o planejamento
 desenvolvido pela Administração Municipal, articulada com a comunidade
 assentada.
 65
-Baixado Em: 04/11/2026TÍTULO VII
+Baixado Em: 04/11/2026
+
+TÍTULO VII
 DA ORDEM ECONÓMICA
 Art. 116. O Município velará pela preservação da ordem
 econômica, respeitados os princípios fundamentais e específicos definidos
@@ -2069,7 +2199,9 @@ DA ORDEM SOCIAL
 CAPÍTULO I
 DISPOSIÇÃO PRELIMINAR
 66
-Baixado Em: 04/11/2026Art. 122. É dever do Município, com a colaboração da União do
+Baixado Em: 04/11/2026
+
+Art. 122. É dever do Município, com a colaboração da União do
 Estado de Alagoas e da comunidade, desenvolver programas específicos de
 promoção do bem-estar coletivo e de realização da justiça social.
 Art. 123. O Município promoverá política social e econômica
@@ -2096,7 +2228,9 @@ Art. 125. O Município participa do Sistema Único de Saúde,
 hierarquizado e administrado na conformidade do que dispõe a Constituição
 da República, resguardados, ainda, os seguintes princípios:
 67
-Baixado Em: 04/11/2026I - participação de representantes dos usuários e profissionais de
+Baixado Em: 04/11/2026
+
+I - participação de representantes dos usuários e profissionais de
 saúde no planejamento, na gestão, na supervisão e no controle de política
 municipal de saúde;
 II - integralidade na prestação das ações preventivas de educação
@@ -2127,7 +2261,9 @@ trabalhadores na área de saúde e agentes do Poder Público;
 X - desenvolvimento de ações e programas de assistência ao
 trabalhador, objetivando a eliminação dos riscos de acidentes e de doenças
 68
-Baixado Em: 04/11/2026profissionais e do trabalho, participando, com o Estado e a União, da
+Baixado Em: 04/11/2026
+
+profissionais e do trabalho, participando, com o Estado e a União, da
 execução de atividades de fiscalização dos locais de trabalho;
 XI - eleições a cada dois anos, para os cargos de chefia das
 unidades de saúde, pelos usuários e trabalhadores da saúde com exercício
@@ -2157,7 +2293,9 @@ V - Organizar a formação de recursos humanos na área de saúde,
 garantindo isonomia remuneratória aos profissionais do setor, condicionando
 o ingresso a concurso público, incentivando a dedicação exclusiva e o tempo
 69
-Baixado Em: 04/11/2026integral, oferecendo oportunidades de recic1agens, capacitação, atualização e
+Baixado Em: 04/11/2026
+
+integral, oferecendo oportunidades de recic1agens, capacitação, atualização e
 aperfeiçoamento, segundo a natureza das atribuições desenvolvidas pelo
 servidor, bem assim assegurando condições adequadas ao trabalho;
 VI - desenvolver ações de saúde do trabalhador que disponham
@@ -2186,7 +2324,9 @@ deficiências e a promoção de sua integração na sociedade, assegurando-lhes
 o acesso aos equipamentos específicos.
 Art. 129. É facultado ao Município:
 70
-Baixado Em: 04/11/2026I - conceder subvenções privadas, declaradas de utilidade pública
+Baixado Em: 04/11/2026
+
+I - conceder subvenções privadas, declaradas de utilidade pública
 por lei municipal;
 II - firmar convênios com entidades públicas ou privadas, para a
 prestação de serviços de assistência social à comunidade local.
@@ -2215,7 +2355,9 @@ cuidará na execução de ações que conduzam:
 I - ao asseguramento do ensino público laico, gratuito, democrático
 e universal em todos os níveis;
 71
-Baixado Em: 04/11/2026II - à erradicação do analfabetismo;
+Baixado Em: 04/11/2026
+
+II - à erradicação do analfabetismo;
 III - à preservação de igualdade de condições para o acesso,
 frequência e permanência na escola, não sendo permitido qualquer tipo de
 discriminação e segregacionismo por motivos econômicos, sociais,
@@ -2245,7 +2387,9 @@ anos;
 X - a oferta de ensino profissionalizante nas unidades escolares da
 rede oficial do Município;
 72
-Baixado Em: 04/11/2026XI - a adequação do currículo às necessidades do aluno e do
+Baixado Em: 04/11/2026
+
+XI - a adequação do currículo às necessidades do aluno e do
 calendário escolar às peculiaridades das áreas rurais e urbanas.
 Art. 133-A. O Município organizará o Sistema Municipal De
 Ensino, financiará as instituições de ensino públicas municipais e exercerá
@@ -2276,7 +2420,9 @@ IV - incentivos remuneratórios em razão da titulação e qualificação
 profissionais, adquiridos durante a vida funcional, independentemente do
 grau escolar em que atue o servidor;
 73
-Baixado Em: 04/11/2026V - oferecimento de constantes oportunidades de reciclagem,
+Baixado Em: 04/11/2026
+
+V - oferecimento de constantes oportunidades de reciclagem,
 atualização e aperfeiçoamento profissionais, inclusive, em sendo o caso,
 mediante afastamento remunerado;
 VI - adicional retributório pelo exercício das atribui9ões funcionais
@@ -2305,7 +2451,9 @@ Municipal de Educação será respectivamente constituída de representantes
 do Poder Executivo, das entidades representativas dos trabalhadores em
 educação, das associações de
 74
-Baixado Em: 04/11/2026Art. 141. Compete ao Conselho Municipal de Educação formular a
+Baixado Em: 04/11/2026
+
+Art. 141. Compete ao Conselho Municipal de Educação formular a
 política municipal de educação, acompanhar, fiscalizar a execução,
 observado o que dispuser lei estadual específica.
 Art. 142. A lei garantirá a gestão democrática do ensino municipal,
@@ -2335,7 +2483,9 @@ manifestações culturais, bem assim promoverá meios de preservação dos
 bens e sítios representativos de estilo ou época, e de tudo o mais que
 constitua no patrimônio cultural da comunidade.
 75
-Baixado Em: 04/11/2026Art. 144. A proteção do patrimônio cultural será promovida por meio
+Baixado Em: 04/11/2026
+
+Art. 144. A proteção do patrimônio cultural será promovida por meio
 de inventários, registros, vigilância, tombamento e desapropriação, e de
 outras foras de acautelamento e preservação.
 Art. 145. Cabe à administração municipal a gestão da documentação
@@ -2363,7 +2513,9 @@ Constituição da República.
 Art. 151. O Poder Público Municipal incentivará o lazer como forma
 de promoção social.
 76
-Baixado Em: 04/11/2026CAPÍTULO IV
+Baixado Em: 04/11/2026
+
+CAPÍTULO IV
 DA FAMÍLIA, DA CRIANÇA, DO ADOLESCENTE, DO IDOSO E
 DO PORTADOR DE DEFICIÊNCIA
 Art. 152. A assistência à família será oferecida na pessoa de cada um de
@@ -2394,7 +2546,9 @@ artigo.
 Art. 156. O Município, sempre que promover a realização de
 concurso para o provimento de cargos públicos, reservará cinco por cento
 77
-Baixado Em: 04/11/2026(5%) das vagas existentes, em cada categoria, para preenchimento por
+Baixado Em: 04/11/2026
+
+(5%) das vagas existentes, em cada categoria, para preenchimento por
 portadores de deficiência, respeitada a exigência de necessária aprovação no
 certame e preservação a ordem final de classificação.
 Parágrafo Único. As vagas reservadas na forma deste artigo, desde
@@ -2424,7 +2578,9 @@ local de trabalho.
 CAPÍTULO VI
 DO MEIO-AMBIENTE
 78
-Baixado Em: 04/11/2026Art. 161. Todos têm direito ao meio-ambiente ecologicamente
+Baixado Em: 04/11/2026
+
+Art. 161. Todos têm direito ao meio-ambiente ecologicamente
 equilibrado, bem público de uso comum do povo e essencial à saudável
 qualidade de vida.
 Parágrafo Único. É dever do Poder Público Municipal velar pela
@@ -2455,7 +2611,9 @@ VIII - informar à população, sistemática e amplamente, sobre os
 substâncias potencialmente danosas à saúde na água potável, no ar e nos
 alimentos, inclusive aqueles decorrentes da poluição agrícola urbana;
 79
-Baixado Em: 04/11/2026IX - garantir o amplo acesso dos interessados a informações sobre
+Baixado Em: 04/11/2026
+
+IX - garantir o amplo acesso dos interessados a informações sobre
 as fontes e causas da poluição e da degradação do meio-ambiente;
 X - treinar a população para enfrentar possíveis riscos ambientais
 elaborando e divulgando, inclusive, planos de emergência e evacuação frente
@@ -2481,7 +2639,9 @@ Parágrafo Único. As áreas de que trata este artigo serão zoneadas
 mediante estudos técnico-especializados, definidos os espaços que lhe
 correspondam por lei ordinária.
 80
-Baixado Em: 04/11/2026Art. 164. São declarados bens integrantes do patrimônio ecológico
+Baixado Em: 04/11/2026
+
+Art. 164. São declarados bens integrantes do patrimônio ecológico
 e paisagístico do Município os manguezais, as manchas de cerrado, a
 restinga do Pontal, as áreas dos desaguadores dos rios Jacarecica e Merim,
 os coqueirais localizados na orla lagunar e marítima.
@@ -2512,7 +2672,9 @@ Parágrafo Único. Na hipótese de ampliação de quantitativo de
 cargo já existente, precisar-se-ão a quantidade anteriormente existente e
 aquela resultante do acréscimo advindo.
 81
-Baixado Em: 04/11/2026Art. 169. Todo ato de provimento de cargo público
+Baixado Em: 04/11/2026
+
+Art. 169. Todo ato de provimento de cargo público
 obrigatoriamente indicará a origem da vaga a ser preenchida, precisando, se
 for o caso, a causa dos desprovimentos do seu anterior ocupante.
 Art. 170. As despesas com pessoal ativo e inativo do
@@ -2543,7 +2705,9 @@ II - projeto de lei dispondo sobre a divisão administrativo-territorial
 do Município, até noventa (90) dias após a data da promulgação desta Lei
 Orgânica;
 82
-Baixado Em: 04/11/2026III - projeto de lei fixando o limite máximo e a relação de valores
+Baixado Em: 04/11/2026
+
+III - projeto de lei fixando o limite máximo e a relação de valores
 entre a maior e a menor remuneração dos servidores públicos municipais,
 respeitando o teto correspondente aos valores percebidos como remuneração
 a qualquer título, em espécie, pelo Prefeito Municipal, contado da data da
@@ -2575,7 +2739,9 @@ promulgação desta Lei Orgânica.
 Art. 178. Para atender os princípios constitucionais de combate à
 pobreza e às desigualdades sociais, fica o Poder Executivo Municipal
 83
-Baixado Em: 04/11/2026obrigado a incluir anualmente até o ano de 2015 nas Leis de Diretrizes
+Baixado Em: 04/11/2026
+
+obrigado a incluir anualmente até o ano de 2015 nas Leis de Diretrizes
 Orçamentárias e na Lei Orçamentária Anual, bem como no Plano Plurianual,
 previsão orçamentária para a execução de programas: (Redação dada pela Emenda
 nº 21, de 27.02.03).
@@ -2610,7 +2776,9 @@ João Paranhos
 Mário Mello
 Pedro Vieira.
 84
-Baixado Em: 04/11/2026Atualizada pelas EMENDAS DE NºS. 01 a 43 –
+Baixado Em: 04/11/2026
+
+Atualizada pelas EMENDAS DE NºS. 01 a 43 –
 Em 26 de junho de 2019, na Gestão do Vereador
 KELMANN VIEIRA – Biênio: 2019/2020.
 Na Gestão da MESA DIRETORA composta pelos Vereadores: Presidente,
@@ -2626,4 +2794,4 @@ Galba Netto, Luciano Marinho, Mauro Guedes Jr., Ronaldo Luz, Siderlane
 Mendonça, Simone Andrade, Beto da Farmácia e Silvânio Barbosa * In
 memoriam .
 85
-Baixado Em: 04/11/2026
+Baixado Em: 04/11/2026

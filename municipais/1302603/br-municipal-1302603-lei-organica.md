@@ -14,7 +14,8 @@ promulgamos a presente Lei Orgânica, que constitui a Lei Fundamental do Municí
 de Manaus, com o objetivo de organizar o exercício do poder e fortalecer as
 instituições democráticas e os direitos da pessoa humana. (Incluído pela Emenda à Loman
 n. 012, de 17.9.2001)
-Lei Orgânica do Município de                                 Manaus
+
+Lei Orgânica do Município de                                 Manaus
                                                                 LOMAN
 
                                           TÍTULO I
@@ -63,7 +64,8 @@ categoria de cidade.
 
        Art. 4.º Constituem bens do Município todas as coisas móveis e imóveis,
 direitos e ações que a qualquer título lhe pertençam.
-Lei Orgânica do Município de                                  Manaus
+
+Lei Orgânica do Município de                                  Manaus
                                                                  LOMAN
 
         Art. 5.º São símbolos do Município de Manaus a bandeira, o hino e o brasão
@@ -115,7 +117,8 @@ artístico, turístico e paisagístico local, observada a legislação específi
         X – incentivar a cultura e promover o lazer;
         XI – fomentar a produção agropecuária e demais atividades econômicas,
 inclusive a artesanal;
-Lei Orgânica do Município de                                 Manaus
+
+Lei Orgânica do Município de                                 Manaus
                                                                 LOMAN
 
         XII – preservar a floresta, a fauna e a flora;
@@ -164,7 +167,8 @@ prescrições legais;
 escolares e turistas;
         XXV – exercer o poder de polícia urbanística, especialmente quanto a:
         a) controle dos loteamentos;
-Lei Orgânica do Município de                                Manaus
+
+Lei Orgânica do Município de                                Manaus
                                                                LOMAN
 
        b) licenciamento e fiscalização de obras em geral, incluídas as obras públicas
@@ -214,7 +218,8 @@ enumeradas no artigo 23 da Constituição da República.
 
                                      TÍTULO III
                                DO GOVERNO MUNICIPAL
-Lei Orgânica do Município de                                  Manaus
+
+Lei Orgânica do Município de                                  Manaus
                                                                  LOMAN
 
                                      CAPÍTULO I
@@ -266,7 +271,8 @@ observados os limites estabelecidos na Constituição da República.
       § 1.º A Câmara Municipal de Vereadores será composta, a partir da Legislatura
 de 2013, por 41 (quarenta e um) vereadores, elevando-se para um quantitativo de 55
 (cinquenta e cinco) vereadores, quando o Município atingir uma população acima de
-Lei Orgânica do Município de                                   Manaus
+
+Lei Orgânica do Município de                                   Manaus
                                                                   LOMAN
 
 5.000.000 (cinco milhões) de habitantes. (Redação dada pela Emenda à Loman n. 074, de
@@ -317,7 +323,8 @@ pessoas com deficiência; (Redação dada pela Emenda à Loman n. 088, de 2.9.20
       b) à proteção dos documentos, obras e outros bens de valor histórico, artístico
 e cultural, como os monumentos, as paisagens naturais notáveis e os sítios
 arqueológicos do Município;
-Lei Orgânica do Município de                              Manaus
+
+Lei Orgânica do Município de                              Manaus
                                                              LOMAN
 
        c) aos meios de acesso à cultura, à educação, à ciência, à tecnologia e ao
@@ -367,7 +374,8 @@ atribuições:
      I – eleger sua Mesa Diretora, bem como destituí-la na forma desta Lei e do
 Regimento Interno;
      II – elaborar e aprovar o seu Regimento Interno;
-Lei Orgânica do Município de                                 Manaus
+
+Lei Orgânica do Município de                                 Manaus
                                                                 LOMAN
 
        III – fixar mediante lei os subsídios do Prefeito, do Vice-Prefeito, dos
@@ -417,7 +425,8 @@ dois terços de seus membros;
        XXI – expedir ato de nomeação, exoneração, demissão, aposentadoria, criar
 Estatuto, Plano de Cargos, Carreiras e Vencimentos dos seus servidores. (Incluído pela
 Emenda à Loman n. 110, de 28.8.2023)
-Lei Orgânica do Município de                                    Manaus
+
+Lei Orgânica do Município de                                    Manaus
                                                                    LOMAN
 
        § 1.º É fixado em 15 dias, prorrogáveis por mais cinco dias úteis, o prazo para
@@ -468,7 +477,8 @@ controle interno de cada Poder e de cada entidade.
       Art. 25. Toda pessoa física ou entidade que arrecade, guarde, utilize,
 gerencie ou administre dinheiros, bens e valores públicos municipais ou pelos quais
 o Município seja responsável, ou que em nome deste assuma obrigações de
-Lei Orgânica do Município de                                 Manaus
+
+Lei Orgânica do Município de                                 Manaus
                                                                 LOMAN
 
 natureza financeira ou patrimonial, está obrigada a prestar contas de seus atos, na
@@ -519,7 +529,8 @@ independente de requerimento, autorização ou despacho de qualquer autoridade.
 
        § 2.º A consulta só poderá ser feita no recinto da Câmara e haverá pelo menos
 três cópias à disposição do público.
-Lei Orgânica do Município de                                    Manaus
+
+Lei Orgânica do Município de                                    Manaus
                                                                    LOMAN
 
          § 3.º A reclamação apresentada deverá:
@@ -566,7 +577,8 @@ demais agentes políticos observarão o disposto no art. 442. (Redação dada pe
       § 3.º O subsídio do Vice-Prefeito e dos Vice-Presidentes da Câmara não
 poderá exceder a 80% (oitenta por cento) do que for fixado para o Prefeito e para o
 Presidente da Câmara Municipal.
-Lei Orgânica do Município de                                  Manaus
+
+Lei Orgânica do Município de                                  Manaus
                                                                  LOMAN
 
       § 4.º O subsídio pago aos demais integrantes da Mesa não poderá exceder a
@@ -615,7 +627,8 @@ de 24.9.2001)
 
       § 1.º O mandato dos integrantes da Mesa será de dois anos, vedada a
 recondução para o mesmo cargo na eleição imediatamente subsequente.
-Lei Orgânica do Município de                                Manaus
+
+Lei Orgânica do Município de                                Manaus
                                                                LOMAN
 
       § 2.º Na hipótese de não haver número suficiente para a eleição da Mesa, o
@@ -663,7 +676,8 @@ elaborada pela Mesa;
 
                                      SEÇÃO IX
                                     Das Reuniões
-Lei Orgânica do Município de                               Manaus
+
+Lei Orgânica do Município de                               Manaus
                                                               LOMAN
 
       Art. 37. A sessão legislativa desenvolve-se de 6 de fevereiro a 15 de julho e
@@ -713,7 +727,8 @@ atribuições;
 pessoa contra atos ou omissões das autoridades ou entidades públicas;
        IV – solicitar depoimento de qualquer autoridade ou cidadão;
        V – apreciar programas de obras e planos e sobre eles emitir parecer;
-Lei Orgânica do Município de                                 Manaus
+
+Lei Orgânica do Município de                                 Manaus
                                                                 LOMAN
 
       VI – acompanhar, junto ao Poder Executivo Municipal, a elaboração da
@@ -762,7 +777,8 @@ de Manaus. (Incluído pela Emenda à Loman n. 110, de 28.8.2023)
        § 1.º Cabe ao Presidente do Poder Legislativo, no prazo de 48 horas, após o
 estabelecido no artigo 80, IV, desta Lei, promulgar e remeter à publicação os projetos
 de lei aprovados pela Câmara Municipal e não promulgados pelo Prefeito.
-Lei Orgânica do Município de                                  Manaus
+
+Lei Orgânica do Município de                                  Manaus
                                                                  LOMAN
 
        § 2.º Qualquer Vereador poderá requerer a promulgação, que será efetuada
@@ -813,7 +829,8 @@ representação e a consultoria jurídica do Poder Legislativo Municipal, aplica
 
       § 5.º Fica assegurado aos Procuradores da Câmara Municipal de Manaus
 vencimento com diferença nunca superior a 10% (dez por cento) entre uma classe e
-Lei Orgânica do Município de                                 Manaus
+
+Lei Orgânica do Município de                                 Manaus
                                                                 LOMAN
 
 outra, nem superior a 5% (cinco por cento) entre o da classe final e o da
@@ -864,7 +881,8 @@ cláusulas uniformes;
        b) ocupar cargos ou funções que sejam demissíveis ad nutum, na esfera
 estatal, salvo cargo de Secretário Municipal, Estadual, Reitor de Universidade,
 Superintendente de Órgão de Desenvolvimento Regional, Diretor-Presidente de
-Lei Orgânica do Município de                                   Manaus
+
+Lei Orgânica do Município de                                   Manaus
                                                                   LOMAN
 
 Autarquia Municipal, Estadual ou Federal, Chefe de Missão Diplomática, equivalente
@@ -915,7 +933,8 @@ deliberações finais de que tratam os § 2.º e § 3.º.
 
          Art. 54. O Vereador poderá licenciar-se:
          I – por motivo de saúde, devidamente comprovado nos casos de:
-Lei Orgânica do Município de                                      Manaus
+
+Lei Orgânica do Município de                                      Manaus
                                                                      LOMAN
 
          a) maternidade ou paternidade, no prazo da lei;
@@ -967,7 +986,8 @@ Câmara. (Redação dada pela Emenda à Loman n. 081, de 4.3.2013)
        § 1.º O suplente convocado deverá tomar posse dentro do prazo de 15 dias,
 podendo este prazo ser prorrogado por igual tempo pela Câmara Municipal, havendo
 justo motivo, sob pena de ser considerado renunciante.
-Lei Orgânica do Município de                                          Manaus
+
+Lei Orgânica do Município de                                          Manaus
                                                                          LOMAN
 
      § 2.º Ocorrendo vaga e não havendo suplente, o Presidente da Câmara
@@ -1017,7 +1037,8 @@ Câmara, com o respectivo número de ordem.
        § 3.º O quórum qualificado previsto no § 1.º aplicar-se-á tão-somente a
 votação plenária de aprovação ou rejeição da matéria, não se estendendo às
 deliberações anteriores pertinentes à tramitação da propositura.
-Lei Orgânica do Município de                                    Manaus
+
+Lei Orgânica do Município de                                    Manaus
                                                                    LOMAN
 
       Art. 57-A. A Lei Orgânica do Município só poderá ser revisada por meio de
@@ -1066,7 +1087,8 @@ que versem sobre:
       II – criação, transformação e extinção de cargos, empregos e funções na
 Administração direta e autárquica do Município, ou aumento de sua remuneração;
       III – orçamento anual, diretrizes orçamentárias e plano plurianual;
-Lei Orgânica do Município de                                 Manaus
+
+Lei Orgânica do Município de                                 Manaus
                                                                 LOMAN
 
        IV – criação, extinção e organização dos órgãos da Administração direta,
@@ -1117,7 +1139,8 @@ deverá solicitar a delegação à Câmara Municipal.
        § 1.º Não serão objeto de delegação os atos de competência privativa da
 Câmara Municipal, matéria reservada à lei complementar e à legislação sobre planos
 plurianuais, diretrizes orçamentárias e orçamento.
-Lei Orgânica do Município de                                  Manaus
+
+Lei Orgânica do Município de                                  Manaus
                                                                  LOMAN
 
       § 2.º A delegação ao Prefeito Municipal terá forma de resolução da Câmara
@@ -1166,7 +1189,8 @@ de inciso ou de alínea.
 
       § 4.º O veto será apreciado no prazo de 30 dias úteis, contados do seu
 recebimento, com parecer ou sem ele, em uma única discussão e votação.
-Lei Orgânica do Município de                                 Manaus
+
+Lei Orgânica do Município de                                 Manaus
                                                                 LOMAN
 
      § 5.º O veto somente será rejeitado pela maioria absoluta dos Vereadores,
@@ -1216,7 +1240,8 @@ mencionados na inscrição.
 
       § 2.º Caberá ao Presidente da Câmara fixar o número de cidadãos que
 poderão fazer uso da palavra em cada sessão.
-Lei Orgânica do Município de                                  Manaus
+
+Lei Orgânica do Município de                                  Manaus
                                                                  LOMAN
 
       § 3.º O Regimento Interno da Câmara estabelecerá as condições e requisitos
@@ -1267,7 +1292,8 @@ suceder-lhe-á, no de vaga, o Vice-Prefeito.
 respectivos cargos, serão sucessivamente chamados ao exercício do Poder
 Executivo Municipal o Presidente da Câmara Municipal de Manaus e os demais
 membros da Mesa Diretora do Parlamento Municipal, sendo eles o 1.º Vice-
-Lei Orgânica do Município de                                Manaus
+
+Lei Orgânica do Município de                                Manaus
                                                                LOMAN
 
 Presidente, o 2.º Vice-Presidente, o 3.º Vice-Presidente, o Secretário-Geral, o 1.º
@@ -1318,7 +1344,8 @@ função remunerada;
 da Câmara Municipal, ausentar-se do país por período superior a quinze dias, sob
 pena de perda do cargo, devendo, ainda, permanecer no exercício até que se efetive
 a autorização, cabendo, especificamente aos vereadores, comunicar a sua ausência
-Lei Orgânica do Município de                                  Manaus
+
+Lei Orgânica do Município de                                  Manaus
                                                                  LOMAN
 
 à Presidência da Câmara Municipal, indicando, inclusive, a natureza e duração do
@@ -1369,7 +1396,8 @@ pública, ou interesse social, e a prevista no artigo 182, § 4.º, III, da Cons
 República;
         XIII – celebrar convênios com entidades públicas ou privadas para a
 realização de objetivos de interesse do Município;
-Lei Orgânica do Município de                                     Manaus
+
+Lei Orgânica do Município de                                     Manaus
                                                                     LOMAN
 
         XIV – prestar à Câmara Municipal, dentro de 15 dias, as informações
@@ -1420,7 +1448,8 @@ da Câmara, quando feitos a tempo e em forma regular;
 formalidade;
        e) deixar de apresentar à Câmara no devido tempo, e em forma regular, a
 proposta orçamentária;
-Lei Orgânica do Município de                                  Manaus
+
+Lei Orgânica do Município de                                  Manaus
                                                                  LOMAN
 
         f) descumprir o orçamento aprovado para o exercício financeiro;
@@ -1471,7 +1500,8 @@ quantitativas para cada um dos setores da Administração Pública Municipal,
 observando, obrigatoriamente, as Diretrizes e as ações estratégicas de sua
 campanha eleitoral. (Declarado inconstitucional pelo TJAM em ADIN n. 2009.001567-5/AM em
 23.3.2011)
-Lei Orgânica do Município de                                      Manaus
+
+Lei Orgânica do Município de                                      Manaus
                                                                      LOMAN
 
       § 1.º O Programa de Metas será amplamente divulgado, por meio eletrônico,
@@ -1523,7 +1553,8 @@ comunicação previstos neste artigo. (Incluído pela Emenda à Loman n. 056, de
 
       Art. 83. Até 30 dias das eleições municipais, o Prefeito deverá preparar, para
 entrega ao sucessor e para publicação imediata, relatório da situação da
-Lei Orgânica do Município de                                      Manaus
+
+Lei Orgânica do Município de                                      Manaus
                                                                      LOMAN
 
 Administração Municipal, direta e fundacional, que conterá entre outras, informações
@@ -1573,7 +1604,8 @@ patrimônio público; (Incluída pela Emenda à Loman n. 071, de 12.7.2011)
 de 12.7.2011)
        d) crimes comuns e eleitorais, para os quais a lei comine pena privativa de
 liberdade; (Incluída pela Emenda à Loman n. 071, de 12.7.2011)
-Lei Orgânica do Município de                                    Manaus
+
+Lei Orgânica do Município de                                    Manaus
                                                                    LOMAN
 
       e) de abuso de autoridade, nos casos em que houver condenação à perda do
@@ -1624,7 +1656,8 @@ Comissões, para expor assunto de relevância da Secretaria.
 
       Art. 88. São infrações político-administrativas dos Secretários do Município,
 dentre outras:
-Lei Orgânica do Município de                                   Manaus
+
+Lei Orgânica do Município de                                   Manaus
                                                                   LOMAN
 
        I – a ausência injustificada à Câmara Municipal ou às respectivas Comissões,
@@ -1673,7 +1706,8 @@ e realizado pela Procuradoria-Geral do Município, com a participação da Ordem
 Advogados do Brasil, secção do Amazonas.
 
          Art. 93. Aos Procuradores do Município é assegurado:
-Lei Orgânica do Município de                                     Manaus
+
+Lei Orgânica do Município de                                     Manaus
                                                                     LOMAN
 
       I – independência funcional, sujeitos apenas aos princípios da legalidade,
@@ -1722,7 +1756,8 @@ manifestação a que se tenham apresentado, pelo menos, 50% (cinquenta por cento
 da totalidade dos eleitores envolvidos.
 
          § 2.º Poderão ser realizadas, no máximo, duas consultas por ano.
-Lei Orgânica do Município de                                 Manaus
+
+Lei Orgânica do Município de                                 Manaus
                                                                 LOMAN
 
        § 3.º A consulta popular será admitida no Município no prazo estabelecido na
@@ -1771,7 +1806,8 @@ ou subvenções do Município;
 divulgação de fotografias ou imagens de membros dos Poderes Legislativo e
 Executivo, bem como dos órgãos da administração direta, indireta e fundacional;
        VI – (suprimido);
-Lei Orgânica do Município de                                 Manaus
+
+Lei Orgânica do Município de                                 Manaus
                                                                 LOMAN
 
        VII – é vedada a inscrição de nomes de autoridades ou administradores em
@@ -1822,7 +1858,8 @@ definidos em Regimento Interno, aprovado por lei.
       Art. 103. O Município instituirá conselho de política de administração e
 remuneração de pessoal, integrado por servidores designados pelos respectivos
 Poderes.
-Lei Orgânica do Município de                                    Manaus
+
+Lei Orgânica do Município de                                    Manaus
                                                                    LOMAN
 
      Parágrafo único. A remuneração dos padrões de vencimentos e dos demais
@@ -1871,7 +1908,8 @@ número, simbologia e padrão de vencimento.
         § 2.º O Município assegurará aos servidores da Administração direta,
 autárquica e fundacional isonomia de vencimentos, conforme estabelece o artigo 39,
 § 1.º, da Constituição da República.
-Lei Orgânica do Município de                                 Manaus
+
+Lei Orgânica do Município de                                 Manaus
                                                                 LOMAN
 
        § 3.º O Plano de Cargos e Salários será obrigatoriamente revisto de dois em
@@ -1922,7 +1960,8 @@ a Escola de Serviço Público Municipal, com objetivo de:
       I – efetuar cursos regulares de administração pública;
       II – proporcionar o treinamento, aperfeiçoamento e reciclagem dos servidores
 em todas as áreas requeridas pela administração municipal;
-Lei Orgânica do Município de                                  Manaus
+
+Lei Orgânica do Município de                                  Manaus
                                                                  LOMAN
 
          III – realizar concursos e seleções;
@@ -1972,7 +2011,8 @@ ente federativo solicitante. (Incluído pela Emenda à Loman n. 065, de 18.5.201
 quadros de pessoal da Administração direta, indireta e fundacional para ocupação, na
 forma legal, por pessoas com deficiência, respeitadas as exigências funcionais e a
 qualificação para cargo e emprego. (Redação dada pela Emenda à Loman n. 088, de 2.9.2015)
-Lei Orgânica do Município de                                     Manaus
+
+Lei Orgânica do Município de                                     Manaus
                                                                     LOMAN
 
        Parágrafo único. Anualmente, por ocasião da mensagem encaminhada à
@@ -2023,7 +2063,8 @@ convênios, e corresponderão, dentre outros, na forma da lei, a:
        VII – auxílio-integração social;
        VIII – salário-família;
        IX – seguros;
-Lei Orgânica do Município de                                Manaus
+
+Lei Orgânica do Município de                                Manaus
                                                                LOMAN
 
          X – assistência judiciária;
@@ -2073,7 +2114,8 @@ da previdência social, observando:
        I – fará jus ao benefício de pensão por morte, mesmo que não haja registro
 prévio, devendo credenciar-se para esse fim no prazo máximo de três meses da data
 do evento, mediante comprovação do óbito e da relação conjugal;
-Lei Orgânica do Município de                                 Manaus
+
+Lei Orgânica do Município de                                 Manaus
                                                                 LOMAN
 
       II – o registro junto ao Instituto de Previdência poderá ser voluntário, feito a
@@ -2124,7 +2166,8 @@ vedadas quaisquer distinções em relação à prestação dos benefícios.
        Art. 126. O servidor público municipal fica obrigado a apresentar, anualmente,
 ao instituto de previdência, comprovante do cumprimento do programa de imunização
 de seus dependentes, para fazer jus aos benefícios estabelecidos nesta Lei.
-Lei Orgânica do Município de                                 Manaus
+
+Lei Orgânica do Município de                                 Manaus
                                                                 LOMAN
 
                                     CAPÍTULO III
@@ -2173,7 +2216,8 @@ deverão ser feitas no Diário Oficial do Município. (Redação dada pela Emend
 
                                        SEÇÃO I
                                   Disposições Gerais
-Lei Orgânica do Município de                                     Manaus
+
+Lei Orgânica do Município de                                     Manaus
                                                                     LOMAN
 
        Art. 130. O Município poderá instituir:
@@ -2225,7 +2269,8 @@ processos contenciosos relativos a lançamento de tributos e penalidades, e ser�
 constituído paritariamente por auditores fiscais e fiscais de tributos municipais,
 representando o Município, e por representantes dos contribuintes, indicados da forma
 seguinte: (Redação dada pela Emenda à Loman n. 096, de 11.6.2019)
-Lei Orgânica do Município de                                     Manaus
+
+Lei Orgânica do Município de                                     Manaus
                                                                     LOMAN
 
        I – cinquenta por cento dos servidores representantes do Município serão
@@ -2277,7 +2322,8 @@ atualizado por lei que deverá entrar em vigor antes do início do exercício su
        § 5.º O fator de permissão edílica constitui item obrigatório para fins de cálculo
 do valor para pagamento do imposto sobre a propriedade predial e territorial urbana –
 IPTU.
-Lei Orgânica do Município de                                   Manaus
+
+Lei Orgânica do Município de                                   Manaus
                                                                   LOMAN
 
                                             SEÇÃO II
@@ -2327,7 +2373,8 @@ contribuição. (Redação dada pela Emenda à Loman n. 088, de 2.9.2015)
        II – suprimido; (Redação dada pela Emenda à Loman n. 088, de 2.9.2015)
        III – suprimido; (Redação dada pela Emenda à Loman n. 088, de 2.9.2015)
        IV – suprimido. (Redação dada pela Emenda à Loman n. 088, de 2.9.2015)
-Lei Orgânica do Município de                                  Manaus
+
+Lei Orgânica do Município de                                  Manaus
                                                                  LOMAN
 
       § 6.º A remissão de créditos tributários somente poderá ocorrer nos casos de
@@ -2377,7 +2424,8 @@ a cobrança da contribuição na fatura de consumo de energia elétrica.
 Plano Diretor, que o proprietário do solo urbano não edificado, subutilizado ou não
 utilizado promova o seu adequado aproveitamento, sob pena, sucessivamente, de:
 (Incluído pela Emenda à Loman n. 088, de 2.9.2015)
-Lei Orgânica do Município de                                      Manaus
+
+Lei Orgânica do Município de                                      Manaus
                                                                      LOMAN
 
          I – parcelamento ou edificações compulsórios; (Incluído pela Emenda à Loman n. 088,
@@ -2427,7 +2475,8 @@ estadual sobre operações relativas à circulação de mercadorias e sobre pres
 serviços de transporte interestadual e intermunicipal de comunicações;
         V – a respectiva cota no Fundo de Participação dos Municípios, previsto no art.
 159, I, "b", da Constituição da República;
-Lei Orgânica do Município de                                  Manaus
+
+Lei Orgânica do Município de                                  Manaus
                                                                  LOMAN
 
        VI – setenta por cento (70%) da arrecadação conforme a origem do imposto a
@@ -2478,7 +2527,8 @@ ser reajustados quando se tornarem deficitários.
 
                                         SEÇÃO I
                                    Disposições Gerais
-Lei Orgânica do Município de                                 Manaus
+
+Lei Orgânica do Município de                                 Manaus
                                                                 LOMAN
 
        Art. 143. A Lei Municipal disporá sobre finanças públicas, observados os
@@ -2527,7 +2577,8 @@ economia mista;
       V – as projeções das receitas e despesas para o exercício financeiro
 subsequente;
       VI – os critérios para distribuição setorial de recursos;
-Lei Orgânica do Município de                                 Manaus
+
+Lei Orgânica do Município de                                 Manaus
                                                                 LOMAN
 
        VII – os ajustamentos do plano plurianual, decorrentes de uma reavaliação da
@@ -2579,7 +2630,8 @@ dada pela Emenda à Loman n. 090, de 23.6.2017)
       III – Projeto de Lei Orçamentária Anual (LOA) – será encaminhado até o dia 15
 de outubro e devolvido para sanção até o encerramento da seção legislativa. (Redação
 dada pela Emenda à Loman n. 090, de 23.6.2017)
-Lei Orgânica do Município de                                        Manaus
+
+Lei Orgânica do Município de                                        Manaus
                                                                        LOMAN
 
       § 9.º A lei orçamentária anual assegurará, prioritariamente, recursos para
@@ -2630,7 +2682,8 @@ custeio; (Redação dada pela Emenda à Loman n. 118, de 12.08.2024)
        III – para fins de cumprimento do disposto neste parágrafo, os órgãos de
 execução deverão observar, nos termos da Lei de Diretrizes Orçamentárias,
 cronograma para análise e verificação de eventuais impedimentos técnicos das
-Lei Orgânica do Município de                                 Manaus
+
+Lei Orgânica do Município de                                 Manaus
                                                                 LOMAN
 
 programações e demais procedimentos e cronogramas necessários à viabilização
@@ -2682,7 +2735,8 @@ Municipal. (Incluído pela Emenda à Loman n. 112, de 1.11.2023)
 
      § 19. Os vereadores sem partido, respeitada a legislação em vigor, formarão
 uma bancada, independentemente do número de sua composição, com os mesmos
-Lei Orgânica do Município de                                Manaus
+
+Lei Orgânica do Município de                                Manaus
                                                                LOMAN
 
 direitos e prerrogativas das bancadas partidárias definidas no § 18 deste artigo.
@@ -2732,7 +2786,8 @@ orçamentos fiscais e da seguridade social para suprir necessidades ou cobrir d�
 de empresas, fundações e fundos especiais;
        VIII – a instituição de fundos especiais de qualquer natureza, sem prévia
 autorização legislativa;
-Lei Orgânica do Município de                                Manaus
+
+Lei Orgânica do Município de                                Manaus
                                                                LOMAN
 
        IX – a transposição, o remanejamento ou a transferência de recursos de uma
@@ -2783,7 +2838,8 @@ pessoal a qualquer título, pelos órgãos e entidades da Administração direta
 inclusive fundações instituídas e mantidas pelo Poder Público, só poderão ser feitas:
        I – se houver prévia dotação orçamentária suficiente para atender às projeções
 de despesas de pessoal e aos acréscimos dela decorrentes;
-Lei Orgânica do Município de                                Manaus
+
+Lei Orgânica do Município de                                Manaus
                                                                LOMAN
 
        II – se houver autorização específica na lei de diretrizes orçamentárias,
@@ -2833,7 +2889,8 @@ aprovadas quando incompatíveis com o plano plurianual.
        § 5.º O Prefeito poderá enviar mensagem à Câmara Municipal para propor
 modificação nos projetos a que se refere este artigo enquanto não iniciada a votação,
 na Comissão Permanente, da parte cuja alteração é proposta.
-Lei Orgânica do Município de                                Manaus
+
+Lei Orgânica do Município de                                Manaus
                                                                LOMAN
 
         § 6.º Os recursos que, em decorrência de veto, emenda ou rejeição do projeto
@@ -2882,7 +2939,8 @@ pagamento, definidas em lei.
       Art. 158. A contabilidade do Município obedecerá, na organização do seu
 sistema administrativo e informativo e nos seus procedimentos, aos princípios
 fundamentais de contabilidade e às normas estabelecidas na legislação pertinente.
-Lei Orgânica do Município de                                Manaus
+
+Lei Orgânica do Município de                                Manaus
                                                                LOMAN
 
        § 1.º O serviço de contabilidade será organizado de forma a assegurar, entre
@@ -2932,7 +2990,8 @@ empresas municipais;
        Art. 162. Os Poderes Executivo e Legislativo manterão, no seu âmbito, sistema
 de controle interno que vise à execução da auditoria prévia dos atos administrativos
 praticados em cada exercício.
-Lei Orgânica do Município de                                Manaus
+
+Lei Orgânica do Município de                                Manaus
                                                                LOMAN
 
        Parágrafo único. O sistema de controle interno dos dois Poderes deverá, no
@@ -2983,7 +3042,8 @@ anos, desde que o interessado não possua outro, respeitado o princípio licitat
        III – quando se tratar de móveis, dependerá de licitação pública, que será
 dispensada nos seguintes casos:
        a) doação, permitida exclusivamente para fins de interesse social;
-Lei Orgânica do Município de                                Manaus
+
+Lei Orgânica do Município de                                Manaus
                                                                LOMAN
 
       b) permuta;
@@ -3034,7 +3094,8 @@ decreto municipal. (Incluído pela Emenda à Loman n. 105, de 15.2.2022)
       Art. 169. A aquisição de bens imóveis por compra, permuta ou desapropriação
 dependerá de prévia avaliação, autorização legislativa e licitação, inexigível esta se
 as necessidades de instalação e localização condicionarem a escolha.
-Lei Orgânica do Município de                               Manaus
+
+Lei Orgânica do Município de                               Manaus
                                                               LOMAN
 
       Art. 170. O uso de bens municipais por terceiros será regulamentado por lei
@@ -3083,7 +3144,8 @@ interesse público;
        IV – a indicação dos recursos financeiros para o atendimento das respectivas
 despesas;
        V – os prazos para o seu início e término.
-Lei Orgânica do Município de                                Manaus
+
+Lei Orgânica do Município de                                Manaus
                                                                LOMAN
 
       Parágrafo único. O projeto para a realização das obras públicas nas quais
@@ -3133,7 +3195,8 @@ para o capital social das empresas não devem ser inferiores aos da concessão;
 são obrigadas, uma vez por ano, a dar ampla divulgação de suas atividades,
 informando, em especial, sobre planos de expansão e realização de programas de
 trabalho.
-Lei Orgânica do Município de                                Manaus
+
+Lei Orgânica do Município de                                Manaus
                                                                LOMAN
 
        Parágrafo único. A mesma obrigação impõe-se às entidades da administração
@@ -3182,7 +3245,8 @@ Social (INSS). (Incluída pela Emenda à Loman n. 088, de 2.9.2015)
 idoneidade econômico-financeira da operadora, o contrato poderá ser renovado por
 igual prazo mediante manifestação do interesse do executante, expressamente, 120
 dias antes do pacto contratual e independente de licitação pública.
-Lei Orgânica do Município de                                  Manaus
+
+Lei Orgânica do Município de                                  Manaus
                                                                  LOMAN
 
       Art. 183. Não havendo a renovação contratual, a operadora obriga-se a manter
@@ -3233,7 +3297,8 @@ serviço.
 permissão ou concessão nos casos de:
        I – transferência de propriedades de qualquer forma, permitida pela legislação
 pertinente;
-Lei Orgânica do Município de                                       Manaus
+
+Lei Orgânica do Município de                                       Manaus
                                                                       LOMAN
 
          II – fusão de empresas;
@@ -3284,7 +3349,8 @@ uso do sistema e construção e manutenção dos pontos de captação de passage
        § 2.º A publicidade de que trata o caput deste artigo obedecerá,
 necessariamente, aos padrões técnicos estabelecidos pelo órgão contratante, visando
 à prestação física do bem e à não promoção da agressão visual.
-Lei Orgânica do Município de                                 Manaus
+
+Lei Orgânica do Município de                                 Manaus
                                                                 LOMAN
 
       § 3.º É vedado o uso de meios estabelecidos nos incisos I, II e III, deste artigo,
@@ -3335,7 +3401,8 @@ meses anteriores à sua posse no cargo.
 
      Art. 197. Nos distritos haverá um Conselho Distrital composto por cinco
 Conselheiros eleitos pela respectiva população e um Administrador Distrital.
-Lei Orgânica do Município de                                   Manaus
+
+Lei Orgânica do Município de                                   Manaus
                                                                   LOMAN
 
       Parágrafo único. A investidura do Administrador Distrital dependerá da
@@ -3384,7 +3451,8 @@ dez dias após a divulgação dos resultados da eleição.
 
       Art. 200. Os Conselheiros Distritais, quando de sua posse, proferirão o seguinte
 juramento: “Prometo cumprir dignamente o mandato a mim confiado, observando a
-Lei Orgânica do Município de                                  Manaus
+
+Lei Orgânica do Município de                                  Manaus
                                                                  LOMAN
 
 Constituição da República, a Constituição do Estado, a Lei Orgânica e as leis,
@@ -3435,7 +3503,8 @@ do distrito, encaminhando-o ao Poder competente;
 
                                      SEÇÃO III
                                Do Administrador Distrital
-Lei Orgânica do Município de                                  Manaus
+
+Lei Orgânica do Município de                                  Manaus
                                                                  LOMAN
 
        Art. 205. O Administrador Distrital terá a remuneração que for fixada na
@@ -3484,7 +3553,8 @@ técnicos e políticos envolvidos na fixação de objetivos, diretrizes e metas 
 municipal, propiciando que autoridades, técnicos de planejamento, executores e
 representantes da sociedade civil participem do debate sobre os problemas locais e
 alternativas a fim de enfrentá-los, buscando conciliar interesses e solucionar conflitos.
-Lei Orgânica do Município de                                  Manaus
+
+Lei Orgânica do Município de                                  Manaus
                                                                  LOMAN
 
        Art. 209. O planejamento municipal se orientará pelos seguintes princípios
@@ -3535,7 +3605,8 @@ do Estado.
       Parágrafo único. O Executivo Municipal, na implantação de novos núcleos
 populacionais, deverá, além do disposto no artigo 133, da Constituição do Estado,
 observar:
-Lei Orgânica do Município de                                Manaus
+
+Lei Orgânica do Município de                                Manaus
                                                                LOMAN
 
        I – as disposições e pressupostos do zoneamento a que se refere o caput deste
@@ -3586,7 +3657,8 @@ forem pertinentes. (Redação dada pela Emenda à Loman n. 088, de 2.9.2015)
 cidadãos relativos a acesso a moradia, transporte público, comunicação, informação,
 saneamento básico, energia, abastecimento, saúde, educação, esporte, lazer, água
 tratada, limpeza pública, vias de circulação em perfeito estado, segurança, justiça,
-Lei Orgânica do Município de                                    Manaus
+
+Lei Orgânica do Município de                                    Manaus
                                                                    LOMAN
 
 ambiente sadio e preservação do patrimônio ambiental, histórico e cultural. (Redação
@@ -3635,7 +3707,8 @@ Constituição do Estado.
       Art. 221. Fica criado o Conselho Municipal de Desenvolvimento Urbano, com
 funções normativas, disciplinares e deliberativas sobre as questões relativas aos
 sistemas, serviços e ordenação do espaço urbano.
-Lei Orgânica do Município de                                    Manaus
+
+Lei Orgânica do Município de                                    Manaus
                                                                    LOMAN
 
       § 1.º O Conselho Municipal de Desenvolvimento Urbano (CMDU) é presidido
@@ -3689,7 +3762,8 @@ pela Emenda à Loman n. 113, de 1.11.2023)
         § 2.º A forma de organização, funcionamento e provimento das representações
 relativas ao § 1.º, e seus incisos, deste artigo, será definida em Regimento Interno,
 aprovado por ato do Chefe do Poder Executivo.
-Lei Orgânica do Município de                                 Manaus
+
+Lei Orgânica do Município de                                 Manaus
                                                                 LOMAN
 
        § 3.º Fica extinto o atual Conselho de Zoneamento, órgão integrante da
@@ -3738,7 +3812,8 @@ documentos de propriedade, quando for o caso.
 
       Parágrafo único. A prestação do presente serviço para fins de simplificação
 poderá ser feita por empresas comerciais contratadas regularmente.
-Lei Orgânica do Município de                                 Manaus
+
+Lei Orgânica do Município de                                 Manaus
                                                                 LOMAN
 
                                       SEÇÃO II
@@ -3789,7 +3864,8 @@ constante do plano diretor.
 
        Art. 231. A realização de obras, dentro dos limites municipais, dependerá de
 autorização prévia do órgão competente da Prefeitura e deverá sempre ser precedida
-Lei Orgânica do Município de                                Manaus
+
+Lei Orgânica do Município de                                Manaus
                                                                LOMAN
 
 de apresentação de projeto, elaborado segundo as normas técnicas e legais a que se
@@ -3840,7 +3916,8 @@ qualquer das esferas administrativas.
 
       § 2.º Tem-se por Sítio Histórico da cidade o trecho compreendido entre a
 Avenida Sete de Setembro até a orla do Rio Negro, inclusive Porto Flutuante de
-Lei Orgânica do Município de                                Manaus
+
+Lei Orgânica do Município de                                Manaus
                                                                LOMAN
 
 Manaus, Praças Torquato Tapajós, 15 de Novembro e Pedro II, Ruas da Instalação,
@@ -3890,7 +3967,8 @@ formando centros administrativos.
 
                                        SEÇÃO III
                                Do Uso e Ocupação do Solo
-Lei Orgânica do Município de                                 Manaus
+
+Lei Orgânica do Município de                                 Manaus
                                                                 LOMAN
 
       Art. 238. A ação do Município, com referência à ocupação do solo urbano,
@@ -3938,7 +4016,8 @@ sendo sempre obrigatória a sua comprovação.
 construção, pela iniciativa particular ou pública, de conjuntos, condomínios ou prédios
 habitacionais acima de quarenta e oito unidades, a destinação obrigatória de áreas
 verdes para a prática de esportes e recreação.
-Lei Orgânica do Município de                                 Manaus
+
+Lei Orgânica do Município de                                 Manaus
                                                                 LOMAN
 
         Art. 243. Os recursos originários de cobrança de que trata o artigo 241, § 1.º,
@@ -3987,7 +4066,8 @@ com companhia especializada.
 prática desportiva, o Poder Público impedirá qualquer barreira que dificulte o acesso
 e a locomoção da pessoa com deficiência. (Redação dada pela Emenda à Loman n. 088, de
 2.9.2015)
-Lei Orgânica do Município de                                    Manaus
+
+Lei Orgânica do Município de                                    Manaus
                                                                    LOMAN
 
       Parágrafo único. O Município deverá garantir às pessoas com deficiência e
@@ -4038,7 +4118,8 @@ de 6.3.2002)
 
       Parágrafo único. O Poder Executivo Municipal destinará a aplicação de
 cinquenta por cento dos recursos arrecadados com a cobrança de multas de trânsito
-Lei Orgânica do Município de                                 Manaus
+
+Lei Orgânica do Município de                                 Manaus
                                                                 LOMAN
 
 no Município ao financiamento de campanhas educativas e sinalização. (Incluído pela
@@ -4089,7 +4170,8 @@ pedestres.
        II – estacionamentos integrados ao sistema de transportes coletivos, inclusive
 entre subsistemas;
        III – terminais intermediários de embarque, desembarque e transbordo.
-Lei Orgânica do Município de                                Manaus
+
+Lei Orgânica do Município de                                Manaus
                                                                LOMAN
 
        § 4.º A estrutura operacional compreende os equipamentos, a operação, o
@@ -4141,7 +4223,8 @@ em estado de gravidez; (Redação dada pela Emenda à Loman n. 088, de 2.9.2015)
 mediante critérios estabelecidos pelo órgão Municipal competente;
       V – integração operacional e tarifária entre sistemas e meios de transporte e
 racionalização de itinerários;
-Lei Orgânica do Município de                                 Manaus
+
+Lei Orgânica do Município de                                 Manaus
                                                                 LOMAN
 
        VI – compatibilização entre o transporte e o uso do solo urbano;
@@ -4192,7 +4275,8 @@ dobro; (Redação dada pela Emenda à Loman n. 062, de 27.6.2009)
        IV – no caso de estudantes que residam a menos de 1 (um) quilômetro da
 escola, será permitida a aquisição de 16 (dezesseis) passes mensais, com desconto
 de 50% (cinquenta por cento) do valor da tarifa, para atender aos deslocamentos
-Lei Orgânica do Município de                                 Manaus
+
+Lei Orgânica do Município de                                 Manaus
                                                                 LOMAN
 
 extracurriculares ou complementares; (Redação dada pela Emenda à Loman n. 062, de
@@ -4244,7 +4328,8 @@ como assegurar a sua ampliação em razão direta do crescimento populacional
 comprovado nas áreas de sua atuação;
         VIII – promover a renovação da frota disponível na proporção mínima de dez
 por cento ao ano, observando vida útil média do veículo de sete anos, bem como
-Lei Orgânica do Município de                                    Manaus
+
+Lei Orgânica do Município de                                    Manaus
                                                                    LOMAN
 
 assegurar a sua ampliação em razão direta do crescimento populacional
@@ -4296,7 +4381,8 @@ exigidos pelo processo de licitação. (Redação dada pela Emenda à Loman n. 0
       § 1.º As empresas permissionárias e concessionárias do serviço especial de
 transportes, além dos itens previstos neste artigo, estão obrigadas ao cumprimento
 das seguintes normas: (Redação dada pela Emenda à Loman n. 068, de 29.11.2010)
-Lei Orgânica do Município de                                    Manaus
+
+Lei Orgânica do Município de                                    Manaus
                                                                    LOMAN
 
          I – arquivamento do contrato na Prefeitura;
@@ -4347,7 +4433,8 @@ tratamento de hemodiálise, os portadores de aids (sida), as pessoas que estiver
 em tratamento clínico-ambulatorial para tuberculose, os portadores de hipertensão
 maligna que estejam em tratamento e os pacientes de hepatopatia crônica em
 tratamento e transplantados; (Redação dada pela Emenda à Loman n. 108, de 3.4.2023).
-Lei Orgânica do Município de                                      Manaus
+
+Lei Orgânica do Município de                                      Manaus
                                                                      LOMAN
 
          V – conselheiros tutelares do município de Manaus. (Incluído pela Emenda à
@@ -4396,7 +4483,8 @@ de passageiro, a parada em qualquer local, independentemente de abrigos ou placa
 indicativas para tal, bastando o sinal de parada ou pedido do usuário. (Redação dada
 pela Emenda à Loman n. 034, de 29.4.2003, e, posteriormente, pela Emenda à Loman n. 041, de
 27.12.2004)
-Lei Orgânica do Município de                                    Manaus
+
+Lei Orgânica do Município de                                    Manaus
                                                                    LOMAN
 
       § 2.º Nas paradas obrigatórias do sistema de transporte coletivo, fica proibido
@@ -4448,7 +4536,8 @@ quando então esta prevalecerá. (Incluído pela Emenda à Loman n. 054, de 13.5
 
          Parágrafo único. Revogado. (Redação dada pela Emenda à Loman n. 044, de
 16.8.2005)
-Lei Orgânica do Município de                                    Manaus
+
+Lei Orgânica do Município de                                    Manaus
                                                                    LOMAN
 
        Art. 266. Nenhum transporte coletivo poderá ser realizado sem prévia
@@ -4496,7 +4585,8 @@ silêncio", de trânsito e tráfego em condições especiais, bem como disciplin
 serviços de carga e descarga e fixar a tonelagem máxima permitida aos veículos que
 circulem em vias públicas municipais, especialmente com relação à área
 correspondente ao Sítio Histórico.
-Lei Orgânica do Município de                                   Manaus
+
+Lei Orgânica do Município de                                   Manaus
                                                                   LOMAN
 
        Art. 273. Fica proibida a carga e descarga de mercadorias, no período das
@@ -4545,7 +4635,8 @@ fretamento de uma para outra empresa, excetuando-se os casos previstos no artigo
 
       Art. 279. Para a revogação da licença de operação de transporte coletivo por
 fretamento, observar-se-á o disposto no artigo 189, I, II, III, desta Lei.
-Lei Orgânica do Município de                                      Manaus
+
+Lei Orgânica do Município de                                      Manaus
                                                                      LOMAN
 
       Art. 280. O Serviço de Transporte Individual de Passageiros em veículos de
@@ -4596,7 +4687,8 @@ em Adin no Processo 2005.004636-2). (Revogado pela Emenda à Loman n. 115, de 11
 
        § 6.o. A EMTU não autorizará às empresas, cooperativas e/ou associações de
 que trata este artigo a instalação de sedes e estabelecimentos em local público na
-Lei Orgânica do Município de                                      Manaus
+
+Lei Orgânica do Município de                                      Manaus
                                                                      LOMAN
 
 área central da cidade, salvo em propriedade particular. (Redação dada pela Emenda à
@@ -4647,7 +4739,8 @@ obrigatoriedade de outorga de licença anual para cada permissionário, que deve
 atender, além de outros que vierem a ser estabelecidos, os seguintes requisitos:
        Art. 281. Quando da revisão periódica a que está sujeita a unidade taxímetra
 do veículo, o Poder Executivo exercerá o controle das autorizações para o tipo de
-Lei Orgânica do Município de                                 Manaus
+
+Lei Orgânica do Município de                                 Manaus
                                                                 LOMAN
 
 serviço, mediante a verificação do atendimento, por parte do autorizatário, dos
@@ -4698,7 +4791,8 @@ direta, para o trato das questões relativas ao meio ambiente.
 
        Art. 286. O Município atuará na questão ambiental, entre outras áreas, com
 prioridade, no que segue:
-Lei Orgânica do Município de                                 Manaus
+
+Lei Orgânica do Município de                                 Manaus
                                                                 LOMAN
 
         I – prevenção e eliminação das consequências advindas da poluição sonora,
@@ -4749,7 +4843,8 @@ e à vida.
 
       Art. 289. A educação ambiental será proporcionada pelo Município na
 condição de matéria extracurricular e ministrada nas escolas e centros comunitários
-Lei Orgânica do Município de                                Manaus
+
+Lei Orgânica do Município de                                Manaus
                                                                LOMAN
 
 integrantes de sua estrutura e do setor privado, se na condição de subvencionado
@@ -4800,7 +4895,8 @@ normas, critérios e níveis para o tratamento exigido em cada caso.
 
        § 2.º Mesmo após tratamento, os agentes liberados ou emitidos não poderão
 ser lançados diretamente na atmosfera, no solo, no subsolo ou em cursos d’água.
-Lei Orgânica do Município de                               Manaus
+
+Lei Orgânica do Município de                               Manaus
                                                               LOMAN
 
        Art. 294. As empresas contratadas, permissionárias ou concessionárias de
@@ -4849,7 +4945,8 @@ pela Emenda à Loman n. 003, de 29.3.2000)
 
      § 3.º Serão definidas em lei as atividades ou situações passíveis de serem
 apenadas com a correspondente gradualidade da multa.
-Lei Orgânica do Município de                                 Manaus
+
+Lei Orgânica do Município de                                 Manaus
                                                                 LOMAN
 
        Art. 299. Constitui obrigação do Município capacitar e atualizar seus
@@ -4900,7 +4997,8 @@ de forma inadequada;
        II – os líquidos que, por suas características de concentração, toxidez ou
 outras especificidades não sejam passíveis de descarte em redes de esgotos
 estações de tratamento ou cursos d'água;
-Lei Orgânica do Município de                                  Manaus
+
+Lei Orgânica do Município de                                  Manaus
                                                                  LOMAN
 
        III – os que apresentarem em suas características inflamabilidade,
@@ -4951,7 +5049,8 @@ público, por tipo de coleta.
 horário fora do previsto para a coleta, depositar lixo na via pública e em locais não-
 autorizados para tal fim, e, ainda que não utilizar equipamentos próprios de
 acondicionamento e separação do tipo de lixo.
-Lei Orgânica do Município de                                     Manaus
+
+Lei Orgânica do Município de                                     Manaus
                                                                     LOMAN
 
       Parágrafo único. Para os fins previstos no presente artigo, o Poder Público
@@ -5002,7 +5101,8 @@ resíduos perigosos;
 que incluam garagem, oficina mecânica e postos de abastecimento de combustível;
       VI – fixação de tempo de vida útil dos veículos específicos do serviço até cinco
 anos.
-Lei Orgânica do Município de                                                Manaus
+
+Lei Orgânica do Município de                                                Manaus
                                                                                LOMAN
 
        § 1.º Os contratos, permissões ou concessões serão específicos por tipo de
@@ -5052,7 +5152,8 @@ condição de permuta será estabelecida pelo Poder Executivo.
 
      Art. 313-A. O Município incentivará e estimulará a Política de Proteção à
 Fauna, por meio de programas e atividades com o fim de coibir e conscientizar os
-Lei Orgânica do Município de                                     Manaus
+
+Lei Orgânica do Município de                                     Manaus
                                                                     LOMAN
 
 cidadãos sobre crimes de maus-tratos a animais, conforme legislação estadual e
@@ -5103,7 +5204,8 @@ constará no Plano Diretor de Saúde e obedecerá aos seguintes critérios:
       II – descrição de clientela;
       III – características socioeconômica e demográfica;
       IV – especificidade e qualidade de serviços à disposição da população.
-Lei Orgânica do Município de                                   Manaus
+
+Lei Orgânica do Município de                                   Manaus
                                                                   LOMAN
 
        Art. 316. Para atingir os objetivos estabelecidos no art. 320, desta Lei, o
@@ -5154,7 +5256,8 @@ condições e aos ambientes de trabalho;
        b) vigilância sanitária;
        c) atendimento odontológico, preventivo e de recuperação;
        d) alimentação e nutrição;
-Lei Orgânica do Município de                                 Manaus
+
+Lei Orgânica do Município de                                 Manaus
                                                                 LOMAN
 
        e) prevenção, tratamento e reabilitação dos diversos tipos de agravos à saúde;
@@ -5204,7 +5307,8 @@ casos previstos em lei, interromper a gravidez sem prejuízo para a sua saúde.
         § 2.º Nos casos de interrupção da gravidez, previstos em lei, o Município,
 através da rede pública de saúde e outros órgãos, prestará o atendimento clínico,
 judicial, psicológico e social imediato à mulher.
-Lei Orgânica do Município de                                 Manaus
+
+Lei Orgânica do Município de                                 Manaus
                                                                 LOMAN
 
       § 3.º O sistema de saúde prestará serviço de orientação e apoio ao
@@ -5255,7 +5359,8 @@ precedidas de ampla divulgação.
        § 2.º Os animais apreendidos serão vacinados e mantidos por cinco dias para
 fins de resgate ou observação veterinária, após o que se procederá à liberação dos
 animais sadios.
-Lei Orgânica do Município de                                          Manaus
+
+Lei Orgânica do Município de                                          Manaus
                                                                          LOMAN
 
       Art. 330. A política antidrogas, formulada pelo Município, abrangerá:
@@ -5305,7 +5410,8 @@ valor histórico, artístico, arquitetônico, cultural, paisagístico e científ
 socioculturais reconhecidas pela comunidade;
         VIII – promoção do aperfeiçoamento e valorização de talentos e de
 profissionais da produção e animação cultural;
-Lei Orgânica do Município de                                   Manaus
+
+Lei Orgânica do Município de                                   Manaus
                                                                   LOMAN
 
         IX – estímulo às iniciativas e organizações privadas no âmbito cultural,
@@ -5356,7 +5462,8 @@ decidir sobre as questões relativas a esse seguimento.
 
      Art. 337. O Executivo Municipal dotará as Regiões Administrativas, tendo por
 base sempre as escolas públicas, de uma estrutura complexa para o
-Lei Orgânica do Município de                                     Manaus
+
+Lei Orgânica do Município de                                     Manaus
                                                                     LOMAN
 
 desenvolvimento de atividades socioculturais de qualquer natureza, e todos os
@@ -5407,7 +5514,8 @@ Loman n. 088, de 2.9.2015)
       III – os direitos originários dos mestiços e caboclos sobre o território do
 Município e os demais consequentes de suas ancestralidades nativas e não nativas.
 (Incluído pela Emenda à Loman n. 088, de 2.9.2015)
-Lei Orgânica do Município de                                 Manaus
+
+Lei Orgânica do Município de                                 Manaus
                                                                 LOMAN
 
        § 5.º Os direitos e interesses do povo mestiço e caboclo serão representados
@@ -5459,7 +5567,8 @@ Emenda à Loman n. 0125, de 6.5.2002)
       Art. 342. Fica tombado, para fins de proteção, acautelamento e programação
 especial, a partir da data da promulgação desta Lei, o centro antigo da cidade,
 compreendido entre a Rua Leonardo Malcher e a orla fluvial, limitado esse espaço,
-Lei Orgânica do Município de                                Manaus
+
+Lei Orgânica do Município de                                Manaus
                                                                LOMAN
 
 à direita, pelo igarapé de São Raimundo e, à esquerda, pelo igarapé de Educandos,
@@ -5509,7 +5618,8 @@ e efetivação de eventos públicos por elas promovidos.
 
                                         SEÇÃO II
                                        Da Educação
-Lei Orgânica do Município de                                   Manaus
+
+Lei Orgânica do Município de                                   Manaus
                                                                   LOMAN
 
         Art. 346. A educação, a cargo do Município, será promovida e estimulada com
@@ -5561,7 +5671,8 @@ superdotados, preferencialmente na rede regular de ensino; (Redação dada pela 
 superdotados, preferencialmente na rede regular de ensino; (Redação dada pela Emenda
 à Loman n. 119, de 30.10.2024)
          III – atendimento em creches às crianças de zero a três anos de idade;
-Lei Orgânica do Município de                                 Manaus
+
+Lei Orgânica do Município de                                 Manaus
                                                                 LOMAN
 
        IV – ensino fundamental noturno regular para os que ultrapassem a idade
@@ -5611,7 +5722,8 @@ municipais de Manaus, no âmbito da Educação Básica, integrarão as equipes
 multiprofissionais formadas para atender às necessidades pedagógicas,
 considerando-se, também, outras demandas pertinentes a cada estabelecimento de
 ensino. (Incluído pela Emenda à Loman n. 116, de 13.12.2023)
-Lei Orgânica do Município de                                     Manaus
+
+Lei Orgânica do Município de                                     Manaus
                                                                     LOMAN
 
       § 2.º A equipe multiprofissional de cada instituição de ensino deverá ser
@@ -5660,7 +5772,8 @@ humanos, educação sexual e prevenção do uso de drogas.
        Art. 353. O Município não manterá escolas de nível superior nem
 subvencionará estabelecimentos dessa natureza até que estejam atendidas todas
 as crianças demandantes do ensino fundamental.
-Lei Orgânica do Município de                               Manaus
+
+Lei Orgânica do Município de                               Manaus
                                                               LOMAN
 
        Art. 354. O Município aplicará, anualmente, nunca menos de 30% (trinta por
@@ -5710,7 +5823,8 @@ dada pela Emenda à Loman n. 088, de 2.9.2015)
 
       Parágrafo único. O não atendimento às normas gerais relativas ao ensino e
 aos seus profissionais acarretará sanções administrativas e financeiras.
-Lei Orgânica do Município de                                 Manaus
+
+Lei Orgânica do Município de                                 Manaus
                                                                 LOMAN
 
       Art. 359. O escotismo é considerado método complementar de educação e
@@ -5761,7 +5875,8 @@ jurisdicionária.
 
       § 2.º O Município garantirá atendimento desportivo e recreativo especializado
 à pessoa com deficiência no âmbito escolar e em logradouros ou ambientes de uso
-Lei Orgânica do Município de                                    Manaus
+
+Lei Orgânica do Município de                                    Manaus
                                                                    LOMAN
 
 comunitário, apropriados para essas práticas. (Redação dada pela Emenda à Loman n. 088,
@@ -5810,7 +5925,8 @@ constar, pelo menos, as seguintes unidades:
        § 1.º Os espaços de recreação pública deverão, obrigatoriamente, estar
 assistidos de aparato de segurança, prevenção de possíveis emergências e
 dependências sanitárias.
-Lei Orgânica do Município de                                                Manaus
+
+Lei Orgânica do Município de                                                Manaus
                                                                                LOMAN
 
       § 2.º Os ambientes fechados, destinados à recreação pública, deverão conter,
@@ -5860,7 +5976,8 @@ propriedade do seu patrimônio cultural. (Incluído pela Emenda à Loman n. 088,
 externa da cultura indígena, violência às comunidades ou a seus membros, bem
 como sua utilização para fins de exploração. (Incluído pela Emenda à Loman n. 088, de
 2.9.2015)
-Lei Orgânica do Município de                                  Manaus
+
+Lei Orgânica do Município de                                  Manaus
                                                                  LOMAN
 
         § 4.º Ficam asseguradas às comunidades indígenas proteção e assistência
@@ -5912,7 +6029,8 @@ previstos nas Constituições da República e do Estado.
       II – o amparo à velhice, às vítimas de violência, às pessoas com deficiência,
 aos incapazes, aos adolescentes e às crianças em situação de risco; (Redação dada
 pela Emenda à Loman n. 088, de 2.9.2015)
-Lei Orgânica do Município de                                 Manaus
+
+Lei Orgânica do Município de                                 Manaus
                                                                 LOMAN
 
        III – a defesa dos direitos das crianças e adolescentes, assegurados no artigo
@@ -5963,7 +6081,8 @@ comunidade.
        Art. 375. As ações do Município, na área da assistência social, serão
 realizadas por equipes multiprofissionais, com recursos do orçamento da seguridade
 social, que inclui verbas do Município, do Estado e da União, além de outras fontes,
-Lei Orgânica do Município de                                 Manaus
+
+Lei Orgânica do Município de                                 Manaus
                                                                 LOMAN
 
 e organizadas de conformidade com o previsto no artigo 204, da Constituição da
@@ -6012,7 +6131,8 @@ deliberação colegiada, vinculado à estrutura do órgão da Administração P�
 Municipal, responsável pela coordenação da política de Assistência Social no âmbito
 do Município de Manaus, cujos membros, nomeados pelo Prefeito, têm mandato de
 02 (dois) anos, permitida uma única recondução por igual período.
-Lei Orgânica do Município de                                     Manaus
+
+Lei Orgânica do Município de                                     Manaus
                                                                     LOMAN
 
         § 1.º O Conselho Municipal de Assistência Social é composto por 18 (dezoito)
@@ -6063,7 +6183,8 @@ cooperativa de trabalho.
 
       Art. 385. As empresas que desfrutarem de benefícios fiscais ou financeiros
 concedidos pelo Município e que possuam número de empregados superior a cem,
-Lei Orgânica do Município de                                 Manaus
+
+Lei Orgânica do Município de                                 Manaus
                                                                 LOMAN
 
 bem como qualquer empresa com número de empregados superior a duzentos,
@@ -6114,7 +6235,8 @@ local, bem como para valorizar o trabalho humano.
 Município atuará de forma exclusiva ou em articulação com a União, com o Estado,
 com os Municípios e, se necessário, com países, com especialidade, aqueles
 integrantes da Região Amazônica.
-Lei Orgânica do Município de                                 Manaus
+
+Lei Orgânica do Município de                                 Manaus
                                                                 LOMAN
 
        Art. 387. Na promoção do desenvolvimento econômico, o Município agirá no
@@ -6164,7 +6286,8 @@ abastecimento alimentar;
       Art. 391. O Município dispensará tratamento diferenciado à microempresa e
 à empresa de pequeno porte, com prioridade à empresa rural, assim definidas
 conforme estabelece o art. 168, § 1.º, incisos I e II, da Constituição do Estado.
-Lei Orgânica do Município de                                  Manaus
+
+Lei Orgânica do Município de                                  Manaus
                                                                  LOMAN
 
        Parágrafo único. A diferenciação de tratamento se efetivará mediante a
@@ -6215,7 +6338,8 @@ no que tange a investimentos de lazer e serviços;
        V – apoio a programa de sensibilização da população e de segmentos
 socioeconômicos de importância para o setor;
        VI – formação de pessoal especializado;
-Lei Orgânica do Município de                                Manaus
+
+Lei Orgânica do Município de                                Manaus
                                                                LOMAN
 
         VII – difusão e divulgação da Cidade de Manaus como polo de importância
@@ -6266,7 +6390,8 @@ Comissão Tarifária, na forma da lei.
        Art. 400. O Município, na esfera de sua competência, responderá pela
 realização de investimento para a formação de infraestrutura básica e de apoio
 necessários à sustentação e motivação das atividades produtivas.
-Lei Orgânica do Município de                                    Manaus
+
+Lei Orgânica do Município de                                    Manaus
                                                                    LOMAN
 
       § 1.º O Poder Executivo encaminhará à Câmara Municipal para aprovação,
@@ -6316,7 +6441,8 @@ pela Emenda à Loman n. 088, de 2.9.2015)
      II – promoção do desporto educação;
      III – apoio à pesquisa, à capacitação científica e tecnológica e difusão de
 conhecimentos, especificamente para as áreas de urbanismo e meio ambiente;
-Lei Orgânica do Município de                                  Manaus
+
+Lei Orgânica do Município de                                  Manaus
                                                                  LOMAN
 
       IV – apoio às microempresas prestadoras de serviços através do apoio
@@ -6365,7 +6491,8 @@ estÍmulo em causa.
 
       § 1.º O Poder Executivo exercerá, sistemática e periodicamente, a fiscalização
 com referência ao que tratam os incisos deste artigo.
-Lei Orgânica do Município de                                 Manaus
+
+Lei Orgânica do Município de                                 Manaus
                                                                 LOMAN
 
         § 2.º O Poder Legislativo, no exercício de suas funções, exercerá a
@@ -6416,7 +6543,8 @@ estabelecidos na Constituição da República e do Estado, além dos seguintes
 pressupostos:
        I – promover a utilização racional das várzeas e das terras firmes, respeitando
 suas limitações e potencialidades, observando suas diferenças e características,
-Lei Orgânica do Município de                                 Manaus
+
+Lei Orgânica do Município de                                 Manaus
                                                                 LOMAN
 
 estabelecendo políticas compatíveis de produção, com vista ao melhor
@@ -6467,7 +6595,8 @@ tratamento diferenciado e privilegiado aos pequenos e médios agricultores.
 Constituição do Estado, e do 187, IV, da Constituição da República, a realização de
 serviços de assistência técnica e extensão rural gratuita aos pequenos e médios
 produtores rurais e às suas famílias.
-Lei Orgânica do Município de                                 Manaus
+
+Lei Orgânica do Município de                                 Manaus
                                                                 LOMAN
 
        Parágrafo único. Entende-se por produtor rural, para os fins desta Lei, aquele
@@ -6516,7 +6645,8 @@ destinadas a pequenos produtores;
        XIV – realizar o assentamento dirigido em núcleos de produção, visando à
 ocupação do vazio amazonense e transformação da economia e do modo de vida
 no interior.
-Lei Orgânica do Município de                                 Manaus
+
+Lei Orgânica do Município de                                 Manaus
                                                                 LOMAN
 
       Art. 416. O Município reprimirá, na forma da lei, qualquer abuso de poder,
@@ -6567,7 +6697,8 @@ devendo, em tais casos, promover a distribuição de mudas, sementes e adubos.
       Art. 424. O Município se empenhará na defesa dos direitos do consumidor
 mediante o desenvolvimento de ações de caráter motivacional ou coercitivo, no
 âmbito público e privado, com vistas a garantir, principalmente:
-Lei Orgânica do Município de                                  Manaus
+
+Lei Orgânica do Município de                                  Manaus
                                                                  LOMAN
 
       I – a qualidade e higiene dos alimentos posto à disposição da população para
@@ -6617,7 +6748,8 @@ consumidor.
 os seguintes instrumentos:
         I – suspensão do Alvará de Localização e Funcionamento para as pessoas
 jurídicas; (Redação dada pela Emenda à Loman n. 088, de 2.9.2015)
-Lei Orgânica do Município de                                     Manaus
+
+Lei Orgânica do Município de                                     Manaus
                                                                     LOMAN
 
         II – cassação do Alvará de Localização e Funcionamento para pessoas
@@ -6668,7 +6800,8 @@ daquele para o qual foi concedido alvará; (Incluída pela Emenda à Loman n. 08
        d) retirar do logradouro público diariamente, logo após o período de
 funcionamento, todo equipamento usado em seu comércio. (Incluída pela Emenda à
 Loman n. 088, de 2.9.2015)
-Lei Orgânica do Município de                               Manaus
+
+Lei Orgânica do Município de                               Manaus
                                                               LOMAN
 
       Parágrafo único. As pessoas com deficiência física e com limitação sensorial,
@@ -6718,7 +6851,8 @@ histórico, especialmente:
 
      § 2.º Excetuam-se da vedação, objeto deste artigo e seu parágrafo 1º, as
 bancas de revistas, fotógrafos, boxes de informações turísticas de órgão oficial.
-Lei Orgânica do Município de                                 Manaus
+
+Lei Orgânica do Município de                                 Manaus
                                                                 LOMAN
 
       § 3.º O Poder Executivo disciplinará a utilização dos espaços objeto do caput
@@ -6769,7 +6903,8 @@ quarto dos imóveis cadastrados.
 
        Art. 440. Os processos de aposentadoria e, especialmente aqueles por
 invalidez, terão tramitação sumária no âmbito da administração, com prazo máximo
-Lei Orgânica do Município de                                        Manaus
+
+Lei Orgânica do Município de                                        Manaus
                                                                        LOMAN
 
 de 30 (trinta) dias para a decisão final da autoridade competente, sob pena de
@@ -6819,7 +6954,8 @@ do Estatuto do Município de Manaus. (Incluído pela Emenda à Loman n. 079, de 
 (Declarado inconstitucional pelo TJ/AM)
 
                                ATO DAS DISPOSIÇÕES TRANSITÓRIAS
-Lei Orgânica do Município de                               Manaus
+
+Lei Orgânica do Município de                               Manaus
                                                               LOMAN
 
       Art. 1.º O Prefeito, o Presidente da Câmara Municipal e os Vereadores
@@ -6868,7 +7004,8 @@ lei.
 e empregos de confiança ou em comissão, nem aos que a lei declare de livre
 exoneração, cujo tempo de serviço não será computado, exceto quando se tratar de
 servidor.
-Lei Orgânica do Município de                                  Manaus
+
+Lei Orgânica do Município de                                  Manaus
                                                                  LOMAN
 
        Art. 7.º Dentro de 180 dias, a contar da promulgação desta Lei, proceder-se-
@@ -6919,7 +7056,8 @@ com as disposições desta Lei.
 
        Art. 12. O Município consignará, anualmente, em seu orçamento até a sua
 liquidação, dotação própria para satisfação do débito com a Previdência Social, na
-Lei Orgânica do Município de                                 Manaus
+
+Lei Orgânica do Município de                                 Manaus
                                                                 LOMAN
 
 forma do artigo 57, do Ato das Disposições Transitórias, da Constituição da
@@ -6970,7 +7108,8 @@ quinquênio.
       Art. 20. Fica concedido o prazo de 30 (trinta) dias, após a promulgação desta
 Lei, para a regularização de pagamento de tributos municipais, corrigidos
 monetariamente, de todos os imóveis erguidos no Distrito Industrial.
-Lei Orgânica do Município de                                 Manaus
+
+Lei Orgânica do Município de                                 Manaus
                                                                 LOMAN
 
       Art. 21. Os débitos fiscais devidos ao Município até 31 de dezembro de 1989,
@@ -7019,7 +7158,8 @@ Constituição do Estado.
       Art. 25. Fica o Poder Executivo autorizado a expedir o Alvará de Licença
 Provisório no ato de inscrição da empresa, com prazo de validade de 20 dias,
 quando, após diligências de direito, emitirá o Alvará definitivo.
-Lei Orgânica do Município de                                Manaus
+
+Lei Orgânica do Município de                                Manaus
                                                                LOMAN
 
        Art. 26. No prazo de 60 dias, após a promulgação desta Lei, o Poder
@@ -7069,7 +7209,8 @@ Lei.
       Art. 29. No prazo de um ano, após a promulgação desta Lei, o Poder
 Executivo promoverá a identificação das avenidas, ruas e praças de Manaus, com a
 colocação de placas padronizadas e a respectiva numeração de quadras e casas.
-Lei Orgânica do Município de                               Manaus
+
+Lei Orgânica do Município de                               Manaus
                                                               LOMAN
 
       Parágrafo único. Somente o Município dará nome às novas ruas, por Lei,
@@ -7119,7 +7260,8 @@ a forma de contribuição de melhoria.
 
        § 3.º Para o Centro Tombado, o prazo de execução de que trata o caput deste
 artigo é de 180 dias.
-Lei Orgânica do Município de                                Manaus
+
+Lei Orgânica do Município de                                Manaus
                                                                LOMAN
 
        Art. 36. No prazo de seis meses, a contar da promulgação desta Lei, os
@@ -7168,7 +7310,8 @@ propriedade, no prazo de 90 dias.
       Art. 42. No prazo de 180 dias, contados da promulgação da presente Lei, o
 Poder Executivo procederá a rigoroso levantamento da utilização do Cemitério São
 João Batista, com o fim de definir a sua ampliação ou uso continuado.
-Lei Orgânica do Município de                                 Manaus
+
+Lei Orgânica do Município de                                 Manaus
                                                                 LOMAN
 
       Art. 43. No prazo de 120 dias, contados da publicação da presente Lei, o
@@ -7218,7 +7361,8 @@ residencial.
 
       Art. 51. A Prefeitura, através de órgão competente, delimitará as áreas de que
 tratam os artigos 234 e 296, Parágrafo único, desta Lei, bem como definirá os
-Lei Orgânica do Município de                                     Manaus
+
+Lei Orgânica do Município de                                     Manaus
                                                                     LOMAN
 
 procedimentos a serem adotados em relação a sua conservação, no prazo de 180
@@ -7267,7 +7411,8 @@ administração de recursos de alfabetização.
          Art. 56. Suprimido. (Redação dada pela Emenda à Loman n. 088, de 2.9.2015)
 
          Art. 57. Suprimido. (Redação dada pela Emenda à Loman n. 088, de 2.9.2015)
-Lei Orgânica do Município de                                 Manaus
+
+Lei Orgânica do Município de                                 Manaus
                                                                 LOMAN
 
       Art. 58. A Escola de Serviço Público Municipal será implantada pelo Município
@@ -7317,7 +7462,8 @@ empresas objeto do caput deste artigo, no prazo mínimo de um ano.
 
       Art. 67. A partir da promulgação desta Lei, fica revogada a concessão de uso
 ou contrato de qualquer natureza da usina de asfalto de propriedade do Município.
-Lei Orgânica do Município de                                     Manaus
+
+Lei Orgânica do Município de                                     Manaus
                                                                     LOMAN
 
        Art. 68. As licenças, permissões, concessões ou quaisquer outros atos de
@@ -7343,7 +7489,8 @@ distribuição, conforme dispõe o Regimento Interno de sua elaboração.
 dias, a contar da data da publicação desta Emenda, o disposto no § 8.º do art. 280
 desta Lei, observado o disposto na Lei Federal n. 12.009, de 29 de julho de 2009.
 (Incluído pela Emenda à Loman n. 070, de 3.5.2011)
-  Lei Orgânica do Município de                                 Manaus
+
+  Lei Orgânica do Município de                                 Manaus
                                                                   LOMAN
 
           EMENDAS QUE MODIFICARAM A LEI ORGÂNICA DO MUNICÍPIO DE MANAUS
@@ -7420,7 +7567,8 @@ EMENDA                                                                          
   18           14.12.2001
                                    Edição 413            Carijó           1.º e 2.º modificados pela
                                                                           Emenda à Loman n. 032, de
-Lei Orgânica do Município de                                   Manaus
+
+Lei Orgânica do Município de                                   Manaus
                                                                   LOMAN
 
                                                                           25.2.2003;    posteriormente
@@ -7497,7 +7645,8 @@ EMENDA                                                                          
                                                                           § 5.º do art. 65,
                                                                           parágrafo único do art.
                                                                           90 e do art. 38.
-Lei Orgânica do Município de                              Manaus
+
+Lei Orgânica do Município de                              Manaus
                                                              LOMAN
 
                                                                      Alterou a redação do
@@ -7577,7 +7726,8 @@ EMENDA                                                                          
                                 11.5.2006    Ver. Marco Antônio      Alterou a redação do
 49            8.5.2006
                                Edição 1478      – Chico Preto        art. 37.
-Lei Orgânica do Município de                                       Manaus
+
+Lei Orgânica do Município de                                       Manaus
                                                                       LOMAN
 
                                 30.11.2006                                    Modificou a redação do
@@ -7662,7 +7812,8 @@ EMENDA                                                                          
                                   6.5.2011              Ver. Jaildo dos       Acrescentou o inciso VII
 69            3.5.2011
                                  Edição 2680             Rodoviários          ao art. 257.
-Lei Orgânica do Município de                                          Manaus
+
+Lei Orgânica do Município de                                          Manaus
                                                                          LOMAN
 
                                                                                  Alterou a redação do §
@@ -7742,7 +7893,8 @@ EMENDA                                                                          
                                e-DOLM Ano I, Edição 187   Executivo Municipal
                                                                                  Desenvolvimento
                                                                                  Urbano.
- Lei Orgânica do Município de                                          Manaus
+
+ Lei Orgânica do Município de                                          Manaus
                                                                           LOMAN
 
                                                            Comissão Especial      Aprovou alterações na
@@ -7820,7 +7972,8 @@ EMENDA                                                                          
 98           16.7.2019              e-DOLM Ano VII         Mesa Diretora CMM      36 e inseriu o inciso VIII
                                       Edição 1131                                 ao art. 45 que trata da
                                                                                   competência               do
- Lei Orgânica do Município de                                           Manaus
+
+ Lei Orgânica do Município de                                           Manaus
                                                                            LOMAN
 
                                                                                    Presidente da Câmara
@@ -7892,7 +8045,8 @@ EMENDA                                                                          
                                     Edição 1789                                    pacientes portadores de
                                                                                    câncer em tratamento
                                                                                    quimioterápico,
- Lei Orgânica do Município de                                    Manaus
+
+ Lei Orgânica do Município de                                    Manaus
                                                                     LOMAN
 
                                                                             radioterápico,             os
@@ -7958,7 +8112,8 @@ EMENDA                                                                          
                                    Edição 1906                              receita corrente líquida,
                                                                             emendas
                                                                             parlamentares          de
- Lei Orgânica do Município de                                       Manaus
+
+ Lei Orgânica do Município de                                       Manaus
                                                                        LOMAN
 
                                                                                bancada e bancada
@@ -8022,7 +8177,8 @@ EMENDA                                                                          
                                    17.12.2024                                  Acrescenta o § 5.º ao
 120          13.12.2024         e-DOLM - Ano XII -   Ver.ª Yomara Lins         Art. 323, que trata da
                                    Edição 2124                                 garantia de direitos da
-   Lei Orgânica do Município de                                                Manaus
+
+   Lei Orgânica do Município de                                                Manaus
                                                                                   LOMAN
 
                                                                                           mulher              com
@@ -8069,7 +8225,8 @@ EMENDA                                                                          
         Art. 445.                                         0001747-
                                                           80.2012.8.04.0000 de
                                                           19.12.2012
-Lei Orgânica do Município de                                        Manaus
+
+Lei Orgânica do Município de                                        Manaus
                                                                        LOMAN
 
      Art. 446.                                   0001747-
@@ -8112,7 +8269,8 @@ Municipal de Manaus solicitará ao Tribunal Regional Eleitoral certidão onde co
 total de eleitores do Colégio Eleitoral do Município de Manaus, da cidade ou do
 bairro, conforme a pertinência da matéria, para verificação do cumprimento do
 quórum mínimo exigido.
-Lei Orgânica do Município de                                 Manaus
+
+Lei Orgânica do Município de                                 Manaus
                                                                 LOMAN
 
       § 3.º A apresentação da propositura à Mesa Diretora da Câmara deverá ser
@@ -8163,7 +8321,8 @@ entidades ou aos cidadãos responsáveis pela propositura.
          Art. 11. A presente Lei entra em vigor na data de sua publicação.
 
                                Manaus, 17 de julho de 2012
-Lei Orgânica do Município de                                   Manaus
+
+Lei Orgânica do Município de                                   Manaus
                                                                   LOMAN
 
                                         Isaac Tayah
@@ -8195,7 +8354,8 @@ entidades ou aos cidadãos responsáveis pela propositura.
 
                                    Vilma Florenço Queiroz
                                          Ouvidor-Geral
-           Diário Oficial
+
+           Diário Oficial
            ÓRGÃO OFICIAL DO MUNICÍPIO DE                                                 M A N A U S - AM
                    CRIADO MEDIANTE O ARTIGO N° 129 DA LEI ORGÂNICA DO MUNICÍPIO
 
@@ -8261,7 +8421,8 @@ Manaus, terça-feira, 18 de janeiro de 2005.                                    
       exercício da competência que lhe outorga o inciso I do
       artigo 128, da LEI ORGÂNICA DO MUNICÍPIO DE                               SERAFIM FERNANDES CORRÊA
       MANAUS, e                                                                   Prefeito Municipal de Manaus
-Diário Oficial do Município de Manaus – n° 1162                                                         terça-feira, 18 de janeiro de 2005.    5
+
+Diário Oficial do Município de Manaus – n° 1162                                                         terça-feira, 18 de janeiro de 2005.    5
 
        95.    ROSA MARIA
                                  JWQ-   AC002                                 integra, com autonomia política, administrativa e financeira,
@@ -8376,7 +8537,8 @@ Manaus, terça-feira, 18 de janeiro de 2005.                                    
                                                                               competência, bem como aplicar as suas rendas, sem
                   Art. 1° O Município de Manaus, pessoa                       prejuízo da obrigatoriedade de prestar contas e publicar
       jurídica de direito público interno, é unidade territorial que          balancetes nos prazos fixados em lei;
-6                                                                                                           terça-feira, 18 de janeiro de 2005.
+
+terça-feira, 18 de janeiro de 2005.
      Diário Oficial do Município de Manaus – n° 1162
 
                  IV - dispor sobre a organização e execução dos                      c) exercício   de   comércio      eventual     ou
@@ -8481,7 +8643,8 @@ Manaus, terça-feira, 18 de janeiro de 2005.                                    
                  b) afixação de cartazes, letreiros, anúncios,          dos atos dos Poderes Municipais, sendo assegurada a
     faixas, emblemas e utilização de alto-falantes para fins de         participação    dos   munícipes,   por    intermédio    de
     publicidade e propaganda;                                           representantes      democraticamente     escolhidos,    na
-Diário Oficial do Município de Manaus – n° 1162                                                  terça-feira, 18 de janeiro de 2005.    7
+
+Diário Oficial do Município de Manaus – n° 1162                                                  terça-feira, 18 de janeiro de 2005.    7
 
       composição de todo e qualquer órgão de liberação coletiva                    I - assuntos de interesse local, inclusive
       que tenha atribuições consultivas, deliberativas ou de          suplementando a legislação federal e estadual,
@@ -8577,7 +8740,8 @@ Manaus, terça-feira, 18 de janeiro de 2005.                                    
                 Art. 22. Cabe à Câmara Municipal, com a                            IV - exercer, com o auxílio do Tribunal de
       sanção do Prefeito, dispor sobre todas as matérias de           Contas do Estado, a fiscalização financeira, orçamentária,
       competência do Município, e especialmente sobre:                operacional e patrimonial do Município;
-8                                                                                                        terça-feira, 18 de janeiro de 2005.
+
+terça-feira, 18 de janeiro de 2005.
      Diário Oficial do Município de Manaus – n° 1162
 
                 V - julgar as contas anuais do Prefeito e                       e) plano de cargos e salários;
@@ -8708,7 +8872,8 @@ Manaus, terça-feira, 18 de janeiro de 2005.                                    
                 b) Plano Diretor;                                                § 2° A consulta só poderá ser feita no recinto
                 c) Código Tributário Municipal;                      da Câmara e haverá pelo menos três cópias à disposição
                 d) Estatuto dos Servidores Municipais;               do público.
-Diário Oficial do Município de Manaus – n° 1162                                                  terça-feira, 18 de janeiro de 2005.    9
+
+Diário Oficial do Município de Manaus – n° 1162                                                  terça-feira, 18 de janeiro de 2005.    9
 
                    § 3° A reclamação apresentada deverá:                          Art. 34. A lei fixará critérios de indenização de
                    I - ter a identificação e a qualificação do        despesas de viagem do Prefeito, do Vice-Prefeito, dos
@@ -8814,7 +8979,8 @@ Manaus, terça-feira, 18 de janeiro de 2005.                                    
                   Art. 33. As sessões extraordinárias serão           representada.
       sempre remuneradas à razão de 1/12 (um doze) avos do                        Parágrafo único. A Mesa decidirá sempre por
       subsídio mensal, por reunião.                                   maioria de seus membros.
-10                                                                                                       terça-feira, 18 de janeiro de 2005.
+
+terça-feira, 18 de janeiro de 2005.
       Diário Oficial do Município de Manaus – n° 1162
 
                              SEÇÃO IX                                                       SEÇÃO XI
@@ -8894,7 +9060,8 @@ Manaus, terça-feira, 18 de janeiro de 2005.                                    
      qual caberá deferir ou indeferir o requerimento, indicando,      regularmente inscritos na Ordem dos Advogados do Brasil
      se for o caso, dia e hora para o pronunciamento e seu            - Seccional do Amazonas, integrantes ou não do quadro
      tempo de duração.                                                funcional.
-Diário Oficial do Município de Manaus – n° 1162                                                 terça-feira, 18 de janeiro de 2005.   11
+
+Diário Oficial do Município de Manaus – n° 1162                                                 terça-feira, 18 de janeiro de 2005.   11
 
                    § 3° O Procurador-Geral da Câmara possui                        II - cujo     procedimento       for   declarado
       representação igual ao subsídio do Secretário Municipal,        incompatível com o decoro parlamentar;
@@ -9002,7 +9169,8 @@ Manaus, terça-feira, 18 de janeiro de 2005.                                    
                   Art. 53. Perderá o mandato o Vereador:              ou licença do titular, cargo ou mandato público eletivo
                   I - que infringir qualquer das proibições           estadual ou federal, far-se-á a imediata convocação do
       estabelecidas no artigo anterior;                               suplente pelo Presidente da Câmara.
-12                                                                                                      terça-feira, 18 de janeiro de 2005.
+
+terça-feira, 18 de janeiro de 2005.
       Diário Oficial do Município de Manaus – n° 1162
 
                 § 1° O suplente convocado deverá tomar                           Art. 60. A iniciativa popular será exercida pela
@@ -9084,7 +9252,8 @@ Manaus, terça-feira, 18 de janeiro de 2005.                                    
                  IV - criação, estruturação e atribuições dos        prazo de 15 dias úteis, contados da data do recebimento, e
      órgãos da Administração direta, indireta e fundacional do       comunicará, dentro de 48 horas, ao presidente da Câmara,
      Município.                                                      os motivos do veto.
-Diário Oficial do Município de Manaus – n° 1162                                                terça-feira, 18 de janeiro de 2005.    13
+
+Diário Oficial do Município de Manaus – n° 1162                                                terça-feira, 18 de janeiro de 2005.    13
 
                   § 3° O veto parcial somente abrangerá texto                    Art. 73. A eleição do Prefeito importa a do Vice-
       integral de artigo, de parágrafo, de inciso ou de alínea.      Prefeito, registrados conjuntamente e para igual mandato,
@@ -9171,7 +9340,8 @@ Manaus, terça-feira, 18 de janeiro de 2005.                                    
       mandato de quatro anos, dentre brasileiros com idade           prévia autorização da Câmara Municipal, sob pena de
       mínima de 21 anos, no exercício dos direitos políticos e em    perda do mandato, devendo, ainda, permanecer no
       consonância com as exigências da legislação eleitoral.         exercício até que a autorização se efetive.
-14                                                                                                            terça-feira, 18 de janeiro de 2005.
+
+terça-feira, 18 de janeiro de 2005.
       Diário Oficial do Município de Manaus – n° 1162
 
                  Parágrafo único. A autorização será solicitada           disponibilidades orçamentárias ou dos créditos autorizados
@@ -9251,7 +9421,8 @@ Manaus, terça-feira, 18 de janeiro de 2005.                                    
                   XIX - superintender a arrecadação dos tributos          políticos, individuais e sociais, a probidade na
      e preços, bem como a guarda e aplicação da receita,                  administração, a lei orçamentária e o cumprimento das leis
      autorizando as despesas e os pagamentos, dentro das                  e das decisões judiciais;
-Diário Oficial do Município de Manaus – n° 1162                                                terça-feira, 18 de janeiro de 2005.    15
+
+Diário Oficial do Município de Manaus – n° 1162                                                terça-feira, 18 de janeiro de 2005.    15
 
                   II - por extinção, declarada pela Mesa da                      V - delegar atribuições, por ato expresso, a
       Câmara Municipal, quando:                                      seus subordinados.
@@ -9330,7 +9501,8 @@ Manaus, terça-feira, 18 de janeiro de 2005.                                    
       anual do Prefeito;                                                         III - estabilidade, após dois anos de efetivo
                   IV - praticar os atos pertinentes às atribuições   exercício no cargo, não podendo ser demitidos senão
       que lhe forem outorgadas e delegadas pelo Prefeito;            mediante decisão judicial passada em julgado;
-16                                                                                                          terça-feira, 18 de janeiro de 2005.
+
+terça-feira, 18 de janeiro de 2005.
       Diário Oficial do Município de Manaus – n° 1162
 
                 IV - irredutibilidade de vencimentos, nos termos       Prefeitura será referida pela designação de Prefeitura
@@ -9410,7 +9582,8 @@ Manaus, terça-feira, 18 de janeiro de 2005.                                    
      oficiais, nas matérias publicitárias pagas pelos cofres do        âmbito das Secretarias Municipais de Saúde, Obras, Meio
      Município e na identificação dos bens do patrimônio               Ambiente, Economia e Finanças e Mercados e Feiras,
      municipal, inclusive placas indicativas de obras públicas, a      ocupante do cargo de fiscal e auditor-fiscal, no exercício de
-Diário Oficial do Município de Manaus – n° 1162                                                      terça-feira, 18 de janeiro de 2005.    17
+
+Diário Oficial do Município de Manaus – n° 1162                                                      terça-feira, 18 de janeiro de 2005.    17
 
       suas funções, faz jus à indenização de transporte,                   e     produtividade,     treinamento    e   desenvolvimento,
       correspondente ao valor mensal de até 20 (vinte) Unidades            modernização, reaparelhamento e racionalização do
@@ -9489,7 +9662,8 @@ Manaus, terça-feira, 18 de janeiro de 2005.                                    
       orçamentários provenientes da economia com despesas                              VII - auxílio-integração social;
       correntes em cada órgão, autarquia e fundação, para a                            VIII - salário-família;
       aplicação no desenvolvimento de programas de qualidade                           IX - seguros;
-18                                                                                                         terça-feira, 18 de janeiro de 2005.
+
+terça-feira, 18 de janeiro de 2005.
       Diário Oficial do Município de Manaus – n° 1162
                    X - assistência judiciária;                         que tenha sido consultado o órgão da Previdência do
                    XI - atendimento de dependentes em creches e        Município quanto à sua situação relativa à quitação de
@@ -9569,7 +9743,8 @@ Manaus, terça-feira, 18 de janeiro de 2005.                                    
      pena de responsabilidade.                                         previdência e assistência social.
                  Art. 122. Nenhum segurado ou contribuinte                         § 1° Sempre que possível, os impostos terão
      opcional poderá ser afastado de seu cargo ou função antes         caráter pessoal e serão graduados segundo a capacidade
-Diário Oficial do Município de Manaus – n° 1162                                                     terça-feira, 18 de janeiro de 2005.     19
+
+Diário Oficial do Município de Manaus – n° 1162                                                     terça-feira, 18 de janeiro de 2005.     19
 
       econômica do contribuinte, facultado à administração                            I - exigir ou aumentar tributo sem lei que o
       tributária, especialmente para conferir efetividade a esses        estabeleça;
@@ -9649,7 +9824,8 @@ Manaus, terça-feira, 18 de janeiro de 2005.                                    
                                                                          este ficará obrigado a apresentar a respectiva planta junto
                 Art. 134. Sem prejuízo de outras garantias               ao setor competente do Município, para fins de lançamento
       asseguradas ao contribuinte, é vedado ao Município:                no cadastro da Prefeitura.
-20                                                                                                        terça-feira, 18 de janeiro de 2005.
+
+terça-feira, 18 de janeiro de 2005.
       Diário Oficial do Município de Manaus – n° 1162
 
                 § 6° A remissão de créditos tributários                                      SEÇÃO IV
@@ -9729,7 +9905,8 @@ Manaus, terça-feira, 18 de janeiro de 2005.                                    
      pela prescrição ou decadência ocorrida sob sua                   e ser reajustados quando se tornarem deficitários.
      responsabilidade, cumprindo-lhe indenizar o Município do                     Art. 142. Lei Municipal estabelecerá outros
      valor dos créditos prescritos ou não-lançados.                   critérios para fixação de preços.
-Diário Oficial do Município de Manaus – n° 1162                                                 terça-feira, 18 de janeiro de 2005.   21
+
+Diário Oficial do Município de Manaus – n° 1162                                                 terça-feira, 18 de janeiro de 2005.   21
 
                            CAPÍTULO VI                                            IV - o orçamento da seguridade social,
                      DAS FINANÇAS PÚBLICAS                            abrangendo todas as entidades e órgãos a ela vinculados,
@@ -9808,7 +9985,8 @@ Manaus, terça-feira, 18 de janeiro de 2005.                                    
                   III - o orçamento de investimentos das              as autorizadas mediante créditos suplementares ou
       empresas em que o Município, direta ou indiretamente,           especiais, aprovados pela Câmara Municipal por maioria
       detenha a maioria do capital social com direito a voto;         absoluta;
-22                                                                                                          terça-feira, 18 de janeiro de 2005.
+
+terça-feira, 18 de janeiro de 2005.
       Diário Oficial do Município de Manaus – n° 1162
 
                   IV - a vinculação de receita de impostos a            instituídas e mantidas pelo Poder Público, só poderão ser
@@ -9888,7 +10066,8 @@ Manaus, terça-feira, 18 de janeiro de 2005.                                    
      de estruturas de carreiras, bem como a admissão de                             Art. 152. A execução do orçamento do Município
      pessoal a qualquer título, pelos órgãos e entidades da             se refletirá na obtenção das suas receitas próprias,
      Administração direta, indireta, inclusive fundações                transferidas e outras, bem como na utilização das dotações
-Diário Oficial do Município de Manaus – n° 1162                                                  terça-feira, 18 de janeiro de 2005.   23
+
+Diário Oficial do Município de Manaus – n° 1162                                                  terça-feira, 18 de janeiro de 2005.   23
 
       consignadas às despesas para a execução dos programas            fundações instituídas e mantidas pelo Poder Público
       nele determinados, observado sempre o princípio do               Municipal;
@@ -9991,7 +10170,8 @@ Manaus, terça-feira, 18 de janeiro de 2005.                                    
                   II - demonstrações contábeis, orçamentárias e        respeitado o princípio licitatório;
       financeiras consolidadas dos órgãos da Administração                          III - quando se tratar de móveis, dependerá de
       direta, dos fundos especiais, das autarquias e das               licitação pública, que será dispensada nos seguintes casos:
-24                                                                                                        terça-feira, 18 de janeiro de 2005.
+
+terça-feira, 18 de janeiro de 2005.
       Diário Oficial do Município de Manaus – n° 1162
                   a) doação, permitida exclusivamente para fins                     V - os prazos para o seu início e término.
      de interesse social;                                                           Art. 177. A permissão ou a concessão de
@@ -10072,7 +10252,8 @@ Manaus, terça-feira, 18 de janeiro de 2005.                                    
                 III - o orçamento de seu custo;                                     § 2° O balanço e o balancete referidos no
                 IV - a indicação dos recursos financeiros para o       parágrafo anterior devem discriminar as receitas e
      atendimento das respectivas despesas;                             despesas exclusivas das atividades do serviço público
-Diário Oficial do Município de Manaus – n° 1162                                                   terça-feira, 18 de janeiro de 2005.    25
+
+Diário Oficial do Município de Manaus – n° 1162                                                   terça-feira, 18 de janeiro de 2005.    25
 
       concedido ou permitido, separando-as das despesas e                           I - pelo Prefeito, no caso de serviços
       receitas de outras atividades.                                    prestados diretamente pelo Município;
@@ -10155,7 +10336,8 @@ Manaus, terça-feira, 18 de janeiro de 2005.                                    
       deverá manifestar-se no prazo máximo de 15 dias.                  que trata este artigo, deverá o Município:
                   Art. 190. As tarifas ou taxas dos serviços                        I - propor os planos de expansão dos serviços
       públicos serão fixadas:                                           públicos;
-26                                                                                                        terça-feira, 18 de janeiro de 2005.
+
+terça-feira, 18 de janeiro de 2005.
       Diário Oficial do Município de Manaus – n° 1162
 
                 II - propor critérios para fixação de tarifas ou      a Constituição da República, a Constituição do Estado, a
@@ -10235,7 +10417,8 @@ Manaus, terça-feira, 18 de janeiro de 2005.                                    
                 Art. 200. Os Conselheiros Distritais, quando de                   VI - solicitar ao Prefeito as providências
      sua posse, proferirão o seguinte juramento: “Prometo             necessárias à boa administração do distrito;
      cumprir dignamente o mandato a mim confiado, observando                      VII - presidir as reuniões do Conselho Distrital;
-Diário Oficial do Município de Manaus – n° 1162                                                    terça-feira, 18 de janeiro de 2005.    27
+
+Diário Oficial do Município de Manaus – n° 1162                                                    terça-feira, 18 de janeiro de 2005.    27
 
                  VIII - executar outras atividades que lhe forem         instrumento norteador do uso e ocupação do solo urbano e
       atribuídas pelo Prefeito Municipal e pela legislação               rural e da utilização racional de seus recursos naturais,
@@ -10314,7 +10497,8 @@ Manaus, terça-feira, 18 de janeiro de 2005.                                    
                     Art. 213. O Município, em conjunto com o             Estado, e o zoneamento sócio-econômico-ecológico, as
       Estado, promoverá a execução do zoneamento sócio-                  terras devolutas e áreas públicas desocupadas ou
       econômico e ecológico de seu território, adotando-o como           subutilizadas se destinarão, prioritariamente:
-28                                                                                                          terça-feira, 18 de janeiro de 2005.
+
+terça-feira, 18 de janeiro de 2005.
       Diário Oficial do Município de Manaus – n° 1162
 
                     I - no meio urbano, a assentamento de                            § 1° Terão       prevalência     os    programas
@@ -10394,7 +10578,8 @@ Manaus, terça-feira, 18 de janeiro de 2005.                                    
      urbanizados e de saneamento básico, assegurando sempre                         II - fixação de normas sobre zoneamento,
      a compatibilidade de padrões ao meio ambiente saudável e            parcelamentos, loteamentos, uso expansão e ocupação do
      à dignidade humana.                                                 solo, contemplando áreas destinadas às atividades
-Diário Oficial do Município de Manaus – n° 1162                                                 terça-feira, 18 de janeiro de 2005.    29
+
+Diário Oficial do Município de Manaus – n° 1162                                                 terça-feira, 18 de janeiro de 2005.    29
 
       econômicas, áreas residenciais, de lazer, cultura e                          Art. 236. A partir da data da promulgação desta
       desporto, reservas de interesse urbanístico, ecológico e        Lei não serão concedidas licenças para construção
@@ -10473,7 +10658,8 @@ Manaus, terça-feira, 18 de janeiro de 2005.                                    
       Bernardo Ramos, Av. Joaquim Nabuco, em toda a sua               Aproveitamento Máximo dos Terrenos - CAMT o fator dois,
       extensão, Visconde de Mauá, Almirante Tamandaré,                ou seja, área construída até o dobro da metragem do
       Henrique Antony, Lauro Cavalcante e Governador Vitório.         terreno.
-30                                                                                                       terça-feira, 18 de janeiro de 2005.
+
+terça-feira, 18 de janeiro de 2005.
       Diário Oficial do Município de Manaus – n° 1162
 
                  § 1° Qualquer área construída acima do                         Art. 247. O Município isentará de cobrança de
@@ -10566,7 +10752,8 @@ Manaus, terça-feira, 18 de janeiro de 2005.                                    
      locais públicos de lazer e de prática desportiva, o Poder                   II - as vias que constituem corredores
      Público impedirá qualquer barreira que dificulte o acesso e     estruturais, vias alimentadoras e vias exclusivas de ônibus
      a locomoção do portador de deficiência.                         da rede de transporte público de passageiros;
-Diário Oficial do Município de Manaus – n° 1162                                                   terça-feira, 18 de janeiro de 2005.    31
+
+Diário Oficial do Município de Manaus – n° 1162                                                   terça-feira, 18 de janeiro de 2005.    31
 
                    III - a rede de acostamento e ponto de parada                     I - dispor de transporte coletivo, seletivo ou
       das linhas urbanas;                                               não, em condições de segurança, conforto, higiene e a
@@ -10645,7 +10832,8 @@ Manaus, terça-feira, 18 de janeiro de 2005.                                    
       de transportes, no planejamento, fiscalização e avaliação         empresa e a possibilidade do servidor, pessoas portadoras
       dos serviços de que trata esta Seção.                             de deficiências, na relação mínima de 5% (cinco por cento)
                    Art. 257. São direitos do usuário:                   sobre o total do pessoal empregado;
-32                                                                                                        terça-feira, 18 de janeiro de 2005.
+
+terça-feira, 18 de janeiro de 2005.
       Diário Oficial do Município de Manaus – n° 1162
 
                  VII - operar as linhas permitidas ou concedidas     órgão público municipal competente, para as linhas em
@@ -10729,7 +10917,8 @@ Manaus, terça-feira, 18 de janeiro de 2005.                                    
      da necessidade de veículos.                                     circulação;
                  Art. 260. Os passes estudantis deverão ser                        V - construção das calçadas e calçadões,
      vendidos nas escolas públicas municipais e através do           mediante cobrança de contribuições de melhoria;
-Diário Oficial do Município de Manaus – n° 1162                                                 terça-feira, 18 de janeiro de 2005.    33
+
+Diário Oficial do Município de Manaus – n° 1162                                                 terça-feira, 18 de janeiro de 2005.    33
 
                   VI - implantar e conservar as ciclovias;                        Parágrafo único. O passe de que trata o caput
                   VII - disciplinar o transporte de cargas,           deste artigo terá sua utilização regulamentada por lei.
@@ -10816,7 +11005,8 @@ Manaus, terça-feira, 18 de janeiro de 2005.                                    
                   Art. 270. Fica criado o "passe especial" com        organizar exclusivamente através de Associações ou
       efeito de acesso diferenciado pela porta dianteira para uso     Cooperativas, observada a relação aritmética entre o
       da mulher grávida e pessoas obesas.                             número de habitantes do município de Manaus e o número
-34                                                                                                       terça-feira, 18 de janeiro de 2005.
+
+terça-feira, 18 de janeiro de 2005.
       Diário Oficial do Município de Manaus – n° 1162
 
      de veículos destinados ao serviço, com taxímetro e                            Parágrafo único. Para assegurar a efetividade
@@ -10896,7 +11086,8 @@ Manaus, terça-feira, 18 de janeiro de 2005.                                    
      incumbindo ao Poder Público e à coletividade o dever de          comunitários integrantes de sua estrutura e do setor
      defendê-lo    e    preservá-lo,    inclusive   quanto   ao       privado, se na condição de subvencionado ou conveniado
      comprometimento do ambiente de trabalho.                         com esse.
-Diário Oficial do Município de Manaus – n° 1162                                                   terça-feira, 18 de janeiro de 2005.    35
+
+Diário Oficial do Município de Manaus – n° 1162                                                   terça-feira, 18 de janeiro de 2005.    35
 
                   Parágrafo único. O Município se utilizará de                      Art. 297. As    reservas    ecológicas,     assim
       programas especiais e campanhas de ampla repercussão e            definidas na legislação específica, somente se prestarão às
@@ -10977,7 +11168,8 @@ Manaus, terça-feira, 18 de janeiro de 2005.                                    
       Bolívia, a Praia do Tupé e a Praia do Amarelinho, na orla         potencial para a saúde pública ou para o ambiente, ao
       do bairro de Educandos, e os igarapés localizados no              serem      transportados,     armazenados,      tratados    ou
       município de Manaus.                                              manipulados de forma inadequada;
-36                                                                                                         terça-feira, 18 de janeiro de 2005.
+
+terça-feira, 18 de janeiro de 2005.
       Diário Oficial do Município de Manaus – n° 1162
 
                   II - os líquidos que, por suas características de    consórcio que proceda à coleta e destinação do lixo
@@ -11057,7 +11249,8 @@ Manaus, terça-feira, 18 de janeiro de 2005.                                    
      regras de controle;                                               eliminação do risco de doenças e de outros agravos e ao
                   IV - estímulo à iniciativa de grande porte,          acesso universal e igualitário às ações e serviços para sua
      especialmente do Distrito Industrial, para organização de         promoção, proteção e recuperação.
-Diário Oficial do Município de Manaus – n° 1162                                                  terça-feira, 18 de janeiro de 2005.     37
+
+Diário Oficial do Município de Manaus – n° 1162                                                  terça-feira, 18 de janeiro de 2005.     37
 
                   Parágrafo único. Entende-se como saúde as                        § 4° A aprovação dos contratos de serviços
       condições resultantes da alimentação, habitação,                privados cabe ao Conselho Municipal de Saúde, na forma
@@ -11153,7 +11346,8 @@ Manaus, terça-feira, 18 de janeiro de 2005.                                    
                   § 3° É vedada a destinação de recursos              previstos em lei, o Município, através da rede pública de
       públicos para auxílios ou subvenções às instituições            saúde e outros órgãos, prestará o atendimento clínico,
       privadas com fins lucrativos.                                   judicial, psicológico e social imediato à mulher.
-38                                                                                                       terça-feira, 18 de janeiro de 2005.
+
+terça-feira, 18 de janeiro de 2005.
       Diário Oficial do Município de Manaus – n° 1162
 
                  § 3° O sistema de saúde prestará serviço de                      III - proteção, valorização e difusão das
@@ -11235,7 +11429,8 @@ Manaus, terça-feira, 18 de janeiro de 2005.                                    
      restauração, valorização e recuperação do patrimônio             leitores de microfichas e microfilmes, espaços livres para
      histórico-cultural, arquitetônico e paisagístico do Município,   criação, atividades culturais e eventos sociais, familiares e
      inclusive obras de arte, objetos, documentos e imóveis;          públicos.
-Diário Oficial do Município de Manaus – n° 1162                                                 terça-feira, 18 de janeiro de 2005.   39
+
+Diário Oficial do Município de Manaus – n° 1162                                                 terça-feira, 18 de janeiro de 2005.   39
 
                   § 2° Entende-se por estrutura simplificada a                      Art. 342. Fica tombado, para fins de proteção,
       composta por biblioteca, sala de áudio-vídeo, espaços           acautelamento e programação especial, a partir da data da
@@ -11314,7 +11509,8 @@ Manaus, terça-feira, 18 de janeiro de 2005.                                    
       caracterizará crime, na forma da legislação específica.                     III - gratuidade do ensino;
       Sendo um patrimônio tombado, implicará a sua                                IV -gestão democrática com eleições para os
       desapropriação.                                                 cargos de direção e deliberação dos estabelecimentos de
-40                                                                                                       terça-feira, 18 de janeiro de 2005.
+
+terça-feira, 18 de janeiro de 2005.
       Diário Oficial do Município de Manaus – n° 1162
 
      ensino, assegurada a participação pelo voto direto da           e mediante a deliberação do Conselho Municipal de
@@ -11394,7 +11590,8 @@ Manaus, terça-feira, 18 de janeiro de 2005.                                    
      de estudo, nos casos previstos no artigo 332, VIII, desta                   Parágrafo único. O não atendimento às normas
      Lei, e nos casos de absoluta falta de vagas e cursos            gerais relativas ao ensino e aos seus profissionais
      regulares da rede pública, atendido o disposto neste artigo     acarretará sanções administrativas e financeiras.
-Diário Oficial do Município de Manaus – n° 1162                                                  terça-feira, 18 de janeiro de 2005.   41
+
+Diário Oficial do Município de Manaus – n° 1162                                                  terça-feira, 18 de janeiro de 2005.   41
 
                 Art. 359. O escotismo é considerado método                         Art. 366. Do programa geral de construção de
       complementar de educação e deverá receber apoio dos              unidades recreativas, devem constar, pelo menos, as
@@ -11473,7 +11670,8 @@ Manaus, terça-feira, 18 de janeiro de 2005.                                    
       áreas verdes, cinema ao ar livre, teatros, parques infantis,                 IX - garantir, gratuitamente, a quem dela
       ginásios, colônias para férias, salões para dança, salas         necessitar, assistência sanitária, social, psicológica e
       para espetáculo, espaço para exposições, hortos e outros.        serviços funerários.
-42                                                                                                         terça-feira, 18 de janeiro de 2005.
+
+terça-feira, 18 de janeiro de 2005.
       Diário Oficial do Município de Manaus – n° 1162
 
                  Parágrafo único. Com o objetivo de viabilizar os      representante do Estado; 01 (um) representante da
@@ -11553,7 +11751,8 @@ Manaus, terça-feira, 18 de janeiro de 2005.                                    
      acordo com os critérios seguintes:                                exclusiva ou em articulação com a União, com o Estado,
                  I - 09 (nove) representantes governamentais,          com os Municípios e, se necessário, com países, com
      incluindo 01 (um) representante da União; 01 (um)                 especialidade, aqueles integrantes da Região Amazônica.
-Diário Oficial do Município de Manaus – n° 1162                                                    terça-feira, 18 de janeiro de 2005.     43
+
+Diário Oficial do Município de Manaus – n° 1162                                                    terça-feira, 18 de janeiro de 2005.     43
 
                    Art. 387. Na promoção do desenvolvimento                          III - a habilitação sumária e procedimentos
       econômico, o Município agirá no sentido de:                       simplificados para participação em licitações públicas, bem
@@ -11639,7 +11838,8 @@ Manaus, terça-feira, 18 de janeiro de 2005.                                    
                    II - a notificação prévia quando da realização de                 III - Associação Comercial do Amazonas;
       qualquer tipo de fiscalização no âmbito do Município, nos                      IV - Federação das Indústrias do Estado do
       assuntos de natureza administrativa e fiscal;                     Amazonas;
-44                                                                                                        terça-feira, 18 de janeiro de 2005.
+
+terça-feira, 18 de janeiro de 2005.
       Diário Oficial do Município de Manaus – n° 1162
 
                  V - Federação da Agricultura do Estado do            mercadológico, bem como a concessão de financiamentos
@@ -11719,7 +11919,8 @@ Manaus, terça-feira, 18 de janeiro de 2005.                                    
      para as áreas de urbanismo e meio ambiente;                                 Art. 408. O Município exercitará sua função
                  IV - apoio às microempresas prestadoras de           reguladora do abastecimento alimentar no sentido de
      serviços através do apoio gerencial, tecnológico e               garantir a sua normalidade, níveis de qualidade e preços
-Diário Oficial do Município de Manaus – n° 1162                                                    terça-feira, 18 de janeiro de 2005.     45
+
+Diário Oficial do Município de Manaus – n° 1162                                                    terça-feira, 18 de janeiro de 2005.     45
 
       satisfatórios, e organizará sua ação tendo por base uma                       VII - garantir o desenvolvimento da ciência e da
       política voltada, principalmente, para a área agrícola e          tecnologia, a sua difusão e protegê-las, privilegiando a
@@ -11799,7 +12000,8 @@ Manaus, terça-feira, 18 de janeiro de 2005.                                    
                    VI - promover a descentralização da execução         produtores;
       dos serviços públicos de apoio ao setor rural, adequando                      XIII - simplificar e reduzir, ao mínimo, os custos
       os diversos instrumentos à sua necessidade e realidade;           da regularização fundiária;
-46                                                                                                        terça-feira, 18 de janeiro de 2005.
+
+terça-feira, 18 de janeiro de 2005.
       Diário Oficial do Município de Manaus – n° 1162
 
                   XIV - realizar o assentamento dirigido em           aos cidadãos, principalmente à saúde, incorreção, abusos
@@ -11888,7 +12090,8 @@ Manaus, terça-feira, 18 de janeiro de 2005.                                    
      direitos e saúde;                                                Município.
                  IV - adoção de mecanismos de coerção,                             Art. 430. O exercício da atividade de comércio
      indução e punição contra os praticantes de atos prejudiciais     ambulante será concedido mediante a expedição de um
-Diário Oficial do Município de Manaus – n° 1162                                                 terça-feira, 18 de janeiro de 2005.   47
+
+Diário Oficial do Município de Manaus – n° 1162                                                 terça-feira, 18 de janeiro de 2005.   47
 
       alvará e documento especial de identificação com o                          I - 05 de setembro - Elevação do Amazonas à
       pagamento de uma contribuição anual, igual a 05 (cinco)         categoria de Província;
@@ -11970,7 +12173,8 @@ Manaus, terça-feira, 18 de janeiro de 2005.                                    
       do pagamento e o respectivo valor.                              em comissão, nem aos que a lei declare de livre
                  Art. 437. São feriados municipais, destinados a      exoneração, cujo tempo de serviço não será computado,
       comemorações da coletividade:                                   exceto quando se tratar de servidor.
-48                                                                                                      terça-feira, 18 de janeiro de 2005.
+
+terça-feira, 18 de janeiro de 2005.
       Diário Oficial do Município de Manaus – n° 1162
 
                  Art. 7° - Dentro de 180 dias, a contar da          propondo ao Poder Legislativo medidas cabíveis, de
@@ -12050,7 +12254,8 @@ Manaus, terça-feira, 18 de janeiro de 2005.                                    
      de Manaus como instrumento de desenvolvimento.                 atendimento às exigências já regulamentadas, o
                  Art. 16. O Poder Executivo reavaliará todos os     interessado deverá comprovar a existência de creche
      incentivos fiscais de natureza setorial, ora em vigor,         diretamente mantida pela empresa ou conveniada, que
-Diário Oficial do Município de Manaus – n° 1162                                                  terça-feira, 18 de janeiro de 2005.   49
+
+Diário Oficial do Município de Manaus – n° 1162                                                  terça-feira, 18 de janeiro de 2005.   49
 
       atenda aos empregados, conforme o artigo 8º, da                              Art. 32. Serão revistas pela Câmara Municipal,
       Constituição do Estado.                                          através de Comissão Especial, nos três anos a contar da
@@ -12133,7 +12338,8 @@ Manaus, terça-feira, 18 de janeiro de 2005.                                    
       promulgação desta Lei, o Poder Executivo expedirá normas         inclusive área urbana e rural irregulares, para fins de
       desburocratizantes, visando a regularizar o arquivamento         alocação de equipamentos urbanos e de apoio às
       dos loteamentos particulares.                                    atividades produtivas.
-50                                                                                                        terça-feira, 18 de janeiro de 2005.
+
+terça-feira, 18 de janeiro de 2005.
       Diário Oficial do Município de Manaus – n° 1162
 
                   Parágrafo único. O mesmo estudo deverá                           Art. 53. O Poder Executivo Municipal, em
@@ -12213,7 +12419,8 @@ Manaus, terça-feira, 18 de janeiro de 2005.                                    
      e notificar as situações que se enquadrem no citado               estabelecerá o reordenamento de sua ocupação e a
      preceito, para, após a definição de que trata o caput deste       definição dos produtos possíveis de comercialização
      artigo, em igual prazo, proceder à sua relocalização.             naquele mercado.
-Diário Oficial do Município de Manaus – n° 1162                                      terça-feira, 18 de janeiro de 2005.   51
+
+Diário Oficial do Município de Manaus – n° 1162                                      terça-feira, 18 de janeiro de 2005.   51
 
                   Art. 64. O Município definirá, no prazo de um
       ano, a partir da promulgação da Constituição do Estado,
@@ -12290,7 +12497,8 @@ Manaus, terça-feira, 18 de janeiro de 2005.                                    
                                                                         passam a ter prioridade na
                              Manaus/Am                                  tramitação dos processos e
                                                                         procedimentos judiciais.
-52                                                                                                                                                                       terça-feira, 18 de janeiro de 2005.
+
+terça-feira, 18 de janeiro de 2005.
        Diário Oficial do Município de Manaus – n° 1162
 
                                  PREFEITURA MUNICIPAL DE MANAUS

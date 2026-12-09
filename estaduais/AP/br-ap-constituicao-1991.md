@@ -2500,44 +2500,4 @@ Deputado JORY OEIRAS Deputado JAIME PEREZ 3º Secretário 4º Secretário
 
 CONSTITUIÇÃO DO ESTADO DO AMAPÁ CONSOLIDADA Página 254
 
-WX DEFGHDIJGKL 0LMEN *+,-+./.0+1+23 456789/89/2:7;</=//255>:?@>A7/3>BA5@76AC7 OOPQRSTUV
-
-gOhcfTQOPVQc
-
-&Y%"Z![\ ]^Y!_!`a!b)c$ d_ 
-
-efT'QTVVaTUTc eO[\ ) &'( ) !"!#$ % 0123456787 6587858 6 7  
-
-
-
-VW CDEFGCHIFJK 0KLDM )*+,*-.-/*0*12 345678.78.196:;.<..144=9>?=@6.2=A@4?65@B6 NNOPQRSTU
-
-fNgd`SPNOUPd
-
-hij
-
-&X%"Y!Z[ \OZ!]^!_
-
-`ab% 
-
-c`S'PSUU^STSd cNZ[ ee &'(
-
-!"!#$ % 0123456787 6587858 6 7  
-
-
-
-0KLDM VWXY CDEFGCHIF JK )*+,*-.-/*0*12 345678.78.196:;.<..144=9>?=@6.2=A@4?65@B6 NNOPQRSTU
-
-hNifbSPNOUPf
-
-jkj
-
-i S fOSmU bNPN( fe&U fOm S Nf SN(Si ef  iiNhl fhf&' bUbU eNif O `T SSf U bS'PSU
-
-&Z%"[!\] ^O\!_`!a
-
-bcd% 
-
-ebS'PSUU`STSf eN\] gg &'(  !"!#$ % 0123456787 6587858 6 7  
-
-
+<!-- Páginas 255 a 257 da fonte (PDF da ALEAP, espelho MDA) não têm camada de texto legível: são reproduções do Diário Oficial (Poder Legislativo) com fontes Type 3 sem mapa Unicode e imagens digitalizadas. Contêm a Emenda Constitucional nº 0065, de 30 de agosto de 2022 (altera os arts. 5º-E e 288; DOE ed. 1399, de 31/08/2022), e a Emenda Constitucional nº 0066, de 20 de dezembro de 2022 (altera o art. 68; DOE ed. 1455, de 20/12/2022). O texto dessas emendas não foi transcrito aqui nem incorporado à consolidação acima, que vai até a EC nº 0064/2022. -->
