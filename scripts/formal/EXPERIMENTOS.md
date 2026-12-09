@@ -70,7 +70,7 @@ ou redundantes abaixo:
 
 ### Estado atual dos módulos Lean
 
-Todos os **69 teoremas declarados (665 `thmInfo` auditados)** restantes em
+Todos os **69 teoremas declarados (666 `thmInfo` auditados)** restantes em
 `scripts/formal/lean/` (conforme saída de `#auditar_axiomas`) são categoria **(a) semântica real**, sem `sorry`, sem
 `native_decide` e sem importar saídas do Rust ou de LLM:
 
@@ -82,7 +82,7 @@ Todos os **69 teoremas declarados (665 `thmInfo` auditados)** restantes em
 | `Formal/Licitacoes.lean` | 22 | 231 | `[propext, Classical.choice, Quot.sound]` | Antinomias do art. 55, políticas Nível 3 + calendário arts. 55/164/183 e lacunas/impossibilidades dos arts. 155–167 da Lei 14.133/2021. |
 | `Formal/DispensaMEEPP.lean` | 8 | 84 | `[propext, Quot.sound]` | Cruzamento Lei 14.133 × LC 123 × LC 238/2026 × Decreto 12.807/2025 (colisão deôntica art. 48 I/IV, meio centavo, `<` vs `≤`, remissão à Lei 8.666). |
 | `Formal/ReformaTributaria.lean` | 7 | 71 | `[propext, Classical.choice, Quot.sound]` | Cruzamento EC 132/2023 (ADCT arts. 125, 127, 128) × LC 214/2025 (arts. 343–347, 501, 508): confluência 2026–2028/2029–2032, neutralidade da soma 2026–2028, assimetria de combustíveis na CBS e vacuidade fora das janelas. |
-| `Formal/Lindb.lean` | 9 | 83 | `[propext, Classical.choice, Quot.sound]` | Vigência/vacatio (LC 95/1998 art. 8º § 1º + LINDB art. 1º caput, §§ 3º e 4º; exemplo concreto da Lei 13.964/2019) e repristinação/disposição a par (LINDB art. 2º caput, §§ 2º e 3º, com contraste contra semântica ingênua de repristinação automática). |
+| `Formal/Lindb.lean` | 9 | 84 | `[propext, Classical.choice, Quot.sound]` | Vigência/vacatio (LC 95/1998 art. 8º § 1º + LINDB art. 1º caput e § 3º; o § 4º, lei nova, fica fora do modelo de prazo; exemplo concreto da Lei 13.964/2019) e repristinação/disposição a par (LINDB art. 2º §§ 2º e 3º, com contraste contra semântica ingênua de repristinação automática). |
 
 ## Arquitetura semântica em camadas (`Nucleo`, `Parametros14133`, `Licitacoes`, `DispensaMEEPP`)
 
@@ -359,10 +359,11 @@ python3 scripts/formal/verificar_ponte_lean.py
 
 O verificador checa atualmente:
 
-- todas as **41 `Fonte`s** declaradas em `Parametros14133.lean`,
-  `Licitacoes.lean`, `DispensaMEEPP.lean` e `ReformaTributaria.lean` (existência
-  do arquivo, faixa de linhas válida e não vazia, além dos prazos numéricos
-  `"N (... dias úteis)"` em cada cláusula de `regrasArt55`);
+- todas as **51 `Fonte`s** declaradas em `Parametros14133.lean`,
+  `Licitacoes.lean`, `DispensaMEEPP.lean`, `ReformaTributaria.lean` e
+  `Lindb.lean` (existência do arquivo, faixa de linhas válida e não vazia,
+  além dos prazos numéricos `"N (... dias úteis)"` em cada cláusula de
+  `regrasArt55`);
 - todos os **50 valores monetários** em centavos das 6 tabelas do art. 182
   (Lei nº 14.133/2021 + Decretos nº 10.922/2021 a 12.807/2025), convertidos para
   `"R$ X.XXX,XX"` e conferidos no span exato de cada decreto/artigo;
@@ -370,7 +371,9 @@ O verificador checa atualmente:
   123/2006, LC nº 238/2026, Lei nº 14.133/2021 (art. 189) e Decreto nº
   12.807/2025;
 - **24 âncoras literais** de alíquotas, exceção de combustíveis (art. 347 caput
-  e § 2º) e proporções de redução da EC nº 132/2023 e da LC nº 214/2025.
+  e § 2º) e proporções de redução da EC nº 132/2023 e da LC nº 214/2025;
+- **10 âncoras literais** de vacatio, republicação e repristinação da LINDB,
+  da LC nº 95/1998 e da Lei nº 13.964/2019.
 
 Honestidade sobre o alcance da trava: ela garante que coordenadas, prazos
 numéricos e valores monetários em Lean batem literalmente com o texto oficial no
@@ -406,8 +409,8 @@ sensibilidade contra `politicaNeutra`.
 
 ## Lean: reforma tributária, EC 132/2023 × LC 214/2025
 
-Situação: experimental (#151). `lean/Formal/ReformaTributaria.lean` (5 teoremas
-declarados, 68 `thmInfo` auditados, axiomas `[propext, Classical.choice, Quot.sound]`)
+Situação: experimental (#151). `lean/Formal/ReformaTributaria.lean` (7 teoremas
+declarados, 71 `thmInfo` auditados, axiomas `[propext, Classical.choice, Quot.sound]`)
 é um modelo escrito à mão sobre `Formal/Nucleo.lean`, cruzando a EC nº 132/2023
 (ADCT, arts. 125, 127 e 128) com a LC nº 214/2025 (arts. 343, 344, 346, 347,
 501 e 508). `verificar_ponte_lean.py` confere 24 âncoras literais (alíquotas,
@@ -434,10 +437,10 @@ responsabilidade do Rust e do conjunto dourado.
 ## Lean: LINDB e LC 95/1998 (`Formal/Lindb.lean`)
 
 Situação: experimental. `lean/Formal/Lindb.lean` (9 teoremas declarados,
-83 `thmInfo` auditados, axiomas `[propext, Classical.choice, Quot.sound]`)
+84 `thmInfo` auditados, axiomas `[propext, Classical.choice, Quot.sound]`)
 modela contagem de vacatio em dias corridos (LC 95/1998 art. 8º § 1º; LINDB
-art. 1º caput, §§ 3º e 4º), exemplo concreto ancorado da Lei nº 13.964/2019
-(publicação em 24/12/2019 + 30 dias = 23/1/2020) e regras de vigência,
-repristinação (com contraste contra semântica ingênua de repristinação
-automática) e disposição a par (LINDB art. 2º caput, §§ 2º e 3º), com 10
-âncoras conferidas em `verificar_ponte_lean.py`.
+art. 1º caput e § 3º; o § 4º, lei nova, fica fora do modelo de prazo), exemplo
+concreto ancorado da Lei nº 13.964/2019 (publicação em 24/12/2019 + 30 dias =
+23/1/2020) e repristinação (com contraste contra semântica ingênua de
+repristinação automática) e disposição a par (LINDB art. 2º §§ 2º e 3º), com
+10 âncoras conferidas em `verificar_ponte_lean.py`.

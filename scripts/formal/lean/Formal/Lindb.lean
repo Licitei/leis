@@ -61,6 +61,10 @@ def inicioVigenciaVacatio (publicacao prazoDias : Int) : Int :=
 def inicioVigenciaPadrao (publicacao : Int) : Int :=
   inicioVigenciaVacatio publicacao prazoPadraoLindb
 
+/-- Prazo contado de novo só quando a republicação é anterior à vigência (LINDB art. 1º, § 3º).
+No outro ramo devolve o prazo da publicação original: o relógio desse texto não reinicia.
+O art. 1º, § 4º (correção de lei já em vigor considera-se lei nova, com prazo próprio)
+fica fora deste modelo. -/
 def inicioVigenciaAposRepublicacao (publicacao republicacao prazoDias : Int) : Int :=
   if republicacao < inicioVigenciaVacatio publicacao prazoDias then
     inicioVigenciaVacatio republicacao prazoDias
@@ -84,12 +88,13 @@ theorem lindb_art1_padrao_45 (p : Int) :
   unfold inicioVigenciaPadrao inicioVigenciaVacatio ultimoDiaVacatio prazoPadraoLindb
   omega
 
-/-- Garante, para quaisquer datas `p ≤ r` e prazo `n` com republicação anterior à vigência,
-que o reinício do prazo desloca a vigência para `r + n` (sempre `≥` à vigência original);
+/-- Garante, para prazo `n ≥ 1` e datas `p ≤ r` com republicação anterior à vigência,
+que o reinício desloca a vigência para `r + n`, data `≥` à original porque `r ≥ p`;
 não garante qualificação jurídica de uma republicação como correção nem substitui a leitura
-humana da LINDB art. 1º, § 3º. -/
+humana da LINDB art. 1º, § 3º. Para `n ≤ 0` o enunciado não afirma nada: `p ≤ r < p + n`
+seria impossível. -/
 theorem lindb_art1par3_republicacao_reinicia (p r n : Int)
-    (hpr : p ≤ r) (hr : r < inicioVigenciaVacatio p n) :
+    (_hn : n ≥ 1) (hpr : p ≤ r) (hr : r < inicioVigenciaVacatio p n) :
     inicioVigenciaAposRepublicacao p r n = r + n ∧
     inicioVigenciaAposRepublicacao p r n ≥ inicioVigenciaVacatio p n := by
   unfold inicioVigenciaAposRepublicacao inicioVigenciaVacatio ultimoDiaVacatio at *
@@ -97,9 +102,9 @@ theorem lindb_art1par3_republicacao_reinicia (p r n : Int)
   omega
 
 /-- Garante, para quaisquer `p`, `r` e `n` com `r ≥ inicioVigenciaVacatio p n` (inclusive na
-fronteira `r = inicioVigenciaVacatio p n`), que a republicação quando a lei já entrou em vigor
-não reinicia o prazo de vacatio (pelo art. 1º, § 4º, a correção considera-se lei nova); não
-garante efeitos da nova lei sobre fatos anteriores nem substitui a leitura humana do texto. -/
+fronteira), que a republicação já na vigência ou depois não reinicia o prazo contado da
+publicação original. O art. 1º, § 4º (a correção considera-se lei nova) fica fora deste
+modelo de prazo; não garante efeitos de uma lei nova nem substitui a leitura humana do texto. -/
 theorem lindb_art1par4_republicacao_na_vigencia_nao_reinicia (p r n : Int)
     (hr : r ≥ inicioVigenciaVacatio p n) :
     inicioVigenciaAposRepublicacao p r n = inicioVigenciaVacatio p n := by
@@ -277,21 +282,24 @@ private theorem maxDataRevogacao_le_of_forall (norma : NormaId) (t limite : Int)
           omega
       · exact ih' m hm
 
-/-- Garante, para qualquer cadeia de eventos `eventos`, norma `a` e instante `t ≥ t1`, que se
-`a` foi revogada em `t1` e não há cláusula expressa restaurando `a` até `t` (mesmo havendo
-revogações posteriores da lei revogadora), `a` permanece fora de vigor; não garante efeitos
-de declaração de inconstitucionalidade nem substitui a leitura humana da LINDB art. 2º, § 3º. -/
+/-- Garante, para qualquer cadeia de eventos, norma `a` e instante `t` com `t0 ≤ t` e `t1 ≤ t`,
+que se `a` foi revogada em `t1` e não há restauração expressa de `a` com data `≤ t`, então
+`vigenteEm a t0 eventos t = false`. O efeito de a lei revogadora perder vigência não entra
+neste enunciado (está em `divergencia_lindb_vs_repristinacao_automatica`); não garante
+efeitos de declaração de inconstitucionalidade nem substitui a leitura humana da LINDB
+art. 2º, § 3º. -/
 theorem lindb_art2par3_sem_repristinacao_automatica
     (a b : NormaId) (t0 t1 t : Int) (eventos : List EventoNormativo)
+    (ht0 : t0 ≤ t)
     (hrev : EventoNormativo.revogacao b a t1 ∈ eventos) (ht : t1 ≤ t)
     (hsemRest : ∀ r d, EventoNormativo.restauracaoExpressa r a d ∈ eventos → ¬ d ≤ t) :
     vigenteEm a t0 eventos t = false := by
   unfold vigenteEm
-  split
-  · rfl
-  · rcases maxDataRevogacao_some_of_mem a t eventos b t1 hrev ht with ⟨m, hm, _⟩
-    have hnone := maxDataRestauracao_none_of_forall a t eventos hsemRest
-    simp [hm, hnone]
+  have hnot : ¬ t < t0 := by omega
+  simp only [hnot, ↓reduceIte]
+  rcases maxDataRevogacao_some_of_mem a t eventos b t1 hrev ht with ⟨m, hm, _⟩
+  have hnone := maxDataRestauracao_none_of_forall a t eventos hsemRest
+  simp [hm, hnone]
 
 /-- Garante, para qualquer cadeia de eventos `eventos`, norma `a` e instante `t ≥ t2` (com
 `t0 ≤ t`), que uma cláusula expressa restaurando `a` em `t2` recoloca `a` em vigor quando
@@ -332,7 +340,7 @@ theorem divergencia_lindb_vs_repristinacao_automatica
   have hab : ¬ a = b := fun h => hba h.symm
   constructor
   · exact lindb_art2par3_sem_repristinacao_automatica a b t0 t1 t
-      [.revogacao b a t1, .revogacao c b t2] List.mem_cons_self ht1
+      [.revogacao b a t1, .revogacao c b t2] ht0 List.mem_cons_self ht1
       (by intro r d hm; simp at hm)
   · unfold vigenteComRepristinacao
     simp [hnot, maxDataRevogacaoComRepristinacao, foiRevogadaAte, maxDataRevogacao,

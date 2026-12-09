@@ -217,7 +217,11 @@ def checar_lindb() -> int:
             "dia subseqüente à sua consumação integral",
         ),
         "fonteLindbArt1Caput": ("quarenta e cinco dias depois de oficialmente publicada",),
-        "fonteLindbArt1Par3": ("nova publicação de seu texto, destinada a correção", "começará a correr da nova publicação"),
+        "fonteLindbArt1Par3": (
+            "antes de entrar a lei em vigor",
+            "nova publicação de seu texto, destinada a correção",
+            "começará a correr da nova publicação",
+        ),
         "fonteLindbArt1Par4": ("As correções a texto de lei já em vigor consideram-se lei nova",),
         "fonteLindbArt2Caput": ("Não se destinando à vigência temporária", "modifique ou revogue"),
         "fonteLindbArt2Par2": ("disposições gerais ou especiais a par das já existentes, não revoga nem modifica a lei anterior",),
