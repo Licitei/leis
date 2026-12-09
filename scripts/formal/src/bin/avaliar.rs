@@ -276,12 +276,20 @@ impl Verificado {
     }
 }
 
+/// O `id` do dourado só é único dentro do tipo: cada lote de revisão numerou os
+/// seus casos a partir de zero. A referência estável é `tipo:id`.
 fn verificados_unicos(vals: &[Value]) -> Result<(Vec<Verificado>, usize), String> {
     let mut vistos = HashSet::new();
+    let mut refs = HashSet::new();
     let mut out = Vec::new();
     let mut duplicados = 0;
     for v in vals {
         let chave = chave_verificado(v)?;
+        if let Some(id) = v.get("id") {
+            if !refs.insert((chave.0.clone(), id.to_string())) {
+                return Err(format!("{}:{id}: referência repetida no dourado", chave.0));
+            }
+        }
         if !vistos.insert(chave.clone()) {
             duplicados += 1;
             continue;
@@ -1225,6 +1233,32 @@ mod tests {
             rel.casos[0].correspondencia,
             Some(Correspondencia::Fallback("limites-de-faixas"))
         ));
+    }
+
+    #[test]
+    fn readme_do_dourado_informa_o_total_de_registros() {
+        let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("avaliacao");
+        let total = std::fs::read_to_string(dir.join("verificados.jsonl")).unwrap().lines()
+            .filter(|l| !l.trim().is_empty()).count();
+        let readme = std::fs::read_to_string(dir.join("README.md")).unwrap();
+        assert!(readme.contains(&format!("conjunto dourado com {total} achados")),
+            "avaliacao/README.md deve informar {total} achados");
+    }
+
+    #[test]
+    fn id_e_unico_por_tipo_e_nao_no_dourado_inteiro() {
+        let gold = [
+            gold_json(7, "data-impossivel", "federal/x.md", "31 de junho", "confirmado"),
+            gold_json(7, "citacao-data", "federal/x.md", "Lei nº 1, de 2 de março de 1990", "confirmado"),
+        ];
+        let (verificados, _) = verificados_unicos(&gold).unwrap();
+        let refs: Vec<_> = verificados.iter().map(Verificado::ref_base).collect();
+        assert_eq!(refs, ["data-impossivel:7", "citacao-data:7"]);
+        let repetido = [
+            gold[0].clone(),
+            gold_json(7, "data-impossivel", "federal/x.md", "30 de fevereiro", "confirmado"),
+        ];
+        assert!(verificados_unicos(&repetido).is_err());
     }
 
     #[test]

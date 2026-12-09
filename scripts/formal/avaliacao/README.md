@@ -1,7 +1,8 @@
 # Conjunto dourado de avaliação
 
-`verificados.jsonl` é um conjunto dourado com 717 achados conferidos manualmente contra fontes oficiais. Cada registro guarda, entre outros campos:
+`verificados.jsonl` é um conjunto dourado com 728 achados conferidos manualmente contra fontes oficiais. Cada registro guarda, entre outros campos:
 
+- `id`: número do caso **dentro do tipo**. Os lotes de revisão numeraram seus casos a partir de zero, então o mesmo `id` aparece em tipos diferentes; a referência estável é `tipo:id` (a mesma da linha de base). O avaliador recusa um dourado com `tipo:id` repetido;
 - `tipo`: o tipo de achado emitido pelo scanner;
 - `norma_arquivo`: o caminho da norma no repositório;
 - `trecho`: o trecho exato que identifica o achado;

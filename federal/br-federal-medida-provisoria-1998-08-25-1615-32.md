@@ -16,7 +16,7 @@ IV - votar, em assembléia geral de acionistas do Banco do Brasil S. A., pela at
 
 V - pagar ao Banco do Brasil S.A., com atualização monetária pelo Índice Geral de Preços Disponibilidade Interna - IGP-DI da Fundação Getúlio Vargas e juros de seis por cento ao ano:
 
-a) o valor equivalente a um sexto da taxa de expediente a que se refere o art. 10 da Lei nº 2.145, de 29 de dezembro de 1953, cobrada pela emissão de licenças, guias de importação ou qualquer documento de efeito equivalente, no período compreendido entre 1º de julho de 1998 e 31 de dezembro de 1991, para ressarcir os custos incorridos com os serviços de Comércio Exterior prestados por aquela instituição financeira, no mesmo período;
+a) o valor equivalente a um sexto da taxa de expediente a que se refere o art. 10 da Lei nº 2.145, de 29 de dezembro de 1953, cobrada pela emissão de licenças, guias de importação ou qualquer documento de efeito equivalente, no período compreendido entre 1º de julho de 1988 e 31 de dezembro de 1991, para ressarcir os custos incorridos com os serviços de Comércio Exterior prestados por aquela instituição financeira, no mesmo período;
 
 b) as despesas com pessoal e encargos administrativos, relativas aos serviços prestados na área de Comércio Exterior, no período compreendido entre 1º de janeiro de 1992 e 30 de julho de 1995;
 
