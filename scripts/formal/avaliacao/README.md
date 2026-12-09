@@ -32,7 +32,7 @@ Um achado da varredura nunca cobre dois registros dourados: uma vez consumido, p
 
 ## Tetos de confiança por tipo
 
-Alguns tipos têm a confiança limitada por construção: `faixas-lacuna-fronteira` e `faixas-sobreposicao-fronteira` são sempre emitidos em `media`, porque uma lacuna ou sobreposição menor que R$ 1,00 ou 1 dia é quase sempre diferença de redação (ver `fronteira` em `condicoes.rs`). `remissao-nao-vigente` também começa com teto `media`: a vigência da redação citante frequentemente depende de fallback ou de contexto de transição, e o teto só deve subir para `alta` depois de amostragem manual com precisão de pelo menos 90%. Um `confirmado` desses tipos encontrado em `media` está **no teto do seu tipo** e conta como coberto, não como rebaixado. Para todos os outros tipos o teto é `alta`.
+Alguns tipos têm a confiança limitada por construção: `faixas-lacuna-fronteira` e `faixas-sobreposicao-fronteira` são sempre emitidos em `media`, porque uma lacuna ou sobreposição menor que R$ 1,00 ou 1 dia é quase sempre diferença de redação (ver `fronteira` em `condicoes.rs`). `remissao-nao-vigente` é sempre emitido em `baixa`: a vigência da redação citante frequentemente depende de fallback e cláusulas de transição podem preservar expressamente o regime revogado. Um `confirmado` desses tipos encontrado no respectivo teto conta como coberto, não como rebaixado. Para todos os outros tipos o teto é `alta`.
 
 O avaliador informa:
 

@@ -459,11 +459,17 @@ estava revogado ou caducado. Alvos anteriores à primeira redação conhecida do
 grafo não viram achado: fontes consolidadas começam em uma redação posterior e
 não comprovam que o dispositivo faltava na data remetente. Referências riscadas,
 de redação anterior/posterior ou acompanhadas de marcadores transitórios como
-“revogado”, “redação anterior”, “transição” e “celebrados sob” são suprimidas
-ou rebaixadas. Remissões que formam a própria cláusula revogatória da norma
+“revogado”, “redação anterior” e “transição” são suprimidas. Também são
+suprimidas remissões dentro de cláusulas de transição ou de escolha de regime,
+inclusive contextos como “contratos celebrados”, “contratos em execução”,
+“continuarão regidos”, “permanecem regidos”, “na vigência da Lei”, regras no
+estilo dos arts. 190 e 191 da Lei nº 14.133 e alternância expressa entre a Lei
+nº 8.666 e a Lei nº 14.133 para licitações ou contratos. Nessas cláusulas a
+referência à norma revogada costuma ser a regra de transição pretendida, não um
+erro de vigência. Remissões que formam a própria cláusula revogatória da norma
 citante também não viram achado, inclusive itens enumerados abaixo de um caput
-como “Revogam-se”. O teto editorial do avaliador é `media`; `alta` exige
-amostra manual com precisão medida de pelo menos 90%.
+como “Revogam-se”. O que resta é emitido em `baixa`, que é o teto editorial do
+avaliador para este tipo.
 
 No `lint-pl`, o índice reverso alimenta `pl-remissao-externa-quebrada` quando
 o projeto revoga ou renumera um dispositivo. O diagnóstico lista normas do

@@ -442,6 +442,99 @@ fn contexto_revogacao(n: &Norma, i: usize, s: &str) -> bool {
     false
 }
 
+fn alternativa_normativa_transitoria(s: &str) -> bool {
+    let lower = s.to_lowercase();
+    if !(lower.contains("licit") || lower.contains("contrat") || lower.contains("edital")) {
+        return false;
+    }
+    if !(lower.contains(" ou ") || lower.contains("optar") || lower.contains("escolh")) {
+        return false;
+    }
+    let mut normas = Vec::new();
+    for c in RE_CIT.captures_iter(s) {
+        let e = externa(&c);
+        let id = (e.tipo, e.numero);
+        if !id.1.is_empty() && !normas.contains(&id) {
+            normas.push(id);
+        }
+    }
+    normas.len() > 1
+}
+
+fn contexto_transicao_regime(n: &Norma, i: usize, s: &str) -> bool {
+    if alternativa_normativa_transitoria(s) {
+        return true;
+    }
+    let mut partes = vec![s.trim().to_lowercase()];
+    let mut lidas = 0usize;
+    for j in (1..i).rev() {
+        let t = n.corpo[j - 1].trim();
+        if t.is_empty() {
+            continue;
+        }
+        let lower = t.to_lowercase();
+        partes.push(lower.clone());
+        lidas += 1;
+        if lower.starts_with("art.") || lower.starts_with("artigo") || lidas >= 10 {
+            break;
+        }
+    }
+    let contexto = partes.join(" ");
+    [
+        "regime de transição",
+        "regime de transicao",
+        "regime transitório",
+        "regime transitorio",
+        "regra de transição",
+        "regra de transicao",
+        "regras de transição",
+        "regras de transicao",
+        "disposições transitórias",
+        "disposições transitorias",
+        "contratos celebrados",
+        "contrato celebrado",
+        "contratos em execução",
+        "contratos em execucao",
+        "contratos em curso",
+        "contratos vigentes",
+        "instrumento tenha sido assinado antes",
+        "assinado antes da entrada em vigor",
+        "continuarão regidos",
+        "continuarao regidos",
+        "continuarão a ser regidos",
+        "continuam regidos",
+        "continuará a ser regido",
+        "continuará regido",
+        "continua regido",
+        "permanecem regidos",
+        "permanecerão regidos",
+        "permanece regido",
+        "será regido pelas regras",
+        "serao regidos pelas regras",
+        "serão regidos pelas regras",
+        "na vigência da lei",
+        "na vigencia da lei",
+        "na vigência da legislação",
+        "na vigencia da legislacao",
+        "sob a lei",
+        "sob o regime",
+        "legislação revogada",
+        "legislacao revogada",
+        "leis revogadas",
+        "lei revogada",
+        "regime anterior",
+        "legislação anterior",
+        "legislacao anterior",
+        "até o decurso do prazo",
+        "ate o decurso do prazo",
+        "optar por licitar",
+        "aplicação combinada",
+        "aplicacao combinada",
+    ]
+    .iter()
+    .any(|x| contexto.contains(x))
+}
+
 pub fn extrair(n: &Norma) -> (Vec<Remissao>, Vec<Citacao>, Vec<DataImpossivel>) {
     let mut por_linha: Vec<Option<&str>> = vec![None; n.corpo.len() + 2];
     let mut disp: Vec<_> = n.dispositivos.iter().collect();
@@ -497,7 +590,8 @@ pub fn extrair(n: &Norma) -> (Vec<Remissao>, Vec<Citacao>, Vec<DataImpossivel>) 
             "celebrados sob",
         ]
         .iter()
-        .any(|x| lower.contains(x));
+        .any(|x| lower.contains(x))
+            || contexto_transicao_regime(n, i, s);
         let em_revogacao = contexto_revogacao(n, i, s);
 
         if tem_art {
@@ -977,6 +1071,34 @@ mod tests {
             "Art. 1º Aplica-se o art. 5º da Lei nº 8.666, de 21 de junho de 1993.",
         ));
         assert!(r.iter().all(|x| !x.transicao_historica), "{r:?}");
+    }
+
+    #[test]
+    fn contratos_em_execucao_no_regime_da_mp_1221_sao_transitorios() {
+        let (r, _, _) = extrair(&parse(concat!(
+            "Art. 16. Os contratos em execução na data de publicação do ato autorizativo específico de que trata o inciso II do § 1º do art. 1º desta Medida Provisória poderão ser alterados para enfrentamento das situações de calamidade de que trata o art. 1º:\n",
+            "I - mediante justificativa;\n",
+            "II - desde que haja a concordância do contratado;\n",
+            "III - em percentual superior aos limites previstos no § 1º do art. 65 da Lei nº 8.666, de 1993, e no art. 125 da Lei nº 14.133, de 2021, limitado o acréscimo a cem por cento do valor inicialmente pactuado; e\n",
+            "IV - desde que não transfigure o objeto da contratação.\n",
+        )));
+        let remissao = r
+            .iter()
+            .find(|x| x.alvo == "art:65/par:1")
+            .unwrap_or_else(|| panic!("{r:?}"));
+        assert!(remissao.transicao_historica, "{r:?}");
+    }
+
+    #[test]
+    fn alternativa_entre_regimes_de_licitacao_e_transitoria() {
+        let (r, _, _) = extrair(&parse(
+            "Art. 10 § 3º A aprovação de programação orçamentária não constitui requisito para abertura de processo licitatório ou de contratação direta, observado o disposto no art. 14 da Lei Federal nº 8.666, de 21 de junho de 1993, ou no caput do art. 18 da Lei Federal nº 14.133, de 1º de abril de 2021.",
+        ));
+        let remissao = r
+            .iter()
+            .find(|x| x.alvo == "art:14")
+            .unwrap_or_else(|| panic!("{r:?}"));
+        assert!(remissao.transicao_historica, "{r:?}");
     }
 
     #[test]

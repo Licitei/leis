@@ -740,10 +740,6 @@ fn id_base(id: &str) -> &str {
         .trim_end_matches("-planalto")
 }
 
-fn marcador_historico(r: &Remissao) -> bool {
-    r.transicao_historica
-}
-
 fn linha_fonte_info(n: &Info, linha: usize) -> usize {
     n.linhas_fonte
         .get(linha.saturating_sub(1))
@@ -828,6 +824,7 @@ fn consulta_nao_vigente(
         || r.riscada
         || r.redacao_anterior
         || r.redacao_posterior
+        || r.transicao_historica
         || r.em_revogacao
     {
         return None;
@@ -837,12 +834,7 @@ fn consulta_nao_vigente(
     if !matches!(c.estado.as_str(), "revogado" | "caducado-mp") {
         return None;
     }
-    let conf = if marcador_historico(r) {
-        "baixa"
-    } else {
-        "media"
-    };
-    Some((c, z, origem_data, conf))
+    Some((c, z, origem_data, "baixa"))
 }
 
 fn confianca_citacao(
@@ -930,7 +922,7 @@ fn uso() -> &'static str {
      e grava os achados em SAÍDA.jsonl. O diretório pai da saída é criado se faltar.\n\
      uso: formal lean SAÍDA-DIR NORMA.md [NORMA.md ...]\n\
      exporta as remissões internas como um projeto Lean em SAÍDA-DIR.\n\
-     uso: formal lint-pl <arquivo-do-PL> --em AAAA-MM-DD [--raiz DIR] [--grafo DIR] [--md SAIDA] [--jsonl SAIDA] [--lean DIR]\n\
+     uso: formal lint-pl <arquivo-do-PL> --em AAAA-MM-DD [--raiz DIR] [--grafo DIR] [--md SAIDA] [--jsonl SAIDA] [--lean DIR] [--indice-reverso ARQ]\n\
      exporta também o modelo certificado do PL quando --lean é informado."
 }
 

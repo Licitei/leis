@@ -126,9 +126,8 @@ fn peso_conf(conf: &str) -> u8 {
 
 fn teto_confianca(tipo: &str) -> &'static str {
     match tipo {
-        "faixas-lacuna-fronteira" | "faixas-sobreposicao-fronteira" | "remissao-nao-vigente" => {
-            "media"
-        }
+        "faixas-lacuna-fronteira" | "faixas-sobreposicao-fronteira" => "media",
+        "remissao-nao-vigente" => "baixa",
         _ => "alta",
     }
 }
@@ -1246,6 +1245,12 @@ mod tests {
                 "Lei nº 1.234, de 5 de março de 1990",
                 "media",
             ),
+            scan_json(
+                "remissao-nao-vigente",
+                "federal/x.md",
+                "art. 65 da Lei nº 8.666",
+                "baixa",
+            ),
         ];
         let gold = vec![
             gold_json(
@@ -1262,6 +1267,13 @@ mod tests {
                 "Lei nº 1.234, de 5 de março de 1990",
                 "confirmado",
             ),
+            gold_json(
+                13,
+                "remissao-nao-vigente",
+                "federal/x.md",
+                "art. 65 da Lei nº 8.666",
+                "confirmado",
+            ),
         ];
         let rel = avaliar(&scan, &gold, &f);
         let caso_faixas = rel.casos.iter().find(|c| c.verificado.id == "11").unwrap();
@@ -1274,6 +1286,12 @@ mod tests {
         assert!(
             matches!(&caso_citacao.estado, Estado::Rebaixado(_)),
             "citacao-data em media é rebaixado: teto é alta"
+        );
+        let caso_remissao = rel.casos.iter().find(|c| c.verificado.id == "13").unwrap();
+        assert_eq!(
+            caso_remissao.estado,
+            Estado::Alta,
+            "remissao-nao-vigente em baixa está no teto"
         );
     }
 
