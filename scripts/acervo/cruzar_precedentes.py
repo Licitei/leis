@@ -46,19 +46,11 @@ import sys
 import unicodedata
 from collections import Counter, defaultdict
 
+from cobertura import UF_IBGE
+
 CLASSES = {"adi": "ADI", "adc": "ADC", "adpf": "ADPF", "sv": "SV"}
 
-UFS = (
-    "AC AL AM AP BA CE DF ES GO MA MG MS MT PA PB PE PI PR RJ RN RO RR RS SC SE SP TO"
-).split()
-
-# Código IBGE da UF (2 primeiros dígitos do código do município).
-UF_IBGE = {
-    "11": "RO", "12": "AC", "13": "AM", "14": "RR", "15": "PA", "16": "AP", "17": "TO",
-    "21": "MA", "22": "PI", "23": "CE", "24": "RN", "25": "PB", "26": "PE", "27": "AL",
-    "28": "SE", "29": "BA", "31": "MG", "32": "ES", "33": "RJ", "35": "SP", "41": "PR",
-    "42": "SC", "43": "RS", "50": "MS", "51": "MT", "52": "GO", "53": "DF",
-}
+UFS = sorted(set(UF_IBGE.values()))
 
 # Código do índice do STF -> tipo no acervo.
 CODIGO_TIPO = {

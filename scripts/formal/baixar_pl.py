@@ -14,7 +14,6 @@ import html.parser
 import json
 import re
 import subprocess
-import sys
 import time
 import urllib.error
 import urllib.parse
@@ -65,7 +64,7 @@ def esperar(host, intervalo):
         time.sleep(falta)
     ULTIMO[host] = time.monotonic()
 
-def baixar(url, destino=None, tentativas=5, intervalo=1.0):
+def baixar(url, tentativas=5, intervalo=1.0):
     host = urllib.parse.urlsplit(url).netloc
     ultima = None
     for vez in range(tentativas):
@@ -76,9 +75,6 @@ def baixar(url, destino=None, tentativas=5, intervalo=1.0):
                 dados = r.read()
                 tipo = r.headers.get("content-type", "").split(";")[0].strip().lower()
                 final = r.url
-            if destino:
-                destino.parent.mkdir(parents=True, exist_ok=True)
-                destino.write_bytes(dados)
             return dados, tipo, final
         except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError) as e:
             ultima = e
@@ -111,7 +107,6 @@ def converter_pdf(origem):
         return "\n".join((p.extract_text() or "") for p in leitor.pages) + "\n"
 
 def converter_docx(origem):
-    ns = {"w": "http://schemas.openxmlformats.org/wordprocessingml/2006/main"}
     with zipfile.ZipFile(origem) as z:
         raiz = ET.fromstring(z.read("word/document.xml"))
     linhas = []
