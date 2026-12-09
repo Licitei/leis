@@ -27,14 +27,19 @@
 //!   marcador-inconstitucional       anotação editorial de decisão ou referência a ADI/ADC
 //!   interna-inconstitucional        remissão interna a dispositivo com marcador integral
 
+mod anotacoes;
 #[cfg(feature = "solver")]
 mod condicoes;
 mod estrutura;
 mod extenso;
+mod grafo;
+mod instrucoes;
 mod lean;
+mod lint_pl;
 mod nucleo;
 mod remissoes;
 mod tecnica;
+mod vigencia;
 
 use rayon::prelude::*;
 use regex::Regex;
@@ -48,6 +53,7 @@ use std::io::{BufWriter, Write};
 use std::path::{Path, PathBuf};
 use std::sync::LazyLock;
 
+static RE_NUMERO_CONSULTA: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\d+").unwrap());
 static NOME: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"^br-(federal|municipal-\d+|[a-z]{2})-(.+?)-(\d{4}-\d{2}-\d{2})-(.+)$").unwrap());
 
@@ -665,6 +671,22 @@ enum Cli {
     Ajuda,
     Lean { saida: PathBuf, normas: Vec<PathBuf> },
     Varrer { saida: PathBuf, dirs: Vec<String> },
+    Texto {
+        em: String,
+        norma: String,
+        dispositivo: Option<String>,
+        raiz: PathBuf,
+        grafo: PathBuf,
+        json: bool,
+    },
+    LintPl {
+        arquivo: PathBuf,
+        em: String,
+        raiz: PathBuf,
+        grafo: PathBuf,
+        md: Option<PathBuf>,
+        jsonl: Option<PathBuf>,
+    },
 }
 
 fn uso() -> &'static str {
@@ -675,9 +697,97 @@ fn uso() -> &'static str {
      exporta as remissões internas como um projeto Lean em SAÍDA-DIR."
 }
 
+fn grafo_padrao() -> PathBuf {
+    let home = std::env::var("HOME").unwrap_or_else(|_| ".".into());
+    PathBuf::from(home).join(".cache/ci-tmp/leis-formal/grafo")
+}
+
+fn valor_flag(args: &[String], flag: &str) -> Option<String> {
+    args.iter()
+        .position(|a| a == flag)
+        .and_then(|i| args.get(i + 1))
+        .cloned()
+}
+
+fn interpretar_texto(args: &[String]) -> Result<Cli, (i32, String)> {
+    let em = valor_flag(args, "--em").ok_or_else(|| (2, "uso: formal texto --em AAAA-MM-DD <norma> [dispositivo] [--raiz DIR] [--grafo DIR] [--json]".into()))?;
+    if vigencia::parse_iso(&em).is_none() {
+        return Err((2, format!("data inválida em --em: {em}")));
+    }
+    let mut livres = Vec::new();
+    let mut i = 1;
+    while i < args.len() {
+        if matches!(args[i].as_str(), "--em" | "--raiz" | "--grafo") {
+            i += 2;
+        } else if args[i] == "--json" {
+            i += 1;
+        } else if args[i].starts_with("--") {
+            return Err((2, format!("opção desconhecida: {}", args[i])));
+        } else {
+            livres.push(args[i].clone());
+            i += 1;
+        }
+    }
+    let Some(norma) = livres.first().cloned() else {
+        return Err((
+            2,
+            "uso: formal texto --em AAAA-MM-DD <norma> [dispositivo]".into(),
+        ));
+    };
+    Ok(Cli::Texto {
+        em,
+        norma,
+        dispositivo: livres.get(1).cloned(),
+        raiz: valor_flag(args, "--raiz")
+            .map(PathBuf::from)
+            .unwrap_or_else(|| PathBuf::from(".")),
+        grafo: valor_flag(args, "--grafo")
+            .map(PathBuf::from)
+            .unwrap_or_else(grafo_padrao),
+        json: args.iter().any(|a| a == "--json"),
+    })
+}
+
+fn interpretar_lint(args: &[String]) -> Result<Cli, (i32, String)> {
+    let em = valor_flag(args, "--em").ok_or_else(|| (2, "uso: formal lint-pl <arquivo-do-PL> --em AAAA-MM-DD [--raiz DIR] [--grafo DIR] [--md SAIDA] [--jsonl SAIDA]".into()))?;
+    if vigencia::parse_iso(&em).is_none() {
+        return Err((2, format!("data inválida em --em: {em}")));
+    }
+    let arquivo = args
+        .get(1)
+        .filter(|a| !a.starts_with("--"))
+        .ok_or_else(|| {
+            (
+                2,
+                "uso: formal lint-pl <arquivo-do-PL> --em AAAA-MM-DD".into(),
+            )
+        })?;
+    if !Path::new(arquivo).is_file() {
+        return Err((1, format!("arquivo do PL inexistente: {arquivo}")));
+    }
+    Ok(Cli::LintPl {
+        arquivo: PathBuf::from(arquivo),
+        em,
+        raiz: valor_flag(args, "--raiz")
+            .map(PathBuf::from)
+            .unwrap_or_else(|| PathBuf::from(".")),
+        grafo: valor_flag(args, "--grafo")
+            .map(PathBuf::from)
+            .unwrap_or_else(grafo_padrao),
+        md: valor_flag(args, "--md").map(PathBuf::from),
+        jsonl: valor_flag(args, "--jsonl").map(PathBuf::from),
+    })
+}
+
 fn interpretar(args: &[String]) -> Result<Cli, (i32, String)> {
     if args.iter().any(|a| a == "-h" || a == "--help") {
         return Ok(Cli::Ajuda);
+    }
+    if args.first().is_some_and(|a| a == "texto") {
+        return interpretar_texto(args);
+    }
+    if args.first().is_some_and(|a| a == "lint-pl") {
+        return interpretar_lint(args);
     }
     let Some(saida) = args.first() else {
         return Err((2, uso().to_string()));
@@ -713,6 +823,190 @@ fn abrir_saida(path: &Path) -> std::io::Result<File> {
     File::create(path)
 }
 
+fn carregar_grafo(raiz: &Path, dir: &Path) -> grafo::Grafo {
+    match grafo::carregar_ou_construir(raiz, dir) {
+        Ok(g) => g,
+        Err(e) => {
+            eprintln!(
+                "não foi possível carregar/construir o grafo em {}: {e}",
+                dir.display()
+            );
+            std::process::exit(1);
+        }
+    }
+}
+
+fn resolver_norma(g: &grafo::Grafo, consulta: &str) -> Result<String, String> {
+    let normas = g.normas();
+    if normas.contains_key(consulta) {
+        return Ok(consulta.into());
+    }
+    let q = consulta.to_lowercase().replace('.', "");
+    let grupos: Vec<&str> = RE_NUMERO_CONSULTA
+        .find_iter(&q)
+        .map(|m| m.as_str())
+        .collect();
+    let numero = grupos
+        .iter()
+        .copied()
+        .find(|x| x.len() != 4)
+        .or_else(|| grupos.first().copied())
+        .unwrap_or(q.as_str())
+        .to_string();
+    let tipo = if q.contains("complementar") {
+        Some("lei-complementar")
+    } else if q.contains("constitu") {
+        Some("constituicao")
+    } else if q.contains("lei") {
+        Some("lei")
+    } else {
+        None
+    };
+    let mut cands: Vec<String> = normas
+        .keys()
+        .filter(|id| id.ends_with(&format!("-{numero}")) && tipo.is_none_or(|t| id.contains(t)))
+        .cloned()
+        .collect();
+    cands.sort();
+    match cands.len() {
+        0 => Err(format!(
+            "norma {consulta} fora do grafo-piloto; disponíveis: {}",
+            normas.keys().cloned().collect::<Vec<_>>().join(", ")
+        )),
+        1 => Ok(cands.remove(0)),
+        _ => Err(format!("consulta ambígua {consulta}: {}", cands.join(", "))),
+    }
+}
+
+fn imprimir_consulta(c: &grafo::ConsultaTexto, json_saida: bool) {
+    if json_saida {
+        println!("{}", serde_json::to_string_pretty(c).unwrap());
+        return;
+    }
+    println!("# {} — texto em {}", c.dispositivo_id, c.data_consulta);
+    println!("estado: {}", c.estado);
+    if let Some(r) = &c.redacao {
+        println!();
+        println!("{r}");
+    } else {
+        println!();
+        println!("(sem redação comprovada na data)");
+    }
+    println!();
+    if let Some(a) = &c.ato_origem {
+        println!("ato de origem: {} — {}", a.rotulo, a.norma_id);
+    }
+    if let Some(v) = &c.vigencia_inicio {
+        println!(
+            "início: {} ({})",
+            v.data.clone().unwrap_or_else(|| "desconhecido".into()),
+            v.origem
+        );
+    }
+    if let Some(f) = &c.vigencia_fim {
+        println!(
+            "fim: {} ({})",
+            f.data.clone().unwrap_or_else(|| "desconhecido".into()),
+            f.origem
+        );
+    }
+    if let Some(p) = &c.proveniencia {
+        println!("proveniência: {p}");
+    }
+    if let Some(f) = &c.fonte {
+        println!("fonte: {f:?}");
+    }
+    if let Some(x) = &c.confianca {
+        println!("confiança: {x:?}");
+    }
+    for a in &c.alertas {
+        println!("alerta: {a}");
+    }
+    println!("vigencia_certificada: {}", c.vigencia_certificada);
+}
+
+fn comando_texto(
+    em: &str,
+    consulta_norma: &str,
+    dispositivo: Option<&str>,
+    raiz: &Path,
+    cache: &Path,
+    json_saida: bool,
+) {
+    let z = vigencia::parse_iso(em).unwrap();
+    let g = carregar_grafo(raiz, cache);
+    let norma = match resolver_norma(&g, consulta_norma) {
+        Ok(x) => x,
+        Err(e) => {
+            eprintln!("{e}");
+            std::process::exit(1);
+        }
+    };
+    if let Some(d) = dispositivo {
+        let cam = grafo::caminho_consulta(d);
+        imprimir_consulta(&g.consultar(&norma, &cam, z), json_saida);
+        return;
+    }
+    let (vigentes, _) = g.snapshot(&norma, z);
+    println!("# {norma} — texto vigente em {em}");
+    println!("vigencia_certificada: false");
+    println!();
+    for (cam, v) in vigentes {
+        if let Some(r) = v.redacao {
+            println!("{r}");
+            println!(
+                "  [fonte: {}; ato: {}; linha {}]",
+                v.edicao_origem, v.ato_origem.rotulo, v.linha_fonte
+            );
+            println!();
+        } else {
+            println!("[{cam}: dispositivo sem redação textual extraída]");
+        }
+    }
+}
+
+fn comando_lint(
+    arquivo: &Path,
+    em: &str,
+    raiz: &Path,
+    cache: &Path,
+    md: Option<&Path>,
+    jsonl_out: Option<&Path>,
+) {
+    let z = vigencia::parse_iso(em).unwrap();
+    let texto = match std::fs::read_to_string(arquivo) {
+        Ok(x) => x,
+        Err(e) => {
+            eprintln!("não foi possível ler {}: {e}", arquivo.display());
+            std::process::exit(1);
+        }
+    };
+    let g = carregar_grafo(raiz, cache);
+    let rel = lint_pl::lint(&texto, &g, z, &arquivo.to_string_lossy());
+    let markdown = lint_pl::markdown(&rel);
+    let jsonl = lint_pl::jsonl(&rel);
+    if let Some(p) = md {
+        if let Some(pai) = p.parent().filter(|x| !x.as_os_str().is_empty()) {
+            let _ = std::fs::create_dir_all(pai);
+        }
+        if let Err(e) = std::fs::write(p, &markdown) {
+            eprintln!("não foi possível gravar {}: {e}", p.display());
+            std::process::exit(1);
+        }
+    } else {
+        print!("{markdown}");
+    }
+    if let Some(p) = jsonl_out {
+        if let Some(pai) = p.parent().filter(|x| !x.as_os_str().is_empty()) {
+            let _ = std::fs::create_dir_all(pai);
+        }
+        if let Err(e) = std::fs::write(p, &jsonl) {
+            eprintln!("não foi possível gravar {}: {e}", p.display());
+            std::process::exit(1);
+        }
+    }
+}
+
 fn main() {
     let args: Vec<String> = std::env::args().skip(1).collect();
     let cli = match interpretar(&args) {
@@ -735,6 +1029,35 @@ fn main() {
             return;
         }
         Cli::Varrer { saida, dirs } => (saida, dirs),
+        Cli::Texto {
+            em,
+            norma,
+            dispositivo,
+            raiz,
+            grafo,
+            json,
+        } => {
+            comando_texto(&em, &norma, dispositivo.as_deref(), &raiz, &grafo, json);
+            return;
+        }
+        Cli::LintPl {
+            arquivo,
+            em,
+            raiz,
+            grafo,
+            md,
+            jsonl,
+        } => {
+            comando_lint(
+                &arquivo,
+                &em,
+                &raiz,
+                &grafo,
+                md.as_deref(),
+                jsonl.as_deref(),
+            );
+            return;
+        }
     };
     // Abre a saída antes da varredura: diretório pai ausente é erro, não panic no fim.
     let f = match abrir_saida(&saida) {

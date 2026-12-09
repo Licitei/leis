@@ -1,0 +1,815 @@
+use crate::estrutura;
+use crate::extenso;
+use crate::grafo::{EstadoDispositivo, Grafo, VersaoDispositivo};
+use crate::instrucoes::{alvo_casa_norma_id, extrair, Instrucao, OperacaoInstrucao};
+use crate::remissoes::{self, AnoCitado, Escopo};
+use serde::{Deserialize, Serialize};
+use std::collections::{BTreeMap, HashMap, HashSet};
+
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct AchadoPl {
+    pub codigo: String,
+    pub severidade: String,
+    pub explicacao: String,
+    pub sugestao: Option<String>,
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct ResultadoInstrucao {
+    pub ordem: usize,
+    pub artigo_pl: Option<String>,
+    pub operacao: OperacaoInstrucao,
+    pub alvo_norma: Option<String>,
+    pub comando: String,
+    pub dispositivo: String,
+    pub status: String,
+    pub achados: Vec<AchadoPl>,
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct RelatorioLint {
+    pub arquivo: String,
+    pub data_base: String,
+    pub vigencia_certificada: bool,
+    pub instrucoes: usize,
+    pub ok: usize,
+    pub erros: usize,
+    pub avisos: usize,
+    pub resultados: Vec<ResultadoInstrucao>,
+}
+
+fn achado(
+    codigo: &str,
+    severidade: &str,
+    explicacao: impl Into<String>,
+    sugestao: Option<String>,
+) -> AchadoPl {
+    AchadoPl {
+        codigo: codigo.into(),
+        severidade: severidade.into(),
+        explicacao: explicacao.into(),
+        sugestao,
+    }
+}
+
+fn sufixo_art(rotulo: &str) -> Option<(u32, &str)> {
+    let (n, s) = rotulo.split_once('-')?;
+    Some((n.parse().ok()?, s))
+}
+
+fn lacuna_numeracao(
+    cam: &str,
+    vigentes: &BTreeMap<String, VersaoDispositivo>,
+    novos: &HashSet<String>,
+) -> Option<String> {
+    let (pai, ult) = cam.rsplit_once('/')?;
+    let (nivel, rotulo) = ult.split_once(':')?;
+    let no_pai = |x: &str| format!("{pai}/{nivel}:{x}");
+    if nivel == "art" {
+        if let Some((_, suf)) = sufixo_art(rotulo) {
+            let b = suf.as_bytes();
+            if b.len() == 1 && b[0] > b'A' {
+                let anterior = format!("{}-{}", rotulo.split('-').next()?, (b[0] - 1) as char);
+                if !vigentes.contains_key(&no_pai(&anterior)) && !novos.contains(&no_pai(&anterior))
+                {
+                    return Some(format!("cria {cam}, mas não existe {nivel}:{anterior} vigente nem revogado na sequência"));
+                }
+            }
+        }
+        return None;
+    }
+    let (atual, anterior) = if nivel == "ali" {
+        let c = rotulo.chars().next()?;
+        if c == 'a' {
+            return None;
+        };
+        (c as u32, ((c as u32) - 1).to_string())
+    } else {
+        let n: u32 = rotulo.parse().ok()?;
+        if n <= 1 {
+            return None;
+        };
+        (n, (n - 1).to_string())
+    };
+    let _ = atual;
+    if !vigentes.contains_key(&no_pai(&anterior)) && !novos.contains(&no_pai(&anterior)) {
+        return Some(format!(
+            "cria {cam}, mas {nivel}:{anterior} não existe na sequência vigente"
+        ));
+    }
+    None
+}
+
+fn texto_base(_cam: &str, texto: &str) -> String {
+    if texto.is_empty() {
+        String::new()
+    } else {
+        format!("{texto}")
+    }
+}
+
+fn inserir(
+    vigentes: &mut BTreeMap<String, VersaoDispositivo>,
+    novos: &mut HashSet<String>,
+    cam: &str,
+    texto: &str,
+) {
+    if let Some(v) = vigentes.get_mut(cam) {
+        v.redacao = Some(texto.into());
+    } else {
+        let base = VersaoDispositivo {
+            versao_id: format!("pl-{cam}"),
+            norma_id: String::new(),
+            dispositivo_id: format!("#{cam}"),
+            caminho: cam.into(),
+            estado: EstadoDispositivo::Vigente,
+            redacao: Some(texto.into()),
+            redacao_hash: None,
+            vigencia_inicio: crate::vigencia::DataJuridica::desconhecida("pl-simulado"),
+            vigencia_fim: None,
+            efeitos_inicio: None,
+            ato_origem: crate::grafo::RefAto {
+                norma_id: "projeto-de-lei".into(),
+                rotulo: "overlay do PL".into(),
+                dispositivo: None,
+                tipo_ato: "simulacao".into(),
+            },
+            ato_termino: None,
+            renumerado_de: None,
+            fonte: crate::grafo::FonteEvidencia::InstrucaoAlteracao,
+            edicao_origem: "overlay".into(),
+            confianca: crate::grafo::Confianca::Media,
+            linha_fonte: 0,
+        };
+        vigentes.insert(cam.into(), base);
+    }
+    novos.insert(cam.into());
+}
+
+fn checar_remissoes(
+    instr: &Instrucao,
+    vigentes: &BTreeMap<String, VersaoDispositivo>,
+    grafo: &Grafo,
+    z: i64,
+) -> Vec<AchadoPl> {
+    let mut out = Vec::new();
+    let corpo = instr
+        .dispositivos
+        .iter()
+        .filter(|d| !d.reticencias)
+        .map(|d| texto_base(&d.caminho, &d.texto))
+        .collect::<Vec<_>>()
+        .join("\n\n");
+    if corpo.trim().is_empty() {
+        return out;
+    }
+    let n = estrutura::parse(&corpo);
+    let (rems, _, _) = remissoes::extrair(&n);
+    for r in rems {
+        if matches!(r.escopo, Escopo::Proprio | Escopo::Relativo) && !vigentes.contains_key(&r.alvo)
+        {
+            out.push(achado(
+                "pl-remissao-interna-quebrada",
+                "erro",
+                format!("o texto novo remete para {} na norma-alvo, mas esse dispositivo não vigora após a aplicação do PL", r.alvo),
+                None,
+            ));
+        }
+        if r.escopo == Escopo::Externo {
+            if let Some(e) = &r.ext {
+                let mut cands: Vec<String> = grafo
+                    .normas()
+                    .keys()
+                    .filter(|id| {
+                        id.contains(&format!("-{}-", e.tipo))
+                            && id.ends_with(&format!("-{}", e.numero))
+                            && match e.ano {
+                                Some(AnoCitado::Completo(a)) => id.contains(&format!("-{a:04}-")),
+                                Some(AnoCitado::Abreviado(_)) | None => true,
+                            }
+                    })
+                    .cloned()
+                    .collect();
+                cands.sort();
+                if cands.len() == 1 {
+                    let (alvo_vigente, _) = grafo.snapshot(&cands[0], z);
+                    if !alvo_vigente.contains_key(&r.alvo) {
+                        out.push(achado(
+                            "pl-remissao-externa-quebrada",
+                            "erro",
+                            format!(
+                                "o texto novo remete para {} da {}, mas esse dispositivo não vigora na norma externa na data-base",
+                                r.alvo, cands[0]
+                            ),
+                            None,
+                        ));
+                    }
+                }
+            }
+        }
+    }
+    out
+}
+
+fn checar_extenso(instr: &Instrucao) -> Vec<AchadoPl> {
+    let mut out = Vec::new();
+    for d in &instr.dispositivos {
+        let n = estrutura::parse(&d.texto);
+        for x in extenso::analisar(&n) {
+            out.push(achado(
+                "pl-extenso-divergente",
+                "erro",
+                format!(
+                    "{}: algarismos e valor por extenso divergem ({})",
+                    d.caminho, x.trecho
+                ),
+                None,
+            ));
+        }
+    }
+    out
+}
+
+#[cfg(feature = "solver")]
+fn checar_condicoes(instr: &Instrucao) -> Vec<AchadoPl> {
+    let corpo = instr
+        .dispositivos
+        .iter()
+        .map(|d| d.texto.clone())
+        .collect::<Vec<_>>()
+        .join("\n\n");
+    let n = estrutura::parse(&corpo);
+    crate::condicoes::analisar(&n)
+        .into_iter()
+        .map(|a| {
+            achado(
+                "pl-condicao-ou-faixa-invalida",
+                "erro",
+                format!(
+                    "{} em {}: {}{}",
+                    a.tipo,
+                    a.caminho,
+                    a.detalhe,
+                    a.testemunha
+                        .map(|t| format!("; testemunha {t}"))
+                        .unwrap_or_default()
+                ),
+                None,
+            )
+        })
+        .collect()
+}
+
+#[cfg(not(feature = "solver"))]
+fn checar_condicoes(_instr: &Instrucao) -> Vec<AchadoPl> {
+    Vec::new()
+}
+
+fn aplicar_instrucao(
+    instr: &Instrucao,
+    vigentes: &mut BTreeMap<String, VersaoDispositivo>,
+    historicos: &HashSet<String>,
+    novos: &mut HashSet<String>,
+    repetidos: &mut HashSet<String>,
+) -> Vec<AchadoPl> {
+    let mut out = Vec::new();
+    if instr.dispositivos.is_empty() {
+        out.push(achado(
+            "pl-instrucao-sem-dispositivo",
+            "aviso",
+            "não foi possível extrair dispositivos do bloco de alteração",
+            None,
+        ));
+        return out;
+    }
+    for d in &instr.dispositivos {
+        if !repetidos.insert(d.caminho.clone()) {
+            out.push(achado(
+                "pl-numeracao-duplicata",
+                "erro",
+                format!(
+                    "o próprio PL contém mais de uma instrução para {}",
+                    d.caminho
+                ),
+                None,
+            ));
+        }
+        if d.reticencias {
+            if !vigentes.contains_key(&d.caminho) {
+                out.push(achado(
+                    "pl-alvo-inexistente",
+                    "erro",
+                    format!(
+                        "as reticências preservam {}, mas ele não vigora na data-base",
+                        d.caminho
+                    ),
+                    None,
+                ));
+            }
+            continue;
+        }
+        if d.vetado && instr.operacao == OperacaoInstrucao::Acrescimo {
+            out.push(achado(
+                "pl-dispositivo-vetado-no-bloco",
+                "aviso",
+                format!(
+                    "{} aparece como (VETADO) no bloco; o dispositivo vetado não entra no texto vigente",
+                    d.caminho
+                ),
+                None,
+            ));
+            continue;
+        }
+        match instr.operacao {
+            OperacaoInstrucao::Acrescimo => {
+                if vigentes.contains_key(&d.caminho) {
+                    out.push(achado(
+                        "pl-acrescimo-colisao",
+                        "erro",
+                        format!("{} já está ocupado por dispositivo vigente; acréscimo estrito não pode substituí-lo", d.caminho),
+                        Some("use o próximo sufixo livre ou converta o comando em nova redação".into()),
+                    ));
+                } else if historicos.contains(&d.caminho) {
+                    out.push(achado(
+                        "pl-reuso-numero-revogado",
+                        "erro",
+                        format!("{} reutiliza número que já existiu e foi revogado ou vetado, em tensão com a LC 95/1998, art. 12, III, c", d.caminho),
+                        Some("use sufixo -A, -B etc. sem reaproveitar número revogado".into()),
+                    ));
+                }
+                if let Some(pai) = d.caminho.rsplit_once('/').map(|x| x.0) {
+                    if !vigentes.contains_key(pai) && !novos.contains(pai) {
+                        out.push(achado(
+                            "pl-alvo-inexistente",
+                            "erro",
+                            format!(
+                                "o pai estrutural {pai} de {} não existe na data-base",
+                                d.caminho
+                            ),
+                            None,
+                        ));
+                    }
+                }
+                if let Some(x) = lacuna_numeracao(&d.caminho, vigentes, novos) {
+                    out.push(achado(
+                        "pl-numeracao-lacuna",
+                        "erro",
+                        x,
+                        Some(
+                            "renumerar o acréscimo na sequência da LC 95/1998, art. 12, III, b"
+                                .into(),
+                        ),
+                    ));
+                }
+                inserir(vigentes, novos, &d.caminho, &d.texto);
+            }
+            OperacaoInstrucao::NovaRedacao => {
+                let raiz = d.caminho.split('/').next().unwrap_or(&d.caminho);
+                let substituicao_de_artigo_inteiro = raiz != d.caminho
+                    && instr
+                        .dispositivos
+                        .iter()
+                        .any(|x| x.caminho == raiz && !x.reticencias)
+                    && vigentes.contains_key(raiz);
+                if !vigentes.contains_key(&d.caminho) && !substituicao_de_artigo_inteiro {
+                    out.push(achado(
+                        "pl-alvo-inexistente",
+                        "erro",
+                        format!(
+                            "nova redação aponta para {}, inexistente ou não vigente na data-base",
+                            d.caminho
+                        ),
+                        None,
+                    ));
+                } else {
+                    if !d.caminho.contains('/') {
+                        // Nova redação do caput de um artigo substitui o artigo
+                        // inteiro: dispositivos antigos não reproduzidos no bloco
+                        // não sobrevivem no overlay.
+                        let prefixo = format!("{}/", d.caminho);
+                        let antigos: Vec<String> = vigentes
+                            .keys()
+                            .filter(|c| **c == d.caminho || c.starts_with(&prefixo))
+                            .cloned()
+                            .collect();
+                        for antigo in antigos {
+                            if antigo != d.caminho {
+                                vigentes.remove(&antigo);
+                            }
+                        }
+                    }
+                    inserir(vigentes, novos, &d.caminho, &d.texto);
+                }
+            }
+            OperacaoInstrucao::Revogacao => {
+                if d.caminho == "integral" {
+                    if vigentes.is_empty() {
+                        out.push(achado(
+                            "pl-alvo-inexistente",
+                            "erro",
+                            "revogação integral aponta para norma sem texto vigente na data-base",
+                            None,
+                        ));
+                    } else {
+                        vigentes.clear();
+                    }
+                } else if !vigentes.contains_key(&d.caminho) {
+                    out.push(achado(
+                        "pl-alvo-inexistente",
+                        "erro",
+                        format!(
+                            "revogação aponta para {}, inexistente ou não vigente na data-base",
+                            d.caminho
+                        ),
+                        None,
+                    ));
+                } else {
+                    vigentes.remove(&d.caminho);
+                }
+            }
+            OperacaoInstrucao::RenumeracaoImplicita => {
+                if let Some(mut antiga) = vigentes.remove(&d.caminho) {
+                    let novo = d.caminho.replace("/par:unico", "/par:1");
+                    if !vigentes.contains_key(&novo) {
+                        antiga.caminho = novo.clone();
+                        antiga.dispositivo_id = format!("#{novo}");
+                        if let Some(r) = antiga.redacao.as_mut() {
+                            *r = r.replacen("Parágrafo único.", "§ 1º", 1);
+                        }
+                        vigentes.insert(novo.clone(), antiga);
+                        novos.insert(novo);
+                    }
+                }
+            }
+            _ => {}
+        }
+        if d.vetado {
+            out.push(achado(
+                "pl-dispositivo-vetado-no-bloco",
+                "aviso",
+                format!(
+                    "{} aparece como (VETADO) no bloco; o veto não revoga texto preexistente",
+                    d.caminho
+                ),
+                None,
+            ));
+        }
+    }
+    if vigentes.keys().any(|c| c.contains("/par:unico")) {
+        let unicos: Vec<String> = vigentes
+            .keys()
+            .filter(|c| c.contains("/par:unico"))
+            .cloned()
+            .collect();
+        for u in unicos {
+            let prefix = u.trim_end_matches("/par:unico");
+            let par2 = format!("{prefix}/par:2");
+            if vigentes
+                .keys()
+                .any(|c| *c == par2 || c.starts_with(&format!("{par2}/")))
+                && (novos.contains(&u) || novos.contains(&par2))
+            {
+                out.push(achado(
+                    "pl-numeracao-duplicata",
+                    "erro",
+                    format!("o PL faz coexistirem parágrafo único e § 2º sob {prefix} sem renumeração do parágrafo único"),
+                    Some("renumere o parágrafo único para § 1º".into()),
+                ));
+            }
+        }
+    }
+    out
+}
+
+fn remissoes_ausentes(vigentes: &BTreeMap<String, VersaoDispositivo>) -> HashSet<String> {
+    let corpo = vigentes
+        .values()
+        .filter_map(|v| v.redacao.as_deref())
+        .collect::<Vec<_>>()
+        .join("\n\n");
+    if corpo.trim().is_empty() {
+        return HashSet::new();
+    }
+    let n = estrutura::parse(&corpo);
+    let (rems, _, _) = remissoes::extrair(&n);
+    rems.into_iter()
+        .filter(|r| matches!(r.escopo, Escopo::Proprio | Escopo::Relativo))
+        .filter(|r| !vigentes.contains_key(&r.alvo))
+        .map(|r| r.alvo)
+        .collect()
+}
+
+fn checar_tecnica_lc95(texto: &str) -> Vec<AchadoPl> {
+    let lower = texto.to_lowercase();
+    let mut out = Vec::new();
+    if !lower.contains("entra em vigor") {
+        out.push(achado(
+            "pl-tecnica-lc95",
+            "erro",
+            "o PL não contém cláusula de vigência (LC 95/1998, art. 8º)",
+            Some("acrescente cláusula expressa de entrada em vigor".into()),
+        ));
+    }
+    if lower.contains("revog")
+        && (lower.contains("disposições em contrário")
+            || lower.contains("disposicoes em contrario"))
+    {
+        out.push(achado(
+            "pl-tecnica-lc95",
+            "erro",
+            "cláusula de revogação genérica contraria a LC 95/1998, art. 9º: revogações devem ser expressas",
+            Some("indique expressamente as normas e dispositivos revogados".into()),
+        ));
+    }
+    if lower.contains("passa a vigorar") && !lower.contains("(nr)") {
+        out.push(achado(
+            "pl-tecnica-lc95",
+            "erro",
+            "bloco de alteração sem a indicação (NR) exigida pela técnica legislativa",
+            Some("feche cada bloco de nova redação com (NR)".into()),
+        ));
+    }
+    out
+}
+
+fn resolver_alvo(grafo: &Grafo, instr: &Instrucao) -> Option<String> {
+    if let Some(id) = &instr.alvo.norma_id {
+        if grafo.normas().contains_key(id) {
+            return Some(id.clone());
+        }
+    }
+    let mut cands: Vec<_> = grafo
+        .normas()
+        .keys()
+        .filter(|id| alvo_casa_norma_id(id, &instr.alvo))
+        .cloned()
+        .collect();
+    cands.sort();
+    (cands.len() == 1).then(|| cands.remove(0))
+}
+
+fn status(achados: &[AchadoPl]) -> &'static str {
+    if achados.iter().any(|a| a.severidade == "erro") {
+        "erro"
+    } else if achados.iter().any(|a| a.severidade == "aviso") {
+        "aviso"
+    } else {
+        "ok"
+    }
+}
+
+pub fn lint(texto_pl: &str, grafo: &Grafo, z: i64, arquivo: &str) -> RelatorioLint {
+    let instrucoes = extrair(texto_pl);
+    let mut resultados = Vec::new();
+    let mut repetidos = HashSet::new();
+    let mut bases: HashMap<
+        String,
+        (
+            BTreeMap<String, VersaoDispositivo>,
+            HashSet<String>,
+            HashSet<String>,
+        ),
+    > = HashMap::new();
+    for instr in &instrucoes {
+        let alvo_resolvido = resolver_alvo(grafo, instr);
+        let alvo_id = alvo_resolvido.clone().unwrap_or_default();
+        let comando = instr.comando.clone();
+        if alvo_resolvido.is_none() {
+            let a = achado(
+                "pl-alvo-fora-do-acervo",
+                "aviso",
+                format!("a norma-alvo {} nº {} não está no grafo-piloto; não há validação contra o texto vigente", instr.alvo.tipo, instr.alvo.numero),
+                None,
+            );
+            resultados.push(ResultadoInstrucao {
+                ordem: instr.ordem,
+                artigo_pl: instr.artigo_pl.clone(),
+                operacao: instr.operacao.clone(),
+                alvo_norma: alvo_resolvido.clone(),
+                comando,
+                dispositivo: instr
+                    .dispositivos
+                    .first()
+                    .map(|d| d.caminho.clone())
+                    .unwrap_or_default(),
+                status: status(&[a.clone()]).into(),
+                achados: vec![a],
+            });
+            continue;
+        }
+        let base = bases.entry(alvo_id.clone()).or_insert_with(|| {
+            let (vigentes, historicos) = grafo.snapshot(&alvo_id, z);
+            let ausentes = remissoes_ausentes(&vigentes);
+            (vigentes, historicos, ausentes)
+        });
+        let mut novos = HashSet::new();
+        let mut achados =
+            aplicar_instrucao(instr, &mut base.0, &base.1, &mut novos, &mut repetidos);
+        let ausentes_agora = if matches!(instr.operacao, OperacaoInstrucao::RenumeracaoImplicita) {
+            // A renumeração implícita é um mecanismo auxiliar da instrução
+            // substantiva que a originou; não deve repetir o mesmo diagnóstico
+            // de remissão como se fosse um segundo artigo do PL.
+            base.2.clone()
+        } else {
+            remissoes_ausentes(&base.0)
+        };
+        for alvo in ausentes_agora.difference(&base.2) {
+            if achados
+                .iter()
+                .any(|a| a.codigo == "pl-remissao-interna-quebrada" && a.explicacao.contains(alvo))
+            {
+                continue;
+            }
+            achados.push(achado(
+                "pl-remissao-interna-quebrada",
+                "erro",
+                format!("após aplicar esta instrução a todo o texto vigente, passa a faltar o dispositivo remetido {alvo}"),
+                None,
+            ));
+        }
+        if !matches!(instr.operacao, OperacaoInstrucao::Revogacao) {
+            achados.extend(checar_remissoes(instr, &base.0, grafo, z));
+            achados.extend(checar_extenso(instr));
+            achados.extend(checar_condicoes(instr));
+        }
+        resultados.push(ResultadoInstrucao {
+            ordem: instr.ordem,
+            artigo_pl: instr.artigo_pl.clone(),
+            operacao: instr.operacao.clone(),
+            alvo_norma: alvo_resolvido.clone(),
+            comando,
+            dispositivo: instr
+                .dispositivos
+                .first()
+                .map(|d| d.caminho.clone())
+                .unwrap_or_default(),
+            status: status(&achados).into(),
+            achados,
+        });
+    }
+    let tecnicos = checar_tecnica_lc95(texto_pl);
+    if !tecnicos.is_empty() {
+        if let Some(primeiro) = resultados.first_mut() {
+            primeiro.achados.extend(tecnicos);
+            primeiro.status = status(&primeiro.achados).into();
+        } else {
+            resultados.push(ResultadoInstrucao {
+                ordem: 0,
+                artigo_pl: None,
+                operacao: OperacaoInstrucao::NovaRedacao,
+                alvo_norma: None,
+                comando: "técnica legislativa do PL".into(),
+                dispositivo: String::new(),
+                status: status(&tecnicos).into(),
+                achados: tecnicos,
+            });
+        }
+    }
+    let ok = resultados.iter().filter(|r| r.status == "ok").count();
+    let erros = resultados.iter().filter(|r| r.status == "erro").count();
+    let avisos = resultados.iter().filter(|r| r.status == "aviso").count();
+    RelatorioLint {
+        arquivo: arquivo.into(),
+        data_base: crate::nucleo::iso(z),
+        vigencia_certificada: false,
+        instrucoes: resultados.len(),
+        ok,
+        erros,
+        avisos,
+        resultados,
+    }
+}
+
+pub fn markdown(r: &RelatorioLint) -> String {
+    let mut s = String::new();
+    s.push_str(&format!(
+        "# Relatório de Lint Legislativo — {}\n\n",
+        r.arquivo
+    ));
+    s.push_str(&format!(
+        "Base vigente consultada em: {} (vigencia_certificada: false)\n\n",
+        r.data_base
+    ));
+    s.push_str(&format!(
+        "Resumo: {} instruções analisadas | {} OK | {} ERRO | {} AVISO\n\n",
+        r.instrucoes, r.ok, r.erros, r.avisos
+    ));
+    for x in &r.resultados {
+        let art = x.artigo_pl.clone().unwrap_or_else(|| "?".into());
+        let alvo = x
+            .alvo_norma
+            .clone()
+            .unwrap_or_else(|| "norma fora do grafo".into());
+        s.push_str(&format!(
+            "## Art. {} do PL — {:?} em {} {}\n\n",
+            art, x.operacao, alvo, x.dispositivo
+        ));
+        s.push_str(&format!("- **Comando:** {}\n", x.comando));
+        s.push_str(&format!("- **Status:** {}\n", x.status.to_uppercase()));
+        if x.achados.is_empty() {
+            s.push_str("- **Explicação:** instrução aplicável ao texto-base extraído; nenhum erro estrutural detectado.\n");
+        } else {
+            for a in &x.achados {
+                s.push_str(&format!(
+                    "- **{}** (`{}`): {}\n",
+                    a.severidade.to_uppercase(),
+                    a.codigo,
+                    a.explicacao
+                ));
+                if let Some(sug) = &a.sugestao {
+                    s.push_str(&format!("  - **Sugestão:** {}\n", sug));
+                }
+            }
+        }
+        s.push('\n');
+    }
+    s
+}
+
+pub fn jsonl(r: &RelatorioLint) -> String {
+    let mut out = String::new();
+    for x in &r.resultados {
+        out.push_str(&serde_json::to_string(x).unwrap_or_else(|_| "{}".into()));
+        out.push('\n');
+    }
+    out
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::grafo::{Confianca, FonteEvidencia, RefAto};
+    use crate::vigencia::DataJuridica;
+
+    fn versao(caminho: &str, redacao: &str) -> VersaoDispositivo {
+        VersaoDispositivo {
+            versao_id: caminho.into(),
+            norma_id: "br-federal-lei-2021-04-01-14133".into(),
+            dispositivo_id: format!("br-federal-lei-2021-04-01-14133#{caminho}"),
+            caminho: caminho.into(),
+            estado: EstadoDispositivo::Vigente,
+            redacao: Some(redacao.into()),
+            redacao_hash: None,
+            vigencia_inicio: DataJuridica::exata(
+                crate::nucleo::dias(2021, 4, 1),
+                "teste",
+                None,
+                None,
+            ),
+            vigencia_fim: None,
+            efeitos_inicio: None,
+            ato_origem: RefAto {
+                norma_id: "br-federal-lei-2021-04-01-14133".into(),
+                rotulo: "teste".into(),
+                dispositivo: None,
+                tipo_ato: "original".into(),
+            },
+            ato_termino: None,
+            renumerado_de: None,
+            fonte: FonteEvidencia::TextoOriginal,
+            edicao_origem: "fixture".into(),
+            confianca: Confianca::Alta,
+            linha_fonte: 1,
+        }
+    }
+
+    fn grafo_fixture() -> Grafo {
+        Grafo {
+            versoes: vec![versao("art:102", "Art. 102. Texto vigente.")],
+            divergencias: vec![],
+            fontes: vec![],
+        }
+    }
+
+    #[test]
+    fn fixture_end_to_end_acrescimo_valido() {
+        let pl = "Art. 1º A Lei nº 14.133, de 1º de abril de 2021, passa a vigorar acrescida do art. 102-A:\n\"Art. 102-A. Dispositivo novo.\n§ 1º Texto.” (NR)\nArt. 2º Esta Lei entra em vigor na data de sua publicação.";
+        let r = lint(
+            pl,
+            &grafo_fixture(),
+            crate::nucleo::dias(2025, 12, 1),
+            "fixture-pl",
+        );
+        assert_eq!(r.instrucoes, 1);
+        assert_eq!(r.erros, 0, "{:#?}", r.resultados);
+    }
+
+    #[test]
+    fn fixture_end_to_end_acrescimo_em_numero_ocupado() {
+        let pl = "Art. 1º A Lei nº 14.133, de 1º de abril de 2021, passa a vigorar acrescida do art. 102:\n\"Art. 102. Texto invasor.” (NR)";
+        let r = lint(
+            pl,
+            &grafo_fixture(),
+            crate::nucleo::dias(2025, 12, 1),
+            "fixture-pl",
+        );
+        assert!(
+            r.resultados[0]
+                .achados
+                .iter()
+                .any(|a| a.codigo == "pl-acrescimo-colisao"),
+            "{:#?}",
+            r.resultados
+        );
+    }
+}

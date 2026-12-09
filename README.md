@@ -117,6 +117,16 @@ Corpo, ADCT e anexos são distinguidos pelo número do segmento. O núcleo expõ
 ainda `designacao_unica`, a propriedade de que os dispositivos vivos têm
 designações distintas em cada segmento.
 
+No grafo temporal, prazos em meses ou anos seguem a regra da Lei 810/1949: o
+termo final cai no dia de igual número no mês final (art. 2º); quando esse dia
+não existe, o termo final é o primeiro dia do mês seguinte (art. 3º), sem
+retroceder ao último dia do mês anterior. Assim, 31/1/2021 + 1 mês termina em
+1º/3/2021. A entrada em vigor é no dia subsequente à consumação do prazo, por
+analogia à LC 95/1998, art. 8º, § 1º — no exemplo, 2/3/2021. Prazos em dias
+excluem o dia da publicação e incluem o do vencimento; a contagem em meses e
+anos é exercida pelas funções `inicio_apos_meses_dia` e `inicio_apos_anos_dia`
+do núcleo Rust e coberta por testes e por harnesses Kani.
+
 Os teoremas valem para o **modelo extraído**. A correspondência do modelo com o
 Markdown, a escolha do segmento alvo e a fidelidade da fonte dependem da
 extração Rust e da conferência editorial. O estado `vivo` é a marca do parser

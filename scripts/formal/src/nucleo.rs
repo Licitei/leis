@@ -186,6 +186,61 @@ fn reais_bytes(v: i64, saida: &mut [u8; 29]) -> usize {
     inicio
 }
 
+pub fn vacatio_dias(publicacao: i64, prazo_dias: i64) -> i64 {
+    publicacao + prazo_dias
+}
+
+/// Fim de um prazo em meses: dia de igual número no mês final (Lei 810/1949,
+/// art. 2º). Se esse dia não existe, o termo final é o primeiro dia do mês
+/// seguinte (art. 3º da mesma lei); não há retrocesso para o último dia do mês.
+pub fn somar_meses(a: i64, m: i64, d: i64, meses: i64) -> (i64, i64, i64) {
+    let total = (a * 12 + (m - 1)) + meses;
+    let na = total.div_euclid(12);
+    let nm = total.rem_euclid(12) + 1;
+    if d <= dias_no_mes(na as u32, nm as u32) as i64 {
+        (na, nm, d)
+    } else if nm == 12 {
+        (na + 1, 1, 1)
+    } else {
+        (na, nm + 1, 1)
+    }
+}
+
+pub fn somar_anos(a: i64, m: i64, d: i64, anos: i64) -> (i64, i64, i64) {
+    somar_meses(a, m, d, anos * 12)
+}
+
+pub fn somar_meses_dia(z: i64, meses: i64) -> i64 {
+    let (a, m, d) = civil(z);
+    let (a, m, d) = somar_meses(a, m, d, meses);
+    dias(a, m, d)
+}
+
+pub fn somar_anos_dia(z: i64, anos: i64) -> i64 {
+    somar_meses_dia(z, anos * 12)
+}
+
+/// Entrada em vigor após prazo em meses: o termo final é `somar_meses_dia` e a
+/// vigência começa no dia subsequente à consumação do prazo (LC 95/1998,
+/// art. 8º, § 1º, aplicado por analogia).
+pub fn inicio_apos_meses_dia(z: i64, meses: i64) -> i64 {
+    somar_meses_dia(z, meses) + 1
+}
+
+pub fn inicio_apos_anos_dia(z: i64, anos: i64) -> i64 {
+    inicio_apos_meses_dia(z, anos * 12)
+}
+
+/// Pertence a um intervalo half-open [inicio, fim). `None` no fim é aberto.
+pub fn em_intervalo_half_open(inicio: i64, fim: Option<i64>, dia: i64) -> bool {
+    dia >= inicio && fim.is_none_or(|f| dia < f)
+}
+
+pub fn iso(z: i64) -> String {
+    let (a, m, d) = civil(z);
+    format!("{a:04}-{m:02}-{d:02}")
+}
+
 // ---------------------------------------------------------------------------
 // Provas formais (Kani). Cada `#[kani::proof]` vale para TODOS os valores no
 // domínio declarado, não para uma amostra.
@@ -306,6 +361,91 @@ mod provas {
         kani::assume((100_000..=999_999).contains(&v.unsigned_abs()));
         verificar_reais(i64::from(v), true);
     }
+
+    #[kani::proof]
+    #[kani::solver(cadical)]
+    fn vacatio_nunca_retrocede() {
+        let z: i64 = kani::any();
+        let n: i64 = kani::any();
+        kani::assume((dias(ANO_MIN, 1, 1)..dias(ANO_MAX, 1, 1) - 40_000).contains(&z));
+        kani::assume((0..=40_000).contains(&n));
+        let v = vacatio_dias(z, n);
+        assert_eq!(v, z + n);
+        assert!(v >= z);
+        let (a, m, d) = civil(v);
+        assert!(data_valida(a as u32, m as u32, d as u32));
+    }
+
+    #[kani::proof]
+    #[kani::solver(cadical)]
+    fn soma_de_meses_e_monotona_e_valida() {
+        let z: i64 = kani::any();
+        let n: i64 = kani::any();
+        kani::assume((dias(ANO_MIN, 1, 1)..dias(ANO_MAX - 201, 1, 1)).contains(&z));
+        kani::assume((0..=2_400).contains(&n));
+        let v = somar_meses_dia(z, n);
+        assert!(v >= z);
+        let (a, m, d) = civil(v);
+        assert!(data_valida(a as u32, m as u32, d as u32));
+    }
+
+    #[kani::proof]
+    #[kani::solver(cadical)]
+    fn soma_meses_zero_e_identidade() {
+        let a = ano();
+        let m: i64 = kani::any();
+        let d: i64 = kani::any();
+        kani::assume((1..=12).contains(&m));
+        kani::assume((1..=31).contains(&d) && data_valida(a as u32, m as u32, d as u32));
+        assert_eq!(somar_meses(a, m, d, 0), (a, m, d));
+    }
+
+    #[kani::proof]
+    #[kani::solver(cadical)]
+    fn soma_meses_regra_lei_810() {
+        assert_eq!(somar_meses(2021, 1, 31, 1), (2021, 3, 1));
+        assert_eq!(somar_meses(2021, 1, 30, 1), (2021, 3, 1));
+        assert_eq!(somar_meses(2021, 1, 28, 1), (2021, 2, 28));
+        assert_eq!(somar_meses(2020, 1, 31, 1), (2020, 3, 1));
+        assert_eq!(somar_meses(2020, 1, 29, 1), (2020, 2, 29));
+    }
+
+    #[kani::proof]
+    #[kani::solver(cadical)]
+    fn intervalos_half_open_disjuntos_nao_se_sobrepoem() {
+        let z: i64 = kani::any();
+        let a0: i64 = kani::any();
+        let a1: i64 = kani::any();
+        let b0: i64 = kani::any();
+        let b1: i64 = kani::any();
+        kani::assume((-100..=100).contains(&z));
+        kani::assume((-100..=100).contains(&a0));
+        kani::assume((-100..=100).contains(&a1));
+        kani::assume((-100..=100).contains(&b0));
+        kani::assume((-100..=100).contains(&b1));
+        // Dois intervalos adjacentes produzidos por fronteiras ordenadas,
+        // [a0,a1) e [a1,b1), não podem conter o mesmo dia. O caso crucial é
+        // z == a1: pertence ao segundo, mas já está fora do primeiro.
+        kani::assume(a0 < a1 && b0 == a1 && b0 < b1);
+        assert!(!(em_intervalo_half_open(a0, Some(a1), z) && em_intervalo_half_open(b0, Some(b1), z)));
+    }
+
+    #[kani::proof]
+    #[kani::solver(cadical)]
+    fn fim_de_mes_e_consistente() {
+        let a = ano();
+        let m: i64 = kani::any();
+        let d: i64 = kani::any();
+        let n: i64 = kani::any();
+        kani::assume((1..=12).contains(&m));
+        kani::assume((1..=31).contains(&d) && data_valida(a as u32, m as u32, d as u32));
+        kani::assume((0..=12).contains(&n));
+        let (na, nm, nd) = somar_meses(a, m, d, n);
+        kani::assume(na < ANO_MAX);
+        assert!(data_valida(na as u32, nm as u32, nd as u32));
+        assert!(nd <= dias_no_mes(na as u32, nm as u32) as i64);
+        assert!(dias(na, nm, nd) >= dias(a, m, d));
+    }
 }
 
 #[cfg(test)]
@@ -364,6 +504,11 @@ mod tests {
         assert_eq!(romano("MMMM"), None);
         assert!(!data_valida(1963, 2, 29) && data_valida(2000, 2, 29) && !data_valida(1900, 2, 29));
         assert_eq!(civil(dias(1982, 12, 31)), (1982, 12, 31));
+        assert_eq!(somar_meses(2021, 1, 31, 1), (2021, 3, 1));
+        assert_eq!(somar_meses_dia(dias(2021, 1, 31), 1), dias(2021, 3, 1));
+        assert_eq!(inicio_apos_meses_dia(dias(2021, 1, 31), 1), dias(2021, 3, 2));
+        assert!(em_intervalo_half_open(10, Some(20), 10));
+        assert!(!em_intervalo_half_open(10, Some(20), 20));
         assert_eq!(formatar_reais(1_300_000_000), "R$ 13.000.000,00");
         assert_eq!(formatar_reais(i64::MIN), "-R$ 92.233.720.368.547.758,08");
         assert_eq!(formatar_reais(i64::MAX), "R$ 92.233.720.368.547.758,07");
