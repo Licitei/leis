@@ -17,3 +17,7 @@ O [verificador formal](scripts/formal/) confere estrutura, remissões, condiçõ
 ## Checagem de texto
 
 [`scripts/acervo/conferir_caracteres.py`](scripts/acervo/conferir_caracteres.py) falha se algum `.md` em `federal/`, `estaduais/` ou `municipais/` tiver caractere de controle fora de `\t`, `\n` e `\r` (form feed do `pdftotext`, lixo de PDFs sem camada de texto). Roda no workflow [`acervo-texto.yml`](.github/workflows/acervo-texto.yml); `--testar` roda os casos embutidos.
+
+## Licença
+
+Código e organização do acervo sob [MIT](LICENSE). Os textos normativos são atos oficiais, sem proteção de direito autoral (Lei 9.610/1998, art. 8º, IV).
