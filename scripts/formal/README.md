@@ -28,7 +28,7 @@ Cada camada tem um único trabalho, sem sobreposição:
 - **Kani (`src/nucleo.rs`):** prova a aritmética pura de datas, algarismos romanos, formatação em reais e intervalos (`mais_restritivo`, `satisfaz`, `intervalo_vazio`, `intervalo_intersecao`, `intervalo_buraco`) usada pelo verificador. Não prova regexes, parsers nem interpretação de frases.
 - **Lean 4 (`lean/`, ver [`EXPERIMENTOS.md`](EXPERIMENTOS.md)):** fora da varredura e sem recertificar saídas do Rust; reservado apenas a provas semânticas sobre regras jurídicas interconectadas que Rust, `cvc5` e Kani não provam, com trava de ponte (`verificar_ponte_lean.py`) contra `federal/`.
 
-Fora condições e faixas, nenhum achado tem certificado SMT: a garantia é regex/parser, testes unitários e o conjunto dourado (<!-- n:dourado.registros -->728<!-- /n --> registros conferidos na fonte oficial, usados como catraca na CI). A lista de erros confirmados com fonte, evidência e proveniência está em [`ERROS.md`](../../ERROS.md), gerada por [`exportar_erros.py`](exportar_erros.py) junto com [`results/counts.json`](../../results/counts.json). Os números entre marcadores nesta página saem dessa contagem, e a CI falha se divergirem.
+Fora condições e faixas, nenhum achado tem certificado SMT: a garantia é regex/parser, testes unitários e o conjunto dourado (<!-- n:dourado.registros -->731<!-- /n --> registros conferidos na fonte oficial, usados como catraca na CI). A lista de erros confirmados com fonte, evidência e proveniência está em [`ERROS.md`](../../ERROS.md), gerada por [`exportar_erros.py`](exportar_erros.py) junto com [`results/counts.json`](../../results/counts.json). Os números entre marcadores nesta página saem dessa contagem, e a CI falha se divergirem.
 
 ### Exemplo
 
@@ -328,8 +328,11 @@ nº 8.666 e a Lei nº 14.133 para licitações ou contratos. Nessas cláusulas a
 referência à norma revogada costuma ser a regra de transição pretendida, não um
 erro de vigência. Remissões que formam a própria cláusula revogatória da norma
 citante também não viram achado, inclusive itens enumerados abaixo de um caput
-como “Revogam-se”. O que resta é emitido em `baixa`, que é o teto editorial do
-avaliador para este tipo.
+como “Revogam-se”. O que resta é emitido em `baixa`, salvo quando o alvo traz
+nota explícita de revogação no próprio texto e a data em que essa revogação
+passou a valer é exata e anterior à redação remetente: aí o achado sai em
+`alta`, com o campo `revogacao_por_nota`. Regras e casos conferidos em
+[`avaliacao/README.md`](avaliacao/README.md#tetos-de-confiança-por-tipo).
 
 No `lint-pl`, o índice reverso alimenta `pl-remissao-externa-quebrada` quando
 o projeto revoga ou renumera um dispositivo. O diagnóstico lista normas do

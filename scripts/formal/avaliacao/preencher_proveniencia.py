@@ -137,7 +137,16 @@ def main(argv: list[str]) -> int:
         else:
             mudou += 1
             saida.append(json.dumps(novo, ensure_ascii=False))
+    sem_fonte = [
+        f"{r['tipo']}:{r.get('id')}"
+        for r in map(json.loads, linhas)
+        if r.get("veredito") == "confirmado"
+        and not all(str(r.get(c) or "").strip() for c in ("fonte_url", "evidencia"))
+    ]
     if conferir:
+        if sem_fonte:
+            print("confirmado(s) sem fonte_url ou evidencia: " + ", ".join(sem_fonte))
+            return 1
         if mudou:
             print(f"{mudou} registro(s) do dourado sem a proveniência derivável; rode preencher_proveniencia.py")
             return 1
