@@ -1,0 +1,44 @@
+import subprocess
+import sys
+import unittest
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[3]
+PONTE = REPO / "scripts/formal/verificar_ponte_lean.py"
+LINDB = REPO / "scripts/formal/lean/Formal/Lindb.lean"
+
+
+class TestPonteLeanMutacao(unittest.TestCase):
+    def _rodar_ponte(self) -> subprocess.CompletedProcess[str]:
+        return subprocess.run(
+            [sys.executable, str(PONTE)],
+            cwd=str(REPO),
+            capture_output=True,
+            text=True,
+        )
+
+    def test_ponte_quebra_ao_mutar_valor_45_para_44(self) -> None:
+        orig = LINDB.read_text(encoding="utf-8")
+        try:
+            mutado = orig.replace("def prazoPadraoLindb : Int := 45", "def prazoPadraoLindb : Int := 44", 1)
+            self.assertNotEqual(orig, mutado)
+            LINDB.write_text(mutado, encoding="utf-8")
+            res = self._rodar_ponte()
+            self.assertNotEqual(res.returncode, 0, "ponte deveria falhar com prazoPadraoLindb = 44")
+        finally:
+            LINDB.write_text(orig, encoding="utf-8")
+
+    def test_ponte_quebra_ao_mutar_linha_fonte_lindb(self) -> None:
+        orig = LINDB.read_text(encoding="utf-8")
+        try:
+            mutado = orig.replace('"art. 1º, caput", 7, 7⟩', '"art. 1º, caput", 8, 8⟩', 1)
+            self.assertNotEqual(orig, mutado)
+            LINDB.write_text(mutado, encoding="utf-8")
+            res = self._rodar_ponte()
+            self.assertNotEqual(res.returncode, 0, "ponte deveria falhar com linha alterada 7 -> 8")
+        finally:
+            LINDB.write_text(orig, encoding="utf-8")
+
+
+if __name__ == "__main__":
+    unittest.main()
