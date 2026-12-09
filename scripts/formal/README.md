@@ -421,6 +421,62 @@ títulos e as regras de clareza e ordem lógica dependentes de interpretação.
   entram na reconstrução quando o bloco substitui o artigo inteiro.
   A comparação estrita mede em conjunto o extrator e o grafo.
 
+## Medidas provisórias, remissões reversas e vigência do alvo
+
+`dados/mps.jsonl` é a tabela curada das medidas provisórias editadas desde
+a EC 32/2001. Cada linha contém número, ano, data de edição, desfecho
+(`convertida`, `caducada`, `rejeitada`, `revogada` ou `em-tramitacao`),
+evidência textual e fonte. `curar_mps.py` reconstrói a tabela a partir do
+acervo local, da API de proposições da Câmara e dos arquivos anuais de
+tramitação de dados abertos, com cache em `~/.cache/ci-tmp/leis-formal/mps/`.
+Não sobrescreva a tabela automaticamente sem revisar as mudanças: a fonte
+oficial expõe arquivamento e tramitações administrativas que não equivalem
+necessariamente a perda de eficácia. Quando não há ato declaratório nem
+desfecho explícito localizado, o script pode marcar `estimado: true` e
+calcular o prazo de 120 dias a partir da apresentação/publicação; essa data
+é operacional para o grafo, mas não substitui o ato declaratório. O cache
+do grafo guarda uma impressão da tabela e é reconstruído quando ela muda.
+
+No grafo, caducidade e rejeição encerram as versões cuja redação foi
+introduzida pela MP. O intervalo é semiaberto: se o encerramento ocorreu em
+D, a redação da MP vale até D inclusive e deixa de valer em D + 1. A redação
+anterior reabre quando ainda era a última redação eficaz antes da MP;
+alterações posteriores independentes, como uma conversão legislativa que
+conservou ou alterou o texto, não são apagadas. Em conversão, a lei
+conversora passa a sustentar a redação a partir de sua vigência.
+
+A varredura grava `~/.cache/ci-tmp/leis-formal/remissoes-reversas.jsonl`.
+Cada linha registra quem cita cada dispositivo: citante, arquivo, linha,
+trecho, alvo canônico, norma-alvo resolvida no acervo, escopo e marcadores
+de texto riscado ou redação anterior/posterior. O arquivo é um artefato de
+varredura, não uma fonte versionada; ele é recriado a cada execução completa
+e serve ao `lint-pl` por `--indice-reverso`.
+
+O achado `remissao-nao-vigente` usa o grafo-piloto quando a norma citada faz
+parte dele. Ele aponta uma remissão de texto vigente para alvo que, na data
+da redação remetente (ou, na falta dessa reconstrução, na data da norma), já
+estava revogado ou caducado. Alvos anteriores à primeira redação conhecida do
+grafo não viram achado: fontes consolidadas começam em uma redação posterior e
+não comprovam que o dispositivo faltava na data remetente. Referências riscadas,
+de redação anterior/posterior ou acompanhadas de marcadores transitórios como
+“revogado”, “redação anterior”, “transição” e “celebrados sob” são suprimidas
+ou rebaixadas. Remissões que formam a própria cláusula revogatória da norma
+citante também não viram achado, inclusive itens enumerados abaixo de um caput
+como “Revogam-se”. O teto editorial do avaliador é `media`; `alta` exige
+amostra manual com precisão medida de pelo menos 90%.
+
+No `lint-pl`, o índice reverso alimenta `pl-remissao-externa-quebrada` quando
+o projeto revoga ou renumera um dispositivo. O diagnóstico lista normas do
+acervo que citam o alvo impactado, exceto a própria norma alterada, remissões
+riscadas e remissões expressamente históricas. O mesmo código também continua
+marcando remissão externa incluída pelo próprio PL quando o dispositivo citado
+não vigora na data-base. Uma execução típica é:
+
+```sh
+formal lint-pl projeto.md --em 2025-12-01 --raiz . --grafo ~/.cache/ci-tmp/leis-formal/grafo \
+  --indice-reverso ~/.cache/ci-tmp/leis-formal/remissoes-reversas.jsonl
+```
+
 A varredura semanal de segunda-feira às 04h17 UTC detecta mudanças no
 acervo. A revalidação resolve certificados SMT2 idênticos uma única vez
 e conta todas as ocorrências dos achados.

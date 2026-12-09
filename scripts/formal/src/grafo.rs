@@ -156,8 +156,7 @@ fn base_id(base: &str) -> String {
         .to_string()
 }
 
-static RE_ART_SEM_PONTO: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"(?m)^Art (\d)").unwrap());
+static RE_ART_SEM_PONTO: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?m)^Art (\d)").unwrap());
 
 pub(crate) fn normalizar_fonte_para_grafo(texto: &str) -> std::borrow::Cow<'_, str> {
     RE_ART_SEM_PONTO.replace_all(texto, "Art. $1")
@@ -493,19 +492,81 @@ fn data_ano_ou_desconhecida(ano: Option<u32>, origem: &str, bruto: &str) -> Data
     }
 }
 
-const CADUCIDADES_MP: &[(&str, u32, (i64, i64, i64), &str)] = &[
-    ("1166", 2023, (2023, 7, 21), "Ato Declaratório do Presidente da Mesa do Congresso Nacional nº 50/2023: vigência encerrada em 20/7/2023"),
-    ("1167", 2023, (2023, 7, 29), "Ato Declaratório do Presidente da Mesa do Congresso Nacional nº 51/2023: vigência encerrada em 28/7/2023"),
-];
+#[derive(Debug, Deserialize)]
+struct LinhaMp {
+    numero: String,
+    ano: u32,
+    desfecho: DesfechoMp,
+    fonte: String,
+    fonte_tramitacoes: String,
+    evidencia: String,
+}
 
-fn caducidade_mp(ato: &crate::anotacoes::AtoCitado) -> Option<(i64, &'static str)> {
+#[derive(Debug, Deserialize)]
+struct DesfechoMp {
+    tipo: String,
+    data_encerramento: Option<String>,
+    ato_declaratorio: Option<String>,
+    data_ato_declaratorio: Option<String>,
+    lei_numero: Option<String>,
+    lei_data: Option<String>,
+    data: Option<String>,
+    estimado: Option<bool>,
+}
+
+const MPS_JSONL: &str = include_str!("../dados/mps.jsonl");
+
+static MPS: LazyLock<Vec<LinhaMp>> = LazyLock::new(|| {
+    MPS_JSONL
+        .lines()
+        .filter(|l| !l.trim().is_empty())
+        .map(|l| serde_json::from_str(l).unwrap())
+        .collect()
+});
+
+fn mp_citada(ato: &crate::anotacoes::AtoCitado) -> Option<&'static LinhaMp> {
     if ato.tipo != "medida-provisoria" {
         return None;
     }
-    CADUCIDADES_MP
-        .iter()
-        .find(|(n, a, _, _)| ato.numero == *n && ato.ano == Some(*a))
-        .map(|(_, _, (y, m, d), fonte)| (nucleo::dias(*y, *m, *d), *fonte))
+    MPS.iter()
+        .find(|m| m.numero == ato.numero && Some(m.ano) == ato.ano)
+}
+
+fn termino_mp(ato: &crate::anotacoes::AtoCitado) -> Option<(i64, &'static str, String)> {
+    let mp = mp_citada(ato)?;
+    let d = &mp.desfecho;
+    let (tipo, data) = match d.tipo.as_str() {
+        "caducada" => ("caducidade-mp-adc", d.data_encerramento.as_deref()?),
+        "rejeitada" => ("rejeicao-mp", d.data.as_deref()?),
+        _ => return None,
+    };
+    let z = crate::vigencia::parse_iso(data)? + 1;
+    let fonte = if let Some(adc) = d.ato_declaratorio.as_deref() {
+        format!(
+            "ADC nº {adc}: vigência encerrada em {data}; {}",
+            mp.fonte_tramitacoes
+        )
+    } else {
+        format!("{tipo} em {data}; {}", mp.fonte_tramitacoes)
+    };
+    Some((z, tipo, fonte))
+}
+
+fn conversao_mp(numero: &str, ano: u32) -> Option<(&'static LinhaMp, i64)> {
+    let mp = MPS.iter().find(|m| m.numero == numero && m.ano == ano)?;
+    if mp.desfecho.tipo != "convertida" {
+        return None;
+    }
+    let data = mp.desfecho.lei_data.as_deref()?;
+    Some((mp, crate::vigencia::parse_iso(data)?))
+}
+
+fn mp_do_norma_id(norma_id: &str) -> Option<(String, u32)> {
+    let c = NOME_FEDERAL.captures(norma_id)?;
+    if &c[1] != "medida-provisoria" {
+        return None;
+    }
+    Some((c[5].replace('.', ""), c[2].parse().ok()?))
 }
 
 fn coletar_eventos(
@@ -738,29 +799,27 @@ fn coletar_eventos(
                             }
                         }
                     }
-                    if nota.mp_vigencia_encerrada {
-                        if let Some((z, fonte_cad)) = caducidade_mp(&ato_c) {
-                            let mut ato_cad = ato_ref.clone();
-                            ato_cad.tipo_ato = "caducidade-mp".into();
-                            por_cam.entry(cam.clone()).or_default().push(Evento {
-                                caminho: cam.clone(),
-                                estado: EstadoDispositivo::CaducadoMp,
-                                redacao: None,
-                                inicio: DataJuridica::exata(
-                                    z,
-                                    "caducidade-mp-ato-mesa",
-                                    Some(fonte_cad.into()),
-                                    Some(ato_c.bruto.clone()),
-                                ),
-                                efeitos: None,
-                                ato: ato_cad,
-                                fonte: fonte_ev.clone(),
-                                edicao: f.edicao_id.clone(),
-                                confianca: Confianca::Media,
-                                linha: ln.linha,
-                                ordem,
-                            });
-                        }
+                    if let Some((z, origem_fim, fonte_cad)) = termino_mp(&ato_c) {
+                        let mut ato_cad = ato_ref.clone();
+                        ato_cad.tipo_ato = origem_fim.into();
+                        por_cam.entry(cam.clone()).or_default().push(Evento {
+                            caminho: cam.clone(),
+                            estado: EstadoDispositivo::CaducadoMp,
+                            redacao: None,
+                            inicio: DataJuridica::exata(
+                                z,
+                                origem_fim,
+                                Some(fonte_cad),
+                                Some(ato_c.bruto.clone()),
+                            ),
+                            efeitos: None,
+                            ato: ato_cad,
+                            fonte: fonte_ev.clone(),
+                            edicao: f.edicao_id.clone(),
+                            confianca: Confianca::Media,
+                            linha: ln.linha,
+                            ordem,
+                        });
                     }
                     empurrou = true;
                 }
@@ -1037,9 +1096,10 @@ fn construir_versoes(
         for x in &mut versoes {
             if x.norma_id == norma
                 && x.caminho == cam
-                && x.vigencia_fim
-                    .as_ref()
-                    .is_some_and(|f| f.dia == Some(z) && f.origem == "caducidade-mp-ato-mesa")
+                && x.vigencia_fim.as_ref().is_some_and(|f| {
+                    f.dia == Some(z)
+                        && matches!(f.origem.as_str(), "caducidade-mp-adc" | "rejeicao-mp")
+                })
             {
                 x.vigencia_fim = None;
                 x.ato_termino = None;
@@ -1050,6 +1110,63 @@ fn construir_versoes(
         versoes.remove(i);
     }
     versoes.extend(restauradas);
+
+    let mut divisoes = Vec::new();
+    for (i, v) in versoes.iter().enumerate() {
+        if v.estado != EstadoDispositivo::Vigente {
+            continue;
+        }
+        let Some((numero, ano)) = mp_do_norma_id(&v.ato_origem.norma_id) else {
+            continue;
+        };
+        let Some((mp, z)) = conversao_mp(&numero, ano) else {
+            continue;
+        };
+        let atravessa = v.vigencia_inicio.dia.is_some_and(|ini| ini < z)
+            && v.vigencia_fim
+                .as_ref()
+                .and_then(|f| f.dia)
+                .is_none_or(|fim| fim > z);
+        if atravessa {
+            divisoes.push((i, mp, z));
+        }
+    }
+    for (i, mp, z) in divisoes {
+        let lei_numero = mp.desfecho.lei_numero.clone().unwrap_or_default();
+        let lei_data = mp.desfecho.lei_data.clone().unwrap_or_default();
+        let lei_id = format!("br-federal-lei-{lei_data}-{lei_numero}");
+        let data_conv = DataJuridica::exata(
+            z,
+            "conversao-mp-lei",
+            Some(format!(
+                "MP {} convertida na Lei nº {lei_numero}; {}",
+                mp.numero, mp.fonte_tramitacoes
+            )),
+            Some(mp.fonte.clone()),
+        );
+        let mut nova = versoes[i].clone();
+        let fim_original = versoes[i].vigencia_fim.clone();
+        let termino_original = versoes[i].ato_termino.clone();
+        versoes[i].vigencia_fim = Some(data_conv.clone());
+        versoes[i].ato_termino = Some(RefAto {
+            norma_id: lei_id.clone(),
+            rotulo: format!("conversão da MP {} em lei", mp.numero),
+            dispositivo: None,
+            tipo_ato: "convertida".into(),
+        });
+        nova.versao_id = hash64(&format!("{}|conversao-mp|{}", versoes[i].versao_id, z));
+        nova.vigencia_inicio = data_conv;
+        nova.vigencia_fim = fim_original;
+        nova.ato_termino = termino_original;
+        nova.ato_origem = RefAto {
+            norma_id: lei_id.clone(),
+            rotulo: format!("Lei nº {lei_numero}, conversão da MP {}", mp.numero),
+            dispositivo: None,
+            tipo_ato: "conversao-mp".into(),
+        };
+        nova.edicao_origem = lei_id;
+        versoes.push(nova);
+    }
 
     let mut renumeracoes = Vec::new();
     for (novo_i, novo) in versoes.iter().enumerate() {
@@ -1457,16 +1574,25 @@ fn ler_jsonl<T: for<'de> Deserialize<'de>>(path: &Path) -> std::io::Result<Vec<T
 
 pub fn gravar(grafo: &Grafo, dir: &Path) -> std::io::Result<()> {
     fs::create_dir_all(dir)?;
-    fs::write(dir.join("formato-v3"), b"3\n")?;
+    fs::write(dir.join("formato-v4"), b"4\n")?;
     escrever_jsonl(&dir.join("grafo-versoes.jsonl"), &grafo.versoes)?;
     escrever_jsonl(&dir.join("grafo-divergencias.jsonl"), &grafo.divergencias)?;
     escrever_jsonl(&dir.join("grafo-fontes.jsonl"), &grafo.fontes)?;
+    fs::write(dir.join("grafo-mps.hash"), hash64(MPS_JSONL))?;
     Ok(())
 }
 
 pub fn carregar(dir: &Path) -> std::io::Result<Grafo> {
-    if !dir.join("formato-v3").is_file() {
+    if !dir.join("formato-v4").is_file() {
         return Err(std::io::Error::other("cache de formato anterior"));
+    }
+    let hash_mps = hash64(MPS_JSONL);
+    if fs::read_to_string(dir.join("grafo-mps.hash"))
+        .ok()
+        .as_deref()
+        != Some(hash_mps.as_str())
+    {
+        return Err(std::io::Error::other("tabela de MPs alterada"));
     }
     Ok(Grafo {
         versoes: ler_jsonl(&dir.join("grafo-versoes.jsonl"))?,
@@ -1650,19 +1776,37 @@ impl Grafo {
                 EstadoDispositivo::CaducadoMp => "caducado-mp",
                 EstadoDispositivo::Renumerado => "renumerado",
             };
+            let meta = if v.estado == EstadoDispositivo::Vigente {
+                v
+            } else {
+                vers.iter()
+                    .copied()
+                    .filter(|x| {
+                        x.estado == EstadoDispositivo::Vigente
+                            && x.vigencia_inicio.dia.is_some_and(|i| i <= z)
+                    })
+                    .max_by_key(|x| {
+                        x.vigencia_fim
+                            .as_ref()
+                            .and_then(|f| f.dia)
+                            .or(x.vigencia_inicio.dia)
+                            .unwrap_or(i64::MIN)
+                    })
+                    .unwrap_or(v)
+            };
             return ConsultaTexto {
                 norma_id: norma.into(),
                 dispositivo_id: id,
                 data_consulta: data,
                 estado: estado.into(),
                 redacao: v.redacao.clone(),
-                ato_origem: Some(v.ato_origem.clone()),
-                vigencia_inicio: Some(v.vigencia_inicio.clone()),
-                vigencia_fim: v.vigencia_fim.clone(),
-                efeitos_inicio: v.efeitos_inicio.clone(),
-                fonte: Some(v.fonte.clone()),
-                confianca: Some(v.confianca.clone()),
-                proveniencia: Some(format!("{}:linha {}", v.edicao_origem, v.linha_fonte)),
+                ato_origem: Some(meta.ato_origem.clone()),
+                vigencia_inicio: Some(meta.vigencia_inicio.clone()),
+                vigencia_fim: meta.vigencia_fim.clone(),
+                efeitos_inicio: meta.efeitos_inicio.clone(),
+                fonte: Some(meta.fonte.clone()),
+                confianca: Some(meta.confianca.clone()),
+                proveniencia: Some(format!("{}:linha {}", meta.edicao_origem, meta.linha_fonte)),
                 alertas,
                 vigencia_certificada: false,
             };
@@ -1683,29 +1827,57 @@ impl Grafo {
                     .and_then(|f| f.dia)
                     .is_some_and(|f| f <= z)
         });
+        let encerramento_mp = |origem: &str| {
+            vers.iter().any(|v| {
+                v.vigencia_fim
+                    .as_ref()
+                    .is_some_and(|f| f.origem == origem && f.dia.is_some_and(|f| f <= z))
+            })
+        };
         let estado = if primeiro.is_some_and(|i| z < i) {
             "inexistente-na-data"
         } else if ultimas_revogadas.is_some_and(|v| v.estado == EstadoDispositivo::Vetado) {
             "vetado"
-        } else if ultimas_revogadas.is_some() || encerrada_por_revogacao {
+        } else if ultimas_revogadas.is_some()
+            || encerrada_por_revogacao
+            || encerramento_mp("rejeicao-mp")
+        {
             "revogado"
+        } else if encerramento_mp("caducidade-mp-adc") {
+            "caducado-mp"
         } else {
             "desconhecido"
         };
         alertas.push("fora-dos-intervalos-comprobatórios-extraídos".into());
+        let anterior = vers
+            .iter()
+            .filter(|v| {
+                v.vigencia_inicio.dia.is_some_and(|i| i <= z)
+                    || v.vigencia_fim
+                        .as_ref()
+                        .and_then(|f| f.dia)
+                        .is_some_and(|f| f <= z)
+            })
+            .max_by_key(|v| {
+                v.vigencia_fim
+                    .as_ref()
+                    .and_then(|f| f.dia)
+                    .or(v.vigencia_inicio.dia)
+                    .unwrap_or(i64::MIN)
+            });
         ConsultaTexto {
             norma_id: norma.into(),
             dispositivo_id: id,
             data_consulta: data,
             estado: estado.into(),
             redacao: None,
-            ato_origem: None,
-            vigencia_inicio: None,
-            vigencia_fim: None,
-            efeitos_inicio: None,
-            fonte: None,
-            confianca: None,
-            proveniencia: None,
+            ato_origem: anterior.map(|v| v.ato_origem.clone()),
+            vigencia_inicio: anterior.map(|v| v.vigencia_inicio.clone()),
+            vigencia_fim: anterior.and_then(|v| v.vigencia_fim.clone()),
+            efeitos_inicio: anterior.and_then(|v| v.efeitos_inicio.clone()),
+            fonte: anterior.map(|v| v.fonte.clone()),
+            confianca: anterior.map(|v| v.confianca.clone()),
+            proveniencia: anterior.map(|v| format!("{}:linha {}", v.edicao_origem, v.linha_fonte)),
             alertas,
             vigencia_certificada: false,
         }
@@ -1833,5 +2005,47 @@ mod tests {
         };
         let (vigentes, _) = g.snapshot("n", nucleo::dias(2025, 12, 1));
         assert!(vigentes.contains_key("art:1"));
+    }
+    fn mp(numero: &str, ano: u32) -> crate::anotacoes::AtoCitado {
+        crate::anotacoes::AtoCitado {
+            tipo: "medida-provisoria".into(),
+            numero: numero.into(),
+            ano: Some(ano),
+            data: None,
+            bruto: format!("Medida Provisória nº {numero}, de {ano}"),
+        }
+    }
+
+    #[test]
+    fn tabela_mp_fecha_1166_e_1167_nas_datas_dos_atos_declaratorios() {
+        let (z1166, origem1166, fonte1166) = termino_mp(&mp("1166", 2023)).unwrap();
+        assert_eq!(z1166, nucleo::dias(2023, 7, 21));
+        assert_eq!(origem1166, "caducidade-mp-adc");
+        assert!(fonte1166.contains("ADC nº 50"));
+        let (z1167, _, fonte1167) = termino_mp(&mp("1167", 2023)).unwrap();
+        assert_eq!(z1167, nucleo::dias(2023, 7, 29));
+        assert!(fonte1167.contains("ADC nº 51"));
+    }
+
+    #[test]
+    fn tabela_mp_reconhece_conversao_em_lei() {
+        let (mp, z) = conversao_mp("869", 2018).unwrap();
+        assert_eq!(mp.desfecho.lei_numero.as_deref(), Some("13853"));
+        assert_eq!(z, nucleo::dias(2019, 7, 8));
+    }
+
+    #[test]
+    fn tabela_mp_reconhece_rejeicao() {
+        let (z, origem, _) = termino_mp(&mp("1045", 2021)).unwrap();
+        assert_eq!(origem, "rejeicao-mp");
+        assert_eq!(z, nucleo::dias(2021, 9, 23));
+    }
+
+    #[test]
+    fn tabela_mp_tem_fonte_em_todas_as_linhas() {
+        assert!(MPS.len() >= 1400);
+        assert!(MPS
+            .iter()
+            .all(|m| !m.fonte.is_empty() && !m.fonte_tramitacoes.is_empty()));
     }
 }

@@ -52,6 +52,29 @@ pub struct RelatorioLint {
     pub resultados: Vec<ResultadoInstrucao>,
 }
 
+#[derive(Clone, Debug, Deserialize)]
+pub struct RemissaoReversa {
+    pub citante: String,
+    pub citante_path: Option<String>,
+    pub linha: Option<usize>,
+    pub trecho: Option<String>,
+    pub alvo: String,
+    pub alvo_norma: Option<String>,
+    pub riscada: Option<bool>,
+    pub redacao_anterior: Option<bool>,
+    pub transicao_historica: Option<bool>,
+    pub em_revogacao: Option<bool>,
+}
+
+pub fn carregar_reversas(path: &std::path::Path) -> std::io::Result<Vec<RemissaoReversa>> {
+    let texto = std::fs::read_to_string(path)?;
+    let mut out = Vec::new();
+    for linha in texto.lines().filter(|l| !l.trim().is_empty()) {
+        out.push(serde_json::from_str(linha).map_err(std::io::Error::other)?);
+    }
+    Ok(out)
+}
+
 fn achado(
     codigo: &str,
     severidade: &str,
@@ -904,7 +927,10 @@ fn operacao_lean(op: &OperacaoInstrucao) -> &'static str {
     }
 }
 
-fn dispositivo_entra_no_modelo(instr: &Instrucao, d: &crate::instrucoes::DispositivoInstrucao) -> bool {
+fn dispositivo_entra_no_modelo(
+    instr: &Instrucao,
+    d: &crate::instrucoes::DispositivoInstrucao,
+) -> bool {
     !d.reticencias && !(d.vetado && instr.operacao == OperacaoInstrucao::Acrescimo)
 }
 
@@ -1081,7 +1107,8 @@ pub fn exportar_lean(
                 if dispositivo_entra_no_modelo(instr, d) {
                     dispositivos.push(no_lean(&d.caminho, &ids)?);
                     if instr.operacao == OperacaoInstrucao::RenumeracaoImplicita {
-                        dispositivos.push(no_lean(&d.caminho.replace("/par:unico", "/par:1"), &ids)?);
+                        dispositivos
+                            .push(no_lean(&d.caminho.replace("/par:unico", "/par:1"), &ids)?);
                     }
                 }
             }
@@ -1130,9 +1157,9 @@ pub fn exportar_lean(
         .collect();
     let erro_colisao = codigos.contains("pl-acrescimo-colisao");
     let erro_pre = erro_colisao || codigos.contains("pl-alvo-inexistente");
-    let erro_remissao = remissoes_finais.iter().any(|c| {
-        !vigentes.contains_key(c) && remissoes_reportadas.contains(c)
-    });
+    let erro_remissao = remissoes_finais
+        .iter()
+        .any(|c| !vigentes.contains_key(c) && remissoes_reportadas.contains(c));
     let erro_reuso = codigos.contains("pl-reuso-numero-revogado");
     let erro_tecnica = codigos.contains("pl-tecnica-lc95");
     let conhecidos = [
@@ -1308,6 +1335,86 @@ fn resolver_alvo(grafo: &Grafo, instr: &Instrucao) -> Option<String> {
     (cands.len() == 1).then(|| cands.remove(0))
 }
 
+fn impactados_pela_instrucao(
+    instr: &Instrucao,
+    vigentes: &BTreeMap<String, VersaoDispositivo>,
+) -> Vec<(String, &'static str)> {
+    match instr.operacao {
+        OperacaoInstrucao::Revogacao => instr
+            .dispositivos
+            .iter()
+            .flat_map(|d| {
+                if d.caminho == "integral" {
+                    vigentes
+                        .keys()
+                        .cloned()
+                        .map(|c| (c, "revogação"))
+                        .collect::<Vec<_>>()
+                } else if vigentes.contains_key(&d.caminho) {
+                    vec![(d.caminho.clone(), "revogação")]
+                } else {
+                    Vec::new()
+                }
+            })
+            .collect(),
+        OperacaoInstrucao::RenumeracaoImplicita => instr
+            .dispositivos
+            .iter()
+            .filter(|d| vigentes.contains_key(&d.caminho))
+            .map(|d| (d.caminho.clone(), "renumeração"))
+            .collect(),
+        _ => Vec::new(),
+    }
+}
+
+fn checar_remissoes_reversas(
+    impactados: &[(String, &'static str)],
+    alvo_id: &str,
+    reversas: &HashMap<(String, String), Vec<&RemissaoReversa>>,
+) -> Vec<AchadoPl> {
+    let mut out = Vec::new();
+    for (cam, operacao) in impactados {
+        let Some(rows) = reversas.get(&(alvo_id.to_string(), cam.clone())) else {
+            continue;
+        };
+        let mut citantes: BTreeMap<&str, &RemissaoReversa> = BTreeMap::new();
+        for r in rows {
+            if r.citante == alvo_id
+                || r.riscada == Some(true)
+                || r.redacao_anterior == Some(true)
+                || r.transicao_historica == Some(true)
+                || r.em_revogacao == Some(true)
+            {
+                continue;
+            }
+            citantes.entry(r.citante.as_str()).or_insert(r);
+        }
+        if citantes.is_empty() {
+            continue;
+        }
+        let total = citantes.len();
+        let exemplos = citantes
+            .values()
+            .take(5)
+            .map(|r| {
+                format!(
+                    "{} linha {}",
+                    r.citante,
+                    r.linha.map(|x| x.to_string()).unwrap_or_else(|| "?".into())
+                )
+            })
+            .collect::<Vec<_>>()
+            .join("; ");
+        out.push(achado(
+            "pl-remissao-externa-quebrada",
+            "erro",
+            format!("a {operacao} de {cam} deixa remissões pendentes em {total} norma(s) do acervo: {exemplos}"),
+            Some("revise as normas remetentes ou crie regra de transição ou renumeração correspondente".into()),
+        ));
+    }
+    out
+}
+
 fn status(achados: &[AchadoPl]) -> &'static str {
     if achados.iter().any(|a| a.severidade == "erro") {
         "erro"
@@ -1319,6 +1426,25 @@ fn status(achados: &[AchadoPl]) -> &'static str {
 }
 
 pub fn lint(texto_pl: &str, grafo: &Grafo, z: i64, arquivo: &str) -> RelatorioLint {
+    lint_com_reversas(texto_pl, grafo, z, arquivo, &[])
+}
+
+pub fn lint_com_reversas(
+    texto_pl: &str,
+    grafo: &Grafo,
+    z: i64,
+    arquivo: &str,
+    remissoes_reversas: &[RemissaoReversa],
+) -> RelatorioLint {
+    let mut reversas: HashMap<(String, String), Vec<&RemissaoReversa>> = HashMap::new();
+    for r in remissoes_reversas {
+        if let Some(alvo) = &r.alvo_norma {
+            reversas
+                .entry((alvo.clone(), r.alvo.clone()))
+                .or_default()
+                .push(r);
+        }
+    }
     let instrucoes = extrair(texto_pl);
     let mut resultados = Vec::new();
     let mut repetidos: HashMap<String, HashSet<String>> = HashMap::new();
@@ -1364,6 +1490,7 @@ pub fn lint(texto_pl: &str, grafo: &Grafo, z: i64, arquivo: &str) -> RelatorioLi
             let ausentes = remissoes_ausentes(&vigentes);
             (vigentes, historicos, ausentes)
         });
+        let impactados = impactados_pela_instrucao(instr, &base.0);
         let mut novos = HashSet::new();
         let repetidos_alvo = repetidos.entry(alvo_id.clone()).or_default();
         let mut achados =
@@ -1379,6 +1506,7 @@ pub fn lint(texto_pl: &str, grafo: &Grafo, z: i64, arquivo: &str) -> RelatorioLi
                 ));
             }
         }
+        achados.extend(checar_remissoes_reversas(&impactados, &alvo_id, &reversas));
         let ausentes_agora = if matches!(instr.operacao, OperacaoInstrucao::RenumeracaoImplicita) {
             base.2.clone()
         } else {
@@ -1797,12 +1925,7 @@ mod tests {
             divergencias: vec![],
             fontes: vec![],
         };
-        let r = lint(
-            pl,
-            &g,
-            crate::nucleo::dias(2025, 12, 1),
-            "fixture-pl",
-        );
+        let r = lint(pl, &g, crate::nucleo::dias(2025, 12, 1), "fixture-pl");
         assert!(
             !r.resultados.iter().any(|x| x.achados.iter().any(|a| {
                 a.codigo == "pl-remissao-interna-quebrada" && a.explicacao.contains("art:55/")
@@ -1928,6 +2051,39 @@ mod tests {
                 .achados
                 .iter()
                 .any(|a| a.codigo == "pl-acrescimo-colisao"),
+            "{:#?}",
+            r.resultados
+        );
+    }
+
+    #[test]
+    fn revogacao_lista_citante_externo_do_indice_reverso() {
+        let pl = "Art. 1º Fica revogado o art. 102 da Lei nº 14.133, de 1º de abril de 2021.";
+        let reversas = vec![RemissaoReversa {
+            citante: "br-federal-lei-2024-01-01-9999".into(),
+            citante_path: Some("federal/br-federal-lei-2024-01-01-9999.md".into()),
+            linha: Some(40),
+            trecho: Some("art. 102 da Lei nº 14.133".into()),
+            alvo: "art:102".into(),
+            alvo_norma: Some("br-federal-lei-2021-04-01-14133".into()),
+            riscada: Some(false),
+            redacao_anterior: Some(false),
+            transicao_historica: Some(false),
+            em_revogacao: Some(false),
+        }];
+        let r = lint_com_reversas(
+            pl,
+            &grafo_fixture(),
+            crate::nucleo::dias(2025, 12, 1),
+            "fixture-pl",
+            &reversas,
+        );
+        assert!(
+            r.resultados[0]
+                .achados
+                .iter()
+                .any(|a| a.codigo == "pl-remissao-externa-quebrada"
+                    && a.explicacao.contains("br-federal-lei-2024-01-01-9999")),
             "{:#?}",
             r.resultados
         );

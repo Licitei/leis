@@ -352,7 +352,7 @@ pub fn alvo_casa_norma_id(norma_id: &str, alvo: &NormaAlvo) -> bool {
 
 static RE_DISPO_QUALIFICADO: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(concat!(
-        r"(?i)\b(?P<mod>par[áa]grafo\s+[úu]nico|§\s*\d+(?:º|°)?(?:[-–][A-Z])?|inciso\s+[IVXLCDM]+|al[íi]nea\s+[a-z])",
+        r"(?i)(?P<mod>par[áa]grafo\s+[úu]nico|§\s*\d+(?:º|°)?(?:[-–][A-Z])?|inciso\s+[IVXLCDM]+|al[íi]nea\s+[a-z])",
         r"\s+do\s+(?:caput\s+do\s+)?art\.?\s*(?P<num>\d{1,3}(?:\.\d{3})+|\d+)(?:º|°)?(?:[-–](?P<suf>[A-Z]{1,2}))?"
     ))
     .unwrap()
@@ -951,6 +951,17 @@ mod tests {
                 x.operacao == OperacaoInstrucao::Revogacao
                     && x.alvo.numero == "11762"
                     && x.dispositivos.iter().any(|d| d.caminho == "integral")
+            }),
+            "{ins:?}"
+        );
+
+        let ins = extrair(
+            "Art. 1º Fica revogado o § 1º do art. 65 da Lei nº 8.666, de 21 de junho de 1993.",
+        );
+        assert!(
+            ins.iter().any(|x| {
+                x.operacao == OperacaoInstrucao::Revogacao
+                    && x.dispositivos.iter().any(|d| d.caminho == "art:65/par:1")
             }),
             "{ins:?}"
         );

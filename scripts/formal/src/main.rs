@@ -1,4 +1,3 @@
-
 mod anotacoes;
 #[cfg(feature = "solver")]
 mod condicoes;
@@ -13,9 +12,9 @@ mod remissoes;
 mod tecnica;
 mod vigencia;
 
+use estrutura::RotuloSegmento;
 use rayon::prelude::*;
 use regex::Regex;
-use estrutura::RotuloSegmento;
 use remissoes::{AnoCitado, Citacao, Escopo, Externa, Remissao};
 use serde_json::{json, Value};
 use std::collections::{BTreeMap, HashMap, HashSet};
@@ -23,11 +22,12 @@ use std::fs::File;
 use std::hash::Hash;
 use std::io::{BufWriter, Write};
 use std::path::{Path, PathBuf};
-use std::sync::LazyLock;
+use std::sync::{LazyLock, Mutex};
 
 static RE_NUMERO_CONSULTA: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\d+").unwrap());
-static NOME: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"^br-(federal|municipal-\d+|[a-z]{2})-(.+?)-(\d{4}-\d{2}-\d{2})-(.+)$").unwrap());
+static NOME: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"^br-(federal|municipal-\d+|[a-z]{2})-(.+?)-(\d{4}-\d{2}-\d{2})-(.+)$").unwrap()
+});
 
 struct Info {
     id: String,
@@ -86,11 +86,15 @@ impl From<&estrutura::Dispositivo> for EstadoDispositivo {
 
 impl Info {
     fn caminhos(&self) -> &HashSet<String> {
-        self.caminhos_unificados.as_ref().unwrap_or(&self.segmentos[0].caminhos)
+        self.caminhos_unificados
+            .as_ref()
+            .unwrap_or(&self.segmentos[0].caminhos)
     }
 
     fn segmento_de(&self, linha: usize) -> usize {
-        self.segmentos.partition_point(|s| s.inicio <= linha).saturating_sub(1)
+        self.segmentos
+            .partition_point(|s| s.inicio <= linha)
+            .saturating_sub(1)
     }
 
     fn segmento_anexo(&self, r: &Remissao) -> Option<usize> {
@@ -132,10 +136,20 @@ fn processar_norma(path: &Path, n: estrutura::Norma) -> Option<Info> {
     let contigua = n.contigua();
     let get = |k: &str| m.get(k).cloned().unwrap_or_default();
     let edicao = get("edicao_tipo");
-    let edicao_tecnica = if edicao.is_empty() && base.contains("-conleg-") { "consolidada" } else { &edicao };
+    let edicao_tecnica = if edicao.is_empty() && base.contains("-conleg-") {
+        "consolidada"
+    } else {
+        &edicao
+    };
     let (tecnicos, inconstitucionais) = tecnica::analisar(&n, edicao_tecnica, &get("norma_data"));
-    let mut segmentos: Vec<_> = n.caminhos.into_iter()
-        .map(|caminhos| Segmento { caminhos, ..Default::default() }).collect();
+    let mut segmentos: Vec<_> = n
+        .caminhos
+        .into_iter()
+        .map(|caminhos| Segmento {
+            caminhos,
+            ..Default::default()
+        })
+        .collect();
     for d in &n.dispositivos {
         let segmento = &mut segmentos[d.seg];
         if segmento.inicio == 0 {
@@ -155,17 +169,23 @@ fn processar_norma(path: &Path, n: estrutura::Norma) -> Option<Info> {
         *registrado = (*registrado).max(estado);
     }
     for segmento in &mut segmentos {
-        segmento.estados.retain(|_, estado| *estado != EstadoDispositivo::Vivo);
+        segmento
+            .estados
+            .retain(|_, estado| *estado != EstadoDispositivo::Vivo);
         segmento.estados.shrink_to_fit();
     }
     let caminhos_unificados = (segmentos.len() > 1).then(|| {
-        segmentos.iter().flat_map(|s| s.caminhos.iter().cloned()).collect()
+        segmentos
+            .iter()
+            .flat_map(|s| s.caminhos.iter().cloned())
+            .collect()
     });
     let tipo = get("norma_tipo");
     let numero = remissoes::normalizar_numero(&get("norma_numero"));
     let data_cabecalho = cits.iter().find_map(|c| {
         (c.no_cabecalho && c.ext.tipo == tipo && c.ext.numero == numero)
-            .then(|| c.ext.data.clone()).flatten()
+            .then(|| c.ext.data.clone())
+            .flatten()
     });
 
     Some(Info {
@@ -203,16 +223,24 @@ fn completar_meta(m: &mut HashMap<String, String>, base: &str, path_s: &str) {
             e if e.starts_with("municipal") => "municipal",
             _ => "estadual",
         };
-        let numero = c[4].trim_end_matches("-consolidada").trim_end_matches("-planalto").to_string();
+        let numero = c[4]
+            .trim_end_matches("-consolidada")
+            .trim_end_matches("-planalto")
+            .to_string();
         m.entry("esfera".into()).or_insert(esfera.into());
         m.entry("norma_tipo".into()).or_insert(c[2].into());
         m.entry("norma_data".into()).or_insert(c[3].into());
         m.entry("norma_numero".into()).or_insert(numero);
-        let ed = if path_s.contains("/edicoes/") { "consolidada" } else { "original" };
+        let ed = if path_s.contains("/edicoes/") {
+            "consolidada"
+        } else {
+            "original"
+        };
         m.entry("edicao_tipo".into()).or_insert(ed.into());
     } else if base == "br-federal-constituicao-1988-10-05" {
         m.entry("esfera".into()).or_insert("federal".into());
-        m.entry("norma_tipo".into()).or_insert("constituicao".into());
+        m.entry("norma_tipo".into())
+            .or_insert("constituicao".into());
         m.entry("norma_data".into()).or_insert("1988-10-05".into());
     }
     let esfera_dir = if path_s.starts_with("federal") || path_s.contains("/federal/") {
@@ -226,7 +254,9 @@ fn completar_meta(m: &mut HashMap<String, String>, base: &str, path_s: &str) {
 }
 
 fn arquivos(dir: &Path, out: &mut Vec<PathBuf>) {
-    let Ok(rd) = std::fs::read_dir(dir) else { return };
+    let Ok(rd) = std::fs::read_dir(dir) else {
+        return;
+    };
     for e in rd.flatten() {
         let p = e.path();
         let nome = e.file_name();
@@ -257,7 +287,9 @@ fn falta(caminhos: &HashSet<String>, alvo: &str) -> Option<String> {
 }
 
 fn paragrafo_renumerado(caminhos: &HashSet<String>, alvo: &str, quebra: &str) -> bool {
-    let Some((art, par)) = quebra.split_once('/') else { return false };
+    let Some((art, par)) = quebra.split_once('/') else {
+        return false;
+    };
     let outro = match par {
         "par:1" => "par:unico",
         "par:unico" => "par:1",
@@ -270,11 +302,19 @@ fn filhos(caminhos: &HashSet<String>, pai: &str, nivel: &str) -> Vec<String> {
     let pre = format!("{pai}/{nivel}:");
     let mut v: Vec<String> = caminhos
         .iter()
-        .filter_map(|c| c.strip_prefix(&pre).filter(|r| !r.contains('/')).map(String::from))
+        .filter_map(|c| {
+            c.strip_prefix(&pre)
+                .filter(|r| !r.contains('/'))
+                .map(String::from)
+        })
         .collect();
     v.sort_by_key(|s| {
         let (n, suf) = s.split_once('-').unwrap_or((s, ""));
-        (n.parse::<u32>().unwrap_or(u32::MAX), suf.to_string(), s.clone())
+        (
+            n.parse::<u32>().unwrap_or(u32::MAX),
+            suf.to_string(),
+            s.clone(),
+        )
     });
     v
 }
@@ -296,8 +336,13 @@ fn confianca(i: &Info, caminhos: &HashSet<String>, alvo: &str, quebra: &str) -> 
             _ => "media",
         };
     }
-    let Some((pai, ult)) = quebra.rsplit_once('/') else { return "media" };
-    if quebra.match_indices('/').any(|(fim, _)| i.incertos.contains(&quebra[..fim])) {
+    let Some((pai, ult)) = quebra.rsplit_once('/') else {
+        return "media";
+    };
+    if quebra
+        .match_indices('/')
+        .any(|(fim, _)| i.incertos.contains(&quebra[..fim]))
+    {
         return "baixa";
     }
     let (nivel, rotulo) = ult.split_once(':').unwrap_or((ult, ""));
@@ -324,7 +369,10 @@ fn deslocamento(caminhos: &HashSet<String>, alvo: &str) -> Option<String> {
     let art = partes.next()?;
     let citados: Vec<&str> = partes.collect();
     let tem_par = citados.iter().any(|p| p.starts_with("par:"));
-    let cauda: Vec<&str> = citados.into_iter().filter(|p| !p.starts_with("par:")).collect();
+    let cauda: Vec<&str> = citados
+        .into_iter()
+        .filter(|p| !p.starts_with("par:"))
+        .collect();
     if cauda.is_empty() {
         return None;
     }
@@ -395,7 +443,11 @@ fn qualificador_compativel(tipo: &str, q: &str) -> bool {
 }
 
 enum QuebraInterna {
-    Ausente { prefixo: String, deslocada: Option<String>, renumerado: bool },
+    Ausente {
+        prefixo: String,
+        deslocada: Option<String>,
+        renumerado: bool,
+    },
     Revogada,
     Vetada,
 }
@@ -403,7 +455,9 @@ enum QuebraInterna {
 impl QuebraInterna {
     fn tipo(&self) -> &'static str {
         match self {
-            Self::Ausente { deslocada: Some(_), .. } => "interna-deslocada",
+            Self::Ausente {
+                deslocada: Some(_), ..
+            } => "interna-deslocada",
             Self::Ausente { .. } => "interna-inexistente",
             Self::Revogada => "interna-revogada",
             Self::Vetada => "interna-vetada",
@@ -414,8 +468,14 @@ impl QuebraInterna {
 enum Interna {
     QualificadorIncompativel,
     Sombra,
-    Resolvida { segmento: usize },
-    Quebrada { segmento: usize, quebra: QuebraInterna, confianca: &'static str },
+    Resolvida {
+        segmento: usize,
+    },
+    Quebrada {
+        segmento: usize,
+        quebra: QuebraInterna,
+        confianca: &'static str,
+    },
 }
 
 fn chave_remissao(r: &Remissao) -> impl Eq + Hash + '_ {
@@ -424,20 +484,29 @@ fn chave_remissao(r: &Remissao) -> impl Eq + Hash + '_ {
 }
 
 fn remissao_interna(n: &Info, r: &Remissao) -> Interna {
-    if r.escopo == Escopo::Proprio && r.qualificador.as_deref().is_some_and(|q| !qualificador_compativel(&n.tipo, q)) {
+    if r.escopo == Escopo::Proprio
+        && r.qualificador
+            .as_deref()
+            .is_some_and(|q| !qualificador_compativel(&n.tipo, q))
+    {
         return Interna::QualificadorIncompativel;
     }
     let origem = if r.escopo == Escopo::Anexo {
-        let Some(segmento) = n.segmento_anexo(r) else { return Interna::QualificadorIncompativel };
+        let Some(segmento) = n.segmento_anexo(r) else {
+            return Interna::QualificadorIncompativel;
+        };
         segmento
     } else {
         n.segmento_de(r.linha)
     };
     let anexo_em_texto_simples = n.linha_anexo.is_some_and(|a| r.linha >= a);
-    let no_anexo = matches!(n.segmentos[origem].rotulo, Some(RotuloSegmento::Anexo | RotuloSegmento::Adct | RotuloSegmento::Regulamento))
-        || anexo_em_texto_simples;
+    let no_anexo = matches!(
+        n.segmentos[origem].rotulo,
+        Some(RotuloSegmento::Anexo | RotuloSegmento::Adct | RotuloSegmento::Regulamento)
+    ) || anexo_em_texto_simples;
     let art = r.alvo.split('/').next().unwrap_or_default();
-    let aponta_corpo = no_anexo && r.escopo == Escopo::Proprio && n.segmentos[0].caminhos.contains(art);
+    let aponta_corpo =
+        no_anexo && r.escopo == Escopo::Proprio && n.segmentos[0].caminhos.contains(art);
     let segmento = if aponta_corpo { 0 } else { origem };
     let caminhos = &n.segmentos[segmento].caminhos;
 
@@ -447,15 +516,24 @@ fn remissao_interna(n: &Info, r: &Remissao) -> Interna {
         }
         let renumerado = (prefixo.ends_with("/par:unico") || r.riscada || r.redacao_anterior)
             && paragrafo_renumerado(caminhos, &r.alvo, &prefixo);
-        let confianca = if anexo_em_texto_simples || (no_anexo && !aponta_corpo)
-            || renumerado || n.caminhos().contains(&r.alvo)
+        let confianca = if anexo_em_texto_simples
+            || (no_anexo && !aponta_corpo)
+            || renumerado
+            || n.caminhos().contains(&r.alvo)
         {
             "baixa"
         } else {
             match confianca(n, caminhos, &r.alvo, &prefixo) {
-                "alta" if r.composta || r.trecho.contains(".º") || r.trecho.contains(".°")
-                    || r.trecho.to_lowercase().contains("dêst")
-                    || (n.tipo == "decreto-lei" && r.qualificador.as_deref() == Some("desta lei")) => "media",
+                "alta"
+                    if r.composta
+                        || r.trecho.contains(".º")
+                        || r.trecho.contains(".°")
+                        || r.trecho.to_lowercase().contains("dêst")
+                        || (n.tipo == "decreto-lei"
+                            && r.qualificador.as_deref() == Some("desta lei")) =>
+                {
+                    "media"
+                }
                 c => c,
             }
         };
@@ -475,19 +553,44 @@ fn remissao_interna(n: &Info, r: &Remissao) -> Interna {
             }
             encontrou
         };
-        let confianca = if ancestral_revogado { "baixa" } else { confianca };
+        let confianca = if ancestral_revogado {
+            "baixa"
+        } else {
+            confianca
+        };
         let deslocada = deslocamento(caminhos, &r.alvo);
-        let quebra = QuebraInterna::Ausente { prefixo, deslocada, renumerado };
-        return Interna::Quebrada { segmento, quebra, confianca: rebaixar_riscada(confianca, r.riscada) };
+        let quebra = QuebraInterna::Ausente {
+            prefixo,
+            deslocada,
+            renumerado,
+        };
+        return Interna::Quebrada {
+            segmento,
+            quebra,
+            confianca: rebaixar_riscada(confianca, r.riscada),
+        };
     }
 
     let quebra = match n.segmentos[segmento].estados.get(&r.alvo) {
         Some(EstadoDispositivo::Vetado) => QuebraInterna::Vetada,
         Some(EstadoDispositivo::Revogado) => QuebraInterna::Revogada,
-        Some(EstadoDispositivo::Vivo | EstadoDispositivo::Inconstitucional) | None => return Interna::Resolvida { segmento },
+        Some(EstadoDispositivo::Vivo | EstadoDispositivo::Inconstitucional) | None => {
+            return Interna::Resolvida { segmento }
+        }
     };
-    let confianca = if no_anexo || r.riscada || (r.redacao_anterior && matches!(quebra, QuebraInterna::Revogada)) { "baixa" } else { "media" };
-    Interna::Quebrada { segmento, quebra, confianca }
+    let confianca = if no_anexo
+        || r.riscada
+        || (r.redacao_anterior && matches!(quebra, QuebraInterna::Revogada))
+    {
+        "baixa"
+    } else {
+        "media"
+    };
+    Interna::Quebrada {
+        segmento,
+        quebra,
+        confianca,
+    }
 }
 
 fn serie_numeracao(tipo: &str, data: &str) -> Option<u8> {
@@ -515,7 +618,11 @@ fn datas_da_serie<'a>(tipo: &str, citada: &str, reais: &[&'a str]) -> Vec<&'a st
     if s.is_none() {
         return Vec::new();
     }
-    reais.iter().copied().filter(|d| serie_numeracao(tipo, d) == s).collect()
+    reais
+        .iter()
+        .copied()
+        .filter(|d| serie_numeracao(tipo, d) == s)
+        .collect()
 }
 
 fn indice_candidato(datas: &[&str], ano: Option<AnoCitado>) -> Option<usize> {
@@ -553,7 +660,9 @@ fn pode_ser_constituicao_de_1988(e: &Externa, citante: &str) -> bool {
 }
 
 fn identidade_externa(r: &Remissao) -> Option<(&str, &str, Option<AnoCitado>, bool)> {
-    r.ext.as_ref().map(|e| (e.tipo.as_str(), e.numero.as_str(), e.ano, e.federal))
+    r.ext
+        .as_ref()
+        .map(|e| (e.tipo.as_str(), e.numero.as_str(), e.ano, e.federal))
 }
 
 fn rebaixar_riscada(conf: &'static str, riscada: bool) -> &'static str {
@@ -565,11 +674,17 @@ fn rebaixar_riscada(conf: &'static str, riscada: bool) -> &'static str {
 }
 
 fn captura_de_mp_reeditada(n: &Info) -> bool {
-    n.esfera == "federal" && n.tipo == "medida-provisoria" && n.data.as_str() >= "1998-12-01" && n.data.as_str() <= "2000-12-31"
+    n.esfera == "federal"
+        && n.tipo == "medida-provisoria"
+        && n.data.as_str() >= "1998-12-01"
+        && n.data.as_str() <= "2000-12-31"
 }
 
 fn reedicao_mp<'a>(candidatos: &'a [&Info], e: &Externa) -> Option<&'a [&'a Info]> {
-    let data_exata = e.data.as_deref().filter(|d| candidatos.iter().any(|n| n.data == *d));
+    let data_exata = e
+        .data
+        .as_deref()
+        .filter(|d| candidatos.iter().any(|n| n.data == *d));
     let mut compativeis = candidatos.iter().enumerate().filter(|(_, n)| {
         if let Some(data) = data_exata {
             return n.data == data;
@@ -577,16 +692,20 @@ fn reedicao_mp<'a>(candidatos: &'a [&Info], e: &Externa) -> Option<&'a [&'a Info
         indice_candidato(&[&n.data], e.ano).is_some()
     });
     let (i, primeiro) = compativeis.next()?;
-    compativeis.all(|(_, n)| n.numero == primeiro.numero).then(|| &candidatos[i..=i])
+    compativeis
+        .all(|(_, n)| n.numero == primeiro.numero)
+        .then(|| &candidatos[i..=i])
 }
 
 fn decreto_de_outra_data(tipo: &str, data: &str, datas: &[&str]) -> bool {
-    tipo == "decreto" && !mesmo_ano(datas, data)
+    tipo == "decreto"
+        && !mesmo_ano(datas, data)
         && !datas.iter().any(|d| d.get(5..) == data.get(5..))
 }
 
 fn diverge_um_digito(a: &str, b: &str) -> bool {
-    a.len() == b.len() && a.bytes().all(|c| c.is_ascii_digit())
+    a.len() == b.len()
+        && a.bytes().all(|c| c.is_ascii_digit())
         && b.bytes().all(|c| c.is_ascii_digit())
         && a.bytes().zip(b.bytes()).filter(|(x, y)| x != y).count() == 1
 }
@@ -602,7 +721,11 @@ fn transpoe_digitos(a: &str, b: &str) -> bool {
     }
 }
 
-fn numero_alternativo<'a>(citado: &str, proprio: Option<&'a str>, numeros: &[&'a str]) -> Option<&'a str> {
+fn numero_alternativo<'a>(
+    citado: &str,
+    proprio: Option<&'a str>,
+    numeros: &[&'a str],
+) -> Option<&'a str> {
     let vizinho = |numero| diverge_um_digito(numero, citado) || transpoe_digitos(numero, citado);
     if let Some(numero) = proprio.filter(|n| vizinho(n)) {
         return Some(numero);
@@ -612,20 +735,147 @@ fn numero_alternativo<'a>(citado: &str, proprio: Option<&'a str>, numeros: &[&'a
     vizinhos.all(|n| n == primeiro).then_some(primeiro)
 }
 
-fn confianca_citacao(c: &Citacao, proprio_cabecalho: bool, datas: &[&str], da_serie: &[&str], reedicao_inferida: bool) -> &'static str {
+fn id_base(id: &str) -> &str {
+    id.trim_end_matches("-consolidada")
+        .trim_end_matches("-planalto")
+}
+
+fn marcador_historico(r: &Remissao) -> bool {
+    r.transicao_historica
+}
+
+fn linha_fonte_info(n: &Info, linha: usize) -> usize {
+    n.linhas_fonte
+        .get(linha.saturating_sub(1))
+        .copied()
+        .unwrap_or(linha)
+}
+
+fn reverso_json(n: &Info, r: &Remissao, alvo_resolvido: Option<&Info>) -> Value {
+    let mut reverso = json!({
+        "tipo_alvo": if r.escopo == Escopo::Externo { "externa" } else { "interna" },
+        "citante": id_base(&n.id),
+        "citante_edicao": n.edicao,
+        "citante_path": n.path,
+        "citante_titulo": n.titulo,
+        "data_norma": n.data,
+        "linha": linha_fonte_info(n, r.linha),
+        "trecho": r.trecho,
+        "origem": r.origem,
+        "alvo": r.alvo,
+        "escopo": r.escopo.nome(),
+        "riscada": r.riscada,
+        "redacao_anterior": r.redacao_anterior,
+        "redacao_posterior": r.redacao_posterior,
+        "transicao_historica": r.transicao_historica,
+        "em_revogacao": r.em_revogacao,
+    });
+    if r.escopo == Escopo::Externo {
+        if let Some(e) = &r.ext {
+            reverso["alvo_tipo"] = json!(e.tipo);
+            reverso["alvo_numero"] = json!(e.numero);
+            reverso["alvo_data"] = json!(e.data);
+            reverso["alvo_ano"] = json!(e.ano.map(|a| match a {
+                AnoCitado::Completo(x) | AnoCitado::Abreviado(x) => x,
+            }));
+            if let Some(a) = alvo_resolvido {
+                reverso["alvo_norma"] = json!(id_base(&a.id));
+                reverso["alvo_titulo"] = json!(a.titulo);
+            }
+        }
+    } else {
+        reverso["alvo_norma"] = json!(id_base(&n.id));
+        reverso["alvo_titulo"] = json!(n.titulo);
+    }
+    reverso
+}
+
+fn data_referencia_remissao(
+    grafo: Option<&grafo::Grafo>,
+    n: &Info,
+    r: &Remissao,
+) -> Option<(i64, &'static str)> {
+    if let (Some(g), Some(origem)) = (grafo, r.origem.as_deref()) {
+        let needle = grafo::normalizar_redacao(&r.trecho);
+        if !needle.is_empty() {
+            let mut encontradas: Vec<i64> = g
+                .versoes_do(id_base(&n.id), origem)
+                .into_iter()
+                .filter(|v| {
+                    v.redacao
+                        .as_deref()
+                        .is_some_and(|x| grafo::normalizar_redacao(x).contains(&needle))
+                })
+                .filter_map(|v| v.vigencia_inicio.dia)
+                .collect();
+            encontradas.sort();
+            if let Some(z) = encontradas.first() {
+                return Some((*z, "redacao-grafo"));
+            }
+        }
+    }
+    vigencia::parse_iso(&n.data).map(|z| (z, "data-norma"))
+}
+
+fn consulta_nao_vigente(
+    g: &grafo::Grafo,
+    normas_grafo: &HashSet<String>,
+    n: &Info,
+    r: &Remissao,
+    alvo_norma: &str,
+) -> Option<(grafo::ConsultaTexto, i64, &'static str, &'static str)> {
+    if !normas_grafo.contains(alvo_norma)
+        || r.riscada
+        || r.redacao_anterior
+        || r.redacao_posterior
+        || r.em_revogacao
+    {
+        return None;
+    }
+    let (z, origem_data) = data_referencia_remissao(Some(g), n, r)?;
+    let c = g.consultar(alvo_norma, &r.alvo, z);
+    if !matches!(c.estado.as_str(), "revogado" | "caducado-mp") {
+        return None;
+    }
+    let conf = if marcador_historico(r) {
+        "baixa"
+    } else {
+        "media"
+    };
+    Some((c, z, origem_data, conf))
+}
+
+fn confianca_citacao(
+    c: &Citacao,
+    proprio_cabecalho: bool,
+    datas: &[&str],
+    da_serie: &[&str],
+    reedicao_inferida: bool,
+) -> &'static str {
     let e = &c.ext;
-    let Some(data) = c.data_para_comparar() else { return "media" };
+    let Some(data) = c.data_para_comparar() else {
+        return "media";
+    };
     let mesmo = mesmo_ano(datas, data);
     let serie_unica = da_serie.len() == 1 && datas.len() == 1;
     let ambigua_sem_virgula = c.data_sem_virgula && !mesmo && !e.federal;
     let decreto_entre_anos = e.tipo == "decreto" && !mesmo;
-    let decreto_lei_entre_anos = e.tipo == "decreto-lei" && !mesmo
-        && !da_serie.iter().any(|d| d.get(5..) == data.get(5..));
-    let marcador_extenso = c.trecho.split_whitespace().any(|p| matches!(p.to_lowercase().as_str(), "número" | "numero"));
-    if !proprio_cabecalho && !ambigua_sem_virgula && !c.data_sem_de && !reedicao_inferida
-        && !decreto_entre_anos && !decreto_lei_entre_anos && !marcador_extenso
+    let decreto_lei_entre_anos =
+        e.tipo == "decreto-lei" && !mesmo && !da_serie.iter().any(|d| d.get(5..) == data.get(5..));
+    let marcador_extenso = c
+        .trecho
+        .split_whitespace()
+        .any(|p| matches!(p.to_lowercase().as_str(), "número" | "numero"));
+    if !proprio_cabecalho
+        && !ambigua_sem_virgula
+        && !c.data_sem_de
+        && !reedicao_inferida
+        && !decreto_entre_anos
+        && !decreto_lei_entre_anos
+        && !marcador_extenso
         && (!c.ano_no_numero || mesmo || e.federal)
-        && (!c.esfera_local || e.federal) && (mesmo || serie_unica)
+        && (!c.esfera_local || e.federal)
+        && (mesmo || serie_unica)
     {
         "alta"
     } else {
@@ -633,14 +883,27 @@ fn confianca_citacao(c: &Citacao, proprio_cabecalho: bool, datas: &[&str], da_se
     }
 }
 
-const TIPOS_NUMERADOS: [&str; 7] =
-    ["lei", "lei-complementar", "lei-delegada", "decreto-lei", "medida-provisoria", "emenda-constitucional", "decreto"];
+const TIPOS_NUMERADOS: [&str; 7] = [
+    "lei",
+    "lei-complementar",
+    "lei-delegada",
+    "decreto-lei",
+    "medida-provisoria",
+    "emenda-constitucional",
+    "decreto",
+];
 
 #[derive(Debug)]
 enum Cli {
     Ajuda,
-    Lean { saida: PathBuf, normas: Vec<PathBuf> },
-    Varrer { saida: PathBuf, dirs: Vec<String> },
+    Lean {
+        saida: PathBuf,
+        normas: Vec<PathBuf>,
+    },
+    Varrer {
+        saida: PathBuf,
+        dirs: Vec<String>,
+    },
     Texto {
         em: String,
         norma: String,
@@ -657,6 +920,7 @@ enum Cli {
         md: Option<PathBuf>,
         jsonl: Option<PathBuf>,
         lean: Option<PathBuf>,
+        indice_reverso: Option<PathBuf>,
     },
 }
 
@@ -673,6 +937,11 @@ fn uso() -> &'static str {
 fn grafo_padrao() -> PathBuf {
     let home = std::env::var("HOME").unwrap_or_else(|_| ".".into());
     PathBuf::from(home).join(".cache/ci-tmp/leis-formal/grafo")
+}
+
+fn indice_reverso_padrao() -> PathBuf {
+    let home = std::env::var("HOME").unwrap_or_else(|_| ".".into());
+    PathBuf::from(home).join(".cache/ci-tmp/leis-formal/remissoes-reversas.jsonl")
 }
 
 fn valor_flag(args: &[String], flag: &str) -> Option<String> {
@@ -722,7 +991,7 @@ fn interpretar_texto(args: &[String]) -> Result<Cli, (i32, String)> {
 }
 
 fn interpretar_lint(args: &[String]) -> Result<Cli, (i32, String)> {
-    let em = valor_flag(args, "--em").ok_or_else(|| (2, "uso: formal lint-pl <arquivo-do-PL> --em AAAA-MM-DD [--raiz DIR] [--grafo DIR] [--md SAIDA] [--jsonl SAIDA] [--lean DIR]".into()))?;
+    let em = valor_flag(args, "--em").ok_or_else(|| (2, "uso: formal lint-pl <arquivo-do-PL> --em AAAA-MM-DD [--raiz DIR] [--grafo DIR] [--md SAIDA] [--jsonl SAIDA] [--lean DIR] [--indice-reverso ARQ]".into()))?;
     if vigencia::parse_iso(&em).is_none() {
         return Err((2, format!("data inválida em --em: {em}")));
     }
@@ -750,6 +1019,7 @@ fn interpretar_lint(args: &[String]) -> Result<Cli, (i32, String)> {
         md: valor_flag(args, "--md").map(PathBuf::from),
         jsonl: valor_flag(args, "--jsonl").map(PathBuf::from),
         lean: valor_flag(args, "--lean").map(PathBuf::from),
+        indice_reverso: valor_flag(args, "--indice-reverso").map(PathBuf::from),
     })
 }
 
@@ -778,14 +1048,19 @@ fn interpretar(args: &[String]) -> Result<Cli, (i32, String)> {
     let dirs: Vec<String> = if args.len() > 1 {
         args[1..].to_vec()
     } else {
-        ["federal", "estaduais", "municipais"].map(String::from).to_vec()
+        ["federal", "estaduais", "municipais"]
+            .map(String::from)
+            .to_vec()
     };
     for d in &dirs {
         if !Path::new(d).is_dir() {
             return Err((1, format!("diretório inexistente: {d}")));
         }
     }
-    Ok(Cli::Varrer { saida: PathBuf::from(saida), dirs })
+    Ok(Cli::Varrer {
+        saida: PathBuf::from(saida),
+        dirs,
+    })
 }
 
 fn abrir_saida(path: &Path) -> std::io::Result<File> {
@@ -947,6 +1222,7 @@ fn comando_lint(
     md: Option<&Path>,
     jsonl_out: Option<&Path>,
     lean_out: Option<&Path>,
+    indice_reverso: Option<&Path>,
 ) {
     let z = vigencia::parse_iso(em).unwrap();
     let texto = match std::fs::read_to_string(arquivo) {
@@ -961,11 +1237,23 @@ fn comando_lint(
     let g = match grafo::carregar_ou_construir_normas(raiz, cache, &alvos) {
         Ok(g) => g,
         Err(e) => {
-            eprintln!("não foi possível carregar/construir o grafo em {}: {e}", cache.display());
+            eprintln!(
+                "não foi possível carregar/construir o grafo em {}: {e}",
+                cache.display()
+            );
             std::process::exit(1);
         }
     };
-    let rel = lint_pl::lint(&texto, &g, z, &arquivo.to_string_lossy());
+    let reversas = indice_reverso
+        .map(|p| match lint_pl::carregar_reversas(p) {
+            Ok(x) => x,
+            Err(e) => {
+                eprintln!("não foi possível ler índice reverso {}: {e}", p.display());
+                std::process::exit(1);
+            }
+        })
+        .unwrap_or_default();
+    let rel = lint_pl::lint_com_reversas(&texto, &g, z, &arquivo.to_string_lossy(), &reversas);
     let markdown = lint_pl::markdown(&rel);
     let jsonl = lint_pl::jsonl(&rel);
     if let Some(p) = md {
@@ -1040,6 +1328,7 @@ fn main() {
             md,
             jsonl,
             lean,
+            indice_reverso,
         } => {
             comando_lint(
                 &arquivo,
@@ -1049,6 +1338,7 @@ fn main() {
                 md.as_deref(),
                 jsonl.as_deref(),
                 lean.as_deref(),
+                indice_reverso.as_deref(),
             );
             return;
         }
@@ -1074,9 +1364,20 @@ fn main() {
     let mut federais_por_data = HashMap::<(&str, &str), Vec<&str>>::new();
     let mut federais: HashMap<&str, HashMap<&str, Vec<&Info>>> = HashMap::new();
     for n in &normas {
-        if n.esfera == "federal" && !n.tipo.is_empty() && (!n.numero.is_empty() || n.tipo == "constituicao") {
-            federais_por_data.entry((&n.tipo, &n.data)).or_default().push(&n.numero);
-            federais.entry(&n.tipo).or_default().entry(&n.numero).or_default().push(n);
+        if n.esfera == "federal"
+            && !n.tipo.is_empty()
+            && (!n.numero.is_empty() || n.tipo == "constituicao")
+        {
+            federais_por_data
+                .entry((&n.tipo, &n.data))
+                .or_default()
+                .push(&n.numero);
+            federais
+                .entry(&n.tipo)
+                .or_default()
+                .entry(&n.numero)
+                .or_default()
+                .push(n);
         }
     }
     for normas in federais.values_mut() {
@@ -1098,7 +1399,10 @@ fn main() {
         v.sort_by_key(|c| (c.edicao != "consolidada", c.path.as_str()));
     }
     let candidatos = |e: &Externa| -> Option<&[&Info]> {
-        if let Some(exatos) = federais.get(e.tipo.as_str()).and_then(|tipo| tipo.get(e.numero.as_str())) {
+        if let Some(exatos) = federais
+            .get(e.tipo.as_str())
+            .and_then(|tipo| tipo.get(e.numero.as_str()))
+        {
             return Some(exatos);
         }
         if e.tipo == "medida-provisoria" {
@@ -1111,17 +1415,26 @@ fn main() {
         if e.tipo == "constituicao" {
             return pode_ser_constituicao_de_1988(e, &citante.data).then_some(*cands.first()?);
         }
-        let elegiveis: Vec<_> = cands.iter().copied()
+        let elegiveis: Vec<_> = cands
+            .iter()
+            .copied()
             .filter(|c| cabe_na_data_da_remissao(&c.data, &citante.data, r.redacao_posterior))
             .collect();
         let datas: Vec<_> = elegiveis.iter().map(|c| c.data.as_str()).collect();
-        e.data.as_deref().and_then(|data| elegiveis.iter().find(|c| c.data == data).copied())
+        e.data
+            .as_deref()
+            .and_then(|data| elegiveis.iter().find(|c| c.data == data).copied())
             .or_else(|| indice_candidato(&datas, e.ano).map(|i| elegiveis[i]))
     };
+    let grafo_scan = grafo::carregar_ou_construir(Path::new("."), &grafo_padrao()).ok();
+    let normas_grafo: HashSet<String> = grafo_scan
+        .as_ref()
+        .map(|g| g.normas().into_keys().collect())
+        .unwrap_or_default();
 
-    let resultados: Vec<(Vec<Value>, BTreeMap<String, u64>)> = normas
-        .par_iter()
-        .map(|n| {
+    let w_scan = Mutex::new(BufWriter::new(f));
+    let stats_scan = Mutex::new(BTreeMap::<String, u64>::new());
+    normas.par_iter().for_each(|n| {
             let mut out = Vec::new();
             let mut st: BTreeMap<String, u64> = BTreeMap::new();
             st.insert("dispositivos".into(), n.caminhos().len() as u64);
@@ -1141,7 +1454,25 @@ fn main() {
                     continue;
                 }
                 match r.escopo {
-                    Escopo::Proprio | Escopo::Relativo | Escopo::Anexo => match remissao_interna(n, r) {
+                    Escopo::Proprio | Escopo::Relativo | Escopo::Anexo => {
+                        if let Some((consulta_alvo, z, origem_data, conf)) = grafo_scan.as_ref().and_then(|g| {
+                            consulta_nao_vigente(g, &normas_grafo, n, r, id_base(&n.id))
+                        }) {
+                            let mut v = base("remissao-nao-vigente", conf);
+                            v["linha"] = json!(linha_fonte(r.linha));
+                            v["trecho"] = json!(r.trecho);
+                            v["origem"] = json!(r.origem);
+                            v["alvo"] = json!(r.alvo);
+                            v["alvo_norma"] = json!(id_base(&n.id));
+                            v["estado_alvo"] = json!(consulta_alvo.estado);
+                            v["data_referencia"] = json!(nucleo::iso(z));
+                            v["origem_data_referencia"] = json!(origem_data);
+                            v["vigencia_inicio_alvo"] = json!(consulta_alvo.vigencia_inicio);
+                            v["vigencia_fim_alvo"] = json!(consulta_alvo.vigencia_fim);
+                            conta(format!("remissao-nao-vigente/{conf}"));
+                            out.push(v);
+                        }
+                        match remissao_interna(n, r) {
                         Interna::QualificadorIncompativel => conta("self_qualificador_incompativel".into()),
                         Interna::Sombra => conta("resolvida_na_sombra".into()),
                         Interna::Resolvida { segmento } => {
@@ -1176,6 +1507,7 @@ fn main() {
                             conta(format!("{tipo}/{confianca}"));
                             out.push(v);
                         }
+                        }
                     },
                     Escopo::Externo => {
                         let Some(e) = &r.ext else { continue };
@@ -1188,6 +1520,26 @@ fn main() {
                             continue;
                         };
                         conta("ext_resolvidas".into());
+                        if let Some(g) = grafo_scan.as_ref() {
+                            if let Some((consulta_alvo, z, origem_data, conf)) =
+                                consulta_nao_vigente(g, &normas_grafo, n, r, id_base(&a.id))
+                            {
+                                let mut v = base("remissao-nao-vigente", conf);
+                                v["linha"] = json!(linha_fonte(r.linha));
+                                v["trecho"] = json!(r.trecho);
+                                v["origem"] = json!(r.origem);
+                                v["alvo"] = json!(r.alvo);
+                                v["alvo_norma"] = json!(id_base(&a.id));
+                                v["alvo_titulo"] = json!(a.titulo);
+                                v["estado_alvo"] = json!(consulta_alvo.estado);
+                                v["data_referencia"] = json!(nucleo::iso(z));
+                                v["origem_data_referencia"] = json!(origem_data);
+                                v["vigencia_inicio_alvo"] = json!(consulta_alvo.vigencia_inicio);
+                                v["vigencia_fim_alvo"] = json!(consulta_alvo.vigencia_fim);
+                                conta(format!("remissao-nao-vigente/{conf}"));
+                                out.push(v);
+                            }
+                        }
                         let caminhos = if a.tipo == "constituicao" {
                             &a.segmentos[0].caminhos
                         } else {
@@ -1339,24 +1691,52 @@ fn main() {
                 conta(format!("{}/{}", a.tipo, a.confianca));
                 out.push(v);
             }
-            (out, st)
-        })
-        .collect();
+            {
+                let mut w = w_scan.lock().unwrap();
+                for a in out {
+                    if let Err(e) = writeln!(w, "{a}") {
+                        eprintln!("erro ao escrever {}: {e}", saida.display());
+                        std::process::exit(1);
+                    }
+                }
+            }
+            {
+                let mut stats = stats_scan.lock().unwrap();
+                for (k, v) in st {
+                    *stats.entry(k).or_default() += v;
+                }
+            }
+        });
 
-    let mut stats: BTreeMap<String, u64> = BTreeMap::new();
-    let mut w = BufWriter::new(f);
-    for (achados, st) in resultados {
-        for a in achados {
-            if let Err(e) = writeln!(w, "{a}") {
-                eprintln!("erro ao escrever {}: {e}", saida.display());
+    let indice_reverso = indice_reverso_padrao();
+    let f_reverso = match abrir_saida(&indice_reverso) {
+        Ok(f) => f,
+        Err(e) => {
+            eprintln!("não foi possível criar {}: {e}", indice_reverso.display());
+            std::process::exit(1);
+        }
+    };
+    let mut w_reverso = BufWriter::new(f_reverso);
+    let stats = std::mem::take(&mut *stats_scan.lock().unwrap());
+    for n in &normas {
+        let mut vistos = HashSet::new();
+        for r in &n.rems {
+            if !vistos.insert(chave_remissao(r)) {
+                continue;
+            }
+            let alvo = r.ext.as_ref().and_then(|e| alvo_ext(e, n, r));
+            let reverso = reverso_json(n, r, alvo);
+            if let Err(e) = writeln!(w_reverso, "{reverso}") {
+                eprintln!("erro ao escrever {}: {e}", indice_reverso.display());
                 std::process::exit(1);
             }
         }
-        for (k, v) in st {
-            *stats.entry(k).or_default() += v;
-        }
     }
-    if let Err(e) = w.flush() {
+    if let Err(e) = w_reverso.flush() {
+        eprintln!("erro ao escrever {}: {e}", indice_reverso.display());
+        std::process::exit(1);
+    }
+    if let Err(e) = w_scan.lock().unwrap().flush() {
         eprintln!("erro ao escrever {}: {e}", saida.display());
         std::process::exit(1);
     }
@@ -1369,13 +1749,22 @@ mod tests {
     use remissoes::{Escopo, Externa, Remissao};
 
     fn norma_do_acervo(path: &str) -> Info {
-        processar(&Path::new(env!("CARGO_MANIFEST_DIR")).join("../..").join(path)).unwrap()
+        processar(
+            &Path::new(env!("CARGO_MANIFEST_DIR"))
+                .join("../..")
+                .join(path),
+        )
+        .unwrap()
     }
 
     #[test]
     fn inciso_deslocado_da_lei_paulista_15684() {
         let n = norma_do_acervo("estaduais/SP/br-sp-norma-173975.md");
-        let r = n.rems.iter().find(|r| r.trecho == "inciso II do § 4° deste artigo").unwrap();
+        let r = n
+            .rems
+            .iter()
+            .find(|r| r.trecho == "inciso II do § 4° deste artigo")
+            .unwrap();
         assert!(matches!(
             remissao_interna(&n, r),
             Interna::Quebrada {
@@ -1389,53 +1778,99 @@ mod tests {
     #[test]
     fn duplicata_revogada_do_artigo_1_nao_abre_segmento() {
         let n = norma_do_acervo("municipais/5201405/br-municipal-5201405-norma-111780.md");
-        let remissao = n.rems.iter().find(|r| r.alvo == "art:1" && r.escopo == Escopo::Proprio && !r.riscada).unwrap();
-        assert!(matches!(remissao_interna(&n, remissao), Interna::Resolvida { segmento: 0 }));
+        let remissao = n
+            .rems
+            .iter()
+            .find(|r| r.alvo == "art:1" && r.escopo == Escopo::Proprio && !r.riscada)
+            .unwrap();
+        assert!(matches!(
+            remissao_interna(&n, remissao),
+            Interna::Resolvida { segmento: 0 }
+        ));
     }
 
     #[test]
     fn remissao_a_revogado_em_redacao_original_rebaixa_confianca() {
         let mut n = norma_do_acervo("estaduais/BA/br-ba-norma-119405.md");
-        let r = n.rems.iter().find(|r| r.redacao_anterior && r.alvo == "art:253/inc:4").unwrap();
+        let r = n
+            .rems
+            .iter()
+            .find(|r| r.redacao_anterior && r.alvo == "art:253/inc:4")
+            .unwrap();
         let segmento = n.segmento_de(r.linha);
-        n.segmentos[segmento].estados.insert(r.alvo.clone(), EstadoDispositivo::Revogado);
-        assert!(matches!(remissao_interna(&n, r), Interna::Quebrada {
-            quebra: QuebraInterna::Revogada, confianca: "baixa", ..
-        }));
+        n.segmentos[segmento]
+            .estados
+            .insert(r.alvo.clone(), EstadoDispositivo::Revogado);
+        assert!(matches!(
+            remissao_interna(&n, r),
+            Interna::Quebrada {
+                quebra: QuebraInterna::Revogada,
+                confianca: "baixa",
+                ..
+            }
+        ));
     }
 
     #[test]
     fn decreto_com_outra_data_na_serie_antiga() {
         let n = norma_do_acervo("federal/br-federal-decreto-1946-12-10-22247.md");
-        let cod_aguas = n.cits.iter().find(|c| c.ext.tipo == "decreto" && c.ext.numero == "24643").unwrap();
+        let cod_aguas = n
+            .cits
+            .iter()
+            .find(|c| c.ext.tipo == "decreto" && c.ext.numero == "24643")
+            .unwrap();
         let outro = norma_do_acervo("federal/br-federal-decreto-1948-03-09-24643.md");
         let data = cod_aguas.data_para_comparar().unwrap();
         assert!(decreto_de_outra_data("decreto", data, &[&outro.data]));
-        assert!(!decreto_de_outra_data("decreto", "1934-03-09", &[&outro.data]));
+        assert!(!decreto_de_outra_data(
+            "decreto",
+            "1934-03-09",
+            &[&outro.data]
+        ));
         assert!(!decreto_de_outra_data("decreto-lei", data, &[&outro.data]));
     }
 
     #[test]
     fn numeros_vizinhos_com_data_exata_no_acervo() {
         for (citante, citado, numero) in [
-            ("decreto-1967-03-03-60294", "decreto-1960-08-13-48861", "48361"),
-            ("decreto-1964-08-20-54155", "decreto-1964-08-20-54155", "54115"),
-            ("decreto-1960-06-17-48293", "decreto-lei-1946-08-19-9605", "9065"),
+            (
+                "decreto-1967-03-03-60294",
+                "decreto-1960-08-13-48861",
+                "48361",
+            ),
+            (
+                "decreto-1964-08-20-54155",
+                "decreto-1964-08-20-54155",
+                "54115",
+            ),
+            (
+                "decreto-1960-06-17-48293",
+                "decreto-lei-1946-08-19-9605",
+                "9065",
+            ),
         ] {
             let n = norma_do_acervo(&format!("federal/br-federal-{citante}.md"));
             let real = norma_do_acervo(&format!("federal/br-federal-{citado}.md"));
             let c = n.cits.iter().find(|c| c.ext.numero == numero).unwrap();
             assert_eq!(c.data_para_comparar(), Some(real.data.as_str()));
-            let proprio = (citante == citado && c.no_inicio_da_linha).then_some(real.numero.as_str());
+            let proprio =
+                (citante == citado && c.no_inicio_da_linha).then_some(real.numero.as_str());
             let numeros = [real.numero.as_str(), "54110"];
-            assert_eq!(numero_alternativo(&c.ext.numero, proprio, &numeros), Some(real.numero.as_str()));
+            assert_eq!(
+                numero_alternativo(&c.ext.numero, proprio, &numeros),
+                Some(real.numero.as_str())
+            );
         }
     }
 
     #[test]
     fn esfera_do_nome_vence_a_do_diretorio() {
         let mut m = HashMap::new();
-        completar_meta(&mut m, "br-federal-lei-1990-06-21-8078", "estaduais/sp/br-federal-lei-1990-06-21-8078.md");
+        completar_meta(
+            &mut m,
+            "br-federal-lei-1990-06-21-8078",
+            "estaduais/sp/br-federal-lei-1990-06-21-8078.md",
+        );
         assert_eq!(m.get("esfera").map(String::as_str), Some("federal"));
         assert_eq!(m.get("norma_numero").map(String::as_str), Some("8078"));
         let mut m = HashMap::new();
@@ -1451,25 +1886,40 @@ mod tests {
     fn deslocamento_caput_e_paragrafo() {
         let mut c = HashSet::new();
         c.insert("art:5/inc:1".into());
-        assert_eq!(deslocamento(&c, "art:5/par:1/inc:1").as_deref(), Some("art:5/inc:1"));
+        assert_eq!(
+            deslocamento(&c, "art:5/par:1/inc:1").as_deref(),
+            Some("art:5/inc:1")
+        );
         c.clear();
         c.insert("art:5/par:1/inc:1".into());
-        assert_eq!(deslocamento(&c, "art:5/inc:1").as_deref(), Some("art:5/par:1/inc:1"));
+        assert_eq!(
+            deslocamento(&c, "art:5/inc:1").as_deref(),
+            Some("art:5/par:1/inc:1")
+        );
         c.clear();
         c.insert("art:5/par:1/inc:10".into());
         assert_eq!(deslocamento(&c, "art:5/inc:1"), None);
-        assert_eq!(deslocamento(&c, "art:5/inc:10").as_deref(), Some("art:5/par:1/inc:10"));
+        assert_eq!(
+            deslocamento(&c, "art:5/inc:10").as_deref(),
+            Some("art:5/par:1/inc:10")
+        );
         c.clear();
         c.insert("art:190-A/inc:1".into());
         c.insert("art:190-A/par:2/inc:1".into());
-        assert_eq!(deslocamento(&c, "art:190-A/par:1/inc:1").as_deref(), Some("art:190-A/par:2/inc:1"));
+        assert_eq!(
+            deslocamento(&c, "art:190-A/par:1/inc:1").as_deref(),
+            Some("art:190-A/par:2/inc:1")
+        );
     }
 
     #[test]
     fn qualificador_e_lista_branca() {
         assert!(qualificador_compativel("lei", "desta lei"));
         assert!(!qualificador_compativel("lei", "desta lei complementar"));
-        assert!(qualificador_compativel("lei-complementar", "desta lei complementar"));
+        assert!(qualificador_compativel(
+            "lei-complementar",
+            "desta lei complementar"
+        ));
         assert!(qualificador_compativel("lei", "deste código"));
         assert!(!qualificador_compativel("decreto", "desta constituição"));
         assert!(qualificador_compativel("decreto-lei", "dêsta lei"));
@@ -1480,7 +1930,10 @@ mod tests {
         assert!(qualificador_compativel("decreto-lei", "deste decreto-lei"));
         assert!(qualificador_compativel("decreto-lei", "deste código"));
         assert!(!qualificador_compativel("medida-provisoria", "desta lei"));
-        assert!(qualificador_compativel("medida-provisoria", "desta medida provisória"));
+        assert!(qualificador_compativel(
+            "medida-provisoria",
+            "desta medida provisória"
+        ));
     }
 
     #[test]
@@ -1492,16 +1945,31 @@ mod tests {
         assert!(!mesmo_ano(&["93"], "1993-01-01"));
         assert!(mesmo_ano(&["1993-06-21"], "1993-01-01"));
         assert_eq!(indice_candidato(&["1990-01-01", "2020-01-01"], None), None);
-        assert_eq!(indice_candidato(&["2020-01-01", "2020-06-01"], None), Some(0));
-        assert_eq!(indice_candidato(&["1990-01-01", "1993-04-01"], Some(AnoCitado::Completo(1993))), Some(1));
+        assert_eq!(
+            indice_candidato(&["2020-01-01", "2020-06-01"], None),
+            Some(0)
+        );
+        assert_eq!(
+            indice_candidato(
+                &["1990-01-01", "1993-04-01"],
+                Some(AnoCitado::Completo(1993))
+            ),
+            Some(1)
+        );
         let curto = Some(AnoCitado::Abreviado(3));
-        assert_eq!(indice_candidato(&["1988-10-05", "2003-12-19"], curto), Some(1));
+        assert_eq!(
+            indice_candidato(&["1988-10-05", "2003-12-19"], curto),
+            Some(1)
+        );
         assert_eq!(indice_candidato(&["1903-12-19", "2003-12-19"], curto), None);
         assert_eq!(indice_candidato(&["1988-10-05"], curto), None);
         let curto = Some(AnoCitado::Abreviado(25));
         assert_eq!(indice_candidato(&["1925-12-31", "2025-01-01"], curto), None);
         assert_eq!(indice_candidato(&["2024-12-31"], curto), None);
-        assert_eq!(indice_candidato(&["1925-12-31", "2024-12-31"], curto), Some(0));
+        assert_eq!(
+            indice_candidato(&["1925-12-31", "2024-12-31"], curto),
+            Some(0)
+        );
     }
 
     #[test]
@@ -1511,32 +1979,86 @@ mod tests {
         let datas = ["1938-06-04", "1969-02-13"];
         let da_serie = datas_da_serie(&c.ext.tipo, c.ext.data.as_deref().unwrap(), &datas);
         assert_eq!(da_serie, ["1969-02-13"]);
-        assert_eq!(confianca_citacao(c, false, &datas, &da_serie, false), "media");
-        assert_eq!(datas_da_serie("decreto", "1991-01-18", &["1852-03-06", "1992-01-18"]), ["1992-01-18"]);
+        assert_eq!(
+            confianca_citacao(c, false, &datas, &da_serie, false),
+            "media"
+        );
+        assert_eq!(
+            datas_da_serie("decreto", "1991-01-18", &["1852-03-06", "1992-01-18"]),
+            ["1992-01-18"]
+        );
         let n = norma_do_acervo("federal/br-federal-decreto-1982-11-23-87862.md");
         let c = n.cits.iter().find(|c| c.ext.numero == "174").unwrap();
-        assert_eq!(confianca_citacao(c, false, &["1947-12-16"], &["1947-12-16"], false), "media");
+        assert_eq!(
+            confianca_citacao(c, false, &["1947-12-16"], &["1947-12-16"], false),
+            "media"
+        );
         let n = norma_do_acervo("federal/br-federal-decreto-1983-12-07-89133.md");
-        let c = n.cits.iter().find(|c| c.ext.numero == "60897" && c.ext.data.as_deref() == Some("1967-07-11")).unwrap();
-        assert_eq!(confianca_citacao(c, false, &["1967-06-23"], &["1967-06-23"], false), "alta");
+        let c = n
+            .cits
+            .iter()
+            .find(|c| c.ext.numero == "60897" && c.ext.data.as_deref() == Some("1967-07-11"))
+            .unwrap();
+        assert_eq!(
+            confianca_citacao(c, false, &["1967-06-23"], &["1967-06-23"], false),
+            "alta"
+        );
         let n = norma_do_acervo("federal/br-federal-decreto-1984-06-14-89799.md");
         let c = n.cits.iter().find(|c| c.ext.numero == "24643").unwrap();
-        assert_eq!(confianca_citacao(c, false, &["1948-03-09"], &["1948-03-09"], false), "media");
+        assert_eq!(
+            confianca_citacao(c, false, &["1948-03-09"], &["1948-03-09"], false),
+            "media"
+        );
     }
 
     #[test]
     fn series_historicas_e_lei_delegada() {
-        assert_ne!(serie_numeracao("decreto-lei", "1965-11-12"), serie_numeracao("decreto-lei", "1965-11-13"));
-        assert_ne!(serie_numeracao("decreto", "1991-01-10"), serie_numeracao("decreto", "1991-01-11"));
+        assert_ne!(
+            serie_numeracao("decreto-lei", "1965-11-12"),
+            serie_numeracao("decreto-lei", "1965-11-13")
+        );
+        assert_ne!(
+            serie_numeracao("decreto", "1991-01-10"),
+            serie_numeracao("decreto", "1991-01-11")
+        );
         for (path, tipo, numero, citada, real) in [
-            ("federal/br-federal-decreto-1969-12-30-66019.md", "decreto-lei", "318", "1966-03-14", "1967-03-14"),
-            ("federal/br-federal-decreto-1969-10-10-65331.md", "decreto-lei", "20", "1969-09-14", "1966-09-14"),
-            ("federal/br-federal-decreto-1994-06-14-1155.md", "decreto", "772", "1992-03-16", "1993-03-16"),
-            ("federal/br-federal-decreto-1963-12-11-53180.md", "lei-delegada", "7", "1963-09-26", "1962-09-26"),
+            (
+                "federal/br-federal-decreto-1969-12-30-66019.md",
+                "decreto-lei",
+                "318",
+                "1966-03-14",
+                "1967-03-14",
+            ),
+            (
+                "federal/br-federal-decreto-1969-10-10-65331.md",
+                "decreto-lei",
+                "20",
+                "1969-09-14",
+                "1966-09-14",
+            ),
+            (
+                "federal/br-federal-decreto-1994-06-14-1155.md",
+                "decreto",
+                "772",
+                "1992-03-16",
+                "1993-03-16",
+            ),
+            (
+                "federal/br-federal-decreto-1963-12-11-53180.md",
+                "lei-delegada",
+                "7",
+                "1963-09-26",
+                "1962-09-26",
+            ),
         ] {
             let n = norma_do_acervo(path);
             assert!(TIPOS_NUMERADOS.contains(&tipo));
-            assert!(n.cits.iter().any(|c| c.ext.tipo == tipo && c.ext.numero == numero && c.ext.data.as_deref() == Some(citada)), "{path}");
+            assert!(
+                n.cits.iter().any(|c| c.ext.tipo == tipo
+                    && c.ext.numero == numero
+                    && c.ext.data.as_deref() == Some(citada)),
+                "{path}"
+            );
             assert_eq!(datas_da_serie(tipo, citada, &[real]), [real]);
         }
     }
@@ -1545,11 +2067,17 @@ mod tests {
     fn citacao_com_marcador_por_extenso_tem_confianca_media() {
         let n = norma_do_acervo("federal/br-federal-decreto-1971-04-06-68484.md");
         let c = n.cits.iter().find(|c| c.ext.numero == "35835").unwrap();
-        assert_eq!(confianca_citacao(c, false, &["1954-07-14"], &["1954-07-14"], false), "media");
+        assert_eq!(
+            confianca_citacao(c, false, &["1954-07-14"], &["1954-07-14"], false),
+            "media"
+        );
         let n = norma_do_acervo("federal/br-federal-decreto-1970-05-14-66574.md");
         let c = n.cits.iter().find(|c| c.ext.numero == "770").unwrap();
         assert!(c.ano_no_numero);
-        assert_eq!(confianca_citacao(c, false, &["1949-07-21"], &["1949-07-21"], false), "media");
+        assert_eq!(
+            confianca_citacao(c, false, &["1949-07-21"], &["1949-07-21"], false),
+            "media"
+        );
         let n = norma_do_acervo("federal/br-federal-decreto-1964-10-30-54730.md");
         let c = n.cits.iter().find(|c| c.ext.numero == "54370").unwrap();
         assert!(c.no_inicio_da_linha && !c.no_cabecalho);
@@ -1561,7 +2089,10 @@ mod tests {
         let dez = norma_do_acervo("federal/br-federal-medida-provisoria-2000-12-27-2053-34.md");
         let nov = norma_do_acervo("federal/br-federal-medida-provisoria-2000-11-30-2053-33.md");
         let cands = [&jan, &dez, &nov];
-        let mut e = Externa { ano: Some(AnoCitado::Completo(2001)), ..Externa::default() };
+        let mut e = Externa {
+            ano: Some(AnoCitado::Completo(2001)),
+            ..Externa::default()
+        };
         assert_eq!(reedicao_mp(&cands, &e).unwrap()[0].numero, "2053-35");
         e.ano = Some(AnoCitado::Completo(2000));
         assert!(reedicao_mp(&cands, &e).is_none());
@@ -1572,23 +2103,49 @@ mod tests {
     #[test]
     fn lote2_remissao_usa_segmento_e_considera_renumeracao() {
         let n = norma_do_acervo("federal/br-federal-decreto-1991-01-18-12.md");
-        assert_eq!(n.segmentos[n.segmento_de(15)].rotulo, Some(RotuloSegmento::Corpo));
-        assert_eq!(falta(&n.segmentos[n.segmento_de(15)].caminhos, "art:2/inc:1").as_deref(), Some("art:2/inc:1"));
-        assert_eq!(n.segmentos[n.segmento_de(43)].rotulo, Some(RotuloSegmento::Anexo));
+        assert_eq!(
+            n.segmentos[n.segmento_de(15)].rotulo,
+            Some(RotuloSegmento::Corpo)
+        );
+        assert_eq!(
+            falta(&n.segmentos[n.segmento_de(15)].caminhos, "art:2/inc:1").as_deref(),
+            Some("art:2/inc:1")
+        );
+        assert_eq!(
+            n.segmentos[n.segmento_de(43)].rotulo,
+            Some(RotuloSegmento::Anexo)
+        );
         assert!(falta(&n.segmentos[n.segmento_de(43)].caminhos, "art:2/inc:1").is_none());
         let n = norma_do_acervo("federal/br-federal-medida-provisoria-2000-06-29-2052.md");
         let c = &n.segmentos[n.segmento_de(113)].caminhos;
-        assert!(paragrafo_renumerado(c, "art:16/par:unico", "art:16/par:unico"));
-        assert!(!paragrafo_renumerado(c, "art:16/par:unico/inc:99", "art:16/par:unico"));
-        assert!(paragrafo_renumerado(&HashSet::from(["art:16/par:unico".into()]), "art:16/par:1", "art:16/par:1"));
+        assert!(paragrafo_renumerado(
+            c,
+            "art:16/par:unico",
+            "art:16/par:unico"
+        ));
+        assert!(!paragrafo_renumerado(
+            c,
+            "art:16/par:unico/inc:99",
+            "art:16/par:unico"
+        ));
+        assert!(paragrafo_renumerado(
+            &HashSet::from(["art:16/par:unico".into()]),
+            "art:16/par:1",
+            "art:16/par:1"
+        ));
     }
 
     #[test]
     fn alvo_proprio_revogado_coexiste_com_sombra() {
-        let n = estrutura::parse("Art. 1º Aplica-se o art. 2º desta Lei.\n“Art. 2º Texto citado.”\nArt. 2º (Revogado)");
+        let n = estrutura::parse(
+            "Art. 1º Aplica-se o art. 2º desta Lei.\n“Art. 2º Texto citado.”\nArt. 2º (Revogado)",
+        );
         assert!(n.sombra.contains("art:2"));
         assert!(falta(&n.caminhos[0], "art:2").is_none());
-        assert!(n.dispositivos.iter().any(|d| d.caminho == "art:2" && d.revogado));
+        assert!(n
+            .dispositivos
+            .iter()
+            .any(|d| d.caminho == "art:2" && d.revogado));
     }
 
     #[test]
@@ -1599,13 +2156,20 @@ mod tests {
             origem: None,
             alvo: "art:5".into(),
             escopo: Escopo::Externo,
-            ext: Some(Externa { tipo: "lei".into(), numero: "100".into(), ano: Some(AnoCitado::Completo(1990)), ..Externa::default() }),
+            ext: Some(Externa {
+                tipo: "lei".into(),
+                numero: "100".into(),
+                ano: Some(AnoCitado::Completo(1990)),
+                ..Externa::default()
+            }),
             qualificador: None,
             riscada: false,
             redacao_anterior: false,
             redacao_posterior: false,
             composta: false,
             faixa: false,
+            transicao_historica: false,
+            em_revogacao: false,
         };
         let mut b = a.clone();
         b.ext.as_mut().unwrap().tipo = "decreto".into();
@@ -1619,23 +2183,41 @@ mod tests {
     #[test]
     fn remissao_respeita_a_data_da_redacao() {
         let n = norma_do_acervo("federal/br-federal-decreto-1949-03-30-26533.md");
-        let r = n.rems.iter().find(|r| r.ext.as_ref().is_some_and(|e| e.numero == "2281")).unwrap();
+        let r = n
+            .rems
+            .iter()
+            .find(|r| r.ext.as_ref().is_some_and(|e| e.numero == "2281"))
+            .unwrap();
         assert_eq!(r.ext.as_ref().unwrap().data.as_deref(), Some("1940-06-05"));
-        assert!(!cabe_na_data_da_remissao("1986-12-16", &n.data, r.redacao_posterior));
+        assert!(!cabe_na_data_da_remissao(
+            "1986-12-16",
+            &n.data,
+            r.redacao_posterior
+        ));
         let (r, _, _) = remissoes::extrair(&estrutura::parse(
             "Art. 1º Ver o art. 10 da Lei nº 100/2000. (Redação dada pela Lei nº 200/2001)",
         ));
-        assert!(cabe_na_data_da_remissao("2000-01-01", "1999-01-01", r[0].redacao_posterior));
+        assert!(cabe_na_data_da_remissao(
+            "2000-01-01",
+            "1999-01-01",
+            r[0].redacao_posterior
+        ));
     }
 
     #[test]
     fn constituicao_citada_e_data_impressa_do_ato() {
-        let (_, _, datas) = remissoes::extrair(&estrutura::parse("Decreto-lei n º 227, de 38 de fevereiro de 1967"));
+        let (_, _, datas) = remissoes::extrair(&estrutura::parse(
+            "Decreto-lei n º 227, de 38 de fevereiro de 1967",
+        ));
         assert_eq!(datas.len(), 1);
-        let (_, cits, _) = remissoes::extrair(&estrutura::parse("Decreto-lei n º 227, de 38 de fevereiro de 1967"));
+        let (_, cits, _) = remissoes::extrair(&estrutura::parse(
+            "Decreto-lei n º 227, de 38 de fevereiro de 1967",
+        ));
         assert!(cits[0].ext.data.is_none());
         assert!(cits[0].data_para_comparar().is_none());
-        let (_, cits, _) = remissoes::extrair(&estrutura::parse("Decreto nº 51.726, de 29 de fevereiro de 1963"));
+        let (_, cits, _) = remissoes::extrair(&estrutura::parse(
+            "Decreto nº 51.726, de 29 de fevereiro de 1963",
+        ));
         assert!(cits[0].ext.data.is_none());
         assert_eq!(cits[0].data_para_comparar(), Some("1963-02-29"));
         let (r, _, _) = remissoes::extrair(&estrutura::parse(concat!(
@@ -1644,8 +2226,14 @@ mod tests {
             "artigo 6º da Constituição Estadual e art. 7º da Constituição do Estado\n",
         )));
         assert_eq!(r.len(), 2);
-        assert!(!pode_ser_constituicao_de_1988(r[0].ext.as_ref().unwrap(), "1948-04-15"));
-        assert!(pode_ser_constituicao_de_1988(r[1].ext.as_ref().unwrap(), "1988-10-04"));
+        assert!(!pode_ser_constituicao_de_1988(
+            r[0].ext.as_ref().unwrap(),
+            "1948-04-15"
+        ));
+        assert!(pode_ser_constituicao_de_1988(
+            r[1].ext.as_ref().unwrap(),
+            "1988-10-04"
+        ));
         let real = norma_do_acervo("federal/br-federal-decreto-1971-04-25-68540.md");
         assert_eq!(real.data_cabecalho.as_deref(), Some("1971-04-26"));
         let outro = norma_do_acervo("federal/br-federal-decreto-1971-04-26-68546.md");
@@ -1656,11 +2244,23 @@ mod tests {
     #[test]
     fn remissao_resolve_regulamento_e_adct_no_segmento() {
         for (path, rotulo, alvo) in [
-            ("federal/br-federal-decreto-1950-10-30-28805.md", RotuloSegmento::Regulamento, "art:9/par:2"),
-            ("federal/br-federal-constituicao-1988-10-05.md", RotuloSegmento::Adct, "art:33"),
+            (
+                "federal/br-federal-decreto-1950-10-30-28805.md",
+                RotuloSegmento::Regulamento,
+                "art:9/par:2",
+            ),
+            (
+                "federal/br-federal-constituicao-1988-10-05.md",
+                RotuloSegmento::Adct,
+                "art:33",
+            ),
         ] {
             let n = norma_do_acervo(path);
-            let r = n.rems.iter().find(|r| r.escopo == Escopo::Anexo && r.alvo == alvo).unwrap();
+            let r = n
+                .rems
+                .iter()
+                .find(|r| r.escopo == Escopo::Anexo && r.alvo == alvo)
+                .unwrap();
             let s = &n.segmentos[n.segmento_anexo(r).unwrap()];
             assert_eq!(s.rotulo, Some(rotulo));
             assert!(s.caminhos.contains(alvo));
@@ -1676,7 +2276,11 @@ mod tests {
         let alvo = "art:2/par:3/inc:1";
         n.contigua = true;
         n.incertos = HashSet::from(["art:2".into()]);
-        let caminhos = HashSet::from(["art:2".into(), "art:2/par:3".into(), "art:2/par:3/inc:2".into()]);
+        let caminhos = HashSet::from([
+            "art:2".into(),
+            "art:2/par:3".into(),
+            "art:2/par:3/inc:2".into(),
+        ]);
         assert_eq!(confianca(&n, &caminhos, alvo, alvo), "baixa");
         n.incertos = HashSet::from(["art:2/par:31".into()]);
         assert_ne!(confianca(&n, &caminhos, alvo, alvo), "baixa");
@@ -1692,11 +2296,17 @@ mod tests {
             interpretar(&["lean".into(), "saida".into(), "norma.md".into()]),
             Ok(Cli::Lean { saida, normas }) if saida == Path::new("saida") && normas == [Path::new("norma.md")]
         ));
-        let err = interpretar(&["saida.jsonl".into(), "/caminho/que/nao/existe-leis-formal".into()]).unwrap_err();
+        let err = interpretar(&[
+            "saida.jsonl".into(),
+            "/caminho/que/nao/existe-leis-formal".into(),
+        ])
+        .unwrap_err();
         assert!(err.1.contains("inexistente"), "{}", err.1);
 
         let home = std::env::var("HOME").unwrap_or_else(|_| ".".into());
-        let dir = PathBuf::from(home).join(".cache/ci-tmp/leis-formal/teste-saida").join(std::process::id().to_string());
+        let dir = PathBuf::from(home)
+            .join(".cache/ci-tmp/leis-formal/teste-saida")
+            .join(std::process::id().to_string());
         let arq = dir.join("sub").join("achados.jsonl");
         let f = abrir_saida(&arq).unwrap();
         drop(f);

@@ -1,4 +1,3 @@
-
 use serde_json::{json, Value};
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 use std::path::{Path, PathBuf};
@@ -127,7 +126,9 @@ fn peso_conf(conf: &str) -> u8 {
 
 fn teto_confianca(tipo: &str) -> &'static str {
     match tipo {
-        "faixas-lacuna-fronteira" | "faixas-sobreposicao-fronteira" => "media",
+        "faixas-lacuna-fronteira" | "faixas-sobreposicao-fronteira" | "remissao-nao-vigente" => {
+            "media"
+        }
         _ => "alta",
     }
 }
@@ -150,10 +151,7 @@ fn normalizar(s: &str) -> String {
 }
 
 fn prefixo_comum(a: &str, b: &str) -> usize {
-    a.chars()
-        .zip(b.chars())
-        .take_while(|(x, y)| x == y)
-        .count()
+    a.chars().zip(b.chars()).take_while(|(x, y)| x == y).count()
 }
 
 fn trecho_compativel(a: &str, b: &str) -> bool {
@@ -172,7 +170,8 @@ fn limites_de_faixas(trecho: &str) -> BTreeSet<String> {
     while i < chars.len() {
         if chars[i].is_ascii_digit() {
             let mut j = i;
-            while j < chars.len() && (chars[j].is_ascii_digit() || chars[j] == '.' || chars[j] == ',')
+            while j < chars.len()
+                && (chars[j].is_ascii_digit() || chars[j] == '.' || chars[j] == ',')
             {
                 j += 1;
             }
@@ -252,7 +251,10 @@ fn indexar_scan(vals: &[Value]) -> Result<IndiceScan, String> {
     for v in por_tipo_path.values_mut() {
         v.sort_by(|a, b| a.0.cmp(&b.0));
     }
-    Ok(IndiceScan { exato, por_tipo_path })
+    Ok(IndiceScan {
+        exato,
+        por_tipo_path,
+    })
 }
 
 #[derive(Clone)]
@@ -288,7 +290,12 @@ fn verificados_unicos(vals: &[Value]) -> Result<(Vec<Verificado>, usize), String
         let confianca_minima = match v.get("confianca_minima") {
             None => teto_confianca(&chave.0),
             Some(valor) if veredito == "confirmado" && valor.as_str() == Some("media") => "media",
-            Some(_) => return Err(format!("{}:{id}: confiança mínima inválida no dourado", chave.0)),
+            Some(_) => {
+                return Err(format!(
+                    "{}:{id}: confiança mínima inválida no dourado",
+                    chave.0
+                ))
+            }
         };
         out.push(Verificado {
             id,
@@ -406,32 +413,28 @@ fn buscar_fallback<'s>(
         if consumidos.contains(&chave_scan) {
             continue;
         }
-        let mecanismo = if faixas
-            && !limites_gold.is_empty()
-            && limites_de_faixas(t_scan) == limites_gold
-        {
-            Some("limites-de-faixas")
-        } else if tipo == "extenso-divergente" && algarismos_gold.is_some() {
-            let scan_alg = resumo.algarismos.as_deref().map(normalizar_algarismos);
-            if scan_alg.is_some() && scan_alg == algarismos_gold {
-                Some("algarismos")
+        let mecanismo =
+            if faixas && !limites_gold.is_empty() && limites_de_faixas(t_scan) == limites_gold {
+                Some("limites-de-faixas")
+            } else if tipo == "extenso-divergente" && algarismos_gold.is_some() {
+                let scan_alg = resumo.algarismos.as_deref().map(normalizar_algarismos);
+                if scan_alg.is_some() && scan_alg == algarismos_gold {
+                    Some("algarismos")
+                } else if trecho_compativel(trecho, t_scan) {
+                    Some("trecho-normalizado")
+                } else {
+                    None
+                }
             } else if trecho_compativel(trecho, t_scan) {
                 Some("trecho-normalizado")
             } else {
                 None
-            }
-        } else if trecho_compativel(trecho, t_scan) {
-            Some("trecho-normalizado")
-        } else {
-            None
-        };
+            };
         let Some(mec) = mecanismo else { continue };
         let afinidade = prefixo_comum(&normalizar(trecho), &normalizar(t_scan));
         let supera = match melhor {
             None => true,
-            Some((p_atual, af_atual, _, _)) => {
-                (prio(mec), afinidade) > (p_atual, af_atual)
-            }
+            Some((p_atual, af_atual, _, _)) => (prio(mec), afinidade) > (p_atual, af_atual),
         };
         if supera {
             melhor = Some((prio(mec), afinidade, t_scan, mec));
@@ -711,7 +714,10 @@ fn imprimir(r: &Relatorio<'_>, linha_base: Option<&LinhaBase>) {
         .collect();
     if !fallbacks.is_empty() {
         println!();
-        println!("correspondências aproximadas (fallback): {}", fallbacks.len());
+        println!(
+            "correspondências aproximadas (fallback): {}",
+            fallbacks.len()
+        );
         for c in &fallbacks {
             let mec = c.correspondencia.as_ref().unwrap().nome();
             println!(
@@ -795,7 +801,11 @@ fn imprimir(r: &Relatorio<'_>, linha_base: Option<&LinhaBase>) {
             let tolerado = linha_base
                 .map(|b| b.confirmados_fora.contains(&c.verificado.ref_base()))
                 .unwrap_or(false);
-            let marca = if tolerado { " (tolerado pela linha de base)" } else { "" };
+            let marca = if tolerado {
+                " (tolerado pela linha de base)"
+            } else {
+                ""
+            };
             println!("  - {}{marca}", descrever_caso(c));
         }
     }
@@ -896,10 +906,7 @@ fn main() {
             })
             .collect();
         if !novos_fora.is_empty() {
-            let refs: Vec<String> = novos_fora
-                .iter()
-                .map(|c| c.verificado.ref_base())
-                .collect();
+            let refs: Vec<String> = novos_fora.iter().map(|c| c.verificado.ref_base()).collect();
             let listagem = if refs.len() > 30 {
                 format!("{}, … e mais {}", refs[..30].join(", "), refs.len() - 30)
             } else {
@@ -1012,13 +1019,31 @@ mod tests {
             json!({"tipo":"data-impossivel","path":"federal/x.md","trecho":"31 de junho","confianca":"alta","linha":99}),
         ];
         let gold_vals = vec![
-            gold_json(1, "data-impossivel", "federal/x.md", "31 de junho", "confirmado"),
-            gold_json(2, "data-impossivel", "federal/x.md", "31 de junho", "confirmado"),
+            gold_json(
+                1,
+                "data-impossivel",
+                "federal/x.md",
+                "31 de junho",
+                "confirmado",
+            ),
+            gold_json(
+                2,
+                "data-impossivel",
+                "federal/x.md",
+                "31 de junho",
+                "confirmado",
+            ),
         ];
         let idx = indexar_scan(&scan).unwrap();
         let (gold, dup) = verificados_unicos(&gold_vals).unwrap();
         assert_eq!(dup, 1);
-        let rel = avaliar_dados(&idx, Box::leak(gold.into_boxed_slice()), gold_vals.len(), dup, &f.dir);
+        let rel = avaliar_dados(
+            &idx,
+            Box::leak(gold.into_boxed_slice()),
+            gold_vals.len(),
+            dup,
+            &f.dir,
+        );
         let conf = contagem(&rel, "confirmado");
         assert_eq!(conf.alta, 1);
         assert_eq!(conf.perdido, 0);
@@ -1039,7 +1064,10 @@ mod tests {
 
     #[test]
     fn normalizacao_remove_pontuacao_e_colapsa_espacos() {
-        assert_eq!(normalizar("Decreto-lei nº 3.763,  de 1941"), "decretolei nº 3763 de 1941");
+        assert_eq!(
+            normalizar("Decreto-lei nº 3.763,  de 1941"),
+            "decretolei nº 3763 de 1941"
+        );
         assert_eq!(normalizar("  R$ 1.000,00  "), "r 100000");
     }
 
@@ -1049,7 +1077,10 @@ mod tests {
             "Decreto-lei n 3.763, de 26 de outubro de 1941",
             "decreto-lei n 3.763, de 26 de outubro de 1941, combinado com o art. 10"
         ));
-        assert!(!trecho_compativel("inciso II do art. 3º", "inciso IV do art. 9º"));
+        assert!(!trecho_compativel(
+            "inciso II do art. 3º",
+            "inciso IV do art. 9º"
+        ));
     }
 
     #[test]
@@ -1094,7 +1125,11 @@ mod tests {
         )];
         let rel = avaliar(&scan, &gold, &f);
         let conf = contagem(&rel, "confirmado");
-        assert_eq!(conf.alta, 1, "perdido={} rebaixado={}", conf.perdido, conf.rebaixado);
+        assert_eq!(
+            conf.alta, 1,
+            "perdido={} rebaixado={}",
+            conf.perdido, conf.rebaixado
+        );
         assert!(matches!(
             rel.casos[0].correspondencia,
             Some(Correspondencia::Fallback(_))
@@ -1111,12 +1146,27 @@ mod tests {
             "alta",
         )];
         let gold = vec![
-            gold_json(7, "interna-inexistente", "federal/x.md", "inciso II do art. 3º desta lei", "confirmado"),
-            gold_json(8, "interna-inexistente", "federal/x.md", "inciso II do art. 3º desta lei complementar", "confirmado"),
+            gold_json(
+                7,
+                "interna-inexistente",
+                "federal/x.md",
+                "inciso II do art. 3º desta lei",
+                "confirmado",
+            ),
+            gold_json(
+                8,
+                "interna-inexistente",
+                "federal/x.md",
+                "inciso II do art. 3º desta lei complementar",
+                "confirmado",
+            ),
         ];
         let rel = avaliar(&scan, &gold, &f);
         let conf = contagem(&rel, "confirmado");
-        assert_eq!(conf.alta, 1, "um único achado não pode cobrir dois registros");
+        assert_eq!(
+            conf.alta, 1,
+            "um único achado não pode cobrir dois registros"
+        );
         assert_eq!(conf.perdido, 1);
     }
 
@@ -1168,8 +1218,14 @@ mod tests {
         let mut gold = gold_json(15, "extenso-divergente", path, trecho, "confirmado");
         gold["confianca_minima"] = json!("media");
         let (verificados, _) = verificados_unicos(&[gold.clone()]).unwrap();
-        assert_eq!(estado_de("media".into(), verificados[0].confianca_minima), Estado::Alta);
-        assert_eq!(estado_de("baixa".into(), verificados[0].confianca_minima), Estado::Rebaixado("baixa".into()));
+        assert_eq!(
+            estado_de("media".into(), verificados[0].confianca_minima),
+            Estado::Alta
+        );
+        assert_eq!(
+            estado_de("baixa".into(), verificados[0].confianca_minima),
+            Estado::Rebaixado("baixa".into())
+        );
         gold["veredito"] = json!("falso-positivo");
         assert!(verificados_unicos(&[gold]).is_err());
     }
@@ -1178,17 +1234,43 @@ mod tests {
     fn confirmado_no_teto_do_tipo_nao_e_rebaixado() {
         let f = Fixture::nova();
         let scan = vec![
-            scan_json("faixas-lacuna-fronteira", "federal/x.md", "inc:1: ≥ R$ 100,00", "media"),
-            scan_json("citacao-data", "federal/x.md", "Lei nº 1.234, de 5 de março de 1990", "media"),
+            scan_json(
+                "faixas-lacuna-fronteira",
+                "federal/x.md",
+                "inc:1: ≥ R$ 100,00",
+                "media",
+            ),
+            scan_json(
+                "citacao-data",
+                "federal/x.md",
+                "Lei nº 1.234, de 5 de março de 1990",
+                "media",
+            ),
         ];
         let gold = vec![
-            gold_json(11, "faixas-lacuna-fronteira", "federal/x.md", "inc:1: ≥ R$ 100,00", "confirmado"),
-            gold_json(12, "citacao-data", "federal/x.md", "Lei nº 1.234, de 5 de março de 1990", "confirmado"),
+            gold_json(
+                11,
+                "faixas-lacuna-fronteira",
+                "federal/x.md",
+                "inc:1: ≥ R$ 100,00",
+                "confirmado",
+            ),
+            gold_json(
+                12,
+                "citacao-data",
+                "federal/x.md",
+                "Lei nº 1.234, de 5 de março de 1990",
+                "confirmado",
+            ),
         ];
         let rel = avaliar(&scan, &gold, &f);
         let caso_faixas = rel.casos.iter().find(|c| c.verificado.id == "11").unwrap();
         let caso_citacao = rel.casos.iter().find(|c| c.verificado.id == "12").unwrap();
-        assert_eq!(caso_faixas.estado, Estado::Alta, "fronteira em media está no teto");
+        assert_eq!(
+            caso_faixas.estado,
+            Estado::Alta,
+            "fronteira em media está no teto"
+        );
         assert!(
             matches!(&caso_citacao.estado, Estado::Rebaixado(_)),
             "citacao-data em media é rebaixado: teto é alta"
