@@ -1,6 +1,6 @@
 # Verificação formal do acervo
 
-`formal` é um programa em Rust que lê as cerca de 233 mil normas em Markdown
+`formal` é um programa em Rust que lê as <!-- n:acervo.normas_total -->232.848<!-- /n --> normas em Markdown
 deste repositório e aponta erros no texto. Cada achado sai numa linha JSONL
 com o arquivo, a linha, o trecho, o tipo, a confiança (`alta`, `media` ou
 `baixa`) e, quando há, um certificado. O programa não interpreta a lei:
@@ -8,16 +8,16 @@ confere números, datas e referências que dá para checar mecanicamente.
 
 ## O que é checado
 
-| O que aponta | Tipos de achado | Como o achado é sustentado |
-|---|---|---|
-| Remissão a dispositivo da própria norma que não existe, foi revogado ou vetado, foi declarado inconstitucional ou está em outro ponto do artigo | `interna-inexistente`, `interna-revogada`, `interna-vetada`, `interna-inconstitucional`, `interna-deslocada` | Testes unitários e conjunto dourado |
-| Remissão a dispositivo de outra norma federal do acervo que não existe, ou que já não vigorava na data | `externa-inexistente`, `remissao-nao-vigente` | Testes e dourado |
-| Citação de ato com data que não bate com o ato de mesmo número no acervo | `citacao-data` | Testes e dourado |
-| Data que não existe no calendário (31 de abril, 29 de fevereiro em ano comum) | `data-impossivel` | Testes e dourado |
-| Valor em algarismos diferente do valor por extenso | `extenso-divergente` | Testes e dourado |
-| Condição que nenhum valor ou data satisfaz ("superior a X e inferior a Y" com X ≥ Y) | `condicao-impossivel` | Fórmula SMT-LIB `unsat`, gerada com Z3 e revalidada com cvc5 |
-| Faixas irmãs (incisos de uma tabela de valores ou datas) com buraco ou sobreposição | `faixas-lacuna`, `faixas-sobreposicao`, `faixas-lacuna-fronteira`, `faixas-sobreposicao-fronteira` | Fórmula SMT-LIB `sat` com o valor-testemunha, revalidada com cvc5 |
-| Técnica legislativa da LC 95/1998 (artigo duplicado, número pulado, parágrafo único com irmãos etc.) | `designacao-duplicada`, `numeracao-lacuna`, `numero-reaproveitado`, `paragrafo-unico-com-irmaos`, `remissao-anterior-seguinte`, `marcador-inconstitucional` | Testes e amostras revisadas à mão |
+| O que aponta | Tipos de achado | Certificado | Como o achado é sustentado |
+|---|---|---|---|
+| Remissão a dispositivo da própria norma que não existe, foi revogado ou vetado, foi declarado inconstitucional ou está em outro ponto do artigo | `interna-inexistente`, `interna-revogada`, `interna-vetada`, `interna-inconstitucional`, `interna-deslocada` | não | Regex/parser + testes + conferência manual na fonte (dourado) |
+| Remissão a dispositivo de outra norma federal do acervo que não existe, ou que já não vigorava na data | `externa-inexistente`, `remissao-nao-vigente` | não | Regex/parser + grafo de vigência + testes + conferência na fonte |
+| Citação de ato com data que não bate com o ato de mesmo número no acervo | `citacao-data` | não | Regex + índice de atos do acervo + testes + conferência na fonte |
+| Data que não existe no calendário (31 de abril, 29 de fevereiro em ano comum) | `data-impossivel` | não | Regex + validade de calendário (provada à parte; ver [Experimentos](#experimentos-e-pilotos)) + testes + conferência na fonte |
+| Valor em algarismos diferente do valor por extenso | `extenso-divergente` | não | Regex + leitura do extenso + testes + conferência na fonte |
+| Condição que nenhum valor ou data satisfaz ("superior a X e inferior a Y" com X ≥ Y) | `condicao-impossivel` | SMT-LIB, revalidado no cvc5 | Fórmula SMT-LIB `unsat`, gerada com Z3 e revalidada com cvc5 |
+| Faixas irmãs (incisos de uma tabela de valores ou datas) com buraco ou sobreposição | `faixas-lacuna`, `faixas-sobreposicao`, `faixas-lacuna-fronteira`, `faixas-sobreposicao-fronteira` | SMT-LIB, revalidado no cvc5 | Fórmula SMT-LIB `sat` com o valor-testemunha, revalidada com cvc5 |
+| Técnica legislativa da LC 95/1998 (artigo duplicado, número pulado, parágrafo único com irmãos etc.) | `designacao-duplicada`, `numeracao-lacuna`, `numero-reaproveitado`, `paragrafo-unico-com-irmaos`, `remissao-anterior-seguinte`, `marcador-inconstitucional` | não | Regex/parser + testes + amostras revisadas à mão |
 
 Em resumo:
 
@@ -25,7 +25,7 @@ Em resumo:
   `smt2` do achado, e a CI a reexecuta no cvc5, um solver independente do Z3
   que a produziu. O certificado prova a fórmula; não prova que ela foi
   extraída corretamente do texto.
-- **O resto é sustentado por testes e pelo conjunto dourado**: 728 achados
+- **O resto é sustentado por testes e pelo conjunto dourado**: <!-- n:dourado.registros -->728<!-- /n --> registros
   conferidos à mão contra a fonte oficial, usados pela CI como catraca (um
   confirmado não pode sumir nem cair de confiança). O parser não tem prova
   formal.
@@ -35,6 +35,11 @@ Em resumo:
   parser. Os demais usos de Lean (modelos escritos à mão de trechos da CF/88
   e da Lei 14.133) e as provas de calendário estão em
   [Experimentos e pilotos](#experimentos-e-pilotos).
+- **Erros confirmados publicados:** a lista com fonte, evidência e
+  proveniência está em [`ERROS.md`](../../ERROS.md), gerada por
+  [`exportar_erros.py`](exportar_erros.py) junto com
+  [`results/counts.json`](../../results/counts.json). Os números entre
+  marcadores nesta página saem dessa contagem, e a CI falha se divergirem.
 
 ### Exemplo
 
