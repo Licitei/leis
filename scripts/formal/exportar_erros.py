@@ -10,9 +10,9 @@ Gera, a partir de arquivos versionados:
 
 Entradas:
 - scripts/formal/avaliacao/verificados.jsonl (só leitura);
-- results/status-normas.json, quando existe (gerado por status_normas.py com o
-  grafo de vigência). A coluna de status vai sempre para o CSV; em ERROS.md só
-  aparece quando alguma norma com erro confirmado tem status;
+- results/status-normas.json (situação de cada norma federal na fonte oficial,
+  gerado por status_normas.py; falha se faltar norma federal confirmada;
+  estaduais e municipais ficam `nao-informada`);
 - os arquivos do acervo, para as contagens.
 
 Números nos READMEs: cada número público fica entre marcadores
@@ -86,14 +86,9 @@ def carregar_dourado() -> list[dict]:
     return [json.loads(l) for l in DOURADO.read_text(encoding="utf-8").splitlines() if l.strip()]
 
 
-def carregar_status_meta() -> dict:
-    if not STATUS.is_file():
-        return {}
-    return json.loads(STATUS.read_text(encoding="utf-8"))
-
-
 def carregar_status() -> dict[str, str]:
-    return carregar_status_meta().get("normas", {})
+    normas = json.loads(STATUS.read_text(encoding="utf-8"))["normas"]
+    return {k: v["situacao"] for k, v in normas.items()}
 
 
 def preenchido(r: dict, campo: str) -> bool:
@@ -134,7 +129,7 @@ def contar(registros: list[dict], acervo: dict, status: dict[str, str]) -> dict:
             "por_origem": dict(sorted(Counter(r.get("origem") or "sem origem" for r in conf).items())),
             "cobertura_campos": {c: sum(1 for r in conf if preenchido(r, c)) for c in campos},
             "status_norma": dict(
-                sorted(Counter(status.get(r["norma_arquivo"]) or "sem status" for r in conf).items())
+                sorted(Counter(status.get(r["norma_arquivo"], "nao-informada") for r in conf).items())
             ),
         },
     }
@@ -157,7 +152,7 @@ def linhas_csv(registros: list[dict], status: dict[str, str]) -> list[dict]:
             "corrigido_depois": "" if r.get("corrigido_depois") in (None, "desconhecido") else r["corrigido_depois"],
             "origem": r.get("origem") or "",
             "metodo": metodo(r["tipo"]),
-            "status_norma": status.get(r["norma_arquivo"], ""),
+            "status_norma": status.get(r["norma_arquivo"], "nao-informada"),
         })
     return out
 
@@ -181,7 +176,7 @@ def celula(s: str, limite: int = 0) -> str:
     return s
 
 
-def gerar_erros_md(c: dict, linhas: list[dict], meta_status: dict) -> str:
+def gerar_erros_md(c: dict, linhas: list[dict]) -> str:
     d, e = c["dourado"], c["erros_confirmados"]
     pv = d["por_veredito"]
     out = [
@@ -255,31 +250,33 @@ def gerar_erros_md(c: dict, linhas: list[dict], meta_status: dict) -> str:
         "conversão (a cópia local errou e a fonte oficial não) não entra nesta lista: fica no dourado",
         f"com veredito `erro-de-captura` ({fmt(pv['erro-de-captura'])} registros).",
         "",
+        "## Situação da norma",
+        "",
+        "`status_norma` vem de [`results/status-normas.json`](results/status-normas.json), gerado por",
+        "`scripts/formal/status_normas.py` com a URL e a data de cada consulta. Federais: dados abertos do",
+        "Senado; `revogada` quando o campo `situacao` é R (a declaração de revogação fica em `senado_vide`),",
+        "`vigencia-encerrada` quando o Senado registra \"Declaração de Vigência Encerrada\",",
+        "`sem-revogacao-expressa` quando não registra nenhum dos dois (o Senado não afirma vigência).",
+        "Estaduais e municipais: `nao-informada`, sem consulta. Erro em norma revogada continua erro da fonte oficial.",
+        "",
+        "| Situação | Registros confirmados |",
+        "|---|---:|",
     ]
-    com_status = any(l["status_norma"] for l in linhas)
-    if com_status:
-        out += [
-            "`status_norma` vem do grafo de vigência do verificador, consultado em "
-            f"{meta_status.get('data')} por `scripts/formal/status_normas.py`. O grafo cobre só "
-            f"normas-piloto: {meta_status.get('normas_no_grafo')} das "
-            f"{meta_status.get('normas_consultadas')} normas com erro confirmado estão nele. "
-            "Para as demais a coluna fica vazia; o status não é adivinhado.",
-            "",
-        ]
+    for s, n in e["status_norma"].items():
+        out.append(f"| `{s}` | {n} |")
     out += [
+        "",
         "## Lista",
         "",
-        "| Ref | Tipo | Esfera | Norma | Trecho | Fonte | Introduzido por | Corrigido depois | Origem | Método |"
-        + (" Status da norma |" if com_status else ""),
-        "|---|---|---|---|---|---|---|---|---|---|" + ("---|" if com_status else ""),
+        "| Ref | Tipo | Esfera | Norma | Trecho | Fonte | Introduzido por | Corrigido depois | Origem | Método | Status da norma |",
+        "|---|---|---|---|---|---|---|---|---|---|---|",
     ]
     for l in linhas:
         fonte = f"[fonte]({l['fonte_url']})" if l["fonte_url"] else ""
         out.append(
             f"| {l['ref']} | `{l['tipo']}` | {l['esfera']} | [{celula(Path(l['norma']).stem)}]({l['norma']}) | "
             f"{celula(l['trecho'], 160)} | {fonte} | {celula(l['introduzido_por'], 80)} | "
-            f"{celula(l['corrigido_depois'], 80)} | {l['origem']} | {l['metodo']} |"
-            + (f" {l['status_norma']} |" if com_status else "")
+            f"{celula(l['corrigido_depois'], 80)} | {l['origem']} | {l['metodo']} | {l['status_norma']} |"
         )
     out += ["", "A evidência completa de cada registro está no CSV e no dourado."]
     return "\n".join(out) + "\n"
@@ -340,13 +337,17 @@ def preencher_marcadores(c: dict) -> None:
 def gerar() -> dict[Path, str]:
     registros = carregar_dourado()
     status = carregar_status()
+    faltam = {r["norma_arquivo"] for r in registros if r["veredito"] == "confirmado"}
+    faltam = sorted(n for n in faltam if n.startswith("federal/") and n not in status)
+    if faltam:
+        raise SystemExit(f"{STATUS.relative_to(RAIZ)} sem {', '.join(faltam)}; rode scripts/formal/status_normas.py")
     acervo = cobertura.contar_acervo(RAIZ)
     c = contar(registros, acervo, status)
     linhas = linhas_csv(registros, status)
     return {
         SAIDA_COUNTS: json.dumps(c, ensure_ascii=False, indent=2) + "\n",
         SAIDA_CSV: gerar_csv(linhas),
-        SAIDA_ERROS: gerar_erros_md(c, linhas, carregar_status_meta()),
+        SAIDA_ERROS: gerar_erros_md(c, linhas),
         SAIDA_COBERTURA: cobertura.renderizar(acervo),
     }
 
