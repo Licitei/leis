@@ -1,3 +1,12 @@
+//! Grafo de vigência por dispositivo, inclusive medidas provisórias.
+//!
+//! No grafo, caducidade e rejeição encerram as versões originadas na MP no
+//! intervalo semiaberto (encerramento em D vale até D inclusive e termina
+//! em D + 1). A redação anterior reabre se era a última eficaz antes da MP,
+//! preservando substituições posteriores independentes (como a da LC
+//! 198/2023 sobre a MP 1.167/2023). Em conversão, a lei conversora sustenta
+//! a redação a partir de sua vigência.
+
 use crate::anotacoes::{mapa_linhas, LinhaAnotada, OperacaoAnotacao};
 use crate::estrutura;
 use crate::instrucoes;

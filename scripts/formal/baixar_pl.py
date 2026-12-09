@@ -1,4 +1,14 @@
 #!/usr/bin/env python3
+"""Baixa o inteiro teor de um projeto de lei.
+
+`baixar_pl.py` recebe sigla, número, ano e casa, consulta as APIs abertas
+da Câmara ou do Senado com espera por hospedeiro e novas tentativas, baixa o
+inteiro teor e converte PDF, DOCX ou HTML para texto em
+`~/.cache/ci-tmp/leis-formal/pl/<sigla-numero-ano>/`. A conversão preserva
+quebras de linha e rótulos estruturais, mas não reconstrói numeração omitida
+na fonte.
+"""
+
 import argparse
 import html.parser
 import json

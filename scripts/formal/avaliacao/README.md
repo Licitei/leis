@@ -1,6 +1,6 @@
 # Conjunto dourado de avaliação
 
-`verificados.jsonl` é um conjunto dourado com 742 achados conferidos manualmente contra fontes oficiais. Cada registro guarda, entre outros campos:
+`verificados.jsonl` é um conjunto dourado com <!-- n:dourado.registros -->742<!-- /n --> achados conferidos manualmente contra fontes oficiais. Cada registro guarda, entre outros campos:
 
 - `id`: número do caso **dentro do tipo**. Os lotes de revisão numeraram seus casos a partir de zero, então o mesmo `id` aparece em tipos diferentes; a referência estável é `tipo:id` (a mesma da linha de base). O avaliador recusa um dourado com `tipo:id` repetido;
 - `tipo`: o tipo de achado emitido pelo scanner;
@@ -12,14 +12,7 @@
 
 ## Como avaliar uma varredura
 
-Na raiz do repositório:
-
-```sh
-cargo run --release --manifest-path scripts/formal/Cargo.toml --bin avaliar -- \
-  achados.jsonl \
-  scripts/formal/avaliacao/verificados.jsonl \
-  --linha-de-base scripts/formal/avaliacao/linha-de-base.json
-```
+O comando está em [`../README.md`](../README.md#uso).
 
 A correspondência entre achados e registros verificados usa primeiro a chave exata `(tipo, path, trecho)`. A linha do arquivo **não** participa da chave: uma edição da norma pode deslocar o trecho sem apagar o problema lógico. Ocorrências repetidas com a mesma chave são tratadas como um único caso dourado; se alguma ocorrência da varredura está em `alta`, a chave conta como encontrada em `alta`.
 
@@ -43,8 +36,6 @@ Alguns tipos têm a confiança limitada por construção: `faixas-lacuna-frontei
 Usa-se a data em que a revogação passa a valer, não a data de assinatura do ato revogador: com vacatio, a assinatura anterior à redação remetente não prova que o alvo já estava revogado. As supressões continuam as mesmas (texto riscado, redação anterior/posterior, cláusulas de transição e de escolha de regime, cláusula revogatória). Fora dessas condições o achado continua em `baixa`, e o achado promovido traz o campo `revogacao_por_nota` com o ato, a norma resolvida e a data usada.
 
 Um `confirmado` de `remissao-nao-vigente` que, por construção, não atende às duas condições leva `confianca_minima: "baixa"` no dourado; o avaliador aceita esse valor apenas para este tipo. Sem esse campo, um confirmado deste tipo abaixo de `alta` conta como rebaixado.
-
-Na varredura de 9 de dezembro de 2026 o tipo tem 5 achados (3 chaves), todos da LDO 2020 (Lei nº 13.898/2019, art. 152) remetendo aos incisos I e II do § 14 do art. 166 da Constituição, revogados pela EC nº 100/2019. Os três foram conferidos no Planalto e estão no dourado como confirmados com `confianca_minima: "baixa"`: a nota do alvo é explícita, mas a vigência da EC 100 vem do índice como estimada pela promulgação, então o achado não sobe para `alta`. O tipo depende do grafo-piloto, que cobre poucas normas, o que explica o volume pequeno.
 
 O avaliador informa:
 

@@ -1,3 +1,6 @@
+//! Leitura de valores por extenso (`extenso-divergente`).
+//! Regras e limites da leitura: doc do crate em `main.rs`, seção "Extenso".
+
 use crate::estrutura::Norma;
 use regex::Regex;
 use std::collections::HashSet;

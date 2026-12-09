@@ -82,32 +82,11 @@ posterior e repete a redação antiga. Para constituições e leis orgânicas se
 metadados, o ano vem do nome do arquivo. O avaliador trata `media` como teto do
 tipo.
 
-## Resultado da varredura de dezembro de 2026
+## Casos conferidos
 
-| Âncora | media | baixa |
-|---|---|---|
-| aposentadoria-compulsoria-75 | 12 | 10 |
-| autorizacao-previa-processo-governador | 3 | 5 |
-| estabilidade-tres-anos | 2 | 1 |
-| imunidade-processual-deputado-estadual | 1 | 5 |
-| reeleicao-chefe-executivo | 2 | 2 |
-
-Amostra conferida na fonte oficial e registrada no dourado
-(`avaliacao/verificados.jsonl`, `conflito-constitucional:0` a `:10`):
-
-| Caso | Âncora | Veredito | Fonte |
-|---|---|---|---|
-| Constituição do AM, art. 111, § 1º, II | aposentadoria | confirmado | ALEAM, compilada até a EC 137/2024 |
-| Lei Orgânica de Fortaleza, art. 124, II | aposentadoria | confirmado | PGM Fortaleza, até a Emenda 14/2017 |
-| Lei Orgânica de Curitiba, art. 91, III | aposentadoria | falso-positivo | redação anterior; o art. 91 vigente remete à CF (Emenda 15/2011) |
-| Lei Orgânica de Curitiba, art. 92 | estabilidade | falso-positivo | redação anterior; o art. 92 vigente diz três anos |
-| Constituição do RJ, art. 90 | estabilidade | confirmado | ALERJ, atualizada até a EC 71/2017 |
-| Lei Orgânica de Aracaju, art. 69 | estabilidade | confirmado | Câmara de Aracaju, até a Emenda 72 |
-| Constituição de GO, art. 39 | governador | confirmado | Casa Civil de GO (redação da EC 46/2010) |
-| Constituição de PE, art. 39 | governador | confirmado | ALEPE; reescrito pela EC 68/2025 com a mesma condição |
-| Constituição do PI, art. 104 | governador | confirmado | SAPL da ALEPI, sem nota da ADI 4.798 |
-| Constituição de PE, art. 8º, § 1º | deputado estadual | confirmado | ALEPE |
-| Constituição de MT, art. 58, parágrafo único | reeleição | confirmado | ALMT, compilada até a EC 115/2023 |
+Os casos conferidos na fonte oficial estão no dourado
+(`avaliacao/verificados.jsonl`, tipo `conflito-constitucional`); os confirmados
+aparecem em [`ERROS.md`](../../ERROS.md) com fonte e trecho.
 
 Não entraram no dourado, por falta de fonte oficial atualizada ou de certeza
 sobre a vigência: Constituição de MS (o PDF da ALEMS no acervo é o texto de

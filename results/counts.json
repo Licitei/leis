@@ -517,7 +517,7 @@
         "inconclusivo": 1,
         "total": 156,
         "confirmados_unicos": 139,
-        "metodo": "regex+Kani"
+        "metodo": "regex"
       },
       "extenso-divergente": {
         "confirmado": 202,
@@ -623,8 +623,7 @@
     },
     "por_metodo": {
       "SMT": 16,
-      "regex": 466,
-      "regex+Kani": 139
+      "regex": 605
     },
     "por_origem": {
       "lei": 211,

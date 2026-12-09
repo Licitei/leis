@@ -6,52 +6,48 @@ Contagem dos arquivos `.md` em `federal/`, `estaduais/` e `municipais/`, as mesm
 normas que a varredura do verificador lê. A presença de um arquivo não certifica
 integralidade nem vigência.
 
-**Alvo:** o repositório não define meta de cobertura por esfera ou UF. A coluna
-"alvo" fica vazia até existir uma meta com fonte; a lacuna em relação ao alvo
-não é calculada.
-
 ## Por esfera
 
-| Esfera | Normas | Alvo | Lacuna |
-|---|---:|---:|---:|
-| federal | 100.035 |  |  |
-| estaduais | 119.964 |  |  |
-| municipais | 12.849 |  |  |
-| **total** | **232.848** | | |
+| Esfera | Normas |
+|---|---:|
+| federal | 100.035 |
+| estaduais | 119.964 |
+| municipais | 12.849 |
+| **total** | **232.848** |
 
 ## Por UF
 
 Estaduais: 27 UFs com normas. Municipais: 27 municípios com normas, agrupados pela UF do código IBGE.
 
-| UF | Estaduais | Municipais | Alvo |
-|---|---:|---:|---:|
-| AC | 1.681 | 0 | |
-| AL | 6 | 14 | |
-| AM | 10 | 2 | |
-| AP | 26 | 0 | |
-| BA | 14.379 | 1 | |
-| CE | 112 | 2 | |
-| DF | 10 | 0 | |
-| ES | 23 | 1 | |
-| GO | 9.669 | 5.319 | |
-| MA | 7 | 0 | |
-| MG | 65.933 | 19 | |
-| MS | 3.287 | 0 | |
-| MT | 338 | 0 | |
-| PA | 86 | 5 | |
-| PB | 3 | 1 | |
-| PE | 2.352 | 1 | |
-| PI | 3 | 0 | |
-| PR | 62 | 1 | |
-| RJ | 1.662 | 0 | |
-| RN | 64 | 1 | |
-| RO | 4 | 2 | |
-| RR | 2 | 1 | |
-| RS | 17 | 1 | |
-| SC | 269 | 0 | |
-| SE | 23 | 2 | |
-| SP | 19.906 | 7.476 | |
-| TO | 30 | 0 | |
+| UF | Estaduais | Municipais |
+|---|---:|---:|
+| AC | 1.681 | 0 |
+| AL | 6 | 14 |
+| AM | 10 | 2 |
+| AP | 26 | 0 |
+| BA | 14.379 | 1 |
+| CE | 112 | 2 |
+| DF | 10 | 0 |
+| ES | 23 | 1 |
+| GO | 9.669 | 5.319 |
+| MA | 7 | 0 |
+| MG | 65.933 | 19 |
+| MS | 3.287 | 0 |
+| MT | 338 | 0 |
+| PA | 86 | 5 |
+| PB | 3 | 1 |
+| PE | 2.352 | 1 |
+| PI | 3 | 0 |
+| PR | 62 | 1 |
+| RJ | 1.662 | 0 |
+| RN | 64 | 1 |
+| RO | 4 | 2 |
+| RR | 2 | 1 |
+| RS | 17 | 1 |
+| SC | 269 | 0 |
+| SE | 23 | 2 |
+| SP | 19.906 | 7.476 |
+| TO | 30 | 0 |
 
 ## Por ano
 

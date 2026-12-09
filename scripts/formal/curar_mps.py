@@ -1,4 +1,22 @@
 #!/usr/bin/env python3
+"""Cura a tabela dados/mps.jsonl de medidas provisórias.
+
+`dados/mps.jsonl` é a tabela curada das medidas provisórias editadas desde a
+EC 32/2001. Cada linha contém número, ano, data de edição, desfecho
+(`convertida`, `caducada`, `rejeitada`, `revogada` ou `em-tramitacao`),
+evidência textual e fonte. `curar_mps.py` reconstrói a tabela a partir do
+acervo local, da API de proposições da Câmara e dos arquivos anuais de
+tramitação de dados abertos, com cache em
+`~/.cache/ci-tmp/leis-formal/mps/`. Não sobrescreva a tabela automaticamente
+sem revisar as mudanças: a fonte oficial expõe arquivamento e tramitações
+administrativas que não equivalem necessariamente a perda de eficácia.
+Quando não há ato declaratório nem desfecho explícito localizado, o script
+pode marcar `estimado: true` e calcular o prazo de 120 dias a partir da
+apresentação/publicação; essa data é operacional para o grafo, mas não
+substitui o ato declaratório. O cache do grafo guarda uma impressão da
+tabela e é reconstruído quando ela muda.
+"""
+
 import argparse
 import csv
 import gzip

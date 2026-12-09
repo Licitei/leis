@@ -1,3 +1,79 @@
+//! Varredura do acervo e emissão dos achados em JSONL.
+//!
+//! Citações e datas: A comparação observa as séries históricas de leis
+//! (1946), decretos-leis (1965), leis complementares (1967), decretos
+//! (1991), emendas constitucionais (1992) e medidas provisórias (2001). Ano
+//! abreviado é resolvido pelo índice entre 19xx e 20xx. Uma MP sem sufixo
+//! exige reedição única na data ou ano indicado. A esfera no nome do
+//! arquivo prevalece sobre a do diretório. Em casos de reutilização de
+//! número ou possível citação local, o índice pode não identificar o ato
+//! pretendido. Uma data exata com número vizinho sugere troca do número,
+//! mas o índice não distingue erro do texto de erro do metadado. Datas
+//! impossíveis são checadas também nos blocos citados. Número de ato
+//! imediatamente antes da data não é dia do mês.
+//!
+//! Origem provável de captura: Divergências por extenso e faixas em medidas
+//! provisórias federais de 1999–2000, incluindo reedições, saem em
+//! confiança média com `origem_provavel: "captura"`. Esse bloco do acervo
+//! concentra transcrições republicadas com perda sistemática de dígitos e
+//! quebras; a marcação evita apresentar esses artefatos como erro da lei.
+//! Datas impossíveis e divergências de citação permanecem como erro
+//! potencial da norma porque o mesmo bloco também contém casos confirmados
+//! na fonte oficial.
+//!
+//! Remissões reversas: A varredura grava
+//! `~/.cache/ci-tmp/leis-formal/remissoes-reversas.jsonl`. Cada linha
+//! registra quem cita cada dispositivo: citante, arquivo, linha, trecho,
+//! alvo canônico, norma-alvo resolvida no acervo, escopo e marcadores de
+//! texto riscado ou redação anterior/posterior. O arquivo é um artefato de
+//! varredura, não uma fonte versionada; ele é recriado a cada execução
+//! completa e serve ao `lint-pl` por `--indice-reverso`.
+//!
+//! `remissao-nao-vigente` usa o
+//! grafo-piloto quando a norma citada faz parte dele. Ele aponta uma
+//! remissão de texto vigente para alvo que, na data da redação remetente
+//! (ou, na falta dessa reconstrução, na data da norma), já estava revogado
+//! ou caducado. Alvos anteriores à primeira redação conhecida do grafo não
+//! viram achado: fontes consolidadas começam em uma redação posterior e não
+//! comprovam que o dispositivo faltava na data remetente. Referências
+//! riscadas, de redação anterior/posterior ou acompanhadas de marcadores
+//! transitórios como “revogado”, “redação anterior” e “transição” são
+//! suprimidas. Também são suprimidas remissões dentro de cláusulas de
+//! transição ou de escolha de regime, inclusive contextos como “contratos
+//! celebrados”, “contratos em execução”, “continuarão regidos”, “permanecem
+//! regidos”, “na vigência da Lei”, regras no estilo dos arts. 190 e 191 da
+//! Lei nº 14.133 e alternância expressa entre a Lei nº 8.666 e a Lei nº
+//! 14.133 para licitações ou contratos. Nessas cláusulas a referência à
+//! norma revogada costuma ser a regra de transição pretendida, não um erro
+//! de vigência. Remissões que formam a própria cláusula revogatória da
+//! norma citante também não viram achado, inclusive itens enumerados abaixo
+//! de um caput como “Revogam-se”. O que resta é emitido em `baixa`, salvo
+//! quando o alvo traz nota explícita de revogação no próprio texto e a data
+//! em que essa revogação passou a valer é exata e anterior à redação
+//! remetente: aí o achado sai em `alta`, com o campo `revogacao_por_nota`.
+//! Regras e casos conferidos em
+//! `scripts/formal/avaliacao/README.md` (seção "Tetos de confiança por tipo").
+//!
+//! Extenso (`src/extenso.rs`): Grupos de até 999 e escalas usam ordem decrescente. Zero vale
+//! isoladamente e 10 a 19 encerram o grupo. A leitura aceita escalas
+//! compostas históricas e reconhece o ponto decimal em agrupamentos
+//! válidos. Depois de "inteiros", dez a noventa e nove "décimos" são lidos
+//! como centésimos ("um inteiro e setenta e três décimos" = 1,73), única
+//! leitura que não excede a unidade. Valores em cruzeiros ficam fora da
+//! leitura de reais. Glosas, frações capturadas parcialmente e percentuais
+//! junto a remissões exigem cautela. Em achados já revisados, a chave
+//! mantém o trecho capturado.
+//!
+//! `extenso-divergente` também cobre um número por extenso malformado
+//! quando o parêntese só contém vocabulário numérico e a unidade esperada.
+//! Nesse caso, `motivo` é `extenso-malformado` e `extenso` é nulo. Redações
+//! históricas e leituras ambíguas por omissão da unidade monetária saem com
+//! confiança média, assim como um `mil` duplicado cuja remoção recupera o
+//! valor em algarismos. No conjunto dourado, um confirmado com
+//! `confianca_minima: "media"` continua sujeito à catraca se desaparecer ou
+//! cair abaixo de média. Esse campo registra a expectativa das redações
+//! históricas revisadas.
+
 mod anotacoes;
 mod condicoes;
 mod constituicao;
