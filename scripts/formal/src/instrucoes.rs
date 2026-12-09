@@ -59,7 +59,7 @@ fn ruido_pdf(t: &str) -> bool {
         || (x.starts_with("PL n.") && x.len() < 30)
 }
 
-static RE_LINK_MD: LazyLock<Regex> =
+pub(crate) static RE_LINK_MD: LazyLock<Regex> =
     LazyLock::new(|| crate::compilar_regex(r"\[([^\]]+)\]\([^)]+\)"));
 
 static RE_INICIO_ART: LazyLock<Regex> =

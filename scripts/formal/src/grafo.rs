@@ -260,6 +260,7 @@ static NOME_FEDERAL: LazyLock<Regex> = LazyLock::new(|| {
     )
 });
 
+#[derive(Clone)]
 struct AtoResolvido {
     norma_id: String,
     regra: RegraVigencia,
@@ -437,16 +438,6 @@ impl IndiceAtos {
     }
 }
 
-impl Clone for AtoResolvido {
-    fn clone(&self) -> Self {
-        Self {
-            norma_id: self.norma_id.clone(),
-            regra: self.regra.clone(),
-            instrucoes: self.instrucoes.clone(),
-        }
-    }
-}
-
 #[derive(Clone)]
 struct Evento {
     estado: EstadoDispositivo,
@@ -608,7 +599,7 @@ fn coletar_eventos(
                         continue;
                     };
                     let (ato_ref, mut inicio, mut efeitos, achou, regra_resolvida) =
-                        match indice.resolver_opt(&ato_c.tipo, &ato_c.numero, ato_c.ano) {
+                        match indice.resolver(&ato_c.tipo, &ato_c.numero, ato_c.ano) {
                             Some(r) => {
                                 let rotulo = ato_c.bruto.clone();
                                 (
@@ -740,7 +731,7 @@ fn coletar_eventos(
                     }
                     if achou {
                         if let Some(resolvido) =
-                            indice.resolver_opt(&ato_c.tipo, &ato_c.numero, ato_c.ano)
+                            indice.resolver(&ato_c.tipo, &ato_c.numero, ato_c.ano)
                         {
                             if let Some(inst) = resolvido.instrucoes.iter().find(|x| {
                                 instrucoes::alvo_casa_norma_id(&norma_id, &x.alvo)
@@ -900,7 +891,7 @@ fn coletar_eventos(
                     continue;
                 }
                 let clausula = format!("entra em vigor {redacao}");
-                let calculado = vigencia::inicio_de_clausula(
+                let (calculado, _) = vigencia::calcular_inicio(
                     &publicacao_propria,
                     &clausula,
                     Some(norma_id.clone()),
@@ -963,16 +954,6 @@ fn coletar_eventos(
         *eventos = finais;
     }
     (por_cam, divergencias)
-}
-
-trait ResolverOpt {
-    fn resolver_opt(&mut self, tipo: &str, numero: &str, ano: Option<u32>) -> Option<AtoResolvido>;
-}
-
-impl ResolverOpt for IndiceAtos {
-    fn resolver_opt(&mut self, tipo: &str, numero: &str, ano: Option<u32>) -> Option<AtoResolvido> {
-        self.resolver(tipo, numero, ano)
-    }
 }
 
 static RE_ROTULO_PAR: LazyLock<Regex> = LazyLock::new(|| {

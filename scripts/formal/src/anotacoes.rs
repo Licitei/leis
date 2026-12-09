@@ -46,8 +46,6 @@ pub struct LinhaAnotada {
 }
 
 static LINK: LazyLock<Regex> = LazyLock::new(|| crate::compilar_regex(r"\[([^\]]*)\]\(([^)]*)\)"));
-static HTML: LazyLock<Regex> = LazyLock::new(|| crate::compilar_regex(r"</?[a-zA-Z][^>]*>"));
-static ESCAPE: LazyLock<Regex> = LazyLock::new(|| crate::compilar_regex(r"\\([-.*_()\[\]#+!>|`])"));
 static PAREN: LazyLock<Regex> = LazyLock::new(|| crate::compilar_regex(r"\(([^()]*)\)"));
 static ATO: LazyLock<Regex> = LazyLock::new(|| {
     crate::compilar_regex(concat!(
@@ -201,9 +199,9 @@ fn limpar_markdown(bruto: &str) -> (String, Vec<(String, String)>, bool) {
     for c in LINK.captures_iter(bruto) {
         links.push((c[1].to_string(), c[2].to_string()));
     }
-    let sem_html = HTML.replace_all(bruto, "");
+    let sem_html = crate::estrutura::HTML.replace_all(bruto, "");
     let com_links = LINK.replace_all(&sem_html, |c: &regex::Captures| c[1].to_string());
-    let s = ESCAPE.replace_all(&com_links, "$1");
+    let s = crate::estrutura::ESCAPE.replace_all(&com_links, "$1");
     let t = s.trim();
     let riscado = t.starts_with("~~") || t.starts_with("\"~~") || t.starts_with("“~~");
     let s: String = s

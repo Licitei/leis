@@ -113,7 +113,7 @@ pub fn parse_iso(s: &str) -> Option<i64> {
     Some(nucleo::dias(a as i64, m as i64, d as i64))
 }
 
-fn mes_num(s: &str) -> Option<i64> {
+pub(crate) fn mes_num(s: &str) -> Option<i64> {
     let s = s.to_lowercase().replace('ç', "c");
     [
         "janeiro",
@@ -140,8 +140,6 @@ static RE_DATA_NUM: LazyLock<Regex> = LazyLock::new(|| {
 static RE_DATA_EXT: LazyLock<Regex> = LazyLock::new(|| {
     crate::compilar_regex(r"(?i)(\d{1,2})(?:º|°)?\s+de\s+([[:alpha:]çÇ]+)\s+de\s+(\d{4})")
 });
-static RE_LINK_MD: LazyLock<Regex> =
-    LazyLock::new(|| crate::compilar_regex(r"\[([^\]]+)\]\([^)]+\)"));
 static RE_ENTRA: LazyLock<Regex> =
     LazyLock::new(|| crate::compilar_regex(r"(?i)\bentra(?:rá)?\s+em\s+vigor\b"));
 static RE_EFEITOS: LazyLock<Regex> =
@@ -197,7 +195,9 @@ pub fn data_numerica(s: &str) -> Option<(i64, String)> {
 }
 
 fn texto_sem_links(texto: &str) -> String {
-    RE_LINK_MD.replace_all(texto, "$1").replace("\r\n", "\n")
+    crate::instrucoes::RE_LINK_MD
+        .replace_all(texto, "$1")
+        .replace("\r\n", "\n")
 }
 
 pub fn data_publicacao(texto: &str, meta: &HashMap<String, String>) -> DataJuridica {
@@ -296,7 +296,7 @@ fn numerais_por_extenso(s: &str) -> String {
     out
 }
 
-fn calcular_inicio(
+pub fn calcular_inicio(
     publi: &DataJuridica,
     clausula: &str,
     fundamento: Option<String>,
@@ -447,14 +447,6 @@ fn clausulas(texto: &str, re: &LazyLock<Regex>) -> Vec<String> {
         }
     }
     out
-}
-
-pub fn inicio_de_clausula(
-    publi: &DataJuridica,
-    clausula: &str,
-    fundamento: Option<String>,
-) -> DataJuridica {
-    calcular_inicio(publi, clausula, fundamento).0
 }
 
 pub fn vigencia_padrao(
