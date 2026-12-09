@@ -106,18 +106,34 @@ acima se aplica a cada linha.
 | `transicao_cbs_combustivel_2027_2028_so_adct127` | para combustíveis do regime específico, a redução da CBS em 2027–2028 só tem fonte no ADCT; o modelo não julga constitucionalidade | ADCT, art. 127; LC 214, art. 347 |
 | `transicao_vazia_fora_2026_2028`, `reducao_vazia_fora_2029_2032` | fora das janelas, nenhuma regra de transição dispara | ADCT, arts. 125–128 |
 | `reducao_icms_iss_2029_2032_adct128_e_lc214_confluem` | "9/10 das alíquotas" e "reduzidas em 10%" dão os mesmos percentuais em 2029–2032 | ADCT, art. 128; LC 214, arts. 501 e 508 |
+| `soma_ibs_cbs_2026_um_por_cento` | em 2026, IBS estadual (0,1%) + CBS (0,9%) somam 1,0% | ADCT, art. 125; LC 214, arts. 343 e 346 |
+| `soma_ibs_cbs_2027_2028_neutra` | fora dos combustíveis do regime específico, em 2027–2028 IBS estadual + IBS municipal + CBS somam a alíquota de referência | ADCT, art. 127; LC 214, arts. 344 e 347 |
 
 Os defeitos textuais da LC 214 no dourado (`data-impossivel:146`,
 `interna-deslocada:91`, `citacao-data:180`) ficam com o Rust e o dourado, não
 com o Lean.
+
+### `Formal/Lindb.lean`
+
+| Teorema | O que o modelo afirma | Dispositivo |
+|---|---|---|
+| `vigencia_lc95_art8par1` | contar o dia da publicação e o último dia e começar no dia seguinte dá vigência em publicação + prazo, em dias corridos | LC 95/1998, art. 8º, § 1º |
+| `lindb_art1_padrao_45` | aplicada por analogia a regra da LC 95, os 45 dias da LINDB dão vigência em publicação + 45 | LINDB, art. 1º, caput |
+| `lindb_art1par3_republicacao_reinicia`, `lindb_art1par4_republicacao_na_vigencia_nao_reinicia` | republicar antes da vigência reinicia o prazo; republicar já na vigência não reinicia (o § 4º, correção como lei nova, fica fora do modelo de prazo) | LINDB, art. 1º, §§ 3º e 4º |
+| `exemplo_vacatio_lei13964` | a Lei 13.964/2019, publicada em 24/12/2019 com 30 dias de vacatio, vigora a partir de 23/1/2020 | Lei 13.964/2019; LC 95/1998, art. 8º, § 1º |
+| `lindb_art2par3_sem_repristinacao_automatica`, `lindb_art2par3_repristinacao_expressa` | lei revogada só volta a vigorar com restauração expressa | LINDB, art. 2º, § 3º |
+| `divergencia_lindb_vs_repristinacao_automatica` | na cadeia A ← B ← C sem cláusula expressa, a LINDB mantém A fora de vigor, e a semântica ingênua de repristinação automática a declararia vigente | LINDB, art. 2º, § 3º |
+| `lindb_art2par2_disposicao_a_par_nao_revoga` | disposição geral ou especial a par das existentes não muda a vigência da anterior | LINDB, art. 2º, § 2º |
 
 ## Trava de ponte (`verificar_ponte_lean.py`)
 
 Confere, contra os arquivos em `federal/`, que cada `Fonte` declarada nos
 módulos aponta para arquivo e linhas existentes, que os prazos numéricos do
 art. 55 e os valores em centavos das tabelas do art. 182 batem com o texto, e
-que as âncoras literais da LC 123, LC 238, EC 132 e LC 214 estão onde o modelo
-diz. A contagem de cada grupo sai na linha `ponte texto -> Lean ok: …` do
+que as âncoras literais da LC 123, LC 238, EC 132, LC 214, LINDB, LC 95/1998 e Lei
+13.964/2019 estão onde o modelo diz. `testes/test_ponte_lean_mutacao.py` confere
+que a trava falha quando o prazo de 45 dias ou uma linha de `Fonte` em
+`Lindb.lean` é alterado. A contagem de cada grupo sai na linha `ponte texto -> Lean ok: …` do
 próprio script. A trava não prova que a tradução de frases em português para
 predicados Lean é fiel; isso continua sendo revisão humana, a partir das
 `Fonte`s declaradas em cada regra.
@@ -128,4 +144,5 @@ edital (art. 55, § 1º), regulamentos infralegais, cota reservada (LC 123,
 art. 48, III), programa de integridade na reabilitação, feriados locais
 (parâmetro `feriado`), diferença de base entre as alíquotas da LC 214 e do
 ADCT, art. 128, extinção em 2033 (ADCT, art. 129), compensações e regimes
-diferenciados.
+diferenciados, prazos em meses ou anos na vacatio, efeitos de lei nova da
+LINDB, art. 1º, § 4º, e efeitos de declaração de inconstitucionalidade.

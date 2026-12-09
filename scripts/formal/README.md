@@ -112,7 +112,7 @@ Nenhum deles alimenta os achados em JSONL ou o conjunto dourado:
 
 - a lista das provas Kani do núcleo puro (`src/nucleo.rs`);
 - modelos em Lean 4, escritos à mão, de trechos da Lei 14.133/2021, dos
-  Decretos do art. 182, da LC 123/2006, da LC 238/2026 e da EC 132/2023 ×
-  LC 214/2025 (`lean/`). O kernel prova propriedades desses modelos; a
+  Decretos do art. 182, da LC 123/2006, da LC 238/2026, da EC 132/2023 ×
+  LC 214/2025 e da LINDB com a LC 95/1998 (`lean/`). O kernel prova propriedades desses modelos; a
   fidelidade do modelo ao texto depende de revisão humana, e
   `verificar_ponte_lean.py` confere só coordenadas e valores contra `federal/`.

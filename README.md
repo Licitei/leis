@@ -28,7 +28,7 @@ Leis, decretos e outros atos copiados de fontes oficiais, em edições originais
 
 - A maior parte dos tipos é achada por expressões regulares e um parser da estrutura da norma, e cada caso listado em ERROS.md é confirmado à mão na fonte oficial ([taxa de acerto por tipo](ERROS.md#precisão-por-tipo-no-dourado)).
 - Só `condicao-impossivel` e `faixas-*` têm certificado do solver cvc5: ele confere a conta emitida pelo programa, não a leitura do texto. O Kani prova só a aritmética de datas, algarismos romanos, valores em reais e intervalos.
-- Lean é experimental, separado da detecção: prova propriedades de modelos escritos à mão de trechos de leis.
+- Lean é experimental, separado da detecção: prova propriedades de modelos escritos à mão de trechos de leis (Lei 14.133, LC 123/LC 238, EC 132/LC 214, LINDB/LC 95).
 - Detalhes, comandos e limites: [scripts/formal/README.md](scripts/formal/README.md). Para recontar os números desta página: `python3 scripts/formal/exportar_erros.py --conferir`.
 
 ## Projetos parecidos e créditos
