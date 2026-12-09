@@ -31,14 +31,16 @@ pub const ORD: &str = r"\s*(?:\.?[º°]|ª|o\b)?";
 const NUM_ART: &str = r"\d{1,3}(?:\.\d{3})+|\d+";
 
 static LINK: LazyLock<Regex> = LazyLock::new(|| crate::compilar_regex(r"\[([^\]]*)\]\([^)]*\)"));
-static HTML: LazyLock<Regex> = LazyLock::new(|| crate::compilar_regex(r"</?[a-zA-Z][^>]*>"));
+pub(crate) static HTML: LazyLock<Regex> =
+    LazyLock::new(|| crate::compilar_regex(r"</?[a-zA-Z][^>]*>"));
 static RE_FIM_BLOCO_HTML: LazyLock<Regex> =
     LazyLock::new(|| crate::compilar_regex(r"(?i)</(?:p|li|div)>|<br\s*/?>"));
 static RE_RISCO_EM_BLOCO_HTML: LazyLock<Regex> =
     LazyLock::new(|| crate::compilar_regex(r"(?i)~~|</?(?:del|s|strike|revogado|vetado)\b"));
 static RE_INCISOS_EM_LINHA: LazyLock<Regex> =
     LazyLock::new(|| crate::compilar_regex(r"\b[IVXLCDM]+\s+[-–—]\s+"));
-static ESCAPE: LazyLock<Regex> = LazyLock::new(|| crate::compilar_regex(r"\\([-.*_()\[\]#+!>|`])"));
+pub(crate) static ESCAPE: LazyLock<Regex> =
+    LazyLock::new(|| crate::compilar_regex(r"\\([-.*_()\[\]#+!>|`])"));
 static RE_RISCO_HTML: LazyLock<Regex> = LazyLock::new(|| {
     crate::compilar_regex(r"(?i)^[\s*_]*(?:<[^>]+>[\s*_]*)*<(?:del|s|strike|revogado)\b[^>]*>")
 });

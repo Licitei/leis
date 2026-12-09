@@ -157,18 +157,6 @@ enum EstadoDispositivo {
     Vivo,
 }
 
-impl From<&estrutura::Dispositivo> for EstadoDispositivo {
-    fn from(d: &estrutura::Dispositivo) -> Self {
-        if d.vetado {
-            Self::Vetado
-        } else if d.revogado {
-            Self::Revogado
-        } else {
-            Self::Vivo
-        }
-    }
-}
-
 impl Info {
     fn caminhos(&self) -> &HashSet<String> {
         self.caminhos_unificados

@@ -151,25 +151,6 @@ static RE_QUALIFICADOR: LazyLock<Regex> = LazyLock::new(|| {
 static RE_QUALIFICADOR_ANTES: LazyLock<Regex> =
     LazyLock::new(|| crate::compilar_regex(r"(?i)\b(?:quando|no\s+caso\s+de)\s+([^,;:.]+)"));
 
-fn mes(s: &str) -> Option<i64> {
-    let s = s.to_lowercase().replace('ç', "c");
-    let v = [
-        "janeiro",
-        "fevereiro",
-        "marco",
-        "abril",
-        "maio",
-        "junho",
-        "julho",
-        "agosto",
-        "setembro",
-        "outubro",
-        "novembro",
-        "dezembro",
-    ];
-    v.iter().position(|m| *m == s).map(|p| p as i64 + 1)
-}
-
 fn quantidade(q: &str) -> Option<(Grandeza, i64)> {
     if let Some(c) = RE_VALOR.captures(q) {
         let inteiro: i64 = c[1].replace('.', "").parse().ok()?;
@@ -196,7 +177,7 @@ fn quantidade(q: &str) -> Option<(Grandeza, i64)> {
     let (d, m, a) = if let Some(c) = RE_DATA_EXT.captures(q) {
         (
             c[1].parse::<i64>().ok()?,
-            mes(&c[2])?,
+            crate::vigencia::mes_num(&c[2])?,
             c[3].parse::<i64>().ok()?,
         )
     } else {
@@ -372,11 +353,6 @@ fn certificado(formula: &str, testemunha: Option<i64>, esperado: &str) -> String
     }
     out.push_str(&format!("(check-sat)\n; esperado: {esperado}\n"));
     out
-}
-
-#[cfg(test)]
-fn intersecao(a: &Intervalo, b: &Intervalo) -> Option<(i64, i64)> {
-    intervalo_intersecao(a.min, a.max, b.min, b.max)
 }
 
 fn fronteira(g: Grandeza, pontos: i64) -> bool {
@@ -695,12 +671,6 @@ mod tests {
     }
 
     #[test]
-    fn datas_civis() {
-        assert_eq!(civil(dias(1982, 12, 31)), (1982, 12, 31));
-        assert_eq!(dias(1970, 1, 1), 0);
-    }
-
-    #[test]
     fn condicao_impossivel_como_no_print() {
         let t = "Art. 1º Aplica-se o Formulário X se o exercício terminar em data posterior a 31 de dezembro de 1982 e anterior a 31 de dezembro de 1963.\n";
         let a = analisar(&parse(t));
@@ -844,7 +814,7 @@ mod tests {
         let a = intervalos("de R$ 1 trilhão a R$ 3 trilhões");
         let b = intervalos("superior a R$ 2 trilhões e inferior a R$ 4 trilhões");
         assert_eq!(
-            intersecao(&a[0], &b[0]),
+            intervalo_intersecao(a[0].min, a[0].max, b[0].min, b[0].max),
             Some((200_000_000_000_001, 300_000_000_000_000))
         );
         assert_eq!(tamanho(Grandeza::Data, 1), "1 dia");
@@ -869,7 +839,10 @@ mod tests {
         );
         let aberto = intervalos("superior a R$ 92.233.720.368.547.758,07");
         let fechado = intervalos("até R$ 92.233.720.368.547.758,07");
-        assert_eq!(intersecao(&aberto[0], &fechado[0]), None);
+        assert_eq!(
+            intervalo_intersecao(aberto[0].min, aberto[0].max, fechado[0].min, fechado[0].max),
+            None
+        );
     }
 
     #[test]

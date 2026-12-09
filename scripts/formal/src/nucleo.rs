@@ -582,6 +582,7 @@ mod tests {
         assert_eq!(romano("MMMM"), None);
         assert!(!data_valida(1963, 2, 29) && data_valida(2000, 2, 29) && !data_valida(1900, 2, 29));
         assert_eq!(civil(dias(1982, 12, 31)), (1982, 12, 31));
+        assert_eq!(dias(1970, 1, 1), 0);
         assert_eq!(somar_meses(2021, 1, 31, 1), (2021, 3, 1));
         assert_eq!(somar_meses_dia(dias(2021, 1, 31), 1), dias(2021, 3, 1));
         assert_eq!(
