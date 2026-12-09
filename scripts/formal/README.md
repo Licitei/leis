@@ -289,7 +289,6 @@ módulo e teorema foi classificado em três categorias:
 | `Formal/Parametros14133.lean` (novo neste PR) | 6 | 81 | 6 | 0 | 0 | Cadeia bitemporal oficial do art. 182 (Lei 14.133 + Decretos 10.922 a 12.807) e eficácia diferida da LC 238/2026 (2026/2027/2028); apenas `[propext, Quot.sound]`. |
 | `Formal/Licitacoes.lean` (novo neste PR) | 22 | 231 | 22 | 0 | 0 | **Achados derivados e refutados pelo kernel Lean** (`decide +kernel` / `omega`) sobre a Lei nº 14.133/2021, agora conectados ao motor Nível 2/Nível 3 de `Formal/Nucleo.lean` com provas de sensibilidade entre políticas e avaliador de calendário arts. 55/164/183; `[propext, Classical.choice, Quot.sound]`. |
 | `Formal/DispensaMEEPP.lean` (novo neste PR) | 8 | 84 | 8 | 0 | 0 | Segundo cliente independente do núcleo cruzando Lei 14.133 (arts. 4º, 75, 189, 193) × LC 123/2006 (arts. 3º, 44, 48, 49) × LC 238/2026 (arts. 8º, 10) × Decreto 12.807/2025; apenas `[propext, Quot.sound]`. |
-| `Formal/ReformaTributaria.lean` | 4 | 8 | 2 | 0 | 2 | Contagem do relato de @diogoloff (https://x.com/i/status/2130717910817792373): `pendentes 15 7 = 8`, `15 - 7 ≠ 14`, lista 15/7/14 inconsistente, e 14 pendentes após resolver 7 exigem ao menos 21 itens (6 além dos 15, cobrindo as 3 notas técnicas). Os dois fatos fechados são aritmética de `Nat`; `[propext, Classical.choice, Quot.sound]`. |
 
 #### Classificação teorema a teorema (piloto anterior)
 
