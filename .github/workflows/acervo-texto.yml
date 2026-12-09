@@ -44,6 +44,8 @@ jobs:
         run: python3 scripts/acervo/conferir_caracteres.py --testar
       - name: Testes do cruzamento com o precedentes (fixtures; o cruzamento completo fica fora da CI)
         run: python3 -m unittest discover -s scripts/acervo -p 'test_*.py'
+      - name: Tabela do PRECEDENTES.md igual ao resumo gerado
+        run: python3 scripts/acervo/cruzar_precedentes.py --conferir-doc
       - name: Nenhum caractere de controle (C0 fora de \t \n \r, DEL, C1) nos .md
         run: python3 scripts/acervo/conferir_caracteres.py federal estaduais municipais
       - name: Transcrições manuais presentes

@@ -177,5 +177,22 @@ class Unidades(unittest.TestCase):
                          ("lei-complementar", "3", "1990"))
 
 
+
+class TabelaDoc(unittest.TestCase):
+    def test_tabela_sai_do_resumo_e_substitui_so_o_bloco(self):
+        doc = {"precedentes_revisao": "abc", "por_classe": {
+            "ADI": {"arquivos": 7, "ligacoes_norma": 3, "dispositivos_sem_marca": 1},
+            "ADC": {"arquivos": 2}}}
+        tabela = cp.tabela_contagens(doc)
+        self.assertIn("| contagem | ADC | ADI |", tabela)
+        self.assertIn("| arquivos (sem README) | 2 | 7 |", tabela)
+        self.assertIn("| ligações a norma (resolvidas) | 0 | 3 |", tabela)
+        self.assertIn("`abc`", tabela)
+        texto = f"antes\n{cp.INICIO}\nvelho 999\n{cp.FIM}\ndepois\n"
+        novo = cp.bloco_doc(texto, tabela)
+        self.assertNotIn("999", novo)
+        self.assertTrue(novo.startswith("antes\n") and novo.endswith(f"{cp.FIM}\ndepois\n"))
+        self.assertEqual(cp.bloco_doc(novo, tabela), novo)
+
 if __name__ == "__main__":
     unittest.main()

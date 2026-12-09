@@ -4,7 +4,7 @@
 
 ```sh
 git clone --depth 1 https://github.com/Licitei/precedentes ../precedentes
-python3 scripts/acervo/cruzar_precedentes.py --precedentes ../precedentes            # grava em results/
+python3 scripts/acervo/cruzar_precedentes.py --precedentes ../precedentes --doc      # grava em results/ e na tabela abaixo
 python3 -m unittest discover -s scripts/acervo -p 'test_*.py'                       # testes (fixtures pequenos)
 ```
 
@@ -42,7 +42,10 @@ O CSV pede mais do que a ligação. A norma precisa ser o objeto de "declarar a 
 
 ## Contagens
 
-As contagens saem de `results/precedentes-normas-resumo.json`, gerado em 09/12/2026 contra o precedentes em `d97492221e5f84ff8337e2f25b2195e81ed0b81b` e o leis em `64c3c6b3ce`. Não copie esses números para outro lugar: rode o script de novo.
+A tabela abaixo é regravada por `cruzar_precedentes.py` a partir de `results/precedentes-normas-resumo.json`, e a CI (`--conferir-doc`) falha se divergir. Não copie esses números para outro lugar: rode o script de novo.
+
+<!-- contagens:inicio -->
+Gerado de `results/precedentes-normas-resumo.json` (precedentes em `d97492221e5f84ff8337e2f25b2195e81ed0b81b`).
 
 | contagem | ADC | ADI | ADPF | SV |
 |---|---|---|---|---|
@@ -56,6 +59,7 @@ As contagens saem de `results/precedentes-normas-resumo.json`, gerado em 09/12/2
 | no índice, mas não citada no texto | 384 | 12537 | 2087 | 0 |
 | UF ausente ou ambígua no índice | 0 | 252 | 7 | 0 |
 | dispositivos sem marca | 0 | 39 | 0 | 0 |
+<!-- contagens:fim -->
 
 ## Amostra conferida no portal do STF
 

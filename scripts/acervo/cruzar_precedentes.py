@@ -811,6 +811,57 @@ def escrever(saida: str, ligacoes, resumo, sem_marca, c_sem_marca, pendencias, p
         f.write("\n")
 
 
+LINHAS_TABELA = [
+    ("arquivos (sem README)", "arquivos"),
+    ("com índice de legislação", "com_indice_de_legislacao"),
+    ("ligações a norma (resolvidas)", "ligacoes_norma"),
+    ("ligações com dispositivo", "ligacoes_com_dispositivo"),
+    ("linhas no JSONL (uma por dispositivo)", "ligacoes_jsonl"),
+    ("ambíguas (não ligadas)", "ambiguas"),
+    ("fora do acervo", "fora_do_acervo"),
+    ("no índice, mas não citada no texto", "nao_citada_no_texto_da_decisao"),
+    ("UF ausente ou ambígua no índice", "uf_ausente_ou_ambigua_no_indice"),
+    ("dispositivos sem marca", "dispositivos_sem_marca"),
+]
+DOC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "PRECEDENTES.md")
+INICIO, FIM = "<!-- contagens:inicio -->", "<!-- contagens:fim -->"
+
+
+def tabela_contagens(doc) -> str:
+    """Bloco de contagens do PRECEDENTES.md, gerado do resumo (nunca à mão)."""
+    classes = sorted(doc["por_classe"])
+    rev = doc.get("precedentes_revisao") or "revisão desconhecida"
+    out = [f"Gerado de `results/precedentes-normas-resumo.json` (precedentes em `{rev}`).", "",
+           "| contagem | " + " | ".join(classes) + " |",
+           "|---|" + "---|" * len(classes)]
+    for rotulo, chave in LINHAS_TABELA:
+        out.append(f"| {rotulo} | " + " | ".join(str(doc["por_classe"][c].get(chave, 0)) for c in classes) + " |")
+    return "\n".join(out)
+
+
+def bloco_doc(texto: str, tabela: str) -> str:
+    i, j = texto.index(INICIO), texto.index(FIM)
+    return texto[: i + len(INICIO)] + "\n" + tabela + "\n" + texto[j:]
+
+
+def atualizar_doc(saida: str, conferir: bool) -> int:
+    with open(os.path.join(saida, "precedentes-normas-resumo.json"), encoding="utf-8") as f:
+        doc = json.load(f)
+    with open(DOC, encoding="utf-8") as f:
+        atual = f.read()
+    novo = bloco_doc(atual, tabela_contagens(doc))
+    if conferir:
+        if novo != atual:
+            print("PRECEDENTES.md diverge de results/precedentes-normas-resumo.json; rode cruzar_precedentes.py --doc")
+            return 1
+        print("PRECEDENTES.md em dia com o resumo")
+        return 0
+    if novo != atual:
+        with open(DOC, "w", encoding="utf-8") as f:
+            f.write(novo)
+    return 0
+
+
 def revisao_git(caminho: str):
     cabeca = os.path.join(caminho, ".git")
     try:
@@ -834,10 +885,18 @@ def revisao_git(caminho: str):
 
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    p.add_argument("--precedentes", required=True, help="checkout do Licitei/precedentes")
+    p.add_argument("--precedentes", help="checkout do Licitei/precedentes")
     p.add_argument("--acervo", default=".", help="raiz do Licitei/leis (padrão: .)")
     p.add_argument("--saida", default="results", help="pasta de saída (padrão: results)")
+    p.add_argument("--doc", action="store_true", help="regrava a tabela do PRECEDENTES.md a partir do resumo (sozinho ou depois de cruzar)")
+    p.add_argument("--conferir-doc", action="store_true", help="falha se a tabela do PRECEDENTES.md divergir do resumo")
     a = p.parse_args(argv)
+    if a.conferir_doc:
+        return atualizar_doc(a.saida, conferir=True)
+    if not a.precedentes:
+        if a.doc:
+            return atualizar_doc(a.saida, conferir=False)
+        p.error("--precedentes é obrigatório para cruzar")
     if not os.path.isdir(os.path.join(a.precedentes, "tribunais", "STF")):
         print(f"erro: {a.precedentes} não parece um checkout do precedentes (falta tribunais/STF)", file=sys.stderr)
         return 2
@@ -849,7 +908,7 @@ def main(argv=None):
               f"ligacoes_jsonl={c.get('ligacoes_jsonl', 0)} ambiguas={c.get('ambiguas', 0)} "
               f"dispositivos_sem_marca={c.get('dispositivos_sem_marca', 0)}")
     print("dispositivos-sem-marca:", json.dumps(c_sem_marca, ensure_ascii=False))
-    return 0
+    return atualizar_doc(a.saida, conferir=False) if a.doc else 0
 
 
 if __name__ == "__main__":
