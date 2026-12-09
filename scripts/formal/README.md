@@ -78,7 +78,7 @@ Revalidar os certificados (em `condicao-impossivel`, o campo `smt2` testa a fór
 python3 scripts/formal/revalidar_smt2.py achados.jsonl --solver /caminho/para/cvc5
 ```
 
-O GitHub Actions está desligado; esses comandos, mais os de `AGENTS.md`, rodam localmente antes do merge.
+Esses comandos, mais os de [`AGENTS.md`](../../AGENTS.md#antes-do-merge), rodam localmente antes do merge.
 
 ## O que fica sem prova
 

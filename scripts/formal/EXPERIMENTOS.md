@@ -5,8 +5,7 @@
 > dourado e a revalidação com cvc5 não dependem de nenhum item daqui. Cada seção
 > diz o que prova e o que não prova.
 
-Não reintroduza Z3 nem teorema Lean que recertifica saída do Rust; a regra está em
-[`AGENTS.md`](../../AGENTS.md).
+O que não reintroduzir entre as camadas: [`AGENTS.md`](../../AGENTS.md).
 
 ## Provas Kani do núcleo puro (`src/nucleo.rs`)
 
@@ -78,12 +77,12 @@ acima se aplica a cada linha.
 | Teorema | O que o modelo afirma | Dispositivo |
 |---|---|---|
 | `art55_cobertura_total_sem_lacuna`, `art55_univoco_para_pregao_leilao_concurso` | toda licitação admitida no modelo recebe prazo; pregão, leilão e concurso recebem um só | Lei 14.133, arts. 28–46 e 55 |
-| `art55_conflito_*` (quatro teoremas), `art55_refuta_unicidade_em_concorrencia`, `art55_classificacao_exaustiva_conflitos` | no modelo escrito à mão, algumas combinações admitidas disparam duas cláusulas do art. 55 com prazos diferentes; a lista é exaustiva no modelo | Lei 14.133, art. 55, I a IV |
+| `art55_conflito_*`, `art55_refuta_unicidade_em_concorrencia`, `art55_classificacao_exaustiva_conflitos` | algumas combinações admitidas disparam duas cláusulas do art. 55 com prazos diferentes; a lista é exaustiva no modelo | Lei 14.133, art. 55, I a IV |
 | `art55_confluencia_incIId_incIV_sem_conflito` | onde duas cláusulas disparam com o mesmo prazo, o modelo dá confluência, não conflito | Lei 14.133, art. 55, II, d, e IV |
 | `art55par2_sus_preserva_impugnacao_art164` | mesmo com a redução do § 2º, todo prazo fica acima do corte de impugnação | Lei 14.133, arts. 55, § 2º, e 164 |
 | `art55_nucleo_conflito_equiv_prazosDistintos`, `art55_politicas_concordam_sem_conflito`, `art55_sensibilidade_politicas_divergencia_exata`, `art55_testemunha_divergencia_politicas_e_calendario_art183` | o conflito no motor equivale a haver prazos distintos; duas políticas doutrinárias só divergem nesses casos; o calendário de abertura e impugnação é calculado quando o prazo é único | Lei 14.133, arts. 55, 164 e 183 |
 | `art156_toda_infracao_tem_sancao_e_restritivas_exclusivas`, `art156_refutacao_conflito_fronteira_36_meses`, `art156_ato_infracao_grave_exige_ritos_e_competencia` | no modelo, toda infração tem sanção, impedimento e inidoneidade não se sobrepõem, e sanção grave exige rito e competência | Lei 14.133, arts. 155, 156 e 158 |
-| `art156par2_lacuna_escalonamento_inexecucao_parcial`, `arts157_158_lacuna_defesa_advertencia_vs_arts166_167` | no modelo escrito à mão, a infração do art. 155, I só admite multa como sanção mais grave, e os arts. 157–158 não preveem defesa para advertência | Lei 14.133, arts. 155–158, 166 e 167 |
+| `art156par2_lacuna_escalonamento_inexecucao_parcial`, `arts157_158_lacuna_defesa_advertencia_vs_arts166_167` | a infração do art. 155, I só admite multa como sanção mais grave, e os arts. 157–158 não preveem defesa para advertência | Lei 14.133, arts. 155–158, 166 e 167 |
 | `art163iii_impossibilidade_reabilitacao_antecipada_piso`, `art163iii_reabilitacao_antecipada_possivel_acima_piso` | no modelo, reabilitar antes do fim da sanção é impossível no piso e possível acima dele | Lei 14.133, art. 163, III |
 | `art156par3_multa_factibilidade_e_limiar_centavos` | a faixa de multa só tem valor inteiro em centavos para contratos a partir de alguns centavos (efeito da discretização, não da lei) | Lei 14.133, art. 156, § 3º |
 
@@ -92,7 +91,7 @@ acima se aplica a cada linha.
 | Teorema | O que o modelo afirma | Dispositivo |
 |---|---|---|
 | `fronteira_estrita_art75I_vs_art48I_lc238` | o valor exato do teto do art. 75, I não é dispensável ("inferior a"), mas entra na licitação exclusiva do art. 48, I ("até") | Lei 14.133, art. 75, I; LC 123, art. 48, I (redação da LC 238) |
-| `colisao_deontica_art48I_vs_art48IV_lc238` | no modelo escrito à mão, o art. 48, I ("deverá") e o IV ("poderá") se aplicam ao mesmo item e dão `.conflito` | LC 123, art. 48, I e IV (redação da LC 238) |
+| `colisao_deontica_art48I_vs_art48IV_lc238` | o art. 48, I ("deverá") e o IV ("poderá") se aplicam ao mesmo item e dão `.conflito` | LC 123, art. 48, I e IV (redação da LC 238) |
 | `sensibilidade_meio_centavo_art48IV_decreto12807`, `sensibilidade_politicas_art48_concordam_acima_teto_mei` | truncar ou arredondar o meio centavo muda o resultado num valor; acima do teto do MEI as políticas concordam | LC 123, art. 48; Decreto 12.807/2025 |
 | `assimetria_art4par1_item_vs_licitacao_e_plurianual_art4par3` | o limite do art. 4º, § 1º, é aferido por item em bens e serviços e pela licitação em obras; contratos plurianuais são anualizados | Lei 14.133, art. 4º |
 | `empate_ficto_pregao_implica_geral_e_testemunha_divergencia` | o empate ficto do pregão implica o das demais modalidades | LC 123, art. 44 |

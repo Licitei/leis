@@ -18,7 +18,7 @@ Leis, decretos e outros atos copiados de fontes oficiais: <!-- n:acervo.normas_t
 | `citacao-data` | cita outro ato com a data errada | <!-- n:erros_confirmados.por_tipo.citacao-data -->170<!-- /n --> |
 | `data-impossivel` | "31 de abril", "31 de junho" | <!-- n:erros_confirmados.por_tipo.data-impossivel -->139<!-- /n --> |
 | `interna-inexistente` | remete a um inciso que a própria norma não tem | <!-- n:erros_confirmados.por_tipo.interna-inexistente -->68<!-- /n --> |
-| `faixas-lacuna-fronteira` | "até R$ 5.000,00" e "a partir de R$ 5.001,00": R$ 5.000,50 fica sem faixa | <!-- n:erros_confirmados.por_tipo.faixas-lacuna-fronteira -->15<!-- /n --> |
+| `faixas-lacuna-fronteira` | "até R$ 5.000,00" e "de R$ 5.001,00 até R$ 20.000,00": R$ 5.000,50 fica sem faixa | <!-- n:erros_confirmados.por_tipo.faixas-lacuna-fronteira -->15<!-- /n --> |
 | `interna-deslocada` | remete a um inciso que existe, mas em outro ponto do mesmo artigo | <!-- n:erros_confirmados.por_tipo.interna-deslocada -->14<!-- /n --> |
 | `conflito-constitucional` | constituição estadual que ainda manda aposentar aos 70 anos | <!-- n:erros_confirmados.por_tipo.conflito-constitucional -->9<!-- /n --> |
 | `remissao-nao-vigente` | remete a um dispositivo que já estava revogado | <!-- n:erros_confirmados.por_tipo.remissao-nao-vigente -->3<!-- /n --> |

@@ -20,8 +20,8 @@
 //! normas do acervo que citam o alvo impactado, exceto a própria norma
 //! alterada, remissões riscadas e remissões expressamente históricas. O
 //! mesmo código também continua marcando remissão externa incluída pelo
-//! próprio PL quando o dispositivo citado não vigora na data-base. Uma
-//! execução típica é: Exemplo: `formal lint-pl projeto.md --em 2025-12-01
+//! próprio PL quando o dispositivo citado não vigora na data-base.
+//! Exemplo: `formal lint-pl projeto.md --em 2025-12-01
 //! --raiz . --grafo ~/.cache/ci-tmp/leis-formal/grafo --indice-reverso
 //! ~/.cache/ci-tmp/leis-formal/remissoes-reversas.jsonl`.
 

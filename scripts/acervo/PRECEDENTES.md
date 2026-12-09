@@ -8,7 +8,7 @@ python3 scripts/acervo/cruzar_precedentes.py --precedentes ../precedentes --doc 
 python3 -m unittest discover -s scripts/acervo -p 'test_*.py'                       # testes (fixtures pequenos)
 ```
 
-O cruzamento completo depende do checkout do outro repositório. Antes do merge, rode os testes e `cruzar_precedentes.py --conferir-doc` (o GitHub Actions está desligado).
+O cruzamento completo depende do checkout do outro repositório. Antes do merge, rode os testes e `cruzar_precedentes.py --conferir-doc`.
 
 ## O que é ligação
 

@@ -28,12 +28,12 @@ Um achado da varredura nunca cobre dois registros dourados: uma vez consumido, p
 
 Alguns tipos têm a confiança limitada por construção: `faixas-lacuna-fronteira` e `faixas-sobreposicao-fronteira` são sempre emitidos em `media`, porque uma lacuna ou sobreposição menor que R$ 1,00 ou 1 dia é quase sempre diferença de redação (ver `fronteira` em `condicoes.rs`). `conflito-constitucional` tem teto `media`: é uma expressão regular sobre a cópia local, e só a conferência na fonte oficial mostra se a norma ainda vigora com aquele texto (ver [`../CONSTITUICAO.md`](../CONSTITUICAO.md)). Um `confirmado` desses tipos encontrado no respectivo teto conta como coberto, não como rebaixado. Para todos os outros tipos o teto é `alta`.
 
-`remissao-nao-vigente` tem teto `alta` desde que o scanner passou a promover o achado quando duas condições valem ao mesmo tempo:
+`remissao-nao-vigente` tem teto `alta` quando duas condições valem ao mesmo tempo (as supressões, o teto `baixa` fora delas e o campo `revogacao_por_nota` estão no doc de `src/main.rs`):
 
 1. o dispositivo-alvo está marcado no texto do acervo como revogado por nota explícita na própria linha (“(Revogado pela Lei nº X, de ...)” ou equivalente), e é essa versão revogada que vale na data de referência (`Grafo::revogacao_por_nota`); versões que só existem pela instrução de alteração do ato revogador não bastam;
 2. a data de início da revogação, tirada da nota e resolvida pelo índice de atos com `vigencia.rs` (ou lida literalmente na nota quando o ato não está no acervo), é exata e estritamente anterior à data da redação remetente. Datas estimadas pela sanção, só com ano ou de fallback não promovem.
 
-Usa-se a data em que a revogação passa a valer, não a data de assinatura do ato revogador: com vacatio, a assinatura anterior à redação remetente não prova que o alvo já estava revogado. As supressões continuam as mesmas (texto riscado, redação anterior/posterior, cláusulas de transição e de escolha de regime, cláusula revogatória). Fora dessas condições o achado continua em `baixa`, e o achado promovido traz o campo `revogacao_por_nota` com o ato, a norma resolvida e a data usada.
+Usa-se a data em que a revogação passa a valer, não a data de assinatura do ato revogador: com vacatio, a assinatura anterior à redação remetente não prova que o alvo já estava revogado.
 
 Um `confirmado` de `remissao-nao-vigente` que, por construção, não atende às duas condições leva `confianca_minima: "baixa"` no dourado; o avaliador aceita esse valor apenas para este tipo. Sem esse campo, um confirmado deste tipo abaixo de `alta` conta como rebaixado.
 
