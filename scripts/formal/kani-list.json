@@ -1,0 +1,33 @@
+{
+  "kani-version": "0.68.0",
+  "file-version": "0.1",
+  "standard-harnesses": {
+    "src/nucleo.rs": [
+      "nucleo::provas::buraco_intervalos_exato",
+      "nucleo::provas::data_ida_e_volta",
+      "nucleo::provas::datas_impossiveis",
+      "nucleo::provas::dia_ida_e_volta",
+      "nucleo::provas::divisao_euclidiana_igual_a_biblioteca_padrao",
+      "nucleo::provas::fim_de_mes_e_consistente",
+      "nucleo::provas::intersecao_de_limites",
+      "nucleo::provas::intersecao_intervalos_exata",
+      "nucleo::provas::intervalo_vazio_correto",
+      "nucleo::provas::intervalos_half_open_disjuntos_nao_se_sobrepoem",
+      "nucleo::provas::ordem_do_calendario",
+      "nucleo::provas::reais_com_milhar",
+      "nucleo::provas::reais_sem_milhar",
+      "nucleo::provas::romano_ida_e_volta",
+      "nucleo::provas::soma_de_meses_e_monotona_e_valida",
+      "nucleo::provas::soma_meses_regra_lei_810",
+      "nucleo::provas::soma_meses_zero_e_identidade",
+      "nucleo::provas::vacatio_nunca_retrocede"
+    ]
+  },
+  "contract-harnesses": {},
+  "contracts": [],
+  "totals": {
+    "standard-harnesses": 18,
+    "contract-harnesses": 0,
+    "functions-under-contract": 0
+  }
+}

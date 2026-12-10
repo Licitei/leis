@@ -28,6 +28,11 @@ A divisão euclidiana de `nucleo-legal/` (reescrita com `/` e `%` para o Aeneas)
 tem um harness próprio, `divisao_euclidiana_igual_a_biblioteca_padrao`, que a
 compara com `i64::div_euclid`/`rem_euclid` para todo par em que a biblioteca
 padrão não entra em pânico.
+Esse harness ainda não terminou: com Kani 0.68.0 (CBMC 6.11, `cadical`), o
+CBMC passou 115 minutos na redução proposicional sem dar resultado, então ele
+**não conta como provado**. Para divisor positivo, a igualdade com `Int.ediv` e
+`Int.emod` está provada pelo Aeneas (`div_euclid_spec`, `rem_euclid_spec`,
+abaixo); o teste de unidade de mesmo nome confere só uma amostra de pares.
 
 ## Refinamento Rust → Lean com Aeneas (`lean-aeneas/`)
 

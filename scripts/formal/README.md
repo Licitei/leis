@@ -134,8 +134,9 @@ AENEAS_DIR=/caminho/do/release/aeneas python3 scripts/formal/lean-aeneas/gerar.p
 
 O `lake exe cache get` baixa o cache pré-compilado do Mathlib (alguns GB em
 disco); sem ele, o `lake build` de `lean-aeneas/` compila o Mathlib inteiro.
-Um dos harnesses Kani (`divisao_euclidiana_igual_a_biblioteca_padrao`) leva
-bem mais tempo que os outros.
+O harness Kani `divisao_euclidiana_igual_a_biblioteca_padrao` não terminou em
+115 minutos (ver [`EXPERIMENTOS.md`](EXPERIMENTOS.md)); para rodar só os outros,
+liste-os com `cargo kani list` e passe `--harness` a cada um.
 
 ## O que fica sem prova
 
