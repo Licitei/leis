@@ -1040,6 +1040,7 @@ enum Cli {
     },
     Texto {
         em: String,
+        z: i64,
         norma: String,
         dispositivo: Option<String>,
         raiz: PathBuf,
@@ -1048,7 +1049,7 @@ enum Cli {
     },
     LintPl {
         arquivo: PathBuf,
-        em: String,
+        z: i64,
         raiz: PathBuf,
         grafo: PathBuf,
         md: Option<PathBuf>,
@@ -1064,14 +1065,9 @@ fn uso() -> &'static str {
      uso: formal lint-pl <arquivo-do-PL> --em AAAA-MM-DD [--raiz DIR] [--grafo DIR] [--md SAIDA] [--jsonl SAIDA] [--indice-reverso ARQ]"
 }
 
-fn grafo_padrao() -> PathBuf {
+fn cache_formal(nome: &str) -> PathBuf {
     let home = std::env::var("HOME").unwrap_or_else(|_| ".".into());
-    PathBuf::from(home).join(".cache/ci-tmp/leis-formal/grafo")
-}
-
-fn indice_reverso_padrao() -> PathBuf {
-    let home = std::env::var("HOME").unwrap_or_else(|_| ".".into());
-    PathBuf::from(home).join(".cache/ci-tmp/leis-formal/remissoes-reversas.jsonl")
+    PathBuf::from(home).join(format!(".cache/ci-tmp/leis-formal/{nome}"))
 }
 
 fn valor_flag(args: &[String], flag: &str) -> Option<String> {
@@ -1081,11 +1077,20 @@ fn valor_flag(args: &[String], flag: &str) -> Option<String> {
         .cloned()
 }
 
+fn ler_em(args: &[String], uso: &str) -> Result<(String, i64), (i32, String)> {
+    let em = valor_flag(args, "--em").ok_or_else(|| (2, uso.to_string()))?;
+    let z = vigencia::parse_iso(&em).ok_or_else(|| (2, format!("data inválida em --em: {em}")))?;
+    Ok((em, z))
+}
+
+fn raiz_e_grafo(args: &[String]) -> (PathBuf, PathBuf) {
+    let raiz = valor_flag(args, "--raiz").unwrap_or_else(|| ".".into());
+    let grafo = valor_flag(args, "--grafo").map(PathBuf::from);
+    (raiz.into(), grafo.unwrap_or_else(|| cache_formal("grafo")))
+}
+
 fn interpretar_texto(args: &[String]) -> Result<Cli, (i32, String)> {
-    let em = valor_flag(args, "--em").ok_or_else(|| (2, "uso: formal texto --em AAAA-MM-DD <norma> [dispositivo] [--raiz DIR] [--grafo DIR] [--json]".into()))?;
-    if vigencia::parse_iso(&em).is_none() {
-        return Err((2, format!("data inválida em --em: {em}")));
-    }
+    let (em, z) = ler_em(args, "uso: formal texto --em AAAA-MM-DD <norma> [dispositivo] [--raiz DIR] [--grafo DIR] [--json]")?;
     let mut livres = Vec::new();
     let mut i = 1;
     while i < args.len() {
@@ -1106,25 +1111,20 @@ fn interpretar_texto(args: &[String]) -> Result<Cli, (i32, String)> {
             "uso: formal texto --em AAAA-MM-DD <norma> [dispositivo]".into(),
         ));
     };
+    let (raiz, grafo) = raiz_e_grafo(args);
     Ok(Cli::Texto {
         em,
+        z,
         norma,
         dispositivo: livres.get(1).cloned(),
-        raiz: valor_flag(args, "--raiz")
-            .map(PathBuf::from)
-            .unwrap_or_else(|| PathBuf::from(".")),
-        grafo: valor_flag(args, "--grafo")
-            .map(PathBuf::from)
-            .unwrap_or_else(grafo_padrao),
+        raiz,
+        grafo,
         json: args.iter().any(|a| a == "--json"),
     })
 }
 
 fn interpretar_lint(args: &[String]) -> Result<Cli, (i32, String)> {
-    let em = valor_flag(args, "--em").ok_or_else(|| (2, "uso: formal lint-pl <arquivo-do-PL> --em AAAA-MM-DD [--raiz DIR] [--grafo DIR] [--md SAIDA] [--jsonl SAIDA] [--indice-reverso ARQ]".into()))?;
-    if vigencia::parse_iso(&em).is_none() {
-        return Err((2, format!("data inválida em --em: {em}")));
-    }
+    let (_, z) = ler_em(args, "uso: formal lint-pl <arquivo-do-PL> --em AAAA-MM-DD [--raiz DIR] [--grafo DIR] [--md SAIDA] [--jsonl SAIDA] [--indice-reverso ARQ]")?;
     let arquivo = args
         .get(1)
         .filter(|a| !a.starts_with("--"))
@@ -1137,15 +1137,12 @@ fn interpretar_lint(args: &[String]) -> Result<Cli, (i32, String)> {
     if !Path::new(arquivo).is_file() {
         return Err((1, format!("arquivo do PL inexistente: {arquivo}")));
     }
+    let (raiz, grafo) = raiz_e_grafo(args);
     Ok(Cli::LintPl {
         arquivo: PathBuf::from(arquivo),
-        em,
-        raiz: valor_flag(args, "--raiz")
-            .map(PathBuf::from)
-            .unwrap_or_else(|| PathBuf::from(".")),
-        grafo: valor_flag(args, "--grafo")
-            .map(PathBuf::from)
-            .unwrap_or_else(grafo_padrao),
+        z,
+        raiz,
+        grafo,
         md: valor_flag(args, "--md").map(PathBuf::from),
         jsonl: valor_flag(args, "--jsonl").map(PathBuf::from),
         indice_reverso: valor_flag(args, "--indice-reverso").map(PathBuf::from),
@@ -1320,16 +1317,13 @@ fn imprimir_consulta(c: &grafo::ConsultaTexto, json_saida: bool) {
 
 fn comando_texto(
     em: &str,
+    z: i64,
     consulta_norma: &str,
     dispositivo: Option<&str>,
     raiz: &Path,
     cache: &Path,
     json_saida: bool,
 ) {
-    let Some(z) = vigencia::parse_iso(em) else {
-        eprintln!("data inválida em --em: {em}");
-        std::process::exit(2);
-    };
     let g = carregar_grafo(raiz, cache);
     let norma = match resolver_norma(&g, consulta_norma) {
         Ok(x) => x,
@@ -1363,17 +1357,13 @@ fn comando_texto(
 
 fn comando_lint(
     arquivo: &Path,
-    em: &str,
+    z: i64,
     raiz: &Path,
     cache: &Path,
     md: Option<&Path>,
     jsonl_out: Option<&Path>,
     indice_reverso: Option<&Path>,
 ) {
-    let Some(z) = vigencia::parse_iso(em) else {
-        eprintln!("data inválida em --em: {em}");
-        std::process::exit(2);
-    };
     let texto = match std::fs::read_to_string(arquivo) {
         Ok(x) => x,
         Err(e) => {
@@ -1405,31 +1395,25 @@ fn comando_lint(
     let rel = lint_pl::lint_com_reversas(&texto, &g, z, &arquivo.to_string_lossy(), &reversas);
     let markdown = lint_pl::markdown(&rel);
     let jsonl = lint_pl::jsonl(&rel);
-    if let Some(p) = md {
-        if let Some(pai) = p.parent().filter(|x| !x.as_os_str().is_empty()) {
-            if let Err(e) = std::fs::create_dir_all(pai) {
-                eprintln!("não foi possível criar diretório {}: {e}", pai.display());
-                std::process::exit(1);
-            }
-        }
-        if let Err(e) = std::fs::write(p, &markdown) {
-            eprintln!("não foi possível gravar {}: {e}", p.display());
-            std::process::exit(1);
-        }
-    } else {
-        print!("{markdown}");
+    match md {
+        Some(p) => gravar(p, &markdown),
+        None => print!("{markdown}"),
     }
     if let Some(p) = jsonl_out {
-        if let Some(pai) = p.parent().filter(|x| !x.as_os_str().is_empty()) {
-            if let Err(e) = std::fs::create_dir_all(pai) {
-                eprintln!("não foi possível criar diretório {}: {e}", pai.display());
-                std::process::exit(1);
-            }
-        }
-        if let Err(e) = std::fs::write(p, &jsonl) {
-            eprintln!("não foi possível gravar {}: {e}", p.display());
+        gravar(p, &jsonl);
+    }
+}
+
+fn gravar(p: &Path, conteudo: &str) {
+    if let Some(pai) = p.parent().filter(|x| !x.as_os_str().is_empty()) {
+        if let Err(e) = std::fs::create_dir_all(pai) {
+            eprintln!("não foi possível criar diretório {}: {e}", pai.display());
             std::process::exit(1);
         }
+    }
+    if let Err(e) = std::fs::write(p, conteudo) {
+        eprintln!("não foi possível gravar {}: {e}", p.display());
+        std::process::exit(1);
     }
 }
 
@@ -1450,18 +1434,19 @@ fn main() {
         Cli::Varrer { saida, dirs } => (saida, dirs),
         Cli::Texto {
             em,
+            z,
             norma,
             dispositivo,
             raiz,
             grafo,
             json,
         } => {
-            comando_texto(&em, &norma, dispositivo.as_deref(), &raiz, &grafo, json);
+            comando_texto(&em, z, &norma, dispositivo.as_deref(), &raiz, &grafo, json);
             return;
         }
         Cli::LintPl {
             arquivo,
-            em,
+            z,
             raiz,
             grafo,
             md,
@@ -1470,7 +1455,7 @@ fn main() {
         } => {
             comando_lint(
                 &arquivo,
-                &em,
+                z,
                 &raiz,
                 &grafo,
                 md.as_deref(),
@@ -1563,7 +1548,7 @@ fn main() {
             .and_then(|data| elegiveis.iter().find(|c| c.data == data).copied())
             .or_else(|| indice_candidato(&datas, e.ano).map(|i| elegiveis[i]))
     };
-    let grafo_scan = grafo::carregar_ou_construir(Path::new("."), &grafo_padrao()).ok();
+    let grafo_scan = grafo::carregar_ou_construir(Path::new("."), &cache_formal("grafo")).ok();
     let normas_grafo: HashSet<String> = grafo_scan
         .as_ref()
         .map(|g| g.normas().into_keys().collect())
@@ -1860,7 +1845,7 @@ fn main() {
             }
         });
 
-    let indice_reverso = indice_reverso_padrao();
+    let indice_reverso = cache_formal("remissoes-reversas.jsonl");
     let f_reverso = match abrir_saida(&indice_reverso) {
         Ok(f) => f,
         Err(e) => {
