@@ -24,6 +24,66 @@ domínio declarado:
 cargo kani --manifest-path scripts/formal/Cargo.toml
 ```
 
+A divisão euclidiana de `nucleo-legal/` (reescrita com `/` e `%` para o Aeneas)
+tem um harness próprio, `divisao_euclidiana_igual_a_biblioteca_padrao`, que a
+compara com `i64::div_euclid`/`rem_euclid` para todo par em que a biblioteca
+padrão não entra em pânico.
+
+## Refinamento Rust → Lean com Aeneas (`lean-aeneas/`)
+
+O calendário e a vigência que a varredura executa ficam na crate
+[`nucleo-legal/`](nucleo-legal/src/lib.rs) (`no_std`, só inteiros, `Option` e
+tuplas), reexportada por `src/nucleo.rs`. O
+[Charon](https://github.com/AeneasVerif/charon) extrai o MIR dessa crate e o
+[Aeneas](https://github.com/AeneasVerif/aeneas) a traduz para Lean puro
+([`lean-aeneas/NucleoLegal.lean`](lean-aeneas/NucleoLegal.lean), gerado por
+[`lean-aeneas/gerar.py`](lean-aeneas/gerar.py)): cada função vira uma função no
+monad `Result`, em que overflow, divisão por zero e cast fora de faixa são falha.
+
+[`lean-aeneas/Refinamento.lean`](lean-aeneas/Refinamento.lean) prova, para todas
+as entradas que satisfazem as hipóteses, que cada função Rust termina sem
+pânico e devolve exatamente o valor da definição escrita à mão em `lean/`.
+Os modelos Lean usam essas definições como calendário; com o refinamento, o
+que eles provam passa a valer para o código que a varredura roda.
+
+| Teorema | Rust | Igual a | Hipóteses |
+|---|---|---|---|
+| `div_euclid_spec`, `rem_euclid_spec` | `div_euclid`, `rem_euclid` | `Int.ediv`, `Int.emod` | divisor positivo; qualquer `i64` |
+| `bissexto_spec`, `dias_no_mes_spec` | `bissexto`, `dias_no_mes` | `Formal.Nucleo.bissexto`, `diasNoMes` | qualquer `u32` |
+| `dias_spec` | `dias` | `Formal.Nucleo.diasNucleo` | mês em 1..12, dia em 1..31, \|ano\| ≤ 2⁴⁰ |
+| `somar_meses_spec` | `somar_meses` | `Formal.Nucleo.somarMesesLei810` | mês em 1..12, ano em 0..2³⁰, \|meses\| ≤ 2³⁰, ano de chegada ≥ 0 |
+| `vacatio_dias_spec` | `vacatio_dias` | `Formal.Lindb.inicioVigenciaVacatio` | soma cabe em `i64` |
+| `em_intervalo_half_open_versaoVigenteEm` | `em_intervalo_half_open` | `Formal.Nucleo.versaoVigenteEm` | versão já publicada na data da consulta |
+
+Teoremas jurídicos transportados para o Rust:
+
+- `vacatio_dias_lc95_art8par1` e `vacatio_dias_lindb_art1_padrao`: `vacatio_dias`
+  (usada em `src/vigencia.rs`) dá o início de vigência da LC 95/1998, art. 8º,
+  § 1º, e, com 45 dias, o da LINDB, art. 1º;
+- `somar_meses_segue_lei810_nao_art183par3`: a partir de 31/01/2025, somar um
+  mês dá 01/03/2025 no Rust, a regra da Lei 810/1949, e não 28/02/2025, a do
+  art. 183, § 3º, da Lei 14.133/2021.
+
+O que a prova mostrou sobre o Rust: a hipótese de ano de chegada não negativo
+em `somar_meses_spec` não é folga. O Rust converte o ano com `as u32`, que dá a
+volta em anos negativos, e então `bissexto` deixa de coincidir com o modelo (no
+ano -100 o Rust trata fevereiro como de 29 dias). Os anos do acervo ficam
+fora desse caso, que o lint `cast_sign_loss` registra em `nucleo-legal/`.
+
+O que não fica provado: a fidelidade dos modelos de `lean/` ao texto da lei;
+o Charon, o Aeneas, o `rustc` e o LLVM; `civil`, `iso`, romanos, reais e os
+intervalos de condições (`mais_restritivo`, `intervalo_*`), que continuam em
+`src/nucleo.rs` sob as provas Kani. Os intervalos de condições já têm prova
+Kani para todo `i64`, e não foram refeitos em Lean.
+`#auditar_axiomas_refinamento` falha o `lake build` se algum teorema do
+arquivo depender de axioma além de `propext`, `Quot.sound` e `Classical.choice`.
+
+```sh
+# binários charon e aeneas do release cuja revisão está em lean-aeneas/lakefile.toml
+AENEAS_DIR=/caminho/do/release python3 scripts/formal/lean-aeneas/gerar.py --conferir
+cd scripts/formal/lean-aeneas && lake exe cache get && lake build
+```
+
 ## Lean: o que é e o que prova
 
 Os módulos em `lean/` são modelos escritos à mão, com assistência de LLM, a

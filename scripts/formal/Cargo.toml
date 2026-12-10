@@ -6,6 +6,7 @@ description = "Estrutura, remissões e checagens lógicas do acervo de leis"
 default-run = "formal"
 
 [dependencies]
+nucleo-legal = { path = "nucleo-legal" }
 rayon = "1"
 regex = "1"
 serde = { version = "1", features = ["derive"] }

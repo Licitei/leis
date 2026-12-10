@@ -1,33 +1,13 @@
-pub const ANO_MIN: i64 = 1500;
-pub const ANO_MAX: i64 = 2200;
+//! Aritmética pura do verificador. Calendário e vigência vêm de
+//! `nucleo-legal`, cuja tradução para Lean pelo Aeneas é provada igual a
+//! `lean/Formal/Nucleo.lean` e `lean/Formal/Lindb.lean` (ver
+//! `lean-aeneas/Refinamento.lean`).
 
-pub fn bissexto(a: u32) -> bool {
-    (a.is_multiple_of(4) && !a.is_multiple_of(100)) || a.is_multiple_of(400)
-}
-
-pub fn dias_no_mes(a: u32, m: u32) -> u32 {
-    match m {
-        1 | 3 | 5 | 7 | 8 | 10 | 12 => 31,
-        4 | 6 | 9 | 11 => 30,
-        2 if bissexto(a) => 29,
-        2 => 28,
-        _ => 0,
-    }
-}
-
-pub fn data_valida(a: u32, m: u32, d: u32) -> bool {
-    d >= 1 && d <= dias_no_mes(a, m)
-}
-
-pub fn dias(a: i64, m: i64, d: i64) -> i64 {
-    let a = if m <= 2 { a - 1 } else { a };
-    let era = a.div_euclid(400);
-    let yoe = a - era * 400;
-    let mp = (m + 9) % 12;
-    let doy = (153 * mp + 2) / 5 + d - 1;
-    let doe = yoe * 365 + yoe / 4 - yoe / 100 + doy;
-    era * 146097 + doe - 719468
-}
+pub use nucleo_legal::{
+    data_valida, dias, em_intervalo_half_open, somar_meses, vacatio_dias, ANO_MAX, ANO_MIN,
+};
+#[cfg(kani)]
+use nucleo_legal::{bissexto, dias_no_mes};
 
 pub fn civil(z: i64) -> (i64, i64, i64) {
     let z = z + 719468;
@@ -244,23 +224,6 @@ fn reais_bytes(v: i64, saida: &mut [u8; 29]) -> usize {
     inicio
 }
 
-pub fn vacatio_dias(publicacao: i64, prazo_dias: i64) -> i64 {
-    publicacao + prazo_dias
-}
-
-pub fn somar_meses(a: i64, m: i64, d: i64, meses: i64) -> (i64, i64, i64) {
-    let total = (a * 12 + (m - 1)) + meses;
-    let na = total.div_euclid(12);
-    let nm = total.rem_euclid(12) + 1;
-    if d <= dias_no_mes(na as u32, nm as u32) as i64 {
-        (na, nm, d)
-    } else if nm == 12 {
-        (na + 1, 1, 1)
-    } else {
-        (na, nm + 1, 1)
-    }
-}
-
 pub fn somar_meses_dia(z: i64, meses: i64) -> i64 {
     let (a, m, d) = civil(z);
     let (a, m, d) = somar_meses(a, m, d, meses);
@@ -275,10 +238,6 @@ pub fn inicio_apos_anos_dia(z: i64, anos: i64) -> i64 {
     inicio_apos_meses_dia(z, anos * 12)
 }
 
-pub fn em_intervalo_half_open(inicio: i64, fim: Option<i64>, dia: i64) -> bool {
-    dia >= inicio && fim.is_none_or(|f| dia < f)
-}
-
 pub fn iso(z: i64) -> String {
     let (a, m, d) = civil(z);
     format!("{a:04}-{m:02}-{d:02}")
@@ -287,6 +246,19 @@ pub fn iso(z: i64) -> String {
 #[cfg(kani)]
 mod provas {
     use super::*;
+
+    /// Liga a divisão de `nucleo-legal` (que o Aeneas traduz e
+    /// `lean-aeneas/Refinamento.lean` prova igual a `Int.ediv`/`Int.emod`)
+    /// à semântica de `i64::div_euclid`/`rem_euclid` da biblioteca padrão.
+    #[kani::proof]
+    #[kani::solver(cadical)]
+    fn divisao_euclidiana_igual_a_biblioteca_padrao() {
+        let a: i64 = kani::any();
+        let b: i64 = kani::any();
+        kani::assume(b != 0 && !(a == i64::MIN && b == -1));
+        assert_eq!(nucleo_legal::div_euclid(a, b), a.div_euclid(b));
+        assert_eq!(nucleo_legal::rem_euclid(a, b), a.rem_euclid(b));
+    }
 
     fn ano() -> i64 {
         let a: i64 = kani::any();
@@ -533,6 +505,40 @@ mod provas {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn divisao_euclidiana_igual_a_biblioteca_padrao() {
+        let amostra = [
+            i64::MIN,
+            i64::MIN + 1,
+            -146_097,
+            -401,
+            -400,
+            -13,
+            -12,
+            -11,
+            -1,
+            0,
+            1,
+            11,
+            12,
+            13,
+            399,
+            400,
+            719_468,
+            i64::MAX - 1,
+            i64::MAX,
+        ];
+        for &a in &amostra {
+            for &b in &amostra {
+                if b == 0 || (a == i64::MIN && b == -1) {
+                    continue;
+                }
+                assert_eq!(nucleo_legal::div_euclid(a, b), a.div_euclid(b), "{a} / {b}");
+                assert_eq!(nucleo_legal::rem_euclid(a, b), a.rem_euclid(b), "{a} % {b}");
+            }
+        }
+    }
 
     #[test]
     fn romanos_ida_e_volta_exaustivo() {

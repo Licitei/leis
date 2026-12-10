@@ -23,7 +23,7 @@ referências que dá para checar mecanicamente.
 Os erros confirmados, com fonte, evidência e precisão por tipo, estão em
 [`ERROS.md`](../../ERROS.md).
 
-## Arquitetura em quatro camadas
+## Arquitetura em cinco camadas
 
 Cada camada tem um único trabalho, sem sobreposição:
 
@@ -31,6 +31,7 @@ Cada camada tem um único trabalho, sem sobreposição:
 - **`cvc5` (`revalidar_smt2.py`):** único solver SMT; certifica a fórmula de cada achado de `condicao-impossivel` (`unsat`) e `faixas-*` (`sat` com a testemunha).
 - **Kani (`src/nucleo.rs`):** prova a aritmética pura de datas, algarismos romanos, formatação em reais e intervalos usada pelo verificador.
 - **Lean 4 (`lean/`):** experimental e fora da varredura; ver a última seção.
+- **Aeneas (`lean-aeneas/`):** experimental e fora da varredura; traduz para Lean o calendário e a vigência que a varredura executa (`nucleo-legal/`) e prova que eles calculam o mesmo que os modelos de `lean/`; ver a última seção.
 
 ### Exemplo
 
@@ -84,6 +85,7 @@ Esses comandos, mais os de [`AGENTS.md`](../../AGENTS.md#antes-do-merge), rodam 
 
 - O certificado do `cvc5` prova a fórmula emitida, não a extração do texto: se a regex leu o limite errado, a fórmula certa é sobre o número errado.
 - O Kani prova só a aritmética de `src/nucleo.rs`; não prova regexes, parsers nem a leitura de frases.
+- A prova Aeneas cobre só as funções de `nucleo-legal/` e confia no Charon, no Aeneas, no `rustc` e no LLVM; ela liga o Rust aos modelos Lean, cuja fidelidade à lei continua dependendo de revisão humana.
 - O parser de estrutura, as expressões regulares (remissões, datas, citações, valores, percentuais, conflito constitucional) e a leitura de números por extenso só têm testes e o conjunto dourado; podem perder erros reais e produzir falsos positivos.
 - Também ficam sem prova: a classificação de confiança e a montagem dos achados, o próprio `cvc5`, a captura do acervo em Markdown e a conferência manual do dourado.
 - O conjunto dourado não prova correção: impede que confirmados sumam e que falsos positivos conhecidos voltem em `alta`.
@@ -119,4 +121,9 @@ Nenhum deles alimenta os achados em JSONL ou o conjunto dourado:
   (conferidos por [`testes/test_cenarios_reforma.py`](testes/test_cenarios_reforma.py)).
   O kernel prova propriedades desses modelos; a fidelidade do modelo ao texto
   depende de revisão humana, e `verificar_ponte_lean.py` confere só coordenadas
-  e valores contra `federal/`.
+  e valores contra `federal/`;
+- o refinamento Rust → Lean (`lean-aeneas/`): o Aeneas traduz `nucleo-legal/`
+  e o kernel prova, para todas as entradas nas faixas declaradas, que o Rust
+  da varredura termina sem overflow e devolve o valor dos modelos de calendário
+  e vigência de `lean/`; os teoremas jurídicos sobre esses modelos passam a
+  valer para o código executado.
