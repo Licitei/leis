@@ -127,7 +127,7 @@ static RE_ANO_DATA: LazyLock<Regex> = LazyLock::new(|| {
     ))
 });
 static RE_NUMERO_TRUNCADO: LazyLock<Regex> =
-    LazyLock::new(|| crate::compilar_regex(r"^(?:[.,]\s*\d|[-–]\w)"));
+    LazyLock::new(|| crate::compilar_regex(r"^(?:[.,]\s*\d|[-–]\w|\s+\d{3}\b)"));
 static RE_ESFERA_LOCAL: LazyLock<Regex> = LazyLock::new(|| {
     crate::compilar_regex(concat!(
         r"(?i)^,?\s*(?:(?:decretad[ao] e )?promulgad[ao] pela assembl[ée]ia legislativa\s+|",
@@ -1003,6 +1003,7 @@ mod tests {
     fn lote2_numero_inteiro_e_sufixo_literal() {
         let n = parse(concat!(
             "artigo 47 da Lei nº 5. 540, de 28 de novembro de 1968\n",
+            "artigo 47 da Lei nº 5 540, de 28 de novembro de 1968\n",
             "artigo 16 da Lei nº 5,189\n",
             "art. 1º do Decreto nº 19.533-A, de 1945\n",
         ));
