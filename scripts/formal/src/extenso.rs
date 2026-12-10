@@ -178,7 +178,7 @@ impl Decimal {
             } else {
                 fracao.parse().ok()?
             },
-            fracao.len() as u32,
+            u32::try_from(fracao.len()).ok()?,
         )
     }
 
@@ -188,13 +188,13 @@ impl Decimal {
             .checked_mul(10i64.checked_pow(2u32.checked_sub(self.escala)?)?)
     }
 
-    pub fn formatar(self, reais: bool) -> String {
+    pub fn formatar(self, unidade: Unidade) -> String {
         let digitos = self.unidades.to_string();
         let escala = self.escala as usize;
         let preenchido = format!("{digitos:0>largura$}", largura = escala + 1);
         let (inteiro, fracao) = preenchido.split_at(preenchido.len() - escala);
         let fracao = format!("{fracao:0<2}");
-        if reais {
+        if unidade == Unidade::Reais {
             let inteiro = inteiro.parse::<i64>().unwrap_or(0);
             let agrupado = crate::nucleo::formatar_reais(inteiro * 100);
             format!("{},{fracao}", agrupado.trim_end_matches(",00"))
@@ -303,7 +303,16 @@ fn casas_decimais(dec: &[&str]) -> Option<(i64, u32)> {
     Some((d, zeros + d.checked_ilog10().map_or(1, |n| n + 1)))
 }
 
-fn pct_extenso(s: &str, unidade_fora: bool) -> Option<Decimal> {
+/// Onde fica o "por cento" de um percentual por extenso.
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum PorCento {
+    /// Precisa aparecer no próprio trecho.
+    NoTrecho,
+    /// Já foi lido fora do trecho; o trecho inteiro é o número.
+    Fora,
+}
+
+fn pct_extenso(s: &str, por_cento: PorCento) -> Option<Decimal> {
     let t = tokens(s);
     let t: Vec<&str> = t.iter().map(String::as_str).collect();
     let t = aparar_pontuacao(&t);
@@ -313,7 +322,7 @@ fn pct_extenso(s: &str, unidade_fora: bool) -> Option<Decimal> {
             ["porcento", ..] => Some((p, p + 1)),
             _ => None,
         })
-        .or_else(|| unidade_fora.then_some((t.len(), t.len())))?;
+        .or_else(|| (por_cento == PorCento::Fora).then_some((t.len(), t.len())))?;
     let corpo = &t[..p];
     let virgula = corpo
         .iter()
@@ -390,6 +399,27 @@ pub struct Divergencia {
     pub redacao_historica: bool,
 }
 
+/// Como um [`Decimal`] é escrito de volta: em reais ou em percentual.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Unidade {
+    Reais,
+    Percentual,
+}
+
+impl Divergencia {
+    pub fn unidade(&self) -> Unidade {
+        if self.tipo == "reais" {
+            Unidade::Reais
+        } else {
+            Unidade::Percentual
+        }
+    }
+}
+
+#[expect(
+    clippy::too_many_lines,
+    reason = "varredura linear por linha com os três formatos (reais, percentual, extenso) lado a lado"
+)]
 pub fn analisar(n: &Norma) -> Vec<Divergencia> {
     let inativos: HashSet<_> = n
         .dispositivos
@@ -410,7 +440,7 @@ pub fn analisar(n: &Norma) -> Vec<Divergencia> {
                 && s[..m.start()]
                     .chars()
                     .next_back()
-                    .is_some_and(|ch| ch.is_alphabetic())
+                    .is_some_and(char::is_alphabetic)
             {
                 continue;
             }
@@ -504,12 +534,14 @@ pub fn analisar(n: &Norma) -> Vec<Divergencia> {
                 let Ok(inteiro) = c[1].parse::<i64>() else {
                     continue;
                 };
-                Decimal::ler(inteiro, c.get(2).map(|m| m.as_str()).unwrap_or(""))
+                Decimal::ler(inteiro, c.get(2).map_or("", |m| m.as_str()))
             };
             let Some(num) = num else { continue };
-            let ext_interno = pct_extenso(&c[3], false);
-            let extenso =
-                ext_interno.or_else(|| c.name("unidade").and_then(|_| pct_extenso(&c[3], true)));
+            let ext_interno = pct_extenso(&c[3], PorCento::NoTrecho);
+            let extenso = ext_interno.or_else(|| {
+                c.name("unidade")
+                    .and_then(|_| pct_extenso(&c[3], PorCento::Fora))
+            });
             if let Some(ext) = extenso {
                 let bate_decimal_espacado = c.get(2).is_none()
                     && prefixo.trim_end().ends_with(',')
@@ -519,7 +551,7 @@ pub fn analisar(n: &Norma) -> Vec<Divergencia> {
                         == Some(ext);
                 if ext != num && !bate_decimal_espacado {
                     let trecho = if ext_interno.is_some() {
-                        c.get(3).map_or(&c[0], |m3| &s[m0.start()..m3.end() + 1])
+                        c.get(3).map_or(&c[0], |m3| &s[m0.start()..=m3.end()])
                     } else {
                         &c[0]
                     };
@@ -563,7 +595,7 @@ mod tests {
     }
 
     fn pct_extenso(s: &str) -> Option<i64> {
-        super::pct_extenso(s, false)?.em_centesimos()
+        super::pct_extenso(s, super::PorCento::NoTrecho)?.em_centesimos()
     }
 
     #[test]
@@ -697,9 +729,12 @@ mod tests {
         }
         let d = analisar(&parse("0,002% (um milésimo por cento) e R$ 0,0093 (noventa e quatro décimos de milésimos de real) e 31% (trinta) por cento"));
         assert_eq!(d.len(), 3, "{d:?}");
-        assert_eq!(d[0].algarismos.formatar(true), "R$ 0,0093");
-        assert_eq!(d[0].extenso.unwrap().formatar(true), "R$ 0,0094");
-        assert_eq!(d[1].extenso.unwrap().formatar(false), "0,001%");
+        assert_eq!(d[0].algarismos.formatar(Unidade::Reais), "R$ 0,0093");
+        assert_eq!(d[0].extenso.unwrap().formatar(Unidade::Reais), "R$ 0,0094");
+        assert_eq!(
+            d[1].extenso.unwrap().formatar(Unidade::Percentual),
+            "0,001%"
+        );
         assert_eq!(d[2].trecho, "31% (trinta) por cento");
     }
 

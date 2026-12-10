@@ -4,6 +4,7 @@ version = "0.1.0"
 edition = "2021"
 description = "Estrutura, remissões e checagens lógicas do acervo de leis"
 default-run = "formal"
+publish = false
 
 [dependencies]
 nucleo-legal = { path = "nucleo-legal" }
@@ -14,4 +15,24 @@ serde_json = "1"
 
 [lints.rust]
 unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
+unsafe_code = "forbid"
+
+[lints.clippy]
+all = { level = "deny", priority = -1 }
+pedantic = { level = "deny", priority = -1 }
+nursery = { level = "deny", priority = -1 }
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+dbg_macro = "deny"
+todo = "deny"
+allow_attributes = "deny"
+allow_attributes_without_reason = "deny"
+undocumented_unsafe_blocks = "deny"
+await_holding_lock = "deny"
+fn_params_excessive_bools = "deny"
+redundant_clone = "deny"
+
+[profile.release]
+overflow-checks = true
 

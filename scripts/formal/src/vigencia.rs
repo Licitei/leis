@@ -103,17 +103,17 @@ impl DataJuridica {
 }
 
 pub fn parse_iso(s: &str) -> Option<i64> {
-    let mut p = s.split('-');
-    let a = p.next()?.parse().ok()?;
-    let m = p.next()?.parse().ok()?;
-    let d = p.next()?.parse().ok()?;
-    if p.next().is_some() || !nucleo::data_valida(a, m, d) {
+    let mut partes = s.split('-');
+    let a = partes.next()?.parse().ok()?;
+    let m = partes.next()?.parse().ok()?;
+    let d = partes.next()?.parse().ok()?;
+    if partes.next().is_some() || !nucleo::data_valida(a, m, d) {
         return None;
     }
-    Some(nucleo::dias(a as i64, m as i64, d as i64))
+    Some(nucleo::dias(i64::from(a), i64::from(m), i64::from(d)))
 }
 
-pub(crate) fn mes_num(s: &str) -> Option<i64> {
+pub fn mes_num(s: &str) -> Option<i64> {
     let s = s.to_lowercase().replace('ç', "c");
     [
         "janeiro",
@@ -130,8 +130,8 @@ pub(crate) fn mes_num(s: &str) -> Option<i64> {
         "dezembro",
     ]
     .iter()
-    .position(|m| *m == s)
-    .map(|p| p as i64 + 1)
+    .zip(1..)
+    .find_map(|(m, n)| (*m == s).then_some(n))
 }
 
 static RE_DATA_NUM: LazyLock<Regex> = LazyLock::new(|| {
@@ -166,12 +166,7 @@ static RE_ANO_SO: LazyLock<Regex> =
     LazyLock::new(|| crate::compilar_regex(r"(?i)\bem\s+(\d{4})\b"));
 
 fn numero_capturado(c: &regex::Captures) -> Option<i64> {
-    (1..=2)
-        .filter_map(|i| c.get(i))
-        .next()?
-        .as_str()
-        .parse()
-        .ok()
+    (1..=2).find_map(|i| c.get(i))?.as_str().parse().ok()
 }
 
 pub fn data_numerica(s: &str) -> Option<(i64, String)> {
@@ -179,7 +174,7 @@ pub fn data_numerica(s: &str) -> Option<(i64, String)> {
         let d: i64 = c[1].trim_end_matches(['º', '°']).trim().parse().ok()?;
         let m: i64 = c[2].parse().ok()?;
         let a: i64 = c[3].parse().ok()?;
-        if nucleo::data_valida(a as u32, m as u32, d as u32) {
+        if data_valida_i64(a, m, d) {
             return Some((nucleo::dias(a, m, d), c[0].to_string()));
         }
     }
@@ -187,11 +182,20 @@ pub fn data_numerica(s: &str) -> Option<(i64, String)> {
         let d: i64 = c[1].parse().ok()?;
         let m = mes_num(&c[2])?;
         let a: i64 = c[3].parse().ok()?;
-        if nucleo::data_valida(a as u32, m as u32, d as u32) {
+        if data_valida_i64(a, m, d) {
             return Some((nucleo::dias(a, m, d), c[0].to_string()));
         }
     }
     None
+}
+
+/// [`nucleo::data_valida`] para componentes lidos como `i64`; fora de `u32`
+/// a data não existe.
+fn data_valida_i64(a: i64, m: i64, d: i64) -> bool {
+    match (u32::try_from(a), u32::try_from(m), u32::try_from(d)) {
+        (Ok(a), Ok(m), Ok(d)) => nucleo::data_valida(a, m, d),
+        _ => false,
+    }
 }
 
 fn texto_sem_links(texto: &str) -> String {
@@ -353,7 +357,7 @@ pub fn calcular_inicio(
     }
     if c.contains("produz") && c.contains("efeitos") {
         return (
-            DataJuridica::exata(pub_dia, "literal", literal.clone(), fundamento.clone()),
+            DataJuridica::exata(pub_dia, "literal", literal, fundamento),
             Some(DataJuridica::desconhecida("condicao-nao-computavel")),
         );
     }
@@ -452,7 +456,7 @@ fn clausulas(texto: &str, re: &LazyLock<Regex>) -> Vec<String> {
 pub fn vigencia_padrao(
     texto: &str,
     meta: &HashMap<String, String>,
-    fundamento: Option<String>,
+    fundamento: Option<&str>,
 ) -> RegraVigencia {
     let publicacao = data_publicacao(texto, meta);
     let candidatas = clausulas(texto, &RE_ENTRA);
@@ -460,11 +464,11 @@ pub fn vigencia_padrao(
     let mut inicio = DataJuridica::desconhecida("condicao-nao-computavel");
     let mut efeitos = None;
     for c in candidatas.iter().rev() {
-        let (x, e) = calcular_inicio(&publicacao, c, fundamento.clone());
+        let (x, e) = calcular_inicio(&publicacao, c, fundamento.map(str::to_owned));
         if clausula.is_none() {
             clausula = Some(c.clone());
             inicio = x.clone();
-            efeitos = e.clone();
+            efeitos.clone_from(&e);
         }
         if x.origem != "condicao-nao-computavel" {
             clausula = Some(c.clone());
@@ -480,7 +484,7 @@ pub fn vigencia_padrao(
                     nucleo::vacatio_dias(d, 45),
                     "lindb-art1-padrao",
                     None,
-                    fundamento.clone(),
+                    fundamento.map(str::to_owned),
                 );
                 x.precisao = publicacao.precisao.clone();
                 x
@@ -490,7 +494,7 @@ pub fn vigencia_padrao(
     }
     if efeitos.is_none() {
         for c in clausulas(texto, &RE_EFEITOS).iter().rev() {
-            if let Some(e) = calcular_efeitos(&publicacao, c, fundamento.clone()) {
+            if let Some(e) = calcular_efeitos(&publicacao, c, fundamento.map(str::to_owned)) {
                 efeitos = Some(e);
                 break;
             }
@@ -547,12 +551,10 @@ pub fn datas_na_nota(
             data: None,
             precisao: publi
                 .as_ref()
-                .map(|p| p.precisao.clone())
-                .unwrap_or(PrecisaoData::Estimada),
+                .map_or(PrecisaoData::Estimada, |p| p.precisao.clone()),
             origem: publi
                 .as_ref()
-                .map(|p| p.origem.clone())
-                .unwrap_or_else(|| "publicacao-padrao-da-norma".into()),
+                .map_or_else(|| "publicacao-padrao-da-norma".into(), |p| p.origem.clone()),
             expressao_literal: None,
             fundamento: None,
         };

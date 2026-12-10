@@ -17,7 +17,7 @@
 use crate::estrutura::{Norma, ORD};
 use crate::nucleo::{
     civil, dias, formatar_reais, intervalo_buraco, intervalo_intersecao, intervalo_vazio,
-    mais_restritivo, satisfaz_intervalo, ANO_MAX, ANO_MIN,
+    mais_restritivo, satisfaz_intervalo, Extremo, ANO_MAX, ANO_MIN,
 };
 use regex::Regex;
 use std::collections::BTreeMap;
@@ -30,23 +30,23 @@ pub enum Grandeza {
 }
 
 impl Grandeza {
-    fn nome(self) -> &'static str {
+    const fn nome(self) -> &'static str {
         match self {
-            Grandeza::Valor => "valor",
-            Grandeza::Data => "data",
+            Self::Valor => "valor",
+            Self::Data => "data",
         }
     }
-    fn feminino(self) -> bool {
-        matches!(self, Grandeza::Data)
+    const fn feminino(self) -> bool {
+        matches!(self, Self::Data)
     }
-    fn artigo_indefinido(self) -> &'static str {
+    const fn artigo_indefinido(self) -> &'static str {
         if self.feminino() {
             "nenhuma"
         } else {
             "nenhum"
         }
     }
-    fn pronome_mesmo(self) -> &'static str {
+    const fn pronome_mesmo(self) -> &'static str {
         if self.feminino() {
             "a mesma"
         } else {
@@ -55,8 +55,8 @@ impl Grandeza {
     }
     pub fn formatar(self, v: i64) -> String {
         match self {
-            Grandeza::Valor => formatar_reais(v),
-            Grandeza::Data => {
+            Self::Valor => formatar_reais(v),
+            Self::Data => {
                 let (a, m, d) = civil(v);
                 format!("{d:02}/{m:02}/{a:04}")
             }
@@ -184,9 +184,10 @@ fn quantidade(q: &str) -> Option<(Grandeza, i64)> {
         let c = RE_DATA_NUM.captures(q)?;
         (c[1].parse().ok()?, c[2].parse().ok()?, c[3].parse().ok()?)
     };
-    if !crate::remissoes::data_valida(a as u32, m as u32, d as u32)
-        || !(ANO_MIN..ANO_MAX).contains(&a)
-    {
+    let (Ok(au), Ok(mu), Ok(du)) = (u32::try_from(a), u32::try_from(m), u32::try_from(d)) else {
+        return None;
+    };
+    if !crate::remissoes::data_valida(au, mu, du) || !(ANO_MIN..ANO_MAX).contains(&a) {
         return None;
     }
     Some((Grandeza::Data, dias(a, m, d)))
@@ -203,8 +204,8 @@ fn moeda_ou_unidade_colada(s: &str, m: &regex::Match) -> bool {
         return s[..inicio]
             .chars()
             .next_back()
-            .is_some_and(|c| c.is_alphabetic())
-            || depois.chars().next().is_some_and(|c| c.is_alphanumeric())
+            .is_some_and(char::is_alphabetic)
+            || depois.chars().next().is_some_and(char::is_alphanumeric)
             || depois.trim_start().starts_with('/');
     }
     false
@@ -304,8 +305,8 @@ pub fn intervalos(s: &str) -> Vec<Intervalo> {
             if u.g == l.g && unilaterais && RE_ELO.is_match(elo) {
                 u.fim = l.fim;
                 u.n_limites += 1;
-                u.min = mais_restritivo(u.min, l.min, true);
-                u.max = mais_restritivo(u.max, l.max, false);
+                u.min = mais_restritivo(u.min, l.min, Extremo::Inferior);
+                u.max = mais_restritivo(u.max, l.max, Extremo::Superior);
                 continue;
             }
         }
@@ -347,15 +348,15 @@ fn smt_restricao(iv: &Intervalo) -> String {
 }
 
 fn certificado(formula: &str, testemunha: Option<i64>, esperado: &str) -> String {
-    let mut out = format!("(set-logic QF_LIA)\n(declare-fun x () Int)\n(assert {formula})\n");
-    if let Some(w) = testemunha {
-        out.push_str(&format!("(assert (= x {}))\n", smt_int(w)));
-    }
-    out.push_str(&format!("(check-sat)\n; esperado: {esperado}\n"));
-    out
+    let testemunha =
+        testemunha.map_or_else(String::new, |w| format!("(assert (= x {}))\n", smt_int(w)));
+    format!(
+        "(set-logic QF_LIA)\n(declare-fun x () Int)\n(assert {formula})\n{testemunha}\
+         (check-sat)\n; esperado: {esperado}\n"
+    )
 }
 
-fn fronteira(g: Grandeza, pontos: i64) -> bool {
+const fn fronteira(g: Grandeza, pontos: i64) -> bool {
     match g {
         Grandeza::Valor => pontos < 100,
         Grandeza::Data => pontos <= 1,
@@ -409,6 +410,11 @@ fn qualificador(s: &str, iv: &Intervalo) -> Option<String> {
     }
 }
 
+#[expect(
+    clippy::too_many_lines,
+    clippy::many_single_char_names,
+    reason = "varredura linear por dispositivo; n é a norma, d o dispositivo e s a linha, como no resto do crate"
+)]
 pub fn analisar(n: &Norma) -> Vec<Achado> {
     let mut out = Vec::new();
 
@@ -466,7 +472,7 @@ pub fn analisar(n: &Norma) -> Vec<Achado> {
         }
         let chave = (d.seg, pai, nivel);
         let s = &n.corpo[linha - 1];
-        let inicio = s.char_indices().nth(90).map(|(i, _)| i).unwrap_or(s.len());
+        let inicio = s.char_indices().nth(90).map_or(s.len(), |(i, _)| i);
         let primeiro = ivs
             .iter()
             .find(|iv| iv.ini < inicio)
@@ -539,12 +545,7 @@ pub fn analisar(n: &Norma) -> Vec<Achado> {
         }
         let fs: Vec<String> = v.iter().map(|(_, _, iv)| smt_restricao(iv)).collect();
         let linha = v[0].1;
-        let pai = v[0]
-            .0
-            .rsplit_once('/')
-            .map(|p| p.0)
-            .unwrap_or("")
-            .to_string();
+        let pai = v[0].0.rsplit_once('/').map_or("", |p| p.0).to_string();
         let resumo = v
             .iter()
             .map(|(c, _, iv)| format!("{}: {}", c.rsplit('/').next().unwrap_or(c), descrever(iv)))
@@ -649,7 +650,7 @@ mod tests {
         let denso: String = texto
             .lines()
             .filter(|l| !l.trim().is_empty())
-            .map(|l| format!("<p>{l}</p>"))
+            .flat_map(|l| ["<p>", l, "</p>"])
             .collect();
         let n = crate::estrutura::parse(&denso);
         assert!(!n.linhas_fonte.is_empty());

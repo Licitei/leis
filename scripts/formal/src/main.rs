@@ -304,21 +304,22 @@ fn completar_meta(m: &mut HashMap<String, String>, base: &str, path_s: &str) {
             .trim_end_matches("-consolidada")
             .trim_end_matches("-planalto")
             .to_string();
-        m.entry("esfera".into()).or_insert(esfera.into());
-        m.entry("norma_tipo".into()).or_insert(c[2].into());
-        m.entry("norma_data".into()).or_insert(c[3].into());
+        m.entry("esfera".into()).or_insert_with(|| esfera.into());
+        m.entry("norma_tipo".into()).or_insert_with(|| c[2].into());
+        m.entry("norma_data".into()).or_insert_with(|| c[3].into());
         m.entry("norma_numero".into()).or_insert(numero);
         let ed = if path_s.contains("/edicoes/") {
             "consolidada"
         } else {
             "original"
         };
-        m.entry("edicao_tipo".into()).or_insert(ed.into());
+        m.entry("edicao_tipo".into()).or_insert_with(|| ed.into());
     } else if base == "br-federal-constituicao-1988-10-05" {
-        m.entry("esfera".into()).or_insert("federal".into());
+        m.entry("esfera".into()).or_insert_with(|| "federal".into());
         m.entry("norma_tipo".into())
-            .or_insert("constituicao".into());
-        m.entry("norma_data".into()).or_insert("1988-10-05".into());
+            .or_insert_with(|| "constituicao".into());
+        m.entry("norma_data".into())
+            .or_insert_with(|| "1988-10-05".into());
     }
     let esfera_dir = if path_s.starts_with("federal") || path_s.contains("/federal/") {
         "federal"
@@ -327,7 +328,8 @@ fn completar_meta(m: &mut HashMap<String, String>, base: &str, path_s: &str) {
     } else {
         "estadual"
     };
-    m.entry("esfera".into()).or_insert(esfera_dir.into());
+    m.entry("esfera".into())
+        .or_insert_with(|| esfera_dir.into());
 }
 
 fn arquivos(dir: &Path, out: &mut Vec<PathBuf>) {
@@ -552,7 +554,7 @@ enum QuebraInterna {
 }
 
 impl QuebraInterna {
-    fn tipo(&self) -> &'static str {
+    const fn tipo(&self) -> &'static str {
         match self {
             Self::Ausente {
                 deslocada: Some(_), ..
@@ -582,6 +584,10 @@ fn chave_remissao(r: &Remissao) -> impl Eq + Hash + '_ {
     (r.linha, r.alvo.as_str(), r.escopo, externa)
 }
 
+#[expect(
+    clippy::too_many_lines,
+    reason = "classifica a remissão interna caso a caso (qualificador, segmento, anexo, renumeração) com retorno antecipado em cada um"
+)]
 fn remissao_interna(n: &Info, r: &Remissao) -> Interna {
     if r.escopo == Escopo::Proprio
         && r.qualificador
@@ -666,7 +672,7 @@ fn remissao_interna(n: &Info, r: &Remissao) -> Interna {
         return Interna::Quebrada {
             segmento,
             quebra,
-            confianca: rebaixar_riscada(confianca, r.riscada),
+            confianca: rebaixar_riscada(confianca, r),
         };
     }
 
@@ -706,10 +712,8 @@ fn serie_numeracao(tipo: &str, data: &str) -> Option<u8> {
 }
 
 fn mesmo_ano(datas: &[&str], d: &str) -> bool {
-    match d.get(..4) {
-        Some(ano) => datas.iter().any(|x| x.get(..4) == Some(ano)),
-        None => false,
-    }
+    d.get(..4)
+        .is_some_and(|ano| datas.iter().any(|x| x.get(..4) == Some(ano)))
 }
 
 fn datas_da_serie<'a>(tipo: &str, citada: &str, reais: &[&'a str]) -> Vec<&'a str> {
@@ -746,8 +750,8 @@ fn indice_candidato(datas: &[&str], ano: Option<AnoCitado>) -> Option<usize> {
     }
 }
 
-fn cabe_na_data_da_remissao(citada: &str, citante: &str, redacao_posterior: bool) -> bool {
-    redacao_posterior || citada.is_empty() || citante.is_empty() || citada <= citante
+fn cabe_na_data_da_remissao(citada: &str, citante: &str, r: &Remissao) -> bool {
+    r.redacao_posterior || citada.is_empty() || citante.is_empty() || citada <= citante
 }
 
 fn pode_ser_constituicao_de_1988(e: &Externa, citante: &str) -> bool {
@@ -764,10 +768,19 @@ fn identidade_externa(r: &Remissao) -> Option<(&str, &str, Option<AnoCitado>, bo
         .map(|e| (e.tipo.as_str(), e.numero.as_str(), e.ano, e.federal))
 }
 
-fn rebaixar_riscada(conf: &'static str, riscada: bool) -> &'static str {
-    match (conf, riscada) {
-        ("alta", true) => "media",
-        ("media", true) => "baixa",
+/// Confiança de uma remissão; uma linha riscada perde um nível.
+fn rebaixar_riscada(conf: &'static str, r: &Remissao) -> &'static str {
+    if r.riscada {
+        rebaixar(conf)
+    } else {
+        conf
+    }
+}
+
+fn rebaixar(conf: &'static str) -> &'static str {
+    match conf {
+        "alta" => "media",
+        "media" => "baixa",
         _ => conf,
     }
 }
@@ -809,13 +822,13 @@ fn diverge_um_digito(a: &str, b: &str) -> bool {
         && a.bytes().zip(b.bytes()).filter(|(x, y)| x != y).count() == 1
 }
 
-fn transpoe_digitos(a: &str, b: &str) -> bool {
-    if a.len() != b.len() || !a.bytes().chain(b.bytes()).all(|c| c.is_ascii_digit()) {
+fn transpoe_digitos(um: &str, outro: &str) -> bool {
+    if um.len() != outro.len() || !um.bytes().chain(outro.bytes()).all(|c| c.is_ascii_digit()) {
         return false;
     }
-    let mut diferentes = a.bytes().zip(b.bytes()).filter(|(x, y)| x != y);
+    let mut diferentes = um.bytes().zip(outro.bytes()).filter(|(x, y)| x != y);
     match (diferentes.next(), diferentes.next(), diferentes.next()) {
-        (Some((x, y)), Some((u, v)), None) => x == v && y == u,
+        (Some(primeira), Some(segunda), None) => primeira.0 == segunda.1 && primeira.1 == segunda.0,
         _ => false,
     }
 }
@@ -903,7 +916,7 @@ fn data_referencia_remissao(
                 })
                 .filter_map(|v| v.vigencia_inicio.dia)
                 .collect();
-            encontradas.sort();
+            encontradas.sort_unstable();
             if let Some(z) = encontradas.first() {
                 return Some((*z, "redacao-grafo"));
             }
@@ -912,6 +925,10 @@ fn data_referencia_remissao(
     vigencia::parse_iso(&n.data).map(|z| (z, "data-norma"))
 }
 
+#[expect(
+    clippy::many_single_char_names,
+    reason = "g, n, r e z seguem a convenção do crate: grafo, norma, remissão e dia"
+)]
 fn consulta_nao_vigente(
     g: &grafo::Grafo,
     normas_grafo: &HashSet<String>,
@@ -983,13 +1000,9 @@ fn json_nao_vigente(v: &mut Value, nv: &NaoVigente) {
     }
 }
 
-fn confianca_citacao(
-    c: &Citacao,
-    proprio_cabecalho: bool,
-    datas: &[&str],
-    da_serie: &[&str],
-    reedicao_inferida: bool,
-) -> &'static str {
+/// Confiança de uma citação com data divergente. O chamador já rebaixa para
+/// `media` a citação do próprio cabeçalho e a reedição inferida.
+fn confianca_citacao(c: &Citacao, datas: &[&str], da_serie: &[&str]) -> &'static str {
     let e = &c.ext;
     let Some(data) = c.data_para_comparar() else {
         return "media";
@@ -1004,10 +1017,8 @@ fn confianca_citacao(
         .trecho
         .split_whitespace()
         .any(|p| matches!(p.to_lowercase().as_str(), "número" | "numero"));
-    if !proprio_cabecalho
-        && !ambigua_sem_virgula
+    if !ambigua_sem_virgula
         && !c.data_sem_de
-        && !reedicao_inferida
         && !decreto_entre_anos
         && !decreto_lei_entre_anos
         && !marcador_extenso
@@ -1045,7 +1056,7 @@ enum Cli {
         dispositivo: Option<String>,
         raiz: PathBuf,
         grafo: PathBuf,
-        json: bool,
+        formato: Formato,
     },
     LintPl {
         arquivo: PathBuf,
@@ -1058,7 +1069,7 @@ enum Cli {
     },
 }
 
-fn uso() -> &'static str {
+const fn uso() -> &'static str {
     "uso: formal SAÍDA.jsonl [DIR ...]\n\
      varre DIR (padrão: federal estaduais municipais, a partir do diretório atual)\n\
      e grava os achados em SAÍDA.jsonl. O diretório pai da saída é criado se faltar.\n\
@@ -1119,7 +1130,11 @@ fn interpretar_texto(args: &[String]) -> Result<Cli, (i32, String)> {
         dispositivo: livres.get(1).cloned(),
         raiz,
         grafo,
-        json: args.iter().any(|a| a == "--json"),
+        formato: if args.iter().any(|a| a == "--json") {
+            Formato::Json
+        } else {
+            Formato::Texto
+        },
     })
 }
 
@@ -1190,21 +1205,12 @@ fn abrir_saida(path: &Path) -> std::io::Result<File> {
 }
 
 fn carregar_grafo(raiz: &Path, dir: &Path) -> grafo::Grafo {
-    match grafo::carregar_ou_construir(raiz, dir) {
-        Ok(g) => g,
-        Err(e) => {
-            eprintln!(
-                "não foi possível carregar/construir o grafo em {}: {e}",
-                dir.display()
-            );
-            std::process::exit(1);
-        }
-    }
+    grafo::carregar_ou_construir(raiz, dir)
 }
 
 fn resolver_norma(g: &grafo::Grafo, consulta: &str) -> Result<String, String> {
     let normas = g.normas();
-    resolver_id_norma(normas.keys().map(String::as_str), consulta)
+    resolver_id_norma(&normas.keys().map(String::as_str), consulta)
 }
 
 /// Resolve a consulta para um id do grafo. Um id completo (`br-...`) só
@@ -1212,7 +1218,7 @@ fn resolver_norma(g: &grafo::Grafo, consulta: &str) -> Result<String, String> {
 /// livres como "lei 14133" e, aplicada a um id, pegava grupos como o mês
 /// "05" e devolvia outra norma.
 fn resolver_id_norma<'a>(
-    ids: impl Iterator<Item = &'a str> + Clone,
+    ids: &(impl Iterator<Item = &'a str> + Clone),
     consulta: &str,
 ) -> Result<String, String> {
     if ids.clone().any(|id| id == consulta) {
@@ -1262,8 +1268,15 @@ fn resolver_id_norma<'a>(
     }
 }
 
-fn imprimir_consulta(c: &grafo::ConsultaTexto, json_saida: bool) {
-    if json_saida {
+/// Saída do comando `texto`: legível ou JSON (`--json`).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum Formato {
+    Texto,
+    Json,
+}
+
+fn imprimir_consulta(c: &grafo::ConsultaTexto, formato: Formato) {
+    if formato == Formato::Json {
         match serde_json::to_string_pretty(c) {
             Ok(s) => println!("{s}"),
             Err(e) => {
@@ -1275,11 +1288,10 @@ fn imprimir_consulta(c: &grafo::ConsultaTexto, json_saida: bool) {
     }
     println!("# {} — texto em {}", c.dispositivo_id, c.data_consulta);
     println!("estado: {}", c.estado);
+    println!();
     if let Some(r) = &c.redacao {
-        println!();
         println!("{r}");
     } else {
-        println!();
         println!("(sem redação comprovada na data)");
     }
     println!();
@@ -1322,7 +1334,7 @@ fn comando_texto(
     dispositivo: Option<&str>,
     raiz: &Path,
     cache: &Path,
-    json_saida: bool,
+    formato: Formato,
 ) {
     let g = carregar_grafo(raiz, cache);
     let norma = match resolver_norma(&g, consulta_norma) {
@@ -1334,7 +1346,7 @@ fn comando_texto(
     };
     if let Some(d) = dispositivo {
         let cam = grafo::caminho_consulta(d);
-        imprimir_consulta(&g.consultar(&norma, &cam, z), json_saida);
+        imprimir_consulta(&g.consultar(&norma, &cam, z), formato);
         return;
     }
     let (vigentes, _) = g.snapshot(&norma, z);
@@ -1373,16 +1385,7 @@ fn comando_lint(
     };
     let instrucoes_pl = instrucoes::extrair(&texto);
     let alvos = grafo::ids_alvos(raiz, &instrucoes_pl);
-    let g = match grafo::carregar_ou_construir_normas(raiz, cache, &alvos) {
-        Ok(g) => g,
-        Err(e) => {
-            eprintln!(
-                "não foi possível carregar/construir o grafo em {}: {e}",
-                cache.display()
-            );
-            std::process::exit(1);
-        }
-    };
+    let g = grafo::carregar_ou_construir_normas(raiz, cache, &alvos);
     let reversas = indice_reverso
         .map(|p| match lint_pl::carregar_reversas(p) {
             Ok(x) => x,
@@ -1417,6 +1420,11 @@ fn gravar(p: &Path, conteudo: &str) {
     }
 }
 
+#[expect(
+    clippy::too_many_lines,
+    clippy::many_single_char_names,
+    reason = "roteiro da varredura: despacho da CLI e um laço paralelo por norma que emite cada tipo de achado; n, r, c, e, a seguem a convenção do crate (norma, remissão, citação, externa, alvo)"
+)]
 fn main() {
     let args: Vec<String> = std::env::args().skip(1).collect();
     let cli = match interpretar(&args) {
@@ -1439,9 +1447,17 @@ fn main() {
             dispositivo,
             raiz,
             grafo,
-            json,
+            formato,
         } => {
-            comando_texto(&em, z, &norma, dispositivo.as_deref(), &raiz, &grafo, json);
+            comando_texto(
+                &em,
+                z,
+                &norma,
+                dispositivo.as_deref(),
+                &raiz,
+                &grafo,
+                formato,
+            );
             return;
         }
         Cli::LintPl {
@@ -1540,7 +1556,7 @@ fn main() {
         let elegiveis: Vec<_> = cands
             .iter()
             .copied()
-            .filter(|c| cabe_na_data_da_remissao(&c.data, &citante.data, r.redacao_posterior))
+            .filter(|c| cabe_na_data_da_remissao(&c.data, &citante.data, r))
             .collect();
         let datas: Vec<_> = elegiveis.iter().map(|c| c.data.as_str()).collect();
         e.data
@@ -1548,11 +1564,8 @@ fn main() {
             .and_then(|data| elegiveis.iter().find(|c| c.data == data).copied())
             .or_else(|| indice_candidato(&datas, e.ano).map(|i| elegiveis[i]))
     };
-    let grafo_scan = grafo::carregar_ou_construir(Path::new("."), &cache_formal("grafo")).ok();
-    let normas_grafo: HashSet<String> = grafo_scan
-        .as_ref()
-        .map(|g| g.normas().into_keys().collect())
-        .unwrap_or_default();
+    let grafo_scan = grafo::carregar_ou_construir(Path::new("."), &cache_formal("grafo"));
+    let normas_grafo: HashSet<String> = grafo_scan.normas().into_keys().collect();
 
     let w_scan = Mutex::new(BufWriter::new(f));
     let stats_scan = Mutex::new(BTreeMap::<String, u64>::new());
@@ -1577,9 +1590,9 @@ fn main() {
                 }
                 match r.escopo {
                     Escopo::Proprio | Escopo::Relativo | Escopo::Anexo => {
-                        if let Some(nv) = grafo_scan.as_ref().and_then(|g| {
-                            consulta_nao_vigente(g, &normas_grafo, n, r, id_base(&n.id))
-                        }) {
+                        if let Some(nv) =
+                            consulta_nao_vigente(&grafo_scan, &normas_grafo, n, r, id_base(&n.id))
+                        {
                             let mut v = base("remissao-nao-vigente", nv.conf);
                             v["linha"] = json!(linha_fonte(r.linha));
                             v["trecho"] = json!(r.trecho);
@@ -1638,21 +1651,19 @@ fn main() {
                             continue;
                         };
                         conta("ext_resolvidas".into());
-                        if let Some(g) = grafo_scan.as_ref() {
-                            if let Some(nv) =
-                                consulta_nao_vigente(g, &normas_grafo, n, r, id_base(&a.id))
-                            {
-                                let mut v = base("remissao-nao-vigente", nv.conf);
-                                v["linha"] = json!(linha_fonte(r.linha));
-                                v["trecho"] = json!(r.trecho);
-                                v["origem"] = json!(r.origem);
-                                v["alvo"] = json!(r.alvo);
-                                v["alvo_norma"] = json!(id_base(&a.id));
-                                v["alvo_titulo"] = json!(a.titulo);
-                                json_nao_vigente(&mut v, &nv);
-                                conta(format!("remissao-nao-vigente/{}", nv.conf));
-                                out.push(v);
-                            }
+                        if let Some(nv) =
+                            consulta_nao_vigente(&grafo_scan, &normas_grafo, n, r, id_base(&a.id))
+                        {
+                            let mut v = base("remissao-nao-vigente", nv.conf);
+                            v["linha"] = json!(linha_fonte(r.linha));
+                            v["trecho"] = json!(r.trecho);
+                            v["origem"] = json!(r.origem);
+                            v["alvo"] = json!(r.alvo);
+                            v["alvo_norma"] = json!(id_base(&a.id));
+                            v["alvo_titulo"] = json!(a.titulo);
+                            json_nao_vigente(&mut v, &nv);
+                            conta(format!("remissao-nao-vigente/{}", nv.conf));
+                            out.push(v);
                         }
                         let caminhos = if a.tipo == "constituicao" {
                             &a.segmentos[0].caminhos
@@ -1664,17 +1675,20 @@ fn main() {
                             conta("resolvida_na_sombra".into());
                             continue;
                         }
-                        let mut conf = confianca(a, caminhos, &r.alvo, &q);
-                        if paragrafo_renumerado(caminhos, &r.alvo, &q)
-                            || paragrafo_unico_renumerado_no_alvo(caminhos, &r.alvo)
-                        {
+                        let renumerado = paragrafo_renumerado(caminhos, &r.alvo, &q)
+                            || paragrafo_unico_renumerado_no_alvo(caminhos, &r.alvo);
+                        if renumerado {
                             conta("paragrafo_renumerado".into());
-                            conf = "baixa";
                         }
-                        if ancestral_extinto(a, &q) {
+                        let extinto = ancestral_extinto(a, &q);
+                        if extinto {
                             conta("ext_ancestral_extinto".into());
-                            conf = "baixa";
                         }
+                        let mut conf = if renumerado || extinto {
+                            "baixa"
+                        } else {
+                            confianca(a, caminhos, &r.alvo, &q)
+                        };
                         if r.faixa && conf == "alta" {
                             conf = "media";
                         }
@@ -1684,7 +1698,7 @@ fn main() {
                         if r.composta && conf == "alta" {
                             conf = "media";
                         }
-                        let conf = rebaixar_riscada(conf, r.riscada);
+                        let conf = rebaixar_riscada(conf, r);
                         let mut v = base("externa-inexistente", conf);
                         v["linha"] = json!(linha_fonte(r.linha));
                         v["trecho"] = json!(r.trecho);
@@ -1710,7 +1724,7 @@ fn main() {
                 conta("citacoes_resolvidas".into());
                 let datas: Vec<&str> = {
                     let mut v: Vec<&str> = cands.iter().map(|x| x.data.as_str()).filter(|x| !x.is_empty()).collect();
-                    v.sort();
+                    v.sort_unstable();
                     v.dedup();
                     v
                 };
@@ -1722,7 +1736,7 @@ fn main() {
                 }
                 let mesmo = mesmo_ano(&datas, d);
                 let da_serie = datas_da_serie(&e.tipo, d, &datas);
-                if (!mesmo && da_serie.is_empty()) || (!mesmo && c.data_calendario_invalida.is_some())
+                if (!mesmo && (da_serie.is_empty() || c.data_calendario_invalida.is_some()))
                     || decreto_de_outra_data(&e.tipo, d, &datas)
                 {
                     continue;
@@ -1730,8 +1744,13 @@ fn main() {
                 let numero_no_proprio_cabecalho = c.no_inicio_da_linha && n.tipo == e.tipo
                     && (n.data == *d || n.data_cabecalho.as_deref() == Some(d));
                 let bate_cabecalho_citado = cands.iter().any(|a| a.data_cabecalho.as_deref() == Some(d));
-                let conf = confianca_citacao(c, numero_no_proprio_cabecalho || (c.no_inicio_da_linha && bate_cabecalho_citado),
-                    &datas, &da_serie, cands[0].numero != e.numero);
+                let proprio_cabecalho = numero_no_proprio_cabecalho || (c.no_inicio_da_linha && bate_cabecalho_citado);
+                let reedicao_inferida = cands[0].numero != e.numero;
+                let conf = if proprio_cabecalho || reedicao_inferida {
+                    "media"
+                } else {
+                    confianca_citacao(c, &datas, &da_serie)
+                };
                 let numeros = federais_por_data.get(&(e.tipo.as_str(), d)).map_or(&[][..], Vec::as_slice);
                 let proprio = (numero_no_proprio_cabecalho && n.data == d).then_some(n.numero.as_str());
                 let numero_proximo = numero_alternativo(&e.numero, proprio, numeros);
@@ -1788,8 +1807,8 @@ fn main() {
                 if d.redacao_historica {
                     v["redacao_historica"] = json!(true);
                 }
-                v["algarismos"] = json!(d.algarismos.formatar(d.tipo == "reais"));
-                v["extenso"] = json!(d.extenso.map(|ext| ext.formatar(d.tipo == "reais")));
+                v["algarismos"] = json!(d.algarismos.formatar(d.unidade()));
+                v["extenso"] = json!(d.extenso.map(|ext| ext.formatar(d.unidade())));
                 if let Some(motivo) = d.motivo {
                     v["motivo"] = json!(motivo);
                 }
@@ -1829,7 +1848,7 @@ fn main() {
                 out.push(v);
             }
             {
-                let mut w = w_scan.lock().unwrap_or_else(|e| e.into_inner());
+                let mut w = w_scan.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
                 for a in out {
                     if let Err(e) = writeln!(w, "{a}") {
                         eprintln!("erro ao escrever {}: {e}", saida.display());
@@ -1838,7 +1857,7 @@ fn main() {
                 }
             }
             {
-                let mut stats = stats_scan.lock().unwrap_or_else(|e| e.into_inner());
+                let mut stats = stats_scan.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
                 for (k, v) in st {
                     *stats.entry(k).or_default() += v;
                 }
@@ -1854,7 +1873,11 @@ fn main() {
         }
     };
     let mut w_reverso = BufWriter::new(f_reverso);
-    let stats = std::mem::take(&mut *stats_scan.lock().unwrap_or_else(|e| e.into_inner()));
+    let stats = std::mem::take(
+        &mut *stats_scan
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner),
+    );
     for n in &normas {
         let mut vistos = HashSet::new();
         for r in &n.rems {
@@ -1873,7 +1896,11 @@ fn main() {
         eprintln!("erro ao escrever {}: {e}", indice_reverso.display());
         std::process::exit(1);
     }
-    if let Err(e) = w_scan.lock().unwrap_or_else(|e| e.into_inner()).flush() {
+    let escrita = w_scan
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner)
+        .flush();
+    if let Err(e) = escrita {
         eprintln!("erro ao escrever {}: {e}", saida.display());
         std::process::exit(1);
     }
@@ -1894,15 +1921,15 @@ mod tests {
             "br-federal-constituicao-1988-10-05",
             "br-federal-lei-2021-04-01-14133",
         ];
-        let r = super::resolver_id_norma(ids.iter().copied(), "br-mg-decreto-1957-05-11-5264");
+        let r = super::resolver_id_norma(&ids.iter().copied(), "br-mg-decreto-1957-05-11-5264");
         assert!(r.is_err(), "{r:?}");
         assert_eq!(
-            super::resolver_id_norma(ids.iter().copied(), "br-federal-lei-2021-04-01-14133")
+            super::resolver_id_norma(&ids.iter().copied(), "br-federal-lei-2021-04-01-14133")
                 .unwrap(),
             "br-federal-lei-2021-04-01-14133"
         );
         assert_eq!(
-            super::resolver_id_norma(ids.iter().copied(), "lei 14.133").unwrap(),
+            super::resolver_id_norma(&ids.iter().copied(), "lei 14.133").unwrap(),
             "br-federal-lei-2021-04-01-14133"
         );
     }
@@ -2141,10 +2168,7 @@ mod tests {
         let datas = ["1938-06-04", "1969-02-13"];
         let da_serie = datas_da_serie(&c.ext.tipo, c.ext.data.as_deref().unwrap(), &datas);
         assert_eq!(da_serie, ["1969-02-13"]);
-        assert_eq!(
-            confianca_citacao(c, false, &datas, &da_serie, false),
-            "media"
-        );
+        assert_eq!(confianca_citacao(c, &datas, &da_serie), "media");
         assert_eq!(
             datas_da_serie("decreto", "1991-01-18", &["1852-03-06", "1992-01-18"]),
             ["1992-01-18"]
@@ -2152,7 +2176,7 @@ mod tests {
         let n = norma_do_acervo("federal/br-federal-decreto-1982-11-23-87862.md");
         let c = n.cits.iter().find(|c| c.ext.numero == "174").unwrap();
         assert_eq!(
-            confianca_citacao(c, false, &["1947-12-16"], &["1947-12-16"], false),
+            confianca_citacao(c, &["1947-12-16"], &["1947-12-16"]),
             "media"
         );
         let n = norma_do_acervo("federal/br-federal-decreto-1983-12-07-89133.md");
@@ -2162,13 +2186,13 @@ mod tests {
             .find(|c| c.ext.numero == "60897" && c.ext.data.as_deref() == Some("1967-07-11"))
             .unwrap();
         assert_eq!(
-            confianca_citacao(c, false, &["1967-06-23"], &["1967-06-23"], false),
+            confianca_citacao(c, &["1967-06-23"], &["1967-06-23"]),
             "alta"
         );
         let n = norma_do_acervo("federal/br-federal-decreto-1984-06-14-89799.md");
         let c = n.cits.iter().find(|c| c.ext.numero == "24643").unwrap();
         assert_eq!(
-            confianca_citacao(c, false, &["1948-03-09"], &["1948-03-09"], false),
+            confianca_citacao(c, &["1948-03-09"], &["1948-03-09"]),
             "media"
         );
     }
@@ -2230,14 +2254,14 @@ mod tests {
         let n = norma_do_acervo("federal/br-federal-decreto-1971-04-06-68484.md");
         let c = n.cits.iter().find(|c| c.ext.numero == "35835").unwrap();
         assert_eq!(
-            confianca_citacao(c, false, &["1954-07-14"], &["1954-07-14"], false),
+            confianca_citacao(c, &["1954-07-14"], &["1954-07-14"]),
             "media"
         );
         let n = norma_do_acervo("federal/br-federal-decreto-1970-05-14-66574.md");
         let c = n.cits.iter().find(|c| c.ext.numero == "770").unwrap();
         assert!(c.ano_no_numero);
         assert_eq!(
-            confianca_citacao(c, false, &["1949-07-21"], &["1949-07-21"], false),
+            confianca_citacao(c, &["1949-07-21"], &["1949-07-21"]),
             "media"
         );
         let n = norma_do_acervo("federal/br-federal-decreto-1964-10-30-54730.md");
@@ -2367,19 +2391,11 @@ mod tests {
             .find(|r| r.ext.as_ref().is_some_and(|e| e.numero == "2281"))
             .unwrap();
         assert_eq!(r.ext.as_ref().unwrap().data.as_deref(), Some("1940-06-05"));
-        assert!(!cabe_na_data_da_remissao(
-            "1986-12-16",
-            &n.data,
-            r.redacao_posterior
-        ));
+        assert!(!cabe_na_data_da_remissao("1986-12-16", &n.data, r));
         let (r, _, _) = remissoes::extrair(&estrutura::parse(
             "Art. 1º Ver o art. 10 da Lei nº 100/2000. (Redação dada pela Lei nº 200/2001)",
         ));
-        assert!(cabe_na_data_da_remissao(
-            "2000-01-01",
-            "1999-01-01",
-            r[0].redacao_posterior
-        ));
+        assert!(cabe_na_data_da_remissao("2000-01-01", "1999-01-01", &r[0]));
     }
 
     #[test]
@@ -2455,9 +2471,9 @@ mod tests {
 
     #[test]
     fn remissao_riscada_e_ancestral_incerto_rebaixam_confianca() {
-        assert_eq!(rebaixar_riscada("alta", true), "media");
-        assert_eq!(rebaixar_riscada("media", true), "baixa");
-        assert_eq!(rebaixar_riscada("media", false), "media");
+        assert_eq!(rebaixar("alta"), "media");
+        assert_eq!(rebaixar("media"), "baixa");
+        assert_eq!(rebaixar("baixa"), "baixa");
         let mut n = norma_do_acervo("federal/br-federal-decreto-1991-01-18-12.md");
         let alvo = "art:2/par:3/inc:1";
         n.contigua = true;

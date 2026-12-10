@@ -254,7 +254,10 @@ impl Dobrado {
 
     fn original(&self, b: usize) -> usize {
         let i = self.mapa.partition_point(|&(d, _)| d < b);
-        self.mapa.get(i).or(self.mapa.last()).map_or(0, |&(_, o)| o)
+        self.mapa
+            .get(i)
+            .or_else(|| self.mapa.last())
+            .map_or(0, |&(_, o)| o)
     }
 }
 
@@ -289,6 +292,11 @@ fn caminho_da_linha(n: &Norma, linha: usize) -> Option<(&str, bool)> {
 
 /// `tipo` e `data` vêm dos metadados da norma; `id` é o identificador do
 /// arquivo (para reconhecer leis orgânicas).
+#[expect(
+    clippy::too_many_lines,
+    clippy::many_single_char_names,
+    reason = "varredura linear linha a linha; n é a norma e i a linha, como no resto do crate"
+)]
 pub fn analisar(n: &Norma, tipo: &str, data: &str, id: &str) -> Vec<Achado> {
     // Constituições e leis orgânicas sem metadados (`br-rs-constituicao-1989`)
     // trazem só o ano no nome do arquivo.
@@ -334,8 +342,7 @@ pub fn analisar(n: &Norma, tipo: &str, data: &str, id: &str) -> Vec<Achado> {
             n.corpo
                 .get(j.wrapping_sub(1))
                 .filter(|_| !n.linhas_riscadas.contains(&j) && !n.linhas_citadas.contains(&j))
-                .map(String::as_str)
-                .unwrap_or("")
+                .map_or("", String::as_str)
         };
         let anterior = viva(i - 1);
         let mut janela = String::new();

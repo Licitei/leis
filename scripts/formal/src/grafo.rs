@@ -124,8 +124,9 @@ pub fn normalizar_redacao(s: &str) -> String {
     let mut out = String::new();
     for c in s.chars() {
         match c {
-            '“' | '”' | '«' | '»' | '"' | '\'' | '’' | '‘' => out.push(' '),
-            '–' | '—' | '-' => out.push(' '),
+            '“' | '”' | '«' | '»' | '"' | '\'' | '’' | '‘' | '–' | '—' | '-' => {
+                out.push(' ');
+            }
             c if c.is_whitespace() => out.push(' '),
             c if c.is_alphanumeric() => out.extend(c.to_lowercase()),
             _ => out.push(' '),
@@ -139,10 +140,10 @@ pub fn normalizar_redacao(s: &str) -> String {
 }
 
 fn hash64(s: &str) -> String {
-    let mut h = 0xcbf29ce484222325u64;
+    let mut h = 0xcbf2_9ce4_8422_2325_u64;
     for b in s.as_bytes() {
         h ^= u64::from(*b);
-        h = h.wrapping_mul(0x100000001b3);
+        h = h.wrapping_mul(0x0100_0000_01b3);
     }
     format!("{h:016x}")
 }
@@ -165,7 +166,7 @@ fn base_id(base: &str) -> String {
 static RE_ART_SEM_PONTO: LazyLock<Regex> =
     LazyLock::new(|| crate::compilar_regex(r"(?m)^Art (\d)"));
 
-pub(crate) fn normalizar_fonte_para_grafo(texto: &str) -> std::borrow::Cow<'_, str> {
+pub fn normalizar_fonte_para_grafo(texto: &str) -> std::borrow::Cow<'_, str> {
     RE_ART_SEM_PONTO.replace_all(texto, "Art. $1")
 }
 
@@ -200,7 +201,7 @@ fn carregar_fonte(path: &Path) -> Option<FonteNorma> {
     let planalto =
         norma.meta.get("texto_riscado").is_some_and(|x| x == "true") || orgao.contains("planalto");
     let linhas = mapa_linhas(&texto, &norma);
-    let regra = vigencia_padrao(&texto, &norma.meta, Some(norma_id.clone()));
+    let regra = vigencia_padrao(&texto, &norma.meta, Some(norma_id.as_str()));
     Some(FonteNorma {
         norma_id,
         edicao_id,
@@ -393,16 +394,15 @@ impl IndiceAtos {
         ano: Option<u32>,
     ) -> Option<(u32, String, PathBuf)> {
         let numero = numero.replace('.', "");
-        let cand = self.por_numero.get(&(tipo.into(), numero.clone()))?.clone();
-        let escolhido = if let Some(a) = ano {
-            cand.iter()
-                .find(|(aa, _, _)| *aa == a)
-                .or_else(|| cand.first())
-        } else if cand.len() == 1 {
-            cand.first()
-        } else {
-            None
-        }?;
+        let cand = self.por_numero.get(&(tipo.into(), numero))?.clone();
+        let escolhido = ano.map_or_else(
+            || if cand.len() == 1 { cand.first() } else { None },
+            |a| {
+                cand.iter()
+                    .find(|(aa, _, _)| *aa == a)
+                    .or_else(|| cand.first())
+            },
+        )?;
         Some(escolhido.clone())
     }
 
@@ -414,13 +414,13 @@ impl IndiceAtos {
         }
         let texto = fs::read_to_string(&path).ok()?;
         let mut meta = HashMap::new();
-        meta.insert("norma_data".to_string(), data.clone());
+        meta.insert("norma_data".to_string(), data);
         let norma_id = path.file_stem()?.to_string_lossy().to_string();
-        let mut regra = vigencia_padrao(&texto, &meta, Some(norma_id.clone()));
+        let mut regra = vigencia_padrao(&texto, &meta, Some(&norma_id));
         if regra.publicacao.precisao != PrecisaoData::Exata {
             if let Some(publi) = self
                 .publicacoes
-                .get(&(tipo.into(), numero.clone(), ano_real))
+                .get(&(tipo.into(), numero, ano_real))
                 .cloned()
             {
                 regra = vigencia::recalcular_com_publicacao(&regra, publi);
@@ -462,7 +462,7 @@ fn fonte_da_edicao(f: &FonteNorma) -> FonteEvidencia {
     }
 }
 
-fn prioridade_fonte(f: &FonteEvidencia) -> u8 {
+const fn prioridade_fonte(f: &FonteEvidencia) -> u8 {
     match f {
         FonteEvidencia::InstrucaoAlteracao => 0,
         FonteEvidencia::AnotacaoPlanalto => 1,
@@ -481,10 +481,10 @@ fn original_ref(norma_id: &str) -> RefAto {
 }
 
 fn data_ano_ou_desconhecida(ano: Option<u32>, origem: &str, bruto: &str) -> DataJuridica {
-    match ano {
-        Some(a) => DataJuridica::ano(a as i64, origem, Some(bruto.into()), None),
-        None => DataJuridica::desconhecida("desconhecido"),
-    }
+    ano.map_or_else(
+        || DataJuridica::desconhecida("desconhecido"),
+        |a| DataJuridica::ano(i64::from(a), origem, Some(bruto.into()), None),
+    )
 }
 
 #[derive(Debug, Deserialize)]
@@ -533,14 +533,15 @@ fn termino_mp(ato: &crate::anotacoes::AtoCitado) -> Option<(i64, &'static str, S
         _ => return None,
     };
     let z = crate::vigencia::parse_iso(data)? + 1;
-    let fonte = if let Some(adc) = d.ato_declaratorio.as_deref() {
-        format!(
-            "ADC nº {adc}: vigência encerrada em {data}; {}",
-            mp.fonte_tramitacoes
-        )
-    } else {
-        format!("{tipo} em {data}; {}", mp.fonte_tramitacoes)
-    };
+    let fonte = d.ato_declaratorio.as_deref().map_or_else(
+        || format!("{tipo} em {data}; {}", mp.fonte_tramitacoes),
+        |adc| {
+            format!(
+                "ADC nº {adc}: vigência encerrada em {data}; {}",
+                mp.fonte_tramitacoes
+            )
+        },
+    );
     Some((z, tipo, fonte))
 }
 
@@ -561,6 +562,10 @@ fn mp_do_norma_id(norma_id: &str) -> Option<(String, u32)> {
     Some((c[5].replace('.', ""), c[2].parse().ok()?))
 }
 
+#[expect(
+    clippy::too_many_lines,
+    reason = "um laço sobre as linhas de cada fonte que classifica cada evento (redação, inclusão, revogação, veto) com estado compartilhado"
+)]
 fn coletar_eventos(
     fontes: &[FonteNorma],
     indice: &mut IndiceAtos,
@@ -599,64 +604,63 @@ fn coletar_eventos(
                         continue;
                     };
                     let (ato_ref, mut inicio, mut efeitos, achou, regra_resolvida) =
-                        match indice.resolver(&ato_c.tipo, &ato_c.numero, ato_c.ano) {
-                            Some(r) => {
-                                let rotulo = ato_c.bruto.clone();
-                                (
-                                    RefAto {
-                                        norma_id: r.norma_id.clone(),
-                                        rotulo,
-                                        dispositivo: None,
-                                        tipo_ato: match nota.operacao {
-                                            OperacaoAnotacao::Redacao => "nova_redacao",
-                                            OperacaoAnotacao::Inclusao => "inclusao",
-                                            OperacaoAnotacao::Revogacao => "revogacao",
-                                            _ => "alteracao",
-                                        }
-                                        .into(),
+                        if let Some(r) = indice.resolver(&ato_c.tipo, &ato_c.numero, ato_c.ano) {
+                            let rotulo = ato_c.bruto.clone();
+                            (
+                                RefAto {
+                                    norma_id: r.norma_id.clone(),
+                                    rotulo,
+                                    dispositivo: None,
+                                    tipo_ato: match nota.operacao {
+                                        OperacaoAnotacao::Redacao => "nova_redacao",
+                                        OperacaoAnotacao::Inclusao => "inclusao",
+                                        OperacaoAnotacao::Revogacao => "revogacao",
+                                        _ => "alteracao",
+                                    }
+                                    .into(),
+                                },
+                                r.regra.inicio.clone(),
+                                r.regra.efeitos.clone(),
+                                true,
+                                Some(r.regra.clone()),
+                            )
+                        } else {
+                            let data = ato_c
+                                .data
+                                .as_deref()
+                                .and_then(crate::vigencia::parse_iso)
+                                .map_or_else(
+                                    || {
+                                        data_ano_ou_desconhecida(
+                                            ato_c.ano,
+                                            "precisao-ano-anotacao",
+                                            &ato_c.bruto,
+                                        )
                                     },
-                                    r.regra.inicio.clone(),
-                                    r.regra.efeitos.clone(),
-                                    true,
-                                    Some(r.regra.clone()),
-                                )
-                            }
-                            None => {
-                                let data = ato_c
-                                    .data
-                                    .as_deref()
-                                    .and_then(crate::vigencia::parse_iso)
-                                    .map(|d| {
+                                    |d| {
                                         DataJuridica::exata(
                                             d,
                                             "literal-anotacao",
                                             ato_c.data.clone(),
                                             None,
                                         )
-                                    })
-                                    .unwrap_or_else(|| {
-                                        data_ano_ou_desconhecida(
-                                            ato_c.ano,
-                                            "precisao-ano-anotacao",
-                                            &ato_c.bruto,
-                                        )
-                                    });
-                                (
-                                    RefAto {
-                                        norma_id: format!(
-                                            "br-federal-{}-desconhecido-{}",
-                                            ato_c.tipo, ato_c.numero
-                                        ),
-                                        rotulo: ato_c.bruto.clone(),
-                                        dispositivo: None,
-                                        tipo_ato: "alteracao".into(),
                                     },
-                                    data,
-                                    None,
-                                    false,
-                                    None,
-                                )
-                            }
+                                );
+                            (
+                                RefAto {
+                                    norma_id: format!(
+                                        "br-federal-{}-desconhecido-{}",
+                                        ato_c.tipo, ato_c.numero
+                                    ),
+                                    rotulo: ato_c.bruto.clone(),
+                                    dispositivo: None,
+                                    tipo_ato: "alteracao".into(),
+                                },
+                                data,
+                                None,
+                                false,
+                                None,
+                            )
                         };
                     let (pub_nota, efe_nota) =
                         crate::vigencia::datas_na_nota(&nota.texto, inicio.dia);
@@ -708,7 +712,7 @@ fn coletar_eventos(
                     let chave = (
                         cam.clone(),
                         normalizar_redacao(redacao.as_deref().unwrap_or("")),
-                        format!("{:?}", estado),
+                        format!("{estado:?}"),
                         ato_ref.norma_id.clone(),
                     );
                     if vistos.insert(chave) {
@@ -759,7 +763,7 @@ fn coletar_eventos(
                                             normalizar_redacao(
                                                 redacao_inst.as_deref().unwrap_or(""),
                                             ),
-                                            format!("{:?}", estado_inst),
+                                            format!("{estado_inst:?}"),
                                             format!("{}|instrucao", resolvido.norma_id),
                                         );
                                         if vistos.insert(chave) {
@@ -832,7 +836,7 @@ fn coletar_eventos(
                         let chave = (
                             cam.clone(),
                             normalizar_redacao(redacao.as_deref().unwrap_or("")),
-                            format!("{:?}", estado),
+                            format!("{estado:?}"),
                             ato.norma_id.clone(),
                         );
                         if vistos.insert(chave) {
@@ -874,7 +878,7 @@ fn coletar_eventos(
         })
         .map(|(cam, _)| cam.clone())
         .collect();
-    for (cam, evs) in por_cam.iter_mut() {
+    for (cam, evs) in &mut por_cam {
         let artigo = cam.split('/').next().unwrap_or(cam).to_string();
         if cam.contains('/') && artigos_com_clausula.contains(&artigo) {
             for e in evs.iter_mut() {
@@ -907,7 +911,7 @@ fn coletar_eventos(
         }
     }
 
-    for (cam, eventos) in por_cam.iter_mut() {
+    for (cam, eventos) in &mut por_cam {
         let mut grupos: BTreeMap<(String, String, String), Vec<Evento>> = BTreeMap::new();
         for e in eventos.drain(..) {
             grupos
@@ -922,10 +926,10 @@ fn coletar_eventos(
         let mut finais = Vec::new();
         for ((ato, tipo, estado), mut grupo) in grupos {
             if grupo.len() > 1 {
-                let primeiro = normalizar_redacao(grupo[0].redacao.as_deref().unwrap_or(""));
+                let redacao_base = normalizar_redacao(grupo[0].redacao.as_deref().unwrap_or(""));
                 if grupo
                     .iter()
-                    .any(|e| normalizar_redacao(e.redacao.as_deref().unwrap_or("")) != primeiro)
+                    .any(|e| normalizar_redacao(e.redacao.as_deref().unwrap_or("")) != redacao_base)
                 {
                     grupo.sort_by_key(|e| prioridade_fonte(&e.fonte));
                     let escolhido = grupo[0].clone();
@@ -964,6 +968,10 @@ fn sem_rotulo_paragrafo(s: &str) -> String {
     normalizar_redacao(RE_ROTULO_PAR.replace(s, "").as_ref())
 }
 
+#[expect(
+    clippy::too_many_lines,
+    reason = "linha do tempo de cada dispositivo montada em uma passada; as etapas dependem do mesmo estado acumulado"
+)]
 fn construir_versoes(
     norma_id: &str,
     eventos: BTreeMap<String, Vec<Evento>>,
@@ -1065,7 +1073,7 @@ fn construir_versoes(
                 r.versao_id, z
             ));
             r.vigencia_inicio = v.vigencia_inicio.clone();
-            r.vigencia_fim = v.vigencia_fim.clone();
+            r.vigencia_fim.clone_from(&v.vigencia_fim);
             r.ato_termino = None;
             r.efeitos_inicio = None;
             r.linha_fonte = v.linha_fonte;
@@ -1256,7 +1264,7 @@ fn coletar_revogacoes_diferidas(
                 continue;
             };
             for c in RE_LEI_NOMEADA.captures_iter(red) {
-                let antes = &red[..c.get(0).map(|m| m.start()).unwrap_or(0)];
+                let antes = &red[..c.get(0).map_or(0, |m| m.start())];
                 let finalmente_integral = !antes
                     .chars()
                     .rev()
@@ -1288,6 +1296,10 @@ fn coletar_revogacoes_diferidas(
     out
 }
 
+#[expect(
+    clippy::too_many_lines,
+    reason = "três passadas sobre as mesmas versões (faixas, restabelecimento, corte) que compartilham índices locais"
+)]
 fn aplicar_revogacoes_diferidas(versoes: &mut [VersaoDispositivo]) {
     let mut faixas = Vec::new();
     for inc in versoes.iter() {
@@ -1485,11 +1497,7 @@ pub fn ids_alvos(root: &Path, instrucoes: &[instrucoes::Instrucao]) -> Vec<Strin
     out
 }
 
-fn construir_normas_com_indice(
-    root: &Path,
-    normas: &[String],
-    indice: &mut IndiceAtos,
-) -> std::io::Result<Grafo> {
+fn construir_normas_com_indice(root: &Path, normas: &[String], indice: &mut IndiceAtos) -> Grafo {
     let mut versoes = Vec::new();
     let mut divergencias = Vec::new();
     let mut metas = Vec::new();
@@ -1509,19 +1517,19 @@ fn construir_normas_com_indice(
         versoes.extend(construir_versoes(norma_id, eventos));
     }
     aplicar_revogacoes_diferidas(&mut versoes);
-    Ok(Grafo {
+    Grafo {
         versoes,
         divergencias,
         fontes: metas,
-    })
+    }
 }
 
-pub fn construir_normas(root: &Path, normas: &[String]) -> std::io::Result<Grafo> {
+pub fn construir_normas(root: &Path, normas: &[String]) -> Grafo {
     let mut indice = IndiceAtos::novo(root);
     construir_normas_com_indice(root, normas, &mut indice)
 }
 
-pub fn construir_piloto(root: &Path) -> std::io::Result<Grafo> {
+pub fn construir_piloto(root: &Path) -> Grafo {
     let pilotos = fontes_piloto(root);
     let normas: Vec<String> = pilotos.keys().cloned().collect();
     construir_normas(root, &normas)
@@ -1587,15 +1595,15 @@ fn fontes_frescas(grafo: &Grafo) -> bool {
         })
 }
 
-pub fn carregar_ou_construir(root: &Path, dir: &Path) -> std::io::Result<Grafo> {
+pub fn carregar_ou_construir(root: &Path, dir: &Path) -> Grafo {
     if let Ok(g) = carregar(dir) {
         if fontes_frescas(&g) {
-            return Ok(g);
+            return g;
         }
     }
-    let g = construir_piloto(root)?;
+    let g = construir_piloto(root);
     let _ = gravar(&g, dir);
-    Ok(g)
+    g
 }
 
 fn absorver(destino: &mut Grafo, origem: Grafo) {
@@ -1622,11 +1630,7 @@ fn grafo_da_norma(g: &Grafo, norma: &str) -> Grafo {
     }
 }
 
-pub fn carregar_ou_construir_normas(
-    root: &Path,
-    dir: &Path,
-    normas: &[String],
-) -> std::io::Result<Grafo> {
+pub fn carregar_ou_construir_normas(root: &Path, dir: &Path, normas: &[String]) -> Grafo {
     let mut out = Grafo {
         versoes: Vec::new(),
         divergencias: Vec::new(),
@@ -1656,7 +1660,7 @@ pub fn carregar_ou_construir_normas(
         }
     }
     if !faltam.is_empty() {
-        let construido = construir_normas(root, &faltam)?;
+        let construido = construir_normas(root, &faltam);
         for norma in &faltam {
             let parcial = grafo_da_norma(&construido, norma);
             if !parcial.versoes.is_empty() {
@@ -1667,15 +1671,15 @@ pub fn carregar_ou_construir_normas(
     }
     out.fontes.sort_by(|a, b| a.path.cmp(&b.path));
     out.fontes.dedup_by(|a, b| a.path == b.path);
-    Ok(out)
+    out
 }
 
 fn cabe(v: &VersaoDispositivo, z: i64) -> bool {
     let fim = v.vigencia_fim.as_ref().and_then(|f| f.dia);
-    match v.vigencia_inicio.dia {
-        Some(ini) => nucleo::em_intervalo_half_open(ini, fim, z),
-        None => fim.is_none_or(|f| z < f),
-    }
+    v.vigencia_inicio.dia.map_or_else(
+        || fim.is_none_or(|f| z < f),
+        |ini| nucleo::em_intervalo_half_open(ini, fim, z),
+    )
 }
 
 fn revogacao_explicita_anterior(v: &VersaoDispositivo, z: i64) -> bool {
@@ -1747,6 +1751,10 @@ impl Grafo {
             .find(|v| revogacao_explicita_anterior(v, z))
     }
 
+    #[expect(
+        clippy::too_many_lines,
+        reason = "monta a resposta da consulta campo a campo, com cada estado de vigência tratado em sequência"
+    )]
     pub fn consultar(&self, norma: &str, caminho: &str, z: i64) -> ConsultaTexto {
         let data = nucleo::iso(z);
         let id = format!("{norma}#{caminho}");
@@ -1949,7 +1957,8 @@ pub fn caminho_consulta(s: &str) -> String {
             out = format!("art:{}", partes[i + 1].trim_end_matches('.'));
             i += 2;
         } else if partes[i] == "§" && i + 1 < partes.len() {
-            out += &format!("/par:{}", partes[i + 1].trim_end_matches(['º', '°', '.']));
+            out.push_str("/par:");
+            out.push_str(partes[i + 1].trim_end_matches(['º', '°', '.']));
             i += 2;
         } else if partes[i].eq_ignore_ascii_case("parágrafo")
             && i + 1 < partes.len()

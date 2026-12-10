@@ -279,7 +279,7 @@ pub fn separar_linha(bruto: &str) -> (String, Vec<NotaEditorial>, bool, bool) {
             .find(|(vis, _)| vis.contains(&n))
             .map(|(_, url)| url.clone());
         for mut nota in atos_em_nota(&n) {
-            nota.link = link.clone();
+            nota.link.clone_from(&link);
             nota.mp_vigencia_encerrada = mp_encerrada;
             if !notas.iter().any(|x: &NotaEditorial| {
                 x.operacao == nota.operacao && x.ato == nota.ato && x.texto == nota.texto
