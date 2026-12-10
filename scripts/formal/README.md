@@ -58,8 +58,8 @@ oficial.
 Na raiz do repositório:
 
 ```sh
-cargo test --release --manifest-path scripts/formal/Cargo.toml
-cargo run --release --manifest-path scripts/formal/Cargo.toml -- achados.jsonl
+cargo test --release --locked --manifest-path scripts/formal/Cargo.toml
+cargo run --release --locked --manifest-path scripts/formal/Cargo.toml -- achados.jsonl
 ```
 
 Os diretórios padrão são `federal`, `estaduais` e `municipais`, relativos ao diretório atual; outros podem ser passados depois do arquivo de saída.
@@ -80,6 +80,62 @@ python3 scripts/formal/revalidar_smt2.py achados.jsonl --solver /caminho/para/cv
 ```
 
 Esses comandos, mais os de [`AGENTS.md`](../../AGENTS.md#antes-do-merge), rodam localmente antes do merge.
+
+## Reproduzir do zero
+
+O GitHub Actions está desligado neste repositório; os arquivos em
+[`.github/workflows/`](../../.github/workflows/) servem de roteiro e fixam as
+mesmas versões desta seção. Testado em Linux x86_64. Todos os comandos partem
+da raiz de um clone (`git clone --depth 1 https://github.com/Licitei/leis`, que
+traz o acervo inteiro).
+
+### Ferramentas
+
+| Ferramenta | Versão | Para quê | Como obter |
+|---|---|---|---|
+| Rust (`cargo`) | estável; conferido com 1.96.0 | testes, varredura, `avaliar` | [rustup](https://rustup.rs) |
+| Python | 3.9 ou mais nova, só biblioteca padrão | contagens, checagens, revalidação SMT | sistema |
+| `cvc5` | 1.4.2 | revalidar os certificados SMT-LIB | `cvc5-Linux-x86_64-static.zip` do [release cvc5-1.4.2](https://github.com/cvc5/cvc5/releases/tag/cvc5-1.4.2) (SHA-256 em [`formal.yml`](../../.github/workflows/formal.yml)) |
+| Kani | 0.68.0 | provas do núcleo aritmético | `cargo install --locked kani-verifier --version 0.68.0 && cargo kani setup` (o `setup` instala o toolchain Rust noturno que o Kani usa) |
+| `elan` | 4.2.4 | instala o Lean da versão em `lean/lean-toolchain` (v4.36.0) | [release do elan](https://github.com/leanprover/elan/releases/tag/v4.2.4) (SHA-256 em [`formal-lean.yml`](../../.github/workflows/formal-lean.yml)) |
+| Charon e Aeneas | release `nightly-2026.12.10-0a8562f` | regenerar e conferir `lean-aeneas/NucleoLegal.lean` | `aeneas-linux-x86_64.tar.gz` do [release](https://github.com/AeneasVerif/aeneas/releases/tag/nightly-2026.12.10-0a8562f) (SHA-256 em [`formal-aeneas.yml`](../../.github/workflows/formal-aeneas.yml)), mais `rustup toolchain install nightly-2026-11-25 --profile minimal -c rustc-dev -c llvm-tools -c rust-src` |
+
+Só o `baixar_pl.py` (fora da reprodução) usa pacote Python externo (`pypdf`).
+
+### Verificador, dourado e certificados
+
+```sh
+cargo test --release --locked --manifest-path scripts/formal/Cargo.toml
+cargo run --release --locked --manifest-path scripts/formal/Cargo.toml -- achados.jsonl > resumo.json
+cargo run --release --locked --manifest-path scripts/formal/Cargo.toml --bin avaliar -- \
+  achados.jsonl scripts/formal/avaliacao/verificados.jsonl \
+  --linha-de-base scripts/formal/avaliacao/linha-de-base.json   # termina em "portão de regressão: ok"
+python3 scripts/formal/revalidar_smt2.py achados.jsonl --solver /caminho/para/cvc5   # "divergem: 0; inválidos: 0"
+python3 scripts/formal/exportar_erros.py --conferir   # números dos READMEs, ERROS.md e COBERTURA.md
+python3 scripts/formal/testes/conferir_docs.py
+python3 scripts/formal/avaliacao/preencher_proveniencia.py --conferir
+python3 -m unittest discover -s scripts/formal/testes -p 'test_*.py'
+```
+
+`nucleo-legal/` não tem `Cargo.lock` próprio (`gerar.py` o apaga a cada
+tradução) nem testes de unidade: entra no `Cargo.lock` de `scripts/formal`,
+e suas garantias vêm do Kani e da prova Aeneas abaixo.
+
+### Kani, Lean e Aeneas
+
+```sh
+cargo kani --manifest-path scripts/formal/Cargo.toml
+(cd scripts/formal/lean && lake build)     # imprime os axiomas de cada módulo
+python3 scripts/formal/verificar_ponte_lean.py
+python3 scripts/formal/testes/test_cenarios_reforma.py
+AENEAS_DIR=/caminho/do/release/aeneas python3 scripts/formal/lean-aeneas/gerar.py --conferir
+(cd scripts/formal/lean-aeneas && lake exe cache get && lake build)
+```
+
+O `lake exe cache get` baixa o cache pré-compilado do Mathlib (alguns GB em
+disco); sem ele, o `lake build` de `lean-aeneas/` compila o Mathlib inteiro.
+Um dos harnesses Kani (`divisao_euclidiana_igual_a_biblioteca_padrao`) leva
+bem mais tempo que os outros.
 
 ## O que fica sem prova
 
@@ -116,7 +172,8 @@ Nenhum deles alimenta os achados em JSONL ou o conjunto dourado:
 - a lista das provas Kani do núcleo puro (`src/nucleo.rs`);
 - modelos em Lean 4, escritos à mão, de trechos da Lei 14.133/2021, dos
   Decretos do art. 182, da LC 123/2006, da LC 238/2026, da EC 132/2023 ×
-  LC 214/2025 e da LINDB com a LC 95/1998 (`lean/`), além dos cenários
+  LC 214/2025, da LINDB com a LC 95/1998 e das competências legislativas
+  da CF/88 (arts. 22–25, 30 e 32) (`lean/`), além dos cenários
   executáveis da transição 2026–2027 em
   [`results/cenarios-reforma.json`](../../results/cenarios-reforma.json)
   (conferidos por [`testes/test_cenarios_reforma.py`](testes/test_cenarios_reforma.py)).
