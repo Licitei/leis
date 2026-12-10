@@ -9,8 +9,8 @@ a mesma lista está em [`results/erros-confirmados.csv`](results/erros-confirmad
 
 ## O que cada contagem significa
 
-- **742 registros** no dourado: 621 confirmados, 77 falsos positivos, 42 erros de captura (o erro está na cópia local, não na fonte) e 2 inconclusivos.
-- **621 registros confirmados** correspondem a **612 casos únicos** pela chave (tipo, arquivo, trecho), que é a contagem do `avaliar`.
+- **788 registros** no dourado: 662 confirmados, 82 falsos positivos, 42 erros de captura (o erro está na cópia local, não na fonte) e 2 inconclusivos.
+- **662 registros confirmados** correspondem a **653 casos únicos** pela chave (tipo, arquivo, trecho), que é a contagem do `avaliar`.
 - A tabela de precisão mede só o dourado, uma amostra revisada; não é a precisão sobre todos os
   achados da varredura.
 
@@ -28,8 +28,8 @@ O que cada camada prova e o que fica sem prova: [`scripts/formal/README.md`](scr
 | `citacao-data` | regex | 170 | 7 | 5 | 1 | 183 | 96% |
 | `condicao-impossivel` | SMT | 1 | 0 | 1 | 0 | 2 | 100% |
 | `conflito-constitucional` | regex | 9 | 2 | 0 | 0 | 11 | 82% |
-| `data-impossivel` | regex | 139 | 9 | 7 | 1 | 156 | 94% |
-| `extenso-divergente` | regex | 202 | 7 | 28 | 0 | 237 | 97% |
+| `data-impossivel` | regex | 153 | 14 | 7 | 1 | 175 | 92% |
+| `extenso-divergente` | regex | 229 | 7 | 28 | 0 | 264 | 97% |
 | `externa-inexistente` | regex | 0 | 7 | 0 | 0 | 7 | 0% |
 | `faixas-lacuna` | SMT | 0 | 1 | 1 | 0 | 2 | 0% |
 | `faixas-lacuna-fronteira` | SMT | 15 | 2 | 0 | 0 | 17 | 88% |
@@ -38,22 +38,22 @@ O que cada camada prova e o que fica sem prova: [`scripts/formal/README.md`](scr
 | `interna-deslocada` | regex | 14 | 9 | 0 | 0 | 23 | 61% |
 | `interna-inexistente` | regex | 68 | 30 | 0 | 0 | 98 | 69% |
 | `remissao-nao-vigente` | regex | 3 | 0 | 0 | 0 | 3 | 100% |
-| **total** | | **621** | **77** | **42** | **2** | **742** | |
+| **total** | | **662** | **82** | **42** | **2** | **788** | |
 
 A última coluna exclui erro de captura e inconclusivo: o erro de captura não diz se a regra
 acertou sobre a lei, só que a cópia local estava errada. Tipos sem registro decidido ficam vazios.
 
 ## Proveniência
 
-Cobertura dos campos nos 621 registros confirmados:
+Cobertura dos campos nos 662 registros confirmados:
 
 | Campo | Preenchido |
 |---|---:|
-| `fonte_url` | 621 |
-| `evidencia` | 621 |
+| `fonte_url` | 662 |
+| `evidencia` | 662 |
 | `introduzido_por` | 231 |
-| `corrigido_depois` | 321 |
-| `origem` | 211 |
+| `corrigido_depois` | 323 |
+| `origem` | 212 |
 
 `introduzido_por` e `corrigido_depois` só são preenchidos a partir da fonte: de uma nota
 "(Redação dada pela …)" / "(Revogado pela …)" no próprio dispositivo ou da conferência
@@ -73,9 +73,9 @@ Estaduais e municipais: `nao-informada`, sem consulta. Erro em norma revogada co
 
 | Situação | Registros confirmados |
 |---|---:|
-| `nao-informada` | 335 |
-| `revogada` | 191 |
-| `sem-revogacao-expressa` | 91 |
+| `nao-informada` | 358 |
+| `revogada` | 205 |
+| `sem-revogacao-expressa` | 95 |
 | `vigencia-encerrada` | 4 |
 
 ## Lista
@@ -703,5 +703,46 @@ Estaduais e municipais: `nao-informada`, sem consulta. Erro em norma revogada co
 | conflito-constitucional:8 | `conflito-constitucional` | estadual | [br-pi-constituicao-1989](estaduais/PI/br-pi-constituicao-1989.md) | O Governador, admitida a acusação pelo voto de dois terços | [fonte](https://sapl.al.pi.leg.br/ta/42/text) |  | não |  | regex | nao-informada |
 | conflito-constitucional:9 | `conflito-constitucional` | estadual | [br-pe-constituicao-1989](estaduais/PE/br-pe-constituicao-1989.md) | Deputados não poderão ser presos, salvo em flagrante de crime inafiançável, nem processados criminalmente, sem prévia licença da Assembléia | [fonte](https://legis.alepe.pe.gov.br/texto.aspx?tiponorma=12&numero=1989&complemento=0&ano=1989) |  | não |  | regex | nao-informada |
 | conflito-constitucional:10 | `conflito-constitucional` | estadual | [br-mt-constituicao-1989](estaduais/MT/br-mt-constituicao-1989.md) | vedada a reeleição | [fonte](https://storage.al.mt.gov.br/api/v1/download/default/639107) |  | não |  | regex | nao-informada |
+| extenso-divergente:724 | `extenso-divergente` | federal | [br-federal-decreto-1959-07-07-46370](federal/br-federal-decreto-1959-07-07-46370.md) | 90 (sessenta) dias | [fonte](https://legis.senado.leg.br/norma/468937/publicacao/15792282) |  |  | lei | regex | revogada |
+| extenso-divergente:725 | `extenso-divergente` | federal | [br-federal-decreto-1969-10-01-65253](federal/br-federal-decreto-1969-10-01-65253.md) | 18 (cento e oitenta) dias | [fonte](https://legis.senado.leg.br/norma/487892/publicacao/15803360) |  | Retificação do Decreto nº 65.253/1969, art. 30, § 2º: «no prazo de 180 (cento e… |  | regex | revogada |
+| extenso-divergente:726 | `extenso-divergente` | estadual | [br-mg-decreto-1967-03-30-10432](estaduais/MG/br-mg-decreto-1967-03-30-10432.md) | 10 (cem) vezes | [fonte](https://www.almg.gov.br/legislacao-mineira/texto/DEC/10432/1967) |  |  |  | regex | nao-informada |
+| data-impossivel:156 | `data-impossivel` | estadual | [br-mg-decreto-1990-10-01-31869](estaduais/MG/br-mg-decreto-1990-10-01-31869.md) | 31 de setembro 1991 | [fonte](https://www.almg.gov.br/legislacao-mineira/texto/DEC/31869/1990/) |  |  |  | regex | nao-informada |
+| extenso-divergente:727 | `extenso-divergente` | estadual | [br-go-norma-104323](estaduais/GO/br-go-norma-104323.md) | 24 (vinte) meses | [fonte](https://legisla.casacivil.go.gov.br/api/v2/pesquisa/legislacoes/104323/pdf) |  |  |  | regex | nao-informada |
+| data-impossivel:157 | `data-impossivel` | estadual | [br-go-norma-110366](estaduais/GO/br-go-norma-110366.md) | 31 de abril | [fonte](https://legisla.casacivil.go.gov.br/api/v2/pesquisa/legislacoes/110366/pdf) |  |  |  | regex | nao-informada |
+| extenso-divergente:728 | `extenso-divergente` | estadual | [br-mg-decreto-1965-12-06-9108](estaduais/MG/br-mg-decreto-1965-12-06-9108.md) | 1 (dois) membros | [fonte](https://www.almg.gov.br/legislacao-mineira/texto/DEC/9108/1965/) |  |  |  | regex | nao-informada |
+| extenso-divergente:729 | `extenso-divergente` | estadual | [br-mg-decreto-1968-03-27-11040](estaduais/MG/br-mg-decreto-1968-03-27-11040.md) | 10 (cem) cargos | [fonte](https://www.almg.gov.br/legislacao-mineira/texto/DEC/11040/1968/) |  |  |  | regex | nao-informada |
+| extenso-divergente:730 | `extenso-divergente` | estadual | [br-mg-decreto-1976-03-15-17792](estaduais/MG/br-mg-decreto-1976-03-15-17792.md) | 6 (sessenta) dias | [fonte](https://www.almg.gov.br/legislacao-mineira/texto/DEC/17792/1976/) |  |  |  | regex | nao-informada |
+| extenso-divergente:731 | `extenso-divergente` | estadual | [br-mg-decreto-1994-05-27-35597](estaduais/MG/br-mg-decreto-1994-05-27-35597.md) | 18 (cento e oitenta) dias | [fonte](https://www.almg.gov.br/legislacao-mineira/texto/DEC/35597/1994/) |  |  |  | regex | nao-informada |
+| extenso-divergente:732 | `extenso-divergente` | estadual | [br-mg-decreto-1994-10-24-36278](estaduais/MG/br-mg-decreto-1994-10-24-36278.md) | 1 (duas) vezes | [fonte](https://www.almg.gov.br/legislacao-mineira/texto/DEC/36278/1994/) |  |  |  | regex | nao-informada |
+| extenso-divergente:733 | `extenso-divergente` | estadual | [br-mg-decreto-2012-08-17-46027](estaduais/MG/br-mg-decreto-2012-08-17-46027.md) | 30 (sessenta) dias | [fonte](https://www.almg.gov.br/legislacao-mineira/texto/DEC/46027/2012/) |  |  |  | regex | nao-informada |
+| data-impossivel:160 | `data-impossivel` | estadual | [br-mg-lei-1937-11-09-222](estaduais/MG/br-mg-lei-1937-11-09-222.md) | 31 de setembro | [fonte](https://www.almg.gov.br/legislacao-mineira/texto/LEI/222/1937/) |  |  |  | regex | nao-informada |
+| data-impossivel:161 | `data-impossivel` | estadual | [br-mg-lei-1957-06-01-1608](estaduais/MG/br-mg-lei-1957-06-01-1608.md) | 31 de junho | [fonte](https://www.almg.gov.br/legislacao-mineira/texto/LEI/1608/1957/) |  |  |  | regex | nao-informada |
+| data-impossivel:162 | `data-impossivel` | estadual | [br-mg-lei-1961-01-07-2329](estaduais/MG/br-mg-lei-1961-01-07-2329.md) | 31 de novembro | [fonte](https://www.almg.gov.br/legislacao-mineira/texto/LEI/2329/1961/) |  |  |  | regex | nao-informada |
+| extenso-divergente:734 | `extenso-divergente` | estadual | [br-mg-lei-1965-12-20-3878](estaduais/MG/br-mg-lei-1965-12-20-3878.md) | 16 (doze) cargos | [fonte](https://www.almg.gov.br/legislacao-mineira/texto/LEI/3878/1965/) |  |  |  | regex | nao-informada |
+| extenso-divergente:735 | `extenso-divergente` | estadual | [br-mg-lei-1973-12-26-6276](estaduais/MG/br-mg-lei-1973-12-26-6276.md) | 0 (trinta) dias | [fonte](https://www.almg.gov.br/legislacao-mineira/texto/LEI/6276/1973/) |  |  |  | regex | nao-informada |
+| extenso-divergente:736 | `extenso-divergente` | estadual | [br-mg-lei-1982-04-30-8181](estaduais/MG/br-mg-lei-1982-04-30-8181.md) | 1 (onze) cargos | [fonte](https://www.almg.gov.br/legislacao-mineira/texto/LEI/8181/1982/) |  |  |  | regex | nao-informada |
+| extenso-divergente:737 | `extenso-divergente` | estadual | [br-pe-norma-66768](estaduais/PE/br-pe-norma-66768.md) | 35 (trinta) anos | [fonte](https://legis.alepe.pe.gov.br/?lc4982022) |  |  |  | regex | nao-informada |
+| extenso-divergente:738 | `extenso-divergente` | estadual | [br-sp-norma-211133](estaduais/SP/br-sp-norma-211133.md) | 20 (cinco) anos | [fonte](https://www.al.sp.gov.br/repositorio/legislacao/decreto/2025/decreto-69667-28.06.2025.html) |  |  |  | regex | nao-informada |
+| data-impossivel:165 | `data-impossivel` | estadual | [br-sp-norma-4186](estaduais/SP/br-sp-norma-4186.md) | 31 de abril | [fonte](https://www.al.sp.gov.br/repositorio/legislacao/lei/2000/lei-10522-29.03.2000.html) |  |  |  | regex | nao-informada |
+| data-impossivel:166 | `data-impossivel` | federal | [br-federal-decreto-1953-06-11-33028](federal/br-federal-decreto-1953-06-11-33028.md) | 31 de junho | [fonte](https://legis.senado.leg.br/norma/455626/publicacao/15658734) |  |  |  | regex | revogada |
+| extenso-divergente:739 | `extenso-divergente` | federal | [br-federal-decreto-1959-07-07-46373](federal/br-federal-decreto-1959-07-07-46373.md) | 90 (sessenta) dias | [fonte](https://legis.senado.leg.br/norma/468940/publicacao/15792283) |  |  |  | regex | revogada |
+| data-impossivel:167 | `data-impossivel` | federal | [br-federal-decreto-1963-05-24-52053](federal/br-federal-decreto-1963-05-24-52053.md) | 31 de junho | [fonte](https://legis.senado.leg.br/norma/474740/publicacao/15663831) |  |  |  | regex | revogada |
+| data-impossivel:168 | `data-impossivel` | federal | [br-federal-decreto-1967-03-09-60344](federal/br-federal-decreto-1967-03-09-60344.md) | 31 de junho | [fonte](https://legis.senado.leg.br/norma/482956/publicacao/15794075) |  |  |  | regex | revogada |
+| extenso-divergente:740 | `extenso-divergente` | federal | [br-federal-decreto-1968-10-08-63378](federal/br-federal-decreto-1968-10-08-63378.md) | 10 (cem) horas | [fonte](https://legis.senado.leg.br/norma/486008/publicacao/15763809) |  |  |  | regex | revogada |
+| data-impossivel:169 | `data-impossivel` | federal | [br-federal-decreto-1969-05-09-64485](federal/br-federal-decreto-1969-05-09-64485.md) | 31 de junho | [fonte](https://legis.senado.leg.br/norma/487121/publicacao/15669860) |  | Retificação do art. 2º: «Decreto-lei nº 3.365, de 21 de junho». |  | regex | revogada |
+| extenso-divergente:741 | `extenso-divergente` | federal | [br-federal-decreto-1975-01-21-75254](federal/br-federal-decreto-1975-01-21-75254.md) | 19 (dez) anos | [fonte](https://legis.senado.leg.br/norma/497894/publicacao/15705660) |  |  |  | regex | revogada |
+| data-impossivel:170 | `data-impossivel` | federal | [br-federal-decreto-1976-11-05-78673](federal/br-federal-decreto-1976-11-05-78673.md) | 31 de abril | [fonte](https://legis.senado.leg.br/norma/501313/publicacao/15671487) |  |  |  | regex | revogada |
+| data-impossivel:171 | `data-impossivel` | federal | [br-federal-decreto-1976-11-05-78673](federal/br-federal-decreto-1976-11-05-78673.md) | 31 de setembro | [fonte](https://legis.senado.leg.br/norma/501313/publicacao/15671487) |  |  |  | regex | revogada |
+| data-impossivel:172 | `data-impossivel` | federal | [br-federal-decreto-1976-12-21-78985](federal/br-federal-decreto-1976-12-21-78985.md) | 31 de junho | [fonte](https://legis.senado.leg.br/norma/501625/publicacao/15785503) |  |  |  | regex | revogada |
+| extenso-divergente:742 | `extenso-divergente` | federal | [br-federal-decreto-1977-05-31-79758](federal/br-federal-decreto-1977-05-31-79758.md) | 3 (trinta) dias | [fonte](https://legis.senado.leg.br/norma/502398/publicacao/15706290) |  |  |  | regex | revogada |
+| extenso-divergente:743 | `extenso-divergente` | federal | [br-federal-decreto-1979-05-04-83416](federal/br-federal-decreto-1979-05-04-83416.md) | 3 (trinta) anos | [fonte](https://legis.senado.leg.br/norma/506056/publicacao/15736077) |  |  |  | regex | revogada |
+| data-impossivel:173 | `data-impossivel` | federal | [br-federal-decreto-lei-1941-11-18-3836](federal/br-federal-decreto-lei-1941-11-18-3836.md) | 47 de maio | [fonte](https://legis.senado.leg.br/norma/528923/publicacao/15710035) |  |  |  | regex | sem-revogacao-expressa |
+| extenso-divergente:744 | `extenso-divergente` | federal | [br-federal-decreto-lei-1978-02-22-1604](federal/br-federal-decreto-lei-1978-02-22-1604.md) | 51 (quinze) horas | [fonte](https://legis.senado.leg.br/norma/525829/publicacao/34620482) |  |  |  | regex | sem-revogacao-expressa |
+| extenso-divergente:745 | `extenso-divergente` | federal | [br-federal-lei-complementar-1970-04-29-5](federal/br-federal-lei-complementar-1970-04-29-5.md) | 3 (seis) meses | [fonte](https://www2.camara.leg.br/legin/fed/leicom/1970-1979/leicomplementar-5-29-abril-1970-365189-publicacaooriginal-1-pl.html) |  |  |  | regex | sem-revogacao-expressa |
+| extenso-divergente:746 | `extenso-divergente` | federal | [br-federal-resolucao-congresso-nacional-1970-08-11-1](federal/br-federal-resolucao-congresso-nacional-1970-08-11-1.md) | 72 (sessenta e duas) horas | [fonte](https://legis.senado.leg.br/norma/561098/publicacao/15758328) |  |  |  | regex | sem-revogacao-expressa |
+| extenso-divergente:747 | `extenso-divergente` | municipal | [br-municipal-1400100-lei-organica-1992-07-11](municipais/1400100/br-municipal-1400100-lei-organica-1992-07-11.md) | 120 (sessenta) dias | [fonte](https://sapl.boavista.rr.leg.br/ta/641/text) |  |  |  | regex | nao-informada |
+| extenso-divergente:748 | `extenso-divergente` | municipal | [br-municipal-3550308-lei-1975-03-06-8212](municipais/3550308/br-municipal-3550308-lei-1975-03-06-8212.md) | 6 (sessenta) dias | [fonte](https://legislacao.prefeitura.sp.gov.br/lei-8212-de-6-de-marco-de-1975) |  |  |  | regex | nao-informada |
+| extenso-divergente:749 | `extenso-divergente` | municipal | [br-municipal-3550308-lei-1990-12-20-10910](municipais/3550308/br-municipal-3550308-lei-1990-12-20-10910.md) | 76 (setenta e dois) cargos | [fonte](https://legislacao.prefeitura.sp.gov.br/leis/lei-10910-de-20-de-dezembro-de-1990) |  |  |  | regex | nao-informada |
+| extenso-divergente:750 | `extenso-divergente` | municipal | [br-municipal-3550308-lei-2024-01-19-18081](municipais/3550308/br-municipal-3550308-lei-2024-01-19-18081.md) | 72 (setenta) vagas | [fonte](https://legislacao.prefeitura.sp.gov.br/lei-18081-de-19-de-janeiro-de-2023) |  |  |  | regex | nao-informada |
 
 A evidência completa de cada registro está no CSV e no dourado.

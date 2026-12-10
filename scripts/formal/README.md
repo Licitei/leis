@@ -13,8 +13,8 @@ referências que dá para checar mecanicamente.
 | Remissão a dispositivo da própria norma que não existe, foi revogado ou vetado, foi declarado inconstitucional ou está em outro ponto do artigo | `interna-inexistente`, `interna-revogada`, `interna-vetada`, `interna-inconstitucional`, `interna-deslocada` | não | regex/parser + testes + conferência na fonte |
 | Remissão a dispositivo de outra norma federal do acervo que não existe, ou que já não vigorava na data | `externa-inexistente`, `remissao-nao-vigente` | não | regex/parser + grafo de vigência + testes + conferência na fonte |
 | Citação de ato com data que não bate com o ato de mesmo número no acervo | `citacao-data` | não | regex + índice de atos do acervo + testes + conferência na fonte |
-| Data que não existe no calendário (31 de abril, 29 de fevereiro em ano comum) | `data-impossivel` | não | regex + calendário de `src/nucleo.rs` + testes + conferência na fonte |
-| Valor em algarismos diferente do valor por extenso | `extenso-divergente` | não | regex + leitura do extenso + testes + conferência na fonte |
+| Data que não existe no calendário, com mês por extenso ou em `DD/MM/AAAA` e `DD.MM.AAAA` | `data-impossivel` | não | regex + calendário de `src/nucleo.rs` + testes + conferência na fonte |
+| Divergência entre algarismos e extenso em reais, percentuais e quantidades inteiras com unidade explícita (dias, anos, vagas, vezes, entre outras) | `extenso-divergente` | não | regex + leitura do extenso + testes + conferência na fonte |
 | Condição que nenhum valor ou data satisfaz ("superior a X e inferior a Y" com X ≥ Y) | `condicao-impossivel` | cvc5 (`unsat`) | fórmula emitida pelo Rust + conferência na fonte |
 | Faixas irmãs (incisos de uma tabela de valores ou datas) com buraco ou sobreposição | `faixas-lacuna`, `faixas-sobreposicao`, `faixas-lacuna-fronteira`, `faixas-sobreposicao-fronteira` | cvc5 (`sat` com testemunha) | fórmula emitida pelo Rust + conferência na fonte |
 | Texto estadual ou municipal incompatível com a CF emendada ([`CONSTITUICAO.md`](CONSTITUICAO.md)) | `conflito-constitucional` | não | regex estreita (no máximo `media`) + testes + conferência na fonte |
@@ -95,6 +95,7 @@ Esses comandos, mais os de [`AGENTS.md`](../../AGENTS.md#antes-do-merge), rodam 
 - **Estrutura** (`src/estrutura.rs`): itens sem rótulo, anexos que reiniciam a numeração e redações citadas de outra norma tornam a estrutura incerta e baixam a confiança.
 - **Remissões** (`src/remissoes.rs`): homônimos em outros segmentos, redações antigas e listas ambíguas de subdispositivos reduzem a confiança.
 - **Citações e datas** (`src/main.rs`): número de ato reutilizado ou citação local podem enganar o índice, que não distingue erro do texto de erro do metadado.
+- **Datas** (`src/remissoes.rs`): reconhece também “dia 31 do mês de abril”, dias de fim de mês escritos por extenso e anos escritos em algarismos ou por extenso. Sem ano, só aponta dias impossíveis em qualquer ano. Nos formatos adicionais, datas em notas editoriais identificadas saem em confiança média.
 - **Extenso** (`src/extenso.rs`): redações históricas, unidade omitida, cruzeiros e frações parciais saem em confiança média ou ficam fora.
 - **Captura** (`src/main.rs`): MPs federais de 1999–2000 têm perda sistemática de dígitos na transcrição; extenso e faixas desse bloco saem com `origem_provavel: "captura"`.
 - **Vigência, grafo e lint-pl** (`src/vigencia.rs`, `src/grafo.rs`, `src/lint_pl.rs`, `curar_mps.py`): o grafo cobre poucas normas-piloto; prazos de MP sem ato declaratório são estimados (`estimado: true`).

@@ -22,6 +22,13 @@ static RE_PERCENTUAL_ANTERIOR: LazyLock<Regex> =
     LazyLock::new(|| crate::compilar_regex(r"(?i)\d\s*%\s*(?:e|a|até|[-–—]|,)\s*$"));
 static RE_MEIA_FRACAO: LazyLock<Regex> =
     LazyLock::new(|| crate::compilar_regex(r"(?i)(?:\b(\d{1,3})\s+(?:e\s+)?)?\b1\s*/\s*$"));
+static RE_QUANTIDADE: LazyLock<Regex> = LazyLock::new(|| {
+    crate::compilar_regex(concat!(
+        r"(?i)\b([0-9]{1,3}(?:\.[0-9]{3})+|[0-9]+)\s*\(([\p{L}\s]{2,70})\)\s+",
+        r"(?:dias?|mês|meses|anos?|horas?|minutos?|segundos?|membros?|vagas?|",
+        r"servidores?|cargos?|pessoas?|parcelas?|vez(?:es)?)\b"
+    ))
+});
 
 fn palavra(w: &str) -> Option<i64> {
     Some(match w {
@@ -147,6 +154,12 @@ fn tokens(s: &str) -> Vec<String> {
         .collect()
 }
 
+pub fn ler_cardinal(s: &str) -> Option<i64> {
+    let ts = tokens(s);
+    let palavras = ts.iter().map(String::as_str).collect::<Vec<_>>();
+    numero(&palavras)
+}
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Decimal {
     unidades: i64,
@@ -190,6 +203,9 @@ impl Decimal {
 
     pub fn formatar(self, unidade: Unidade) -> String {
         let digitos = self.unidades.to_string();
+        if unidade == Unidade::Quantidade && self.escala == 0 {
+            return digitos;
+        }
         let escala = self.escala as usize;
         let preenchido = format!("{digitos:0>largura$}", largura = escala + 1);
         let (inteiro, fracao) = preenchido.split_at(preenchido.len() - escala);
@@ -404,21 +420,40 @@ pub struct Divergencia {
 pub enum Unidade {
     Reais,
     Percentual,
+    Quantidade,
 }
 
 impl Divergencia {
     pub fn unidade(&self) -> Unidade {
-        if self.tipo == "reais" {
-            Unidade::Reais
-        } else {
-            Unidade::Percentual
+        match self.tipo {
+            "reais" => Unidade::Reais,
+            "quantidade" => Unidade::Quantidade,
+            _ => Unidade::Percentual,
         }
     }
 }
 
+fn quantidades(s: &str) -> impl Iterator<Item = (&str, i64, i64)> {
+    RE_QUANTIDADE.captures_iter(s).filter_map(move |c| {
+        let trecho = c.get(0)?;
+        let prefixo = &s[..trecho.start()];
+        // Depois de um separador numérico, seria só o final de um decimal,
+        // horário, razão ou grupo de milhares.
+        if prefixo
+            .strip_suffix(['.', ',', ':', '/'])
+            .is_some_and(|p| p.ends_with(|ch: char| ch.is_ascii_digit()))
+        {
+            return None;
+        }
+        let algarismos = c[1].replace('.', "").parse().ok()?;
+        let extenso = ler_cardinal(&c[2])?;
+        (algarismos != extenso).then_some((trecho.as_str(), algarismos, extenso))
+    })
+}
+
 #[expect(
     clippy::too_many_lines,
-    reason = "varredura linear por linha com os três formatos (reais, percentual, extenso) lado a lado"
+    reason = "varredura linear por linha com reais, percentuais e quantidades lado a lado"
 )]
 pub fn analisar(n: &Norma) -> Vec<Divergencia> {
     let inativos: HashSet<_> = n
@@ -434,6 +469,23 @@ pub fn analisar(n: &Norma) -> Vec<Divergencia> {
             continue;
         }
         let redacao_historica = n.linhas_riscadas.contains(&linha) || inativos.contains(&linha);
+        out.extend(
+            quantidades(s).map(|(trecho, algarismos, extenso)| Divergencia {
+                linha,
+                trecho: trecho.to_owned(),
+                algarismos: Decimal {
+                    unidades: algarismos,
+                    escala: 0,
+                },
+                extenso: Some(Decimal {
+                    unidades: extenso,
+                    escala: 0,
+                }),
+                motivo: None,
+                tipo: "quantidade",
+                redacao_historica,
+            }),
+        );
         for c in RE_REAIS.captures_iter(s) {
             let Some(m) = c.get(0) else { continue };
             if m.start() > 0
@@ -590,6 +642,31 @@ mod tests {
     use super::*;
     use crate::estrutura::parse;
 
+    #[test]
+    fn quantidades_inteiras_com_extenso_divergente() {
+        let entrada = "30 (quarenta) dias; 5 (seis) anos; 1.000 (novecentas) vagas";
+        let achados = analisar(&parse(entrada));
+        let trechos: Vec<_> = achados.iter().map(|d| d.trecho.as_str()).collect();
+        assert_eq!(
+            trechos,
+            [
+                "30 (quarenta) dias",
+                "5 (seis) anos",
+                "1.000 (novecentas) vagas"
+            ]
+        );
+        assert!(achados
+            .iter()
+            .all(|d| d.linha == 1 && d.tipo == "quantidade"));
+        assert_eq!(achados[2].algarismos.formatar(Unidade::Quantidade), "1000");
+    }
+
+    #[test]
+    fn quantidades_ignoram_glosas_decimais_fracoes_e_horarios() {
+        let entrada = "30 (trinta) dias; 30 (prazo máximo) dias; 0,5 (cinco) horas; \
+                       18:00 (dezoito) horas; 1/4 (um quarto) de hora; 3/4 (cinco) vezes";
+        assert!(analisar(&parse(entrada)).is_empty());
+    }
     fn reais_extenso(s: &str) -> Option<i64> {
         super::reais_extenso(s)?.0.em_centesimos()
     }

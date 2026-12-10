@@ -14,6 +14,7 @@ use crate::estrutura::{chave, romano, sem_milhar, Norma, ORD};
 pub use crate::nucleo::data_valida;
 use crate::nucleo::{ANO_MAX, ANO_MIN};
 use regex::{Captures, Regex};
+use std::ops::Range;
 use std::sync::LazyLock;
 
 const ASPA: &str = r#"["“”'‘’]?"#;
@@ -107,6 +108,22 @@ static RE_CIT: LazyLock<Regex> = LazyLock::new(|| {
 static RE_DATA: LazyLock<Regex> = LazyLock::new(|| {
     crate::compilar_regex(&format!(
         r"\b(\d{{1,2}}){ORD}\s+de\s+(\p{{L}}+)\s+de\s+(\d{{4}})\b"
+    ))
+});
+static RE_DATA_NUMERICA: LazyLock<Regex> =
+    LazyLock::new(|| crate::compilar_regex(r"\b([0-9]{1,2})([./])([0-9]{1,2})([./])([0-9]{4})\b"));
+static RE_DIA_MES: LazyLock<Regex> = LazyLock::new(|| {
+    crate::compilar_regex(&format!(
+        r"(?i)\b([0-9]{{1,2}}{ORD}|vinte\s+e\s+nove|trinta(?:\s+e\s+um)?)\s+(?:do\s+m[eê]s\s+)?de\s+(janeiro|fevereiro|mar[çc]o|abril|maio|junho|julho|ag[ôo]sto|setembro|outubro|novembro|dezembro)\b"
+    ))
+});
+static RE_ANO_DATA: LazyLock<Regex> = LazyLock::new(|| {
+    crate::compilar_regex(concat!(
+        r"(?i)^\s+(?:de\s+)?([0-9]{4}|(?:mil|dois\s+mil)(?:\s+(?:e\s+)?(?:",
+        r"novecentos|oitocentos|setecentos|seiscentos|quinhentos|quatrocentos|trezentos|duzentos|cento|cem|",
+        r"noventa|oitenta|setenta|sessenta|cinquenta|cinqüenta|quarenta|trinta|vinte|",
+        r"dezenove|dezoito|dezessete|dezesseis|quinze|quatorze|catorze|treze|doze|onze|dez|",
+        r"nove|oito|sete|seis|cinco|quatro|tr[eê]s|dois|um))*)\b"
     ))
 });
 static RE_NUMERO_TRUNCADO: LazyLock<Regex> =
@@ -314,6 +331,105 @@ fn prefixo_de_numero(s: &str, start: usize) -> bool {
         || l.ends_with("n.º")
         || l.ends_with("n.°")
         || matches!(l.split_whitespace().next_back(), Some("número" | "numero"))
+}
+
+fn data_impossivel_com_ano(ano: u32, mes: u32, dia: u32) -> bool {
+    (ANO_MIN..ANO_MAX).contains(&i64::from(ano)) && !data_valida(ano, mes, dia)
+}
+
+fn data_numerica_invalida(s: &str, c: &Captures<'_>) -> Option<Range<usize>> {
+    let trecho = c.get(0)?;
+    let antes = s[..trecho.start()].chars().next_back();
+    let depois = &s[trecho.end()..];
+    if c[2] != c[4]
+        || antes.is_some_and(|ch| matches!(ch, '/' | '.'))
+        || depois.starts_with('/')
+        || depois
+            .strip_prefix('.')
+            .is_some_and(|cauda| cauda.starts_with(|ch: char| ch.is_ascii_digit()))
+    {
+        return None;
+    }
+    let (dia, mes, ano) = (c[1].parse().ok()?, c[3].parse().ok()?, c[5].parse().ok()?);
+    // Mês e dia com cara de data. Códigos numéricos e números de processo
+    // também usam esses separadores.
+    ((1..=31).contains(&dia) && (1..=12).contains(&mes) && data_impossivel_com_ano(ano, mes, dia))
+        .then_some(trecho.range())
+}
+
+fn data_textual_invalida(s: &str, c: &Captures<'_>) -> Option<Range<usize>> {
+    let trecho = c.get(0)?;
+    let dia = c[1]
+        .trim_end_matches(['º', '°', 'ª', 'o', 'O', '.'])
+        .trim_end();
+    let dia = dia
+        .parse()
+        .ok()
+        .or_else(|| u32::try_from(crate::extenso::ler_cardinal(dia)?).ok())?;
+    let mes = mes(&c[2])?;
+    if (1..=28).contains(&dia) || prefixo_de_numero(s, trecho.start()) {
+        return None;
+    }
+    let resto = &s[trecho.end()..];
+    let (ano, fim) = if let Some(ano) = RE_ANO_DATA.captures(resto) {
+        let valor = ano[1]
+            .parse()
+            .ok()
+            .or_else(|| u32::try_from(crate::extenso::ler_cardinal(&ano[1])?).ok())?;
+        (valor, trecho.end() + ano.get(0)?.end())
+    } else {
+        // Sem ano, um número acima de 31 também pode integrar um nome,
+        // como "Esporte Clube 39 de Junho".
+        if dia > 31
+            && !s[..trecho.start()]
+                .split_whitespace()
+                .next_back()
+                .is_some_and(|palavra| {
+                    matches!(
+                        palavra.to_lowercase().as_str(),
+                        "até" | "dia" | "de" | "a" | "em" | "aos"
+                    )
+                })
+        {
+            return None;
+        }
+        // Sem ano, use um ano bissexto para testar o maior mês possível.
+        (2000, trecho.end())
+    };
+    let faixa = trecho.start()..fim;
+    (data_impossivel_com_ano(ano, mes, dia) && !RE_DATA.is_match(&s[faixa.clone()]))
+        .then_some(faixa)
+}
+
+fn datas_invalidas(s: &str, linha: usize) -> impl Iterator<Item = DataImpossivel> + '_ {
+    let legadas = RE_DATA.captures_iter(s).filter_map(move |c| {
+        let (dia, mes, ano) = (c[1].parse().ok()?, mes(&c[2])?, c[3].parse().ok()?);
+        let trecho = c.get(0)?;
+        (data_impossivel_com_ano(ano, mes, dia) && !prefixo_de_numero(s, trecho.start()))
+            .then_some(trecho.as_str())
+    });
+    let numericas = RE_DATA_NUMERICA
+        .captures_iter(s)
+        .filter_map(move |c| data_numerica_invalida(s, &c));
+    let textuais = RE_DIA_MES
+        .captures_iter(s)
+        .filter_map(move |c| data_textual_invalida(s, &c));
+    let legado = legadas.map(|trecho| (trecho, "alta"));
+    let variantes = numericas.chain(textuais).map(move |faixa| {
+        let confianca = if crate::anotacoes::em_nota_editorial(s, faixa.start, faixa.end) {
+            "media"
+        } else {
+            "alta"
+        };
+        (&s[faixa], confianca)
+    });
+    legado
+        .chain(variantes)
+        .map(move |(trecho, confianca)| DataImpossivel {
+            linha,
+            trecho: trecho.to_owned(),
+            confianca,
+        })
 }
 
 fn data_completa(c: &Captures) -> Option<(u32, u32, u32)> {
@@ -565,8 +681,7 @@ fn contexto_transicao_regime(n: &Norma, i: usize, s: &str) -> bool {
 
 #[expect(
     clippy::too_many_lines,
-    clippy::many_single_char_names,
-    reason = "laço único sobre as linhas; n é a norma, i a linha, s o texto, c a captura, como no resto do crate"
+    reason = "laço único sobre as linhas que compartilham o mesmo contexto para extrair remissões e citações"
 )]
 pub fn extrair(n: &Norma) -> (Vec<Remissao>, Vec<Citacao>, Vec<DataImpossivel>) {
     let mut por_linha: Vec<Option<&str>> = vec![None; n.corpo.len() + 2];
@@ -589,28 +704,7 @@ pub fn extrair(n: &Norma) -> (Vec<Remissao>, Vec<Citacao>, Vec<DataImpossivel>) 
     let (mut rems, mut cits, mut datas) = (Vec::new(), Vec::new(), Vec::new());
     for (i0, s) in n.corpo.iter().enumerate() {
         let i = i0 + 1;
-        for c in RE_DATA.captures_iter(s) {
-            let (Ok(d), Some(m), Ok(a)) = (c[1].parse::<u32>(), mes(&c[2]), c[3].parse::<u32>())
-            else {
-                continue;
-            };
-            if !(ANO_MIN..ANO_MAX).contains(&i64::from(a)) || data_valida(a, m, d) {
-                continue;
-            }
-            let Some(m0) = c.get(0) else {
-                continue;
-            };
-            let start = m0.start();
-            if prefixo_de_numero(s, start) {
-                continue;
-            }
-            let confianca = "alta";
-            datas.push(DataImpossivel {
-                linha: i,
-                trecho: c[0].to_string(),
-                confianca,
-            });
-        }
+        datas.extend(datas_invalidas(s, i));
         if s.is_empty() || n.linhas_citadas.contains(&i) {
             continue;
         }
@@ -865,6 +959,45 @@ fn artigos_da_lista(lista: &str) -> Vec<(String, bool, bool)> {
 mod tests {
     use super::*;
     use crate::estrutura::parse;
+
+    #[test]
+    fn datas_invalidas_em_formatos_do_acervo() {
+        let entrada = "31.04.2010, 31/04/2010, 29/2/1900, dia 31 do mês de abril; \
+                       30 de fevereiro; TRINTA E UM DE JUNHO; 31 de setembro 1991; \
+                       vinte e nove de fevereiro de mil novecentos e noventa e nove";
+        let trechos: Vec<_> = datas_invalidas(entrada, 1).map(|d| d.trecho).collect();
+        assert_eq!(
+            trechos,
+            [
+                "31.04.2010",
+                "31/04/2010",
+                "29/2/1900",
+                "31 do mês de abril",
+                "30 de fevereiro",
+                "TRINTA E UM DE JUNHO",
+                "31 de setembro 1991",
+                "vinte e nove de fevereiro de mil novecentos e noventa e nove",
+            ]
+        );
+    }
+
+    #[test]
+    fn datas_legadas_preservadas_e_formatos_ambiguos_ignorados() {
+        let entrada = "31 de abril de 2010; 29 de fevereiro; 29/02/2000; 31/04.2010; \
+                       1.31.04.2010; 31.04.2010.10; 31/04/2010/2; \
+                       vinte e nove de fevereiro de dois mil e vinte e quatro; Esporte Clube 39 de Junho";
+        let trechos: Vec<_> = datas_invalidas(entrada, 1).map(|d| d.trecho).collect();
+        assert_eq!(trechos, ["31 de abril de 2010"]);
+    }
+
+    #[test]
+    fn data_em_nota_editorial_nova_tem_confianca_media() {
+        let achados: Vec<_> =
+            datas_invalidas("Art. 1º - (Revogado pelo Decreto X, de 31/9/2003.)", 3)
+                .map(|d| (d.trecho, d.confianca))
+                .collect();
+        assert_eq!(achados, [("31/9/2003".to_owned(), "media")]);
+    }
 
     #[test]
     fn lote2_numero_inteiro_e_sufixo_literal() {
