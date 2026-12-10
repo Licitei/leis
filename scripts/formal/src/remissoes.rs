@@ -149,6 +149,11 @@ static RE_REDACAO_POSTERIOR: LazyLock<Regex> = LazyLock::new(|| {
         r"(?i)\(\s*(?:reda[çc][ãa]o dada|inclu[íi]d[oa]|acrescentad[oa]|inserid[oa])\s+pel[oa]\b",
     )
 });
+/// Linha isolada que abre o bloco de errata ("ONDE SE LÊ:"); todo o texto da
+/// errata é citação do que foi publicado — o errado no bloco original e o
+/// correto no bloco retificado — e nunca texto vivo da norma.
+static RE_ONDE_SE_LE: LazyLock<Regex> =
+    LazyLock::new(|| crate::compilar_regex(r"(?i)^\s*onde\s+se\s+l[êe]\s*[:\-–.]?\s*$"));
 
 #[derive(Debug)]
 pub struct DataImpossivel {
@@ -701,6 +706,20 @@ pub fn extrair(n: &Norma) -> (Vec<Remissao>, Vec<Citacao>, Vec<DataImpossivel>) 
         *slot = atual;
     }
 
+    // A errata é matéria editorial terminal: tudo do "ONDE SE LÊ" ao fim do
+    // documento é citação do texto publicado, não redação viva. Datas e
+    // remissões externas ali continuam caracterizando erro efetivamente
+    // publicado — a própria errata é a prova dele (ver data-impossivel:169
+    // no dourado). Já a remissão INTERNA ("deste artigo", "desta Lei") não
+    // tem como resolver na cauda editorial do documento: o contexto de
+    // artigo que o extrator enxerga ali não é o do dispositivo retificado,
+    // e o achado sai com alvo errado — falso positivo mesmo quando o texto
+    // original continha de fato um erro de remissão.
+    let errata = n
+        .corpo
+        .iter()
+        .position(|s| RE_ONDE_SE_LE.is_match(s))
+        .map(|p| p + 1);
     let (mut rems, mut cits, mut datas) = (Vec::new(), Vec::new(), Vec::new());
     for (i0, s) in n.corpo.iter().enumerate() {
         let i = i0 + 1;
@@ -918,6 +937,9 @@ pub fn extrair(n: &Norma) -> (Vec<Remissao>, Vec<Citacao>, Vec<DataImpossivel>) 
             });
         }
     }
+    if let Some(e) = errata {
+        rems.retain(|r| r.linha < e || r.ext.is_some());
+    }
     (rems, cits, datas)
 }
 
@@ -997,6 +1019,33 @@ mod tests {
                 .map(|d| (d.trecho, d.confianca))
                 .collect();
         assert_eq!(achados, [("31/9/2003".to_owned(), "media")]);
+    }
+
+    #[test]
+    fn errata_suprime_so_remissoes_internas() {
+        let n = parse(concat!(
+            "Art. 1º - Esta Lei dispõe sobre o procedimento de alienação.\n",
+            "§ 1º - A representação indicada no artigo 2º desta Lei será instruída.\n",
+            "Art. 2º - Esta Lei entra em vigor na data de sua publicação.\n",
+            "\n",
+            "Retificada no DOE de 27.06.2015.\n",
+            "\n",
+            "ONDE SE LÊ:\n",
+            "...§ 1º - A representação indicada no § 9º deste artigo deverá conter pedido...\n",
+            "LEIA-SE:\n",
+            "...§ 1º - A representação indicada no inciso IV do artigo 99 desta Lei, em 31 de abril de 2020...\n",
+            "... nos termos do artigo 5º do Decreto nº 54.370, de 1964 ...\n",
+        ));
+        let (rems, _, datas) = extrair(&n);
+        assert_eq!(rems.len(), 2, "{rems:?}");
+        assert_eq!(rems[0].trecho, "artigo 2º desta Lei");
+        // A remissão externa da errata é erro efetivamente publicado e segue
+        // extraída (o "54.370" que a errata do Decreto 54.730 corrige).
+        assert_eq!(rems[1].ext.as_ref().unwrap().numero, "54370");
+        // A data impossível da errata é erro efetivamente publicado — a
+        // própria errata é a prova — e segue extraída (data-impossivel:169).
+        assert_eq!(datas.len(), 1, "{datas:?}");
+        assert_eq!(datas[0].trecho, "31 de abril de 2020");
     }
 
     #[test]
