@@ -2,9 +2,9 @@
 
 A [Lei Complementar nº 214/2025](federal/br-federal-lei-complementar-2025-01-16-214.md), da reforma tributária, mandava o Comitê Gestor do IBS enviar uma metodologia ao Tribunal de Contas da União "até 31 de junho de 2026". Junho só tem 30 dias: a data não existe. O erro está no [texto oficial no Planalto](https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm), e o inciso foi revogado depois pela Lei Complementar nº 227/2026.
 
-Um programa acha erros assim; uma pessoa confere cada um na fonte oficial. Hoje são <!-- n:erros_confirmados.registros -->621<!-- /n --> registros confirmados (<!-- n:erros_confirmados.unicos -->612<!-- /n --> casos únicos), cada um com link para a fonte e o trecho em [ERROS.md](ERROS.md).
+Um programa acha erros assim; uma pessoa confere cada um na fonte oficial. Hoje são <!-- n:erros_confirmados.registros -->662<!-- /n --> registros confirmados (<!-- n:erros_confirmados.unicos -->653<!-- /n --> casos únicos), cada um com link para a fonte e o trecho em [ERROS.md](ERROS.md).
 
-**"Isso não é erro da conversão do PDF?"** Não nesses casos: cada erro foi conferido no texto oficial. Quando o defeito estava só na nossa cópia, o caso fica fora da lista (<!-- n:dourado.por_veredito.erro-de-captura -->42<!-- /n --> casos assim). A coluna "Origem" do [ERROS.md](ERROS.md) marca `lei` quando a fonte mostra que o erro está na publicação oficial (<!-- n:erros_confirmados.por_origem.lei -->211<!-- /n --> registros) e fica vazia quando a fonte não permite saber.
+**"Isso não é erro da conversão do PDF?"** Não nesses casos: cada erro foi conferido no texto oficial. Quando o defeito estava só na nossa cópia, o caso fica fora da lista (<!-- n:dourado.por_veredito.erro-de-captura -->42<!-- /n --> casos assim). A coluna "Origem" do [ERROS.md](ERROS.md) marca `lei` quando a fonte mostra que o erro está na publicação oficial (<!-- n:erros_confirmados.por_origem.lei -->212<!-- /n --> registros) e fica vazia quando a fonte não permite saber.
 
 ## O que tem aqui
 
@@ -14,9 +14,9 @@ Leis, decretos e outros atos copiados de fontes oficiais, em edições originais
 
 | Tipo | Exemplo | Confirmados |
 |---|---|---:|
-| `extenso-divergente` | "R$ 20,70 (sete reais e setenta centavos)" | <!-- n:erros_confirmados.por_tipo.extenso-divergente -->202<!-- /n --> |
+| `extenso-divergente` | "R$ 20,70 (sete reais e setenta centavos)" | <!-- n:erros_confirmados.por_tipo.extenso-divergente -->229<!-- /n --> |
 | `citacao-data` | cita outro ato com a data errada | <!-- n:erros_confirmados.por_tipo.citacao-data -->170<!-- /n --> |
-| `data-impossivel` | "31 de abril", "31 de junho" | <!-- n:erros_confirmados.por_tipo.data-impossivel -->139<!-- /n --> |
+| `data-impossivel` | "31 de abril", "31 de junho" | <!-- n:erros_confirmados.por_tipo.data-impossivel -->153<!-- /n --> |
 | `interna-inexistente` | remete a um inciso que a própria norma não tem | <!-- n:erros_confirmados.por_tipo.interna-inexistente -->68<!-- /n --> |
 | `faixas-lacuna-fronteira` | "até R$ 5.000,00" e "de R$ 5.001,00 até R$ 20.000,00": R$ 5.000,50 fica sem faixa | <!-- n:erros_confirmados.por_tipo.faixas-lacuna-fronteira -->15<!-- /n --> |
 | `interna-deslocada` | remete a um inciso que existe, mas em outro ponto do mesmo artigo | <!-- n:erros_confirmados.por_tipo.interna-deslocada -->14<!-- /n --> |
