@@ -469,11 +469,6 @@ mod provas {
         let a1: i64 = kani::any();
         let b0: i64 = kani::any();
         let b1: i64 = kani::any();
-        kani::assume((-100..=100).contains(&z));
-        kani::assume((-100..=100).contains(&a0));
-        kani::assume((-100..=100).contains(&a1));
-        kani::assume((-100..=100).contains(&b0));
-        kani::assume((-100..=100).contains(&b1));
         kani::assume(a0 < a1 && b0 == a1 && b0 < b1);
         assert!(
             !(em_intervalo_half_open(a0, Some(a1), z) && em_intervalo_half_open(b0, Some(b1), z))
@@ -593,6 +588,8 @@ mod tests {
         );
         assert!(em_intervalo_half_open(10, Some(20), 10));
         assert!(!em_intervalo_half_open(10, Some(20), 20));
+        assert!(em_intervalo_half_open(i64::MIN, Some(i64::MAX), i64::MIN));
+        assert!(!em_intervalo_half_open(i64::MIN, Some(i64::MAX), i64::MAX));
         assert_eq!(formatar_reais(1_300_000_000), "R$ 13.000.000,00");
         assert_eq!(formatar_reais(i64::MIN), "-R$ 92.233.720.368.547.758,08");
         assert_eq!(formatar_reais(i64::MAX), "R$ 92.233.720.368.547.758,07");
