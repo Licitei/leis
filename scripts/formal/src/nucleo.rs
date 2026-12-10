@@ -4,9 +4,13 @@
 //! `lean-aeneas/Refinamento.lean`).
 
 #[cfg(kani)]
-use nucleo_legal::{bissexto, dias_no_mes};
+use nucleo_legal::{
+    bissexto, dia_semana, dias_no_mes, prazo_corrido_fds, proximo_dia_util_fds, satisfaz, Lado,
+};
 pub use nucleo_legal::{
-    data_valida, dias, em_intervalo_half_open, somar_meses, vacatio_dias, ANO_MAX, ANO_MIN,
+    data_valida, dias, em_intervalo_half_open, intervalo_buraco, intervalo_intersecao,
+    intervalo_vazio, mais_restritivo, satisfaz_intervalo, somar_meses, vacatio_dias, Extremo,
+    ANO_MAX, ANO_MIN,
 };
 
 pub const fn civil(z: i64) -> (i64, i64, i64) {
@@ -106,81 +110,6 @@ pub fn romano_bytes(s: &[u8]) -> Option<u32> {
 
 pub fn romano(s: &str) -> Option<u32> {
     romano_bytes(s.as_bytes())
-}
-
-pub type Lado = Option<(i64, bool)>;
-
-/// Qual extremo do intervalo um [`Lado`] limita.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-#[cfg_attr(kani, derive(kani::Arbitrary))]
-pub enum Extremo {
-    Inferior,
-    Superior,
-}
-
-pub const fn mais_restritivo(a: Lado, b: Lado, extremo: Extremo) -> Lado {
-    match (a, b) {
-        (None, x) | (x, None) => x,
-        (Some(x), Some(y)) => {
-            let x_ganha = match extremo {
-                Extremo::Inferior => x.0 > y.0 || (x.0 == y.0 && !x.1),
-                Extremo::Superior => x.0 < y.0 || (x.0 == y.0 && !x.1),
-            };
-            Some(if x_ganha { x } else { y })
-        }
-    }
-}
-
-pub const fn satisfaz(x: i64, l: Lado, extremo: Extremo) -> bool {
-    match (l, extremo) {
-        (None, _) => true,
-        (Some((v, true)), Extremo::Inferior) => x >= v,
-        (Some((v, true)), Extremo::Superior) => x <= v,
-        (Some((v, false)), Extremo::Inferior) => x > v,
-        (Some((v, false)), Extremo::Superior) => x < v,
-    }
-}
-
-pub const fn satisfaz_intervalo(x: i64, min: Lado, max: Lado) -> bool {
-    satisfaz(x, min, Extremo::Inferior) && satisfaz(x, max, Extremo::Superior)
-}
-
-pub fn intervalo_vazio(min: Lado, max: Lado) -> bool {
-    match (min, max) {
-        (Some((a, inc_a)), Some((b, inc_b))) => {
-            let lo = i128::from(a) + i128::from(!inc_a);
-            let hi = i128::from(b) - i128::from(!inc_b);
-            lo > hi
-        }
-        _ => false,
-    }
-}
-
-pub fn intervalo_intersecao(
-    min_a: Lado,
-    max_a: Lado,
-    min_b: Lado,
-    max_b: Lado,
-) -> Option<(i64, i64)> {
-    let (lo, inclusivo_lo) = mais_restritivo(min_a, min_b, Extremo::Inferior)?;
-    let (hi, inclusivo_hi) = mais_restritivo(max_a, max_b, Extremo::Superior)?;
-    let lo = lo.checked_add(i64::from(!inclusivo_lo))?;
-    let hi = hi.checked_sub(i64::from(!inclusivo_hi))?;
-    (lo <= hi).then_some((lo, hi))
-}
-
-pub fn intervalo_buraco(max_a: Lado, min_b: Lado) -> Option<(i64, i64)> {
-    let lo = match max_a {
-        Some((v, true)) => v.checked_add(1)?,
-        Some((v, false)) => v,
-        None => return None,
-    };
-    let hi = match min_b {
-        Some((v, true)) => v.checked_sub(1)?,
-        Some((v, false)) => v,
-        None => return None,
-    };
-    (lo <= hi).then_some((lo, hi))
 }
 
 pub fn formatar_reais(v: i64) -> String {
@@ -307,7 +236,11 @@ mod provas {
     #[kani::proof]
     #[kani::solver(cadical)]
     fn intersecao_de_limites() {
-        let extremo: Extremo = kani::any();
+        let extremo = if kani::any() {
+            Extremo::Inferior
+        } else {
+            Extremo::Superior
+        };
         let a: Lado = kani::any();
         let b: Lado = kani::any();
         let x: i64 = kani::any();

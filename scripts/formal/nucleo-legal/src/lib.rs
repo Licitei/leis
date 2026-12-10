@@ -174,3 +174,201 @@ pub const fn em_intervalo_half_open(inicio: i64, fim: Option<i64>, dia: i64) -> 
             Some(f) => dia < f,
         }
 }
+
+/// Extremo opcional de um intervalo inteiro: `Some((limite, inclusivo))` ou `None` (ilimitado).
+pub type Lado = Option<(i64, bool)>;
+
+/// Qual extremo do intervalo um [`Lado`] limita.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Extremo {
+    /// Limite inferior do intervalo (`x >= v` ou `x > v`).
+    Inferior,
+    /// Limite superior do intervalo (`x <= v` ou `x < v`).
+    Superior,
+}
+
+/// Retorna o mais restritivo entre dois limites do mesmo extremo.
+///
+/// `Refinamento.mais_restritivo_spec`: coincide com `Formal.Nucleo.maisRestritivo`.
+#[must_use]
+pub const fn mais_restritivo(a: Lado, b: Lado, extremo: Extremo) -> Lado {
+    match (a, b) {
+        (None, x) | (x, None) => x,
+        (Some(x), Some(y)) => {
+            let x_ganha = match extremo {
+                Extremo::Inferior => x.0 > y.0 || (x.0 == y.0 && !x.1),
+                Extremo::Superior => x.0 < y.0 || (x.0 == y.0 && !x.1),
+            };
+            Some(if x_ganha { x } else { y })
+        }
+    }
+}
+
+/// Verifica se `x` satisfaz o limite `l` no extremo indicado.
+///
+/// `Refinamento.satisfaz_spec`: coincide com `Formal.Nucleo.satisfaz`.
+#[must_use]
+pub const fn satisfaz(x: i64, l: Lado, extremo: Extremo) -> bool {
+    match (l, extremo) {
+        (None, _) => true,
+        (Some((v, true)), Extremo::Inferior) => x >= v,
+        (Some((v, true)), Extremo::Superior) => x <= v,
+        (Some((v, false)), Extremo::Inferior) => x > v,
+        (Some((v, false)), Extremo::Superior) => x < v,
+    }
+}
+
+/// Verifica se `x` pertence ao intervalo definido por `min` e `max`.
+///
+/// `Refinamento.satisfaz_intervalo_spec`: coincide com `Formal.Nucleo.satisfazIntervalo`.
+#[must_use]
+pub const fn satisfaz_intervalo(x: i64, min: Lado, max: Lado) -> bool {
+    satisfaz(x, min, Extremo::Inferior) && satisfaz(x, max, Extremo::Superior)
+}
+
+/// Decide se o intervalo `[min, max]` não contém nenhum inteiro.
+///
+/// `Refinamento.intervalo_vazio_spec`: coincide com `Formal.Nucleo.intervaloVazio`
+/// para todo par de limites `i64` sem overflow.
+#[must_use]
+#[expect(
+    clippy::arithmetic_side_effects,
+    reason = "a + 1 só é avaliado quando a < b <= i64::MAX: Refinamento.intervalo_vazio_spec"
+)]
+pub const fn intervalo_vazio(min: Lado, max: Lado) -> bool {
+    match (min, max) {
+        (Some((a, true)), Some((b, true))) => a > b,
+        (Some((a, true)), Some((b, false))) | (Some((a, false)), Some((b, true))) => a >= b,
+        (Some((a, false)), Some((b, false))) => a >= b || a + 1 == b,
+        _ => false,
+    }
+}
+
+/// Calcula a interseção fechada `(lo, hi)` de dois intervalos quando ambos os
+/// extremos combinados são finitos e não vazios.
+///
+/// `Refinamento.intervalo_intersecao_spec`: coincide com
+/// `Formal.Nucleo.intervaloIntersecao` sob as hipóteses de fronteira em `i64`.
+#[must_use]
+#[expect(
+    clippy::arithmetic_side_effects,
+    reason = "lo_raw != i64::MAX e hi_raw != i64::MIN verificados antes de +/- 1"
+)]
+pub const fn intervalo_intersecao(
+    min_a: Lado,
+    max_a: Lado,
+    min_b: Lado,
+    max_b: Lado,
+) -> Option<(i64, i64)> {
+    let (lo_raw, inc_lo) = match mais_restritivo(min_a, min_b, Extremo::Inferior) {
+        Some(v) => v,
+        None => return None,
+    };
+    let (hi_raw, inc_hi) = match mais_restritivo(max_a, max_b, Extremo::Superior) {
+        Some(v) => v,
+        None => return None,
+    };
+    let lo = if inc_lo {
+        lo_raw
+    } else if lo_raw == i64::MAX {
+        return None;
+    } else {
+        lo_raw + 1
+    };
+    let hi = if inc_hi {
+        hi_raw
+    } else if hi_raw == i64::MIN {
+        return None;
+    } else {
+        hi_raw - 1
+    };
+    if lo <= hi {
+        Some((lo, hi))
+    } else {
+        None
+    }
+}
+
+/// Calcula a lacuna fechada `(lo, hi)` entre o limite superior `max_a` de uma
+/// faixa e o limite inferior `min_b` da faixa seguinte.
+///
+/// `Refinamento.intervalo_buraco_spec`: coincide com `Formal.Nucleo.intervaloBuraco`
+/// sob as hipóteses de fronteira em `i64`.
+#[must_use]
+#[expect(
+    clippy::arithmetic_side_effects,
+    reason = "v != i64::MAX e v != i64::MIN verificados antes de +/- 1"
+)]
+pub const fn intervalo_buraco(max_a: Lado, min_b: Lado) -> Option<(i64, i64)> {
+    let lo = match max_a {
+        Some((v, true)) => {
+            if v == i64::MAX {
+                return None;
+            }
+            v + 1
+        }
+        Some((v, false)) => v,
+        None => return None,
+    };
+    let hi = match min_b {
+        Some((v, true)) => {
+            if v == i64::MIN {
+                return None;
+            }
+            v - 1
+        }
+        Some((v, false)) => v,
+        None => return None,
+    };
+    if lo <= hi {
+        Some((lo, hi))
+    } else {
+        None
+    }
+}
+
+/// Dia da semana de `z` (dias desde 1970-01-01): 0 = segunda .. 5 = sábado, 6 = domingo.
+///
+/// `Refinamento.dia_semana_spec`: igual a `Formal.Nucleo.diaSemana` para `z <= i64::MAX - 3`.
+#[must_use]
+#[expect(
+    clippy::arithmetic_side_effects,
+    reason = "sem overflow para z <= i64::MAX - 3: Refinamento.dia_semana_spec"
+)]
+pub const fn dia_semana(z: i64) -> i64 {
+    rem_euclid(z + 3, 7)
+}
+
+/// Prorroga `z` para a segunda-feira seguinte se cair em sábado (5) ou domingo (6)
+/// (Lei 14.133/2021, art. 183, § 2º, considerando apenas fins de semana).
+///
+/// `Refinamento.proximo_dia_util_fds_spec`: igual a `Formal.Nucleo.proximoDiaUtilFds`.
+#[must_use]
+#[expect(
+    clippy::arithmetic_side_effects,
+    reason = "sem overflow para z <= i64::MAX - 3: Refinamento.proximo_dia_util_fds_spec"
+)]
+pub const fn proximo_dia_util_fds(z: i64) -> i64 {
+    let w = dia_semana(z);
+    if w == 5 {
+        z + 2
+    } else if w == 6 {
+        z + 1
+    } else {
+        z
+    }
+}
+
+/// Vencimento em dias corridos (Lei 14.133/2021, art. 183, caput, I e § 2º):
+/// exclui o dia do começo, inclui o do vencimento (`inicio + prazo_dias`) e
+/// prorroga sábado/domingo para segunda-feira.
+///
+/// `Refinamento.prazo_corrido_fds_spec`: igual a `Formal.Nucleo.prazoCorridoFds`.
+#[must_use]
+#[expect(
+    clippy::arithmetic_side_effects,
+    reason = "sem overflow sob as hipóteses de Refinamento.prazo_corrido_fds_spec"
+)]
+pub const fn prazo_corrido_fds(inicio: i64, prazo_dias: i64) -> i64 {
+    proximo_dia_util_fds(inicio + prazo_dias)
+}

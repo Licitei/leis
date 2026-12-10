@@ -764,6 +764,82 @@ theorem art55_testemunha_divergencia_politicas_e_calendario_art183 :
       licObraIntegradaTecnicaEPreco) = none := by
   decide +kernel
 
+/-! ## Contagem de prazos: Lei 14.133/2021, art. 183 (dias corridos vs. dias úteis) -/
+
+def fonte14133Art183Caput : Fonte :=
+  ⟨"federal/br-federal-lei-2021-04-01-14133.md", "art. 183, caput e incisos I-III", 3107, 3113⟩
+
+def fonte14133Art183Par2 : Fonte :=
+  ⟨"federal/br-federal-lei-2021-04-01-14133.md", "art. 183, § 2º", 3121, 3121⟩
+
+/-- Vencimento nominal em dias corridos (art. 183, caput e inciso I): exclui o dia do começo
+e inclui o dia do vencimento (`inicio + n`). -/
+def prazoDiasCorridosArt183 (inicio : Int) (n : Nat) : Int :=
+  inicio + n
+
+/-- Vencimento em dias corridos com prorrogação para o primeiro dia útil seguinte se cair
+em dia sem expediente (art. 183, § 2º), com busca limitada a 14 dias. -/
+def prazoDiasCorridosProrrogadoArt183 (feriado : Int → Bool) (inicio : Int) (n : Nat) : Int :=
+  buscarDiaUtil feriado 1 (prazoDiasCorridosArt183 inicio n) 14
+
+/-- Vencimento em dias úteis (art. 183, caput e inciso III): exclui o dia do começo e conta
+apenas dias com expediente administrativo (`avancarDiasUteis`). -/
+def prazoDiasUteisArt183 (feriado : Int → Bool) (inicio : Int) (n : Nat) : Int :=
+  avancarDiasUteis feriado inicio n
+
+/-- Garante, sob qualquer função `feriado`, que a prorrogação do art. 183, § 2º nunca
+antecipa o vencimento em dias corridos; não modela indisponibilidade eletrônica nem
+encerramento antecipado de expediente fora do predicado `feriado`. -/
+theorem art183_prorrogacao_nunca_antecipa (feriado : Int → Bool) (inicio : Int) (n : Nat) :
+    prazoDiasCorridosProrrogadoArt183 feriado inicio n ≥ prazoDiasCorridosArt183 inicio n :=
+  buscarDiaUtil_avanca_ge feriado (inicio + n) 14
+
+/-- Garante, para qualquer `feriado`, `inicio` e `n`, que o prazo em dias úteis (art. 183, III)
+nunca vence antes do prazo nominal em dias corridos (art. 183, I); não garante calendário
+oficial de feriados de nenhum órgão específico. -/
+theorem art183_dias_uteis_ge_dias_corridos (feriado : Int → Bool) (inicio : Int) (n : Nat) :
+    prazoDiasUteisArt183 feriado inicio n ≥ prazoDiasCorridosArt183 inicio n :=
+  avancarDiasUteis_ge_corridos feriado inicio n
+
+/-- Garante que acrescentar 1 dia útil desloca estritamente o vencimento para frente. -/
+theorem art183_dias_uteis_estritamente_crescente (feriado : Int → Bool) (inicio : Int) (n : Nat) :
+    prazoDiasUteisArt183 feriado inicio (n + 1) > prazoDiasUteisArt183 feriado inicio n :=
+  avancarDiasUteis_estritamente_crescente feriado inicio n
+
+private theorem buscarDiaUtil_eh_dia_util (feriado : Int → Bool) (z : Int) (fuel : Nat)
+    (h : ∃ k : Nat, k < fuel ∧ diaUtil feriado (z + k) = true) :
+    diaUtil feriado (buscarDiaUtil feriado 1 z fuel) = true := by
+  induction fuel generalizing z with
+  | zero =>
+    rcases h with ⟨k, hk, _⟩
+    omega
+  | succ f ih =>
+    simp only [buscarDiaUtil]
+    split
+    · assumption
+    · rename_i hnot
+      apply ih (z + 1)
+      rcases h with ⟨k, hk, hdu⟩
+      cases k with
+      | zero =>
+        simp at hdu
+        exact absurd hdu hnot
+      | succ k' =>
+        refine ⟨k', by omega, ?_⟩
+        have heq : z + 1 + (k' : Int) = z + ((k' + 1 : Nat) : Int) := by omega
+        rw [heq]
+        exact hdu
+
+/-- Garante, sob qualquer calendário `feriado` que tenha ao menos um dia útil a cada 14 dias,
+que todo prazo em dias úteis com `n + 1 ≥ 1` termina em dia útil; não garante que um órgão
+específico não tenha recesso superior a 14 dias consecutivos. -/
+theorem art183_dias_uteis_termina_em_dia_util (feriado : Int → Bool)
+    (hSemRecessoLongo : ∀ z : Int, ∃ k : Nat, k < 14 ∧ diaUtil feriado (z + k) = true)
+    (inicio : Int) (n : Nat) :
+    diaUtil feriado (prazoDiasUteisArt183 feriado inicio (n + 1)) = true := by
+  unfold prazoDiasUteisArt183 avancarDiasUteis
+  exact buscarDiaUtil_eh_dia_util feriado _ 14 (hSemRecessoLongo _)
+
 #auditar_axiomas
 
 end Formal.Licitacoes
