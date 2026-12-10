@@ -2264,8 +2264,12 @@ mod tests {
             confianca_citacao(c, &["1949-07-21"], &["1949-07-21"]),
             "media"
         );
-        let n = norma_do_acervo("federal/br-federal-decreto-1964-10-30-54730.md");
-        let c = n.cits.iter().find(|c| c.ext.numero == "54370").unwrap();
+        let n = crate::estrutura::parse(concat!(
+            "Art. 1º - Autoriza a lavra de diamante no município de Itupiranga.\n",
+            "Decreto nº 54.370, de 30 de outubro de 1964 regula a matéria no território nacional.\n",
+        ));
+        let (_, cits, _) = crate::remissoes::extrair(&n);
+        let c = cits.iter().find(|c| c.ext.numero == "54370").unwrap();
         assert!(c.no_inicio_da_linha && !c.no_cabecalho);
     }
 

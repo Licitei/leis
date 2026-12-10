@@ -173,12 +173,51 @@ mod provas {
     /// Liga a divisão de `nucleo-legal` (que o Aeneas traduz e
     /// `lean-aeneas/Refinamento.lean` prova igual a `Int.ediv`/`Int.emod`)
     /// à semântica de `i64::div_euclid`/`rem_euclid` da biblioteca padrão.
+    ///
+    /// Cobertura das três harnesses `divisao_euclidiana_divisor_{7,12,400}`:
+    /// todo `a: i64` com os divisores constantes que `nucleo-legal` usa —
+    /// `7` (`dia_semana`), `12` (`somar_meses`) e `400` (`dias`). Como os
+    /// divisores são positivos, a biblioteca padrão nunca entra em pânico e
+    /// a comparação é total. O bitblasting das quatro redes de divisão de
+    /// 64 bits domina o custo mesmo com divisor constante: cada harness
+    /// fecha em poucos minutos com Kissat e não fecha em tempo útil com
+    /// CaDiCaL; com divisor simbólico, mesmo restrito a `7 | 12 | 400` ou
+    /// a `-1024..=1024`, nenhum solver medido fecha (EXPERIMENTOS.md).
+    macro_rules! harness_divisor_constante {
+        ($nome:ident, $b:literal) => {
+            #[kani::proof]
+            #[kani::solver(kissat)]
+            fn $nome() {
+                let a: i64 = kani::any();
+                let b: i64 = $b;
+                assert_eq!(nucleo_legal::div_euclid(a, b), a.div_euclid(b));
+                assert_eq!(nucleo_legal::rem_euclid(a, b), a.rem_euclid(b));
+            }
+        };
+    }
+    harness_divisor_constante!(divisao_euclidiana_divisor_7, 7);
+    harness_divisor_constante!(divisao_euclidiana_divisor_12, 12);
+    harness_divisor_constante!(divisao_euclidiana_divisor_400, 400);
+
+    /// Mesma comparação com divisor arbitrário, em faixa explícita e
+    /// documentada: `a` em `-4096..=4096`, `b` em `-1024..=1024` com
+    /// `b != 0` (a biblioteca padrão só entra em pânico em `i64::MIN / -1`,
+    /// par que a faixa não contém). A faixa de `b` cobre com folga todos
+    /// os divisores que aparecem no verificador; a de `a` é a que fecha em
+    /// cerca de três minutos no CaDiCaL — com dividendo em `i64` integral e
+    /// divisor simbólico, o bitblasting da divisão de 64 bits não fecha em
+    /// tempo útil nem com `b` restrito (medições em EXPERIMENTOS.md). O que
+    /// se verifica aqui é o ajuste euclidiano nos sinais e nas fronteiras
+    /// de divisibilidade; a prova para todo `a: i64` e todo `b > 0` sem
+    /// restrição de faixa já existe em `lean-aeneas/Refinamento.lean`
+    /// (`div_euclid_spec`/`rem_euclid_spec`).
     #[kani::proof]
-    #[kani::solver(cadical)]
-    fn divisao_euclidiana_igual_a_biblioteca_padrao() {
+    #[kani::solver(kissat)]
+    fn divisao_euclidiana_divisor_arbitrario_faixa() {
         let a: i64 = kani::any();
         let b: i64 = kani::any();
-        kani::assume(b != 0 && !(a == i64::MIN && b == -1));
+        kani::assume((-4096..=4096).contains(&a));
+        kani::assume((-1024..=1024).contains(&b) && b != 0);
         assert_eq!(nucleo_legal::div_euclid(a, b), a.div_euclid(b));
         assert_eq!(nucleo_legal::rem_euclid(a, b), a.rem_euclid(b));
     }

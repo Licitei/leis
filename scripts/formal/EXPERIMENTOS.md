@@ -25,9 +25,30 @@ cargo kani --manifest-path scripts/formal/Cargo.toml
 ```
 
 A divisão euclidiana de `nucleo-legal/` (reescrita com `/` e `%` para o Aeneas)
-tem um harness próprio, `divisao_euclidiana_igual_a_biblioteca_padrao`, que a
-compara com `i64::div_euclid`/`rem_euclid` para todo par em que a biblioteca
-padrão não entra em pânico.
+é comparada com `i64::div_euclid`/`rem_euclid` em duas famílias de harnesses:
+
+- `divisao_euclidiana_divisor_{7,12,400}`: todo `a: i64`, um divisor constante
+  literal por harness — os três divisores que o núcleo usa (`dia_semana`,
+  `somar_meses`, `dias`). A comparação com a biblioteca padrão envolve
+  quatro redes de divisão de 64 bits por harness e o bitblasting domina o
+  custo mesmo com divisor constante: com CaDiCaL a harness do divisor 7 não
+  fecha em 5 min; com Kissat as três fecham — medido na varredura completa
+  das harnesses: 7 em ~4min21s, 12 em ~34s, 400 em ~8min. Por isso as
+  harnesses de divisão usam `#[kani::solver(kissat)]` (as demais seguem em
+  CaDiCaL).
+- `divisao_euclidiana_divisor_arbitrario_faixa`: divisor arbitrário, com
+  cobertura explicitamente limitada — `a` em `-4096..=4096` e `b` em
+  `-1024..=1024` com `b != 0` (~2min15s com Kissat na varredura completa;
+  ~3min em CaDiCaL nas medições preliminares). O par único em que a biblioteca padrão entra em pânico
+  (`i64::MIN / -1`) está fora da faixa. Com dividendo em `i64` integral e
+  divisor simbólico — mesmo restrito a `-1024..=1024` ou ao conjunto
+  `{7, 12, 400}` — nenhuma configuração fecha em tempo útil: 20+ min sem
+  resultado no CaDiCaL.
+
+A prova sem restrição de faixa — todo `a: i64` e todo `b > 0` — é a de
+`lean-aeneas/Refinamento.lean` (`div_euclid_spec`/`rem_euclid_spec`); as
+harnesses Kani ligam essa prova à semântica da biblioteca padrão do Rust nos
+pontos em que o verificador depende dela.
 
 ## Refinamento Rust → Lean com Aeneas (`lean-aeneas/`)
 

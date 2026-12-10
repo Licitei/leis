@@ -21,7 +21,9 @@ pub const ANO_MAX: i64 = 2200;
 ///
 /// `Refinamento.div_euclid_spec`: igual a `Int.ediv` e sem overflow para todo
 /// `a` e todo `b > 0`. O Kani (`../src/nucleo.rs`) confere a igualdade com a
-/// biblioteca padrão para todo par em que ela não entra em pânico.
+/// biblioteca padrão para todo `a: i64` nos divisores constantes do núcleo
+/// (7, 12 e 400) e numa faixa limitada de pares arbitrários; as faixas
+/// exatas ficam na docstring das harnesses e em `../EXPERIMENTOS.md`.
 #[must_use]
 #[expect(
     clippy::arithmetic_side_effects,
