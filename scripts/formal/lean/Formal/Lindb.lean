@@ -13,6 +13,9 @@ def fonteLC95Art8Par1 : Fonte :=
 def fonteLindbArt1Caput : Fonte :=
   ⟨"federal/br-federal-decreto-lei-1942-09-04-4657.md", "art. 1º, caput", 7, 7⟩
 
+def fonteLindbArt1Par1 : Fonte :=
+  ⟨"federal/br-federal-decreto-lei-1942-09-04-4657.md", "art. 1º, § 1º", 9, 9⟩
+
 def fonteLindbArt1Par3 : Fonte :=
   ⟨"federal/br-federal-decreto-lei-1942-09-04-4657.md", "art. 1º, § 3º", 13, 13⟩
 
@@ -40,6 +43,7 @@ def fonteLei13964DOU : Fonte :=
 def fontesLindb : List Fonte := [
   fonteLC95Art8Par1,
   fonteLindbArt1Caput,
+  fonteLindbArt1Par1,
   fonteLindbArt1Par3,
   fonteLindbArt1Par4,
   fonteLindbArt2Caput,
@@ -374,6 +378,51 @@ theorem lindb_art2par2_disposicao_a_par_nao_revoga
       vigenteEm norma inicio (pre ++ pos) t := by
   unfold vigenteEm
   rw [maxDataRevogacao_disposicaoAPar_insert, maxDataRestauracao_disposicaoAPar_insert]
+
+/-! ## LINDB art. 1º, § 1º (3 meses no exterior) e § 4º (correção de lei já em vigor = lei nova) -/
+
+/-- Obrigatoriedade da lei brasileira nos Estados estrangeiros, quando admitida:
+3 meses depois de oficialmente publicada (LINDB art. 1º, § 1º), usando a soma de meses
+da Lei 810/1949 (`somarMesesLei810`). -/
+def inicioVigenciaExterior (a m d : Int) : Int × Int × Int :=
+  somarMesesLei810 a m d 3
+
+/-- Garante, no modelo de calendário `somarMesesLei810`, exemplos concretos de vigência
+no exterior (LINDB art. 1º, § 1º): publicação em 10/1/2025 inicia em 10/4/2025, e
+publicação em 30/11/2024 (sem dia 30 em fevereiro de 2025) desloca para 1/3/2025 pela
+Lei 810/1949; não garante admissibilidade da lei brasileira no Estado estrangeiro nem
+substitui leitura humana da LINDB. -/
+theorem exemplo_lindb_art1par1_exterior_3_meses :
+    inicioVigenciaExterior 2025 1 10 = (2025, 4, 10) ∧
+    inicioVigenciaExterior 2024 11 30 = (2025, 3, 1) := by
+  decide +kernel
+
+/-- Modelo da LINDB art. 1º, § 4º: quando há correção a texto de lei já em vigor
+(`correcao ≥ inicioVigenciaVacatio publicacao prazoOriginal`), o texto original permanece
+em vigor desde `inicioVigenciaVacatio publicacao prazoOriginal` e a correção conta prazo
+próprio como lei nova (`inicioVigenciaVacatio correcao prazoCorrecao`). -/
+def vigenciaOriginalECorrecaoEmVigor (publicacao correcao prazoOriginal prazoCorrecao : Int) :
+    Int × Int :=
+  (inicioVigenciaVacatio publicacao prazoOriginal,
+   inicioVigenciaVacatio correcao prazoCorrecao)
+
+/-- Garante, para correção publicada quando a lei original já está em vigor
+(`correcao ≥ publicacao + prazoOriginal`) e prazo de vacatio da correção `prazoCorrecao ≥ 1`,
+que o texto original já vigora em `correcao`, a correção só entra em vigor estritamente
+depois (`correcao + prazoCorrecao > correcao`), e em qualquer dia `t` da janela
+`correcao ≤ t < correcao + prazoCorrecao` o texto original está em vigor enquanto a correção
+ainda não entrou em vigor; não garante qualificação jurídica de uma republicação como mera
+correção material nem substitui a leitura humana da LINDB art. 1º, § 4º. -/
+theorem lindb_art1par4_correcao_como_lei_nova
+    (publicacao correcao prazoOriginal prazoCorrecao t : Int)
+    (hEmVigor : correcao ≥ inicioVigenciaVacatio publicacao prazoOriginal)
+    (hPrazo : prazoCorrecao ≥ 1)
+    (hJanela : correcao ≤ t ∧ t < correcao + prazoCorrecao) :
+    let (vOrig, vCorr) := vigenciaOriginalECorrecaoEmVigor publicacao correcao prazoOriginal prazoCorrecao
+    vOrig ≤ t ∧ t < vCorr ∧ vOrig < vCorr := by
+  dsimp only [vigenciaOriginalECorrecaoEmVigor]
+  unfold inicioVigenciaVacatio ultimoDiaVacatio at *
+  omega
 
 #auditar_axiomas
 

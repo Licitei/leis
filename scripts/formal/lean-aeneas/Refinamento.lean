@@ -277,6 +277,275 @@ theorem somar_meses_segue_lei810_nao_art183par3 :
   · rw [hr]; exact h.2.1
   · rw [hr, h.2.1, h.1]; decide
 
+/-! ## Validação de data (`data-impossivel`) -/
+
+/-- `nucleo_legal::data_valida` (chamada pelo detector `data-impossivel` em `remissoes.rs`)
+devolve `true` sse `1 ≤ d ≤ Formal.Nucleo.diasNoMes a m` para quaisquer `a m d : u32`.
+Não prova que o extrator textual de datas em `remissoes.rs` encontrou todas as datas nem
+que filtrou todos os falsos positivos de contexto. -/
+@[step]
+theorem data_valida_spec (a m d : Std.U32) :
+    data_valida a m d ⦃ r =>
+      r = true ↔ (1 ≤ (d.val : Int) ∧ (d.val : Int) ≤ Formal.Nucleo.diasNoMes (a.val : Int) (m.val : Int)) ⦄ := by
+  unfold data_valida
+  split
+  · rename_i hge
+    step with dias_no_mes_spec as ⟨ dm, hdm ⟩
+    simp only [decide_eq_true_eq]
+    constructor <;> intro h <;> scalar_tac
+  · rename_i hlt
+    step*
+
+/-- Para `d ≥ 1`, `nucleo_legal::data_valida` marca a data como inválida (`false`)
+exatamente quando `d > Formal.Nucleo.diasNoMes a m`. -/
+theorem data_valida_impossivel_iff (a m d : Std.U32) (hd : 1 ≤ d.val) :
+    data_valida a m d ⦃ r =>
+      r = false ↔ (d.val : Int) > Formal.Nucleo.diasNoMes (a.val : Int) (m.val : Int) ⦄ := by
+  apply Std.WP.spec_mono (data_valida_spec a m d)
+  intro r hr
+  cases r
+  · simp only [Bool.false_eq_true, false_iff, not_and, not_le] at hr
+    exact ⟨fun _ => hr (by omega), fun _ => rfl⟩
+  · simp only [true_iff, Bool.true_eq_false, false_iff, not_lt] at hr ⊢
+    exact hr.2
+
+/-! ## Intervalos inteiros (`faixas-*` e `condicao-impossivel`) -/
+
+def extremoVal : Extremo → Formal.Nucleo.Extremo
+  | .Inferior => .inferior
+  | .Superior => .superior
+
+def ladoVal : Option (Std.I64 × Bool) → Formal.Nucleo.Lado
+  | none => none
+  | some (v, inc) => some (v.val, inc)
+
+def optPairVal : Option (Std.I64 × Std.I64) → Option (Int × Int)
+  | none => none
+  | some (lo, hi) => some (lo.val, hi.val)
+
+/-- `nucleo_legal::mais_restritivo` coincide com `Formal.Nucleo.maisRestritivo` para todo par
+de limites `i64` e extremo. -/
+@[step]
+theorem mais_restritivo_spec (a b : Option (Std.I64 × Bool)) (ext : Extremo) :
+    mais_restritivo a b ext ⦃ r =>
+      ladoVal r = Formal.Nucleo.maisRestritivo (ladoVal a) (ladoVal b) (extremoVal ext) ⦄ := by
+  unfold mais_restritivo
+  cases a with
+  | none => simp [ladoVal, Formal.Nucleo.maisRestritivo]
+  | some x =>
+    rcases x with ⟨xa, ia⟩
+    cases b with
+    | none => simp [ladoVal, Formal.Nucleo.maisRestritivo]
+    | some y =>
+      rcases y with ⟨xb, ib⟩
+      cases ext <;> cases ia <;> cases ib <;>
+        simp only [ladoVal, extremoVal, Formal.Nucleo.maisRestritivo] <;>
+        step* <;>
+        (by_cases heq : xa = xb <;> simp [heq] <;> split <;> step*)
+
+/-- `nucleo_legal::satisfaz` coincide com `Formal.Nucleo.satisfaz` para todo `x`, limite e extremo. -/
+@[step]
+theorem satisfaz_spec (x : Std.I64) (l : Option (Std.I64 × Bool)) (ext : Extremo) :
+    satisfaz x l ext ⦃ r => r = Formal.Nucleo.satisfaz x.val (ladoVal l) (extremoVal ext) ⦄ := by
+  unfold satisfaz
+  cases l with
+  | none => simp [ladoVal, Formal.Nucleo.satisfaz]
+  | some p =>
+    rcases p with ⟨v, inc⟩
+    cases ext <;> cases inc <;>
+      simp only [ladoVal, extremoVal, Formal.Nucleo.satisfaz] <;>
+      step*
+
+/-- `nucleo_legal::satisfaz_intervalo` coincide com `Formal.Nucleo.satisfazIntervalo`. -/
+@[step]
+theorem satisfaz_intervalo_spec (x : Std.I64) (min max : Option (Std.I64 × Bool)) :
+    satisfaz_intervalo x min max ⦃ r =>
+      r = Formal.Nucleo.satisfazIntervalo x.val (ladoVal min) (ladoVal max) ⦄ := by
+  unfold satisfaz_intervalo Formal.Nucleo.satisfazIntervalo
+  step with satisfaz_spec as ⟨ b, hb ⟩
+  subst hb
+  cases h : Formal.Nucleo.satisfaz x.val (ladoVal min) .inferior
+  · simp [extremoVal, h]
+  · simp only [extremoVal, h, ↓reduceIte, Bool.true_and]
+    step with satisfaz_spec as ⟨ b2, hb2 ⟩
+    exact hb2
+
+/-- `nucleo_legal::intervalo_vazio` coincide com `Formal.Nucleo.intervaloVazio` para todo par
+de limites `i64` sem overflow. -/
+@[step]
+theorem intervalo_vazio_spec (min max : Option (Std.I64 × Bool)) :
+    intervalo_vazio min max ⦃ r =>
+      r = Formal.Nucleo.intervaloVazio (ladoVal min) (ladoVal max) ⦄ := by
+  unfold intervalo_vazio
+  cases min with
+  | none => simp [ladoVal, Formal.Nucleo.intervaloVazio]
+  | some p =>
+    rcases p with ⟨a, ia⟩
+    cases max with
+    | none => simp [ladoVal, Formal.Nucleo.intervaloVazio]
+    | some q =>
+      rcases q with ⟨b, ib⟩
+      cases ia <;> cases ib <;>
+        simp only [ladoVal, Formal.Nucleo.intervaloVazio] <;>
+        step*
+
+/-- Transporte de `Formal.Nucleo.intervaloVazio_iff` para o Rust: `intervalo_vazio`
+retorna `true` sse nenhum inteiro satisfaz ambos os limites. -/
+theorem intervalo_vazio_sem_solucao (min max : Option (Std.I64 × Bool)) :
+    intervalo_vazio min max ⦃ r =>
+      r = true ↔ ∀ x : Int, Formal.Nucleo.satisfazIntervalo x (ladoVal min) (ladoVal max) = false ⦄ := by
+  apply Std.WP.spec_mono (intervalo_vazio_spec min max)
+  intro r hr
+  rw [hr]
+  exact Formal.Nucleo.intervaloVazio_iff (ladoVal min) (ladoVal max)
+
+/-- `nucleo_legal::intervalo_buraco` coincide com `Formal.Nucleo.intervaloBuraco` quando
+os extremos não saturam `i64::MAX` / `i64::MIN` (para todo par sem overflow). -/
+@[step]
+theorem intervalo_buraco_spec (max_a min_b : Option (Std.I64 × Bool))
+    (hmax : ∀ v, max_a = some (v, true) → v.val < Std.I64.max)
+    (hmin : ∀ v, min_b = some (v, true) → Std.I64.min < v.val) :
+    intervalo_buraco max_a min_b ⦃ r =>
+      optPairVal r = Formal.Nucleo.intervaloBuraco (ladoVal max_a) (ladoVal min_b) ⦄ := by
+  unfold intervalo_buraco
+  cases max_a with
+  | none => simp [optPairVal, ladoVal, Formal.Nucleo.intervaloBuraco]
+  | some p =>
+    rcases p with ⟨va, ia⟩
+    cases min_b with
+    | none =>
+      cases ia
+      · simp [optPairVal, ladoVal, Formal.Nucleo.intervaloBuraco]
+      · have hva := hmax va rfl
+        dsimp
+        step* <;> simp [optPairVal, ladoVal, Formal.Nucleo.intervaloBuraco]
+    | some q =>
+      rcases q with ⟨vb, ib⟩
+      cases ia <;> cases ib <;>
+        simp only [ladoVal, Formal.Nucleo.intervaloBuraco]
+      · dsimp
+        step* <;> simp only [optPairVal] <;> split <;> first | rfl | scalar_tac
+      · have hvb := hmin vb rfl
+        dsimp
+        step* <;> simp only [optPairVal] <;> split <;>
+          first
+          | rfl
+          | (simp only [Option.some.injEq, Prod.mk.injEq]; scalar_tac)
+          | (simp only [core.num.I64.MIN, Std.IScalar.ofInt_val_eq, Std.I64.rMin] at *; scalar_tac)
+      · have hva := hmax va rfl
+        dsimp
+        step* <;> simp only [optPairVal] <;> split <;>
+          first
+          | rfl
+          | (simp only [Option.some.injEq, Prod.mk.injEq]; scalar_tac)
+          | (simp only [core.num.I64.MAX, Std.IScalar.ofInt_val_eq, Std.I64.rMax] at *; scalar_tac)
+      · have hva := hmax va rfl
+        have hvb := hmin vb rfl
+        dsimp
+        step* <;> simp only [optPairVal] <;> split <;>
+          first
+          | rfl
+          | (simp only [Option.some.injEq, Prod.mk.injEq]; scalar_tac)
+          | (simp only [core.num.I64.MAX, core.num.I64.MIN, Std.IScalar.ofInt_val_eq, Std.I64.rMax, Std.I64.rMin] at *; scalar_tac)
+
+/-- `nucleo_legal::intervalo_intersecao` coincide com `Formal.Nucleo.intervaloIntersecao`
+quando os extremos mais restritivos não saturam `i64::MAX` / `i64::MIN`. -/
+@[step]
+theorem intervalo_intersecao_spec (min_a max_a min_b max_b : Option (Std.I64 × Bool))
+    (hlo : ∀ v, Formal.Nucleo.maisRestritivo (ladoVal min_a) (ladoVal min_b) .inferior = some (v, false) →
+      v < Std.I64.max)
+    (hhi : ∀ v, Formal.Nucleo.maisRestritivo (ladoVal max_a) (ladoVal max_b) .superior = some (v, false) →
+      Std.I64.min < v) :
+    intervalo_intersecao min_a max_a min_b max_b ⦃ r =>
+      optPairVal r = Formal.Nucleo.intervaloIntersecao
+        (ladoVal min_a) (ladoVal max_a) (ladoVal min_b) (ladoVal max_b) ⦄ := by
+  unfold intervalo_intersecao Formal.Nucleo.intervaloIntersecao
+  step with mais_restritivo_spec as ⟨ mlo, hmlo ⟩
+  cases mlo with
+  | none =>
+    have hmlo' : Formal.Nucleo.maisRestritivo (ladoVal min_a) (ladoVal min_b) .inferior = none := hmlo.symm
+    rw [hmlo']
+    simp [optPairVal]
+  | some plo =>
+    rcases plo with ⟨loRaw, incLo⟩
+    step with mais_restritivo_spec as ⟨ mhi, hmhi ⟩
+    cases mhi with
+    | none =>
+      have hmlo' : Formal.Nucleo.maisRestritivo (ladoVal min_a) (ladoVal min_b) .inferior = some (loRaw.val, incLo) := hmlo.symm
+      have hmhi' : Formal.Nucleo.maisRestritivo (ladoVal max_a) (ladoVal max_b) .superior = none := hmhi.symm
+      rw [hmlo', hmhi']
+      simp [optPairVal]
+    | some phi =>
+      rcases phi with ⟨hiRaw, incHi⟩
+      have hmlo' : Formal.Nucleo.maisRestritivo (ladoVal min_a) (ladoVal min_b) .inferior = some (loRaw.val, incLo) := hmlo.symm
+      have hmhi' : Formal.Nucleo.maisRestritivo (ladoVal max_a) (ladoVal max_b) .superior = some (hiRaw.val, incHi) := hmhi.symm
+      rw [hmlo', hmhi']
+      cases incLo <;> cases incHi
+      · have hvlo := hlo loRaw.val hmlo'
+        have hvhi := hhi hiRaw.val hmhi'
+        dsimp
+        step* <;> simp only [optPairVal] <;> split <;>
+          first
+          | rfl
+          | (simp only [Option.some.injEq, Prod.mk.injEq]; scalar_tac)
+          | (simp only [core.num.I64.MAX, core.num.I64.MIN, Std.IScalar.ofInt_val_eq, Std.I64.rMax, Std.I64.rMin] at *; scalar_tac)
+      · have hvlo := hlo loRaw.val hmlo'
+        dsimp
+        step* <;> simp only [optPairVal] <;> split <;>
+          first
+          | rfl
+          | (simp only [Option.some.injEq, Prod.mk.injEq]; scalar_tac)
+          | (simp only [core.num.I64.MAX, Std.IScalar.ofInt_val_eq, Std.I64.rMax] at *; scalar_tac)
+      · have hvhi := hhi hiRaw.val hmhi'
+        dsimp
+        step* <;> simp only [optPairVal] <;> split <;>
+          first
+          | rfl
+          | (simp only [Option.some.injEq, Prod.mk.injEq]; scalar_tac)
+          | (simp only [core.num.I64.MIN, Std.IScalar.ofInt_val_eq, Std.I64.rMin] at *; scalar_tac)
+      · dsimp
+        step* <;> simp only [optPairVal] <;> split <;> first | rfl | scalar_tac
+
+/-! ## Prazos da Lei 14.133/2021, art. 183 (prorrogação de fim de semana) -/
+
+/-- `nucleo_legal::dia_semana` coincide com `Formal.Nucleo.diaSemana` para `z ≤ i64::MAX - 3`. -/
+@[step]
+theorem dia_semana_spec (z : Std.I64) (hz : z.val + 3 ≤ Std.I64.max) :
+    dia_semana z ⦃ r => r.val = Formal.Nucleo.diaSemana z.val ⦄ := by
+  unfold dia_semana Formal.Nucleo.diaSemana
+  step*
+  rw [r_post, i_post]
+  rfl
+
+/-- `nucleo_legal::proximo_dia_util_fds` coincide com `Formal.Nucleo.proximoDiaUtilFds`
+para `z ≤ i64::MAX - 3` (sem feriados; apenas sábado/domingo). -/
+@[step]
+theorem proximo_dia_util_fds_spec (z : Std.I64) (hz : z.val + 3 ≤ Std.I64.max) :
+    proximo_dia_util_fds z ⦃ r => r.val = Formal.Nucleo.proximoDiaUtilFds z.val ⦄ := by
+  unfold proximo_dia_util_fds Formal.Nucleo.proximoDiaUtilFds
+  step with dia_semana_spec as ⟨ w, hw ⟩
+  split
+  · rename_i h5
+    step*
+  · split
+    · rename_i h5 h6
+      step*
+    · rename_i h5 h6
+      have h5' : ¬ Formal.Nucleo.diaSemana z.val = 5 := by scalar_tac
+      have h6' : ¬ Formal.Nucleo.diaSemana z.val = 6 := by scalar_tac
+      simp [h5', h6']
+
+/-- `nucleo_legal::prazo_corrido_fds` coincide com `Formal.Nucleo.prazoCorridoFds`
+quando `inicio + prazo_dias` cabe em `i64` com folga de 3 dias. -/
+@[step]
+theorem prazo_corrido_fds_spec (inicio prazo_dias : Std.I64)
+    (h : Std.I64.min ≤ inicio.val + prazo_dias.val ∧
+         inicio.val + prazo_dias.val + 3 ≤ Std.I64.max) :
+    prazo_corrido_fds inicio prazo_dias ⦃ r =>
+      r.val = Formal.Nucleo.prazoCorridoFds inicio.val prazo_dias.val ⦄ := by
+  unfold prazo_corrido_fds Formal.Nucleo.prazoCorridoFds
+  step*
+
 /-! ## Auditoria de axiomas
 
 Restrita aos teoremas deste arquivo: Mathlib e a biblioteca do Aeneas ficam fora

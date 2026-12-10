@@ -31,7 +31,7 @@ Cada camada tem um único trabalho, sem sobreposição:
 - **`cvc5` (`revalidar_smt2.py`):** único solver SMT; certifica a fórmula de cada achado de `condicao-impossivel` (`unsat`) e `faixas-*` (`sat` com a testemunha).
 - **Kani (`src/nucleo.rs`):** prova a aritmética pura de datas, algarismos romanos, formatação em reais e intervalos usada pelo verificador.
 - **Lean 4 (`lean/`):** experimental e fora da varredura; ver a última seção.
-- **Aeneas (`lean-aeneas/`):** experimental e fora da varredura; traduz para Lean o calendário e a vigência que a varredura executa (`nucleo-legal/`) e prova que eles calculam o mesmo que os modelos de `lean/`; ver a última seção.
+- **Aeneas (`lean-aeneas/`):** traduz para Lean o núcleo puro que a varredura executa (`nucleo-legal/`: calendário, `data_valida`, vigência, decisão de intervalos de `faixas-*`/`condicao-impossivel` e prorrogação de fim de semana do art. 183) e prova em `Refinamento.lean` que o Rust coincide com os modelos de `lean/`; o `cvc5` atua como segunda checagem independente sobre a fórmula SMT-LIB 2 emitida. Ver a última seção.
 
 ### Exemplo
 

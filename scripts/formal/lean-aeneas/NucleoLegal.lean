@@ -169,4 +169,311 @@ def em_intervalo_half_open
        | some f => ok (dia < f)
   else ok false
 
+/-- [nucleo_legal::Extremo]
+    Source: 'src/lib.rs', lines 183:0-188:1
+    Visibility: public -/
+@[discriminant isize]
+inductive Extremo where
+| Inferior : Extremo
+| Superior : Extremo
+
+/-- [nucleo_legal::{impl core::clone::Clone for nucleo_legal::Extremo}::clone]:
+    Source: 'src/lib.rs', lines 182:9-182:14
+    Visibility: public -/
+def Extremo.Insts.CoreCloneClone.clone (self : Extremo) : Result Extremo := do
+  ok self
+
+/-- Trait implementation: [nucleo_legal::{impl core::clone::Clone for nucleo_legal::Extremo}]
+    Source: 'src/lib.rs', lines 182:9-182:14 -/
+@[reducible]
+def Extremo.Insts.CoreCloneClone : core.clone.Clone Extremo := {
+  clone := Extremo.Insts.CoreCloneClone.clone
+}
+
+/-- Trait implementation: [nucleo_legal::{impl core::marker::Copy for nucleo_legal::Extremo}]
+    Source: 'src/lib.rs', lines 182:16-182:20 -/
+@[reducible]
+def Extremo.Insts.CoreMarkerCopy : core.marker.Copy Extremo := {
+  cloneInst := Extremo.Insts.CoreCloneClone
+}
+
+/-- [nucleo_legal::{impl core::fmt::Debug for nucleo_legal::Extremo}::fmt]:
+    Source: 'src/lib.rs', lines 182:22-182:27
+    Visibility: public -/
+def Extremo.Insts.CoreFmtDebug.fmt
+  (self : Extremo) (f : core.fmt.Formatter) :
+  Result ((core.result.Result Unit core.fmt.Error) × core.fmt.Formatter)
+  := do
+  match self with
+  | Extremo.Inferior => core.fmt.Formatter.write_str f (toStr "Inferior")
+  | Extremo.Superior => core.fmt.Formatter.write_str f (toStr "Superior")
+
+/-- Trait implementation: [nucleo_legal::{impl core::fmt::Debug for nucleo_legal::Extremo}]
+    Source: 'src/lib.rs', lines 182:22-182:27 -/
+@[reducible]
+def Extremo.Insts.CoreFmtDebug : core.fmt.Debug Extremo := {
+  fmt := Extremo.Insts.CoreFmtDebug.fmt
+}
+
+/-- [nucleo_legal::{impl core::cmp::PartialEq<nucleo_legal::Extremo> for nucleo_legal::Extremo}::eq]:
+    Source: 'src/lib.rs', lines 182:29-182:38
+    Visibility: public -/
+def Extremo.Insts.CoreCmpPartialEqExtremo.eq
+  (self : Extremo) (other : Extremo) : Result Bool := do
+  let self1 := read_discriminant self
+  let other1 := read_discriminant other
+  ok (self1 = other1)
+
+/-- Trait implementation: [nucleo_legal::{impl core::cmp::PartialEq<nucleo_legal::Extremo> for nucleo_legal::Extremo}]
+    Source: 'src/lib.rs', lines 182:29-182:38 -/
+@[reducible]
+def Extremo.Insts.CoreCmpPartialEqExtremo : core.cmp.PartialEq Extremo Extremo
+  := {
+  eq := Extremo.Insts.CoreCmpPartialEqExtremo.eq
+}
+
+/-- Trait implementation: [nucleo_legal::{impl core::marker::StructuralPartialEq for nucleo_legal::Extremo}]
+    Source: 'src/lib.rs', lines 182:29-182:38 -/
+@[reducible]
+def Extremo.Insts.CoreMarkerStructuralPartialEq :
+  core.marker.StructuralPartialEq Extremo := {
+}
+
+/-- Trait implementation: [nucleo_legal::{impl core::cmp::Eq for nucleo_legal::Extremo}]
+    Source: 'src/lib.rs', lines 182:40-182:42 -/
+@[reducible]
+def Extremo.Insts.CoreCmpEq : core.cmp.Eq Extremo := {
+  partialEqInst := Extremo.Insts.CoreCmpPartialEqExtremo
+}
+
+/-- [nucleo_legal::mais_restritivo]:
+    Source: 'src/lib.rs', lines 194:0-205:1
+    Visibility: public -/
+def mais_restritivo
+  (a : Option (Std.I64 × Bool)) (b : Option (Std.I64 × Bool))
+  (extremo : Extremo) :
+  Result (Option (Std.I64 × Bool))
+  := do
+  match a with
+  | none => ok b
+  | some x =>
+    match b with
+    | none => ok a
+    | some y =>
+      let (i, b1, i1, b2, x_ganha) ←
+        match extremo with
+        | Extremo.Inferior =>
+          do
+          let (i2, b3) := x
+          let (i3, b4) := y
+          let b5 ←
+            if i2 > i3
+            then ok true
+            else if i2 = i3
+                 then ok (¬ b3)
+                 else ok false
+          ok (i2, b3, i3, b4, b5)
+        | Extremo.Superior =>
+          do
+          let (i2, b3) := x
+          let (i3, b4) := y
+          let b5 ←
+            if i2 < i3
+            then ok true
+            else if i2 = i3
+                 then ok (¬ b3)
+                 else ok false
+          ok (i2, b3, i3, b4, b5)
+      if x_ganha
+      then ok (some (i, b1))
+      else ok (some (i1, b2))
+
+/-- [nucleo_legal::satisfaz]:
+    Source: 'src/lib.rs', lines 211:0-219:1
+    Visibility: public -/
+def satisfaz
+  (x : Std.I64) (l : Option (Std.I64 × Bool)) (extremo : Extremo) :
+  Result Bool
+  := do
+  match l with
+  | none => ok true
+  | some p =>
+    match extremo with
+    | Extremo.Inferior => let (v, b) := p
+                          if b
+                          then ok (x >= v)
+                          else ok (x > v)
+    | Extremo.Superior => let (v, b) := p
+                          if b
+                          then ok (x <= v)
+                          else ok (x < v)
+
+/-- [nucleo_legal::satisfaz_intervalo]:
+    Source: 'src/lib.rs', lines 225:0-227:1
+    Visibility: public -/
+def satisfaz_intervalo
+  (x : Std.I64) (min : Option (Std.I64 × Bool))
+  (max : Option (Std.I64 × Bool)) :
+  Result Bool
+  := do
+  let b ← satisfaz x min Extremo.Inferior
+  if b
+  then satisfaz x max Extremo.Superior
+  else ok false
+
+/-- [nucleo_legal::intervalo_vazio]:
+    Source: 'src/lib.rs', lines 238:0-245:1
+    Visibility: public -/
+def intervalo_vazio
+  (min : Option (Std.I64 × Bool)) (max : Option (Std.I64 × Bool)) :
+  Result Bool
+  := do
+  match min with
+  | none => ok false
+  | some p =>
+    match max with
+    | none => ok false
+    | some p1 =>
+      let (a, b) := p
+      if b
+      then let (b1, b2) := p1
+           if b2
+           then ok (a > b1)
+           else ok (a >= b1)
+      else
+        let (b1, b2) := p1
+        if b2
+        then ok (a >= b1)
+        else if a >= b1
+             then ok true
+             else let i ← a + 1#i64
+                  ok (i = b1)
+
+/-- [nucleo_legal::intervalo_intersecao]:
+    Source: 'src/lib.rs', lines 257:0-290:1
+    Visibility: public -/
+def intervalo_intersecao
+  (min_a : Option (Std.I64 × Bool)) (max_a : Option (Std.I64 × Bool))
+  (min_b : Option (Std.I64 × Bool)) (max_b : Option (Std.I64 × Bool)) :
+  Result (Option (Std.I64 × Std.I64))
+  := do
+  let o ← mais_restritivo min_a min_b Extremo.Inferior
+  match o with
+  | none => ok none
+  | some v =>
+    let (lo_raw, inc_lo) := v
+    let o1 ← mais_restritivo max_a max_b Extremo.Superior
+    match o1 with
+    | none => ok none
+    | some v1 =>
+      let (hi_raw, inc_hi) := v1
+      if inc_lo
+      then
+        if inc_hi
+        then if lo_raw <= hi_raw
+             then ok (some (lo_raw, hi_raw))
+             else ok none
+        else
+          if hi_raw = core.num.I64.MIN
+          then ok none
+          else
+            let hi ← hi_raw - 1#i64
+            if lo_raw <= hi
+            then ok (some (lo_raw, hi))
+            else ok none
+      else
+        if lo_raw = core.num.I64.MAX
+        then ok none
+        else
+          let lo ← lo_raw + 1#i64
+          if inc_hi
+          then if lo <= hi_raw
+               then ok (some (lo, hi_raw))
+               else ok none
+          else
+            if hi_raw = core.num.I64.MIN
+            then ok none
+            else
+              let hi ← hi_raw - 1#i64
+              if lo <= hi
+              then ok (some (lo, hi))
+              else ok none
+
+/-- [nucleo_legal::intervalo_buraco]:
+    Source: 'src/lib.rs', lines 302:0-328:1
+    Visibility: public -/
+def intervalo_buraco
+  (max_a : Option (Std.I64 × Bool)) (min_b : Option (Std.I64 × Bool)) :
+  Result (Option (Std.I64 × Std.I64))
+  := do
+  match max_a with
+  | none => ok none
+  | some p =>
+    let (v, b) := p
+    if b
+    then
+      if v = core.num.I64.MAX
+      then ok none
+      else
+        let lo ← v + 1#i64
+        match min_b with
+        | none => ok none
+        | some p1 =>
+          let (v1, b1) := p1
+          if b1
+          then
+            if v1 = core.num.I64.MIN
+            then ok none
+            else
+              let hi ← v1 - 1#i64
+              if lo <= hi
+              then ok (some (lo, hi))
+              else ok none
+          else if lo <= v1
+               then ok (some (lo, v1))
+               else ok none
+    else
+      match min_b with
+      | none => ok none
+      | some p1 =>
+        let (v1, b1) := p1
+        if b1
+        then
+          if v1 = core.num.I64.MIN
+          then ok none
+          else
+            let hi ← v1 - 1#i64
+            if v <= hi
+            then ok (some (v, hi))
+            else ok none
+        else if v <= v1
+             then ok (some (v, v1))
+             else ok none
+
+/-- [nucleo_legal::dia_semana]:
+    Source: 'src/lib.rs', lines 338:0-340:1
+    Visibility: public -/
+def dia_semana (z : Std.I64) : Result Std.I64 := do
+  let i ← z + 3#i64
+  rem_euclid i 7#i64
+
+/-- [nucleo_legal::proximo_dia_util_fds]:
+    Source: 'src/lib.rs', lines 351:0-360:1
+    Visibility: public -/
+def proximo_dia_util_fds (z : Std.I64) : Result Std.I64 := do
+  let w ← dia_semana z
+  if w = 5#i64
+  then z + 2#i64
+  else if w = 6#i64
+       then z + 1#i64
+       else ok z
+
+/-- [nucleo_legal::prazo_corrido_fds]:
+    Source: 'src/lib.rs', lines 372:0-374:1
+    Visibility: public -/
+def prazo_corrido_fds
+  (inicio : Std.I64) (prazo_dias : Std.I64) : Result Std.I64 := do
+  let i ← inicio + prazo_dias
+  proximo_dia_util_fds i
+
 end nucleo_legal
