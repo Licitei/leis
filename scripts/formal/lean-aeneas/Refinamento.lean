@@ -341,7 +341,7 @@ theorem mais_restritivo_spec (a b : Option (Std.I64 × Bool)) (ext : Extremo) :
       cases ext <;> cases ia <;> cases ib <;>
         simp only [ladoVal, extremoVal, Formal.Nucleo.maisRestritivo] <;>
         step* <;>
-        (by_cases heq : xa = xb <;> simp [heq])
+        (by_cases heq : xa = xb <;> simp [heq] <;> split <;> step*)
 
 /-- `nucleo_legal::satisfaz` coincide com `Formal.Nucleo.satisfaz` para todo `x`, limite e extremo. -/
 @[step]

@@ -4,9 +4,7 @@
 //! `lean-aeneas/Refinamento.lean`).
 
 #[cfg(kani)]
-use nucleo_legal::{
-    bissexto, dia_semana, dias_no_mes, prazo_corrido_fds, proximo_dia_util_fds, satisfaz, Lado,
-};
+use nucleo_legal::{bissexto, dias_no_mes, satisfaz, Lado};
 pub use nucleo_legal::{
     data_valida, dias, em_intervalo_half_open, intervalo_buraco, intervalo_intersecao,
     intervalo_vazio, mais_restritivo, satisfaz_intervalo, somar_meses, vacatio_dias, Extremo,
