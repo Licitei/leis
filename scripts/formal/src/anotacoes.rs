@@ -92,6 +92,13 @@ fn editorial(s: &str) -> bool {
     .any(|k| x.contains(k))
 }
 
+pub fn em_nota_editorial(s: &str, inicio: usize, fim: usize) -> bool {
+    PAREN
+        .find_iter(s)
+        .any(|nota| nota.start() <= inicio && fim <= nota.end() && editorial(nota.as_str()))
+        || s.trim_start().to_lowercase().starts_with("revogada pela ")
+}
+
 fn data_do_ato(s: Option<regex::Match>) -> (Option<u32>, Option<String>) {
     let Some(m) = s else { return (None, None) };
     let bruto = m.as_str().trim();

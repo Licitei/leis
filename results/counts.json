@@ -474,11 +474,11 @@
     }
   },
   "dourado": {
-    "registros": 742,
-    "registros_unicos": 730,
+    "registros": 788,
+    "registros_unicos": 776,
     "por_veredito": {
-      "confirmado": 621,
-      "falso-positivo": 77,
+      "confirmado": 662,
+      "falso-positivo": 82,
       "erro-de-captura": 42,
       "inconclusivo": 2
     },
@@ -511,21 +511,21 @@
         "metodo": "regex"
       },
       "data-impossivel": {
-        "confirmado": 139,
-        "falso-positivo": 9,
+        "confirmado": 153,
+        "falso-positivo": 14,
         "erro-de-captura": 7,
         "inconclusivo": 1,
-        "total": 156,
-        "confirmados_unicos": 139,
+        "total": 175,
+        "confirmados_unicos": 153,
         "metodo": "regex"
       },
       "extenso-divergente": {
-        "confirmado": 202,
+        "confirmado": 229,
         "falso-positivo": 7,
         "erro-de-captura": 28,
         "inconclusivo": 0,
-        "total": 237,
-        "confirmados_unicos": 193,
+        "total": 264,
+        "confirmados_unicos": 220,
         "metodo": "regex"
       },
       "externa-inexistente": {
@@ -603,43 +603,43 @@
     }
   },
   "erros_confirmados": {
-    "registros": 621,
-    "unicos": 612,
+    "registros": 662,
+    "unicos": 653,
     "por_tipo": {
       "citacao-data": 170,
       "condicao-impossivel": 1,
       "conflito-constitucional": 9,
-      "data-impossivel": 139,
-      "extenso-divergente": 202,
+      "data-impossivel": 153,
+      "extenso-divergente": 229,
       "faixas-lacuna-fronteira": 15,
       "interna-deslocada": 14,
       "interna-inexistente": 68,
       "remissao-nao-vigente": 3
     },
     "por_esfera": {
-      "estadual": 292,
-      "federal": 286,
-      "municipal": 43
+      "estadual": 311,
+      "federal": 304,
+      "municipal": 47
     },
     "por_metodo": {
       "SMT": 16,
-      "regex": 605
+      "regex": 646
     },
     "por_origem": {
-      "lei": 211,
-      "sem origem": 410
+      "lei": 212,
+      "sem origem": 450
     },
     "cobertura_campos": {
-      "fonte_url": 621,
-      "evidencia": 621,
+      "fonte_url": 662,
+      "evidencia": 662,
       "introduzido_por": 231,
-      "corrigido_depois": 321,
-      "origem": 211
+      "corrigido_depois": 323,
+      "origem": 212
     },
     "status_norma": {
-      "nao-informada": 335,
-      "revogada": 191,
-      "sem-revogacao-expressa": 91,
+      "nao-informada": 358,
+      "revogada": 205,
+      "sem-revogacao-expressa": 95,
       "vigencia-encerrada": 4
     }
   }
