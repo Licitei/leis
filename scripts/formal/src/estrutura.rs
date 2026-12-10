@@ -31,15 +31,14 @@ pub const ORD: &str = r"\s*(?:\.?[º°]|ª|o\b)?";
 const NUM_ART: &str = r"\d{1,3}(?:\.\d{3})+|\d+";
 
 static LINK: LazyLock<Regex> = LazyLock::new(|| crate::compilar_regex(r"\[([^\]]*)\]\([^)]*\)"));
-pub(crate) static HTML: LazyLock<Regex> =
-    LazyLock::new(|| crate::compilar_regex(r"</?[a-zA-Z][^>]*>"));
+pub static HTML: LazyLock<Regex> = LazyLock::new(|| crate::compilar_regex(r"</?[a-zA-Z][^>]*>"));
 static RE_FIM_BLOCO_HTML: LazyLock<Regex> =
     LazyLock::new(|| crate::compilar_regex(r"(?i)</(?:p|li|div)>|<br\s*/?>"));
 static RE_RISCO_EM_BLOCO_HTML: LazyLock<Regex> =
     LazyLock::new(|| crate::compilar_regex(r"(?i)~~|</?(?:del|s|strike|revogado|vetado)\b"));
 static RE_INCISOS_EM_LINHA: LazyLock<Regex> =
     LazyLock::new(|| crate::compilar_regex(r"\b[IVXLCDM]+\s+[-–—]\s+"));
-pub(crate) static ESCAPE: LazyLock<Regex> =
+pub static ESCAPE: LazyLock<Regex> =
     LazyLock::new(|| crate::compilar_regex(r"\\([-.*_()\[\]#+!>|`])"));
 static RE_RISCO_HTML: LazyLock<Regex> = LazyLock::new(|| {
     crate::compilar_regex(r"(?i)^[\s*_]*(?:<[^>]+>[\s*_]*)*<(?:del|s|strike|revogado)\b[^>]*>")
@@ -119,7 +118,7 @@ static RE_SO_VETADO: LazyLock<Regex> =
     LazyLock::new(|| crate::compilar_regex(r"(?i)^[\s.º°ª–—-]*vetad[oa][\s.:;]*$"));
 pub fn sem_milhar(s: &str) -> u32 {
     s.chars()
-        .filter(|c| c.is_ascii_digit())
+        .filter(char::is_ascii_digit)
         .collect::<String>()
         .parse()
         .unwrap_or(0)
@@ -172,7 +171,7 @@ impl Norma {
             return false;
         };
         let set: HashSet<u32> = self.artigos_seq.iter().copied().collect();
-        set.len() as u32 == max && (1..=max).all(|k| set.contains(&k))
+        u32::try_from(set.len()) == Ok(max) && (1..=max).all(|k| set.contains(&k))
     }
 }
 
@@ -279,12 +278,7 @@ fn abre_citacao(s: &str) -> bool {
         return false;
     }
     if let Some(rel) = resto.find(['”', '"', '»']) {
-        let fim = rel
-            + resto[rel..]
-                .chars()
-                .next()
-                .map(|c| c.len_utf8())
-                .unwrap_or(1);
+        let fim = rel + resto[rel..].chars().next().map_or(1, char::len_utf8);
         let depois = resto[fim..].trim_start();
         if rel <= 80
             && depois.starts_with([':', ',', '-', '–', '—'])
@@ -463,7 +457,7 @@ fn partes_dispositivos_inline(s: &str) -> Vec<String> {
             continue;
         }
         let depois = s[m.end()..].trim_start_matches([' ', '-', '–', '—']);
-        if depois.chars().next().is_some_and(|c| c.is_uppercase()) {
+        if depois.chars().next().is_some_and(char::is_uppercase) {
             posicoes.push(m.start());
         }
     }
@@ -524,17 +518,18 @@ type LeituraDispositivo<'a> = (String, Option<(u32, bool)>, &'a str);
 impl Cursor {
     fn base(&self) -> Option<String> {
         let a = self.art.as_ref()?;
-        Some(match &self.par {
-            Some(p) => format!("art:{a}/par:{p}"),
-            None => format!("art:{a}"),
-        })
+        Some(
+            self.par
+                .as_ref()
+                .map_or_else(|| format!("art:{a}"), |p| format!("art:{a}/par:{p}")),
+        )
     }
 
     fn ler<'a>(&mut self, s: &'a str) -> Option<LeituraDispositivo<'a>> {
         let m_art = artigo(s).or_else(|| RE_ART_UNICO.find(s).map(|m| (1, None, &s[m.end()..])));
         if let Some((num, suf, resto)) = m_art {
             let a = chave(num, suf);
-            *self = Cursor {
+            *self = Self {
                 art: Some(a.clone()),
                 ..Default::default()
             };
@@ -630,10 +625,10 @@ impl Cursor {
     fn caminho_alinea(&self) -> Option<String> {
         let alinea = self.ali.as_ref()?;
         let base = self.base()?;
-        Some(match &self.inc {
-            Some(inciso) => format!("{base}/inc:{inciso}/ali:{alinea}"),
-            None => format!("{base}/ali:{alinea}"),
-        })
+        Some(self.inc.as_ref().map_or_else(
+            || format!("{base}/ali:{alinea}"),
+            |inciso| format!("{base}/inc:{inciso}/ali:{alinea}"),
+        ))
     }
 }
 
@@ -682,14 +677,26 @@ fn linha_html_densa(linha: &str) -> bool {
 }
 
 pub fn parse(texto: &str) -> Norma {
-    parse_com(texto, false)
+    parse_com(texto, ArtigoEmAlteracao::Dispensado)
 }
 
 pub fn parse_normativo(texto: &str) -> Norma {
-    parse_com(texto, true)
+    parse_com(texto, ArtigoEmAlteracao::Exigido)
 }
 
-fn parse_com(texto: &str, exigir_artigo_em_alteracao: bool) -> Norma {
+/// Se um bloco de alteração só é reconhecido quando a linha que o introduz
+/// cita um artigo.
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum ArtigoEmAlteracao {
+    Dispensado,
+    Exigido,
+}
+
+#[expect(
+    clippy::too_many_lines,
+    reason = "máquina de estados do parser: um laço sobre as linhas que compartilha cursor, citação e alteração em curso"
+)]
+fn parse_com(texto: &str, artigo_em_alteracao: ArtigoEmAlteracao) -> Norma {
     let (meta, corpo) = separar_front(texto);
     let corpo = tirar_nota(&corpo);
     let (corpo, linhas_fonte) = separar_blocos_html(&corpo);
@@ -795,20 +802,22 @@ fn parse_com(texto: &str, exigir_artigo_em_alteracao: bool) -> Norma {
         alheio = Cursor::default();
 
         let texto = RE_PROVENIENCIA.replace(&s, "");
-        let mut proprio = texto.clone();
-        if let Some((inicio, fim)) = artigo(&texto).and_then(|_| citacao_inline(&texto)) {
-            n.citacoes_inline
-                .insert(i, (inicio, fim.unwrap_or(s.len()).min(s.len())));
-            let resto = fim.map_or("", |f| &texto[f..]);
-            if fim.is_none() {
-                em_citacao = true;
-                if let Some(ch) = texto[inicio..].chars().next() {
-                    abertura = ch;
+        let proprio: std::borrow::Cow<'_, str> =
+            if let Some((inicio, fim)) = artigo(&texto).and_then(|_| citacao_inline(&texto)) {
+                n.citacoes_inline
+                    .insert(i, (inicio, fim.unwrap_or(s.len()).min(s.len())));
+                let resto = fim.map_or("", |f| &texto[f..]);
+                if fim.is_none() {
+                    em_citacao = true;
+                    if let Some(ch) = texto[inicio..].chars().next() {
+                        abertura = ch;
+                    }
+                    citacao_multipla = false;
                 }
-                citacao_multipla = false;
-            }
-            proprio = format!("{} {resto}", &texto[..inicio]).into();
-        }
+                format!("{} {resto}", &texto[..inicio]).into()
+            } else {
+                texto.clone()
+            };
         if cur.art.is_some() && !riscada {
             let titulo = texto.trim_start_matches('#').trim_start();
             if RE_ANEXO.is_match(titulo) {
@@ -873,7 +882,7 @@ fn parse_com(texto: &str, exigir_artigo_em_alteracao: bool) -> Norma {
         let fim = sem_anotacoes_finais(&texto);
         if cur.art.is_some()
             && texto.contains(':')
-            && (!exigir_artigo_em_alteracao || artigo(&texto).is_some())
+            && (artigo_em_alteracao == ArtigoEmAlteracao::Dispensado || artigo(&texto).is_some())
             && introduz_em_nivel_superior
             && (RE_ALTERACAO.is_match(fim) || RE_ALTERACAO_MULTIPLA.is_match(fim))
         {
@@ -1071,6 +1080,7 @@ mod tests {
 
     #[test]
     fn preserva_o_caminho_quando_a_numeracao_reinicia() {
+        use RotuloSegmento::*;
         let n = parse(concat!(
             "Art. 1º Fica aprovado o Regulamento da Secretaria de Estado da Segurança Pública – SSP, constante do Anexo Único deste Decreto.\n",
             "ANEXO ÚNICO\n",
@@ -1078,7 +1088,6 @@ mod tests {
             "# ATO DAS DISPOSIÇÕES CONSTITUCIONAIS TRANSITÓRIAS\n",
             "Art. 1º O Presidente da República, o Presidente do Supremo Tribunal Federal e os membros do Congresso Nacional prestarão o compromisso de manter, defender e cumprir a Constituição, no ato e na data de sua promulgação.\n",
         ));
-        use RotuloSegmento::*;
         let chaves: Vec<_> = n
             .dispositivos
             .iter()

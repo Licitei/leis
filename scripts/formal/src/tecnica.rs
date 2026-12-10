@@ -139,10 +139,7 @@ pub fn analisar(n: &Norma, edicao: &str, data: &str) -> (Vec<Achado>, HashSet<us
 }
 
 fn linha(n: &Norma, i: usize) -> &str {
-    n.corpo
-        .get(i.wrapping_sub(1))
-        .map(String::as_str)
-        .unwrap_or("")
+    n.corpo.get(i.wrapping_sub(1)).map_or("", String::as_str)
 }
 
 fn trecho(s: &str) -> String {
@@ -223,7 +220,7 @@ fn status_puro(s: &str) -> Option<&'static str> {
     let resto = resto
         .trim()
         .trim_matches(|c: char| matches!(c, '.' | '-' | '–' | '—' | ':' | ';' | ' '));
-    if resto.chars().any(|c| c.is_alphabetic()) {
+    if resto.chars().any(char::is_alphabetic) {
         return None;
     }
     let f = fold(s);
@@ -251,15 +248,12 @@ fn fundamento_nivel(nivel: &str) -> &'static str {
 }
 
 fn divisao(caminho: &str) -> (&str, &str, &str) {
-    match caminho.rsplit_once('/') {
-        Some((pai, ult)) => {
-            let (nivel, rot) = ult.split_once(':').unwrap_or((ult, ""));
-            (pai, nivel, rot)
-        }
-        None => {
-            let (nivel, rot) = caminho.split_once(':').unwrap_or((caminho, ""));
-            ("", nivel, rot)
-        }
+    if let Some((pai, ult)) = caminho.rsplit_once('/') {
+        let (nivel, rot) = ult.split_once(':').unwrap_or((ult, ""));
+        (pai, nivel, rot)
+    } else {
+        let (nivel, rot) = caminho.split_once(':').unwrap_or((caminho, ""));
+        ("", nivel, rot)
     }
 }
 
@@ -276,14 +270,14 @@ fn primeiro_numero(s: &str) -> Option<u32> {
     if ini == i {
         return None;
     }
-    let digits: String = s[ini..i].chars().filter(|c| c.is_ascii_digit()).collect();
+    let digits: String = s[ini..i].chars().filter(char::is_ascii_digit).collect();
     digits.parse().ok()
 }
 
 fn rotulo_quebrado(s: &str, n: u32) -> bool {
-    let t = s.trim();
     static PREFIXO_NOTA: LazyLock<Regex> =
         LazyLock::new(|| crate::compilar_regex(r"^\([^)]{0,300}\)\s*"));
+    let t = s.trim();
     let t = PREFIXO_NOTA.find(t).map_or(t, |m| &t[m.end()..]);
     if t.is_empty() {
         return false;
@@ -312,6 +306,10 @@ fn rotulo_quebrado(s: &str, n: u32) -> bool {
         || t.starts_with(&format!("{num}o "))
 }
 
+#[expect(
+    clippy::struct_excessive_bools,
+    reason = "marcas independentes de cada ocorrência de rótulo, combinadas livremente na regra de duplicidade"
+)]
 struct Occ {
     linha: usize,
     puro: bool,
@@ -320,6 +318,10 @@ struct Occ {
     riscada: bool,
 }
 
+#[expect(
+    clippy::too_many_lines,
+    reason = "agrupa ocorrências e decide cada caso de duplicidade em sequência sobre o mesmo índice de linhas"
+)]
 fn duplicidade(n: &Norma, out: &mut Vec<Achado>) {
     let mut prox: HashMap<usize, usize> = HashMap::new();
     let mut anterior = 0usize;
@@ -528,8 +530,12 @@ fn reinicio_de_paragrafo_no_miolo(n: &Norma, a: usize, b: usize) -> bool {
     false
 }
 
-fn divisor_entre(n: &Norma, a: usize, b: usize) -> bool {
-    let (lo, hi) = if a < b { (a, b) } else { (b, a) };
+fn divisor_entre(n: &Norma, linha_a: usize, linha_b: usize) -> bool {
+    let (lo, hi) = if linha_a < linha_b {
+        (linha_a, linha_b)
+    } else {
+        (linha_b, linha_a)
+    };
     (lo..=hi).any(|i| {
         let s = linha(n, i);
         if RE_ART_EMBUTIDO.is_match(s) {
@@ -619,7 +625,7 @@ fn remissao_vaga(n: &Norma, out: &mut Vec<Achado>) {
     for (i0, s) in n.corpo.iter().enumerate() {
         let i = i0 + 1;
         while idx < disp.len() && disp[idx].linha == i {
-            atual = disp[idx].caminho.clone();
+            atual.clone_from(&disp[idx].caminho);
             idx += 1;
         }
         if s.is_empty()
@@ -669,22 +675,19 @@ fn classificacao_da_nota(s: &str, nivel: &str) -> Option<(&'static str, bool)> {
             return None;
         }
         let nota = &normalizado[c.get(0)?.start()..];
-        if let Some(decisao) = RE_DECISAO.find(nota) {
-            let parcial = ["express", "clausula", "vocabulo", "trecho", "parte"]
-                .iter()
-                .any(|p| nota[..decisao.start()].contains(p))
-                || nota.contains("em parte");
-            let situacao = if decisao.as_str().starts_with("execucao") {
-                "execucao-suspensa"
-            } else {
-                "inconstitucional"
-            };
-            Some((situacao, !parcial))
-        } else if RE_ADI.is_match(nota) {
-            Some(("adi-adc", false))
+        let Some(decisao) = RE_DECISAO.find(nota) else {
+            return RE_ADI.is_match(nota).then_some(("adi-adc", false));
+        };
+        let parcial = ["express", "clausula", "vocabulo", "trecho", "parte"]
+            .iter()
+            .any(|p| nota[..decisao.start()].contains(p))
+            || nota.contains("em parte");
+        let situacao = if decisao.as_str().starts_with("execucao") {
+            "execucao-suspensa"
         } else {
-            None
-        }
+            "inconstitucional"
+        };
+        Some((situacao, !parcial))
     });
     notas.next()
 }

@@ -22,10 +22,16 @@ verificador em `scripts/formal` ou a documentação.
 - Os demais tipos são regex/parser + testes + conferência manual na fonte
   oficial (conjunto dourado). Diga isso explicitamente por achado ou por tipo.
 - Uma camada, um trabalho; a descrição de cada uma fica só em
-  [`scripts/formal/README.md`](scripts/formal/README.md#arquitetura-em-quatro-camadas).
+  [`scripts/formal/README.md`](scripts/formal/README.md#arquitetura-em-cinco-camadas).
   Não reintroduza Z3 nem teorema Lean que apenas recarimba resultado do Rust;
   Lean fica onde prova propriedade de modelo que Rust, `cvc5` e Kani não provam,
   com trava de ponte (`scripts/formal/verificar_ponte_lean.py`) contra `federal/`.
+- O refinamento Aeneas (`scripts/formal/lean-aeneas/`) prova que o Rust de
+  `scripts/formal/nucleo-legal/` calcula o mesmo que os modelos de `lean/`.
+  Função nova de calendário ou vigência entra em `nucleo-legal` (só inteiros,
+  `Option` e tuplas, sem `std`) com teorema de refinamento; não refaça em Lean
+  o que o Kani já prova sobre o mesmo código. Mudou `nucleo-legal`, rode
+  `gerar.py` e versione o `NucleoLegal.lean` regenerado.
 
 ## Erros confirmados e proveniência
 
@@ -44,6 +50,7 @@ verificador em `scripts/formal` ou a documentação.
   - `cargo test --release --locked` em `scripts/formal`;
   - varredura completa e `avaliar` com portão ok;
   - `revalidar_smt2.py` com `cvc5`;
+  - `python3 scripts/formal/lean-aeneas/gerar.py --conferir` (binários `charon`/`aeneas` da revisão fixada em `lean-aeneas/lakefile.toml`) e `lake build` em `scripts/formal/lean-aeneas`, como em `.github/workflows/formal-aeneas.yml`;
   - `lake build` em `scripts/formal/lean`, `python3 scripts/formal/verificar_ponte_lean.py` e `python3 scripts/formal/testes/test_cenarios_reforma.py`, como em `.github/workflows/formal-lean.yml` (se alterar cenários em Lean, regenere o JSON com `(cd scripts/formal/lean && lake exe --quiet cenarios) > results/cenarios-reforma.json`);
   - scripts de `scripts/acervo/` (`conferir_caracteres.py --testar`, `conferir_provas.py --testar` e sem argumento, `conferir_transcricoes.py`, `python3 -m unittest discover -s scripts/acervo -p 'test_*.py'`, `cruzar_precedentes.py --conferir-doc`, `indice.py --conferir`) e `scripts/formal/testes/` (`conferir_docs.py`, `exportar_erros.py --conferir`, `python3 -m unittest discover -s scripts/formal/testes -p 'test_*.py'`, `preencher_proveniencia.py --conferir`, `pl/conferir.py`, `mutacao/conferir.py`).
 - Rode `ohmyrust gate --cwd scripts/formal` (binário instalado via

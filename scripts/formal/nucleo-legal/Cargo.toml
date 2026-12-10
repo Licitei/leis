@@ -1,0 +1,49 @@
+[package]
+name = "nucleo-legal"
+version = "0.1.0"
+edition = "2021"
+description = "Aritmética de calendário e vigência traduzida para Lean pelo Aeneas"
+license = "MIT"
+repository = "https://github.com/Licitei/leis"
+readme = false
+keywords = ["direito", "lean", "aeneas", "calendario"]
+categories = ["date-and-time", "no-std"]
+publish = false
+
+[lib]
+path = "src/lib.rs"
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "deny"
+missing_debug_implementations = "deny"
+unused_results = "deny"
+unreachable_pub = "deny"
+unexpected_cfgs = { level = "deny", check-cfg = ['cfg(kani)'] }
+
+[lints.clippy]
+all = { level = "deny", priority = -1 }
+pedantic = { level = "deny", priority = -1 }
+nursery = { level = "deny", priority = -1 }
+cargo = { level = "deny", priority = -1 }
+# Restrição: nada de pânico, índice ou aritmética sem justificativa.
+allow_attributes = "deny"
+allow_attributes_without_reason = "deny"
+arithmetic_side_effects = "deny"
+as_conversions = "deny"
+indexing_slicing = "deny"
+integer_division = "deny"
+modulo_arithmetic = "deny"
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+todo = "deny"
+unimplemented = "deny"
+unreachable = "deny"
+dbg_macro = "deny"
+print_stdout = "deny"
+print_stderr = "deny"
+std_instead_of_core = "deny"
+alloc_instead_of_core = "deny"
+missing_docs_in_private_items = "deny"
+undocumented_unsafe_blocks = "deny"

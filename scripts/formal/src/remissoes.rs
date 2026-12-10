@@ -157,12 +157,12 @@ pub enum Escopo {
 }
 
 impl Escopo {
-    pub fn nome(self) -> &'static str {
+    pub const fn nome(self) -> &'static str {
         match self {
-            Escopo::Proprio => "self",
-            Escopo::Anexo => "anexo",
-            Escopo::Externo => "ext",
-            Escopo::Relativo => "rel",
+            Self::Proprio => "self",
+            Self::Anexo => "anexo",
+            Self::Externo => "ext",
+            Self::Relativo => "rel",
         }
     }
 }
@@ -182,6 +182,10 @@ pub enum AnoCitado {
     Abreviado(u32),
 }
 
+#[expect(
+    clippy::struct_excessive_bools,
+    reason = "marcas independentes de cada remissão, lidas uma a uma pelas checagens; não são estados exclusivos"
+)]
 #[derive(Clone, Debug)]
 pub struct Remissao {
     pub linha: usize,
@@ -200,6 +204,10 @@ pub struct Remissao {
     pub em_revogacao: bool,
 }
 
+#[expect(
+    clippy::struct_excessive_bools,
+    reason = "marcas independentes de cada citação, lidas uma a uma pelas checagens; não são estados exclusivos"
+)]
 #[derive(Debug)]
 pub struct Citacao {
     pub linha: usize,
@@ -268,7 +276,9 @@ fn mes(s: &str) -> Option<u32> {
         "marco" => "março",
         _ => &s,
     };
-    v.iter().position(|m| *m == nome).map(|p| p as u32 + 1)
+    v.iter()
+        .zip(1..)
+        .find_map(|(m, n)| (*m == nome).then_some(n))
 }
 
 pub fn normalizar_numero(s: &str) -> String {
@@ -350,7 +360,15 @@ fn externa(c: &Captures) -> Externa {
     }
 }
 
-fn alvo(c: &Captures, linha: &str, permite_implicito: bool) -> Option<(Escopo, Option<Externa>)> {
+/// Se uma remissão sem norma nem artigo explícitos (`inciso II do § 1º`)
+/// pode ser lida como interna ao próprio dispositivo.
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum Implicito {
+    Permitido,
+    Proibido,
+}
+
+fn alvo(c: &Captures, linha: &str, implicito: Implicito) -> Option<(Escopo, Option<Externa>)> {
     let resto = &linha[c.get(0)?.end()..];
     if c.name("cf").is_some() && RE_CONSTITUICAO_LOCAL.is_match(resto) {
         return None;
@@ -361,7 +379,7 @@ fn alvo(c: &Captures, linha: &str, permite_implicito: bool) -> Option<(Escopo, O
         (Escopo::Anexo, None)
     } else if c.name("xt").is_some() || c.name("cf").is_some() {
         (Escopo::Externo, Some(externa(c)))
-    } else if permite_implicito
+    } else if implicito == Implicito::Permitido
         && c.name("par").is_some()
         && c.name("inc_pos").is_some()
         && (resto.trim().is_empty() || resto.trim_start().starts_with(['.', ';', ')', ':']))
@@ -382,21 +400,26 @@ fn norma_antes_do_artigo(prefixo: &str) -> Option<Externa> {
 
 fn sub_caminhos(c: &Captures) -> Option<Vec<String>> {
     let g = |k: &str| c.name(k).map(|m| m.as_str());
-    let pars = if let Some(ps) = g("pars").or_else(|| g("par")) {
-        RE_ITEM
-            .captures_iter(ps)
-            .map(|m| {
-                format!(
-                    "/par:{}",
-                    chave(sem_milhar(&m[1]), m.get(2).map(|x| x.as_str()))
-                )
-            })
-            .collect::<Vec<_>>()
-    } else if g("paru").is_some() {
-        vec!["/par:unico".into()]
-    } else {
-        vec![String::new()]
-    };
+    let pars = g("pars").or_else(|| g("par")).map_or_else(
+        || {
+            if g("paru").is_some() {
+                vec!["/par:unico".into()]
+            } else {
+                vec![String::new()]
+            }
+        },
+        |ps| {
+            RE_ITEM
+                .captures_iter(ps)
+                .map(|m| {
+                    format!(
+                        "/par:{}",
+                        chave(sem_milhar(&m[1]), m.get(2).map(|x| x.as_str()))
+                    )
+                })
+                .collect::<Vec<_>>()
+        },
+    );
     let incs = if let Some(is) = g("incs").or_else(|| g("inc")).or_else(|| g("inc_pos")) {
         RE_ITEM_INC
             .captures_iter(is)
@@ -540,6 +563,11 @@ fn contexto_transicao_regime(n: &Norma, i: usize, s: &str) -> bool {
     .any(|x| contexto.contains(x))
 }
 
+#[expect(
+    clippy::too_many_lines,
+    clippy::many_single_char_names,
+    reason = "laço único sobre as linhas; n é a norma, i a linha, s o texto, c a captura, como no resto do crate"
+)]
 pub fn extrair(n: &Norma) -> (Vec<Remissao>, Vec<Citacao>, Vec<DataImpossivel>) {
     let mut por_linha: Vec<Option<&str>> = vec![None; n.corpo.len() + 2];
     let mut disp: Vec<_> = n.dispositivos.iter().collect();
@@ -566,7 +594,7 @@ pub fn extrair(n: &Norma) -> (Vec<Remissao>, Vec<Citacao>, Vec<DataImpossivel>) 
             else {
                 continue;
             };
-            if !(ANO_MIN as u32..ANO_MAX as u32).contains(&a) || data_valida(a, m, d) {
+            if !(ANO_MIN..ANO_MAX).contains(&i64::from(a)) || data_valida(a, m, d) {
                 continue;
             }
             let Some(m0) = c.get(0) else {
@@ -638,7 +666,12 @@ pub fn extrair(n: &Norma) -> (Vec<Remissao>, Vec<Citacao>, Vec<DataImpossivel>) 
                 let (escopo, ext) = if let Some(ext) = externa_anteposta {
                     (Escopo::Externo, Some(ext))
                 } else {
-                    let Some(alvo) = alvo(&c, s, posposta && origem.is_some()) else {
+                    let implicito = if posposta && origem.is_some() {
+                        Implicito::Permitido
+                    } else {
+                        Implicito::Proibido
+                    };
+                    let Some(alvo) = alvo(&c, s, implicito) else {
                         continue;
                     };
                     alvo
@@ -680,7 +713,7 @@ pub fn extrair(n: &Norma) -> (Vec<Remissao>, Vec<Citacao>, Vec<DataImpossivel>) 
                     continue;
                 }
                 let lista = &c["lista"];
-                let Some((escopo, ext)) = alvo(&c, s, false) else {
+                let Some((escopo, ext)) = alvo(&c, s, Implicito::Proibido) else {
                     continue;
                 };
                 let qualificador = c
@@ -876,6 +909,10 @@ mod tests {
             .any(|r| r.alvo == "art:67/par:1" && r.redacao_anterior && !r.riscada));
     }
 
+    #[expect(
+        clippy::many_single_char_names,
+        reason = "teste: n, r, c e t seguem os nomes usados no código testado"
+    )]
     #[test]
     fn extrai_formas() {
         let t = "Art. 1º Ver inciso II do caput do art. 3º desta Lei e alínea “a” do inciso I do art. 75 da Lei nº 14.133, de 1º de abril de 2021.\n\n§ 1º Conforme o inciso IV do caput deste artigo e arts. 5º a 7º desta Lei, e Lei nº 8.666/93.\n";
@@ -1149,11 +1186,12 @@ mod tests {
 
     #[test]
     fn itens_de_clausula_revogatoria_sao_marcados() {
+        use std::fmt::Write as _;
         let mut texto = String::from(
             "Art. 1º Revogam-se:\nI - o art. 5º da Lei nº 8.666, de 21 de junho de 1993;\n",
         );
         for k in 0..40 {
-            texto.push_str(&format!("item de continuação {k}\n"));
+            let _ = writeln!(texto, "item de continuação {k}");
         }
         texto.push_str("II - o art. 6º da Lei nº 8.666, de 21 de junho de 1993.\nArt. 2º Aplica-se o art. 7º da Lei nº 8.666, de 21 de junho de 1993.\n");
         let (r, _, _) = extrair(&parse(&texto));

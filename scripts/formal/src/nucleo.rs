@@ -1,39 +1,19 @@
-pub const ANO_MIN: i64 = 1500;
-pub const ANO_MAX: i64 = 2200;
+//! Aritmética pura do verificador. Calendário e vigência vêm de
+//! `nucleo-legal`, cuja tradução para Lean pelo Aeneas é provada igual a
+//! `lean/Formal/Nucleo.lean` e `lean/Formal/Lindb.lean` (ver
+//! `lean-aeneas/Refinamento.lean`).
 
-pub fn bissexto(a: u32) -> bool {
-    (a.is_multiple_of(4) && !a.is_multiple_of(100)) || a.is_multiple_of(400)
-}
+#[cfg(kani)]
+use nucleo_legal::{bissexto, dias_no_mes};
+pub use nucleo_legal::{
+    data_valida, dias, em_intervalo_half_open, somar_meses, vacatio_dias, ANO_MAX, ANO_MIN,
+};
 
-pub fn dias_no_mes(a: u32, m: u32) -> u32 {
-    match m {
-        1 | 3 | 5 | 7 | 8 | 10 | 12 => 31,
-        4 | 6 | 9 | 11 => 30,
-        2 if bissexto(a) => 29,
-        2 => 28,
-        _ => 0,
-    }
-}
-
-pub fn data_valida(a: u32, m: u32, d: u32) -> bool {
-    d >= 1 && d <= dias_no_mes(a, m)
-}
-
-pub fn dias(a: i64, m: i64, d: i64) -> i64 {
-    let a = if m <= 2 { a - 1 } else { a };
-    let era = a.div_euclid(400);
-    let yoe = a - era * 400;
-    let mp = (m + 9) % 12;
-    let doy = (153 * mp + 2) / 5 + d - 1;
-    let doe = yoe * 365 + yoe / 4 - yoe / 100 + doy;
-    era * 146097 + doe - 719468
-}
-
-pub fn civil(z: i64) -> (i64, i64, i64) {
-    let z = z + 719468;
-    let era = z.div_euclid(146097);
-    let doe = z - era * 146097;
-    let yoe = (doe - doe / 1460 + doe / 36524 - doe / 146096) / 365;
+pub const fn civil(z: i64) -> (i64, i64, i64) {
+    let z = z + 719_468;
+    let era = z.div_euclid(146_097);
+    let doe = z - era * 146_097;
+    let yoe = (doe - doe / 1460 + doe / 36_524 - doe / 146_096) / 365;
     let doy = doe - (365 * yoe + yoe / 4 - yoe / 100);
     let mp = (5 * doy + 2) / 153;
     let d = doy - (153 * mp + 2) / 5 + 1;
@@ -49,7 +29,7 @@ pub fn civil(z: i64) -> (i64, i64, i64) {
     )
 }
 
-fn valor_romano(c: u8) -> Option<u32> {
+const fn valor_romano(c: u8) -> Option<u32> {
     match c {
         b'I' => Some(1),
         b'V' => Some(5),
@@ -66,9 +46,6 @@ const ROMANO_MAX: u32 = 3999;
 const ROMANO_BUF: usize = 15;
 
 pub fn para_romano_buf(mut n: u32, buf: &mut [u8; ROMANO_BUF]) -> usize {
-    if n > ROMANO_MAX {
-        return 0;
-    }
     const T: [(u32, &[u8]); 13] = [
         (1000, b"M"),
         (900, b"CM"),
@@ -84,6 +61,9 @@ pub fn para_romano_buf(mut n: u32, buf: &mut [u8; ROMANO_BUF]) -> usize {
         (4, b"IV"),
         (1, b"I"),
     ];
+    if n > ROMANO_MAX {
+        return 0;
+    }
     let mut k = 0;
     for (v, r) in T {
         for _ in 0..3 {
@@ -106,20 +86,19 @@ pub fn romano_bytes(s: &[u8]) -> Option<u32> {
     let mut i = s.len();
     while i > 0 {
         i -= 1;
-        let v = valor_romano(s[i])? as i64;
+        let v = i64::from(valor_romano(s[i])?);
         if v < prev {
-            total -= v
+            total -= v;
         } else {
-            total += v
+            total += v;
         }
         if v > prev {
             prev = v;
         }
     }
-    if total <= 0 || total > i64::from(ROMANO_MAX) {
-        return None;
-    }
-    let n = total as u32;
+    let n = u32::try_from(total)
+        .ok()
+        .filter(|&n| n > 0 && n <= ROMANO_MAX)?;
     let mut buf = [0; ROMANO_BUF];
     let k = para_romano_buf(n, &mut buf);
     (&buf[..k] == s).then_some(n)
@@ -131,42 +110,39 @@ pub fn romano(s: &str) -> Option<u32> {
 
 pub type Lado = Option<(i64, bool)>;
 
-pub fn mais_restritivo(a: Lado, b: Lado, inferior: bool) -> Lado {
+/// Qual extremo do intervalo um [`Lado`] limita.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[cfg_attr(kani, derive(kani::Arbitrary))]
+pub enum Extremo {
+    Inferior,
+    Superior,
+}
+
+pub const fn mais_restritivo(a: Lado, b: Lado, extremo: Extremo) -> Lado {
     match (a, b) {
         (None, x) | (x, None) => x,
         (Some(x), Some(y)) => {
-            let x_ganha = if inferior {
-                x.0 > y.0 || (x.0 == y.0 && !x.1)
-            } else {
-                x.0 < y.0 || (x.0 == y.0 && !x.1)
+            let x_ganha = match extremo {
+                Extremo::Inferior => x.0 > y.0 || (x.0 == y.0 && !x.1),
+                Extremo::Superior => x.0 < y.0 || (x.0 == y.0 && !x.1),
             };
             Some(if x_ganha { x } else { y })
         }
     }
 }
 
-pub fn satisfaz(x: i64, l: Lado, inferior: bool) -> bool {
-    match l {
-        None => true,
-        Some((v, true)) => {
-            if inferior {
-                x >= v
-            } else {
-                x <= v
-            }
-        }
-        Some((v, false)) => {
-            if inferior {
-                x > v
-            } else {
-                x < v
-            }
-        }
+pub const fn satisfaz(x: i64, l: Lado, extremo: Extremo) -> bool {
+    match (l, extremo) {
+        (None, _) => true,
+        (Some((v, true)), Extremo::Inferior) => x >= v,
+        (Some((v, true)), Extremo::Superior) => x <= v,
+        (Some((v, false)), Extremo::Inferior) => x > v,
+        (Some((v, false)), Extremo::Superior) => x < v,
     }
 }
 
-pub fn satisfaz_intervalo(x: i64, min: Lado, max: Lado) -> bool {
-    satisfaz(x, min, true) && satisfaz(x, max, false)
+pub const fn satisfaz_intervalo(x: i64, min: Lado, max: Lado) -> bool {
+    satisfaz(x, min, Extremo::Inferior) && satisfaz(x, max, Extremo::Superior)
 }
 
 pub fn intervalo_vazio(min: Lado, max: Lado) -> bool {
@@ -186,8 +162,8 @@ pub fn intervalo_intersecao(
     min_b: Lado,
     max_b: Lado,
 ) -> Option<(i64, i64)> {
-    let (lo, inclusivo_lo) = mais_restritivo(min_a, min_b, true)?;
-    let (hi, inclusivo_hi) = mais_restritivo(max_a, max_b, false)?;
+    let (lo, inclusivo_lo) = mais_restritivo(min_a, min_b, Extremo::Inferior)?;
+    let (hi, inclusivo_hi) = mais_restritivo(max_a, max_b, Extremo::Superior)?;
     let lo = lo.checked_add(i64::from(!inclusivo_lo))?;
     let hi = hi.checked_sub(i64::from(!inclusivo_hi))?;
     (lo <= hi).then_some((lo, hi))
@@ -244,39 +220,18 @@ fn reais_bytes(v: i64, saida: &mut [u8; 29]) -> usize {
     inicio
 }
 
-pub fn vacatio_dias(publicacao: i64, prazo_dias: i64) -> i64 {
-    publicacao + prazo_dias
-}
-
-pub fn somar_meses(a: i64, m: i64, d: i64, meses: i64) -> (i64, i64, i64) {
-    let total = (a * 12 + (m - 1)) + meses;
-    let na = total.div_euclid(12);
-    let nm = total.rem_euclid(12) + 1;
-    if d <= dias_no_mes(na as u32, nm as u32) as i64 {
-        (na, nm, d)
-    } else if nm == 12 {
-        (na + 1, 1, 1)
-    } else {
-        (na, nm + 1, 1)
-    }
-}
-
-pub fn somar_meses_dia(z: i64, meses: i64) -> i64 {
+pub const fn somar_meses_dia(z: i64, meses: i64) -> i64 {
     let (a, m, d) = civil(z);
     let (a, m, d) = somar_meses(a, m, d, meses);
     dias(a, m, d)
 }
 
-pub fn inicio_apos_meses_dia(z: i64, meses: i64) -> i64 {
+pub const fn inicio_apos_meses_dia(z: i64, meses: i64) -> i64 {
     somar_meses_dia(z, meses) + 1
 }
 
-pub fn inicio_apos_anos_dia(z: i64, anos: i64) -> i64 {
+pub const fn inicio_apos_anos_dia(z: i64, anos: i64) -> i64 {
     inicio_apos_meses_dia(z, anos * 12)
-}
-
-pub fn em_intervalo_half_open(inicio: i64, fim: Option<i64>, dia: i64) -> bool {
-    dia >= inicio && fim.is_none_or(|f| dia < f)
 }
 
 pub fn iso(z: i64) -> String {
@@ -287,6 +242,19 @@ pub fn iso(z: i64) -> String {
 #[cfg(kani)]
 mod provas {
     use super::*;
+
+    /// Liga a divisão de `nucleo-legal` (que o Aeneas traduz e
+    /// `lean-aeneas/Refinamento.lean` prova igual a `Int.ediv`/`Int.emod`)
+    /// à semântica de `i64::div_euclid`/`rem_euclid` da biblioteca padrão.
+    #[kani::proof]
+    #[kani::solver(cadical)]
+    fn divisao_euclidiana_igual_a_biblioteca_padrao() {
+        let a: i64 = kani::any();
+        let b: i64 = kani::any();
+        kani::assume(b != 0 && !(a == i64::MIN && b == -1));
+        assert_eq!(nucleo_legal::div_euclid(a, b), a.div_euclid(b));
+        assert_eq!(nucleo_legal::rem_euclid(a, b), a.rem_euclid(b));
+    }
 
     fn ano() -> i64 {
         let a: i64 = kani::any();
@@ -339,14 +307,14 @@ mod provas {
     #[kani::proof]
     #[kani::solver(cadical)]
     fn intersecao_de_limites() {
-        let inferior: bool = kani::any();
+        let extremo: Extremo = kani::any();
         let a: Lado = kani::any();
         let b: Lado = kani::any();
         let x: i64 = kani::any();
-        let c = mais_restritivo(a, b, inferior);
+        let c = mais_restritivo(a, b, extremo);
         assert_eq!(
-            satisfaz(x, c, inferior),
-            satisfaz(x, a, inferior) && satisfaz(x, b, inferior)
+            satisfaz(x, c, extremo),
+            satisfaz(x, a, extremo) && satisfaz(x, b, extremo)
         );
     }
 
@@ -393,7 +361,7 @@ mod provas {
             assert!(lo <= hi);
             assert_eq!(
                 (lo..=hi).contains(&x),
-                !satisfaz(x, max_a, false) && !satisfaz(x, min_b, true)
+                !satisfaz(x, max_a, Extremo::Superior) && !satisfaz(x, min_b, Extremo::Inferior)
             );
         }
     }
@@ -535,6 +503,40 @@ mod tests {
     use super::*;
 
     #[test]
+    fn divisao_euclidiana_igual_a_biblioteca_padrao() {
+        let amostra = [
+            i64::MIN,
+            i64::MIN + 1,
+            -146_097,
+            -401,
+            -400,
+            -13,
+            -12,
+            -11,
+            -1,
+            0,
+            1,
+            11,
+            12,
+            13,
+            399,
+            400,
+            719_468,
+            i64::MAX - 1,
+            i64::MAX,
+        ];
+        for &a in &amostra {
+            for &b in &amostra {
+                if b == 0 || (a == i64::MIN && b == -1) {
+                    continue;
+                }
+                assert_eq!(nucleo_legal::div_euclid(a, b), a.div_euclid(b), "{a} / {b}");
+                assert_eq!(nucleo_legal::rem_euclid(a, b), a.rem_euclid(b), "{a} % {b}");
+            }
+        }
+    }
+
+    #[test]
     fn romanos_ida_e_volta_exaustivo() {
         for n in 1..=ROMANO_MAX {
             let mut buf = [0; ROMANO_BUF];
@@ -547,7 +549,7 @@ mod tests {
     fn romanos_so_canonicos_exaustivo() {
         const L: [u8; 7] = *b"IVXLCDM";
         let mut aceitas = 0;
-        let base = L.len() as u32;
+        let base = u32::try_from(L.len()).unwrap();
         for len in 1..=6u32 {
             for mut code in 0..base.pow(len) {
                 let mut s = [0u8; 6];

@@ -16,7 +16,7 @@ enum Cli {
     },
 }
 
-fn uso() -> &'static str {
+const fn uso() -> &'static str {
     "uso: avaliar ACHADOS.jsonl VERIFICADOS.jsonl [opções]\n\
      avalia ACHADOS contra o conjunto dourado pela chave (tipo, path, trecho).\n\n\
      opções:\n\
@@ -184,7 +184,10 @@ fn limites_de_faixas(trecho: &str) -> BTreeSet<String> {
             }
             let bruto: String = chars[i..j].iter().collect();
             let percentual = chars.get(j) == Some(&'%');
-            if let Some(norm) = normalizar_numero(&bruto, percentual) {
+            if let Some(mut norm) = normalizar_numero(&bruto) {
+                if percentual {
+                    norm.push('%');
+                }
                 out.insert(norm);
             }
             i = j;
@@ -195,12 +198,12 @@ fn limites_de_faixas(trecho: &str) -> BTreeSet<String> {
     out
 }
 
-fn normalizar_numero(bruto: &str, percentual: bool) -> Option<String> {
+fn normalizar_numero(bruto: &str) -> Option<String> {
     let (inteiro, decimal) = match bruto.rsplit_once(',') {
         Some((i, d)) if !d.is_empty() && d.chars().all(|c| c.is_ascii_digit()) => (i, d),
         _ => (bruto, ""),
     };
-    let inteiro: String = inteiro.chars().filter(|c| c.is_ascii_digit()).collect();
+    let inteiro: String = inteiro.chars().filter(char::is_ascii_digit).collect();
     if inteiro.is_empty() {
         return None;
     }
@@ -212,9 +215,6 @@ fn normalizar_numero(bruto: &str, percentual: bool) -> Option<String> {
     if !decimal.is_empty() {
         out.push(',');
         out.push_str(decimal);
-    }
-    if percentual {
-        out.push('%');
     }
     Some(out)
 }
@@ -299,8 +299,7 @@ fn verificados_unicos(vals: &[Value]) -> Result<(Vec<Verificado>, usize), String
         }
         let id = v
             .get("id")
-            .map(|x| x.to_string())
-            .unwrap_or_else(|| "?".into());
+            .map_or_else(|| "?".into(), std::string::ToString::to_string);
         let veredito = campo(v, "veredito", "verificado")?;
         let confianca_minima = match v.get("confianca_minima") {
             None => teto_confianca(&chave.0),
@@ -344,12 +343,12 @@ enum Estado {
 }
 
 impl Estado {
-    fn nome(&self) -> &'static str {
+    const fn nome(&self) -> &'static str {
         match self {
-            Estado::Ausente => "ausente",
-            Estado::Perdido => "perdido",
-            Estado::Rebaixado(_) => "rebaixado",
-            Estado::Alta => "alta",
+            Self::Ausente => "ausente",
+            Self::Perdido => "perdido",
+            Self::Rebaixado(_) => "rebaixado",
+            Self::Alta => "alta",
         }
     }
 }
@@ -364,7 +363,7 @@ struct Contagens {
 }
 
 impl Contagens {
-    fn add(&mut self, estado: &Estado) {
+    const fn add(&mut self, estado: &Estado) {
         self.total += 1;
         match estado {
             Estado::Ausente => self.ausente += 1,
@@ -388,10 +387,10 @@ enum Correspondencia {
 }
 
 impl Correspondencia {
-    fn nome(&self) -> &'static str {
+    const fn nome(&self) -> &'static str {
         match self {
-            Correspondencia::Exata => "exata",
-            Correspondencia::Fallback(m) => m,
+            Self::Exata => "exata",
+            Self::Fallback(m) => m,
         }
     }
 }
@@ -533,9 +532,9 @@ fn avaliar_dados<'a>(
     let ordem: HashMap<*const Verificado, usize> = verificados
         .iter()
         .enumerate()
-        .map(|(i, v)| (v as *const _, i))
+        .map(|(i, v)| (std::ptr::from_ref(v), i))
         .collect();
-    casos.sort_by_key(|c| ordem[&(c.verificado as *const _)]);
+    casos.sort_by_key(|c| ordem[&std::ptr::from_ref(c.verificado)]);
 
     for c in &casos {
         por_veredito
@@ -659,6 +658,10 @@ fn gravar_linha_base(
         .map_err(|e| format!("não foi possível gravar {}: {e}", path.display()))
 }
 
+#[expect(
+    clippy::cast_precision_loss,
+    reason = "contagens do dourado e da varredura ficam muito abaixo de 2^52"
+)]
 fn pct(parte: usize, total: usize) -> f64 {
     if total == 0 {
         0.0
@@ -705,6 +708,10 @@ fn descrever_caso(c: &Caso<'_>) -> String {
     }
 }
 
+#[expect(
+    clippy::too_many_lines,
+    reason = "relatório de texto linear: cada bloco imprime uma seção, na ordem em que aparece"
+)]
 fn imprimir(r: &Relatorio<'_>, linha_base: Option<&LinhaBase>) {
     let confirmado = contagem(r, "confirmado");
     let fp = contagem(r, "falso-positivo");
@@ -825,9 +832,8 @@ fn imprimir(r: &Relatorio<'_>, linha_base: Option<&LinhaBase>) {
         println!();
         println!("confirmados fora de alta:");
         for c in problemas_conf {
-            let tolerado = linha_base
-                .map(|b| b.confirmados_fora.contains(&c.verificado.ref_base()))
-                .unwrap_or(false);
+            let tolerado =
+                linha_base.is_some_and(|b| b.confirmados_fora.contains(&c.verificado.ref_base()));
             let marca = if tolerado {
                 " (tolerado pela linha de base)"
             } else {
@@ -878,7 +884,7 @@ fn campo_preenchido(v: &Value, nome: &str) -> bool {
     match v.get(nome) {
         Some(Value::String(s)) => {
             let s = s.trim();
-            !s.is_empty() && !(nome == "corrigido_depois" && s == "desconhecido")
+            !s.is_empty() && (nome != "corrigido_depois" || s != "desconhecido")
         }
         Some(Value::Null) | None => false,
         Some(_) => true,
@@ -903,6 +909,10 @@ fn cobertura_campos(gold_vals: &[Value]) -> Vec<(&'static str, usize, usize)> {
         .collect()
 }
 
+#[expect(
+    clippy::too_many_lines,
+    reason = "roteiro da CLI: ler argumentos, carregar, avaliar, imprimir e decidir o portão, em sequência"
+)]
 fn main() {
     let args: Vec<String> = std::env::args().skip(1).collect();
     let cli = match interpretar(&args) {
@@ -959,11 +969,7 @@ fn main() {
 
         println!("\ncobertura dos campos nos registros confirmado do dourado:");
         for (campo, n, total) in cobertura_campos(&gold_vals) {
-            let pct = if total == 0 {
-                0.0
-            } else {
-                100.0 * n as f64 / total as f64
-            };
+            let pct = pct(n, total);
             println!("  {campo:<17} {n:>4} de {total} ({pct:.1}%)");
         }
 
@@ -978,8 +984,7 @@ fn main() {
                     && matches!(&c.estado, Estado::Perdido | Estado::Rebaixado(_))
                     && base
                         .as_ref()
-                        .map(|b| !b.confirmados_fora.contains(&c.verificado.ref_base()))
-                        .unwrap_or(true)
+                        .is_none_or(|b| !b.confirmados_fora.contains(&c.verificado.ref_base()))
             })
             .collect();
         if !novos_fora.is_empty() {
@@ -1087,7 +1092,7 @@ mod tests {
             ));
             std::fs::create_dir_all(dir.join("federal")).unwrap();
             std::fs::write(dir.join("federal/x.md"), "norma").unwrap();
-            Fixture { dir }
+            Self { dir }
         }
     }
 
@@ -1401,6 +1406,10 @@ mod tests {
         assert!(verificados_unicos(&[gold]).is_err());
     }
 
+    #[expect(
+        clippy::too_many_lines,
+        reason = "teste de cenário com fixture JSON literal extensa"
+    )]
     #[test]
     fn confirmado_no_teto_do_tipo_nao_e_rebaixado() {
         let f = Fixture::nova();

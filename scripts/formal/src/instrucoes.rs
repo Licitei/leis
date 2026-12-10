@@ -4,6 +4,7 @@ use crate::remissoes::tipo_slug;
 use crate::vigencia;
 use regex::Regex;
 use serde::{Deserialize, Serialize};
+use std::fmt::Write as _;
 use std::sync::LazyLock;
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -59,7 +60,7 @@ fn ruido_pdf(t: &str) -> bool {
         || (x.starts_with("PL n.") && x.len() < 30)
 }
 
-pub(crate) static RE_LINK_MD: LazyLock<Regex> =
+pub static RE_LINK_MD: LazyLock<Regex> =
     LazyLock::new(|| crate::compilar_regex(r"\[([^\]]+)\]\([^)]+\)"));
 
 static RE_INICIO_ART: LazyLock<Regex> =
@@ -127,7 +128,7 @@ static RE_COMANDO: LazyLock<Regex> = LazyLock::new(|| {
     ))
 });
 static RE_ART_PL: LazyLock<Regex> =
-    LazyLock::new(|| crate::compilar_regex(r#"(?i)^\s*Art\.\s*(\d+)(?:º|°)?"#));
+    LazyLock::new(|| crate::compilar_regex(r"(?i)^\s*Art\.\s*(\d+)(?:º|°)?"));
 static RE_NOVO_BLOCO_ART: LazyLock<Regex> =
     LazyLock::new(|| crate::compilar_regex(r#"^["“”]\s*(?:Art\.|Ar\.)\s*(?:\d|\.)"#));
 
@@ -163,17 +164,18 @@ struct CursorBloco {
 impl CursorBloco {
     fn base(&self) -> Option<String> {
         let a = self.art.as_ref()?;
-        Some(match &self.par {
-            Some(p) => format!("art:{a}/par:{p}"),
-            None => format!("art:{a}"),
-        })
+        Some(
+            self.par
+                .as_ref()
+                .map_or_else(|| format!("art:{a}"), |p| format!("art:{a}/par:{p}")),
+        )
     }
 
     fn ler(&mut self, s: &str) -> Option<String> {
         if let Some(c) = RE_ART_BLOCO.captures(s) {
             let a = chave(sem_milhar(&c[1]), c.get(2).map(|m| m.as_str()));
             let sem_numero = self.sem_numero;
-            *self = CursorBloco {
+            *self = Self {
                 art: Some(a.clone()),
                 par: None,
                 inc: None,
@@ -215,10 +217,10 @@ impl CursorBloco {
         if let Some(c) = RE_ALI_BLOCO.captures(s) {
             let al = chave(&c[1], c.get(2).map(|m| m.as_str())).to_lowercase();
             let base = self.base()?;
-            return Some(match &self.inc {
-                Some(k) => format!("{base}/inc:{k}/ali:{al}"),
-                None => format!("{base}/ali:{al}"),
-            });
+            return Some(self.inc.as_ref().map_or_else(
+                || format!("{base}/ali:{al}"),
+                |k| format!("{base}/inc:{k}/ali:{al}"),
+            ));
         }
         None
     }
@@ -369,9 +371,9 @@ fn caminho_revogado(prefixo: &str) -> Vec<String> {
         if m.contains("único") || m.contains("unico") {
             cam.push_str("/par:unico");
         } else if m.trim_start().starts_with('§') {
-            let n: String = m.chars().filter(|x| x.is_ascii_digit()).collect();
+            let n: String = m.chars().filter(char::is_ascii_digit).collect();
             if let Ok(n) = n.parse::<u32>() {
-                cam.push_str(&format!("/par:{n}"));
+                let _ = write!(cam, "/par:{n}");
             }
         } else if m.starts_with("inciso") {
             let rom: String = m
@@ -380,11 +382,11 @@ fn caminho_revogado(prefixo: &str) -> Vec<String> {
                 .filter(|x| "IVXLCDM".contains(*x))
                 .collect();
             if let Some(n) = romano(&rom) {
-                cam.push_str(&format!("/inc:{n}"));
+                let _ = write!(cam, "/inc:{n}");
             }
         } else if m.starts_with("alínea") || m.starts_with("alinea") {
-            if let Some(a) = m.chars().last().filter(|x| x.is_ascii_lowercase()) {
-                cam.push_str(&format!("/ali:{a}"));
+            if let Some(a) = m.chars().last().filter(char::is_ascii_lowercase) {
+                let _ = write!(cam, "/ali:{a}");
             }
         }
         out.push(cam);
@@ -540,10 +542,9 @@ fn caminhos_segmento_revogado(segmento: &str) -> Vec<String> {
     let mut out = Vec::new();
     for art in artigos {
         let base = format!("art:{art}");
-        let mut adicionou = false;
+        let mut adicionou = par_unico;
         if par_unico {
             out.push(format!("{base}/par:unico"));
-            adicionou = true;
         }
         for p in &pars {
             out.push(format!("{base}/par:{p}"));
@@ -606,7 +607,7 @@ fn instrucao_revogacao_item(
     let mut alvos = RE_REVOGA_ALVO.captures_iter(item).collect::<Vec<_>>();
     let a = alvos.pop()?;
     let alvo = alvo(&a);
-    let ini = a.get(0).map(|m| m.start()).unwrap_or(0);
+    let ini = a.get(0).map_or(0, |m| m.start());
     let prefixo = &item[..ini];
     let mut cams = caminhos_revogados_multilinha(prefixo);
     if cams.is_empty() {
@@ -718,7 +719,7 @@ fn revogacoes_na_linha(ln: &str, linha: usize, ordem_base: usize) -> Vec<Instruc
     let mut out = Vec::new();
     for a in RE_REVOGA_ALVO.captures_iter(depois) {
         let alvo = alvo(&a);
-        let ini = a.get(0).map(|m| m.start()).unwrap_or(0);
+        let ini = a.get(0).map_or(0, |m| m.start());
         let prefixo = &depois[..ini];
         let mut cams = caminho_revogado(prefixo);
         if cams.is_empty() {
@@ -751,6 +752,10 @@ fn revogacoes_na_linha(ln: &str, linha: usize, ordem_base: usize) -> Vec<Instruc
     out
 }
 
+#[expect(
+    clippy::too_many_lines,
+    reason = "laço único sobre as linhas que alterna entre caput da instrução e bloco citado"
+)]
 pub fn extrair(texto: &str) -> Vec<Instrucao> {
     let linhas = juntar_linhas(texto);
     let mut out = Vec::new();
@@ -762,7 +767,7 @@ pub fn extrair(texto: &str) -> Vec<Instrucao> {
         }
         if let Some(c) = RE_COMANDO.captures(ln) {
             let alvo = alvo(&c);
-            let modo = c.name("modo").map(|m| m.as_str()).unwrap_or("");
+            let modo = c.name("modo").map_or("", |m| m.as_str());
             let mut bloco = Vec::new();
             let mut j = i + 1;
             while j < linhas.len() {
@@ -890,8 +895,7 @@ mod tests {
         );
         assert!(
             ins[0].dispositivos.iter().any(|d| d.caminho == "art:44-A"),
-            "{:?}",
-            ins
+            "{ins:?}"
         );
     }
 

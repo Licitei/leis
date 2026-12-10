@@ -32,6 +32,7 @@ use crate::instrucoes::{alvo_casa_norma_id, extrair, Instrucao, OperacaoInstruca
 use crate::remissoes::{self, AnoCitado, Escopo};
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
+use std::fmt::Write as _;
 use std::fs;
 use std::path::Path;
 use std::sync::LazyLock;
@@ -142,10 +143,8 @@ fn lacuna_numeracao(
         None => (None, cam),
     };
     let (nivel, rotulo) = ult.split_once(':')?;
-    let no_pai = |x: &str| match pai {
-        Some(p) => format!("{p}/{nivel}:{x}"),
-        None => format!("{nivel}:{x}"),
-    };
+    let no_pai =
+        |x: &str| pai.map_or_else(|| format!("{nivel}:{x}"), |p| format!("{p}/{nivel}:{x}"));
     if nivel == "art" {
         if let Some((_, suf)) = sufixo_art(rotulo) {
             let b = suf.as_bytes();
@@ -524,6 +523,10 @@ fn checar_condicoes(instr: &Instrucao) -> Vec<AchadoPl> {
         .collect()
 }
 
+#[expect(
+    clippy::too_many_lines,
+    reason = "despacho por operação (redação, inclusão, revogação, renumeração) sobre o mesmo mapa de dispositivos vigentes"
+)]
 fn aplicar_instrucao(
     instr: &Instrucao,
     vigentes: &mut BTreeMap<String, VersaoDispositivo>,
@@ -564,7 +567,7 @@ fn aplicar_instrucao(
                 && !vigentes.contains_key(&par1)
             {
                 if let Some(mut antiga) = vigentes.remove(&unico) {
-                    antiga.caminho = par1.clone();
+                    antiga.caminho.clone_from(&par1);
                     antiga.dispositivo_id = format!("#{par1}");
                     if let Some(r) = antiga.redacao.as_mut() {
                         *r = r.replacen("Parágrafo único.", "§ 1º", 1);
@@ -788,7 +791,7 @@ fn aplicar_instrucao(
                 if let Some(mut antiga) = vigentes.remove(&d.caminho) {
                     let novo = d.caminho.replace("/par:unico", "/par:1");
                     if !vigentes.contains_key(&novo) {
-                        antiga.caminho = novo.clone();
+                        antiga.caminho.clone_from(&novo);
                         antiga.dispositivo_id = format!("#{novo}");
                         if let Some(r) = antiga.redacao.as_mut() {
                             *r = r.replacen("Parágrafo único.", "§ 1º", 1);
@@ -1009,7 +1012,7 @@ fn checar_remissoes_reversas(
                 format!(
                     "{} linha {}",
                     r.citante,
-                    r.linha.map(|x| x.to_string()).unwrap_or_else(|| "?".into())
+                    r.linha.map_or_else(|| "?".into(), |x| x.to_string())
                 )
             })
             .collect::<Vec<_>>()
@@ -1045,6 +1048,10 @@ type EstadoBaseNorma = (
     HashSet<String>,
 );
 
+#[expect(
+    clippy::too_many_lines,
+    reason = "pipeline do lint: extrair instruções, resolver alvo, aplicar e classificar, sobre um estado comum"
+)]
 pub fn lint_com_reversas(
     texto_pl: &str,
     grafo: &Grafo,
@@ -1216,18 +1223,17 @@ pub fn lint_com_reversas(
 
 pub fn markdown(r: &RelatorioLint) -> String {
     let mut s = String::new();
-    s.push_str(&format!(
-        "# Relatório de Lint Legislativo — {}\n\n",
-        r.arquivo
-    ));
-    s.push_str(&format!(
+    let _ = write!(s, "# Relatório de Lint Legislativo — {}\n\n", r.arquivo);
+    let _ = write!(
+        s,
         "Base vigente consultada em: {} (vigencia_certificada: false)\n\n",
         r.data_base
-    ));
-    s.push_str(&format!(
+    );
+    let _ = write!(
+        s,
         "Resumo: {} instruções analisadas | {} OK | {} ERRO | {} AVISO\n\n",
         r.instrucoes, r.ok, r.erros, r.avisos
-    ));
+    );
     let mut causas: BTreeMap<(String, String), Vec<&AchadoPl>> = BTreeMap::new();
     for a in r.resultados.iter().flat_map(|x| x.achados.iter()) {
         if let (Some(grupo), Some(causa)) = (&a.grupo, &a.causa) {
@@ -1245,13 +1251,14 @@ pub fn markdown(r: &RelatorioLint) -> String {
                 .iter()
                 .flat_map(|a| a.dispositivos.iter().map(String::as_str))
                 .collect();
-            s.push_str(&format!(
-                "- `{}`: {} ({}; {} dispositivos listados)\n",
+            let _ = writeln!(
+                s,
+                "- `{}`: {} ({}; {} dispositivos listados)",
                 grupo,
                 causa,
                 codigos.into_iter().collect::<Vec<_>>().join(", "),
                 dispositivos.len()
-            ));
+            );
         }
         s.push('\n');
     }
@@ -1261,40 +1268,43 @@ pub fn markdown(r: &RelatorioLint) -> String {
             .alvo_norma
             .clone()
             .unwrap_or_else(|| "norma fora do grafo".into());
-        s.push_str(&format!(
+        let _ = write!(
+            s,
             "## Art. {} do PL — {:?} em {} {}\n\n",
             art, x.operacao, alvo, x.dispositivo
-        ));
-        s.push_str(&format!("- **Comando:** {}\n", x.comando));
-        s.push_str(&format!("- **Status:** {}\n", x.status.to_uppercase()));
+        );
+        let _ = writeln!(s, "- **Comando:** {}", x.comando);
+        let _ = writeln!(s, "- **Status:** {}", x.status.to_uppercase());
         if x.achados.is_empty() {
             s.push_str("- **Explicação:** instrução aplicável ao texto-base extraído; nenhum erro estrutural detectado.\n");
         } else {
             for a in &x.achados {
-                s.push_str(&format!(
-                    "- **{}** (`{}`): {}\n",
+                let _ = writeln!(
+                    s,
+                    "- **{}** (`{}`): {}",
                     a.severidade.to_uppercase(),
                     a.codigo,
                     a.explicacao
-                ));
+                );
                 if let Some(grupo) = &a.grupo {
-                    s.push_str(&format!("  - **Grupo:** `{}`\n", grupo));
+                    let _ = writeln!(s, "  - **Grupo:** `{grupo}`");
                 }
                 if let Some(causa) = &a.causa {
-                    s.push_str(&format!("  - **Causa:** {}\n", causa));
+                    let _ = writeln!(s, "  - **Causa:** {causa}");
                 }
                 if !a.dispositivos.is_empty() {
-                    s.push_str(&format!(
-                        "  - **Dispositivos afetados:** {}\n",
+                    let _ = writeln!(
+                        s,
+                        "  - **Dispositivos afetados:** {}",
                         a.dispositivos
                             .iter()
                             .map(|x| format!("`{x}`"))
                             .collect::<Vec<_>>()
                             .join(", ")
-                    ));
+                    );
                 }
                 if let Some(sug) = &a.sugestao {
-                    s.push_str(&format!("  - **Sugestão:** {}\n", sug));
+                    let _ = writeln!(s, "  - **Sugestão:** {sug}");
                 }
             }
         }
