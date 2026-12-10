@@ -28,8 +28,9 @@ Leis, decretos e outros atos copiados de fontes oficiais, em edições originais
 
 - A maior parte dos tipos é achada por expressões regulares e um parser da estrutura da norma, e cada caso listado em ERROS.md é confirmado à mão na fonte oficial ([taxa de acerto por tipo](ERROS.md#precisão-por-tipo-no-dourado)).
 - Só `condicao-impossivel` e `faixas-*` têm certificado do solver cvc5: ele confere a conta emitida pelo programa, não a leitura do texto. O Kani prova só a aritmética de datas, algarismos romanos, valores em reais e intervalos.
-- Lean é experimental, separado da detecção: prova propriedades de modelos escritos à mão de trechos de leis (Lei 14.133, LC 123/LC 238, EC 132/LC 214, LINDB/LC 95, CF/88 esferas) e gera cenários executáveis da transição 2026–2027 em [results/cenarios-reforma.json](results/cenarios-reforma.json).
-- Detalhes, comandos e limites: [scripts/formal/README.md](scripts/formal/README.md). Para recontar os números desta página: `python3 scripts/formal/exportar_erros.py --conferir`.
+- Lean é experimental, separado da detecção: prova propriedades de modelos escritos à mão de trechos de leis (Lei 14.133, LC 123/LC 238, EC 132/LC 214, LINDB/LC 95, CF/88 esferas) e gera cenários executáveis da transição 2026–2027 em [results/cenarios-reforma.json](results/cenarios-reforma.json). A fidelidade desses modelos à lei depende de revisão humana.
+- Também experimental: o Aeneas traduz para Lean as funções puras que a varredura executa (calendário, validade de datas, vigência, decisão de intervalos de `faixas-*` e `condicao-impossivel` e prorrogação de prazo em fim de semana do art. 183 da Lei 14.133), e o Lean prova que, nas faixas de entrada declaradas, elas calculam o mesmo que os modelos escritos à mão. Isso cobre só essas funções, não a detecção dos erros.
+- Detalhes, comandos e limites: [scripts/formal/README.md](scripts/formal/README.md); para refazer tudo do zero, com as versões das ferramentas: [scripts/formal/README.md#reproduzir-do-zero](scripts/formal/README.md#reproduzir-do-zero). Para recontar os números desta página: `python3 scripts/formal/exportar_erros.py --conferir`.
 
 ## Projetos parecidos e créditos
 

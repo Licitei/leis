@@ -6,3 +6,7 @@ __pycache__/
 /scripts/formal/nucleo-legal/target/
 /scripts/formal/nucleo-legal/Cargo.lock
 /scripts/formal/lean-aeneas/.lake/
+
+# Saída da varredura quando rodada na raiz, como em scripts/formal/README.md
+/achados.jsonl
+/resumo.json
