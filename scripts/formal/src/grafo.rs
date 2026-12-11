@@ -2319,7 +2319,16 @@ pub fn carregar_ou_construir_normas(root: &Path, dir: &Path, normas: &[String]) 
         }
     }
     if !faltam.is_empty() {
-        let construido = construir_normas(root, &faltam);
+        let pilotos = fontes_piloto(root);
+        let mut a_construir = faltam.clone();
+        if faltam.iter().any(|n| pilotos.contains_key(n)) {
+            for p in pilotos.keys() {
+                if !a_construir.contains(p) {
+                    a_construir.push(p.clone());
+                }
+            }
+        }
+        let construido = construir_normas(root, &a_construir);
         for norma in &faltam {
             let parcial = grafo_da_norma(&construido, norma);
             if !parcial.versoes.is_empty() {
@@ -3013,5 +3022,31 @@ mod tests {
             .alertas
             .iter()
             .any(|a| a == "efeitos-condicao-nao-computavel"));
+    }
+
+    #[test]
+    fn carregar_ou_construir_normas_cache_frio_aplica_lc227_sobre_lc214() {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+        let lc214 = "br-federal-lei-complementar-2025-01-16-214";
+        let base_tmp = std::env::var_os("TMPDIR").map_or_else(std::env::temp_dir, PathBuf::from);
+        let cache = base_tmp.join(format!("leis-grafo-frio-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&cache);
+        let g = carregar_ou_construir_normas(&root, &cache, &[lc214.to_string()]);
+        let d2026_02_01 = nucleo::dias(2026, 2, 1);
+        assert_eq!(
+            g.consultar(lc214, "art:217", d2026_02_01).estado,
+            "revogado"
+        );
+        assert_eq!(
+            g.consultar(lc214, "art:444", d2026_02_01).produz_efeitos,
+            Some(false)
+        );
+        // Releitura a partir do cache por norma deve preservar o estado pós-LC 227.
+        let g2 = carregar_ou_construir_normas(&root, &cache, &[lc214.to_string()]);
+        assert_eq!(
+            g2.consultar(lc214, "art:217", d2026_02_01).estado,
+            "revogado"
+        );
+        let _ = fs::remove_dir_all(&cache);
     }
 }

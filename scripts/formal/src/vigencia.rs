@@ -201,7 +201,7 @@ fn ordinal_mes(s: &str) -> Option<i64> {
         "decimo" => Some(10),
         "decimo primeiro" => Some(11),
         "decimo segundo" => Some(12),
-        outro => outro.parse().ok(),
+        outro => outro.parse::<i64>().ok().filter(|n| (1..=1200).contains(n)),
     }
 }
 
@@ -210,6 +210,9 @@ fn trecho_demais(texto: &str) -> Option<&str> {
     let pos = lower
         .rfind("demais dispositivos")
         .or_else(|| lower.rfind("demais artigos"))?;
+    if !texto.is_char_boundary(pos) {
+        return None;
+    }
     let antes = &texto[..pos];
     let ini = antes
         .rfind(';')
