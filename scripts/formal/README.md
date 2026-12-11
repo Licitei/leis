@@ -15,8 +15,8 @@ referências que dá para checar mecanicamente.
 | Citação de ato com data que não bate com o ato de mesmo número no acervo | `citacao-data` | não | regex + índice de atos do acervo + testes + conferência na fonte |
 | Data que não existe no calendário, com mês por extenso ou em `DD/MM/AAAA` e `DD.MM.AAAA` | `data-impossivel` | não | regex + calendário de `src/nucleo.rs` + testes + conferência na fonte |
 | Divergência entre algarismos e extenso em reais, percentuais e quantidades inteiras com unidade explícita (dias, anos, vagas, vezes, entre outras) | `extenso-divergente` | não | regex + leitura do extenso + testes + conferência na fonte |
-| Condição que nenhum valor ou data satisfaz ("superior a X e inferior a Y" com X ≥ Y) | `condicao-impossivel` | cvc5 (`unsat`) | fórmula emitida pelo Rust + conferência na fonte |
-| Faixas irmãs (incisos de uma tabela de valores ou datas) com buraco ou sobreposição | `faixas-lacuna`, `faixas-sobreposicao`, `faixas-lacuna-fronteira`, `faixas-sobreposicao-fronteira` | cvc5 (`sat` com testemunha) | fórmula emitida pelo Rust + conferência na fonte |
+| Condição que nenhum valor, percentual, prazo/idade ou data satisfaz ("superior a X e inferior a Y" com X ≥ Y) | `condicao-impossivel` | cvc5 (`unsat`) | fórmula emitida pelo Rust + conferência na fonte |
+| Faixas irmãs (incisos ou alíneas de uma tabela de valores, percentuais, prazos/idades, salários mínimos ou datas) com buraco ou sobreposição | `faixas-lacuna`, `faixas-sobreposicao`, `faixas-lacuna-fronteira`, `faixas-sobreposicao-fronteira` | cvc5 (`sat` com testemunha) | fórmula emitida pelo Rust + conferência na fonte |
 | Texto estadual ou municipal incompatível com a CF emendada ([`CONSTITUICAO.md`](CONSTITUICAO.md)) | `conflito-constitucional` | não | regex estreita (no máximo `media`) + testes + conferência na fonte |
 | Técnica legislativa da LC 95/1998 (artigo duplicado, número pulado, parágrafo único com irmãos etc.; regras em `src/tecnica.rs`) | `designacao-duplicada`, `numeracao-lacuna`, `numero-reaproveitado`, `paragrafo-unico-com-irmaos`, `remissao-anterior-seguinte`, `marcador-inconstitucional` | não | regex/parser + testes + amostras revisadas à mão |
 
@@ -134,8 +134,8 @@ AENEAS_DIR=/caminho/do/release/aeneas python3 scripts/formal/lean-aeneas/gerar.p
 
 O `lake exe cache get` baixa o cache pré-compilado do Mathlib (alguns GB em
 disco); sem ele, o `lake build` de `lean-aeneas/` compila o Mathlib inteiro.
-Um dos harnesses Kani (`divisao_euclidiana_igual_a_biblioteca_padrao`) leva
-bem mais tempo que os outros.
+As harnesses Kani de divisão euclidiana (`divisao_euclidiana_divisor_*`) levam
+bem mais tempo que as demais (detalhes e medições em [`EXPERIMENTOS.md`](EXPERIMENTOS.md)).
 
 ## O que fica sem prova
 

@@ -110,14 +110,20 @@ pub fn romano(s: &str) -> Option<u32> {
     romano_bytes(s.as_bytes())
 }
 
-pub fn formatar_reais(v: i64) -> String {
-    let mut digitos = [0; 29];
-    let inicio = reais_bytes(v, &mut digitos);
-    digitos[inicio..].iter().map(|&b| char::from(b)).collect()
+pub const fn escalar_centimos(inteiro: i64, centimos: i64, escala: i64) -> Option<i64> {
+    if inteiro < 0 || centimos < 0 || centimos >= 100 || escala < 1 {
+        return None;
+    }
+    let Some(base) = inteiro.checked_mul(100) else {
+        return None;
+    };
+    let Some(total) = base.checked_add(centimos) else {
+        return None;
+    };
+    total.checked_mul(escala)
 }
 
-fn reais_bytes(v: i64, saida: &mut [u8; 29]) -> usize {
-    let mut valor = v.unsigned_abs();
+fn centimos_digitos(mut valor: u64, saida: &mut [u8; 29]) -> usize {
     let mut inicio = saida.len() - 3;
     saida[inicio + 2] = b'0' + (valor % 10) as u8;
     valor /= 10;
@@ -141,10 +147,47 @@ fn reais_bytes(v: i64, saida: &mut [u8; 29]) -> usize {
             break;
         }
     }
+    inicio
+}
+
+pub fn formatar_reais(v: i64) -> String {
+    let mut digitos = [0; 29];
+    let inicio = reais_bytes(v, &mut digitos);
+    digitos[inicio..].iter().map(|&b| char::from(b)).collect()
+}
+
+fn reais_bytes(v: i64, saida: &mut [u8; 29]) -> usize {
+    let mut inicio = centimos_digitos(v.unsigned_abs(), saida);
     let prefixo: &[u8] = if v < 0 { b"-R$ " } else { b"R$ " };
     inicio -= prefixo.len();
     saida[inicio..inicio + prefixo.len()].copy_from_slice(prefixo);
     inicio
+}
+
+pub fn formatar_decimal_br(v: i64) -> String {
+    let mut digitos = [0; 29];
+    let (inicio, fim) = decimal_br_bytes(v, &mut digitos);
+    digitos[inicio..fim]
+        .iter()
+        .map(|&b| char::from(b))
+        .collect()
+}
+
+fn decimal_br_bytes(v: i64, saida: &mut [u8; 29]) -> (usize, usize) {
+    let mut inicio = centimos_digitos(v.unsigned_abs(), saida);
+    if v < 0 {
+        inicio -= 1;
+        saida[inicio] = b'-';
+    }
+    let len = saida.len();
+    let fim = if saida[len - 2] == b'0' && saida[len - 1] == b'0' {
+        len - 3
+    } else if saida[len - 1] == b'0' {
+        len - 1
+    } else {
+        len
+    };
+    (inicio, fim)
 }
 
 pub const fn somar_meses_dia(z: i64, meses: i64) -> i64 {
@@ -383,6 +426,88 @@ mod provas {
         verificar_reais(i64::from(v), true);
     }
 
+    #[derive(Clone, Copy)]
+    enum Milhar {
+        Sem,
+        Com,
+    }
+
+    fn verificar_decimal_br(v: i64, milhar: Milhar) {
+        let mut saida = [0; 29];
+        let (inicio, fim) = decimal_br_bytes(v, &mut saida);
+        let texto = &saida[inicio..fim];
+        let digitos = if v < 0 {
+            assert_eq!(texto[0], b'-');
+            &texto[1..]
+        } else {
+            assert!(texto[0].is_ascii_digit());
+            texto
+        };
+        assert_eq!(digitos.contains(&b'.'), matches!(milhar, Milhar::Com));
+        let mut lido = 0u64;
+        let mut apos_virgula = false;
+        let mut casas = 0u32;
+        for &c in digitos {
+            if c == b',' {
+                assert!(!apos_virgula);
+                apos_virgula = true;
+            } else if c != b'.' {
+                assert!(c.is_ascii_digit());
+                lido = lido * 10 + u64::from(c - b'0');
+                if apos_virgula {
+                    casas += 1;
+                }
+            }
+        }
+        if apos_virgula {
+            assert!(casas == 1 || casas == 2);
+            assert_ne!(digitos[digitos.len() - 1], b'0');
+        } else {
+            assert_eq!(casas, 0);
+        }
+        let escalado = match casas {
+            0 => lido * 100,
+            1 => lido * 10,
+            _ => lido,
+        };
+        assert_eq!(escalado, v.unsigned_abs());
+    }
+
+    #[kani::proof]
+    #[kani::solver(cadical)]
+    #[kani::unwind(10)]
+    fn decimal_br_sem_milhar() {
+        let v: i32 = kani::any();
+        kani::assume((-99_999..=99_999).contains(&v));
+        verificar_decimal_br(i64::from(v), Milhar::Sem);
+    }
+
+    #[kani::proof]
+    #[kani::solver(cadical)]
+    #[kani::unwind(10)]
+    fn decimal_br_com_milhar() {
+        let v: i32 = kani::any();
+        kani::assume((100_000..=999_999).contains(&v.unsigned_abs()));
+        verificar_decimal_br(i64::from(v), Milhar::Com);
+    }
+
+    #[kani::proof]
+    #[kani::solver(cadical)]
+    fn escalar_centimos_constantes_exato() {
+        let inteiro: i64 = kani::any();
+        let centimos: i64 = kani::any();
+        for escala in [1_i64, 1_000, 1_000_000, 1_000_000_000, 1_000_000_000_000] {
+            let obtido = escalar_centimos(inteiro, centimos, escala);
+            let esperado = if inteiro < 0 || !(0..100).contains(&centimos) {
+                None
+            } else {
+                let exato = (i128::from(inteiro) * 100 + i128::from(centimos)) * i128::from(escala);
+                i64::try_from(exato).ok()
+            };
+            assert_eq!(obtido, esperado);
+        }
+    }
+
     #[kani::proof]
     #[kani::solver(cadical)]
     fn vacatio_nunca_retrocede() {
@@ -564,6 +689,23 @@ mod tests {
         assert_eq!(formatar_reais(i64::MIN), "-R$ 92.233.720.368.547.758,08");
         assert_eq!(formatar_reais(i64::MAX), "R$ 92.233.720.368.547.758,07");
         assert_eq!(formatar_reais(-1), "-R$ 0,01");
+        assert_eq!(formatar_decimal_br(0), "0");
+        assert_eq!(formatar_decimal_br(1), "0,01");
+        assert_eq!(formatar_decimal_br(10), "0,1");
+        assert_eq!(formatar_decimal_br(100), "1");
+        assert_eq!(formatar_decimal_br(150), "1,5");
+        assert_eq!(formatar_decimal_br(100_000), "1.000");
+        assert_eq!(formatar_decimal_br(100_050), "1.000,5");
+        assert_eq!(formatar_decimal_br(100_025), "1.000,25");
+        assert_eq!(formatar_decimal_br(-1), "-0,01");
+        assert_eq!(formatar_decimal_br(i64::MIN), "-92.233.720.368.547.758,08");
+        assert_eq!(formatar_decimal_br(i64::MAX), "92.233.720.368.547.758,07");
+        assert_eq!(escalar_centimos(1, 50, 1_000_000), Some(150_000_000));
+        assert_eq!(escalar_centimos(12, 25, 1), Some(1_225));
+        assert_eq!(escalar_centimos(-1, 0, 1), None);
+        assert_eq!(escalar_centimos(1, 100, 1), None);
+        assert_eq!(escalar_centimos(1, 0, 0), None);
+        assert_eq!(escalar_centimos(i64::MAX, 0, 1), None);
     }
 
     #[test]

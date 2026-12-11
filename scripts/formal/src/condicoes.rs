@@ -1,23 +1,28 @@
 //! Condições e faixas (`condicao-impossivel`, `faixas-*`).
 //!
 //! Limites encadeados na mesma frase são intersectados, mantendo
-//! contradições. O domínio usa centavos ou dias desde 1970-01-01 e rejeita
-//! conversões que excedem o tipo inteiro. Dispositivos revogados, vetados e
-//! riscados ficam fora. Uma partição candidata exige ao menos dois irmãos
-//! do mesmo nível e segmento, cada qual iniciando com uma faixa da mesma
-//! grandeza e qualificador. Pelo menos uma faixa tem dois limites, pontas
-//! sem limite só ficam nos extremos e os limites crescem na ordem do texto.
-//! Cada par adjacente pode produzir uma lacuna independente. Cada par de
-//! irmãos pode produzir sobreposição. A testemunha é o menor ponto inteiro
-//! da lacuna ou interseção, com limites estritos ajustados em um ponto para
-//! dentro do intervalo pelas funções puras de `src/nucleo.rs`, e a fórmula
-//! `smt2` correspondente é validada pelo cvc5. Menos de R$ 1,00 ou até um
-//! dia recebe confiança média.
+//! contradições. O domínio inteiro usa centavos (`R$`), centésimos de ponto
+//! percentual (`%`), centésimos de salário mínimo, dias desde 1970-01-01 ou
+//! unidades inteiras homogêneas (dias, dias úteis, meses, anos) e rejeita
+//! conversões que excedem `i64`. Dispositivos revogados, vetados e riscados
+//! ficam fora. Uma partição candidata exige ao menos dois irmãos do mesmo
+//! nível e segmento, cada qual iniciando com uma faixa da mesma grandeza e
+//! qualificador. Pelo menos uma faixa tem dois limites, pontas sem limite só
+//! ficam nos extremos e os limites são estritamente monótonos (crescentes ou
+//! decrescentes) na ordem do texto. Cada par adjacente pode produzir uma
+//! lacuna independente. Cada par de irmãos pode produzir sobreposição. A
+//! testemunha é o menor ponto inteiro da lacuna ou interseção, com limites
+//! estritos ajustados em um ponto para dentro do intervalo pelas funções puras
+//! de `src/nucleo.rs`, e a fórmula `smt2` correspondente é validada pelo cvc5.
+//! Lacunas ou sobreposições menores que uma unidade inteira (`R$ 1,00`, `1%`,
+//! `1 salário mínimo`) ou de até 1 ponto nas grandezas discretas recebem
+//! confiança média.
 
 use crate::estrutura::{Norma, ORD};
 use crate::nucleo::{
-    civil, dias, formatar_reais, intervalo_buraco, intervalo_intersecao, intervalo_vazio,
-    mais_restritivo, satisfaz_intervalo, Extremo, ANO_MAX, ANO_MIN,
+    civil, dias, escalar_centimos, formatar_decimal_br, formatar_reais, intervalo_buraco,
+    intervalo_intersecao, intervalo_vazio, mais_restritivo, satisfaz_intervalo, Extremo, ANO_MAX,
+    ANO_MIN,
 };
 use regex::Regex;
 use std::collections::BTreeMap;
@@ -27,6 +32,12 @@ use std::sync::LazyLock;
 pub enum Grandeza {
     Valor,
     Data,
+    Percentual,
+    Dias,
+    DiasUteis,
+    Meses,
+    Anos,
+    SalariosMinimos,
 }
 
 impl Grandeza {
@@ -34,6 +45,12 @@ impl Grandeza {
         match self {
             Self::Valor => "valor",
             Self::Data => "data",
+            Self::Percentual => "percentual",
+            Self::Dias => "prazo em dias",
+            Self::DiasUteis => "prazo em dias úteis",
+            Self::Meses => "prazo em meses",
+            Self::Anos => "tempo em anos",
+            Self::SalariosMinimos => "valor em salários mínimos",
         }
     }
     const fn feminino(self) -> bool {
@@ -60,6 +77,43 @@ impl Grandeza {
                 let (a, m, d) = civil(v);
                 format!("{d:02}/{m:02}/{a:04}")
             }
+            Self::Percentual => format!("{}%", formatar_decimal_br(v)),
+            Self::Dias => {
+                if v == 1 {
+                    "1 dia".into()
+                } else {
+                    format!("{v} dias")
+                }
+            }
+            Self::DiasUteis => {
+                if v == 1 {
+                    "1 dia útil".into()
+                } else {
+                    format!("{v} dias úteis")
+                }
+            }
+            Self::Meses => {
+                if v == 1 {
+                    "1 mês".into()
+                } else {
+                    format!("{v} meses")
+                }
+            }
+            Self::Anos => {
+                if v == 1 {
+                    "1 ano".into()
+                } else {
+                    format!("{v} anos")
+                }
+            }
+            Self::SalariosMinimos => {
+                let num = formatar_decimal_br(v);
+                if v.unsigned_abs() <= 100 {
+                    format!("{num} salário mínimo")
+                } else {
+                    format!("{num} salários mínimos")
+                }
+            }
         }
     }
 }
@@ -71,6 +125,7 @@ struct Limite {
     g: Grandeza,
     min: Option<(i64, bool)>,
     max: Option<(i64, bool)>,
+    curta_data: bool,
 }
 
 #[derive(Clone, Debug)]
@@ -81,6 +136,7 @@ pub struct Intervalo {
     pub min: Option<(i64, bool)>,
     pub max: Option<(i64, bool)>,
     pub n_limites: usize,
+    curta_data: bool,
 }
 
 #[derive(Debug)]
@@ -97,36 +153,65 @@ pub struct Achado {
 
 const MESES: &str =
     "janeiro|fevereiro|mar[çc]o|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro";
-const ANTES_DA_DATA: &str = r"(?:(?:[oa]s?|d[oa]s?|a[oa]s?)\s+)?(?:(?:dia|data\s+de)\s+)?";
+const ANTES_DA_DATA: &str = r"(?:(?:[oa]s?|d[oa]s?|a[oa]s?)\s+)?(?:(?:dias?|data\s+de)\s+)?";
+const NUM_INT: &str = r"\d+(?:\.\d{3})*";
+const NUM_DEC: &str = r"\d+(?:\.\d{3})*(?:,\d{1,2})?";
+const PAREN: &str = r"(?:\s*\([^)]{0,120}\))?";
+
+fn qty_unidade() -> String {
+    let pct = format!(r"{NUM_DEC}{PAREN}\s*(?:%|por\s+cento\b){PAREN}");
+    let sm = format!(r"{NUM_DEC}{PAREN}\s+sal[áa]rios?[\s-]+m[íi]nimos?{PAREN}\b");
+    let tempo = format!(
+        r"{NUM_INT}{PAREN}\s+(?:dias?(?:\s+(?:corridos?|consecutivos?|[úu]teis))?|m[êe]s(?:es)?|anos?)\b"
+    );
+    format!(r"(?:{pct}|{sm}|{tempo})")
+}
+
+fn qty_data_ext() -> String {
+    format!(r"\d{{1,2}}{ORD}\s+de\s+(?:{MESES})\s+de\s+\d{{4}}")
+}
 
 fn qty() -> String {
     let escala = r"trilh(?:[ãa]o|[õo]es)|milh(?:[ãa]o|[õo]es)|bilh(?:[ãa]o|[õo]es)|mil";
-    format!(
-        r"(?:R\$\s*[\d.]+(?:,\d+)?(?:\s*\([^)]{{0,120}}\))?(?:\s*(?:{escala})\b)?|\d{{1,2}}{ORD}\s+de\s+(?:{MESES})\s+de\s+\d{{4}}|\d{{1,2}}/\d{{1,2}}/\d{{4}})"
-    )
+    let valor = format!(r"R\$\s*[\d.]+(?:,\d+)?{PAREN}(?:\s*(?:{escala})\b)?");
+    let data_ext = qty_data_ext();
+    let data_num = format!(r"\d{{1,2}}{ORD}/\d{{1,2}}/\d{{4}}");
+    let unidade = qty_unidade();
+    format!(r"(?:{valor}|{data_ext}|{data_num}|{unidade})")
 }
 
 static RE_LIMITE: LazyLock<Regex> = LazyLock::new(|| {
     let q = qty();
+    let qu = qty_unidade();
+    let nb = format!(r"{NUM_DEC}{PAREN}");
+    let dm_mes = format!(r"\d{{1,2}}{ORD}\s+de\s+(?:{MESES})");
+    let data_ext = qty_data_ext();
     let p = ANTES_DA_DATA;
     let a = r"(?:a|aos?|às?)";
     let de = r"(?:de|d[oa]s?)";
     let sup = r"superior(?:es)?";
     let inf = r"inferior(?:es)?";
+    let igual = r"igua(?:l|is)";
     crate::compilar_regex(&format!(
         r"(?ix)
             \bentre\s+{p}(?P<e1>{q})\s+e\s+{p}(?P<e2>{q})
           | \b{de}\s+{p}(?P<r1>{q})\s+(?:{a}|at[ée])\s+{p}(?P<r2>{q})
+          | \bentre\s+{p}(?P<su_e1>{nb})\s+e\s+{p}(?P<su_e2>{qu})
+          | \b{de}\s+{p}(?P<su_r1>{nb})\s+(?:{a}|at[ée])\s+{p}(?P<su_r2>{qu})
+          | \bentre\s+{p}(?P<dy_e1>{dm_mes})\s+e\s+{p}(?P<dy_e2>{data_ext})
+          | \b{de}\s+{p}(?P<dy_r1>{dm_mes})\s+(?:{a}|at[ée])\s+{p}(?P<dy_r2>{data_ext})
+          | \bentre\s+{p}(?P<dm_e1>\d{{1,2}}{ORD})\s+e\s+{p}(?P<dm_e2>{data_ext})
+          | \b{de}\s+{p}(?P<dm_r1>\d{{1,2}}{ORD})\s+(?:{a}|at[ée])\s+{p}(?P<dm_r2>{data_ext})
           | \b(?P<op>
-                igual\s+ou\s+(?:{sup}|{inf}|posterior|anterior)\s+{a}
-              | (?:{sup}|{inf}|posterior|anterior)\s+ou\s+igual\s+{a}
+                {igual}\s+ou\s+(?:{sup}|{inf}|posterior(?:es)?|anterior(?:es)?)\s+{a}
+              | (?:{sup}|{inf}|posterior(?:es)?|anterior(?:es)?)\s+ou\s+{igual}\s+{a}
               | n[ãa]o\s+(?:{inf}|{sup})\s+{a}
               | n[ãa]o\s+excedente\s+(?:{a}|{de})
               | n[ãa]o\s+(?:exced[ae]r?|ultrapass[ae]r?)(?:\s+{a})?
-              | (?:{sup}|{inf}|posterior|anterior|limitad[oa])\s+{a}
+              | (?:{sup}|{inf}|posterior(?:es)?|anterior(?:es)?|limitad[oa]s?)\s+{a}
               | (?:acima|abaixo|mais|menos|antes|depois|a\s+partir)\s+{de}
-              | (?:maior|menor)\s+(?:do\s+)?que
-              | ap[óo]s|at[ée]\s+o\s+(?:limite|valor)\s+de|at[ée]
+              | (?:maior(?:es)?|menor(?:es)?)\s+(?:do\s+)?que
+              | desde|ap[óo]s|at[ée]\s+o\s+(?:limite|valor)\s+de|at[ée]
               | no\s+m[íi]nimo|no\s+m[áa]ximo|m[íi]nimo\s+de|m[áa]ximo\s+de
             )\s+{p}(?P<q>{q})"
     ))
@@ -138,27 +223,107 @@ static RE_VALOR: LazyLock<Regex> = LazyLock::new(|| {
 });
 static RE_DATA_EXT: LazyLock<Regex> = LazyLock::new(|| {
     crate::compilar_regex(&format!(
-        r"(?i)^(\d{{1,2}}){ORD}\s+de\s+({MESES})\s+de\s+(\d{{4}})"
+        r"(?i)^(\d{{1,2}}){ORD}\s+de\s+({MESES})\s+de\s+(\d{{4}})$"
     ))
 });
+static RE_DIA_MES: LazyLock<Regex> =
+    LazyLock::new(|| crate::compilar_regex(&format!(r"(?i)^(\d{{1,2}}){ORD}\s+de\s+({MESES})$")));
+static RE_DIA_SO: LazyLock<Regex> =
+    LazyLock::new(|| crate::compilar_regex(&format!(r"(?i)^(\d{{1,2}}){ORD}$")));
 static RE_DATA_NUM: LazyLock<Regex> =
-    LazyLock::new(|| crate::compilar_regex(r"^(\d{1,2})/(\d{1,2})/(\d{4})"));
+    LazyLock::new(|| crate::compilar_regex(&format!(r"^(\d{{1,2}}){ORD}/(\d{{1,2}})/(\d{{4}})$")));
+static RE_PCT: LazyLock<Regex> = LazyLock::new(|| {
+    crate::compilar_regex(&format!(
+        r"(?i)^({NUM_INT})(?:,(\d{{1,2}}))?{PAREN}\s*(?:%|por\s+cento\b){PAREN}$"
+    ))
+});
+static RE_SM: LazyLock<Regex> = LazyLock::new(|| {
+    crate::compilar_regex(&format!(
+        r"(?i)^({NUM_INT})(?:,(\d{{1,2}}))?{PAREN}\s+sal[áa]rios?[\s-]+m[íi]nimos?{PAREN}$"
+    ))
+});
+static RE_TEMPO: LazyLock<Regex> = LazyLock::new(|| {
+    crate::compilar_regex(&format!(
+        r"(?i)^({NUM_INT}){PAREN}\s+(?P<un>dias?(?:\s+(?:corridos?|consecutivos?|[úu]teis))?|m[êe]s(?:es)?|anos?)$"
+    ))
+});
+static RE_NUM_BRUTO: LazyLock<Regex> =
+    LazyLock::new(|| crate::compilar_regex(&format!(r"(?i)^({NUM_INT})(?:,(\d{{1,2}}))?{PAREN}$")));
 static RE_ELO: LazyLock<Regex> =
     LazyLock::new(|| crate::compilar_regex(r"(?i)^[\s,]*(?:e\s+)?[\s,]*$"));
+static RE_ELO_E: LazyLock<Regex> = LazyLock::new(|| crate::compilar_regex(r"(?i)\be\b"));
 static RE_QUALIFICADOR: LazyLock<Regex> = LazyLock::new(|| {
     crate::compilar_regex(r"(?i)\b(?:quando|para\s+(?:[oa]s?|pessoas?)|no\s+caso\s+de|aos|às)\s+")
 });
 static RE_QUALIFICADOR_ANTES: LazyLock<Regex> =
     LazyLock::new(|| crate::compilar_regex(r"(?i)\b(?:quando|no\s+caso\s+de)\s+([^,;:.]+)"));
+static RE_PERIODO_TAXA: LazyLock<Regex> = LazyLock::new(|| {
+    crate::compilar_regex(
+        r"(?i)^[\s,]*(ao\s+(?:dia|m[êe]s|bimestre|trimestre|semestre|ano)|a\.(?:d|m|a)\.)\b",
+    )
+});
+static RE_DE_PROIBIDO_GERAL: LazyLock<Regex> = LazyLock::new(|| {
+    crate::compilar_regex(
+        r"(?i)\b(?:acima|abaixo|mais|menos|antes|depois|a\s+partir|partir|m[íi]nimo|m[áa]ximo|al[ée]m|cerca|perto|em\s+torno)\s+$",
+    )
+});
+static RE_DE_PROIBIDO_COMPARTILHADO: LazyLock<Regex> = LazyLock::new(|| {
+    crate::compilar_regex(
+        r"(?i)\b(?:exerc[íi]cio(?:\s+fiscal|\s+financeiro)?|ano(?:\s+civil|\s+calend[áa]rio)?|or[çc]amento|loa|ldo|ppa|lei|decreto|portaria|resolu[çc][ãa]o|emenda|medida\s+provis[óo]ria|art\.?|artigo|inciso|par[áa]grafo|n[º°])\s+$",
+    )
+});
+static RE_VERBO_VARIACAO: LazyLock<Regex> = LazyLock::new(|| {
+    crate::compilar_regex(
+        r"(?i)\b(?:reduz\w*|diminu\w*|baix\w*|pass(?:a|ou|ar[áa]?|ando|am|em)\w*|decresc\w*|cair?\w*|alter\w*|modific\w*|elev\w*|aument\w*|major\w*|ampli\w*|prorrog\w*|estend\w*|substitu\w*|reajust\w*|corrig\w*|atualiz\w*|varia[çc][ãa]o)\s+$",
+    )
+});
+static RE_MULTA_APOS_DIAS: LazyLock<Regex> =
+    LazyLock::new(|| crate::compilar_regex(r"(?i)^(?:\s*-\s*multa\b|\s+(?:de\s+)?multa\b)"));
+static RE_ANTES_APOS_TEMPO: LazyLock<Regex> = LazyLock::new(|| {
+    crate::compilar_regex(r"(?i)^[\s,]*(?:antes\b|anteriores?\b|de\s+anteced[êe]ncia\b)")
+});
+static RE_INCOMPLETO: LazyLock<Regex> =
+    LazyLock::new(|| crate::compilar_regex(r"(?i)^[\s,]*(?:de\s+idade\s+)?incomplet[oa]s?\b"));
+static RE_PENA_TEMPO: LazyLock<Regex> = LazyLock::new(|| {
+    crate::compilar_regex(
+        r"(?i)\b(?:pena|reclus[ãa]o|deten[çc][ãa]o|pris[ãa]o|condenad[oa]s?|incapacidade|suspens[ãa]o|impedimento|inidoneidade|interdi[çc][ãa]o)\b",
+    )
+});
+
+fn parse_centimos(inteiro_s: &str, frac_s: Option<&str>, mult: i64) -> Option<i64> {
+    let inteiro: i64 = inteiro_s.replace('.', "").parse().ok()?;
+    let cent: i64 = match frac_s {
+        Some(m) => format!("{m:0<2}").parse().ok()?,
+        None => 0,
+    };
+    escalar_centimos(inteiro, cent, mult)
+}
+
+fn parse_data_ext_partes(q: &str) -> Option<(i64, i64, i64)> {
+    let c = RE_DATA_EXT.captures(q)?;
+    Some((
+        c[1].parse::<i64>().ok()?,
+        crate::vigencia::mes_num(&c[2])?,
+        c[3].parse::<i64>().ok()?,
+    ))
+}
+
+fn validar_data(a: i64, m: i64, d: i64) -> Option<i64> {
+    let (Ok(au), Ok(mu), Ok(du)) = (u32::try_from(a), u32::try_from(m), u32::try_from(d)) else {
+        return None;
+    };
+    if !crate::remissoes::data_valida(au, mu, du) || !(ANO_MIN..ANO_MAX).contains(&a) {
+        return None;
+    }
+    Some(dias(a, m, d))
+}
 
 fn quantidade(q: &str) -> Option<(Grandeza, i64)> {
     if let Some(c) = RE_VALOR.captures(q) {
-        let inteiro: i64 = c[1].replace('.', "").parse().ok()?;
-        let fracao = c.name("virgula").or_else(|| c.name("ponto"));
-        let cent: i64 = match fracao {
-            Some(m) => format!("{:0<2}", m.as_str()).parse().ok()?,
-            None => 0,
-        };
+        let fracao = c
+            .name("virgula")
+            .or_else(|| c.name("ponto"))
+            .map(|m| m.as_str());
         let mult: i64 = match c.name("escala").map(|m| m.as_str().to_lowercase()) {
             Some(m) if m == "mil" => 1_000,
             Some(m) if m.starts_with("milh") => 1_000_000,
@@ -166,31 +331,59 @@ fn quantidade(q: &str) -> Option<(Grandeza, i64)> {
             Some(m) if m.starts_with("trilh") => 1_000_000_000_000,
             _ => 1,
         };
-        let base = inteiro.checked_mul(100)?.checked_add(cent)?;
-        let v = if mult > 1 {
-            base.checked_mul(mult)?
-        } else {
-            base
-        };
+        let v = parse_centimos(&c[1], fracao, mult)?;
         return Some((Grandeza::Valor, v));
     }
-    let (d, m, a) = if let Some(c) = RE_DATA_EXT.captures(q) {
-        (
-            c[1].parse::<i64>().ok()?,
-            crate::vigencia::mes_num(&c[2])?,
-            c[3].parse::<i64>().ok()?,
-        )
-    } else {
-        let c = RE_DATA_NUM.captures(q)?;
-        (c[1].parse().ok()?, c[2].parse().ok()?, c[3].parse().ok()?)
-    };
-    let (Ok(au), Ok(mu), Ok(du)) = (u32::try_from(a), u32::try_from(m), u32::try_from(d)) else {
-        return None;
-    };
-    if !crate::remissoes::data_valida(au, mu, du) || !(ANO_MIN..ANO_MAX).contains(&a) {
-        return None;
+    if let Some((d, m, a)) = parse_data_ext_partes(q) {
+        return Some((Grandeza::Data, validar_data(a, m, d)?));
     }
-    Some((Grandeza::Data, dias(a, m, d)))
+    if let Some(c) = RE_DATA_NUM.captures(q) {
+        let d: i64 = c[1].parse().ok()?;
+        let m: i64 = c[2].parse().ok()?;
+        let a: i64 = c[3].parse().ok()?;
+        return Some((Grandeza::Data, validar_data(a, m, d)?));
+    }
+    if let Some(c) = RE_PCT.captures(q) {
+        let v = parse_centimos(&c[1], c.get(2).map(|m| m.as_str()), 1)?;
+        return Some((Grandeza::Percentual, v));
+    }
+    if let Some(c) = RE_SM.captures(q) {
+        let v = parse_centimos(&c[1], c.get(2).map(|m| m.as_str()), 1)?;
+        return Some((Grandeza::SalariosMinimos, v));
+    }
+    if let Some(c) = RE_TEMPO.captures(q) {
+        let v: i64 = c[1].replace('.', "").parse().ok()?;
+        let un = c.name("un")?.as_str().to_lowercase();
+        let g = if un.starts_with("dia") {
+            if un.contains("úte") || un.contains("ute") {
+                Grandeza::DiasUteis
+            } else {
+                Grandeza::Dias
+            }
+        } else if un.starts_with("mê") || un.starts_with("me") {
+            Grandeza::Meses
+        } else {
+            Grandeza::Anos
+        };
+        return Some((g, v));
+    }
+    None
+}
+
+fn parse_num_para_grandeza(s: &str, g: Grandeza) -> Option<i64> {
+    let c = RE_NUM_BRUTO.captures(s)?;
+    match g {
+        Grandeza::Percentual | Grandeza::SalariosMinimos => {
+            parse_centimos(&c[1], c.get(2).map(|m| m.as_str()), 1)
+        }
+        Grandeza::Dias | Grandeza::DiasUteis | Grandeza::Meses | Grandeza::Anos => {
+            if c.get(2).is_some() {
+                return None;
+            }
+            c[1].replace('.', "").parse().ok()
+        }
+        Grandeza::Valor | Grandeza::Data => None,
+    }
 }
 
 fn moeda_ou_unidade_colada(s: &str, m: &regex::Match) -> bool {
@@ -199,23 +392,67 @@ fn moeda_ou_unidade_colada(s: &str, m: &regex::Match) -> bool {
     let inicio = m.start() + desloc;
     let rest = s.get(inicio..).unwrap_or("");
     let b = rest.as_bytes();
+    let antes = s[..inicio].chars().next_back();
+    let depois = &s[m.end()..];
     if b.len() >= 2 && b[0].eq_ignore_ascii_case(&b'r') && b[1] == b'$' {
-        let depois = &s[m.end()..];
-        return s[..inicio]
-            .chars()
-            .next_back()
-            .is_some_and(char::is_alphabetic)
+        return antes.is_some_and(char::is_alphabetic)
             || depois.chars().next().is_some_and(char::is_alphanumeric)
             || depois.trim_start().starts_with('/');
+    }
+    if antes.is_some_and(|c| {
+        c.is_alphanumeric() || matches!(c, ',' | '.' | '/' | '$' | 'º' | '°' | 'ª')
+    }) {
+        return true;
+    }
+    if depois
+        .chars()
+        .next()
+        .is_some_and(|c| c.is_alphanumeric() || c == '-')
+        || depois.trim_start().starts_with('/')
+    {
+        return true;
+    }
+    if RE_MULTA_APOS_DIAS.is_match(depois) {
+        return true;
     }
     false
 }
 
+fn de_invalido_antes(s: &str, pos: usize) -> bool {
+    RE_DE_PROIBIDO_GERAL.is_match(&s[..pos])
+}
+
+fn de_compartilhado_invalido_antes(s: &str, pos: usize) -> bool {
+    let pref = &s[..pos];
+    RE_DE_PROIBIDO_GERAL.is_match(pref) || RE_DE_PROIBIDO_COMPARTILHADO.is_match(pref)
+}
+
+fn ignorar_inversao_de_faixa(s: &str, m0: &regex::Match, g: Grandeza, a: i64, b: i64) -> bool {
+    if a <= b {
+        return false;
+    }
+    if RE_VERBO_VARIACAO.is_match(&s[..m0.start()]) {
+        return true;
+    }
+    matches!(
+        g,
+        Grandeza::Dias | Grandeza::DiasUteis | Grandeza::Meses | Grandeza::Anos
+    ) && RE_ANTES_APOS_TEMPO.is_match(&s[m0.end()..])
+}
+
+#[expect(
+    clippy::too_many_lines,
+    reason = "despacho linear dos padrões capturados por RE_LIMITE em cada tipo de limite"
+)]
 fn limites(s: &str) -> Vec<Limite> {
     let mut out = Vec::new();
     for c in RE_LIMITE.captures_iter(s) {
         let Some(m0) = c.get(0) else { continue };
-        if ["e1", "e2", "r1", "r2", "q"]
+        let grupos = [
+            "e1", "e2", "r1", "r2", "su_e1", "su_e2", "su_r1", "su_r2", "dy_e1", "dy_e2", "dy_r1",
+            "dy_r2", "dm_e1", "dm_e2", "dm_r1", "dm_r2", "q",
+        ];
+        if grupos
             .iter()
             .any(|g| c.name(g).is_some_and(|m| moeda_ou_unidade_colada(s, &m)))
         {
@@ -226,13 +463,121 @@ fn limites(s: &str) -> Vec<Limite> {
             let (g2, v2) = quantidade(c.name(b)?.as_str())?;
             (g1 == g2).then_some((g1, v1, v2))
         };
-        if let Some((g, a, b)) = par("e1", "e2").or_else(|| par("r1", "r2")) {
+        let max_inc = |fim: usize, g: Grandeza| -> bool {
+            !(matches!(
+                g,
+                Grandeza::Anos | Grandeza::Meses | Grandeza::Dias | Grandeza::DiasUteis
+            ) && RE_INCOMPLETO.is_match(&s[fim..]))
+        };
+        if let Some((g, a, b)) = par("e1", "e2") {
+            if ignorar_inversao_de_faixa(s, &m0, g, a, b) {
+                continue;
+            }
             out.push(Limite {
                 ini: m0.start(),
                 fim: m0.end(),
                 g,
                 min: Some((a, true)),
+                max: Some((b, max_inc(m0.end(), g))),
+                curta_data: false,
+            });
+            continue;
+        }
+        if let Some((g, a, b)) = par("r1", "r2") {
+            if de_invalido_antes(s, m0.start()) || ignorar_inversao_de_faixa(s, &m0, g, a, b) {
+                continue;
+            }
+            out.push(Limite {
+                ini: m0.start(),
+                fim: m0.end(),
+                g,
+                min: Some((a, true)),
+                max: Some((b, max_inc(m0.end(), g))),
+                curta_data: false,
+            });
+            continue;
+        }
+        let par_su = |a: &str, b: &str| -> Option<(Grandeza, i64, i64)> {
+            let (g, v2) = quantidade(c.name(b)?.as_str())?;
+            let v1 = parse_num_para_grandeza(c.name(a)?.as_str(), g)?;
+            Some((g, v1, v2))
+        };
+        if let Some((g, a, b)) = par_su("su_e1", "su_e2") {
+            if ignorar_inversao_de_faixa(s, &m0, g, a, b) {
+                continue;
+            }
+            out.push(Limite {
+                ini: m0.start(),
+                fim: m0.end(),
+                g,
+                min: Some((a, true)),
+                max: Some((b, max_inc(m0.end(), g))),
+                curta_data: false,
+            });
+            continue;
+        }
+        if let Some((g, a, b)) = par_su("su_r1", "su_r2") {
+            if de_compartilhado_invalido_antes(s, m0.start())
+                || ignorar_inversao_de_faixa(s, &m0, g, a, b)
+            {
+                continue;
+            }
+            out.push(Limite {
+                ini: m0.start(),
+                fim: m0.end(),
+                g,
+                min: Some((a, true)),
+                max: Some((b, max_inc(m0.end(), g))),
+                curta_data: false,
+            });
+            continue;
+        }
+        let par_mesmo_ano = |a: &str, b: &str| -> Option<(i64, i64)> {
+            let c1 = RE_DIA_MES.captures(c.name(a)?.as_str())?;
+            let d1: i64 = c1[1].parse().ok()?;
+            let m1 = crate::vigencia::mes_num(&c1[2])?;
+            let (d2, m2, a2) = parse_data_ext_partes(c.name(b)?.as_str())?;
+            let z1 = validar_data(a2, m1, d1)?;
+            let z2 = validar_data(a2, m2, d2)?;
+            // Período que cruza a virada de ano ("de 20 de dezembro a 20 de janeiro de 2020")
+            // omite o ano anterior e não é contradição.
+            (z1 <= z2).then_some((z1, z2))
+        };
+        if let Some((a, b)) = par_mesmo_ano("dy_e1", "dy_e2").or_else(|| {
+            (!de_invalido_antes(s, m0.start()))
+                .then(|| par_mesmo_ano("dy_r1", "dy_r2"))
+                .flatten()
+        }) {
+            out.push(Limite {
+                ini: m0.start(),
+                fim: m0.end(),
+                g: Grandeza::Data,
+                min: Some((a, true)),
                 max: Some((b, true)),
+                curta_data: true,
+            });
+            continue;
+        }
+        let par_mesmo_mes = |a: &str, b: &str| -> Option<(i64, i64)> {
+            let c1 = RE_DIA_SO.captures(c.name(a)?.as_str())?;
+            let d1: i64 = c1[1].parse().ok()?;
+            let (d2, m2, a2) = parse_data_ext_partes(c.name(b)?.as_str())?;
+            let z1 = validar_data(a2, m2, d1)?;
+            let z2 = validar_data(a2, m2, d2)?;
+            Some((z1, z2))
+        };
+        if let Some((a, b)) = par_mesmo_mes("dm_e1", "dm_e2").or_else(|| {
+            (!de_compartilhado_invalido_antes(s, m0.start()))
+                .then(|| par_mesmo_mes("dm_r1", "dm_r2"))
+                .flatten()
+        }) {
+            out.push(Limite {
+                ini: m0.start(),
+                fim: m0.end(),
+                g: Grandeza::Data,
+                min: Some((a, true)),
+                max: Some((b, true)),
+                curta_data: true,
             });
             continue;
         }
@@ -244,29 +589,28 @@ fn limites(s: &str) -> Vec<Limite> {
         };
         let op = op.as_str().to_lowercase();
         let op = op.split_whitespace().collect::<Vec<_>>().join(" ");
+        if op == "desde" && g != Grandeza::Data {
+            continue;
+        }
         let has = |w: &str| op.contains(w);
+        let com_igual = has("igua");
         let (min, max) = if has("não superior")
             || has("nao superior")
             || has("exced")
             || has("ultrapass")
-            || has("igual ou inferior")
-            || has("igual ou anterior")
-            || has("inferior ou igual")
-            || has("anterior ou igual")
+            || (com_igual && (has("inferior") || has("anterior")))
             || has("até")
             || has("ate")
             || has("máximo")
             || has("maximo")
             || has("limitad")
         {
-            (None, Some((v, true)))
+            (None, Some((v, max_inc(m0.end(), g))))
         } else if has("não inferior")
             || has("nao inferior")
-            || has("igual ou superior")
-            || has("superior ou igual")
-            || has("igual ou posterior")
-            || has("posterior ou igual")
+            || (com_igual && (has("superior") || has("posterior")))
             || has("a partir")
+            || has("desde")
             || has("mínimo")
             || has("minimo")
         {
@@ -290,6 +634,7 @@ fn limites(s: &str) -> Vec<Limite> {
             g,
             min,
             max,
+            curta_data: false,
         });
     }
     out
@@ -302,11 +647,18 @@ pub fn intervalos(s: &str) -> Vec<Intervalo> {
             let elo = &s[u.fim.min(l.ini)..l.ini];
             let unilaterais = (u.n_limites > 1 || u.min.is_some() != u.max.is_some())
                 && (l.min.is_some() != l.max.is_some());
-            if u.g == l.g && unilaterais && RE_ELO.is_match(elo) {
+            let pode_encadear = RE_ELO_E.is_match(elo)
+                || (u.n_limites == 1
+                    && u.min.is_some()
+                    && u.max.is_none()
+                    && l.min.is_none()
+                    && l.max.is_some());
+            if u.g == l.g && unilaterais && RE_ELO.is_match(elo) && pode_encadear {
                 u.fim = l.fim;
                 u.n_limites += 1;
                 u.min = mais_restritivo(u.min, l.min, Extremo::Inferior);
                 u.max = mais_restritivo(u.max, l.max, Extremo::Superior);
+                u.curta_data |= l.curta_data;
                 continue;
             }
         }
@@ -317,6 +669,7 @@ pub fn intervalos(s: &str) -> Vec<Intervalo> {
             min: l.min,
             max: l.max,
             n_limites: 1,
+            curta_data: l.curta_data,
         });
     }
     out
@@ -358,16 +711,20 @@ fn certificado(formula: &str, testemunha: Option<i64>, esperado: &str) -> String
 
 const fn fronteira(g: Grandeza, pontos: i64) -> bool {
     match g {
-        Grandeza::Valor => pontos < 100,
-        Grandeza::Data => pontos <= 1,
+        Grandeza::Valor | Grandeza::Percentual | Grandeza::SalariosMinimos => pontos < 100,
+        Grandeza::Data
+        | Grandeza::Dias
+        | Grandeza::DiasUteis
+        | Grandeza::Meses
+        | Grandeza::Anos => pontos <= 1,
     }
 }
 
 fn tamanho(g: Grandeza, pontos: i64) -> String {
     match g {
-        Grandeza::Valor => g.formatar(pontos),
         Grandeza::Data if pontos == 1 => "1 dia".into(),
         Grandeza::Data => format!("{pontos} dias"),
+        _ => g.formatar(pontos),
     }
 }
 
@@ -390,6 +747,12 @@ fn qualificador(s: &str, iv: &Intervalo) -> Option<String> {
         .captures(&s[..iv.ini])
         .map(|c| c[1].to_lowercase());
     let depois = &s[iv.fim..];
+    let taxa = RE_PERIODO_TAXA.captures(depois).map(|c| {
+        c[1].to_lowercase()
+            .split_whitespace()
+            .collect::<Vec<_>>()
+            .join(" ")
+    });
     let depois = RE_QUALIFICADOR.find(depois).and_then(|m| {
         depois[..m.start()]
             .chars()
@@ -403,17 +766,30 @@ fn qualificador(s: &str, iv: &Intervalo) -> Option<String> {
                     .to_lowercase()
             })
     });
-    match (antes, depois) {
-        (None, d) => d,
-        (a, None) => a,
-        (Some(a), Some(d)) => Some(format!("{a}; {d}")),
-    }
+    let partes: Vec<String> = [antes, taxa, depois].into_iter().flatten().collect();
+    (!partes.is_empty()).then(|| partes.join("; "))
+}
+
+fn estritamente_crescente(faixas: &[(&str, usize, Intervalo)]) -> bool {
+    faixas.windows(2).all(|par| {
+        let (ant, prox) = (&par[0].2, &par[1].2);
+        let min_ok = match (ant.min, prox.min) {
+            (Some(lo), Some(hi)) => lo.0 < hi.0,
+            (None, Some(_)) => true,
+            _ => false,
+        };
+        let max_ok = match (ant.max, prox.max) {
+            (Some(lo), Some(hi)) => lo.0 < hi.0,
+            (Some(_), None) => true,
+            _ => false,
+        };
+        min_ok && max_ok
+    })
 }
 
 #[expect(
     clippy::too_many_lines,
-    clippy::many_single_char_names,
-    reason = "varredura linear por dispositivo; n é a norma, d o dispositivo e s a linha, como no resto do crate"
+    reason = "varredura linear por dispositivo e agrupamento de faixas irmãs"
 )]
 pub fn analisar(n: &Norma) -> Vec<Achado> {
     let mut out = Vec::new();
@@ -432,10 +808,7 @@ pub fn analisar(n: &Norma) -> Vec<Achado> {
         }
         let ivs = intervalos(s);
         for iv in &ivs {
-            let (Some((min, _)), Some((max, _))) = (iv.min, iv.max) else {
-                continue;
-            };
-            if iv.n_limites == 1 && min <= max {
+            if iv.min.is_none() || iv.max.is_none() {
                 continue;
             }
             if intervalo_vazio(iv.min, iv.max) {
@@ -476,7 +849,7 @@ pub fn analisar(n: &Norma) -> Vec<Achado> {
         let primeiro = ivs
             .iter()
             .find(|iv| iv.ini < inicio)
-            .filter(|_| ivs.len() == 1)
+            .filter(|iv| ivs.iter().filter(|x| x.g == iv.g).count() == 1)
             .cloned();
         let iv = primeiro.unwrap_or(Intervalo {
             ini: 0,
@@ -485,15 +858,28 @@ pub fn analisar(n: &Norma) -> Vec<Achado> {
             min: None,
             max: None,
             n_limites: 0,
+            curta_data: false,
         });
         grupos.entry(chave).or_default().push((cam, linha, iv));
     }
     for (_, v) in grupos {
-        if v.len() < 2 || v.iter().any(|(_, _, iv)| iv.n_limites == 0) {
+        if v.len() < 2
+            || v.iter()
+                .any(|(_, _, iv)| iv.n_limites == 0 || iv.curta_data)
+        {
             continue;
         }
         let g = v[0].2.g;
         if v.iter().any(|(_, _, iv)| iv.g != g) {
+            continue;
+        }
+        if matches!(
+            g,
+            Grandeza::Dias | Grandeza::DiasUteis | Grandeza::Meses | Grandeza::Anos
+        ) && v
+            .iter()
+            .any(|(_, linha, _)| RE_PENA_TEMPO.is_match(&n.corpo[*linha - 1]))
+        {
             continue;
         }
         let qualificador_de =
@@ -526,25 +912,22 @@ pub fn analisar(n: &Norma) -> Vec<Achado> {
             (None, Some((m, _))) => m == cmin,
             (None, None) => false,
         });
-        let crescente = v.windows(2).all(|p| {
-            let (a, b) = (&p[0].2, &p[1].2);
-            let min_ok = match (a.min, b.min) {
-                (Some(x), Some(y)) => x.0 < y.0,
-                (None, Some(_)) => true,
-                _ => false,
-            };
-            let max_ok = match (a.max, b.max) {
-                (Some(x), Some(y)) => x.0 < y.0,
-                (Some(_), None) => true,
-                _ => false,
-            };
-            min_ok && max_ok
-        });
-        if bilaterais == 0 || !pontas_ok || !crescente {
+        let v = if estritamente_crescente(&v) {
+            v
+        } else {
+            let mut rev = v;
+            rev.reverse();
+            if estritamente_crescente(&rev) {
+                rev
+            } else {
+                continue;
+            }
+        };
+        if bilaterais == 0 || !pontas_ok {
             continue;
         }
         let fs: Vec<String> = v.iter().map(|(_, _, iv)| smt_restricao(iv)).collect();
-        let linha = v[0].1;
+        let linha = v.iter().map(|x| x.1).min().unwrap_or(v[0].1);
         let pai = v[0].0.rsplit_once('/').map_or("", |p| p.0).to_string();
         let resumo = v
             .iter()
@@ -929,5 +1312,136 @@ mod tests {
         let t = "Art. 1º Faixas:\n\nI - superior a R$ 0,00 e até R$ 100,00: A;\n\nII - superior a R$ 50,00 e até R$ 150,00: (Revogado);\n\nIII - superior a R$ 100,00 e até R$ 200,00: B.\n";
         let a = analisar(&parse(t));
         assert!(a.iter().all(|x| !x.tipo.contains("sobreposicao")), "{a:?}");
+    }
+
+    #[test]
+    fn percentuais_impossiveis_e_faixas() {
+        let t = "Art. 1º Aplica-se quando o teor for superior a 50% e inferior a 20%.\n";
+        let a = analisar(&parse(t));
+        assert_eq!(a.len(), 1, "{a:?}");
+        assert_eq!(a[0].tipo, "condicao-impossivel");
+        assert_eq!(a[0].grandeza, "percentual");
+        assert!(a[0].smt2.contains("(> x 5000)") && a[0].smt2.contains("(< x 2000)"));
+
+        let t = "Art. 1º Alíquotas:\n\nI - até 10%: faixa A;\n\nII - de 15 a 30%: faixa B;\n\nIII - a partir de 30%: faixa C.\n";
+        let a = analisar(&parse(t));
+        assert!(
+            a.iter()
+                .any(|x| x.tipo == "faixas-lacuna" && x.testemunha.as_deref() == Some("10,01%")),
+            "{a:?}"
+        );
+        assert!(
+            a.iter().any(|x| x.tipo == "faixas-sobreposicao-fronteira"
+                && x.testemunha.as_deref() == Some("30%")),
+            "{a:?}"
+        );
+    }
+
+    #[test]
+    fn percentuais_cabecalho_tabela_e_taxas_distintas_nao_falsificam() {
+        let t = "Art. 1º Tabela: Inferior a 40% Igual ou superior a 40% e inferior a 60% Igual ou superior a 60%.\n";
+        assert!(analisar(&parse(t)).is_empty());
+
+        let t = "Art. 1º A alíquota será reduzida de 20% a 10%.\n";
+        assert!(analisar(&parse(t)).is_empty());
+
+        let t = "Art. 1º Juros:\n\nI - de 1% a 2% ao mês;\n\nII - de 10% a 20% ao ano.\n";
+        assert!(analisar(&parse(t)).is_empty());
+
+        let t = "Art. 1º Taxa de até 10%/ano e superior a 20%/mês.\n";
+        assert!(analisar(&parse(t)).is_empty());
+
+        let t = "Art. 1º Bônus:\n\nI - para antecipações iguais ou superiores a 40% e inferiores a 60%: 30%;\n\nII - para antecipações iguais ou superiores a 60% e inferiores a 80%: 40%;\n\nIII - para antecipações iguais ou superiores a 80%: 50%.\n";
+        assert!(analisar(&parse(t)).is_empty());
+    }
+
+    #[test]
+    fn prazos_idades_e_salarios_minimos() {
+        let t = "Art. 1º Prazo superior a 60 (sessenta) dias e inferior a 30 (trinta) dias.\n";
+        let a = analisar(&parse(t));
+        assert_eq!(a.len(), 1, "{a:?}");
+        assert_eq!(a[0].tipo, "condicao-impossivel");
+        assert_eq!(a[0].grandeza, "prazo em dias");
+        assert!(a[0].smt2.contains("(> x 60)") && a[0].smt2.contains("(< x 30)"));
+
+        let t = "Art. 1º Prazo:\n\nI - até 10 dias úteis: fase 1;\n\nII - de 15 a 30 dias úteis: fase 2;\n\nIII - acima de 30 dias úteis: fase 3.\n";
+        let a = analisar(&parse(t));
+        assert_eq!(a.len(), 1, "{a:?}");
+        assert_eq!(a[0].tipo, "faixas-lacuna");
+        assert_eq!(a[0].testemunha.as_deref(), Some("11 dias úteis"));
+
+        let t = "Art. 1º Idades:\n\nI - até 12 anos: infantil;\n\nII - de 14 a 17 anos: juvenil;\n\nIII - acima de 17 anos: adulto.\n";
+        let a = analisar(&parse(t));
+        assert_eq!(a.len(), 1, "{a:?}");
+        assert_eq!(a[0].tipo, "faixas-lacuna-fronteira");
+        assert_eq!(a[0].testemunha.as_deref(), Some("13 anos"));
+
+        let t = "Art. 1º Renda familiar:\n\nI - até 2 salários mínimos: isento;\n\nII - de 3 a 5 salários mínimos: reduzido;\n\nIII - acima de 5 salários mínimos: integral.\n";
+        let a = analisar(&parse(t));
+        assert_eq!(a.len(), 1, "{a:?}");
+        assert_eq!(a[0].tipo, "faixas-lacuna-fronteira");
+        assert_eq!(a[0].testemunha.as_deref(), Some("2,01 salários mínimos"));
+
+        let t = "Art. 1º Renda superior a 5 salários-mínimos e inferior a 2 salários mínimos.\n";
+        let a = analisar(&parse(t));
+        assert_eq!(a.len(), 1, "{a:?}");
+        assert_eq!(a[0].tipo, "condicao-impossivel");
+        assert!(a[0].smt2.contains("(> x 500)") && a[0].smt2.contains("(< x 200)"));
+    }
+
+    #[test]
+    fn prazos_filtros_de_falso_positivo() {
+        for texto in [
+            "Art. 1º Convocar de 45 a 30 dias antes do término do mandato.\n",
+            "Art. 1º Despesas do exercício fiscal de 2027 até 30 dias da sanção.\n",
+            "Art. 1º Acima de 30 Até 10 dias do auto.\n",
+            "Art. 1º Pena de 30 a 10 dias-multa.\n",
+            "Art. 1º Prazo superior a 10 dias úteis e inferior a 10 dias.\n",
+            "Art. 1º Se da violência resulta:\nI - lesão grave, pena de reclusão de 7 a 18 anos;\nII - morte, pena de reclusão de 24 a 30 anos.\n",
+            "Art. 1º Frequência escolar:\na) 60%, de 4 anos a 6 anos de idade incompletos;\nb) 75%, de 6 anos a 18 anos de idade incompletos.\n",
+        ] {
+            assert!(analisar(&parse(texto)).is_empty(), "{texto}");
+        }
+    }
+
+    #[test]
+    fn datas_mesmo_mes_mesmo_ano_e_virada() {
+        let t = "Art. 1º No período entre os dias 25 e 10 de outubro de 2020.\n";
+        let a = analisar(&parse(t));
+        assert_eq!(a.len(), 1, "{a:?}");
+        assert_eq!(a[0].tipo, "condicao-impossivel");
+        assert_eq!(a[0].grandeza, "data");
+
+        let t = "Art. 1º Vigente desde 1º/01/2021 até 31/12/2020.\n";
+        let a = analisar(&parse(t));
+        assert_eq!(a.len(), 1, "{a:?}");
+        assert_eq!(a[0].tipo, "condicao-impossivel");
+
+        let t = "Art. 1º Recesso de 20 de dezembro a 20 de janeiro de 2020.\n";
+        assert!(analisar(&parse(t)).is_empty());
+
+        let t = "Art. 1º Revezamento:\n\nI - a primeira de 19 a 23 de dezembro de 2016;\n\nII - a segunda de 26 a 30 de dezembro de 2016.\n";
+        assert!(analisar(&parse(t)).is_empty());
+
+        let t = "Art. 1º Contratos:\n\nI - no período de 20 de junho de 1995 a 31 de dezembro de 1997;\n\nII - no período de 2 de janeiro de 1998 a 30 de junho de 2000.\n";
+        let a = analisar(&parse(t));
+        assert_eq!(a.len(), 1, "{a:?}");
+        assert_eq!(a[0].tipo, "faixas-lacuna-fronteira");
+        assert_eq!(a[0].testemunha.as_deref(), Some("01/01/1998"));
+    }
+
+    #[test]
+    fn faixas_decrescentes_e_consequencia_em_outra_grandeza() {
+        let t = "Art. 1º Alíquota:\n\nI - acima de 50%: A;\n\nII - de 25% a 50%: B;\n\nIII - até 20%: C.\n";
+        let a = analisar(&parse(t));
+        assert_eq!(a.len(), 1, "{a:?}");
+        assert_eq!(a[0].tipo, "faixas-lacuna");
+        assert_eq!(a[0].testemunha.as_deref(), Some("20,01%"));
+
+        let t = "Art. 1º Multas:\n\nI - até R$ 1.000,00, com prazo de até 30 dias;\n\nII - de R$ 2.000,00 a R$ 5.000,00, com prazo de até 60 dias;\n\nIII - acima de R$ 5.000,00, com prazo de até 90 dias.\n";
+        let a = analisar(&parse(t));
+        assert_eq!(a.len(), 1, "{a:?}");
+        assert_eq!(a[0].tipo, "faixas-lacuna");
+        assert_eq!(a[0].testemunha.as_deref(), Some("R$ 1.000,01"));
     }
 }
