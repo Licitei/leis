@@ -48,10 +48,10 @@ Arquivos grandes (`.sqlite`, `.parquet`, dumps `.jsonl`) **não são versionados
 
 ### Backends Parquet e fallback
 
-- Em `--formato auto` (padrão), o script gera `leis.sqlite` e tenta gerar os três arquivos `.parquet` com `pyarrow` (preferencial) ou `duckdb` (fallback).
-- Se nem `pyarrow` nem `duckdb` estiver instalado, o modo `auto` emite um aviso explícito em `stderr` e conclui normalmente apenas com `leis.sqlite`.
+- Em `--formato auto` (padrão), o script gera `leis.sqlite` e tenta gerar os três arquivos `.parquet` com `pyarrow` (preferencial, escrita em streaming lote a lote com baixo uso de memória) ou `duckdb` (fallback em banco temporário em disco, com `ORDER BY` explícito em cada `COPY`; consome mais espaço temporário e tempo que `pyarrow`).
+- Se nem `pyarrow` nem `duckdb` estiver instalado, o modo `auto` emite um aviso explícito em `stderr`, remove eventuais `.parquet` antigos gerenciados no diretório de saída e conclui normalmente apenas com `leis.sqlite`.
 - `--formato todos` ou `--formato parquet` falha com saída não-zero caso nenhum backend Parquet esteja disponível.
-- `--formato sqlite` gera somente `leis.sqlite`.
+- `--formato sqlite` gera somente `leis.sqlite` (removendo `.parquet` obsoletos do diretório reutilizado); `--formato parquet` remove `leis.sqlite` obsoleto do diretório reutilizado.
 
 ### Esquema das tabelas
 

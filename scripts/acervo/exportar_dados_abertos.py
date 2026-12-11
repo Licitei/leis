@@ -482,8 +482,11 @@ def _gravar_parquet_duckdb(
     import duckdb
 
     saidas: dict[str, Path] = {}
-    con = duckdb.connect(":memory:")
+    db_tmp = saida_dir / ".exportar-parquet.duckdb.tmp"
+    db_tmp.unlink(missing_ok=True)
+    con = duckdb.connect(str(db_tmp))
     try:
+        con.execute("SET threads = 1")
         con.execute("""
             CREATE TABLE normas (
                 id VARCHAR, caminho VARCHAR, esfera VARCHAR, uf VARCHAR, ibge VARCHAR,
@@ -526,12 +529,20 @@ def _gravar_parquet_duckdb(
                 [tuple(r[c] for c in COLUNAS_ERROS) for r in erros],
             )
 
-        for nome in ("normas", "dispositivos", "erros_confirmados"):
+        ordens = {
+            "normas": "ORDER BY caminho, id",
+            "dispositivos": "ORDER BY norma_caminho, ordem, id",
+            "erros_confirmados": "ORDER BY ref",
+        }
+        for nome, order_by in ordens.items():
             destino = saida_dir / f"{nome}.parquet"
             tmp = saida_dir / f".{nome}.parquet.tmp"
             escaped = str(tmp).replace("'", "''")
             try:
-                con.execute(f"COPY {nome} TO '{escaped}' (FORMAT PARQUET, COMPRESSION ZSTD)")
+                con.execute(
+                    f"COPY (SELECT * FROM {nome} {order_by}) TO '{escaped}' "
+                    "(FORMAT PARQUET, COMPRESSION ZSTD)"
+                )
                 os.replace(tmp, destino)
             except Exception:
                 tmp.unlink(missing_ok=True)
@@ -539,6 +550,8 @@ def _gravar_parquet_duckdb(
             saidas[nome] = destino
     finally:
         con.close()
+        db_tmp.unlink(missing_ok=True)
+        Path(f"{db_tmp}.wal").unlink(missing_ok=True)
     return saidas
 
 
@@ -597,20 +610,24 @@ def exportar(
         exportar_sqlite(sqlite_path, normas, dispositivos_path, erros, metadados, lote)
         arquivos_gerados["sqlite"] = str(sqlite_path)
         sha256_gerados["sqlite"] = sha256_arquivo(sqlite_path)
+    else:
+        (saida_dir / "leis.sqlite").unlink(missing_ok=True)
 
-    if quer_parquet:
-        if backend is None:
+    if quer_parquet and backend is not None:
+        pqs = exportar_parquet(saida_dir, backend, normas, dispositivos_path, erros, lote)
+        for k, p in pqs.items():
+            arquivos_gerados[f"parquet_{k}"] = str(p)
+            sha256_gerados[f"parquet_{k}"] = sha256_arquivo(p)
+    else:
+        for nome in ("normas", "dispositivos", "erros_confirmados"):
+            (saida_dir / f"{nome}.parquet").unlink(missing_ok=True)
+        if quer_parquet:
             aviso = (
                 "Parquet ignorado (fallback): nenhum backend (`pyarrow` ou `duckdb`) instalado. "
                 "Instale `pyarrow` ou `duckdb` para gerar `*.parquet`."
             )
             avisos.append(aviso)
             print(aviso, file=sys.stderr)
-        else:
-            pqs = exportar_parquet(saida_dir, backend, normas, dispositivos_path, erros, lote)
-            for k, p in pqs.items():
-                arquivos_gerados[f"parquet_{k}"] = str(p)
-                sha256_gerados[f"parquet_{k}"] = sha256_arquivo(p)
 
     return {
         "schema_versao": SCHEMA_VERSAO,

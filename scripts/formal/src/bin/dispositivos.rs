@@ -41,7 +41,7 @@ use estrutura::RotuloSegmento;
 use rayon::prelude::*;
 use regex::Regex;
 use serde::Serialize;
-use std::collections::{BTreeMap, HashMap};
+use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 use std::fs::File;
 use std::io::{BufWriter, Write};
 use std::path::{Path, PathBuf};
@@ -98,7 +98,7 @@ struct ItemDispositivo {
     vetado: bool,
 }
 
-#[derive(Default, Serialize)]
+#[derive(Debug, Default, Serialize)]
 struct ResumoContagens {
     normas_total: usize,
     normas_com_estrutura: usize,
@@ -218,9 +218,15 @@ fn coletar_arquivos(dir: &Path, out: &mut Vec<PathBuf>) -> Result<(), String> {
     Ok(())
 }
 
-fn caminho_relativo(raiz: &Path, path: &Path) -> String {
-    let rel = path.strip_prefix(raiz).unwrap_or(path);
-    rel.to_string_lossy().replace('\\', "/")
+fn caminho_relativo(raiz_canon: &Path, path_canon: &Path) -> Result<String, String> {
+    let rel = path_canon.strip_prefix(raiz_canon).map_err(|_| {
+        format!(
+            "arquivo {} está fora da raiz {}",
+            path_canon.display(),
+            raiz_canon.display()
+        )
+    })?;
+    Ok(rel.to_string_lossy().replace('\\', "/"))
 }
 
 fn detectar_esfera(norma_caminho: &str, norma_id: &str) -> String {
@@ -284,15 +290,15 @@ fn montar_id_estavel(norma_id: &str, seg: usize, caminho: &str, ocorrencia: usiz
     }
 }
 
-fn extrair_norma(raiz: &Path, path: &Path) -> Result<NormaExtraida, String> {
-    let texto = std::fs::read_to_string(path)
-        .map_err(|e| format!("erro ao ler {}: {e}", path.display()))?;
+fn extrair_norma(raiz_canon: &Path, path_canon: &Path) -> Result<NormaExtraida, String> {
+    let texto = std::fs::read_to_string(path_canon)
+        .map_err(|e| format!("erro ao ler {}: {e}", path_canon.display()))?;
     let norma = estrutura::parse(&texto);
-    let norma_id = path
+    let norma_id = path_canon
         .file_stem()
         .map(|s| s.to_string_lossy().into_owned())
-        .ok_or_else(|| format!("caminho sem file_stem: {}", path.display()))?;
-    let norma_caminho = caminho_relativo(raiz, path);
+        .ok_or_else(|| format!("caminho sem file_stem: {}", path_canon.display()))?;
+    let norma_caminho = caminho_relativo(raiz_canon, path_canon)?;
     let esfera = detectar_esfera(&norma_caminho, &norma_id);
 
     let mut ocorrencias: HashMap<(usize, String), usize> = HashMap::new();
@@ -392,15 +398,37 @@ fn executar(
     saida: Option<&Path>,
     resumo_path: Option<&Path>,
 ) -> Result<ResumoContagens, String> {
-    let mut paths = Vec::new();
+    let raiz_canon = std::fs::canonicalize(raiz)
+        .map_err(|e| format!("erro ao resolver raiz {}: {e}", raiz.display()))?;
+    let mut brutos = Vec::new();
     for d in dirs {
         if d.is_absolute() {
-            coletar_arquivos(d, &mut paths)?;
+            coletar_arquivos(d, &mut brutos)?;
         } else {
-            coletar_arquivos(&raiz.join(d), &mut paths)?;
+            coletar_arquivos(&raiz_canon.join(d), &mut brutos)?;
         }
     }
-    paths.sort_by_key(|p| caminho_relativo(raiz, p));
+    let mut unicos: BTreeSet<(String, PathBuf)> = BTreeSet::new();
+    for p in brutos {
+        let canon = std::fs::canonicalize(&p)
+            .map_err(|e| format!("erro ao resolver {}: {e}", p.display()))?;
+        let rel = caminho_relativo(&raiz_canon, &canon)?;
+        unicos.insert((rel, canon));
+    }
+    let mut stems_vistos: HashMap<String, String> = HashMap::with_capacity(unicos.len());
+    let mut paths: Vec<PathBuf> = Vec::with_capacity(unicos.len());
+    for (rel, canon) in unicos {
+        let stem = canon
+            .file_stem()
+            .map(|s| s.to_string_lossy().into_owned())
+            .ok_or_else(|| format!("caminho sem file_stem: {}", canon.display()))?;
+        if let Some(anterior) = stems_vistos.insert(stem.clone(), rel.clone()) {
+            return Err(format!(
+                "colisão de norma_id `{stem}` entre `{anterior}` e `{rel}`"
+            ));
+        }
+        paths.push(canon);
+    }
 
     let mut writer = saida.map(abrir_saida).transpose()?;
     let mut resumo = ResumoContagens {
@@ -411,9 +439,15 @@ fn executar(
     for lote in paths.chunks(TAMANHO_LOTE) {
         let extraidos: Vec<NormaExtraida> = lote
             .par_iter()
-            .map(|p| extrair_norma(raiz, p))
+            .map(|p| extrair_norma(&raiz_canon, p))
             .collect::<Result<Vec<_>, _>>()?;
         for item in &extraidos {
+            let mut ids_norma: HashSet<&str> = HashSet::with_capacity(item.dispositivos.len());
+            for d in &item.dispositivos {
+                if !ids_norma.insert(d.id.as_str()) {
+                    return Err(format!("colisão de id de dispositivo `{}`", d.id));
+                }
+            }
             registrar_no_resumo(&mut resumo, item);
             if let Some(w) = writer.as_mut() {
                 for d in &item.dispositivos {
@@ -604,5 +638,63 @@ mod tests {
         assert_eq!(linhas[8]["rotulo_segmento"], "anexo");
 
         std::fs::remove_dir_all(&base).unwrap();
+    }
+
+    #[test]
+    fn falha_em_colisao_de_norma_id() {
+        let base = dir_temp("colisao");
+        let fed = base.join("federal");
+        let est = base.join("estaduais/MG");
+        std::fs::create_dir_all(&fed).unwrap();
+        std::fs::create_dir_all(&est).unwrap();
+        std::fs::write(fed.join("x.md"), "Art. 1º Federal.\n").unwrap();
+        std::fs::write(est.join("x.md"), "Art. 1º Estadual.\n").unwrap();
+
+        let dirs = vec![PathBuf::from("federal"), PathBuf::from("estaduais")];
+        let err = executar(&base, &dirs, None, None).unwrap_err();
+        assert!(
+            err.contains("colisão de norma_id `x`"),
+            "erro inesperado: {err}"
+        );
+        std::fs::remove_dir_all(&base).unwrap();
+    }
+
+    #[test]
+    fn deduplica_diretorios_repetidos_e_normaliza_caminho_absoluto() {
+        let base = dir_temp("dedup");
+        let fora = dir_temp("fora");
+        let fed = base.join("federal");
+        std::fs::create_dir_all(&fed).unwrap();
+        std::fs::write(
+            fed.join("br-federal-lei-2026-01-01-9.md"),
+            "Art. 1º Único.\n",
+        )
+        .unwrap();
+        std::fs::write(
+            fora.join("br-federal-lei-2026-01-01-8.md"),
+            "Art. 1º Fora.\n",
+        )
+        .unwrap();
+
+        let saida = base.join("out.jsonl");
+        let dirs = vec![PathBuf::from("federal"), fed, PathBuf::from("federal")];
+        let resumo = executar(&base, &dirs, Some(&saida), None).unwrap();
+        assert_eq!(resumo.normas_total, 1);
+        assert_eq!(resumo.dispositivos_total, 1);
+        let linha: serde_json::Value =
+            serde_json::from_str(std::fs::read_to_string(&saida).unwrap().trim()).unwrap();
+        assert_eq!(
+            linha["norma_caminho"],
+            "federal/br-federal-lei-2026-01-01-9.md"
+        );
+
+        let err_fora = executar(&base, std::slice::from_ref(&fora), None, None).unwrap_err();
+        assert!(
+            err_fora.contains("está fora da raiz"),
+            "erro inesperado: {err_fora}"
+        );
+
+        std::fs::remove_dir_all(&base).unwrap();
+        std::fs::remove_dir_all(&fora).unwrap();
     }
 }

@@ -344,6 +344,90 @@ class ExportacaoDadosAbertos(unittest.TestCase):
             self.assertEqual(con.execute(f"SELECT COUNT(*) FROM read_parquet('{out / 'normas.parquet'}')").fetchone()[0], 3)
             self.assertEqual(con.execute(f"SELECT COUNT(*) FROM read_parquet('{out / 'dispositivos.parquet'}')").fetchone()[0], 4)
             self.assertEqual(con.execute(f"SELECT COUNT(*) FROM read_parquet('{out / 'erros_confirmados.parquet'}')").fetchone()[0], 2)
+            ids_a = [
+                r[0]
+                for r in con.execute(f"SELECT id FROM read_parquet('{out / 'dispositivos.parquet'}')").fetchall()
+            ]
+        finally:
+            con.close()
+
+        out_b, _ = self._exportar_em(
+            "pq_duckdb_b",
+            dispositivos_path=self.dispositivos_jsonl,
+            formato="parquet",
+            backend_parquet="duckdb",
+        )
+        con_b = duckdb.connect(":memory:")
+        try:
+            ids_b = [
+                r[0]
+                for r in con_b.execute(f"SELECT id FROM read_parquet('{out_b / 'dispositivos.parquet'}')").fetchall()
+            ]
+        finally:
+            con_b.close()
+        self.assertEqual(ids_a, ids_b)
+        self.assertEqual(
+            ids_a,
+            [
+                "br-mg-lei-2026-01-02-2#art:1",
+                "br-federal-lei-2026-01-01-1#art:1",
+                "br-federal-lei-2026-01-01-1#art:1/par:1",
+                "br-federal-lei-2026-01-01-1#art:1/par:1/inc:1",
+            ],
+        )
+
+    def test_reuso_diretorio_remove_artefatos_obsoletos(self) -> None:
+        out = Path(self.tmp.name) / "reuso_dir"
+        out.mkdir(parents=True, exist_ok=True)
+        for nome in ("normas.parquet", "dispositivos.parquet", "erros_confirmados.parquet"):
+            (out / nome).write_bytes(b"obsoleto")
+
+        buf = io.StringIO()
+        with redirect_stderr(buf):
+            eda.exportar(
+                normas_path=self.normas_gz,
+                verificados_path=self.verificados_jsonl,
+                saida_dir=out,
+                dispositivos_path=self.dispositivos_jsonl,
+                status_path=self.status_json,
+                formato="auto",
+                backend_parquet="nenhum",
+            )
+        self.assertTrue((out / "leis.sqlite").is_file())
+        for nome in ("normas.parquet", "dispositivos.parquet", "erros_confirmados.parquet"):
+            self.assertFalse((out / nome).exists(), f"{nome} obsoleto não foi removido")
+
+    def test_fk_dispositivo_orfao_falha(self) -> None:
+        orfao = Path(self.tmp.name) / "orfao.jsonl"
+        orfao.write_text(
+            json.dumps({
+                "id": "norma-inexistente#art:1",
+                "norma_id": "norma-inexistente",
+                "norma_caminho": "federal/norma-inexistente.md",
+                "esfera": "federal",
+                "caminho": "art:1",
+                "tipo": "artigo",
+                "segmento": 0,
+                "rotulo_segmento": "corpo",
+                "ordem": 1,
+                "linha": 1,
+                "revogado": False,
+                "vetado": False,
+            }) + "\n",
+            encoding="utf-8",
+        )
+        with self.assertRaises(sqlite3.IntegrityError):
+            self._exportar_em("fk_orfao", dispositivos_path=orfao, formato="sqlite")
+
+    def test_dispositivos_jsonl_gz(self) -> None:
+        disp_gz = Path(self.tmp.name) / "dispositivos.jsonl.gz"
+        with gzip.open(disp_gz, "wb") as gz:
+            gz.write(self.dispositivos_jsonl.read_bytes())
+        out, resumo = self._exportar_em("disp_gz", dispositivos_path=disp_gz, formato="sqlite")
+        self.assertEqual(resumo["contagens"]["dispositivos"], 4)
+        con = sqlite3.connect(str(out / "leis.sqlite"))
+        try:
+            self.assertEqual(con.execute("SELECT COUNT(*) FROM dispositivos").fetchone()[0], 4)
         finally:
             con.close()
 
