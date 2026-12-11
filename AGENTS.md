@@ -32,6 +32,15 @@ verificador em `scripts/formal` ou a documentação.
   `Option` e tuplas, sem `std`) com teorema de refinamento; não refaça em Lean
   o que o Kani já prova sobre o mesmo código. Mudou `nucleo-legal`, rode
   `gerar.py` e versione o `NucleoLegal.lean` regenerado.
+- **Enunciados protegidos (`scripts/formal/lean/Formal/Enunciados/`):** os
+  enunciados e definições dos teoremas jurídicos ficam congelados em
+  `Formal/Enunciados/` e são conferidos contra `Formal` por
+  `lake comparator` (`scripts/formal/lean/comparator.json`, com
+  `permitted_axioms = ["propext", "Quot.sound", "Classical.choice"]`, sem
+  `sorry`), além de `lake env leanchecker --fresh Formal` e `lake check`.
+  **Regra permanente:** agentes mexem só nas provas; alterar um enunciado em
+  `Formal/Enunciados/` exige PR separado explicando a mudança em português +
+  revisão do SWE 2.1.
 
 ## Erros confirmados e proveniência
 
@@ -51,7 +60,7 @@ verificador em `scripts/formal` ou a documentação.
   - varredura completa e `avaliar` com portão ok;
   - `revalidar_smt2.py` com `cvc5`;
   - `python3 scripts/formal/lean-aeneas/gerar.py --conferir` (binários `charon`/`aeneas` da revisão fixada em `lean-aeneas/lakefile.toml`) e `lake build` em `scripts/formal/lean-aeneas`, como em `.github/workflows/formal-aeneas.yml`;
-  - `lake build` em `scripts/formal/lean`, `python3 scripts/formal/verificar_ponte_lean.py` e `python3 scripts/formal/testes/test_cenarios_reforma.py`, como em `.github/workflows/formal-lean.yml` (se alterar cenários em Lean, regenere o JSON com `(cd scripts/formal/lean && lake exe --quiet cenarios) > results/cenarios-reforma.json`);
+  - `lake build`, `lake env leanchecker --fresh Formal`, `lake check` e `lake comparator` em `scripts/formal/lean`, `python3 scripts/formal/verificar_ponte_lean.py` e `python3 scripts/formal/testes/test_cenarios_reforma.py`, como em `.github/workflows/formal-lean.yml` (se alterar cenários em Lean, regenere o JSON com `(cd scripts/formal/lean && lake exe --quiet cenarios) > results/cenarios-reforma.json`);
   - scripts de `scripts/acervo/` (`conferir_caracteres.py --testar`, `conferir_provas.py --testar` e sem argumento, `conferir_transcricoes.py`, `python3 -m unittest discover -s scripts/acervo -p 'test_*.py'`, `cruzar_precedentes.py --conferir-doc`, `indice.py --conferir`) e `scripts/formal/testes/` (`conferir_docs.py`, `exportar_erros.py --conferir`, `python3 -m unittest discover -s scripts/formal/testes -p 'test_*.py'`, `preencher_proveniencia.py --conferir`, `pl/conferir.py`, `mutacao/conferir.py`).
 - Rode `ohmyrust gate --cwd scripts/formal` (binário instalado via
   `cargo install ohmyrust`). Relate o resultado exatamente como ele sai; não

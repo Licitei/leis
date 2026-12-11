@@ -132,7 +132,7 @@ inductive EventoNormativo where
   | disposicaoAPar (nova existente : NormaId) (data : Int)
   deriving DecidableEq
 
-private def maxDataRevogacao (norma : NormaId) (t : Int) : List EventoNormativo → Option Int
+def maxDataRevogacao (norma : NormaId) (t : Int) : List EventoNormativo → Option Int
   | [] => none
   | .revogacao _ alvo d :: rest =>
     let tail := maxDataRevogacao norma t rest
@@ -144,7 +144,7 @@ private def maxDataRevogacao (norma : NormaId) (t : Int) : List EventoNormativo 
       tail
   | _ :: rest => maxDataRevogacao norma t rest
 
-private def maxDataRestauracao (norma : NormaId) (t : Int) : List EventoNormativo → Option Int
+def maxDataRestauracao (norma : NormaId) (t : Int) : List EventoNormativo → Option Int
   | [] => none
   | .restauracaoExpressa _ alvo d :: rest =>
     let tail := maxDataRestauracao norma t rest
@@ -167,10 +167,10 @@ def vigenteEm (norma : NormaId) (inicioVigencia : Int) (eventos : List EventoNor
     | some _, none => false
     | some dRev, some dRest => decide (dRev ≤ dRest)
 
-private def foiRevogadaAte (norma : NormaId) (t : Int) (eventos : List EventoNormativo) : Bool :=
+def foiRevogadaAte (norma : NormaId) (t : Int) (eventos : List EventoNormativo) : Bool :=
   (maxDataRevogacao norma t eventos).isSome
 
-private def maxDataRevogacaoComRepristinacao (norma : NormaId) (t : Int)
+def maxDataRevogacaoComRepristinacao (norma : NormaId) (t : Int)
     (todos : List EventoNormativo) : List EventoNormativo → Option Int
   | [] => none
   | .revogacao revogadora alvo d :: rest =>

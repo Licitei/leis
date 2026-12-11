@@ -126,11 +126,22 @@ e suas garantias vêm do Kani e da prova Aeneas abaixo.
 ```sh
 cargo kani --manifest-path scripts/formal/Cargo.toml
 (cd scripts/formal/lean && lake build)     # imprime os axiomas de cada módulo
+(cd scripts/formal/lean && lake env leanchecker --fresh Formal)
+(cd scripts/formal/lean && lake check)    # requer bwrap (bubblewrap)
+(cd scripts/formal/lean && lake comparator)   # compara Formal contra Formal/Enunciados/ (comparator.json); requer bwrap
 python3 scripts/formal/verificar_ponte_lean.py
 python3 scripts/formal/testes/test_cenarios_reforma.py
 AENEAS_DIR=/caminho/do/release/aeneas python3 scripts/formal/lean-aeneas/gerar.py --conferir
 (cd scripts/formal/lean-aeneas && lake exe cache get && lake build)
 ```
+
+Os enunciados protegidos dos módulos jurídicos ficam em
+`scripts/formal/lean/Formal/Enunciados/` e são conferidos contra `Formal` por
+`lake comparator` usando `scripts/formal/lean/comparator.json`
+(`permitted_axioms = ["propext", "Quot.sound", "Classical.choice"]`, sem
+`sorry`). Agentes mexem apenas nas provas; alterar um enunciado ou definição em
+`Formal/Enunciados/` exige PR separado explicando a mudança em português e
+revisão do SWE 2.1.
 
 O `lake exe cache get` baixa o cache pré-compilado do Mathlib (alguns GB em
 disco); sem ele, o `lake build` de `lean-aeneas/` compila o Mathlib inteiro.
