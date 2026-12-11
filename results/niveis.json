@@ -67,7 +67,7 @@
   },
   "resumo": {
     "por_nivel": {
-      "kernel-lean": 154,
+      "kernel-lean": 195,
       "kernel-lean+aeneas": 34,
       "cvc5": 5,
       "kani": 24,
@@ -75,7 +75,7 @@
       "teste": 42,
       "revisado-por-ia": 0
     },
-    "total_itens": 267
+    "total_itens": 308
   },
   "itens": [
     {
@@ -553,6 +553,375 @@
       "nivel": "kernel-lean",
       "prova": true,
       "fonte": "scripts/formal/lean/Formal/Esferas.lean:507",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Habitacao.habitacao_lindb_art1par3_republicacao_reinicia",
+      "nome": "habitacao_lindb_art1par3_republicacao_reinicia",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Habitacao.lean:37",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Habitacao.habitacao_lindb_art1par4_republicacao_na_vigencia_nao_reinicia",
+      "nome": "habitacao_lindb_art1par4_republicacao_na_vigencia_nao_reinicia",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Habitacao.lean:46",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Habitacao.habitacao_lindb_art2par3_sem_repristinacao_automatica",
+      "nome": "habitacao_lindb_art2par3_sem_repristinacao_automatica",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Habitacao.lean:54",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Habitacao.habitacao_lindb_art2par3_repristinacao_expressa",
+      "nome": "habitacao_lindb_art2par3_repristinacao_expressa",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Habitacao.lean:60",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Habitacao.habitacao_divergencia_lindb_vs_repristinacao_automatica",
+      "nome": "habitacao_divergencia_lindb_vs_repristinacao_automatica",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Habitacao.lean:74",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Habitacao.habitacao_lindb_art1par4_correcao_como_lei_nova",
+      "nome": "habitacao_lindb_art1par4_correcao_como_lei_nova",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Habitacao.lean:82",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Habitacao.habitacao_cadeia_art182_sem_lacuna_nem_conflito_2021_2026",
+      "nome": "habitacao_cadeia_art182_sem_lacuna_nem_conflito_2021_2026",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Habitacao.lean:96",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Habitacao.habitacao_art55_cobertura_total_sem_lacuna",
+      "nome": "habitacao_art55_cobertura_total_sem_lacuna",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Habitacao.lean:114",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Habitacao.habitacao_art55_univoco_para_pregao_leilao_concurso",
+      "nome": "habitacao_art55_univoco_para_pregao_leilao_concurso",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Habitacao.lean:118",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Habitacao.habitacao_art55_classificacao_exaustiva_conflitos",
+      "nome": "habitacao_art55_classificacao_exaustiva_conflitos",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Habitacao.lean:122",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Habitacao.habitacao_art55_nucleo_conflito_equiv_prazosDistintos",
+      "nome": "habitacao_art55_nucleo_conflito_equiv_prazosDistintos",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Habitacao.lean:130",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Habitacao.habitacao_art55_politicas_concordam_sem_conflito",
+      "nome": "habitacao_art55_politicas_concordam_sem_conflito",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Habitacao.lean:135",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Habitacao.habitacao_art55_sensibilidade_politicas_divergencia_exata",
+      "nome": "habitacao_art55_sensibilidade_politicas_divergencia_exata",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Habitacao.lean:140",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Habitacao.semRecessoLongo_semFeriados",
+      "nome": "semRecessoLongo_semFeriados",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Habitacao.lean:149",
+      "visibilidade": "private"
+    },
+    {
+      "id": "Habitacao.habitacao_art183_dias_uteis_termina_em_dia_util",
+      "nome": "habitacao_art183_dias_uteis_termina_em_dia_util",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Habitacao.lean:164",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Habitacao.habitacao_art163iii_reabilitacao_antecipada",
+      "nome": "habitacao_art163iii_reabilitacao_antecipada",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Habitacao.lean:170",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Habitacao.habitacao_art156par3_multa_factibilidade",
+      "nome": "habitacao_art156par3_multa_factibilidade",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Habitacao.lean:178",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Habitacao.habitacao_colisao_deontica_art48I_vs_art48IV_lc238",
+      "nome": "habitacao_colisao_deontica_art48I_vs_art48IV_lc238",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Habitacao.lean:193",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Habitacao.habitacao_sensibilidade_politicas_art48_concordam_acima_teto_mei",
+      "nome": "habitacao_sensibilidade_politicas_art48_concordam_acima_teto_mei",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Habitacao.lean:202",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Habitacao.habitacao_empate_ficto_pregao_implica_geral",
+      "nome": "habitacao_empate_ficto_pregao_implica_geral",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Habitacao.lean:208",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Habitacao.habitacao_art75_consorcio_e_par7",
+      "nome": "habitacao_art75_consorcio_e_par7",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Habitacao.lean:213",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Habitacao.habitacao_cf_art24_par3_plena_sem_federal_no_topico",
+      "nome": "habitacao_cf_art24_par3_plena_sem_federal_no_topico",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Habitacao.lean:239",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Habitacao.habitacao_cf_art24_par4_suspensao_no_contrario",
+      "nome": "habitacao_cf_art24_par4_suspensao_no_contrario",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Habitacao.lean:252",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Habitacao.habitacao_cf_art24_par2_coexistencia_suplementar",
+      "nome": "habitacao_cf_art24_par2_coexistencia_suplementar",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Habitacao.lean:296",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Habitacao.habitacao_cf_art22_privativa_e_delegacao_lc",
+      "nome": "habitacao_cf_art22_privativa_e_delegacao_lc",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Habitacao.lean:313",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Habitacao.habitacao_cf_art30_II_suplementar_municipal_cede_a_superior_contraria",
+      "nome": "habitacao_cf_art30_II_suplementar_municipal_cede_a_superior_contraria",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Habitacao.lean:326",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Habitacao.habitacao_cf_art25_par1_art32_par1_residual_estado_e_df",
+      "nome": "habitacao_cf_art25_par1_art32_par1_residual_estado_e_df",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Habitacao.lean:339",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Habitacao.habitacao_transicao_vazia_fora_2026_2028",
+      "nome": "habitacao_transicao_vazia_fora_2026_2028",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Habitacao.lean:355",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Habitacao.habitacao_soma_ibs_cbs_2027_2028_neutra",
+      "nome": "habitacao_soma_ibs_cbs_2027_2028_neutra",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Habitacao.lean:361",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Habitacao.habitacao_reducao_vazia_fora_2029_2032",
+      "nome": "habitacao_reducao_vazia_fora_2029_2032",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Habitacao.lean:367",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Habitacao.habitacao_ec132_art23_vigencia_escalonada",
+      "nome": "habitacao_ec132_art23_vigencia_escalonada",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Habitacao.lean:373",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Habitacao.habitacao_lc214_art544_vigencia_vs_efeitos",
+      "nome": "habitacao_lc214_art544_vigencia_vs_efeitos",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Habitacao.lean:391",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Habitacao.habitacao_lc227_posterga_efeitos_lc214_art544_incIII",
+      "nome": "habitacao_lc227_posterga_efeitos_lc214_art544_incIII",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Habitacao.lean:406",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Habitacao.habitacao_lc227_revogacao_art181_e_efeitos_art182",
+      "nome": "habitacao_lc227_revogacao_art181_e_efeitos_art182",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Habitacao.lean:418",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Habitacao.habitacao_tabela_transicao_fecha_todo_ano",
+      "nome": "habitacao_tabela_transicao_fecha_todo_ano",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Habitacao.lean:452",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Habitacao.habitacao_cenario_rejeita_fora_do_escopo",
+      "nome": "habitacao_cenario_rejeita_fora_do_escopo",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Habitacao.lean:460",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Habitacao.habitacao_ano_teste_2026_neutro_apos_dispensa_ou_compensacao",
+      "nome": "habitacao_ano_teste_2026_neutro_apos_dispensa_ou_compensacao",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Habitacao.lean:470",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Habitacao.habitacao_cenario_empresa_nova_ibs_cbs_2026_vs_2027_universal",
+      "nome": "habitacao_cenario_empresa_nova_ibs_cbs_2026_vs_2027_universal",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Habitacao.lean:488",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Habitacao.habitacao_cenario_empresa_nova_carga_efetiva_2026_vs_2027_universal",
+      "nome": "habitacao_cenario_empresa_nova_carga_efetiva_2026_vs_2027_universal",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Habitacao.lean:497",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Habitacao.habitacao_cenario_simples_nacional_2026_isento_ibs_cbs",
+      "nome": "habitacao_cenario_simples_nacional_2026_isento_ibs_cbs",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Habitacao.lean:506",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Habitacao.habitacao_aliquota_residual_icms_iss_monotona_e_zera_2033",
+      "nome": "habitacao_aliquota_residual_icms_iss_monotona_e_zera_2033",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Habitacao.lean:516",
       "visibilidade": "public"
     },
     {
@@ -1335,7 +1704,7 @@
       "categoria": "teorema-lean",
       "nivel": "kernel-lean",
       "prova": true,
-      "fonte": "scripts/formal/lean/Formal/ReformaTributaria.lean:292",
+      "fonte": "scripts/formal/lean/Formal/ReformaTributaria.lean:291",
       "visibilidade": "public"
     },
     {
@@ -1344,7 +1713,7 @@
       "categoria": "teorema-lean",
       "nivel": "kernel-lean",
       "prova": true,
-      "fonte": "scripts/formal/lean/Formal/ReformaTributaria.lean:306",
+      "fonte": "scripts/formal/lean/Formal/ReformaTributaria.lean:305",
       "visibilidade": "public"
     },
     {
@@ -1353,7 +1722,7 @@
       "categoria": "teorema-lean",
       "nivel": "kernel-lean",
       "prova": true,
-      "fonte": "scripts/formal/lean/Formal/ReformaTributaria.lean:339",
+      "fonte": "scripts/formal/lean/Formal/ReformaTributaria.lean:338",
       "visibilidade": "public"
     },
     {
@@ -1362,7 +1731,7 @@
       "categoria": "teorema-lean",
       "nivel": "kernel-lean",
       "prova": true,
-      "fonte": "scripts/formal/lean/Formal/ReformaTributaria.lean:350",
+      "fonte": "scripts/formal/lean/Formal/ReformaTributaria.lean:349",
       "visibilidade": "public"
     },
     {
@@ -1371,7 +1740,7 @@
       "categoria": "teorema-lean",
       "nivel": "kernel-lean",
       "prova": true,
-      "fonte": "scripts/formal/lean/Formal/ReformaTributaria.lean:358",
+      "fonte": "scripts/formal/lean/Formal/ReformaTributaria.lean:357",
       "visibilidade": "public"
     },
     {
@@ -1380,7 +1749,7 @@
       "categoria": "teorema-lean",
       "nivel": "kernel-lean",
       "prova": true,
-      "fonte": "scripts/formal/lean/Formal/ReformaTributaria.lean:386",
+      "fonte": "scripts/formal/lean/Formal/ReformaTributaria.lean:385",
       "visibilidade": "public"
     },
     {
@@ -1389,7 +1758,7 @@
       "categoria": "teorema-lean",
       "nivel": "kernel-lean",
       "prova": true,
-      "fonte": "scripts/formal/lean/Formal/ReformaTributaria.lean:394",
+      "fonte": "scripts/formal/lean/Formal/ReformaTributaria.lean:393",
       "visibilidade": "public"
     },
     {
@@ -1398,7 +1767,7 @@
       "categoria": "teorema-lean",
       "nivel": "kernel-lean",
       "prova": true,
-      "fonte": "scripts/formal/lean/Formal/ReformaTributaria.lean:443",
+      "fonte": "scripts/formal/lean/Formal/ReformaTributaria.lean:442",
       "visibilidade": "public"
     },
     {
@@ -1407,7 +1776,7 @@
       "categoria": "teorema-lean",
       "nivel": "kernel-lean",
       "prova": true,
-      "fonte": "scripts/formal/lean/Formal/ReformaTributaria.lean:454",
+      "fonte": "scripts/formal/lean/Formal/ReformaTributaria.lean:453",
       "visibilidade": "public"
     },
     {
@@ -1416,7 +1785,7 @@
       "categoria": "teorema-lean",
       "nivel": "kernel-lean",
       "prova": true,
-      "fonte": "scripts/formal/lean/Formal/ReformaTributaria.lean:527",
+      "fonte": "scripts/formal/lean/Formal/ReformaTributaria.lean:526",
       "visibilidade": "public"
     },
     {
@@ -1425,7 +1794,7 @@
       "categoria": "teorema-lean",
       "nivel": "kernel-lean",
       "prova": true,
-      "fonte": "scripts/formal/lean/Formal/ReformaTributaria.lean:563",
+      "fonte": "scripts/formal/lean/Formal/ReformaTributaria.lean:562",
       "visibilidade": "public"
     },
     {
@@ -1434,7 +1803,7 @@
       "categoria": "teorema-lean",
       "nivel": "kernel-lean",
       "prova": true,
-      "fonte": "scripts/formal/lean/Formal/ReformaTributaria.lean:579",
+      "fonte": "scripts/formal/lean/Formal/ReformaTributaria.lean:578",
       "visibilidade": "public"
     },
     {
@@ -1443,7 +1812,7 @@
       "categoria": "teorema-lean",
       "nivel": "kernel-lean",
       "prova": true,
-      "fonte": "scripts/formal/lean/Formal/ReformaTributaria.lean:613",
+      "fonte": "scripts/formal/lean/Formal/ReformaTributaria.lean:612",
       "visibilidade": "public"
     },
     {
@@ -1452,7 +1821,7 @@
       "categoria": "teorema-lean",
       "nivel": "kernel-lean",
       "prova": true,
-      "fonte": "scripts/formal/lean/Formal/ReformaTributaria.lean:654",
+      "fonte": "scripts/formal/lean/Formal/ReformaTributaria.lean:653",
       "visibilidade": "public"
     },
     {
@@ -1461,7 +1830,7 @@
       "categoria": "teorema-lean",
       "nivel": "kernel-lean",
       "prova": true,
-      "fonte": "scripts/formal/lean/Formal/ReformaTributaria.lean:688",
+      "fonte": "scripts/formal/lean/Formal/ReformaTributaria.lean:687",
       "visibilidade": "public"
     },
     {

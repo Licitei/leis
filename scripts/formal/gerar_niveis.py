@@ -674,8 +674,10 @@ def renderizar_niveis_md(inventario: dict[str, object]) -> str:
     ]
     if not ias:
         out.append(
-            "Nenhum item possui o nível `revisado-por-ia` hoje (`scripts/formal/avaliacao/revisoes.jsonl` "
-            "ausente ou sem item com duas leituras independentes `A` e `B` em veredito `conforme`)."
+            "Nenhum item possui o nível `revisado-por-ia` neste inventário: nenhum registro em "
+            "`scripts/formal/avaliacao/revisoes.jsonl` cumpriu integralmente o protocolo de "
+            "`scripts/formal/avaliacao/conferir_revisoes.py` com validação contra `--textos-oficiais` "
+            "(leituras existentes sem `--textos-oficiais` permanecem bloqueadas, conforme `REVISAO.md`)."
         )
     else:
         out.extend([
