@@ -24,7 +24,7 @@ Abrange lacunas exploráveis ou brechas normativas em normas vigentes e qualquer
 Antes de notificar privadamente ou publicar em [`ERROS.md`](ERROS.md), todo achado precisa reunir:
 
 1. **Link oficial (`fonte_url`):** endereço da fonte oficial (Planalto, Câmara, Senado, Diário Oficial, assembleia legislativa ou portal municipal) conferido manualmente.
-2. **Trecho literal (`evidencia`):** transcrição exata do trecho tal como publicado na fonte oficial, separando erro da norma de defeito da cópia local (`erro-de-captura`, que fica fora de [`ERROS.md`](ERROS.md)).
+2. **Trecho literal (`evidencia`):** transcrição exata do trecho tal como publicado na fonte oficial, separando erro da norma de defeito da cópia local (`erro-de-captura`, que fica fora da lista de confirmados em [`ERROS.md`](ERROS.md)).
 3. **Distinção de método:** indicação clara entre verificação mecânica por regex/parser (com testes e conferência manual) e certificado SMT (`cvc5` sobre fórmula SMT-LIB 2 `QF_LIA`, restrito a `condicao-impossivel` e `faixas-*`).
 4. **Sem interpretação jurídica vinculante:** os achados apontam inconsistências objetivas de texto, número, data ou remissão, sem alegar interpretação jurídica vinculante nem declarar validade ou vigência oficial de norma.
 
@@ -32,6 +32,6 @@ Antes de notificar privadamente ou publicar em [`ERROS.md`](ERROS.md), todo acha
 
 Órgãos públicos ou leitores podem reportar erro de captura na cópia local, informar retificação oficial posterior (por exemplo, errata no DOU ou diário oficial) ou contestar um registro abrindo uma [issue no repositório](https://github.com/Licitei/leis/issues).
 
-- **Erro de captura:** constatado que a divergência existe apenas no Markdown local e não na fonte oficial, o caso passa para `erro-de-captura`, é removido de [`ERROS.md`](ERROS.md) e o arquivo local é corrigido.
+- **Erro de captura:** constatado que a divergência existe apenas no Markdown local e não na fonte oficial, o caso passa para `erro-de-captura`, é removido da lista de confirmados em [`ERROS.md`](ERROS.md) e o arquivo local é corrigido.
 - **Retificação oficial posterior:** publicada errata ou alteração oficial que corrija o dispositivo, o registro recebe a indicação correspondente (`corrigido_depois`) com a referência da fonte.
 - **Contestação:** registros contestados com base na fonte oficial são reavaliados e, quando improcedentes, retirados da lista de confirmados.

@@ -38,11 +38,14 @@ class TestDivulgacaoDoc(unittest.TestCase):
         self.assertIn("brechas normativas", lower)
         self.assertIn("tramitação", lower)
         self.assertIn("notificação prévia e privada", lower)
+        self.assertIn("órgão competente", lower)
+        self.assertIn("30 dias úteis", lower)
         self.assertIn("lint-pl", texto)
-        self.assertIn("fictícios", lower)
+        self.assertIn("projetos fictícios", lower)
 
         # Padrão de evidência
         self.assertIn("trecho literal", lower)
+        self.assertIn("lista de confirmados", lower)
         self.assertIn("regex/parser", texto)
         self.assertIn("cvc5", texto)
         self.assertIn("interpretação jurídica vinculante", lower)
@@ -50,6 +53,7 @@ class TestDivulgacaoDoc(unittest.TestCase):
         # Canal de correção e retratação
         self.assertIn("erro de captura", lower)
         self.assertIn("retificação oficial", lower)
+        self.assertIn("corrigido_depois", texto)
         self.assertIn("issue", lower)
 
     def test_nao_menciona_solver_proibido(self) -> None:
