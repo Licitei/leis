@@ -198,8 +198,10 @@ class TestBenchmarkIbsCbsArtefatos(unittest.TestCase):
         self.assertEqual(dados["recorte_normativo"], "pre_rsf_61_2026_ec132_lc214_lc227")
         self.assertIn("61/2026", dados["nota_rsf_61_2026"])
         self.assertIs(dados["calculadora_receita"]["proveniencia_clone_verificada"], True)
-        self.assertEqual(len(dados["calculadora_receita"]["jar_sha256"]), 64)
-        self.assertEqual(len(dados["calculadora_receita"]["banco_sqlite_sha256"]), 64)
+        self.assertIs(dados["calculadora_receita"]["banco_v0053_aplicada"], True)
+        self.assertEqual(dados["calculadora_receita"]["banco_aliquota_referencia_pos_2026"], 0)
+        self.assertNotIn("jar_sha256", dados["calculadora_receita"])
+        self.assertNotIn("banco_sqlite_sha256", dados["calculadora_receita"])
         self.assertEqual(dados["calculadora_receita"]["tag"], "1.7.3")
         cbs_2027 = next(
             r for r in dados["consultas_dados_abertos"] if r["ano"] == 2027 and r["tributo"] == "cbs"

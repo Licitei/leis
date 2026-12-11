@@ -26,6 +26,7 @@ import json
 import os
 import shutil
 import socket
+import sqlite3
 import subprocess
 import sys
 import time
@@ -523,8 +524,30 @@ def verificar_porta_livre(porta: int) -> None:
             ) from exc
 
 
-def verificar_proveniencia_clone(calculadora_dir: Path) -> tuple[str, bool, str | None, str | None]:
-    """Confere commit, árvore versionada limpa, V0053 e hashes SHA-256 do JAR/SQLite no clone local."""
+def verificar_banco_sqlite(db_path: Path) -> tuple[bool, int | None]:
+    """Inspeciona o SQLite efetivamente executado: confirma V0053 aplicada e conta registros pós-2026 em ALIQUOTA_REFERENCIA."""
+    if not db_path.is_file():
+        return False, None
+    con = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
+    try:
+        cur = con.cursor()
+        v0053_row = cur.execute(
+            "SELECT COUNT(*) FROM flyway_schema_history WHERE script LIKE '%V0053__ajustes_aliquotas.sql' AND success = 1"
+        ).fetchone()
+        pos_2026_row = cur.execute(
+            "SELECT COUNT(*) FROM ALIQUOTA_REFERENCIA WHERE ALRE_INICIO_VIGENCIA > '2026-12-31' OR ALRE_FIM_VIGENCIA IS NULL OR ALRE_FIM_VIGENCIA > '2026-12-31'"
+        ).fetchone()
+        v0053_aplicada = bool(v0053_row and int(v0053_row[0]) > 0)
+        pos_2026 = int(pos_2026_row[0]) if pos_2026_row else -1
+        return v0053_aplicada and pos_2026 == 0, pos_2026
+    except sqlite3.Error:
+        return False, None
+    finally:
+        con.close()
+
+
+def verificar_proveniencia_clone(calculadora_dir: Path) -> tuple[str, bool, int | None, str | None, str | None]:
+    """Confere commit, árvore versionada limpa, V0053 no clone e no SQLite efetivamente executado."""
     proc = subprocess.run(
         ["git", "-C", str(calculadora_dir), "rev-parse", "HEAD"],
         capture_output=True,
@@ -555,16 +578,17 @@ def verificar_proveniencia_clone(calculadora_dir: Path) -> tuple[str, bool, str 
             f"Clone {calculadora_dir} tem alterações locais em arquivos versionados; proveniência inválida."
         )
     v0053 = list(calculadora_dir.rglob("V0053__ajustes_aliquotas.sql"))
-    tem_v0053 = any(
+    tem_v0053_fonte = any(
         "ALIQUOTA_REFERENCIA" in txt and "2026-12-31" in txt
         for p in v0053
         for txt in [p.read_text(encoding="utf-8", errors="ignore").upper()]
     )
     jar = calculadora_dir / "target" / "api-regime-geral.jar"
     db = calculadora_dir / "calculadora" / "db" / "calculadora-pro.db"
+    db_v0053_ok, pos_2026 = verificar_banco_sqlite(db)
     jar_sha = sha256_arquivo(jar) if jar.is_file() else None
     db_sha = sha256_arquivo(db) if db.is_file() else None
-    return sha, tem_v0053, jar_sha, db_sha
+    return sha, (tem_v0053_fonte and db_v0053_ok), pos_2026, jar_sha, db_sha
 
 
 def executar_comparacao_com_cliente(
@@ -575,8 +599,7 @@ def executar_comparacao_com_cliente(
     commit_calculadora: str | None = CALCULADORA_COMMIT_SHA,
     proveniencia_verificada: bool = False,
     causa_v0053_verificada: bool = False,
-    jar_sha256: str | None = None,
-    banco_sqlite_sha256: str | None = None,
+    banco_aliquota_referencia_pos_2026: int | None = None,
 ) -> tuple[dict[str, Any], list[dict[str, str]]]:
     """Executa toda a bateria diferencial 2026–2028 usando um cliente (real ou sintético)."""
     versao_app: str | None = None
@@ -714,15 +737,16 @@ def executar_comparacao_com_cliente(
             "tag": tag_calculadora,
             "commit_sha": commit_calculadora,
             "proveniencia_clone_verificada": proveniencia_verificada,
+            "banco_v0053_aplicada": causa_v0053_verificada,
+            "banco_aliquota_referencia_pos_2026": banco_aliquota_referencia_pos_2026,
             "escopo_proveniencia": (
-                "Verifica commit git, árvore versionada limpa e migração V0053 no clone local, "
-                "e registra os hashes SHA-256 do JAR e do SQLite executados; não recompila o JAR "
-                "nem remigra o banco nesta invocação."
+                "Verifica commit git, árvore versionada limpa e V0053 no clone local, além de "
+                "inspecionar diretamente o SQLite executado (flyway_schema_history e ALIQUOTA_REFERENCIA); "
+                "hashes brutos do JAR/SQLite (dependentes de timestamps de build/Flyway) são emitidos "
+                "em stdout e omitidos deste JSON para preservar reprodutibilidade byte a byte."
                 if proveniencia_verificada
-                else "Instância externa via --base-url; clone local, JAR e SQLite não verificados."
+                else "Instância externa via --base-url; clone local e SQLite não verificados."
             ),
-            "jar_sha256": jar_sha256,
-            "banco_sqlite_sha256": banco_sqlite_sha256,
             "app_version_header": versao_app,
             "db_version_header": versao_db,
             "uf_referencia": UF_PADRAO,
@@ -935,10 +959,11 @@ def main(argv: list[str] | None = None) -> int:
             sha_exec: str | None = "nao-verificado-servidor-externo"
             prov_ok = False
             v0053_ok = False
+            pos_2026_count: int | None = None
             jar_sha = None
             db_sha = None
         else:
-            sha_exec, v0053_ok, jar_sha, db_sha = verificar_proveniencia_clone(args.calculadora_dir)
+            sha_exec, v0053_ok, pos_2026_count, jar_sha, db_sha = verificar_proveniencia_clone(args.calculadora_dir)
             tag_exec = CALCULADORA_TAG
             prov_ok = True
             proc, base_url = iniciar_calculadora_local(args.calculadora_dir, args.porta, args.java_bin)
@@ -951,9 +976,10 @@ def main(argv: list[str] | None = None) -> int:
             commit_calculadora=sha_exec,
             proveniencia_verificada=prov_ok,
             causa_v0053_verificada=v0053_ok,
-            jar_sha256=jar_sha,
-            banco_sqlite_sha256=db_sha,
+            banco_aliquota_referencia_pos_2026=pos_2026_count,
         )
+        if prov_ok and jar_sha and db_sha:
+            print(f"artefatos locais executados: jar_sha256={jar_sha[:16]}..., sqlite_sha256={db_sha[:16]}...")
         if prov_ok:
             hdr_app = relatorio["calculadora_receita"]["app_version_header"]
             hdr_db = relatorio["calculadora_receita"]["db_version_header"]
