@@ -49,6 +49,36 @@
         "bytes": 12538
       },
       {
+        "caminho": "scripts/formal/lean/Formal/Enunciados.lean",
+        "sha256": "4a12d0e544c8cb3834834b94cd7b46551709b873950817d696d61f89315a311e",
+        "bytes": 182
+      },
+      {
+        "caminho": "scripts/formal/lean/Formal/Enunciados/DispensaMEEPP.lean",
+        "sha256": "ec9a91342d6a9626a311669b5b8dc957dae57de6cf95fbd49d8c222cbcb87533",
+        "bytes": 10384
+      },
+      {
+        "caminho": "scripts/formal/lean/Formal/Enunciados/Esferas.lean",
+        "sha256": "6a546a5b497be7a41d47236a6e4c2678c9eb1618ca6bf07f4247d55de3e0923a",
+        "bytes": 10866
+      },
+      {
+        "caminho": "scripts/formal/lean/Formal/Enunciados/Licitacoes.lean",
+        "sha256": "ed421ed0876f18b5ac0e7b96065adf6aaf600b7986d6964b07615b530211fffe",
+        "bytes": 23797
+      },
+      {
+        "caminho": "scripts/formal/lean/Formal/Enunciados/Lindb.lean",
+        "sha256": "7a1946bf0cabc0a6875450ae76b8349b3af9cc33e837fd3c0f782902edf886ba",
+        "bytes": 6466
+      },
+      {
+        "caminho": "scripts/formal/lean/Formal/Enunciados/ReformaTributaria.lean",
+        "sha256": "8b684f438662591ef62aca0c463ad967bb1500f1e096915712701209d491b7e2",
+        "bytes": 33929
+      },
+      {
         "caminho": "scripts/formal/lean/Formal/Esferas.lean",
         "sha256": "c6e3ec06d97f8faa1ce8c91fb3a23cf4088b9100e3b9e49177f3fe5c21efeabe",
         "bytes": 24930
@@ -60,8 +90,8 @@
       },
       {
         "caminho": "scripts/formal/lean/Formal/Lindb.lean",
-        "sha256": "6b0e4af8d8145a201e9783955280e9de098da0f2ccf9ed47ceed6a29af58d211",
-        "bytes": 19864
+        "sha256": "253aa9f830223aa69f6ad432cf5e027ec8c4d814d3404906e7be202ca5007f08",
+        "bytes": 19832
       },
       {
         "caminho": "scripts/formal/lean/Formal/Nucleo.lean",
