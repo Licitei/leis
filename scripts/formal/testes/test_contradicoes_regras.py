@@ -40,7 +40,22 @@ MODULOS_ESPERADOS = [
 TERMO_SOLVER = "z" + "3"
 TERMO_LEG_1 = "formalizamos " + "a legislação"
 TERMO_LEG_2 = "formalizamos " + "a legislacao"
-PADRAO_CAMINHO_LOCAL = re.compile(r"(/" + r"home/|/" + r"Users/|[A-Za-z]:\\\\)")
+PADRAO_CAMINHO_LOCAL = re.compile(r"(/" + r"home/|/" + r"Users/|[A-Za-z]:\\)")
+
+
+def dir_temporario() -> Path:
+    tmp_raiz = Path("/tmp").resolve()
+    base = os.environ.get("TMPDIR")
+    if base:
+        cand = Path(base).resolve()
+        if cand != tmp_raiz and not cand.is_relative_to(tmp_raiz):
+            cand.mkdir(parents=True, exist_ok=True)
+            return cand
+    p = (Path.home() / ".cache/ci-tmp").resolve()
+    if p == tmp_raiz or p.is_relative_to(tmp_raiz):
+        raise RuntimeError("diretório temporário não pode ficar sob /tmp")
+    p.mkdir(parents=True, exist_ok=True)
+    return p
 
 
 class TestContradicoesRegras(unittest.TestCase):
@@ -71,7 +86,7 @@ class TestContradicoesRegras(unittest.TestCase):
         original = JSON_SAIDA.read_text(encoding="utf-8")
         mutado = original.replace('"sem_conflito": true', '"sem_conflito": false', 1)
         self.assertNotEqual(original, mutado)
-        with tempfile.TemporaryDirectory() as tmpdir:
+        with tempfile.TemporaryDirectory(dir=dir_temporario()) as tmpdir:
             alvo = Path(tmpdir) / "contradicoes-regras.json"
             alvo.write_text(mutado, encoding="utf-8")
             proc = subprocess.run(

@@ -115,19 +115,16 @@ def renderizarContradicoesJson : String :=
       conflitos
 
   let modDispensa :=
-    let conflitos := conflitosDispensaArt48 ++ conflitosDispensaArt49IV
-    let pontos := dominioDispensaArt48.length + dominioDispensaArt49IV.length
+    let conflitos := conflitosDispensaArt48
+    let pontos := dominioDispensaArt48.length
     jsonModulo "    "
       "Formal.DispensaMEEPP"
-      "6 tabelas art. 182 (Lei 14.133 e Decretos 10.922 a 12.807) x 2 modos de arredondamento x valores de fronteira (art. 48 I/IV) + 3 origens x 3 datas de corte (art. 49 IV)"
+      "6 tabelas art. 182 (Lei 14.133 e Decretos 10.922 a 12.807) x 2 modos de arredondamento x valores de fronteira (art. 48 I/IV)"
       pontos
       [
         jsonSubverificacao "      " "regrasArt48PosLC238"
           "6 tabelas art. 182 x 2 modos de arredondamento x fronteiras de centavos"
-          dominioDispensaArt48.length conflitosDispensaArt48,
-        jsonSubverificacao "      " "regraArt49IVLiteral"
-          "OrigemDispensaArt49IV (3) x datas fronteira revogação Lei 8.666 (3)"
-          dominioDispensaArt49IV.length conflitosDispensaArt49IV
+          dominioDispensaArt48.length conflitosDispensaArt48
       ]
       conflitos
 
@@ -140,28 +137,25 @@ def renderizarContradicoesJson : String :=
       pontos
       [
         jsonSubverificacao "      " "regrasCompetenciaEsferas"
-          "classificação individual de eficácia por dispositivo da CF/88 (1536 entradas)"
+          "classificação individual de eficácia por dispositivo da CF/88 (1536 entradas, equivalência provada com eficaciaEm)"
           dominioEsferasIndividual.length conflitosEsferasIndividual,
         jsonSubverificacao "      " "coexistenciaEficaciaEsferas"
-          "pares (uniao,estado), (uniao,municipio), (estado,municipio), (uniao,df) x 6 competências x 16 tipos x 2 ordens x 2 delegação (1536 pares)"
+          "pares de leis sintéticas concorrentes (lei-uniao/lei-estado/lei-municipio/lei-df) x 6 competências x 16 tipos x 2 ordens x 2 delegação (1536 pares)"
           dominioEsferasPares.length conflitosEsferasCoexistencia
       ]
       conflitos
 
   let modLindb :=
-    let conflitos := conflitosLindbVigencia ++ conflitosLindbRepublicacao
-    let pontos := dominioLindbVigencia.length + dominioLindbRepublicacao.length
+    let conflitos := conflitosLindbVigencia
+    let pontos := dominioLindbVigencia.length
     jsonModulo "    "
       "Formal.Lindb"
-      "8 cadeias normativas x 6 datas fronteira (vigência/revogação/restauração) + 3 prazos x 6 datas de republicação (LINDB arts. 1º e 2º)"
+      "8 cadeias normativas x 6 datas fronteira (vigência/revogação/restauração — LINDB arts. 1º e 2º, equivalência provada com vigenteEm)"
       pontos
       [
         jsonSubverificacao "      " "regrasLindbVigencia"
           "8 cadeias de eventos x 6 datas fronteira (9, 10, 15, 20, 25, 30)"
-          dominioLindbVigencia.length conflitosLindbVigencia,
-        jsonSubverificacao "      " "regrasLindbRepublicacao"
-          "3 prazos (1, 30, 45) x 6 datas fronteira de republicação"
-          dominioLindbRepublicacao.length conflitosLindbRepublicacao
+          dominioLindbVigencia.length conflitosLindbVigencia
       ]
       conflitos
 

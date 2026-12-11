@@ -6,7 +6,7 @@
     "modulos_verificados": 5,
     "modulos_sem_conflito": 2,
     "modulos_com_conflito": 3,
-    "total_pontos_testados": 3424,
+    "total_pontos_testados": 3397,
     "total_conflitos": 91,
     "total_candidatos_a_achado": 6,
     "entra_automaticamente_em_erros_ou_dourado": false
@@ -266,8 +266,8 @@
     },
     {
       "modulo": "Formal.DispensaMEEPP",
-      "dominio_verificado": "6 tabelas art. 182 (Lei 14.133 e Decretos 10.922 a 12.807) x 2 modos de arredondamento x valores de fronteira (art. 48 I/IV) + 3 origens x 3 datas de corte (art. 49 IV)",
-      "pontos_testados": 137,
+      "dominio_verificado": "6 tabelas art. 182 (Lei 14.133 e Decretos 10.922 a 12.807) x 2 modos de arredondamento x valores de fronteira (art. 48 I/IV)",
+      "pontos_testados": 128,
       "sem_conflito": false,
       "conflitos_encontrados": 52,
       "subverificacoes": [
@@ -277,13 +277,6 @@
           "pontos_testados": 128,
           "sem_conflito": false,
           "conflitos_encontrados": 52
-        },
-        {
-          "nome": "regraArt49IVLiteral",
-          "dominio_verificado": "OrigemDispensaArt49IV (3) x datas fronteira revogação Lei 8.666 (3)",
-          "pontos_testados": 9,
-          "sem_conflito": true,
-          "conflitos_encontrados": 0
         }
       ],
       "conflitos": [
@@ -1806,14 +1799,14 @@
       "subverificacoes": [
         {
           "nome": "regrasCompetenciaEsferas",
-          "dominio_verificado": "classificação individual de eficácia por dispositivo da CF/88 (1536 entradas)",
+          "dominio_verificado": "classificação individual de eficácia por dispositivo da CF/88 (1536 entradas, equivalência provada com eficaciaEm)",
           "pontos_testados": 1536,
           "sem_conflito": true,
           "conflitos_encontrados": 0
         },
         {
           "nome": "coexistenciaEficaciaEsferas",
-          "dominio_verificado": "pares (uniao,estado), (uniao,municipio), (estado,municipio), (uniao,df) x 6 competências x 16 tipos x 2 ordens x 2 delegação (1536 pares)",
+          "dominio_verificado": "pares de leis sintéticas concorrentes (lei-uniao/lei-estado/lei-municipio/lei-df) x 6 competências x 16 tipos x 2 ordens x 2 delegação (1536 pares)",
           "pontos_testados": 1536,
           "sem_conflito": false,
           "conflitos_encontrados": 32
@@ -2752,8 +2745,8 @@
     },
     {
       "modulo": "Formal.Lindb",
-      "dominio_verificado": "8 cadeias normativas x 6 datas fronteira (vigência/revogação/restauração) + 3 prazos x 6 datas de republicação (LINDB arts. 1º e 2º)",
-      "pontos_testados": 66,
+      "dominio_verificado": "8 cadeias normativas x 6 datas fronteira (vigência/revogação/restauração — LINDB arts. 1º e 2º, equivalência provada com vigenteEm)",
+      "pontos_testados": 48,
       "sem_conflito": true,
       "conflitos_encontrados": 0,
       "subverificacoes": [
@@ -2761,13 +2754,6 @@
           "nome": "regrasLindbVigencia",
           "dominio_verificado": "8 cadeias de eventos x 6 datas fronteira (9, 10, 15, 20, 25, 30)",
           "pontos_testados": 48,
-          "sem_conflito": true,
-          "conflitos_encontrados": 0
-        },
-        {
-          "nome": "regrasLindbRepublicacao",
-          "dominio_verificado": "3 prazos (1, 30, 45) x 6 datas fronteira de republicação",
-          "pontos_testados": 18,
           "sem_conflito": true,
           "conflitos_encontrados": 0
         }

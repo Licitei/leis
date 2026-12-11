@@ -36,8 +36,9 @@ TERMOS_PROIBIDOS = (
     TERMO_SOLVER_ANTIGO,
     "formalizamos " + "a legislação",
     "formalizamos " + "a legislacao",
+    " b" + "ll ",
 )
-PADRAO_CAMINHO_LOCAL = re.compile(r"(/" + r"home/|/" + r"Users/|[A-Za-z]:\\\\)")
+PADRAO_CAMINHO_LOCAL = re.compile(r"(/" + r"home/|/" + r"Users/|[A-Za-z]:\\)")
 
 
 def localizar_lake() -> str:

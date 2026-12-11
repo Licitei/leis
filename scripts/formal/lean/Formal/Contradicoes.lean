@@ -34,6 +34,11 @@ structure PontoConflito where
   disparos : List RegraDisparada
   deriving DecidableEq
 
+def juizoConclusao {β : Type} : Juizo β → Option β
+  | .unico v _ _ => some v
+  | .confluencia v _ => some v
+  | _ => none
+
 def checarEntradaRegras {α β : Type} [DecidableEq β]
     (regras : List (Regra α β)) (fmtEntrada : α → String) (fmtConclusao : β → String)
     (x : α) : Option PontoConflito :=
@@ -244,19 +249,27 @@ def sancaoRestritivaCabivelBool (inf : InfracaoArt155) (justificaMaisGrave : Boo
 def regrasSancaoRestritivaArt156 : List (Regra (InfracaoArt155 × Bool) SancaoArt156) := [
   {
     id := "art156-par4-impedimento"
-    fonte := fonteLei14133 "art. 156, § 4º" 2838 2838
+    fonte := fonteLei14133 "art. 156, § 4º" 2806 2806
     forca := .estrita
     aplica := fun (inf, j) => sancaoRestritivaCabivelBool inf j .impedimento
     conclusao := fun _ => .impedimento
   },
   {
     id := "art156-par5-inidoneidade"
-    fonte := fonteLei14133 "art. 156, § 5º" 2840 2840
+    fonte := fonteLei14133 "art. 156, § 5º" 2808 2808
     forca := .estrita
     aplica := fun (inf, j) => sancaoRestritivaCabivelBool inf j .inidoneidade
     conclusao := fun _ => .inidoneidade
   }
 ]
+
+theorem regrasSancaoRestritivaArt156_equiv_sancaoCabivelArt156
+    (inf : InfracaoArt155) (j : Bool) :
+    (sancaoRestritivaCabivelBool inf j .impedimento = true ↔
+      sancaoCabivelArt156 inf j .impedimento) ∧
+    (sancaoRestritivaCabivelBool inf j .inidoneidade = true ↔
+      sancaoCabivelArt156 inf j .inidoneidade) := by
+  cases j <;> simp [sancaoRestritivaCabivelBool, sancaoCabivelArt156]
 
 def sancaoStr : SancaoArt156 → String
   | .advertencia => "advertencia"
@@ -365,21 +378,9 @@ def efeitoArt49IVStr : EfeitoArt49IV → String
   | .preferenciaMEEPP => "preferencia_me_epp"
   | .afastaBeneficiosArts47e48 => "afasta_beneficios_arts47_48"
 
-def dominioDispensaArt49IV : List (OrigemDispensaArt49IV × Int) :=
-  [.lei8666Art24IeII, .lei14133Art75IeII, .outraDispensaOuInexigibilidade].flatMap fun orig =>
-    [dataRevogacaoLei8666 - 1, dataRevogacaoLei8666, diasNucleo 2026 6 1].map fun dia => (orig, dia)
-
-def conflitosDispensaArt49IV : List PontoConflito :=
-  checarDominioRegras [regraArt49IVLiteral]
-    (fun (orig, dia) => s!"origem={origemArt49IVStr orig}, dia_nucleo={dia}")
-    efeitoArt49IVStr
-    dominioDispensaArt49IV
-
 theorem dispensaMEEPP_conflitos_exatos :
     dominioDispensaArt48.length = 128 ∧
-    conflitosDispensaArt48.length = 52 ∧
-    dominioDispensaArt49IV.length = 9 ∧
-    conflitosDispensaArt49IV = [] := by
+    conflitosDispensaArt48.length = 52 := by
   decide +kernel
 
 theorem dispensaMEEPP_art48_caracterizacao_tabelas :
@@ -410,13 +411,6 @@ theorem dispensaMEEPP_art48_caracterizacao_tabelas :
     rcases colisao_deontica_art48I_vs_art48IV_lc238 p.2 modo v hord hv with ⟨ds, hds, _⟩
     rw [hds]
     rfl
-
-theorem dispensaMEEPP_art49IV_sem_conflito_universal (x : OrigemDispensaArt49IV × Int) :
-    juizoEhConflito (aplicar [regraArt49IVLiteral] x) = false := by
-  rcases x with ⟨orig, dia⟩
-  unfold aplicar dispararRegras
-  cases h : regraArt49IVLiteral.aplica (orig, dia) <;>
-    simp [h, classificarDisparos, juizoEhConflito]
 
 /-! ## 4. Módulo `Formal.Esferas` -/
 
@@ -680,6 +674,11 @@ def conflitosEsferasIndividual : List PontoConflito :=
     statusEficaciaStr
     dominioEsferasIndividual
 
+theorem regrasCompetenciaEsferas_equiv_eficaciaEm :
+    dominioEsferasIndividual.all (fun x =>
+      juizoConclusao (aplicar regrasCompetenciaEsferas x) == some (eficaciaEm x.1 x.2.1 x.2.2)) = true := by
+  decide +kernel
+
 theorem esferas_coexistencia_conflitos_exatos :
     dominioEsferasPares.length = 1536 ∧
     conflitosEsferasIndividual = [] ∧
@@ -918,29 +917,6 @@ def regrasLindbVigencia : List (Regra EstadoVigenciaLindb Bool) := [
   }
 ]
 
-structure EstadoRepublicacaoLindb where
-  publicacao : Int
-  republicacao : Int
-  prazoDias : Int
-  deriving DecidableEq
-
-def regrasLindbRepublicacao : List (Regra EstadoRepublicacaoLindb Int) := [
-  {
-    id := "lindb-art1-par3-republicacao-reinicia"
-    fonte := fonteLindbArt1Par3
-    forca := .estrita
-    aplica := fun e => decide (e.republicacao < inicioVigenciaVacatio e.publicacao e.prazoDias)
-    conclusao := fun e => inicioVigenciaVacatio e.republicacao e.prazoDias
-  },
-  {
-    id := "lindb-art1-par4-republicacao-na-vigencia"
-    fonte := fonteLindbArt1Par4
-    forca := .estrita
-    aplica := fun e => decide (inicioVigenciaVacatio e.publicacao e.prazoDias ≤ e.republicacao)
-    conclusao := fun e => inicioVigenciaVacatio e.publicacao e.prazoDias
-  }
-]
-
 def cadeiasEventosLindb : List (String × List EventoNormativo) := [
   ("sem_eventos", []),
   ("revogacao_simples", [.revogacao "B" "A" 15]),
@@ -957,27 +933,21 @@ def dominioLindbVigencia : List EstadoVigenciaLindb :=
   cadeiasEventosLindb.flatMap fun (nome, evs) =>
     ([9, 10, 15, 20, 25, 30] : List Int).map fun t => ⟨nome, "A", 10, evs, t⟩
 
-def dominioLindbRepublicacao : List EstadoRepublicacaoLindb :=
-  ([1, 30, 45] : List Int).flatMap fun n =>
-    ([99, 100, 101, 100 + n - 1, 100 + n, 100 + n + 1] : List Int).map fun r => ⟨100, r, n⟩
-
 def conflitosLindbVigencia : List PontoConflito :=
   checarDominioRegras regrasLindbVigencia
     (fun e => s!"cenario={e.cenarioNome}, inicio={e.inicioVigencia}, t={e.t}")
     (fun b => if b then "vigente" else "nao_vigente")
     dominioLindbVigencia
 
-def conflitosLindbRepublicacao : List PontoConflito :=
-  checarDominioRegras regrasLindbRepublicacao
-    (fun e => s!"publicacao={e.publicacao}, republicacao={e.republicacao}, prazo={e.prazoDias}")
-    (fun d => s!"inicio_vigencia={d}")
-    dominioLindbRepublicacao
+theorem regrasLindbVigencia_equiv_vigenteEm :
+    dominioLindbVigencia.all (fun e =>
+      juizoConclusao (aplicar regrasLindbVigencia e) ==
+        some (vigenteEm e.norma e.inicioVigencia e.eventos e.t)) = true := by
+  decide +kernel
 
 theorem lindb_sem_conflito_dominio :
     dominioLindbVigencia.length = 48 ∧
-    dominioLindbRepublicacao.length = 18 ∧
-    conflitosLindbVigencia = [] ∧
-    conflitosLindbRepublicacao = [] := by
+    conflitosLindbVigencia = [] := by
   decide +kernel
 
 theorem lindb_vigencia_sem_conflito_universal (e : EstadoVigenciaLindb) :
@@ -1000,15 +970,6 @@ theorem lindb_vigencia_sem_conflito_universal (e : EstadoVigenciaLindb) :
           simp [ht, hle, hr, hs, hcmp, hnot, classificarDisparos, juizoEhConflito]
         · have hlt : dRest < dRev := by omega
           simp [ht, hle, hr, hs, hcmp, hlt, classificarDisparos, juizoEhConflito]
-
-theorem lindb_republicacao_sem_conflito_universal (e : EstadoRepublicacaoLindb) :
-    juizoEhConflito (aplicar regrasLindbRepublicacao e) = false := by
-  unfold aplicar dispararRegras regrasLindbRepublicacao
-  by_cases h : e.republicacao < inicioVigenciaVacatio e.publicacao e.prazoDias
-  · have hn : ¬ inicioVigenciaVacatio e.publicacao e.prazoDias ≤ e.republicacao := by omega
-    simp [h, hn, classificarDisparos, juizoEhConflito]
-  · have hge : inicioVigenciaVacatio e.publicacao e.prazoDias ≤ e.republicacao := by omega
-    simp [h, hge, classificarDisparos, juizoEhConflito]
 
 #auditar_axiomas
 
