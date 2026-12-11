@@ -18,7 +18,7 @@ domínio declarado:
 - validade de datas do calendário gregoriano, inclusive bissextos, e continuidade na virada de mês e de ano;
 - soma de meses (Lei 810/1949), vacatio em dias e intervalos semiabertos de vigência (`em_intervalo_half_open`);
 - conjunção de limites (`mais_restritivo` / `satisfaz`), vacuidade (`intervalo_vazio`), interseção (`intervalo_intersecao`) e lacuna (`intervalo_buraco`) de intervalos inteiros;
-- conversão canônica de romanos (1 a 3999) e formatação em reais.
+- conversão canônica de romanos (1 a 3999), escala em centésimos sem overflow (`escalar_centimos`) e formatação em reais e decimais (`formatar_reais`, `formatar_decimal_br`).
 
 ```sh
 cargo kani --manifest-path scripts/formal/Cargo.toml
@@ -32,18 +32,39 @@ A divisão euclidiana de `nucleo-legal/` (reescrita com `/` e `%` para o Aeneas)
   `somar_meses`, `dias`). A comparação com a biblioteca padrão envolve
   quatro redes de divisão de 64 bits por harness e o bitblasting domina o
   custo mesmo com divisor constante: com CaDiCaL a harness do divisor 7 não
-  fecha em 5 min; com Kissat as três fecham — medido na varredura completa
-  das harnesses: 7 em ~4min21s, 12 em ~34s, 400 em ~8min. Por isso as
-  harnesses de divisão usam `#[kani::solver(kissat)]` (as demais seguem em
-  CaDiCaL).
+  fecha em 5 min; com Kissat as três fecham — medido na auditoria completa
+  das harnesses (Kani 0.68.0 / CBMC 6.11.0): 12 em ~36s, 7 em ~6min04s e
+  400 em ~10min11s. Por isso as harnesses de divisão usam
+  `#[kani::solver(kissat)]` (as demais seguem em CaDiCaL).
 - `divisao_euclidiana_divisor_arbitrario_faixa`: divisor arbitrário, com
   cobertura explicitamente limitada — `a` em `-4096..=4096` e `b` em
-  `-1024..=1024` com `b != 0` (~2min15s com Kissat na varredura completa;
+  `-1024..=1024` com `b != 0` (~2min19s com Kissat na auditoria completa;
   ~3min em CaDiCaL nas medições preliminares). O par único em que a biblioteca padrão entra em pânico
   (`i64::MIN / -1`) está fora da faixa. Com dividendo em `i64` integral e
   divisor simbólico — mesmo restrito a `-1024..=1024` ou ao conjunto
   `{7, 12, 400}` — nenhuma configuração fecha em tempo útil: 20+ min sem
   resultado no CaDiCaL.
+
+Na auditoria completa de `origin/main` (`db65184581`), todas as 21 harnesses
+fecharam sem falhas (~26min28s somando os tempos de verificação, com destaque
+para `divisao_euclidiana_divisor_400` em 611s, `divisao_euclidiana_divisor_7`
+em 364s, `romano_ida_e_volta` em 202s, `divisao_euclidiana_divisor_arbitrario_faixa`
+em 139s e `soma_de_meses_e_monotona_e_valida` em 104s; as 16 demais fecharam
+abaixo de 37s cada). As 3 harnesses adicionadas para `escalar_centimos` e
+`formatar_decimal_br` também fecharam sem falhas, totalizando 24 harnesses
+verificadas, com domínios e propriedades declarados abaixo:
+
+- `escalar_centimos_constantes_exato` (~131s): `inteiro: i64` e `centimos: i64`
+  irrestritos (inclusive verificando rejeição fora de `0..=99`) para as cinco
+  escalas constantes usadas pelo parser (`1`, `1_000`, `1_000_000`,
+  `1_000_000_000`, `1_000_000_000_000`), provando equivalência com aritmética
+  em `i128` e detecção de overflow.
+- `decimal_br_sem_milhar` (~21s): `-99_999..=99_999` centésimos, verificando
+  ausência de `.` e reconstrução numérica exata (sinal e centésimos).
+- `decimal_br_com_milhar` (~41s): `100_000..=999_999` centésimos em valor
+  absoluto (um único grupo de milhar), verificando presença de `.` e
+  reconstrução numérica exata (não cobre múltiplos grupos de milhar, a
+  posição exata de múltiplos separadores nem extremos de `i64`).
 
 A prova sem restrição de faixa — todo `a: i64` e todo `b > 0` — é a de
 `lean-aeneas/Refinamento.lean` (`div_euclid_spec`/`rem_euclid_spec`); as
