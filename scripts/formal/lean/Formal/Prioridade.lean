@@ -329,9 +329,6 @@ def fonteEC132ADCT127PU : Fonte :=
 def fonteLC214Art347Caput : Fonte :=
   ⟨"federal/br-federal-lei-complementar-2025-01-16-214.md", "art. 347, caput", 5439, 5439⟩
 
-def fonteLC214Art347Par2 : Fonte :=
-  ⟨"federal/br-federal-lei-complementar-2025-01-16-214.md", "art. 347, § 2º", 5447, 5447⟩
-
 def fonteLei14133Art55Par1 : Fonte :=
   ⟨"federal/edicoes/br-federal-lei-2021-04-01-14133-consolidada.md", "art. 55, § 1º", 1288, 1288⟩
 
@@ -379,12 +376,12 @@ def regraLC214Art347Geral : Regra FatoTransicao Aliquota := {
   conclusao := fun _ => .referenciaMenos 10
 }
 
-/-- Exceção expressa da LC 214, art. 347, caput (parte final) e § 2º: combustíveis sujeitos ao
+/-- Exceção expressa da LC 214, art. 347, caput (parte final): combustíveis sujeitos ao
 regime específico (arts. 172 a 180) ficam fora da redução de 0,1 p.p. na alíquota da CBS
-(representada por `referenciaMenos 0`, com dedução do IBS do § 2º fora deste tipo de alíquota). -/
+(representada por `referenciaMenos 0`). -/
 def regraLC214Art347ExcetoCombustivel : Regra FatoTransicao Aliquota := {
   id := "lc214-art347-exceto-combustivel"
-  fonte := fonteLC214Art347Par2
+  fonte := fonteLC214Art347Caput
   forca := .estrita
   aplica := fun x =>
     decide (x.tributo = .cbs) && decide (2027 ≤ x.ano) && decide (x.ano ≤ 2028) &&
@@ -445,7 +442,7 @@ theorem reforma_lc214_art347_isolado_resolvido_por_excecao :
     pontosEmConflito regrasLC214Art347Isoladas excecoesReformaLC214 dominioTransicaoReforma = [] ∧
     (∀ a ∈ [(2027 : Int), 2028],
       aplicarComPrioridade regrasLC214Art347Isoladas excecoesReformaLC214 ⟨.cbs, a, true⟩ =
-        .unico (.referenciaMenos 0) "lc214-art347-exceto-combustivel" fonteLC214Art347Par2) := by
+        .unico (.referenciaMenos 0) "lc214-art347-exceto-combustivel" fonteLC214Art347Caput) := by
   decide +kernel
 
 /-- Ao combinar EC 132 (ADCT, art. 127, p.ú.) e LC 214 (art. 347) com apenas a exceção legalmente
@@ -462,7 +459,7 @@ theorem reforma_tensao_adct127_vs_lc214_art347_combustiveis_explicita :
         excecoesReformaLC214 ⟨.cbs, a, true⟩ =
         .conflito [
           ("ec132-adct127-pu-cbs", fonteEC132ADCT127PU, .referenciaMenos 10),
-          ("lc214-art347-exceto-combustivel", fonteLC214Art347Par2, .referenciaMenos 0)
+          ("lc214-art347-exceto-combustivel", fonteLC214Art347Caput, .referenciaMenos 0)
         ]) := by
   decide +kernel
 
@@ -879,8 +876,6 @@ def regrasEsferas : List (Regra FatoEsfera StatusEficacia) := [
 def excecoesEsferas : List ExcecaoDe := [
   ⟨"cf-art22-pu-delegacao-estado", "cf-art22-caput-nao-uniao", fonteCFArt22PU⟩,
   ⟨"cf-art24-par4-suspensao", "cf-art24-par3-plena-estadual", fonteCFArt24Par4⟩,
-  ⟨"cf-art24-par4-suspensao", "cf-art24-par3-plena-invalida", fonteCFArt24Par4⟩,
-  ⟨"cf-art24-par4-suspensao", "cf-art24-par2-suplementar-estadual", fonteCFArt24Par4⟩,
   ⟨"cf-art24-par4-suspensao", "cf-art24-par2-suplementar-contraria", fonteCFArt24Par4⟩,
   ⟨"cf-art30-II-cede-superior", "cf-art30-II-suplementar-municipal", fonteCFArt30II⟩,
   ⟨"cf-art25-par1-residual-vedada", "cf-art25-par1-residual-estado-df", fonteCFArt25Par1⟩
@@ -897,7 +892,7 @@ theorem excecoesEsferas_aciclicas : ExcecoesAciclicas excecoesEsferas := by
   apply excecoesAciclicas_de_rank _ rankEsferas
   intro e he
   simp only [excecoesEsferas, List.mem_cons, List.mem_nil_iff, or_false] at he
-  rcases he with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide
+  rcases he with rfl | rfl | rfl | rfl | rfl <;> decide
 
 private def matPriv : Materia := ⟨"privativa", some .privativaUniao, false⟩
 private def matConc : Materia := ⟨"concorrente", some .concorrente, false⟩

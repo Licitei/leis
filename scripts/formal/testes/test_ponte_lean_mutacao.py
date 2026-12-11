@@ -89,6 +89,46 @@ class TestPonteLeanMutacao(unittest.TestCase):
         finally:
             PRIORIDADE.write_text(orig, encoding="utf-8")
 
+    def test_ponte_quebra_ao_trocar_fundamento_valido_incorreto(self) -> None:
+        orig = PRIORIDADE.read_text(encoding="utf-8")
+        try:
+            mutado = orig.replace(
+                '⟨"art55-par1-exceto-sem-comprometimento", "art55-par1-regra-geral", fonteLei14133Art55Par1⟩',
+                '⟨"art55-par1-exceto-sem-comprometimento", "art55-par1-regra-geral", fonteCFArt22PU⟩',
+                1,
+            )
+            self.assertNotEqual(orig, mutado)
+            PRIORIDADE.write_text(mutado, encoding="utf-8")
+            res = self._rodar_ponte()
+            self.assertNotEqual(res.returncode, 0, "ponte deveria falhar ao trocar por outra fonte válida porém incorreta")
+        finally:
+            PRIORIDADE.write_text(orig, encoding="utf-8")
+
+    def test_ponte_quebra_ao_remover_entrada_excecao_ou_sintaxe_nao_auditada(self) -> None:
+        orig = PRIORIDADE.read_text(encoding="utf-8")
+        try:
+            removida = orig.replace(
+                '  ⟨"cf-art30-II-cede-superior", "cf-art30-II-suplementar-municipal", fonteCFArt30II⟩,\n',
+                "",
+                1,
+            )
+            self.assertNotEqual(orig, removida)
+            PRIORIDADE.write_text(removida, encoding="utf-8")
+            res1 = self._rodar_ponte()
+            self.assertNotEqual(res1.returncode, 0, "ponte deveria falhar se uma ExcecaoDe for removida")
+
+            nao_padrao = orig.replace(
+                '⟨"art55-par1-exceto-sem-comprometimento", "art55-par1-regra-geral", fonteLei14133Art55Par1⟩',
+                'ExcecaoDe.mk "art55-par1-exceto-sem-comprometimento" "art55-par1-regra-geral" fonteLei14133Art55Par1',
+                1,
+            )
+            self.assertNotEqual(orig, nao_padrao)
+            PRIORIDADE.write_text(nao_padrao, encoding="utf-8")
+            res2 = self._rodar_ponte()
+            self.assertNotEqual(res2.returncode, 0, "ponte deveria falhar se houver sintaxe ExcecaoDe não interpretada")
+        finally:
+            PRIORIDADE.write_text(orig, encoding="utf-8")
+
 
 if __name__ == "__main__":
     unittest.main()

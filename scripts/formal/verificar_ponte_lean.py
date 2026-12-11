@@ -406,11 +406,6 @@ def checar_prioridade() -> tuple[int, int]:
                 "arts. 172 a 180",
             ),
         ),
-        "fonteLC214Art347Par2": (
-            LC214,
-            "art. 347, § 2º",
-            ("§ 2º", "deduzido do montante da CBS", "regime específico de combustíveis"),
-        ),
         "fonteLei14133Art55Par1": (
             lei14133,
             "art. 55, § 1º",
@@ -479,20 +474,45 @@ def checar_prioridade() -> tuple[int, int]:
         "fonteLindbArt2Caput",
         "fonteLindbArt2Par3",
     }
+    excecoes_esperadas: set[tuple[str, str, str, str]] = {
+        ("excecoesReformaLC214", "lc214-art347-exceto-combustivel", "lc214-art347-regra-geral", "fonteLC214Art347Caput"),
+        ("excecoesArt55Par1", "art55-par1-exceto-sem-comprometimento", "art55-par1-regra-geral", "fonteLei14133Art55Par1"),
+        ("excecoesArt49IV", "lc123-art49-IV-afasta-dispensa", "lc123-art48-I-regra-geral", "fonteLC123Art49CaputEIV"),
+        ("excecoesArt49IV", "lc123-art49-IV-exceto-24IeII", "lc123-art49-IV-afasta-dispensa", "fonteLC123Art49IVParteFinal"),
+        ("excecoesEsferas", "cf-art22-pu-delegacao-estado", "cf-art22-caput-nao-uniao", "fonteCFArt22PU"),
+        ("excecoesEsferas", "cf-art24-par4-suspensao", "cf-art24-par3-plena-estadual", "fonteCFArt24Par4"),
+        ("excecoesEsferas", "cf-art24-par4-suspensao", "cf-art24-par2-suplementar-contraria", "fonteCFArt24Par4"),
+        ("excecoesEsferas", "cf-art30-II-cede-superior", "cf-art30-II-suplementar-municipal", "fonteCFArt30II"),
+        ("excecoesEsferas", "cf-art25-par1-residual-vedada", "cf-art25-par1-residual-estado-df", "fonteCFArt25Par1"),
+        ("excecoesLindbVacatio", "lindb-art1-caput-disposicao-contraria", "lindb-art1-caput-padrao-45", "fonteLindbArt1Caput"),
+        ("excecoesLindbVacatio", "lindb-art1-par3-republicacao", "lindb-art1-caput-padrao-45", "fonteLindbArt1Par3"),
+        ("excecoesLindbVacatio", "lindb-art1-par3-republicacao", "lindb-art1-caput-disposicao-contraria", "fonteLindbArt1Par3"),
+        ("excecoesLindbVigencia", "lindb-art2-par3-revogada", "lindb-art2-caput-em-vigor", "fonteLindbArt2Caput"),
+        ("excecoesLindbVigencia", "lindb-art2-par3-restauracao-expressa", "lindb-art2-par3-revogada", "fonteLindbArt2Par3"),
+    }
+    ids_declarados = set(re.findall(r'\bid\s*:=\s*"([^"]+)"', texto))
+
+    # Garante que nenhuma definicao ExcecaoDe fora do formato esperado passe despercebida
+    item_re = re.compile(r'⟨"([^"]+)",\s*"([^"]+)",\s*([A-Za-z0-9_.]+)⟩')
     blocos_excecoes = list(
         re.finditer(r"def\s+(excecoes\w+)\s*:\s*List\s+ExcecaoDe\s*:=\s*\[(.*?)\]", texto, re.S)
     )
     if not blocos_excecoes:
         raise SystemExit("Prioridade.lean: nenhuma definição `def excecoes* : List ExcecaoDe` encontrada")
-    n_excecoes = 0
+    extraidas: list[tuple[str, str, str, str]] = []
     for bloco in blocos_excecoes:
         nome_bloco = bloco.group(1)
-        corpo = bloco.group(2).strip()
+        corpo = re.sub(r"--[^\n]*", "", bloco.group(2)).strip()
         if not corpo:
             continue
-        itens = list(re.finditer(r'⟨"([^"]+)",\s*"([^"]+)",\s*([^⟩]+)⟩', corpo))
-        if not itens:
-            raise SystemExit(f"Prioridade.lean: bloco {nome_bloco} não vazio sem entradas ExcecaoDe reconhecíveis")
+        # Remove todas as entradas reconhecidas + vírgulas/espaços; qualquer sobra indica sintaxe não auditada
+        restante = item_re.sub("", corpo)
+        restante = re.sub(r"[\s,]+", "", restante)
+        if restante:
+            raise SystemExit(
+                f"Prioridade.lean: bloco {nome_bloco} contém conteúdo não interpretado pela ponte: {restante!r}"
+            )
+        itens = list(item_re.finditer(corpo))
         for item in itens:
             esp, ger, fund = item.group(1), item.group(2), item.group(3).strip()
             if esp == ger:
@@ -501,8 +521,22 @@ def checar_prioridade() -> tuple[int, int]:
                 raise SystemExit(
                     f"Prioridade.lean: {nome_bloco} ({esp} > {ger}) usa fundamento não ancorado em federal/: {fund!r}"
                 )
-            n_excecoes += 1
-    return len(ancoras), n_excecoes
+            if esp not in ids_declarados or ger not in ids_declarados:
+                raise SystemExit(
+                    f"Prioridade.lean: {nome_bloco} ({esp} > {ger}) referencia ID de regra não declarado em Prioridade.lean"
+                )
+            extraidas.append((nome_bloco, esp, ger, fund))
+
+    if len(extraidas) != len(set(extraidas)):
+        raise SystemExit("Prioridade.lean: entradas ExcecaoDe duplicadas detectadas")
+    if set(extraidas) != excecoes_esperadas:
+        faltando = sorted(excecoes_esperadas - set(extraidas))
+        sobrando = sorted(set(extraidas) - excecoes_esperadas)
+        raise SystemExit(
+            f"Prioridade.lean: conjunto fechado de ExcecaoDe divergiu (esperadas={len(excecoes_esperadas)}, "
+            f"encontradas={len(extraidas)}): faltando={faltando}, sobrando={sobrando}"
+        )
+    return len(ancoras), len(extraidas)
 
 
 def main() -> None:
