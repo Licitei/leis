@@ -171,14 +171,21 @@ class TestBenchmarkIbsCbsArtefatos(unittest.TestCase):
             self.assertEqual(cabecalho, COLUNAS_ESPERADAS)
             linhas = list(reader)
 
+        self.assertEqual(len(linhas), 4, "esperadas exatamente 4 divergências em divergencias.csv")
         for idx, row in enumerate(linhas, start=2):
             self.assertEqual(len(row), 8, f"linha {idx} deve ter exatamente 8 colunas")
             reg = dict(zip(COLUNAS_ESPERADAS, row))
             self.assertTrue(reg["cenario"].strip(), f"linha {idx}: cenario vazio")
             self.assertTrue(reg["texto_oficial"].strip(), f"linha {idx}: texto_oficial vazio")
             self.assertIn("https://", reg["fonte"], f"linha {idx}: fonte sem URL oficial")
-            self.assertIn(reg["auditado"], {"sim", "nao"}, f"linha {idx}: auditado inválido")
+            self.assertEqual(reg["auditado"], "nao", f"linha {idx}: divergência não auditada deve ser 'nao'")
 
+        dados = json.loads(COMP_JSON_PATH.read_text(encoding="utf-8"))
+        self.assertEqual(
+            [dict(zip(COLUNAS_ESPERADAS, r)) for r in linhas],
+            dados["divergencias"],
+            "divergencias.csv e comparacao-2026-2028.json devem conter exatamente o mesmo conjunto",
+        )
         self.assertEqual(DIF.validar_artefatos_gravados(CSV_PATH, COMP_JSON_PATH), [])
 
     def test_comparacao_json_recorte_e_metadados(self) -> None:
@@ -188,11 +195,16 @@ class TestBenchmarkIbsCbsArtefatos(unittest.TestCase):
 
         self.assertIs(dados["concordancias_auditadas"], False)
         self.assertIs(dados["publicar_nota_agregada_readme"], False)
+        self.assertIs(dados["calculadora_receita"]["proveniencia_verificada"], True)
         self.assertEqual(dados["calculadora_receita"]["tag"], "1.7.3")
         self.assertEqual(
             dados["calculadora_receita"]["commit_sha"],
             "354241487cc78173aa4836084b4a29c4da29d353",
         )
+        self.assertEqual(dados["resumo"]["campos_nominais_autonomo_2026_comparados"], 25)
+        self.assertEqual(dados["resumo"]["campos_nominais_autonomo_2026_concordantes"], 25)
+        self.assertEqual(dados["resumo"]["campos_nominais_simulado_2027_2028_comparados"], 50)
+        self.assertEqual(dados["resumo"]["campos_nominais_simulado_2027_2028_concordantes"], 50)
         self.assertEqual(
             [c["id"] for c in dados["cenarios"]],
             [c["id"] for c in cenarios_orig],
@@ -319,6 +331,10 @@ class TestBenchmarkLogicaDiferencialSintetica(unittest.TestCase):
         )
         # CBS 404 em 2027–2028 não deve contar como divergência
         self.assertEqual(relatorio["resumo"]["consultas_dados_abertos_concordantes"], 5)
+        # Sem causa_v0053_verificada, nao atribui causa V0053 a qualquer 404
+        for d in divergencias:
+            self.assertNotIn("V0053", d["motivo"])
+            self.assertIn("HTTP 404", d["motivo"])
 
     def test_divergencia_numerica_em_valor_gera_linha_com_oito_colunas(self) -> None:
         cliente = ClienteSintetico(ibs_2027_404=False, delta_cbs_valor_centavos=1)
@@ -332,19 +348,31 @@ class TestBenchmarkLogicaDiferencialSintetica(unittest.TestCase):
             self.assertEqual(d["auditado"], "nao")
             self.assertIn("valor_ibs_cbs_nominal_centavos", d["conta"])
 
-    def test_rodar_llm_monta_payload_sem_chamar_rede(self) -> None:
+    def test_rodar_llm_monta_payload_com_busca_real_do_acervo(self) -> None:
         doc = LLM.carregar_perguntas(PERGUNTAS_PATH)
         p = doc["perguntas"][0]
+        ctx, fontes = LLM.recuperar_contexto_acervo(p, RAIZ)
+        self.assertGreaterEqual(len(ctx), 1)
+        self.assertEqual(len(ctx), len(fontes))
+        self.assertTrue(all("federal/" in f for f in fontes))
         payload = LLM.montar_payload_chat(
             p,
             modo="com_busca",
             modelo="modelo-teste",
             instrucoes_sistema=doc["instrucoes_sistema_por_modo"],
-            contexto_busca=[{"fonte": "ADCT art. 125", "trecho": "0,1% e 0,9%"}],
+            contexto_busca=ctx,
         )
         self.assertEqual(payload["model"], "modelo-teste")
         self.assertEqual(payload["temperature"], 0.0)
         self.assertIn("Contexto recuperado na busca", payload["messages"][1]["content"])
+        with self.assertRaises(ValueError):
+            LLM.montar_payload_chat(
+                p,
+                modo="com_busca",
+                modelo="modelo-teste",
+                instrucoes_sistema=doc["instrucoes_sistema_por_modo"],
+                contexto_busca=[],
+            )
 
 
 if __name__ == "__main__":

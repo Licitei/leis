@@ -297,24 +297,37 @@ def comparar_campos_nominais(
 
 def comparar_consulta_aliquotas(
     cliente: ClienteCalculadora,
+    cenarios_doc: dict[str, Any],
+    *,
+    causa_v0053_verificada: bool = False,
 ) -> tuple[list[dict[str, Any]], list[dict[str, str]]]:
     """Compara `GET /dados-abertos/aliquota-{uniao,uf,municipio}` em 2026, 2027 e 2028.
 
-    Em 2026, todas as três alíquotas são fixadas em lei (CBS 0,90%, IBS-UF 0,10%, IBS-Mun 0,00%).
-    Em 2027 e 2028, apenas IBS-UF (0,05%) e IBS-Mun (0,05%) são fixadas em lei (ADCT art. 127;
-    LC 214 art. 344); a alíquota de referência da CBS depende de Resolução do Senado (ADCT art. 130, I;
-    LC 214 art. 349, I), logo HTTP 404 na CBS em 2027–2028 é concordância de escopo, não divergência.
+    Extrai as alíquotas de referência diretamente de `results/cenarios-reforma.json`
+    (`ano_2026` e `ano_2027`, com IBS 2028 idêntico ao de 2027 conforme ADCT art. 127 e
+    LC 214 art. 344). A alíquota de referência da CBS em 2027–2028 depende de Resolução
+    do Senado (ADCT art. 130, I; LC 214 art. 349, I), logo HTTP 404 na CBS em 2027–2028
+    é concordância de escopo, não divergência.
     """
+    c0 = cenarios_doc["cenarios"][0]
+    a26 = c0["ano_2026"]
+    a27 = c0["ano_2027"]
+    cbs_2026 = int(a26["aliquota_cbs_bps"])
+    ibs_uf_2026 = int(a26["aliquota_ibs_estadual_bps"])
+    ibs_mun_2026 = int(a26["aliquota_ibs_municipal_bps"])
+    ibs_uf_2728 = int(a27["aliquota_ibs_estadual_bps"])
+    ibs_mun_2728 = int(a27["aliquota_ibs_municipal_bps"])
+
     esperados: list[tuple[int, str, str, int | None]] = [
-        (2026, "cbs", "/dados-abertos/aliquota-uniao?data=2026-06-01", 90),
-        (2026, "ibs_estadual", f"/dados-abertos/aliquota-uf?codigoUf={CODIGO_UF_PADRAO}&data=2026-06-01", 10),
-        (2026, "ibs_municipal", f"/dados-abertos/aliquota-municipio?codigoMunicipio={MUNICIPIO_PADRAO}&data=2026-06-01", 0),
+        (2026, "cbs", "/dados-abertos/aliquota-uniao?data=2026-06-01", cbs_2026),
+        (2026, "ibs_estadual", f"/dados-abertos/aliquota-uf?codigoUf={CODIGO_UF_PADRAO}&data=2026-06-01", ibs_uf_2026),
+        (2026, "ibs_municipal", f"/dados-abertos/aliquota-municipio?codigoMunicipio={MUNICIPIO_PADRAO}&data=2026-06-01", ibs_mun_2026),
         (2027, "cbs", "/dados-abertos/aliquota-uniao?data=2027-06-01", None),
-        (2027, "ibs_estadual", f"/dados-abertos/aliquota-uf?codigoUf={CODIGO_UF_PADRAO}&data=2027-06-01", 5),
-        (2027, "ibs_municipal", f"/dados-abertos/aliquota-municipio?codigoMunicipio={MUNICIPIO_PADRAO}&data=2027-06-01", 5),
+        (2027, "ibs_estadual", f"/dados-abertos/aliquota-uf?codigoUf={CODIGO_UF_PADRAO}&data=2027-06-01", ibs_uf_2728),
+        (2027, "ibs_municipal", f"/dados-abertos/aliquota-municipio?codigoMunicipio={MUNICIPIO_PADRAO}&data=2027-06-01", ibs_mun_2728),
         (2028, "cbs", "/dados-abertos/aliquota-uniao?data=2028-06-01", None),
-        (2028, "ibs_estadual", f"/dados-abertos/aliquota-uf?codigoUf={CODIGO_UF_PADRAO}&data=2028-06-01", 5),
-        (2028, "ibs_municipal", f"/dados-abertos/aliquota-municipio?codigoMunicipio={MUNICIPIO_PADRAO}&data=2028-06-01", 5),
+        (2028, "ibs_estadual", f"/dados-abertos/aliquota-uf?codigoUf={CODIGO_UF_PADRAO}&data=2028-06-01", ibs_uf_2728),
+        (2028, "ibs_municipal", f"/dados-abertos/aliquota-municipio?codigoMunicipio={MUNICIPIO_PADRAO}&data=2028-06-01", ibs_mun_2728),
     ]
 
     resultados: list[dict[str, Any]] = []
@@ -383,13 +396,23 @@ def comparar_consulta_aliquotas(
                 if calc_bps is not None
                 else f"HTTP {status} (aliquota-nao-encontrada)"
             )
-            motivo = (
-                f"Calculadora {CALCULADORA_TAG} (migracao V0053) removeu da tabela ALIQUOTA_REFERENCIA "
-                f"todos os registros posteriores a 2026-12-31, inclusive {tributo} de 0,05% fixado em lei "
-                f"para 2027-2028; exige envio manual em aliquotasNominais no POST /regime-geral (calculoSimulado=true)"
-                if ano >= 2027 and status == 404
-                else f"Divergencia na consulta autonoma de {tributo} em {ano}: leis={esperado_bps} bps vs calculadora={valor_calc_str}"
-            )
+            if ano >= 2027 and status == 404 and causa_v0053_verificada:
+                motivo = (
+                    f"Observado: HTTP 404 em GET {endpoint}. Causa verificada no clone {CALCULADORA_TAG} "
+                    f"(DB V0074, migracao V0053__ajustes_aliquotas.sql): registros de ALIQUOTA_REFERENCIA "
+                    f"posteriores a 2026-12-31 foram removidos, inclusive {tributo} de 0,05% fixado em lei "
+                    f"para 2027-2028; exige envio manual em aliquotasNominais no POST /regime-geral (calculoSimulado=true)"
+                )
+            elif ano >= 2027 and status == 404:
+                motivo = (
+                    f"Observado: HTTP 404 em GET {endpoint} para {tributo} em {ano} "
+                    f"(leis={esperado_bps} bps; causa interna nao verificada neste modo)"
+                )
+            else:
+                motivo = (
+                    f"Divergencia na consulta autonoma de {tributo} em {ano}: "
+                    f"leis={esperado_bps} bps vs calculadora={valor_calc_str}"
+                )
             divergencias.append(
                 {
                     "cenario": f"dados-abertos-{tributo}-{ano}",
@@ -408,10 +431,14 @@ def comparar_consulta_aliquotas(
 
 def comparar_vigencia_pis_cofins_base(
     cliente: ClienteCalculadora,
+    cenarios_doc: dict[str, Any],
 ) -> tuple[list[dict[str, Any]], list[dict[str, str]]]:
     """Confere vigência de PIS/Cofins em 2026 e extinção em 2027–2028 via `/base-calculo/base-calculo-unificada`."""
     resultados: list[dict[str, Any]] = []
     divergencias: list[dict[str, str]] = []
+    c0 = cenarios_doc["cenarios"][0]
+    pis_2026_vigente = int(c0["ano_2026"].get("aliquota_pis_cofins_bruta_bps", 925)) > 0
+    pis_2027_vigente = int(c0["ano_2027"].get("aliquota_pis_cofins_bruta_bps", 0)) > 0
 
     for ano in (2026, 2027, 2028):
         payload = {
@@ -423,7 +450,7 @@ def comparar_vigencia_pis_cofins_base(
             "vCOFINS": 76000.00,
         }
         status, _headers, body = cliente.post_json("/base-calculo/base-calculo-unificada", payload)
-        esperado_vigente = ano == 2026
+        esperado_vigente = pis_2026_vigente if ano == 2026 else pis_2027_vigente
         esperado_base_rg = 90750000 if esperado_vigente else 100000000
         base_rg_calc = (
             reais_para_centavos(body["baseRG"])
@@ -462,27 +489,57 @@ def comparar_vigencia_pis_cofins_base(
     return resultados, divergencias
 
 
+def verificar_proveniencia_clone(calculadora_dir: Path) -> tuple[str, bool]:
+    """Confere o commit SHA exato e a migração V0053 no clone local da Calculadora."""
+    proc = subprocess.run(
+        ["git", "-C", str(calculadora_dir), "rev-parse", "HEAD"],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if proc.returncode != 0:
+        raise RuntimeError(
+            f"Não foi possível verificar commit git em {calculadora_dir}: {proc.stderr.strip()}"
+        )
+    sha = proc.stdout.strip()
+    if sha != CALCULADORA_COMMIT_SHA:
+        raise RuntimeError(
+            f"Commit divergente em {calculadora_dir}: esperado {CALCULADORA_COMMIT_SHA} (tag {CALCULADORA_TAG}), obtido {sha}"
+        )
+    v0053 = list(calculadora_dir.rglob("V0053__ajustes_aliquotas.sql"))
+    tem_v0053 = any("ALIQUOTA_REFERENCIA" in p.read_text(encoding="utf-8", errors="ignore").upper() for p in v0053)
+    return sha, tem_v0053
+
+
 def executar_comparacao_com_cliente(
     cenarios_doc: dict[str, Any],
     cliente: ClienteCalculadora,
     *,
-    tag_calculadora: str = CALCULADORA_TAG,
-    commit_calculadora: str = CALCULADORA_COMMIT_SHA,
+    tag_calculadora: str | None = CALCULADORA_TAG,
+    commit_calculadora: str | None = CALCULADORA_COMMIT_SHA,
+    proveniencia_verificada: bool = False,
+    causa_v0053_verificada: bool = False,
 ) -> tuple[dict[str, Any], list[dict[str, str]]]:
     """Executa toda a bateria diferencial 2026–2028 usando um cliente (real ou sintético)."""
-    versao_app = tag_calculadora
-    versao_db = "desconhecida"
+    versao_app: str | None = None
+    versao_db: str | None = None
     divergencias: list[dict[str, str]] = []
 
-    consultas_aliquotas, div_aliquotas = comparar_consulta_aliquotas(cliente)
+    consultas_aliquotas, div_aliquotas = comparar_consulta_aliquotas(
+        cliente,
+        cenarios_doc,
+        causa_v0053_verificada=causa_v0053_verificada,
+    )
     divergencias.extend(div_aliquotas)
 
-    vigencia_pis_cofins, div_pis = comparar_vigencia_pis_cofins_base(cliente)
+    vigencia_pis_cofins, div_pis = comparar_vigencia_pis_cofins_base(cliente, cenarios_doc)
     divergencias.extend(div_pis)
 
     cenarios_comparados: list[dict[str, Any]] = []
-    total_campos_comparados = 0
-    total_campos_concordantes = 0
+    autonomo_2026_comparados = 0
+    autonomo_2026_concordantes = 0
+    simulado_2728_comparados = 0
+    simulado_2728_concordantes = 0
 
     for cenario in cenarios_doc["cenarios"]:
         cid = cenario["id"]
@@ -526,8 +583,13 @@ def executar_comparacao_com_cliente(
                 cid, ano, leis_vals, calc_vals, modo=modo
             )
             divergencias.extend(div_cenario)
-            total_campos_comparados += len(comparacoes)
-            total_campos_concordantes += sum(1 for item in comparacoes if item["concorda"])
+            n_ok = sum(1 for item in comparacoes if item["concorda"])
+            if ano == 2026:
+                autonomo_2026_comparados += len(comparacoes)
+                autonomo_2026_concordantes += n_ok
+            else:
+                simulado_2728_comparados += len(comparacoes)
+                simulado_2728_concordantes += n_ok
 
             por_ano[str(ano)] = {
                 "ano": ano,
@@ -550,8 +612,11 @@ def executar_comparacao_com_cliente(
             }
         )
 
+    total_campos_comparados = autonomo_2026_comparados + simulado_2728_comparados
+    total_campos_concordantes = autonomo_2026_concordantes + simulado_2728_concordantes
+
     relatorio = {
-        "schema_versao": 1,
+        "schema_versao": 2,
         "recorte": "transicao_2026_2028_campos_comuns",
         "aviso_auditoria": (
             "As concordâncias entre Licitei/leis e a Calculadora oficial da Receita NÃO foram "
@@ -564,8 +629,17 @@ def executar_comparacao_com_cliente(
             "gerador": cenarios_doc.get("gerador"),
             "cenarios_total": len(cenarios_doc["cenarios"]),
             "nota_2028": (
-                "Em Formal.ReformaTributaria (ADCT art. 127; LC 214 arts. 344 e 347), "
-                "as alíquotas nominais de 2028 são idênticas às de 2027."
+                "results/cenarios-reforma.json modela explicitamente ano_2026 e ano_2027. "
+                "ADCT art. 127 e LC 214 art. 344 fixam IBS estadual (5 bps) e municipal (5 bps) "
+                "para 2027 e 2028, e definem CBS = r_CBS - 0,10% (sem fixar r_CBS de 2028 igual "
+                "ao de 2027). No exercício simulado de 2028 em POST /regime-geral, reutiliza-se "
+                "ilustrativamente a mesma r_CBS hipotética do cenário de 2027."
+            ),
+            "nota_modo_simulado": (
+                "Em 2026 (modo autônomo), a Calculadora determina as alíquotas por conta própria "
+                "(25 comparações independentes). Em 2027–2028 (modo simulado), aliquotasNominais "
+                "são enviadas na requisição: os campos de alíquota retornados são eco da entrada, "
+                "e apenas a aceitação da API e o cálculo monetário são diferenciais."
             ),
         },
         "calculadora_receita": {
@@ -573,6 +647,7 @@ def executar_comparacao_com_cliente(
             "licenca": "MIT",
             "tag": tag_calculadora,
             "commit_sha": commit_calculadora,
+            "proveniencia_verificada": proveniencia_verificada,
             "app_version_header": versao_app,
             "db_version_header": versao_db,
             "uf_referencia": UF_PADRAO,
@@ -588,6 +663,10 @@ def executar_comparacao_com_cliente(
         "resumo": {
             "cenarios_operacionais": len(cenarios_comparados),
             "execucoes_cenario_ano": len(cenarios_comparados) * 3,
+            "campos_nominais_autonomo_2026_comparados": autonomo_2026_comparados,
+            "campos_nominais_autonomo_2026_concordantes": autonomo_2026_concordantes,
+            "campos_nominais_simulado_2027_2028_comparados": simulado_2728_comparados,
+            "campos_nominais_simulado_2027_2028_concordantes": simulado_2728_concordantes,
             "campos_nominais_comparados": total_campos_comparados,
             "campos_nominais_concordantes": total_campos_concordantes,
             "campos_nominais_divergentes": total_campos_comparados - total_campos_concordantes,
@@ -776,11 +855,33 @@ def main(argv: list[str] | None = None) -> int:
     try:
         if args.base_url:
             base_url = args.base_url
+            tag_exec: str | None = None
+            sha_exec: str | None = "nao-verificado-servidor-externo"
+            prov_ok = False
+            v0053_ok = False
         else:
+            sha_exec, v0053_ok = verificar_proveniencia_clone(args.calculadora_dir)
+            tag_exec = CALCULADORA_TAG
+            prov_ok = True
             proc, base_url = iniciar_calculadora_local(args.calculadora_dir, args.porta, args.java_bin)
 
         cliente = ClienteHttpCalculadora(base_url)
-        relatorio, divergencias = executar_comparacao_com_cliente(cenarios_doc, cliente)
+        relatorio, divergencias = executar_comparacao_com_cliente(
+            cenarios_doc,
+            cliente,
+            tag_calculadora=tag_exec,
+            commit_calculadora=sha_exec,
+            proveniencia_verificada=prov_ok,
+            causa_v0053_verificada=v0053_ok,
+        )
+        if prov_ok:
+            hdr_app = relatorio["calculadora_receita"]["app_version_header"]
+            hdr_db = relatorio["calculadora_receita"]["db_version_header"]
+            if hdr_app != CALCULADORA_TAG or hdr_db != "V0074":
+                raise RuntimeError(
+                    f"Cabeçalhos da Calculadora divergentes: X-CALC-APP-VERSION={hdr_app!r} (esperado {CALCULADORA_TAG!r}), "
+                    f"X-CALC-DB-VERSION={hdr_db!r} (esperado 'V0074')"
+                )
     finally:
         if proc is not None:
             proc.terminate()

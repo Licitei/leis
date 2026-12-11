@@ -109,6 +109,37 @@ def _remover_links_md(texto: str) -> str:
     return re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", texto)
 
 
+def recuperar_contexto_acervo(
+    pergunta: dict[str, Any],
+    repo_root: Path = REPO,
+    janela_antes: int = 1,
+    janela_depois: int = 4,
+) -> tuple[list[dict[str, str]], list[str]]:
+    """Recupera trechos literais do acervo local em `federal/` para o modo `com_busca`."""
+    contextos: list[dict[str, str]] = []
+    fontes: list[str] = []
+    for fonte in pergunta.get("fontes_normativas", []):
+        norma_rel = str(fonte.get("norma") or "").strip()
+        linha = int(fonte.get("linha") or 1)
+        url = str(fonte.get("url") or "").strip()
+        disp = str(fonte.get("dispositivo") or "").strip()
+        arq = repo_root / norma_rel
+        if not norma_rel or not arq.is_file():
+            continue
+        linhas = arq.read_text(encoding="utf-8").splitlines()
+        lo = max(0, linha - 1 - janela_antes)
+        hi = min(len(linhas), linha + janela_depois)
+        trecho = "\n".join(linhas[lo:hi]).strip()
+        rotulo = f"{norma_rel}:{linha} ({disp}; {url})" if disp else f"{norma_rel}:{linha} ({url})"
+        contextos.append({"fonte": rotulo, "trecho": trecho})
+        fontes.append(rotulo)
+    if not contextos:
+        raise RuntimeError(
+            f"modo com_busca sem fontes recuperáveis no acervo para a pergunta {pergunta.get('id')!r}"
+        )
+    return contextos, fontes
+
+
 def montar_payload_chat(
     pergunta: dict[str, Any],
     *,
@@ -121,7 +152,9 @@ def montar_payload_chat(
         raise ValueError(f"modo inválido: {modo!r}")
     prompt_sistema = instrucoes_sistema[modo]
     prompt_usuario = pergunta["pergunta"]
-    if modo == "com_busca" and contexto_busca:
+    if modo == "com_busca":
+        if not contexto_busca:
+            raise ValueError("modo 'com_busca' exige contexto_busca não vazio")
         trechos = "\n\n".join(
             f"[Fonte: {c.get('fonte', 'desconhecida')}]\n{c.get('trecho', '')}"
             for c in contexto_busca
@@ -237,16 +270,23 @@ def main(argv: list[str] | None = None) -> int:
     instrucoes = doc["instrucoes_sistema_por_modo"]
 
     if args.dry_run:
-        amostra = [
-            {
-                "pergunta_id": p["id"],
-                "modo": args.modo,
-                "payload": montar_payload_chat(
-                    p, modo=args.modo, modelo=args.modelo, instrucoes_sistema=instrucoes
-                ),
-            }
-            for p in perguntas
-        ]
+        amostra = []
+        for p in perguntas:
+            ctx, fontes = recuperar_contexto_acervo(p) if args.modo == "com_busca" else (None, [])
+            amostra.append(
+                {
+                    "pergunta_id": p["id"],
+                    "modo": args.modo,
+                    "fontes_buscadas": fontes,
+                    "payload": montar_payload_chat(
+                        p,
+                        modo=args.modo,
+                        modelo=args.modelo,
+                        instrucoes_sistema=instrucoes,
+                        contexto_busca=ctx,
+                    ),
+                }
+            )
         print(json.dumps(amostra, ensure_ascii=False, indent=2))
         return 0
 
@@ -258,8 +298,13 @@ def main(argv: list[str] | None = None) -> int:
     args.saida.parent.mkdir(parents=True, exist_ok=True)
     with args.saida.open("a", encoding="utf-8") as out:
         for p in perguntas:
+            ctx, fontes = recuperar_contexto_acervo(p) if args.modo == "com_busca" else (None, [])
             payload = montar_payload_chat(
-                p, modo=args.modo, modelo=args.modelo, instrucoes_sistema=instrucoes
+                p,
+                modo=args.modo,
+                modelo=args.modelo,
+                instrucoes_sistema=instrucoes,
+                contexto_busca=ctx,
             )
             resposta, erro, latencia_ms = chamar_endpoint_chat(args.endpoint, payload, api_key=api_key)
             registro = montar_registro_resposta(
@@ -270,7 +315,7 @@ def main(argv: list[str] | None = None) -> int:
                 prompt_sistema=payload["messages"][0]["content"],
                 prompt_usuario=payload["messages"][1]["content"],
                 resposta_bruta=resposta,
-                fontes_buscadas=[],
+                fontes_buscadas=fontes,
                 latencia_ms=latencia_ms,
                 erro=erro,
             )

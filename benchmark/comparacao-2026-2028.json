@@ -1,5 +1,5 @@
 {
-  "schema_versao": 1,
+  "schema_versao": 2,
   "recorte": "transicao_2026_2028_campos_comuns",
   "aviso_auditoria": "As concordâncias entre Licitei/leis e a Calculadora oficial da Receita NÃO foram auditadas: concordância entre implementações não prova conformidade legal.",
   "concordancias_auditadas": false,
@@ -8,13 +8,15 @@
     "arquivo": "results/cenarios-reforma.json",
     "gerador": "lake exe cenarios (Formal.CenariosReforma)",
     "cenarios_total": 5,
-    "nota_2028": "Em Formal.ReformaTributaria (ADCT art. 127; LC 214 arts. 344 e 347), as alíquotas nominais de 2028 são idênticas às de 2027."
+    "nota_2028": "results/cenarios-reforma.json modela explicitamente ano_2026 e ano_2027. ADCT art. 127 e LC 214 art. 344 fixam IBS estadual (5 bps) e municipal (5 bps) para 2027 e 2028, e definem CBS = r_CBS - 0,10% (sem fixar r_CBS de 2028 igual ao de 2027). No exercício simulado de 2028 em POST /regime-geral, reutiliza-se ilustrativamente a mesma r_CBS hipotética do cenário de 2027.",
+    "nota_modo_simulado": "Em 2026 (modo autônomo), a Calculadora determina as alíquotas por conta própria (25 comparações independentes). Em 2027–2028 (modo simulado), aliquotasNominais são enviadas na requisição: os campos de alíquota retornados são eco da entrada, e apenas a aceitação da API e o cálculo monetário são diferenciais."
   },
   "calculadora_receita": {
     "repositorio": "https://github.com/ReceitaFederal/calculadora-rtc-regime-regular",
     "licenca": "MIT",
     "tag": "1.7.3",
     "commit_sha": "354241487cc78173aa4836084b4a29c4da29d353",
+    "proveniencia_verificada": true,
     "app_version_header": "1.7.3",
     "db_version_header": "V0074",
     "uf_referencia": "SP",
@@ -51,6 +53,10 @@
   "resumo": {
     "cenarios_operacionais": 5,
     "execucoes_cenario_ano": 15,
+    "campos_nominais_autonomo_2026_comparados": 25,
+    "campos_nominais_autonomo_2026_concordantes": 25,
+    "campos_nominais_simulado_2027_2028_comparados": 50,
+    "campos_nominais_simulado_2027_2028_concordantes": 50,
     "campos_nominais_comparados": 75,
     "campos_nominais_concordantes": 75,
     "campos_nominais_divergentes": 0,
@@ -1034,7 +1040,7 @@
       "valor_leis": "5 bps (0,05%)",
       "valor_calculadora": "HTTP 404 (aliquota-nao-encontrada)",
       "conta": "consulta autonoma GET /dados-abertos/aliquota-uf?codigoUf=35&data=2027-06-01",
-      "motivo": "Calculadora 1.7.3 (migracao V0053) removeu da tabela ALIQUOTA_REFERENCIA todos os registros posteriores a 2026-12-31, inclusive ibs_estadual de 0,05% fixado em lei para 2027-2028; exige envio manual em aliquotasNominais no POST /regime-geral (calculoSimulado=true)",
+      "motivo": "Observado: HTTP 404 em GET /dados-abertos/aliquota-uf?codigoUf=35&data=2027-06-01. Causa verificada no clone 1.7.3 (DB V0074, migracao V0053__ajustes_aliquotas.sql): registros de ALIQUOTA_REFERENCIA posteriores a 2026-12-31 foram removidos, inclusive ibs_estadual de 0,05% fixado em lei para 2027-2028; exige envio manual em aliquotasNominais no POST /regime-geral (calculoSimulado=true)",
       "texto_oficial": "\"Em 2027 e 2028, o imposto previsto no art. 156-A da Constituição Federal será cobrado à alíquota estadual de 0,05% (cinco centésimos por cento) e à alíquota municipal de 0,05% (cinco centésimos por cento).\" (ADCT, art. 127, caput, incluído pela EC 132/2023); \"Em relação aos fatos geradores ocorridos de 1º de janeiro de 2027 a 31 de dezembro de 2028, o IBS será cobrado à alíquota estadual de 0,05% (cinco centésimos por cento) e à alíquota municipal de 0,05% (cinco centésimos por cento).\" (LC 214/2025, art. 344, caput)",
       "fonte": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm | https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm",
       "auditado": "nao"
@@ -1044,7 +1050,7 @@
       "valor_leis": "5 bps (0,05%)",
       "valor_calculadora": "HTTP 404 (aliquota-nao-encontrada)",
       "conta": "consulta autonoma GET /dados-abertos/aliquota-municipio?codigoMunicipio=3550308&data=2027-06-01",
-      "motivo": "Calculadora 1.7.3 (migracao V0053) removeu da tabela ALIQUOTA_REFERENCIA todos os registros posteriores a 2026-12-31, inclusive ibs_municipal de 0,05% fixado em lei para 2027-2028; exige envio manual em aliquotasNominais no POST /regime-geral (calculoSimulado=true)",
+      "motivo": "Observado: HTTP 404 em GET /dados-abertos/aliquota-municipio?codigoMunicipio=3550308&data=2027-06-01. Causa verificada no clone 1.7.3 (DB V0074, migracao V0053__ajustes_aliquotas.sql): registros de ALIQUOTA_REFERENCIA posteriores a 2026-12-31 foram removidos, inclusive ibs_municipal de 0,05% fixado em lei para 2027-2028; exige envio manual em aliquotasNominais no POST /regime-geral (calculoSimulado=true)",
       "texto_oficial": "\"Em 2027 e 2028, o imposto previsto no art. 156-A da Constituição Federal será cobrado à alíquota estadual de 0,05% (cinco centésimos por cento) e à alíquota municipal de 0,05% (cinco centésimos por cento).\" (ADCT, art. 127, caput, incluído pela EC 132/2023); \"Em relação aos fatos geradores ocorridos de 1º de janeiro de 2027 a 31 de dezembro de 2028, o IBS será cobrado à alíquota estadual de 0,05% (cinco centésimos por cento) e à alíquota municipal de 0,05% (cinco centésimos por cento).\" (LC 214/2025, art. 344, caput)",
       "fonte": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm | https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm",
       "auditado": "nao"
@@ -1054,7 +1060,7 @@
       "valor_leis": "5 bps (0,05%)",
       "valor_calculadora": "HTTP 404 (aliquota-nao-encontrada)",
       "conta": "consulta autonoma GET /dados-abertos/aliquota-uf?codigoUf=35&data=2028-06-01",
-      "motivo": "Calculadora 1.7.3 (migracao V0053) removeu da tabela ALIQUOTA_REFERENCIA todos os registros posteriores a 2026-12-31, inclusive ibs_estadual de 0,05% fixado em lei para 2027-2028; exige envio manual em aliquotasNominais no POST /regime-geral (calculoSimulado=true)",
+      "motivo": "Observado: HTTP 404 em GET /dados-abertos/aliquota-uf?codigoUf=35&data=2028-06-01. Causa verificada no clone 1.7.3 (DB V0074, migracao V0053__ajustes_aliquotas.sql): registros de ALIQUOTA_REFERENCIA posteriores a 2026-12-31 foram removidos, inclusive ibs_estadual de 0,05% fixado em lei para 2027-2028; exige envio manual em aliquotasNominais no POST /regime-geral (calculoSimulado=true)",
       "texto_oficial": "\"Em 2027 e 2028, o imposto previsto no art. 156-A da Constituição Federal será cobrado à alíquota estadual de 0,05% (cinco centésimos por cento) e à alíquota municipal de 0,05% (cinco centésimos por cento).\" (ADCT, art. 127, caput, incluído pela EC 132/2023); \"Em relação aos fatos geradores ocorridos de 1º de janeiro de 2027 a 31 de dezembro de 2028, o IBS será cobrado à alíquota estadual de 0,05% (cinco centésimos por cento) e à alíquota municipal de 0,05% (cinco centésimos por cento).\" (LC 214/2025, art. 344, caput)",
       "fonte": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm | https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm",
       "auditado": "nao"
@@ -1064,7 +1070,7 @@
       "valor_leis": "5 bps (0,05%)",
       "valor_calculadora": "HTTP 404 (aliquota-nao-encontrada)",
       "conta": "consulta autonoma GET /dados-abertos/aliquota-municipio?codigoMunicipio=3550308&data=2028-06-01",
-      "motivo": "Calculadora 1.7.3 (migracao V0053) removeu da tabela ALIQUOTA_REFERENCIA todos os registros posteriores a 2026-12-31, inclusive ibs_municipal de 0,05% fixado em lei para 2027-2028; exige envio manual em aliquotasNominais no POST /regime-geral (calculoSimulado=true)",
+      "motivo": "Observado: HTTP 404 em GET /dados-abertos/aliquota-municipio?codigoMunicipio=3550308&data=2028-06-01. Causa verificada no clone 1.7.3 (DB V0074, migracao V0053__ajustes_aliquotas.sql): registros de ALIQUOTA_REFERENCIA posteriores a 2026-12-31 foram removidos, inclusive ibs_municipal de 0,05% fixado em lei para 2027-2028; exige envio manual em aliquotasNominais no POST /regime-geral (calculoSimulado=true)",
       "texto_oficial": "\"Em 2027 e 2028, o imposto previsto no art. 156-A da Constituição Federal será cobrado à alíquota estadual de 0,05% (cinco centésimos por cento) e à alíquota municipal de 0,05% (cinco centésimos por cento).\" (ADCT, art. 127, caput, incluído pela EC 132/2023); \"Em relação aos fatos geradores ocorridos de 1º de janeiro de 2027 a 31 de dezembro de 2028, o IBS será cobrado à alíquota estadual de 0,05% (cinco centésimos por cento) e à alíquota municipal de 0,05% (cinco centésimos por cento).\" (LC 214/2025, art. 344, caput)",
       "fonte": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm | https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm",
       "auditado": "nao"

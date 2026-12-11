@@ -20,7 +20,9 @@ Comparação local e reprodutível entre os cenários da transição tributária
 A comparação restringe-se estritamente à interseção que **ambos** os sistemas cobrem na janela de transição **2026–2028** para operações do regime regular tributadas integralmente (`CST = 000`, `cClassTrib = 000001`, UF `SP` / código `35`, município São Paulo / `3550308`, `NBS = 101011100` para serviços e `NCM = 01012100` para bens):
 
 1. **Consulta autônoma de alíquotas de referência (`GET /dados-abertos/aliquota-{uniao,uf,municipio}`)** em `2026-06-01`, `2027-06-01` e `2028-06-01`.
-2. **Cálculo nominal por operação (`POST /regime-geral`)** sobre os 5 cenários de `results/cenarios-reforma.json` em **2026** (modo autônomo da API, sem `aliquotasNominais`), **2027** e **2028** (modo simulado com `aliquotasNominais`, obrigatório na API 1.7.3 a partir de 01/01/2027; em `Formal.ReformaTributaria`, 2028 repete as alíquotas de 2027 conforme ADCT art. 127 e LC 214 arts. 344 e 347).
+2. **Cálculo nominal por operação (`POST /regime-geral`)** sobre os 5 cenários de `results/cenarios-reforma.json`:
+   - **2026 (modo autônomo, 25 comparações independentes):** a Calculadora determina as alíquotas sem `aliquotasNominais`.
+   - **2027 e 2028 (modo simulado com `aliquotasNominais`, 50 comparações):** obrigatório na API 1.7.3 a partir de 01/01/2027. Os campos de alíquota retornados são eco da entrada (tautológicos); apenas a aceitação da API e o cálculo monetário são diferenciais. Além disso, `results/cenarios-reforma.json` modela explicitamente `ano_2026` e `ano_2027`: a lei fixa IBS estadual (5 bps) e municipal (5 bps) em 2027–2028 e define CBS como `r_CBS - 0,10%`, **sem fixar que a alíquota de referência `r_CBS` de 2028 seja numericamente igual à de 2027** — logo, o exercício simulado de 2028 reutiliza ilustrativamente a mesma `r_CBS` hipotética do cenário de 2027.
    - Campos comparados (5 por execução cenário×ano): `aliquota_ibs_estadual_bps`, `aliquota_ibs_municipal_bps`, `aliquota_cbs_bps`, `aliquota_ibs_cbs_nominal_bps` e `valor_ibs_cbs_nominal_centavos`.
 3. **Vigência de PIS/Cofins na base de cálculo (`POST /base-calculo/base-calculo-unificada`)** em 2026 vs. 2027–2028 (dedução em 2026 e extinção a partir de 2027 conforme ADCT art. 126, II).
 
@@ -34,7 +36,8 @@ A comparação restringe-se estritamente à interseção que **ambos** os sistem
 
 Os artefatos gerados por [`executar_diferencial.py`](executar_diferencial.py) ficam em [`comparacao-2026-2028.json`](comparacao-2026-2028.json) e [`divergencias.csv`](divergencias.csv):
 
-- **`POST /regime-geral` (5 cenários × anos 2026, 2027 e 2028 = 15 execuções, 75 comparações de campos nominais):** `75/75` campos nominais coincidentes (`0` divergências numéricas) — **concordâncias NÃO auditadas**.
+- **`POST /regime-geral` — modo autônomo 2026 (5 cenários × 5 campos = 25 comparações independentes):** `25/25` campos nominais coincidentes (`0` divergências) — **concordâncias NÃO auditadas**.
+- **`POST /regime-geral` — modo simulado 2027–2028 com `aliquotasNominais` fornecidas (5 cenários × 2 anos × 5 campos = 50 comparações, com 2028 assumindo ilustrativamente a mesma `r_CBS` hipotética de 2027):** `50/50` campos coincidentes (alíquotas são eco da requisição; diferencial apenas no cálculo monetário e aceitação da API) — **concordâncias NÃO auditadas**.
 - **`POST /base-calculo/base-calculo-unificada` (2026, 2027 e 2028):** `3/3` coincidentes quanto à vigência de PIS/Cofins em 2026 e extinção em 2027–2028 — **concordâncias NÃO auditadas**.
 - **`GET /dados-abertos/aliquota-{uniao,uf,municipio}` (9 consultas):** `5/9` coincidentes (todas as 3 de 2026 + CBS 404 em 2027 e 2028, pendente de Resolução do Senado) e **`4` divergências** registradas em [`divergencias.csv`](divergencias.csv) (`auditado=nao`):
   - Em 2027 e 2028, `Licitei/leis` devolve `5 bps (0,05%)` para IBS estadual e `5 bps (0,05%)` para IBS municipal com base literal no ADCT art. 127, caput e na LC 214/2025 art. 344, caput.
