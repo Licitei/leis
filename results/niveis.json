@@ -1,0 +1,1980 @@
+{
+  "catalogo": [
+    {
+      "id": "kernel-lean",
+      "ordem": 1,
+      "prova": true,
+      "titulo": "Kernel Lean 4 (modelos escritos à mão)",
+      "garantia": "Dedução checada pelo kernel do Lean 4 sobre modelos escritos à mão em `scripts/formal/lean/Formal/*.lean` (sem `sorry` nem `native_decide`). Não prova que o modelo corresponde ao texto legal."
+    },
+    {
+      "id": "kernel-lean+aeneas",
+      "ordem": 2,
+      "prova": true,
+      "titulo": "Kernel Lean 4 + Aeneas (refinamento Rust -> Lean)",
+      "garantia": "Dedução no kernel do Lean 4 sobre a tradução Charon/Aeneas de `scripts/formal/nucleo-legal/src/lib.rs` em `Refinamento.lean`: prova que as funções puras traduzidas terminam sem overflow e coincidem com as definições de `Formal.Nucleo` e `Formal.Lindb` nas faixas declaradas. Confia em Charon, Aeneas, rustc e LLVM, e não cobre a fidelidade do modelo ao texto."
+    },
+    {
+      "id": "cvc5",
+      "ordem": 3,
+      "prova": true,
+      "titulo": "Solver SMT cvc5 (certificado QF_LIA)",
+      "garantia": "Fórmula SMT-LIB 2 (`QF_LIA`) emitida pelo Rust para `condicao-impossivel` (`unsat`) e `faixas-*` (`sat` com testemunha) e revalidada pelo `cvc5`. Certifica a conta emitida, não a extração ou leitura do texto."
+    },
+    {
+      "id": "kani",
+      "ordem": 4,
+      "prova": true,
+      "titulo": "Model checker Kani (aritmética e faixas em Rust)",
+      "garantia": "Harnesses `#[kani::proof]` em `scripts/formal/src/nucleo.rs` para aritmética de datas, algarismos romanos, reais e intervalos dentro dos domínios assumidos em cada harness. Não prova regexes, parsers nem leitura de texto."
+    },
+    {
+      "id": "conferido-na-fonte",
+      "ordem": 5,
+      "prova": false,
+      "titulo": "Conferido na fonte oficial (conjunto dourado)",
+      "garantia": "Não é prova formal: detecção por regex/parser com casos confirmados manualmente na fonte oficial em `scripts/formal/avaliacao/verificados.jsonl`. A cobertura fora dos casos conferidos não é garantida."
+    },
+    {
+      "id": "teste",
+      "ordem": 6,
+      "prova": false,
+      "titulo": "Suíte de testes e checagens mecânicas",
+      "garantia": "Não é prova formal: sustentado por testes automatizados, fixtures e checagens determinísticas, ainda sem registros `confirmado` no conjunto dourado."
+    },
+    {
+      "id": "revisado-por-ia",
+      "ordem": 7,
+      "prova": false,
+      "titulo": "Revisado por IA (duas leituras independentes A e B conforme)",
+      "garantia": "Não é prova formal e não é revisão humana nem revisão jurídica: exige duas leituras independentes (`A` e `B`) com veredito `conforme` registradas em `scripts/formal/avaliacao/revisoes.jsonl`. Sem as duas leituras `conforme`, nenhum item recebe este nível."
+    }
+  ],
+  "regras_criticas": {
+    "niveis_prova": [
+      "cvc5",
+      "kani",
+      "kernel-lean",
+      "kernel-lean+aeneas"
+    ],
+    "revisado_por_ia_eh_prova": false,
+    "revisado_por_ia_eh_revisao_humana_ou_juridica": false,
+    "revisado_por_ia_exige_leituras_independentes": [
+      "A",
+      "B"
+    ],
+    "revisado_por_ia_veredito_exigido": "conforme"
+  },
+  "resumo": {
+    "por_nivel": {
+      "kernel-lean": 136,
+      "kernel-lean+aeneas": 34,
+      "cvc5": 5,
+      "kani": 21,
+      "conferido-na-fonte": 8,
+      "teste": 12,
+      "revisado-por-ia": 0
+    },
+    "total_itens": 216
+  },
+  "itens": [
+    {
+      "id": "CenariosReforma.tabela_transicao_fecha_todo_ano",
+      "nome": "tabela_transicao_fecha_todo_ano",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/CenariosReforma.lean:22",
+      "visibilidade": "public"
+    },
+    {
+      "id": "CenariosReforma.tabela_transicao_nunca_conflita",
+      "nome": "tabela_transicao_nunca_conflita",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/CenariosReforma.lean:64",
+      "visibilidade": "public"
+    },
+    {
+      "id": "CenariosReforma.transicao_2026_ibsEst",
+      "nome": "transicao_2026_ibsEst",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/CenariosReforma.lean:312",
+      "visibilidade": "private"
+    },
+    {
+      "id": "CenariosReforma.transicao_2026_ibsMun",
+      "nome": "transicao_2026_ibsMun",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/CenariosReforma.lean:316",
+      "visibilidade": "private"
+    },
+    {
+      "id": "CenariosReforma.transicao_2026_cbs",
+      "nome": "transicao_2026_cbs",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/CenariosReforma.lean:319",
+      "visibilidade": "private"
+    },
+    {
+      "id": "CenariosReforma.transicao_2027_ibsEst",
+      "nome": "transicao_2027_ibsEst",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/CenariosReforma.lean:323",
+      "visibilidade": "private"
+    },
+    {
+      "id": "CenariosReforma.transicao_2027_ibsMun",
+      "nome": "transicao_2027_ibsMun",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/CenariosReforma.lean:327",
+      "visibilidade": "private"
+    },
+    {
+      "id": "CenariosReforma.aplicar_cbs_2027",
+      "nome": "aplicar_cbs_2027",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/CenariosReforma.lean:331",
+      "visibilidade": "private"
+    },
+    {
+      "id": "CenariosReforma.transicao_2027_cbs_ok",
+      "nome": "transicao_2027_cbs_ok",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/CenariosReforma.lean:335",
+      "visibilidade": "private"
+    },
+    {
+      "id": "CenariosReforma.transicao_2027_cbs_err",
+      "nome": "transicao_2027_cbs_err",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/CenariosReforma.lean:343",
+      "visibilidade": "private"
+    },
+    {
+      "id": "CenariosReforma.div10000_mono",
+      "nome": "div10000_mono",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/CenariosReforma.lean:350",
+      "visibilidade": "private"
+    },
+    {
+      "id": "CenariosReforma.div10000_strict",
+      "nome": "div10000_strict",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/CenariosReforma.lean:355",
+      "visibilidade": "private"
+    },
+    {
+      "id": "CenariosReforma.cenario_rejeita_fora_do_escopo",
+      "nome": "cenario_rejeita_fora_do_escopo",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/CenariosReforma.lean:366",
+      "visibilidade": "public"
+    },
+    {
+      "id": "CenariosReforma.ano_teste_2026_neutro_apos_dispensa_ou_compensacao",
+      "nome": "ano_teste_2026_neutro_apos_dispensa_ou_compensacao",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/CenariosReforma.lean:432",
+      "visibilidade": "public"
+    },
+    {
+      "id": "CenariosReforma.cenario_empresa_nova_ibs_cbs_2026_vs_2027_universal",
+      "nome": "cenario_empresa_nova_ibs_cbs_2026_vs_2027_universal",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/CenariosReforma.lean:480",
+      "visibilidade": "public"
+    },
+    {
+      "id": "CenariosReforma.cenario_empresa_nova_carga_efetiva_2026_vs_2027_universal",
+      "nome": "cenario_empresa_nova_carga_efetiva_2026_vs_2027_universal",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/CenariosReforma.lean:542",
+      "visibilidade": "public"
+    },
+    {
+      "id": "CenariosReforma.cenario_simples_nacional_2026_isento_ibs_cbs",
+      "nome": "cenario_simples_nacional_2026_isento_ibs_cbs",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/CenariosReforma.lean:649",
+      "visibilidade": "public"
+    },
+    {
+      "id": "CenariosReforma.aliquota_residual_icms_iss_monotona_e_zera_2033",
+      "nome": "aliquota_residual_icms_iss_monotona_e_zera_2033",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/CenariosReforma.lean:826",
+      "visibilidade": "public"
+    },
+    {
+      "id": "CenariosReforma.marcos_vigencia_efeitos_consistentes",
+      "nome": "marcos_vigencia_efeitos_consistentes",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/CenariosReforma.lean:848",
+      "visibilidade": "public"
+    },
+    {
+      "id": "DispensaMEEPP.fronteira_estrita_art75I_vs_art48I_lc238",
+      "nome": "fronteira_estrita_art75I_vs_art48I_lc238",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/DispensaMEEPP.lean:168",
+      "visibilidade": "public"
+    },
+    {
+      "id": "DispensaMEEPP.colisao_deontica_art48I_vs_art48IV_lc238",
+      "nome": "colisao_deontica_art48I_vs_art48IV_lc238",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/DispensaMEEPP.lean:184",
+      "visibilidade": "public"
+    },
+    {
+      "id": "DispensaMEEPP.sensibilidade_meio_centavo_art48IV_decreto12807",
+      "nome": "sensibilidade_meio_centavo_art48IV_decreto12807",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/DispensaMEEPP.lean:206",
+      "visibilidade": "public"
+    },
+    {
+      "id": "DispensaMEEPP.sensibilidade_politicas_art48_concordam_acima_teto_mei",
+      "nome": "sensibilidade_politicas_art48_concordam_acima_teto_mei",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/DispensaMEEPP.lean:223",
+      "visibilidade": "public"
+    },
+    {
+      "id": "DispensaMEEPP.assimetria_art4par1_item_vs_licitacao_e_plurianual_art4par3",
+      "nome": "assimetria_art4par1_item_vs_licitacao_e_plurianual_art4par3",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/DispensaMEEPP.lean:239",
+      "visibilidade": "public"
+    },
+    {
+      "id": "DispensaMEEPP.empate_ficto_pregao_implica_geral_e_testemunha_divergencia",
+      "nome": "empate_ficto_pregao_implica_geral_e_testemunha_divergencia",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/DispensaMEEPP.lean:248",
+      "visibilidade": "public"
+    },
+    {
+      "id": "DispensaMEEPP.art75_consorcio_dobra_teto_e_par7_escapa_somatorio",
+      "nome": "art75_consorcio_dobra_teto_e_par7_escapa_somatorio",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/DispensaMEEPP.lean:261",
+      "visibilidade": "public"
+    },
+    {
+      "id": "DispensaMEEPP.art49IV_remissao_congelada_lei8666_sensibilidade_art189",
+      "nome": "art49IV_remissao_congelada_lei8666_sensibilidade_art189",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/DispensaMEEPP.lean:280",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Esferas.existeFederalGeralAtivaNoTopico_eq_false",
+      "nome": "existeFederalGeralAtivaNoTopico_eq_false",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Esferas.lean:217",
+      "visibilidade": "private"
+    },
+    {
+      "id": "Esferas.existeFederalGeralContraria_eq_false",
+      "nome": "existeFederalGeralContraria_eq_false",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Esferas.lean:236",
+      "visibilidade": "private"
+    },
+    {
+      "id": "Esferas.existeFederalGeralAnteriorAtivaNoTopico_eq_false_of_no_ativa",
+      "nome": "existeFederalGeralAnteriorAtivaNoTopico_eq_false_of_no_ativa",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Esferas.lean:257",
+      "visibilidade": "private"
+    },
+    {
+      "id": "Esferas.existeFederalGeralSupervenienteContraria_eq_false_of_no_ativa",
+      "nome": "existeFederalGeralSupervenienteContraria_eq_false_of_no_ativa",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Esferas.lean:268",
+      "visibilidade": "private"
+    },
+    {
+      "id": "Esferas.existeFederalGeralSupervenienteContraria_eq_false_of_compat",
+      "nome": "existeFederalGeralSupervenienteContraria_eq_false_of_compat",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Esferas.lean:280",
+      "visibilidade": "private"
+    },
+    {
+      "id": "Esferas.existeFederalGeralAnteriorAtivaNoTopico_eq_false",
+      "nome": "existeFederalGeralAnteriorAtivaNoTopico_eq_false",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Esferas.lean:304",
+      "visibilidade": "private"
+    },
+    {
+      "id": "Esferas.cf_art24_par3_plena_sem_federal_no_topico",
+      "nome": "cf_art24_par3_plena_sem_federal_no_topico",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Esferas.lean:329",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Esferas.cf_art24_par4_suspensao_no_contrario",
+      "nome": "cf_art24_par4_suspensao_no_contrario",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Esferas.lean:353",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Esferas.cf_art24_par2_coexistencia_suplementar",
+      "nome": "cf_art24_par2_coexistencia_suplementar",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Esferas.lean:407",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Esferas.cf_art22_privativa_e_delegacao_lc",
+      "nome": "cf_art22_privativa_e_delegacao_lc",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Esferas.lean:437",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Esferas.cf_art30_II_suplementar_municipal_cede_a_superior_contraria",
+      "nome": "cf_art30_II_suplementar_municipal_cede_a_superior_contraria",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Esferas.lean:455",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Esferas.cf_art25_par1_art32_par1_residual_estado_e_df",
+      "nome": "cf_art25_par1_art32_par1_residual_estado_e_df",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Esferas.lean:480",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Esferas.cf_art23_comum_nao_altera_competencia_legislativa",
+      "nome": "cf_art23_comum_nao_altera_competencia_legislativa",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Esferas.lean:492",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Esferas.exemplo_ilustrativo_suspensao_parcial_art24_par4",
+      "nome": "exemplo_ilustrativo_suspensao_parcial_art24_par4",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Esferas.lean:507",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Licitacoes.mem_todasLicitacoes",
+      "nome": "mem_todasLicitacoes",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Licitacoes.lean:89",
+      "visibilidade": "private"
+    },
+    {
+      "id": "Licitacoes.forall_licitacao_of_all",
+      "nome": "forall_licitacao_of_all",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Licitacoes.lean:98",
+      "visibilidade": "private"
+    },
+    {
+      "id": "Licitacoes.art55_cobertura_total_sem_lacuna",
+      "nome": "art55_cobertura_total_sem_lacuna",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Licitacoes.lean:219",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Licitacoes.art55_univoco_para_pregao_leilao_concurso",
+      "nome": "art55_univoco_para_pregao_leilao_concurso",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Licitacoes.lean:229",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Licitacoes.art55_conflito_incIb_vs_incIV_bens_tic_art36par1iii",
+      "nome": "art55_conflito_incIb_vs_incIV_bens_tic_art36par1iii",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Licitacoes.lean:257",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Licitacoes.art55_conflito_incIIb_vs_incIIc_integrada_menor_preco_art46v",
+      "nome": "art55_conflito_incIIb_vs_incIIc_integrada_menor_preco_art46v",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Licitacoes.lean:264",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Licitacoes.art55_conflito_incIIb_vs_incIId_semi_integrada_menor_preco_art46vi",
+      "nome": "art55_conflito_incIIb_vs_incIId_semi_integrada_menor_preco_art46vi",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Licitacoes.lean:271",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Licitacoes.art55_conflito_incIIc_vs_incIV_integrada_tecnica_preco_art36par1iv_art46v",
+      "nome": "art55_conflito_incIIc_vs_incIV_integrada_tecnica_preco_art36par1iv_art46v",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Licitacoes.lean:278",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Licitacoes.art55_refuta_unicidade_em_concorrencia",
+      "nome": "art55_refuta_unicidade_em_concorrencia",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Licitacoes.lean:285",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Licitacoes.art55_classificacao_exaustiva_conflitos",
+      "nome": "art55_classificacao_exaustiva_conflitos",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Licitacoes.lean:292",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Licitacoes.art55_confluencia_incIId_incIV_sem_conflito",
+      "nome": "art55_confluencia_incIId_incIV_sem_conflito",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Licitacoes.lean:304",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Licitacoes.art55par2_sus_preserva_impugnacao_art164",
+      "nome": "art55par2_sus_preserva_impugnacao_art164",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Licitacoes.lean:311",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Licitacoes.art156_toda_infracao_tem_sancao_e_restritivas_exclusivas",
+      "nome": "art156_toda_infracao_tem_sancao_e_restritivas_exclusivas",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Licitacoes.lean:452",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Licitacoes.art156_refutacao_conflito_fronteira_36_meses",
+      "nome": "art156_refutacao_conflito_fronteira_36_meses",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Licitacoes.lean:459",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Licitacoes.art156par2_lacuna_escalonamento_inexecucao_parcial",
+      "nome": "art156par2_lacuna_escalonamento_inexecucao_parcial",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Licitacoes.lean:467",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Licitacoes.arts157_158_lacuna_defesa_advertencia_vs_arts166_167",
+      "nome": "arts157_158_lacuna_defesa_advertencia_vs_arts166_167",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Licitacoes.lean:496",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Licitacoes.art163iii_impossibilidade_reabilitacao_antecipada_piso",
+      "nome": "art163iii_impossibilidade_reabilitacao_antecipada_piso",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Licitacoes.lean:525",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Licitacoes.art163iii_reabilitacao_antecipada_possivel_acima_piso",
+      "nome": "art163iii_reabilitacao_antecipada_possivel_acima_piso",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Licitacoes.lean:534",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Licitacoes.art156par3_multa_factibilidade_e_limiar_centavos",
+      "nome": "art156par3_multa_factibilidade_e_limiar_centavos",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Licitacoes.lean:543",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Licitacoes.art156_ato_infracao_grave_exige_ritos_e_competencia",
+      "nome": "art156_ato_infracao_grave_exige_ritos_e_competencia",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Licitacoes.lean:552",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Licitacoes.art55_nucleo_conflito_equiv_prazosDistintos",
+      "nome": "art55_nucleo_conflito_equiv_prazosDistintos",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Licitacoes.lean:695",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Licitacoes.art55_politicas_concordam_sem_conflito",
+      "nome": "art55_politicas_concordam_sem_conflito",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Licitacoes.lean:707",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Licitacoes.art55_sensibilidade_politicas_divergencia_exata",
+      "nome": "art55_sensibilidade_politicas_divergencia_exata",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Licitacoes.lean:727",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Licitacoes.art55_testemunha_divergencia_politicas_e_calendario_art183",
+      "nome": "art55_testemunha_divergencia_politicas_e_calendario_art183",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Licitacoes.lean:754",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Licitacoes.art183_prorrogacao_nunca_antecipa",
+      "nome": "art183_prorrogacao_nunca_antecipa",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Licitacoes.lean:793",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Licitacoes.art183_dias_uteis_ge_dias_corridos",
+      "nome": "art183_dias_uteis_ge_dias_corridos",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Licitacoes.lean:800",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Licitacoes.art183_dias_uteis_estritamente_crescente",
+      "nome": "art183_dias_uteis_estritamente_crescente",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Licitacoes.lean:805",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Licitacoes.buscarDiaUtil_eh_dia_util",
+      "nome": "buscarDiaUtil_eh_dia_util",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Licitacoes.lean:809",
+      "visibilidade": "private"
+    },
+    {
+      "id": "Licitacoes.art183_dias_uteis_termina_em_dia_util",
+      "nome": "art183_dias_uteis_termina_em_dia_util",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Licitacoes.lean:836",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Lindb.vigencia_lc95_art8par1",
+      "nome": "vigencia_lc95_art8par1",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Lindb.lean:82",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Lindb.lindb_art1_padrao_45",
+      "nome": "lindb_art1_padrao_45",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Lindb.lean:90",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Lindb.lindb_art1par3_republicacao_reinicia",
+      "nome": "lindb_art1par3_republicacao_reinicia",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Lindb.lean:100",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Lindb.lindb_art1par4_republicacao_na_vigencia_nao_reinicia",
+      "nome": "lindb_art1par4_republicacao_na_vigencia_nao_reinicia",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Lindb.lean:112",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Lindb.exemplo_vacatio_lei13964",
+      "nome": "exemplo_vacatio_lei13964",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Lindb.lean:123",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Lindb.maxDataRevogacao_some_of_mem",
+      "nome": "maxDataRevogacao_some_of_mem",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Lindb.lean:199",
+      "visibilidade": "private"
+    },
+    {
+      "id": "Lindb.maxDataRestauracao_none_of_forall",
+      "nome": "maxDataRestauracao_none_of_forall",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Lindb.lean:221",
+      "visibilidade": "private"
+    },
+    {
+      "id": "Lindb.maxDataRestauracao_some_of_mem",
+      "nome": "maxDataRestauracao_some_of_mem",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Lindb.lean:240",
+      "visibilidade": "private"
+    },
+    {
+      "id": "Lindb.maxDataRevogacao_le_of_forall",
+      "nome": "maxDataRevogacao_le_of_forall",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Lindb.lean:262",
+      "visibilidade": "private"
+    },
+    {
+      "id": "Lindb.lindb_art2par3_sem_repristinacao_automatica",
+      "nome": "lindb_art2par3_sem_repristinacao_automatica",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Lindb.lean:295",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Lindb.lindb_art2par3_repristinacao_expressa",
+      "nome": "lindb_art2par3_repristinacao_expressa",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Lindb.lean:312",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Lindb.divergencia_lindb_vs_repristinacao_automatica",
+      "nome": "divergencia_lindb_vs_repristinacao_automatica",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Lindb.lean:334",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Lindb.maxDataRevogacao_disposicaoAPar_insert",
+      "nome": "maxDataRevogacao_disposicaoAPar_insert",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Lindb.lean:353",
+      "visibilidade": "private"
+    },
+    {
+      "id": "Lindb.maxDataRestauracao_disposicaoAPar_insert",
+      "nome": "maxDataRestauracao_disposicaoAPar_insert",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Lindb.lean:362",
+      "visibilidade": "private"
+    },
+    {
+      "id": "Lindb.lindb_art2par2_disposicao_a_par_nao_revoga",
+      "nome": "lindb_art2par2_disposicao_a_par_nao_revoga",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Lindb.lean:375",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Lindb.exemplo_lindb_art1par1_exterior_3_meses",
+      "nome": "exemplo_lindb_art1par1_exterior_3_meses",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Lindb.lean:395",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Lindb.lindb_art1par4_correcao_como_lei_nova",
+      "nome": "lindb_art1par4_correcao_como_lei_nova",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Lindb.lean:416",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Nucleo.buscarDiaUtil_avanca_ge",
+      "nome": "buscarDiaUtil_avanca_ge",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Nucleo.lean:66",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Nucleo.buscarDiaUtil_recua_le",
+      "nome": "buscarDiaUtil_recua_le",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Nucleo.lean:77",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Nucleo.avancarDiasUteis_estritamente_crescente",
+      "nome": "avancarDiasUteis_estritamente_crescente",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Nucleo.lean:88",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Nucleo.recuarDiasUteis_estritamente_decrescente",
+      "nome": "recuarDiasUteis_estritamente_decrescente",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Nucleo.lean:94",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Nucleo.avancarDiasUteis_ge_corridos",
+      "nome": "avancarDiasUteis_ge_corridos",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Nucleo.lean:100",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Nucleo.divergencia_contagem_meses_lei810_vs_art183par3",
+      "nome": "divergencia_contagem_meses_lei810_vs_art183par3",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Nucleo.lean:108",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Nucleo.mem_dispararRegras_iff",
+      "nome": "mem_dispararRegras_iff",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Nucleo.lean:157",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Nucleo.aplicar_vazio_iff",
+      "nome": "aplicar_vazio_iff",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Nucleo.lean:170",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Nucleo.aplicar_conflito_se_valores_distintos",
+      "nome": "aplicar_conflito_se_valores_distintos",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Nucleo.lean:209",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Nucleo.existe_false_of_all_false",
+      "nome": "existe_false_of_all_false",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Nucleo.lean:252",
+      "visibilidade": "private"
+    },
+    {
+      "id": "Nucleo.aplicar_conflito_tem_par_distinto",
+      "nome": "aplicar_conflito_tem_par_distinto",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Nucleo.lean:262",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Nucleo.operacional_preserva_unico",
+      "nome": "operacional_preserva_unico",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Nucleo.lean:320",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Nucleo.operacional_preserva_confluencia",
+      "nome": "operacional_preserva_confluencia",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Nucleo.lean:324",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Nucleo.operacional_invariancia_entre_politicas_sem_indeterminacao",
+      "nome": "operacional_invariancia_entre_politicas_sem_indeterminacao",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Nucleo.lean:328",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Nucleo.operacional_politica_neutra_expoe_indeterminacao",
+      "nome": "operacional_politica_neutra_expoe_indeterminacao",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Nucleo.lean:334",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Nucleo.versao_invisivel_antes_publicacao",
+      "nome": "versao_invisivel_antes_publicacao",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Nucleo.lean:363",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Nucleo.versao_inaplicavel_antes_efeitos",
+      "nome": "versao_inaplicavel_antes_efeitos",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Nucleo.lean:371",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Nucleo.versao_inaplicavel_a_partir_termino",
+      "nome": "versao_inaplicavel_a_partir_termino",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Nucleo.lean:379",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Nucleo.produzEfeitosEm_implica_vigente",
+      "nome": "produzEfeitosEm_implica_vigente",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Nucleo.lean:404",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Nucleo.vigente_sem_efeitos_antes_efeitosInicio",
+      "nome": "vigente_sem_efeitos_antes_efeitosInicio",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Nucleo.lean:413",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Nucleo.produzEfeitosEm_com_efeitos_retroativos",
+      "nome": "produzEfeitosEm_com_efeitos_retroativos",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Nucleo.lean:429",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Nucleo.produzEfeitosEm_false_a_partir_termino",
+      "nome": "produzEfeitosEm_false_a_partir_termino",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Nucleo.lean:449",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Nucleo.maisRestritivo_spec",
+      "nome": "maisRestritivo_spec",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Nucleo.lean:513",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Nucleo.intervaloVazio_iff",
+      "nome": "intervaloVazio_iff",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Nucleo.lean:536",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Nucleo.intervaloBuraco_iff",
+      "nome": "intervaloBuraco_iff",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Nucleo.lean:602",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Nucleo.intervaloBuraco_isSome_iff",
+      "nome": "intervaloBuraco_isSome_iff",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Nucleo.lean:627",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Nucleo.intervaloIntersecao_correto",
+      "nome": "intervaloIntersecao_correto",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Nucleo.lean:646",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Nucleo.proximoDiaUtilFds_ge",
+      "nome": "proximoDiaUtilFds_ge",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Nucleo.lean:705",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Nucleo.proximoDiaUtilFds_eh_dia_util",
+      "nome": "proximoDiaUtilFds_eh_dia_util",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Nucleo.lean:714",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Nucleo.prazoCorridoFds_ge_corrido",
+      "nome": "prazoCorridoFds_ge_corrido",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Nucleo.lean:731",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Parametros14133.cadeia_art182_sem_lacuna_nem_conflito_2021_2026",
+      "nome": "cadeia_art182_sem_lacuna_nem_conflito_2021_2026",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Parametros14133.lean:208",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Parametros14133.virada_2025_2026_e_bitemporalidade_decreto_12807",
+      "nome": "virada_2025_2026_e_bitemporalidade_decreto_12807",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Parametros14133.lean:306",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Parametros14133.arredondamento_ipcae_quebra_proporcao_2_para_1",
+      "nome": "arredondamento_ipcae_quebra_proporcao_2_para_1",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Parametros14133.lean:316",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Parametros14133.metade_art75II_decreto_12807_impar_em_centavos",
+      "nome": "metade_art75II_decreto_12807_impar_em_centavos",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Parametros14133.lean:325",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Parametros14133.lc238_2026_vigente_sem_efeitos_em_2026",
+      "nome": "lc238_2026_vigente_sem_efeitos_em_2026",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Parametros14133.lean:332",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Parametros14133.descompasso_temporal_lc238_2027_vs_2028",
+      "nome": "descompasso_temporal_lc238_2027_vs_2028",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Parametros14133.lean:341",
+      "visibilidade": "public"
+    },
+    {
+      "id": "ReformaTributaria.transicao_2026_2028_ec132_e_lc214_confluem",
+      "nome": "transicao_2026_2028_ec132_e_lc214_confluem",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/ReformaTributaria.lean:79",
+      "visibilidade": "public"
+    },
+    {
+      "id": "ReformaTributaria.transicao_cbs_combustivel_2027_2028_so_adct127",
+      "nome": "transicao_cbs_combustivel_2027_2028_so_adct127",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/ReformaTributaria.lean:90",
+      "visibilidade": "public"
+    },
+    {
+      "id": "ReformaTributaria.transicao_vazia_fora_2026_2028",
+      "nome": "transicao_vazia_fora_2026_2028",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/ReformaTributaria.lean:98",
+      "visibilidade": "public"
+    },
+    {
+      "id": "ReformaTributaria.soma_ibs_cbs_2026_um_por_cento",
+      "nome": "soma_ibs_cbs_2026_um_por_cento",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/ReformaTributaria.lean:125",
+      "visibilidade": "public"
+    },
+    {
+      "id": "ReformaTributaria.soma_ibs_cbs_2027_2028_neutra",
+      "nome": "soma_ibs_cbs_2027_2028_neutra",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/ReformaTributaria.lean:133",
+      "visibilidade": "public"
+    },
+    {
+      "id": "ReformaTributaria.reducao_icms_iss_2029_2032_adct128_e_lc214_confluem",
+      "nome": "reducao_icms_iss_2029_2032_adct128_e_lc214_confluem",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/ReformaTributaria.lean:182",
+      "visibilidade": "public"
+    },
+    {
+      "id": "ReformaTributaria.reducao_vazia_fora_2029_2032",
+      "nome": "reducao_vazia_fora_2029_2032",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/ReformaTributaria.lean:193",
+      "visibilidade": "public"
+    },
+    {
+      "id": "ReformaTributaria.transicao_icms_iss_2026_2033_monotona_e_extincao_2033",
+      "nome": "transicao_icms_iss_2026_2033_monotona_e_extincao_2033",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/ReformaTributaria.lean:266",
+      "visibilidade": "public"
+    },
+    {
+      "id": "ReformaTributaria.marcos_cronologicos_reforma_estritos",
+      "nome": "marcos_cronologicos_reforma_estritos",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/ReformaTributaria.lean:302",
+      "visibilidade": "public"
+    },
+    {
+      "id": "ReformaTributaria.ec132_art23_vigencia_escalonada",
+      "nome": "ec132_art23_vigencia_escalonada",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/ReformaTributaria.lean:318",
+      "visibilidade": "public"
+    },
+    {
+      "id": "ReformaTributaria.lc214_art544_vigencia_vs_efeitos",
+      "nome": "lc214_art544_vigencia_vs_efeitos",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/ReformaTributaria.lean:352",
+      "visibilidade": "public"
+    },
+    {
+      "id": "ReformaTributaria.lc227_posterga_efeitos_lc214_art544_incIII",
+      "nome": "lc227_posterga_efeitos_lc214_art544_incIII",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/ReformaTributaria.lean:393",
+      "visibilidade": "public"
+    },
+    {
+      "id": "ReformaTributaria.lc227_revogacao_art181_e_efeitos_art182",
+      "nome": "lc227_revogacao_art181_e_efeitos_art182",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/ReformaTributaria.lean:427",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Refinamento.ediv_de_tdiv",
+      "nome": "ediv_de_tdiv",
+      "categoria": "teorema-refinamento",
+      "nivel": "kernel-lean+aeneas",
+      "prova": true,
+      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:34",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Refinamento.emod_de_tmod",
+      "nome": "emod_de_tmod",
+      "categoria": "teorema-refinamento",
+      "nivel": "kernel-lean+aeneas",
+      "prova": true,
+      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:46",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Refinamento.sem_overflow_ao_subtrair_um",
+      "nome": "sem_overflow_ao_subtrair_um",
+      "categoria": "teorema-refinamento",
+      "nivel": "kernel-lean+aeneas",
+      "prova": true,
+      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:57",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Refinamento.div_euclid_spec",
+      "nome": "div_euclid_spec",
+      "categoria": "teorema-refinamento",
+      "nivel": "kernel-lean+aeneas",
+      "prova": true,
+      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:68",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Refinamento.rem_euclid_spec",
+      "nome": "rem_euclid_spec",
+      "categoria": "teorema-refinamento",
+      "nivel": "kernel-lean+aeneas",
+      "prova": true,
+      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:84",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Refinamento.bissexto_spec",
+      "nome": "bissexto_spec",
+      "categoria": "teorema-refinamento",
+      "nivel": "kernel-lean+aeneas",
+      "prova": true,
+      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:98",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Refinamento.u32_lit_val",
+      "nome": "u32_lit_val",
+      "categoria": "teorema-refinamento",
+      "nivel": "kernel-lean+aeneas",
+      "prova": true,
+      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:114",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Refinamento.dias_no_mes_spec",
+      "nome": "dias_no_mes_spec",
+      "categoria": "teorema-refinamento",
+      "nivel": "kernel-lean+aeneas",
+      "prova": true,
+      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:121",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Refinamento.vacatio_dias_spec",
+      "nome": "vacatio_dias_spec",
+      "categoria": "teorema-refinamento",
+      "nivel": "kernel-lean+aeneas",
+      "prova": true,
+      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:136",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Refinamento.vacatio_dias_lc95_art8par1",
+      "nome": "vacatio_dias_lc95_art8par1",
+      "categoria": "teorema-refinamento",
+      "nivel": "kernel-lean+aeneas",
+      "prova": true,
+      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:146",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Refinamento.vacatio_dias_lindb_art1_padrao",
+      "nome": "vacatio_dias_lindb_art1_padrao",
+      "categoria": "teorema-refinamento",
+      "nivel": "kernel-lean+aeneas",
+      "prova": true,
+      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:155",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Refinamento.em_intervalo_half_open_spec",
+      "nome": "em_intervalo_half_open_spec",
+      "categoria": "teorema-refinamento",
+      "nivel": "kernel-lean+aeneas",
+      "prova": true,
+      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:165",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Refinamento.em_intervalo_half_open_versaoVigenteEm",
+      "nome": "em_intervalo_half_open_versaoVigenteEm",
+      "categoria": "teorema-refinamento",
+      "nivel": "kernel-lean+aeneas",
+      "prova": true,
+      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:175",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Refinamento.produz_efeitos_em_spec",
+      "nome": "produz_efeitos_em_spec",
+      "categoria": "teorema-refinamento",
+      "nivel": "kernel-lean+aeneas",
+      "prova": true,
+      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:190",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Refinamento.produz_efeitos_em_implica_half_open",
+      "nome": "produz_efeitos_em_implica_half_open",
+      "categoria": "teorema-refinamento",
+      "nivel": "kernel-lean+aeneas",
+      "prova": true,
+      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:211",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Refinamento.primeiro_dia_mes_subsequente_spec",
+      "nome": "primeiro_dia_mes_subsequente_spec",
+      "categoria": "teorema-refinamento",
+      "nivel": "kernel-lean+aeneas",
+      "prova": true,
+      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:226",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Refinamento.primeiro_dia_mes_subsequente_lc214_art544_incI",
+      "nome": "primeiro_dia_mes_subsequente_lc214_art544_incI",
+      "categoria": "teorema-refinamento",
+      "nivel": "kernel-lean+aeneas",
+      "prova": true,
+      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:246",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Refinamento.dias_spec",
+      "nome": "dias_spec",
+      "categoria": "teorema-refinamento",
+      "nivel": "kernel-lean+aeneas",
+      "prova": true,
+      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:272",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Refinamento.cast_i64_u32",
+      "nome": "cast_i64_u32",
+      "categoria": "teorema-refinamento",
+      "nivel": "kernel-lean+aeneas",
+      "prova": true,
+      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:290",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Refinamento.cast_u32_i64",
+      "nome": "cast_u32_i64",
+      "categoria": "teorema-refinamento",
+      "nivel": "kernel-lean+aeneas",
+      "prova": true,
+      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:299",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Refinamento.somar_meses_spec",
+      "nome": "somar_meses_spec",
+      "categoria": "teorema-refinamento",
+      "nivel": "kernel-lean+aeneas",
+      "prova": true,
+      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:313",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Refinamento.somar_meses_segue_lei810_nao_art183par3",
+      "nome": "somar_meses_segue_lei810_nao_art183par3",
+      "categoria": "teorema-refinamento",
+      "nivel": "kernel-lean+aeneas",
+      "prova": true,
+      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:346",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Refinamento.data_valida_spec",
+      "nome": "data_valida_spec",
+      "categoria": "teorema-refinamento",
+      "nivel": "kernel-lean+aeneas",
+      "prova": true,
+      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:366",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Refinamento.data_valida_impossivel_iff",
+      "nome": "data_valida_impossivel_iff",
+      "categoria": "teorema-refinamento",
+      "nivel": "kernel-lean+aeneas",
+      "prova": true,
+      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:380",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Refinamento.mais_restritivo_spec",
+      "nome": "mais_restritivo_spec",
+      "categoria": "teorema-refinamento",
+      "nivel": "kernel-lean+aeneas",
+      "prova": true,
+      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:408",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Refinamento.satisfaz_spec",
+      "nome": "satisfaz_spec",
+      "categoria": "teorema-refinamento",
+      "nivel": "kernel-lean+aeneas",
+      "prova": true,
+      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:427",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Refinamento.satisfaz_intervalo_spec",
+      "nome": "satisfaz_intervalo_spec",
+      "categoria": "teorema-refinamento",
+      "nivel": "kernel-lean+aeneas",
+      "prova": true,
+      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:440",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Refinamento.intervalo_vazio_spec",
+      "nome": "intervalo_vazio_spec",
+      "categoria": "teorema-refinamento",
+      "nivel": "kernel-lean+aeneas",
+      "prova": true,
+      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:455",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Refinamento.intervalo_vazio_sem_solucao",
+      "nome": "intervalo_vazio_sem_solucao",
+      "categoria": "teorema-refinamento",
+      "nivel": "kernel-lean+aeneas",
+      "prova": true,
+      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:473",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Refinamento.intervalo_buraco_spec",
+      "nome": "intervalo_buraco_spec",
+      "categoria": "teorema-refinamento",
+      "nivel": "kernel-lean+aeneas",
+      "prova": true,
+      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:484",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Refinamento.intervalo_intersecao_spec",
+      "nome": "intervalo_intersecao_spec",
+      "categoria": "teorema-refinamento",
+      "nivel": "kernel-lean+aeneas",
+      "prova": true,
+      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:533",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Refinamento.dia_semana_spec",
+      "nome": "dia_semana_spec",
+      "categoria": "teorema-refinamento",
+      "nivel": "kernel-lean+aeneas",
+      "prova": true,
+      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:592",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Refinamento.proximo_dia_util_fds_spec",
+      "nome": "proximo_dia_util_fds_spec",
+      "categoria": "teorema-refinamento",
+      "nivel": "kernel-lean+aeneas",
+      "prova": true,
+      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:602",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Refinamento.prazo_corrido_fds_spec",
+      "nome": "prazo_corrido_fds_spec",
+      "categoria": "teorema-refinamento",
+      "nivel": "kernel-lean+aeneas",
+      "prova": true,
+      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:620",
+      "visibilidade": "public"
+    },
+    {
+      "id": "divisao_euclidiana_divisor_7",
+      "nome": "divisao_euclidiana_divisor_7",
+      "categoria": "harness-kani",
+      "nivel": "kani",
+      "prova": true,
+      "fonte": "scripts/formal/src/nucleo.rs:204"
+    },
+    {
+      "id": "divisao_euclidiana_divisor_12",
+      "nome": "divisao_euclidiana_divisor_12",
+      "categoria": "harness-kani",
+      "nivel": "kani",
+      "prova": true,
+      "fonte": "scripts/formal/src/nucleo.rs:205"
+    },
+    {
+      "id": "divisao_euclidiana_divisor_400",
+      "nome": "divisao_euclidiana_divisor_400",
+      "categoria": "harness-kani",
+      "nivel": "kani",
+      "prova": true,
+      "fonte": "scripts/formal/src/nucleo.rs:206"
+    },
+    {
+      "id": "divisao_euclidiana_divisor_arbitrario_faixa",
+      "nome": "divisao_euclidiana_divisor_arbitrario_faixa",
+      "categoria": "harness-kani",
+      "nivel": "kani",
+      "prova": true,
+      "fonte": "scripts/formal/src/nucleo.rs:220"
+    },
+    {
+      "id": "data_ida_e_volta",
+      "nome": "data_ida_e_volta",
+      "categoria": "harness-kani",
+      "nivel": "kani",
+      "prova": true,
+      "fonte": "scripts/formal/src/nucleo.rs:237"
+    },
+    {
+      "id": "dia_ida_e_volta",
+      "nome": "dia_ida_e_volta",
+      "categoria": "harness-kani",
+      "nivel": "kani",
+      "prova": true,
+      "fonte": "scripts/formal/src/nucleo.rs:248"
+    },
+    {
+      "id": "ordem_do_calendario",
+      "nome": "ordem_do_calendario",
+      "categoria": "harness-kani",
+      "nivel": "kani",
+      "prova": true,
+      "fonte": "scripts/formal/src/nucleo.rs:258"
+    },
+    {
+      "id": "datas_impossiveis",
+      "nome": "datas_impossiveis",
+      "categoria": "harness-kani",
+      "nivel": "kani",
+      "prova": true,
+      "fonte": "scripts/formal/src/nucleo.rs:269"
+    },
+    {
+      "id": "intersecao_de_limites",
+      "nome": "intersecao_de_limites",
+      "categoria": "harness-kani",
+      "nivel": "kani",
+      "prova": true,
+      "fonte": "scripts/formal/src/nucleo.rs:279"
+    },
+    {
+      "id": "intervalo_vazio_correto",
+      "nome": "intervalo_vazio_correto",
+      "categoria": "harness-kani",
+      "nivel": "kani",
+      "prova": true,
+      "fonte": "scripts/formal/src/nucleo.rs:297"
+    },
+    {
+      "id": "intersecao_intervalos_exata",
+      "nome": "intersecao_intervalos_exata",
+      "categoria": "harness-kani",
+      "nivel": "kani",
+      "prova": true,
+      "fonte": "scripts/formal/src/nucleo.rs:313"
+    },
+    {
+      "id": "buraco_intervalos_exato",
+      "nome": "buraco_intervalos_exato",
+      "categoria": "harness-kani",
+      "nivel": "kani",
+      "prova": true,
+      "fonte": "scripts/formal/src/nucleo.rs:330"
+    },
+    {
+      "id": "romano_ida_e_volta",
+      "nome": "romano_ida_e_volta",
+      "categoria": "harness-kani",
+      "nivel": "kani",
+      "prova": true,
+      "fonte": "scripts/formal/src/nucleo.rs:345"
+    },
+    {
+      "id": "reais_sem_milhar",
+      "nome": "reais_sem_milhar",
+      "categoria": "harness-kani",
+      "nivel": "kani",
+      "prova": true,
+      "fonte": "scripts/formal/src/nucleo.rs:374"
+    },
+    {
+      "id": "reais_com_milhar",
+      "nome": "reais_com_milhar",
+      "categoria": "harness-kani",
+      "nivel": "kani",
+      "prova": true,
+      "fonte": "scripts/formal/src/nucleo.rs:383"
+    },
+    {
+      "id": "vacatio_nunca_retrocede",
+      "nome": "vacatio_nunca_retrocede",
+      "categoria": "harness-kani",
+      "nivel": "kani",
+      "prova": true,
+      "fonte": "scripts/formal/src/nucleo.rs:392"
+    },
+    {
+      "id": "soma_de_meses_e_monotona_e_valida",
+      "nome": "soma_de_meses_e_monotona_e_valida",
+      "categoria": "harness-kani",
+      "nivel": "kani",
+      "prova": true,
+      "fonte": "scripts/formal/src/nucleo.rs:406"
+    },
+    {
+      "id": "soma_meses_zero_e_identidade",
+      "nome": "soma_meses_zero_e_identidade",
+      "categoria": "harness-kani",
+      "nivel": "kani",
+      "prova": true,
+      "fonte": "scripts/formal/src/nucleo.rs:419"
+    },
+    {
+      "id": "soma_meses_regra_lei_810",
+      "nome": "soma_meses_regra_lei_810",
+      "categoria": "harness-kani",
+      "nivel": "kani",
+      "prova": true,
+      "fonte": "scripts/formal/src/nucleo.rs:430"
+    },
+    {
+      "id": "intervalos_half_open_disjuntos_nao_se_sobrepoem",
+      "nome": "intervalos_half_open_disjuntos_nao_se_sobrepoem",
+      "categoria": "harness-kani",
+      "nivel": "kani",
+      "prova": true,
+      "fonte": "scripts/formal/src/nucleo.rs:440"
+    },
+    {
+      "id": "fim_de_mes_e_consistente",
+      "nome": "fim_de_mes_e_consistente",
+      "categoria": "harness-kani",
+      "nivel": "kani",
+      "prova": true,
+      "fonte": "scripts/formal/src/nucleo.rs:454"
+    },
+    {
+      "id": "citacao-data",
+      "nome": "citacao-data",
+      "categoria": "tipo-achado",
+      "nivel": "conferido-na-fonte",
+      "prova": false,
+      "fonte": "results/counts.json, scripts/formal/README.md:15"
+    },
+    {
+      "id": "condicao-impossivel",
+      "nome": "condicao-impossivel",
+      "categoria": "tipo-achado",
+      "nivel": "cvc5",
+      "prova": true,
+      "fonte": "results/counts.json, scripts/formal/README.md:18"
+    },
+    {
+      "id": "conflito-constitucional",
+      "nome": "conflito-constitucional",
+      "categoria": "tipo-achado",
+      "nivel": "conferido-na-fonte",
+      "prova": false,
+      "fonte": "results/counts.json, scripts/formal/README.md:20"
+    },
+    {
+      "id": "data-impossivel",
+      "nome": "data-impossivel",
+      "categoria": "tipo-achado",
+      "nivel": "conferido-na-fonte",
+      "prova": false,
+      "fonte": "results/counts.json, scripts/formal/README.md:16"
+    },
+    {
+      "id": "designacao-duplicada",
+      "nome": "designacao-duplicada",
+      "categoria": "tipo-achado",
+      "nivel": "teste",
+      "prova": false,
+      "fonte": "scripts/formal/README.md:21"
+    },
+    {
+      "id": "extenso-divergente",
+      "nome": "extenso-divergente",
+      "categoria": "tipo-achado",
+      "nivel": "conferido-na-fonte",
+      "prova": false,
+      "fonte": "results/counts.json, scripts/formal/README.md:17"
+    },
+    {
+      "id": "externa-inexistente",
+      "nome": "externa-inexistente",
+      "categoria": "tipo-achado",
+      "nivel": "teste",
+      "prova": false,
+      "fonte": "results/counts.json, scripts/formal/README.md:14"
+    },
+    {
+      "id": "faixas-lacuna",
+      "nome": "faixas-lacuna",
+      "categoria": "tipo-achado",
+      "nivel": "cvc5",
+      "prova": true,
+      "fonte": "results/counts.json, scripts/formal/README.md:19"
+    },
+    {
+      "id": "faixas-lacuna-fronteira",
+      "nome": "faixas-lacuna-fronteira",
+      "categoria": "tipo-achado",
+      "nivel": "cvc5",
+      "prova": true,
+      "fonte": "results/counts.json, scripts/formal/README.md:19"
+    },
+    {
+      "id": "faixas-sobreposicao",
+      "nome": "faixas-sobreposicao",
+      "categoria": "tipo-achado",
+      "nivel": "cvc5",
+      "prova": true,
+      "fonte": "results/counts.json, scripts/formal/README.md:19"
+    },
+    {
+      "id": "faixas-sobreposicao-fronteira",
+      "nome": "faixas-sobreposicao-fronteira",
+      "categoria": "tipo-achado",
+      "nivel": "cvc5",
+      "prova": true,
+      "fonte": "results/counts.json, scripts/formal/README.md:19"
+    },
+    {
+      "id": "interna-deslocada",
+      "nome": "interna-deslocada",
+      "categoria": "tipo-achado",
+      "nivel": "conferido-na-fonte",
+      "prova": false,
+      "fonte": "results/counts.json, scripts/formal/README.md:13"
+    },
+    {
+      "id": "interna-inconstitucional",
+      "nome": "interna-inconstitucional",
+      "categoria": "tipo-achado",
+      "nivel": "teste",
+      "prova": false,
+      "fonte": "scripts/formal/README.md:13"
+    },
+    {
+      "id": "interna-inexistente",
+      "nome": "interna-inexistente",
+      "categoria": "tipo-achado",
+      "nivel": "conferido-na-fonte",
+      "prova": false,
+      "fonte": "results/counts.json, scripts/formal/README.md:13"
+    },
+    {
+      "id": "interna-revogada",
+      "nome": "interna-revogada",
+      "categoria": "tipo-achado",
+      "nivel": "conferido-na-fonte",
+      "prova": false,
+      "fonte": "results/counts.json, scripts/formal/README.md:13"
+    },
+    {
+      "id": "interna-vetada",
+      "nome": "interna-vetada",
+      "categoria": "tipo-achado",
+      "nivel": "teste",
+      "prova": false,
+      "fonte": "scripts/formal/README.md:13"
+    },
+    {
+      "id": "marcador-inconstitucional",
+      "nome": "marcador-inconstitucional",
+      "categoria": "tipo-achado",
+      "nivel": "teste",
+      "prova": false,
+      "fonte": "scripts/formal/README.md:21"
+    },
+    {
+      "id": "numeracao-lacuna",
+      "nome": "numeracao-lacuna",
+      "categoria": "tipo-achado",
+      "nivel": "teste",
+      "prova": false,
+      "fonte": "scripts/formal/README.md:21"
+    },
+    {
+      "id": "numero-reaproveitado",
+      "nome": "numero-reaproveitado",
+      "categoria": "tipo-achado",
+      "nivel": "teste",
+      "prova": false,
+      "fonte": "scripts/formal/README.md:21"
+    },
+    {
+      "id": "paragrafo-unico-com-irmaos",
+      "nome": "paragrafo-unico-com-irmaos",
+      "categoria": "tipo-achado",
+      "nivel": "teste",
+      "prova": false,
+      "fonte": "scripts/formal/README.md:21"
+    },
+    {
+      "id": "remissao-anterior-seguinte",
+      "nome": "remissao-anterior-seguinte",
+      "categoria": "tipo-achado",
+      "nivel": "teste",
+      "prova": false,
+      "fonte": "scripts/formal/README.md:21"
+    },
+    {
+      "id": "remissao-nao-vigente",
+      "nome": "remissao-nao-vigente",
+      "categoria": "tipo-achado",
+      "nivel": "conferido-na-fonte",
+      "prova": false,
+      "fonte": "results/counts.json, scripts/formal/README.md:14"
+    },
+    {
+      "id": "lint-pl",
+      "nome": "lint-pl",
+      "categoria": "ferramenta",
+      "nivel": "teste",
+      "prova": false,
+      "fonte": "scripts/formal/src/lint_pl.rs"
+    },
+    {
+      "id": "dispositivos",
+      "nome": "dispositivos",
+      "categoria": "ferramenta",
+      "nivel": "teste",
+      "prova": false,
+      "fonte": "scripts/formal/src/bin/dispositivos.rs"
+    },
+    {
+      "id": "avaliar",
+      "nome": "avaliar",
+      "categoria": "ferramenta",
+      "nivel": "teste",
+      "prova": false,
+      "fonte": "scripts/formal/src/bin/avaliar.rs"
+    }
+  ]
+}

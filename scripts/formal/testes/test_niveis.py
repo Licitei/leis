@@ -1,0 +1,226 @@
+"""Testes de scripts/formal/gerar_niveis.py, NIVEIS.md e results/niveis.json.
+
+Uso: python3 -m unittest discover -s scripts/formal/testes -p 'test_*.py'
+"""
+
+from __future__ import annotations
+
+import json
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+RAIZ = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(RAIZ / "scripts/formal"))
+import gerar_niveis as gn  # noqa: E402
+
+
+def _copiar_esqueleto(dest: Path) -> None:
+    """Cria cópia mínima do repositório em `dest` para testes isolados da guarda."""
+    for rel in (
+        "README.md",
+        "README.en.md",
+        "NIVEIS.md",
+        "results/counts.json",
+        "results/niveis.json",
+        "scripts/formal/README.md",
+        "scripts/formal/src/nucleo.rs",
+        "scripts/formal/src/lint_pl.rs",
+        "scripts/formal/src/bin/dispositivos.rs",
+        "scripts/formal/src/bin/avaliar.rs",
+        "scripts/formal/lean-aeneas/Refinamento.lean",
+        "scripts/formal/avaliacao/verificados.jsonl",
+    ):
+        orig = RAIZ / rel
+        if orig.is_file():
+            alvo = dest / rel
+            alvo.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(orig, alvo)
+    lean_dir = RAIZ / "scripts/formal/lean/Formal"
+    (dest / "scripts/formal/lean/Formal").mkdir(parents=True, exist_ok=True)
+    for arq in lean_dir.glob("*.lean"):
+        shutil.copy2(arq, dest / "scripts/formal/lean/Formal" / arq.name)
+
+
+class TestInventarioReal(unittest.TestCase):
+    def test_catalogo_tem_sete_niveis_canonicos(self) -> None:
+        ids = [c["id"] for c in gn.CATALOGO_NIVEIS]
+        self.assertEqual(
+            ids,
+            [
+                "kernel-lean",
+                "kernel-lean+aeneas",
+                "cvc5",
+                "kani",
+                "conferido-na-fonte",
+                "teste",
+                "revisado-por-ia",
+            ],
+        )
+        self.assertEqual(gn.NIVEIS_PROVA, {"kernel-lean", "kernel-lean+aeneas", "cvc5", "kani"})
+
+    def test_guardas_passam_no_repositorio_real(self) -> None:
+        falhas = gn.verificar_guardas(RAIZ, conferir_gerados=True)
+        self.assertEqual(falhas, [], f"falhas inesperadas: {falhas}")
+
+    def test_cli_conferir_retorna_zero(self) -> None:
+        res = subprocess.run(
+            [sys.executable, str(RAIZ / "scripts/formal/gerar_niveis.py"), "--conferir"],
+            cwd=str(RAIZ),
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(res.returncode, 0, res.stderr + res.stdout)
+
+    def test_cobertura_dos_itens_esperados(self) -> None:
+        dados = json.loads((RAIZ / "results/niveis.json").read_text(encoding="utf-8"))
+        por_id = {it["id"]: it for it in dados["itens"]}
+
+        # kernel-lean e kernel-lean+aeneas
+        self.assertEqual(por_id["Nucleo.aplicar_conflito_se_valores_distintos"]["nivel"], "kernel-lean")
+        self.assertEqual(por_id["Refinamento.div_euclid_spec"]["nivel"], "kernel-lean+aeneas")
+        self.assertEqual(por_id["Refinamento.u32_lit_val"]["nivel"], "kernel-lean+aeneas")
+
+        # kani (inclui harnesses diretos e expandidos por macro)
+        self.assertEqual(por_id["divisao_euclidiana_divisor_7"]["nivel"], "kani")
+        self.assertEqual(por_id["divisao_euclidiana_divisor_400"]["nivel"], "kani")
+        self.assertEqual(por_id["data_ida_e_volta"]["nivel"], "kani")
+
+        # tipos de achado
+        self.assertEqual(por_id["condicao-impossivel"]["nivel"], "cvc5")
+        self.assertEqual(por_id["faixas-lacuna-fronteira"]["nivel"], "cvc5")
+        self.assertEqual(por_id["faixas-sobreposicao"]["nivel"], "cvc5")
+        self.assertEqual(por_id["extenso-divergente"]["nivel"], "conferido-na-fonte")
+        self.assertEqual(por_id["interna-revogada"]["nivel"], "conferido-na-fonte")
+        self.assertEqual(por_id["designacao-duplicada"]["nivel"], "teste")
+        self.assertEqual(por_id["externa-inexistente"]["nivel"], "teste")
+
+        # ferramentas
+        self.assertEqual(por_id["lint-pl"]["nivel"], "teste")
+        self.assertEqual(por_id["dispositivos"]["nivel"], "teste")
+
+        # hoje zero regras têm revisado-por-ia
+        self.assertEqual(dados["resumo"]["por_nivel"]["revisado-por-ia"], 0)
+
+    def test_niveis_md_declara_revisado_por_ia_nao_eh_prova_nem_humana(self) -> None:
+        md = (RAIZ / "NIVEIS.md").read_text(encoding="utf-8").lower()
+        self.assertIn("revisado-por-ia", md)
+        self.assertIn("não é prova", md)
+        self.assertIn("não é revisão humana nem revisão jurídica", md)
+        self.assertNotIn("z" + "3", md)
+        self.assertNotIn("formalizamos a legislação", md)
+
+
+class TestGuardas(unittest.TestCase):
+    def test_falha_se_niveis_md_divergir_de_gerar_niveis(self) -> None:
+        with tempfile.TemporaryDirectory() as d:
+            raiz = Path(d)
+            _copiar_esqueleto(raiz)
+            md = raiz / "NIVEIS.md"
+            md.write_text(md.read_text(encoding="utf-8") + "\n<!-- alteracao manual -->\n", encoding="utf-8")
+            falhas = gn.verificar_guardas(raiz, conferir_gerados=True)
+            self.assertTrue(any("diverge" in f for f in falhas), falhas)
+
+    def test_falha_se_readme_chamar_nao_prova_de_prova(self) -> None:
+        casos = [
+            ("README.md", "- `extenso-divergente` é provado pelo verificador.\n"),
+            ("README.md", "- O regex prova que a data não existe.\n"),
+            ("README.en.md", "- `data-impossivel` is proved by the parser.\n"),
+            ("README.en.md", "- The `lint-pl` tool provides formal proof of bills.\n"),
+            ("NIVEIS.md", "| `extenso-divergente` | tipo de achado | `conferido-na-fonte` | provado |\n"),
+            ("NIVEIS.md", "| `teste` | Sim | 1 | Erro |\n"),
+        ]
+        for arquivo, linha_ruim in casos:
+            with self.subTest(arquivo=arquivo, linha=linha_ruim):
+                with tempfile.TemporaryDirectory() as d:
+                    raiz = Path(d)
+                    _copiar_esqueleto(raiz)
+                    alvo = raiz / arquivo
+                    alvo.write_text(alvo.read_text(encoding="utf-8") + "\n" + linha_ruim, encoding="utf-8")
+                    falhas = gn.verificar_guardas(raiz, conferir_gerados=False)
+                    self.assertTrue(falhas, f"deveria falhar para {arquivo}: {linha_ruim}")
+
+    def test_falha_se_chamar_revisado_por_ia_de_prova_ou_revisao_humana_juridica(self) -> None:
+        casos = [
+            ("README.md", "- Itens `revisado-por-ia` equivalem a revisão humana.\n"),
+            ("README.md", "- O selo `revisado-por-ia` constitui revisão jurídica.\n"),
+            ("README.md", "- `revisado-por-ia` não é prova e conta como revisão humana.\n"),
+            ("README.en.md", "- `revisado-por-ia` counts as proof and human review.\n"),
+            ("NIVEIS.md", "- `revisado-por-ia` é prova formal.\n"),
+            ("NIVEIS.md", "- `revisado-por-ia` não é prova, mas equivale a revisão jurídica.\n"),
+        ]
+        for arquivo, linha_ruim in casos:
+            with self.subTest(arquivo=arquivo, linha=linha_ruim):
+                with tempfile.TemporaryDirectory() as d:
+                    raiz = Path(d)
+                    _copiar_esqueleto(raiz)
+                    alvo = raiz / arquivo
+                    alvo.write_text(alvo.read_text(encoding="utf-8") + "\n" + linha_ruim, encoding="utf-8")
+                    falhas = gn.verificar_guardas(raiz, conferir_gerados=False)
+                    self.assertTrue(falhas, f"deveria falhar para {arquivo}: {linha_ruim}")
+
+    def test_falha_se_revisado_por_ia_aparecer_sem_duas_leituras_conforme(self) -> None:
+        with tempfile.TemporaryDirectory() as d:
+            raiz = Path(d)
+            _copiar_esqueleto(raiz)
+            # Sem revisoes.jsonl, inserir item marcado revisado-por-ia deve falhar
+            niveis_json = raiz / "results/niveis.json"
+            dados = json.loads(niveis_json.read_text(encoding="utf-8"))
+            dados["itens"].append(
+                {
+                    "id": "regra-ficticia",
+                    "nome": "regra-ficticia",
+                    "categoria": "revisao-ia",
+                    "nivel": "revisado-por-ia",
+                    "prova": False,
+                    "fonte": "ficticio",
+                }
+            )
+            niveis_json.write_text(json.dumps(dados), encoding="utf-8")
+            niveis_md = raiz / "NIVEIS.md"
+            niveis_md.write_text(
+                niveis_md.read_text(encoding="utf-8")
+                + "\n| `regra-ficticia` | A=conforme | `revisado-por-ia` | `ficticio` |\n",
+                encoding="utf-8",
+            )
+            falhas = gn.verificar_guardas(raiz, conferir_gerados=False)
+            self.assertGreaterEqual(len(falhas), 2, falhas)
+
+    def test_revisoes_jsonl_exige_leituras_a_e_b_independentes_conforme(self) -> None:
+        with tempfile.TemporaryDirectory() as d:
+            raiz = Path(d)
+            _copiar_esqueleto(raiz)
+            rev = raiz / "scripts/formal/avaliacao/revisoes.jsonl"
+            rev.write_text(
+                "\n".join(
+                    [
+                        json.dumps({"item": "so-a", "leitura": "A", "veredito": "conforme", "sessao": "s1"}),
+                        json.dumps({"item": "b-divergente", "leitura": "A", "veredito": "conforme", "sessao": "s1"}),
+                        json.dumps({"item": "b-divergente", "leitura": "B", "veredito": "divergente", "sessao": "s2"}),
+                        json.dumps({"item": "mesma-sessao", "leitura": "A", "veredito": "conforme", "sessao": "s1"}),
+                        json.dumps({"item": "mesma-sessao", "leitura": "B", "veredito": "conforme", "sessao": "s1"}),
+                        json.dumps({"item": "duas-a", "leitura": "A", "veredito": "conforme", "sessao": "s1"}),
+                        json.dumps({"item": "duas-a", "leitura": "A", "veredito": "conforme", "sessao": "s2"}),
+                        json.dumps({"item": "valida-ab", "leitura": "A", "veredito": "conforme", "sessao": "s1"}),
+                        json.dumps({"item": "valida-ab", "leitura": "B", "veredito": "conforme", "sessao": "s2"}),
+                    ]
+                )
+                + "\n",
+                encoding="utf-8",
+            )
+            inv = gn.coletar_inventario(raiz)
+            revisoes_ia = [it["id"] for it in inv["itens"] if it["nivel"] == "revisado-por-ia"]
+            self.assertEqual(revisoes_ia, ["valida-ab"])
+
+            # Regerar NIVEIS.md e results/niveis.json com valida-ab deve passar todas as guardas
+            (raiz / "NIVEIS.md").write_text(gn.renderizar_niveis_md(inv), encoding="utf-8")
+            (raiz / "results/niveis.json").write_text(gn.renderizar_niveis_json(inv), encoding="utf-8")
+            falhas = gn.verificar_guardas(raiz, conferir_gerados=True)
+            self.assertEqual(falhas, [], falhas)
+
+
+if __name__ == "__main__":
+    unittest.main()
