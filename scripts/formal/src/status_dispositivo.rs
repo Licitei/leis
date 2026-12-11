@@ -260,7 +260,7 @@ static RE_COMANDO_ALTERACAO: LazyLock<Regex> = LazyLock::new(|| {
         r"|acrescenta(?:m)?\s+(?:o|os|a|as)\s+(?:art|par[áa]grafo|inciso|al[íi]nea|dispositivo)",
         r"|acresce(?:m)?\s+(?:o|os|a|as)\s+(?:art|par[áa]grafo|inciso|al[íi]nea)",
         r"|inclui(?:em)?\s+(?:o|os|a|as)\s+(?:art|par[áa]grafo|inciso|al[íi]nea)",
-        r"|restabelece(?:m)?\s+|revigora(?:m)?\s+|suprime(?:m)?\s+|renumera(?:m)?\s+",
+        r"|restabelece(?:m)?|revigora(?:m)?|suprime(?:m)?|renumera(?:m)?",
         r"|onde\s+se\s+l[êe]|leia-se|retifica[çc][ãa]o|raz[õo]es\s+de\s+veto|mensagem\s+de\s+veto)\b",
     ))
 });
@@ -370,6 +370,11 @@ fn tem_vigencia_diferida(bruto: &str, notas: &[NotaEditorial]) -> bool {
         || f.contains("[vigencia]")
         || f.contains("producao de efeito")
         || f.contains("produzindo efeito")
+        || f.contains("efeitos a partir")
+        || f.contains("revogado a partir")
+        || f.contains("revogada a partir")
+        || f.contains("revogados a partir")
+        || f.contains("revogadas a partir")
         || f.contains("em vigor a partir")
         || f.contains("em vigor apos")
         || f.contains("em vigor decorridos")
@@ -383,6 +388,11 @@ fn tem_vigencia_diferida(bruto: &str, notas: &[NotaEditorial]) -> bool {
             && (nf.contains("vigencia")
                 || nf.contains("producao de efeito")
                 || nf.contains("produzindo efeito")
+                || nf.contains("efeitos a partir")
+                || nf.contains("revogado a partir")
+                || nf.contains("revogada a partir")
+                || nf.contains("revogados a partir")
+                || nf.contains("revogadas a partir")
                 || nf.contains("em vigor"))
     })
 }
@@ -1084,10 +1094,10 @@ pub fn mp_revogacao_caducada(reg: &RegistroStatus) -> bool {
         return false;
     }
     let nota_s = reg.nota.as_deref().unwrap_or("");
-    let trecho_rev = nota_s
-        .to_lowercase()
+    let lower = nota_s.to_lowercase();
+    let trecho_rev = lower
         .rfind("revogad")
-        .map_or(nota_s, |pos| &nota_s[pos..]);
+        .map_or(lower.as_str(), |pos| &lower[pos..]);
     if RE_CONVERTIDA_LEI.is_match(trecho_rev) {
         return false;
     }
@@ -1101,12 +1111,16 @@ fn consultar_mp(numero: &str, ano: u32) -> Option<&'static LinhaMp> {
 }
 
 fn data_explicita_em_vigor_na_nota(nota: &str) -> Option<(i64, String)> {
-    if let Some(c) = RE_EM_VIGOR_DATA.captures(nota) {
+    let lower = nota.to_lowercase();
+    let trecho = lower
+        .rfind("revogad")
+        .map_or(lower.as_str(), |pos| &lower[pos..]);
+    if let Some(c) = RE_EM_VIGOR_DATA.captures(trecho) {
         if let Some((dia, _)) = vigencia::data_numerica(&c[1]) {
             return Some((dia, "em-vigor-literal-na-nota".into()));
         }
     }
-    let (publi, efeitos) = vigencia::datas_na_nota(nota, None);
+    let (publi, efeitos) = vigencia::datas_na_nota(trecho, None);
     if let Some(ef) = efeitos {
         if ef.precisao == PrecisaoData::Exata {
             if let Some(dia) = ef.dia {
@@ -1115,9 +1129,8 @@ fn data_explicita_em_vigor_na_nota(nota: &str) -> Option<(i64, String)> {
         }
     }
     if let Some(p) = publi {
-        let lower = nota.to_lowercase();
-        if let Some(pos) = lower.find("em vigor") {
-            let (calc, _) = vigencia::calcular_inicio(&p, &nota[pos..], None);
+        if let Some(pos) = trecho.find("em vigor") {
+            let (calc, _) = vigencia::calcular_inicio(&p, &trecho[pos..], None);
             if calc.precisao == PrecisaoData::Exata {
                 if let Some(dia) = calc.dia {
                     return Some((dia, "dou-vacatio-na-nota".into()));
@@ -1221,10 +1234,10 @@ where
     if let Some(ato) = ato_alvo.clone() {
         if ato.tipo == "medida-provisoria" {
             let nota_s = reg.nota.as_deref().unwrap_or("");
-            let trecho_rev = nota_s
-                .to_lowercase()
+            let lower = nota_s.to_lowercase();
+            let trecho_rev = lower
                 .rfind("revogad")
-                .map_or(nota_s, |pos| &nota_s[pos..]);
+                .map_or(lower.as_str(), |pos| &lower[pos..]);
             if let Some(conv) = RE_CONVERTIDA_LEI.captures(trecho_rev) {
                 let num_lei = conv[1].replace('.', "");
                 let ano_lei = conv.get(2).and_then(|m| {
@@ -1956,5 +1969,27 @@ mod tests {
         assert_eq!(mapa["art:5"].status, Status::Revogado);
         let vig5 = resolver_vigencia_revogacao(&mapa["art:5"], &sem_ato, &cache);
         assert_ne!(vig5.data.as_deref(), Some("2019-06-18"));
+    }
+
+    #[test]
+    fn unicode_notas_compostas_revogacao_futura_e_comando_com_simbolo() {
+        // 1. UTF-8 cujo to_lowercase() muda tamanho em bytes (İ) não entra em pânico.
+        let nota_unicode = "(İncluído pela Lei nº 1, e revogado pela Medida Provisória nº 905, de 11/11/2019, publicada no DOU de 12/11/2019, em vigor em 1º/1/2020)";
+        let _ = data_explicita_em_vigor_na_nota(nota_unicode);
+
+        // 2. Nota composta não confunde DOU/em vigor da redação anterior com data da revogação.
+        let nota_composta = "(Redação dada pela Lei nº 1.000, publicada no DOU de 10/1/2000, em vigor na data de sua publicação, e revogado pela Lei nº 2.000, de 2020)";
+        assert_eq!(data_explicita_em_vigor_na_nota(nota_composta), None);
+
+        // 3. "Revogado a partir de <data futura>" é tratado como vigência diferida e bloqueado antes do corte.
+        let texto = "Art. 1º (Revogado a partir de 1º/1/2028 pela Lei nº 14.999, de 2024)\n";
+        let mapa = status_de(texto);
+        assert!(mapa["art:1"].vigencia_diferida);
+        assert!(!revogacao_interna_efetiva(&mapa["art:1"], "2026-12-10"));
+        assert!(revogacao_interna_efetiva(&mapa["art:1"], "2028-01-01"));
+
+        // 4. RE_COMANDO_ALTERACAO casa verbos seguidos de § ou aspas.
+        assert!(RE_COMANDO_ALTERACAO.is_match("Suprime § 1º do art. 2º."));
+        assert!(RE_COMANDO_ALTERACAO.is_match("Restabelece \"art. 5º\" da Lei."));
     }
 }

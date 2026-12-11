@@ -1615,11 +1615,7 @@ fn main() {
             || (cands.len() == 1).then(|| cands[0]),
             |a| {
                 let ano_s = format!("{a:04}");
-                cands
-                    .iter()
-                    .find(|c| c.data.starts_with(&ano_s))
-                    .copied()
-                    .or_else(|| (cands.len() == 1).then(|| cands[0]))
+                cands.iter().find(|c| c.data.starts_with(&ano_s)).copied()
             },
         )?;
         Some(status_dispositivo::AtoFederal {
