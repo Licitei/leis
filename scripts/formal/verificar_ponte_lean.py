@@ -492,17 +492,30 @@ def checar_prioridade() -> tuple[int, int]:
     }
     ids_declarados = set(re.findall(r'\bid\s*:=\s*"([^"]+)"', texto))
 
-    # Garante que nenhuma definicao ExcecaoDe fora do formato esperado passe despercebida
+    # Captura a definicao inteira ate a proxima declaracao de topo para rejeitar concatenacoes como `[...] ++ [...]`
     item_re = re.compile(r'⟨"([^"]+)",\s*"([^"]+)",\s*([A-Za-z0-9_.]+)⟩')
     blocos_excecoes = list(
-        re.finditer(r"def\s+(excecoes\w+)\s*:\s*List\s+ExcecaoDe\s*:=\s*\[(.*?)\]", texto, re.S)
+        re.finditer(
+            r"^[ \t]*def\s+(excecoes\w+)\s*:\s*List\s+ExcecaoDe\s*:=(.*?)(?=^[ \t]*(?:def|private|theorem|lemma|structure|inductive|section|end|/-!|/--|#)|\Z)",
+            texto,
+            re.M | re.S,
+        )
     )
     if not blocos_excecoes:
         raise SystemExit("Prioridade.lean: nenhuma definição `def excecoes* : List ExcecaoDe` encontrada")
     extraidas: list[tuple[str, str, str, str]] = []
     for bloco in blocos_excecoes:
         nome_bloco = bloco.group(1)
-        corpo = re.sub(r"--[^\n]*", "", bloco.group(2)).strip()
+        expr_sem_coment = re.sub(r"--[^\n]*", "", bloco.group(2)).strip()
+        if not (expr_sem_coment.startswith("[") and expr_sem_coment.endswith("]")):
+            raise SystemExit(
+                f"Prioridade.lean: bloco {nome_bloco} deve ser uma lista literal única `[...]` sem operadores externos"
+            )
+        corpo = expr_sem_coment[1:-1].strip()
+        if "[" in corpo or "]" in corpo:
+            raise SystemExit(
+                f"Prioridade.lean: bloco {nome_bloco} contém colchetes aninhados/concatenação não permitida"
+            )
         if not corpo:
             continue
         # Remove todas as entradas reconhecidas + vírgulas/espaços; qualquer sobra indica sintaxe não auditada

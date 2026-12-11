@@ -760,7 +760,9 @@ def regrasEsferas : List (Regra FatoEsfera StatusEficacia) := [
       decide (x.lei.materia.legislativa = some .concorrente) &&
       (decide (x.lei.ente = .estado) || decide (x.lei.ente = .df)) &&
       decide (x.lei.tipo = .plena) &&
-      (!x.lei.atendePeculiaridades || existeFederalGeralAnteriorAtivaNoTopico x.leis x.lei x.data)
+      (!x.lei.atendePeculiaridades ||
+        (existeFederalGeralAnteriorAtivaNoTopico x.leis x.lei x.data &&
+          !existeFederalGeralSupervenienteContraria x.leis x.lei x.data))
     conclusao := fun _ => .ineficaz
   },
   {
@@ -900,6 +902,9 @@ private def matLocal : Materia := ⟨"local", some .localMunicipal, false⟩
 private def matResLivre : Materia := ⟨"res-livre", some (.residualEstado false), false⟩
 private def matResVedada : Materia := ⟨"res-vedada", some (.residualEstado true), false⟩
 
+private def leiFedConc2019 : Lei :=
+  ⟨"fed-conc-2019", .uniao, matConc, .normaGeral, 2019, none, 1, 10, true, true, false⟩
+
 private def leiFedConc2022 : Lei :=
   ⟨"fed-conc-2022", .uniao, matConc, .normaGeral, 2022, none, 1, 99, true, true, false⟩
 
@@ -943,6 +948,7 @@ def dominioEsferas : List FatoEsfera := [
   ⟨leiEstPlena2020Top1, ordenamentoConc, 2022⟩,
   ⟨leiEstPlena2020Top2, ordenamentoConc, 2022⟩,
   ⟨leiEstPlena2020Compat, ordenamentoConc, 2022⟩,
+  ⟨leiEstPlena2020Top1, [leiFedConc2019, leiFedConc2022, leiEstPlena2020Top1], 2022⟩,
   ⟨leiEstSupl2020Contr, ordenamentoConc, 2022⟩,
   ⟨leiEstSupl2022Compat, ordenamentoConc, 2022⟩,
   ⟨leiMunSuplContr, ordenamentoConc, 2023⟩,

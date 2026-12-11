@@ -126,6 +126,16 @@ class TestPonteLeanMutacao(unittest.TestCase):
             PRIORIDADE.write_text(nao_padrao, encoding="utf-8")
             res2 = self._rodar_ponte()
             self.assertNotEqual(res2.returncode, 0, "ponte deveria falhar se houver sintaxe ExcecaoDe não interpretada")
+
+            concat = orig.replace(
+                'def excecoesArt55Par1 : List ExcecaoDe := [\n  ⟨"art55-par1-exceto-sem-comprometimento", "art55-par1-regra-geral", fonteLei14133Art55Par1⟩\n]',
+                'def excecoesArt55Par1 : List ExcecaoDe := [\n  ⟨"art55-par1-exceto-sem-comprometimento", "art55-par1-regra-geral", fonteLei14133Art55Par1⟩\n] ++ [⟨"x", "y", fonteCFArt22PU⟩]',
+                1,
+            )
+            self.assertNotEqual(orig, concat)
+            PRIORIDADE.write_text(concat, encoding="utf-8")
+            res3 = self._rodar_ponte()
+            self.assertNotEqual(res3.returncode, 0, "ponte deveria falhar ao concatenar lista após ']' com '++'")
         finally:
             PRIORIDADE.write_text(orig, encoding="utf-8")
 
