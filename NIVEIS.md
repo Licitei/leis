@@ -1,0 +1,373 @@
+# Níveis de garantia por afirmação
+
+<!-- Gerado por scripts/formal/gerar_niveis.py. Não edite à mão. -->
+
+Este documento classifica cada teorema Lean, harness Kani, tipo de achado
+(incluindo os códigos `pl-*` de `lint_pl.rs`) e ferramenta central de verificação
+em `scripts/formal/` em exatamente um dos **7 níveis canônicos de garantia**.
+
+## Regras críticas
+
+- **O que é prova:** apenas `kernel-lean`, `kernel-lean+aeneas`, `cvc5` e `kani`
+  produzem prova ou certificado formal dentro do escopo explícito de cada camada.
+- **O que não é prova:** `conferido-na-fonte`, `teste` e `revisado-por-ia`
+  **não são prova formal** e nunca podem ser descritos como provados.
+- **Regra de `revisado-por-ia`:** nenhum item recebe `revisado-por-ia` sem
+  **duas leituras independentes (`A` e `B`) com veredito `conforme`** registradas
+  em `scripts/formal/avaliacao/revisoes.jsonl`. `revisado-por-ia` **não é prova**
+  e **não é revisão humana nem revisão jurídica** (nem substitui conferência
+  humana na fonte oficial ou parecer jurídico).
+
+## Catálogo dos 7 níveis
+
+| Nível | É prova? | Itens | O que garante e o que fica fora |
+|---|---|---:|---|
+| `kernel-lean` | Sim | 195 | Dedução checada pelo kernel do Lean 4 sobre modelos escritos à mão em `scripts/formal/lean/Formal/*.lean` (sem `sorry` nem `native_decide`). Não prova que o modelo corresponde ao texto legal. |
+| `kernel-lean+aeneas` | Sim | 34 | Dedução no kernel do Lean 4 sobre a tradução Charon/Aeneas de `scripts/formal/nucleo-legal/src/lib.rs` em `Refinamento.lean` (incluindo os teoremas de refinamento e os lemas auxiliares do arquivo): prova que as funções puras traduzidas terminam sem overflow e coincidem com as definições de `Formal.Nucleo` e `Formal.Lindb` nas faixas declaradas. Confia em Charon, Aeneas, rustc e LLVM, e não cobre a fidelidade do modelo ao texto. |
+| `cvc5` | Sim | 5 | Fórmula SMT-LIB 2 (`QF_LIA`) emitida pelo Rust para `condicao-impossivel` (`unsat`) e `faixas-*` (`sat` com testemunha) e revalidada pelo `cvc5`. Certifica a conta emitida, não a extração ou leitura do texto. |
+| `kani` | Sim | 24 | Harnesses `#[kani::proof]` em `scripts/formal/src/nucleo.rs` para aritmética de datas, algarismos romanos, reais e intervalos dentro dos domínios assumidos em cada harness. Não prova regexes, parsers nem leitura de texto. |
+| `conferido-na-fonte` | Não | 8 | Não é prova formal: detecção por regex/parser com casos confirmados manualmente na fonte oficial em `scripts/formal/avaliacao/verificados.jsonl`. A cobertura fora dos casos conferidos não é garantida. |
+| `teste` | Não | 42 | Não é prova formal: sustentado por testes automatizados, fixtures e checagens determinísticas, ainda sem registros `confirmado` no conjunto dourado. |
+| `revisado-por-ia` | Não (não é prova nem revisão humana ou jurídica) | 0 | Não é prova formal e não é revisão humana nem revisão jurídica: exige validação integral em `scripts/formal/avaliacao/conferir_revisoes.py` (duas leituras independentes `A` e `B` de famílias distintas fora da família autoral com veredito `conforme`, `hash_trecho`, `url_fonte`, `trecho_citado` literal e conferência contra `--textos-oficiais`). Sem esses requisitos completos, nenhum item recebe este nível. |
+
+Total inventariado: **308** itens.
+
+## Tipos de achado e ferramentas
+
+| Item | Categoria | Nível | Origem |
+|---|---|---|---|
+| `avaliar` | ferramenta | `teste` | `scripts/formal/src/bin/avaliar.rs` |
+| `conferir_docs.py` | ferramenta | `teste` | `scripts/formal/testes/conferir_docs.py` |
+| `conferir_revisoes.py` | ferramenta | `teste` | `scripts/formal/avaliacao/conferir_revisoes.py` |
+| `demo_lint_pl.py` | ferramenta | `teste` | `scripts/formal/demo_lint_pl.py` |
+| `dispositivos` | ferramenta | `teste` | `scripts/formal/src/bin/dispositivos.rs` |
+| `exportar_erros.py` | ferramenta | `teste` | `scripts/formal/exportar_erros.py` |
+| `formal` | ferramenta | `teste` | `scripts/formal/src/main.rs` |
+| `gerar_niveis.py` | ferramenta | `teste` | `scripts/formal/gerar_niveis.py` |
+| `gerar_regras_pt.py` | ferramenta | `teste` | `scripts/formal/gerar_regras_pt.py` |
+| `lean-aeneas/gerar.py` | ferramenta | `teste` | `scripts/formal/lean-aeneas/gerar.py` |
+| `lint-pl` | ferramenta | `teste` | `scripts/formal/src/lint_pl.rs` |
+| `mutacao/conferir.py` | ferramenta | `teste` | `scripts/formal/testes/mutacao/conferir.py` |
+| `pl/conferir.py` | ferramenta | `teste` | `scripts/formal/testes/pl/conferir.py` |
+| `preencher_proveniencia.py` | ferramenta | `teste` | `scripts/formal/avaliacao/preencher_proveniencia.py` |
+| `revalidar_smt2.py` | ferramenta | `teste` | `scripts/formal/revalidar_smt2.py` |
+| `verificar_ponte_lean.py` | ferramenta | `teste` | `scripts/formal/verificar_ponte_lean.py` |
+| `citacao-data` | tipo de achado | `conferido-na-fonte` | `results/counts.json, scripts/formal/README.md:15` |
+| `condicao-impossivel` | tipo de achado | `cvc5` | `results/counts.json, scripts/formal/README.md:18` |
+| `conflito-constitucional` | tipo de achado | `conferido-na-fonte` | `results/counts.json, scripts/formal/README.md:20` |
+| `data-impossivel` | tipo de achado | `conferido-na-fonte` | `results/counts.json, scripts/formal/README.md:16` |
+| `designacao-duplicada` | tipo de achado | `teste` | `scripts/formal/README.md:21` |
+| `extenso-divergente` | tipo de achado | `conferido-na-fonte` | `results/counts.json, scripts/formal/README.md:17` |
+| `externa-inexistente` | tipo de achado | `teste` | `results/counts.json, scripts/formal/README.md:14` |
+| `faixas-lacuna` | tipo de achado | `cvc5` | `results/counts.json, scripts/formal/README.md:19` |
+| `faixas-lacuna-fronteira` | tipo de achado | `cvc5` | `results/counts.json, scripts/formal/README.md:19` |
+| `faixas-sobreposicao` | tipo de achado | `cvc5` | `results/counts.json, scripts/formal/README.md:19` |
+| `faixas-sobreposicao-fronteira` | tipo de achado | `cvc5` | `results/counts.json, scripts/formal/README.md:19` |
+| `interna-deslocada` | tipo de achado | `conferido-na-fonte` | `results/counts.json, scripts/formal/README.md:13` |
+| `interna-inconstitucional` | tipo de achado | `teste` | `scripts/formal/README.md:13` |
+| `interna-inexistente` | tipo de achado | `conferido-na-fonte` | `results/counts.json, scripts/formal/README.md:13` |
+| `interna-revogada` | tipo de achado | `conferido-na-fonte` | `results/counts.json, scripts/formal/README.md:13` |
+| `interna-vetada` | tipo de achado | `teste` | `scripts/formal/README.md:13` |
+| `marcador-inconstitucional` | tipo de achado | `teste` | `scripts/formal/README.md:21` |
+| `numeracao-lacuna` | tipo de achado | `teste` | `scripts/formal/README.md:21` |
+| `numero-reaproveitado` | tipo de achado | `teste` | `scripts/formal/README.md:21` |
+| `paragrafo-unico-com-irmaos` | tipo de achado | `teste` | `scripts/formal/README.md:21` |
+| `pl-acrescimo-colisao` | tipo de achado | `teste` | `scripts/formal/src/lint_pl.rs:664` |
+| `pl-alvo-fora-do-acervo` | tipo de achado | `teste` | `scripts/formal/src/lint_pl.rs:1083` |
+| `pl-alvo-inexistente` | tipo de achado | `teste` | `scripts/formal/src/lint_pl.rs:637` |
+| `pl-condicao-ou-faixa-invalida` | tipo de achado | `teste` | `scripts/formal/src/lint_pl.rs:509` |
+| `pl-dispositivo-sem-numeracao` | tipo de achado | `teste` | `scripts/formal/src/lint_pl.rs:623` |
+| `pl-dispositivo-vetado-no-bloco` | tipo de achado | `teste` | `scripts/formal/src/lint_pl.rs:650` |
+| `pl-extenso-divergente` | tipo de achado | `teste` | `scripts/formal/src/lint_pl.rs:484` |
+| `pl-frase-truncada` | tipo de achado | `teste` | `scripts/formal/src/lint_pl.rs:600` |
+| `pl-instrucao-sem-dispositivo` | tipo de achado | `teste` | `scripts/formal/src/lint_pl.rs:540` |
+| `pl-numeracao-duplicata` | tipo de achado | `teste` | `scripts/formal/src/lint_pl.rs:611` |
+| `pl-numeracao-lacuna` | tipo de achado | `teste` | `scripts/formal/src/lint_pl.rs:692` |
+| `pl-remissao-externa-quebrada` | tipo de achado | `teste` | `scripts/formal/src/lint_pl.rs:462` |
+| `pl-remissao-interna-quebrada` | tipo de achado | `teste` | `scripts/formal/src/lint_pl.rs:435` |
+| `pl-remissao-organizacional-incorreta` | tipo de achado | `teste` | `scripts/formal/src/lint_pl.rs:1118` |
+| `pl-reuso-numero-revogado` | tipo de achado | `teste` | `scripts/formal/src/lint_pl.rs:671` |
+| `pl-rotulo-typo` | tipo de achado | `teste` | `scripts/formal/src/lint_pl.rs:584` |
+| `pl-tecnica-lc95` | tipo de achado | `teste` | `scripts/formal/src/lint_pl.rs:906` |
+| `remissao-anterior-seguinte` | tipo de achado | `teste` | `scripts/formal/README.md:21` |
+| `remissao-nao-vigente` | tipo de achado | `conferido-na-fonte` | `results/counts.json, scripts/formal/README.md:14` |
+
+## Harnesses Kani (24)
+
+| Harness | Nível | Origem |
+|---|---|---|
+| `divisao_euclidiana_divisor_7` | `kani` | `scripts/formal/src/nucleo.rs:247` |
+| `divisao_euclidiana_divisor_12` | `kani` | `scripts/formal/src/nucleo.rs:248` |
+| `divisao_euclidiana_divisor_400` | `kani` | `scripts/formal/src/nucleo.rs:249` |
+| `divisao_euclidiana_divisor_arbitrario_faixa` | `kani` | `scripts/formal/src/nucleo.rs:263` |
+| `data_ida_e_volta` | `kani` | `scripts/formal/src/nucleo.rs:280` |
+| `dia_ida_e_volta` | `kani` | `scripts/formal/src/nucleo.rs:291` |
+| `ordem_do_calendario` | `kani` | `scripts/formal/src/nucleo.rs:301` |
+| `datas_impossiveis` | `kani` | `scripts/formal/src/nucleo.rs:312` |
+| `intersecao_de_limites` | `kani` | `scripts/formal/src/nucleo.rs:322` |
+| `intervalo_vazio_correto` | `kani` | `scripts/formal/src/nucleo.rs:340` |
+| `intersecao_intervalos_exata` | `kani` | `scripts/formal/src/nucleo.rs:356` |
+| `buraco_intervalos_exato` | `kani` | `scripts/formal/src/nucleo.rs:373` |
+| `romano_ida_e_volta` | `kani` | `scripts/formal/src/nucleo.rs:388` |
+| `reais_sem_milhar` | `kani` | `scripts/formal/src/nucleo.rs:417` |
+| `reais_com_milhar` | `kani` | `scripts/formal/src/nucleo.rs:426` |
+| `decimal_br_sem_milhar` | `kani` | `scripts/formal/src/nucleo.rs:482` |
+| `decimal_br_com_milhar` | `kani` | `scripts/formal/src/nucleo.rs:491` |
+| `escalar_centimos_constantes_exato` | `kani` | `scripts/formal/src/nucleo.rs:500` |
+| `vacatio_nunca_retrocede` | `kani` | `scripts/formal/src/nucleo.rs:517` |
+| `soma_de_meses_e_monotona_e_valida` | `kani` | `scripts/formal/src/nucleo.rs:531` |
+| `soma_meses_zero_e_identidade` | `kani` | `scripts/formal/src/nucleo.rs:544` |
+| `soma_meses_regra_lei_810` | `kani` | `scripts/formal/src/nucleo.rs:555` |
+| `intervalos_half_open_disjuntos_nao_se_sobrepoem` | `kani` | `scripts/formal/src/nucleo.rs:565` |
+| `fim_de_mes_e_consistente` | `kani` | `scripts/formal/src/nucleo.rs:579` |
+
+## Teoremas de refinamento Aeneas (34)
+
+| Teorema | Nível | Origem |
+|---|---|---|
+| `ediv_de_tdiv` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:34` |
+| `emod_de_tmod` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:46` |
+| `sem_overflow_ao_subtrair_um` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:57` |
+| `div_euclid_spec` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:68` |
+| `rem_euclid_spec` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:84` |
+| `bissexto_spec` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:98` |
+| `u32_lit_val` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:114` |
+| `dias_no_mes_spec` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:121` |
+| `vacatio_dias_spec` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:136` |
+| `vacatio_dias_lc95_art8par1` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:146` |
+| `vacatio_dias_lindb_art1_padrao` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:155` |
+| `em_intervalo_half_open_spec` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:165` |
+| `em_intervalo_half_open_versaoVigenteEm` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:175` |
+| `produz_efeitos_em_spec` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:190` |
+| `produz_efeitos_em_implica_half_open` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:211` |
+| `primeiro_dia_mes_subsequente_spec` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:226` |
+| `primeiro_dia_mes_subsequente_lc214_art544_incI` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:246` |
+| `dias_spec` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:272` |
+| `cast_i64_u32` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:290` |
+| `cast_u32_i64` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:299` |
+| `somar_meses_spec` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:313` |
+| `somar_meses_segue_lei810_nao_art183par3` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:346` |
+| `data_valida_spec` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:366` |
+| `data_valida_impossivel_iff` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:380` |
+| `mais_restritivo_spec` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:408` |
+| `satisfaz_spec` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:427` |
+| `satisfaz_intervalo_spec` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:440` |
+| `intervalo_vazio_spec` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:455` |
+| `intervalo_vazio_sem_solucao` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:473` |
+| `intervalo_buraco_spec` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:484` |
+| `intervalo_intersecao_spec` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:533` |
+| `dia_semana_spec` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:592` |
+| `proximo_dia_util_fds_spec` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:602` |
+| `prazo_corrido_fds_spec` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:620` |
+
+## Teoremas Lean em modelos (195)
+
+| Módulo | Teorema | Visibilidade | Nível | Origem |
+|---|---|---|---|---|
+| `CenariosReforma` | `tabela_transicao_fecha_todo_ano` | public | `kernel-lean` | `scripts/formal/lean/Formal/CenariosReforma.lean:22` |
+| `CenariosReforma` | `tabela_transicao_nunca_conflita` | public | `kernel-lean` | `scripts/formal/lean/Formal/CenariosReforma.lean:64` |
+| `CenariosReforma` | `transicao_2026_ibsEst` | private | `kernel-lean` | `scripts/formal/lean/Formal/CenariosReforma.lean:312` |
+| `CenariosReforma` | `transicao_2026_ibsMun` | private | `kernel-lean` | `scripts/formal/lean/Formal/CenariosReforma.lean:316` |
+| `CenariosReforma` | `transicao_2026_cbs` | private | `kernel-lean` | `scripts/formal/lean/Formal/CenariosReforma.lean:319` |
+| `CenariosReforma` | `transicao_2027_ibsEst` | private | `kernel-lean` | `scripts/formal/lean/Formal/CenariosReforma.lean:323` |
+| `CenariosReforma` | `transicao_2027_ibsMun` | private | `kernel-lean` | `scripts/formal/lean/Formal/CenariosReforma.lean:327` |
+| `CenariosReforma` | `aplicar_cbs_2027` | private | `kernel-lean` | `scripts/formal/lean/Formal/CenariosReforma.lean:331` |
+| `CenariosReforma` | `transicao_2027_cbs_ok` | private | `kernel-lean` | `scripts/formal/lean/Formal/CenariosReforma.lean:335` |
+| `CenariosReforma` | `transicao_2027_cbs_err` | private | `kernel-lean` | `scripts/formal/lean/Formal/CenariosReforma.lean:343` |
+| `CenariosReforma` | `div10000_mono` | private | `kernel-lean` | `scripts/formal/lean/Formal/CenariosReforma.lean:350` |
+| `CenariosReforma` | `div10000_strict` | private | `kernel-lean` | `scripts/formal/lean/Formal/CenariosReforma.lean:355` |
+| `CenariosReforma` | `cenario_rejeita_fora_do_escopo` | public | `kernel-lean` | `scripts/formal/lean/Formal/CenariosReforma.lean:366` |
+| `CenariosReforma` | `ano_teste_2026_neutro_apos_dispensa_ou_compensacao` | public | `kernel-lean` | `scripts/formal/lean/Formal/CenariosReforma.lean:432` |
+| `CenariosReforma` | `cenario_empresa_nova_ibs_cbs_2026_vs_2027_universal` | public | `kernel-lean` | `scripts/formal/lean/Formal/CenariosReforma.lean:480` |
+| `CenariosReforma` | `cenario_empresa_nova_carga_efetiva_2026_vs_2027_universal` | public | `kernel-lean` | `scripts/formal/lean/Formal/CenariosReforma.lean:542` |
+| `CenariosReforma` | `cenario_simples_nacional_2026_isento_ibs_cbs` | public | `kernel-lean` | `scripts/formal/lean/Formal/CenariosReforma.lean:649` |
+| `CenariosReforma` | `aliquota_residual_icms_iss_monotona_e_zera_2033` | public | `kernel-lean` | `scripts/formal/lean/Formal/CenariosReforma.lean:826` |
+| `CenariosReforma` | `marcos_vigencia_efeitos_consistentes` | public | `kernel-lean` | `scripts/formal/lean/Formal/CenariosReforma.lean:848` |
+| `Cond` | `denota_verdadeiro` | public | `kernel-lean` | `scripts/formal/lean/Formal/Cond.lean:124` |
+| `Cond` | `denota_falso` | public | `kernel-lean` | `scripts/formal/lean/Formal/Cond.lean:128` |
+| `Cond` | `denota_e` | public | `kernel-lean` | `scripts/formal/lean/Formal/Cond.lean:132` |
+| `Cond` | `denota_ou` | public | `kernel-lean` | `scripts/formal/lean/Formal/Cond.lean:136` |
+| `Cond` | `denota_nao` | public | `kernel-lean` | `scripts/formal/lean/Formal/Cond.lean:140` |
+| `Cond` | `denota_nao_nao` | public | `kernel-lean` | `scripts/formal/lean/Formal/Cond.lean:144` |
+| `Cond` | `denota_e_comm` | public | `kernel-lean` | `scripts/formal/lean/Formal/Cond.lean:148` |
+| `Cond` | `denota_ou_comm` | public | `kernel-lean` | `scripts/formal/lean/Formal/Cond.lean:152` |
+| `Cond` | `valorEq_refl` | public | `kernel-lean` | `scripts/formal/lean/Formal/Cond.lean:156` |
+| `Cond` | `cmpValor_simbolo_ignora_rotulo` | public | `kernel-lean` | `scripts/formal/lean/Formal/Cond.lean:159` |
+| `Cond` | `denota_eq_refl` | public | `kernel-lean` | `scripts/formal/lean/Formal/Cond.lean:163` |
+| `Cond` | `denota_ne_eq_not_eq` | public | `kernel-lean` | `scripts/formal/lean/Formal/Cond.lean:167` |
+| `DispensaMEEPP` | `fronteira_estrita_art75I_vs_art48I_lc238` | public | `kernel-lean` | `scripts/formal/lean/Formal/DispensaMEEPP.lean:168` |
+| `DispensaMEEPP` | `colisao_deontica_art48I_vs_art48IV_lc238` | public | `kernel-lean` | `scripts/formal/lean/Formal/DispensaMEEPP.lean:184` |
+| `DispensaMEEPP` | `sensibilidade_meio_centavo_art48IV_decreto12807` | public | `kernel-lean` | `scripts/formal/lean/Formal/DispensaMEEPP.lean:206` |
+| `DispensaMEEPP` | `sensibilidade_politicas_art48_concordam_acima_teto_mei` | public | `kernel-lean` | `scripts/formal/lean/Formal/DispensaMEEPP.lean:223` |
+| `DispensaMEEPP` | `assimetria_art4par1_item_vs_licitacao_e_plurianual_art4par3` | public | `kernel-lean` | `scripts/formal/lean/Formal/DispensaMEEPP.lean:239` |
+| `DispensaMEEPP` | `empate_ficto_pregao_implica_geral_e_testemunha_divergencia` | public | `kernel-lean` | `scripts/formal/lean/Formal/DispensaMEEPP.lean:248` |
+| `DispensaMEEPP` | `art75_consorcio_dobra_teto_e_par7_escapa_somatorio` | public | `kernel-lean` | `scripts/formal/lean/Formal/DispensaMEEPP.lean:261` |
+| `DispensaMEEPP` | `art49IV_remissao_congelada_lei8666_sensibilidade_art189` | public | `kernel-lean` | `scripts/formal/lean/Formal/DispensaMEEPP.lean:280` |
+| `Esferas` | `existeFederalGeralAtivaNoTopico_eq_false` | private | `kernel-lean` | `scripts/formal/lean/Formal/Esferas.lean:217` |
+| `Esferas` | `existeFederalGeralContraria_eq_false` | private | `kernel-lean` | `scripts/formal/lean/Formal/Esferas.lean:236` |
+| `Esferas` | `existeFederalGeralAnteriorAtivaNoTopico_eq_false_of_no_ativa` | private | `kernel-lean` | `scripts/formal/lean/Formal/Esferas.lean:257` |
+| `Esferas` | `existeFederalGeralSupervenienteContraria_eq_false_of_no_ativa` | private | `kernel-lean` | `scripts/formal/lean/Formal/Esferas.lean:268` |
+| `Esferas` | `existeFederalGeralSupervenienteContraria_eq_false_of_compat` | private | `kernel-lean` | `scripts/formal/lean/Formal/Esferas.lean:280` |
+| `Esferas` | `existeFederalGeralAnteriorAtivaNoTopico_eq_false` | private | `kernel-lean` | `scripts/formal/lean/Formal/Esferas.lean:304` |
+| `Esferas` | `cf_art24_par3_plena_sem_federal_no_topico` | public | `kernel-lean` | `scripts/formal/lean/Formal/Esferas.lean:329` |
+| `Esferas` | `cf_art24_par4_suspensao_no_contrario` | public | `kernel-lean` | `scripts/formal/lean/Formal/Esferas.lean:353` |
+| `Esferas` | `cf_art24_par2_coexistencia_suplementar` | public | `kernel-lean` | `scripts/formal/lean/Formal/Esferas.lean:407` |
+| `Esferas` | `cf_art22_privativa_e_delegacao_lc` | public | `kernel-lean` | `scripts/formal/lean/Formal/Esferas.lean:437` |
+| `Esferas` | `cf_art30_II_suplementar_municipal_cede_a_superior_contraria` | public | `kernel-lean` | `scripts/formal/lean/Formal/Esferas.lean:455` |
+| `Esferas` | `cf_art25_par1_art32_par1_residual_estado_e_df` | public | `kernel-lean` | `scripts/formal/lean/Formal/Esferas.lean:480` |
+| `Esferas` | `cf_art23_comum_nao_altera_competencia_legislativa` | public | `kernel-lean` | `scripts/formal/lean/Formal/Esferas.lean:492` |
+| `Esferas` | `exemplo_ilustrativo_suspensao_parcial_art24_par4` | public | `kernel-lean` | `scripts/formal/lean/Formal/Esferas.lean:507` |
+| `Habitacao` | `habitacao_lindb_art1par3_republicacao_reinicia` | public | `kernel-lean` | `scripts/formal/lean/Formal/Habitacao.lean:37` |
+| `Habitacao` | `habitacao_lindb_art1par4_republicacao_na_vigencia_nao_reinicia` | public | `kernel-lean` | `scripts/formal/lean/Formal/Habitacao.lean:46` |
+| `Habitacao` | `habitacao_lindb_art2par3_sem_repristinacao_automatica` | public | `kernel-lean` | `scripts/formal/lean/Formal/Habitacao.lean:54` |
+| `Habitacao` | `habitacao_lindb_art2par3_repristinacao_expressa` | public | `kernel-lean` | `scripts/formal/lean/Formal/Habitacao.lean:60` |
+| `Habitacao` | `habitacao_divergencia_lindb_vs_repristinacao_automatica` | public | `kernel-lean` | `scripts/formal/lean/Formal/Habitacao.lean:74` |
+| `Habitacao` | `habitacao_lindb_art1par4_correcao_como_lei_nova` | public | `kernel-lean` | `scripts/formal/lean/Formal/Habitacao.lean:82` |
+| `Habitacao` | `habitacao_cadeia_art182_sem_lacuna_nem_conflito_2021_2026` | public | `kernel-lean` | `scripts/formal/lean/Formal/Habitacao.lean:96` |
+| `Habitacao` | `habitacao_art55_cobertura_total_sem_lacuna` | public | `kernel-lean` | `scripts/formal/lean/Formal/Habitacao.lean:114` |
+| `Habitacao` | `habitacao_art55_univoco_para_pregao_leilao_concurso` | public | `kernel-lean` | `scripts/formal/lean/Formal/Habitacao.lean:118` |
+| `Habitacao` | `habitacao_art55_classificacao_exaustiva_conflitos` | public | `kernel-lean` | `scripts/formal/lean/Formal/Habitacao.lean:122` |
+| `Habitacao` | `habitacao_art55_nucleo_conflito_equiv_prazosDistintos` | public | `kernel-lean` | `scripts/formal/lean/Formal/Habitacao.lean:130` |
+| `Habitacao` | `habitacao_art55_politicas_concordam_sem_conflito` | public | `kernel-lean` | `scripts/formal/lean/Formal/Habitacao.lean:135` |
+| `Habitacao` | `habitacao_art55_sensibilidade_politicas_divergencia_exata` | public | `kernel-lean` | `scripts/formal/lean/Formal/Habitacao.lean:140` |
+| `Habitacao` | `semRecessoLongo_semFeriados` | private | `kernel-lean` | `scripts/formal/lean/Formal/Habitacao.lean:149` |
+| `Habitacao` | `habitacao_art183_dias_uteis_termina_em_dia_util` | public | `kernel-lean` | `scripts/formal/lean/Formal/Habitacao.lean:164` |
+| `Habitacao` | `habitacao_art163iii_reabilitacao_antecipada` | public | `kernel-lean` | `scripts/formal/lean/Formal/Habitacao.lean:170` |
+| `Habitacao` | `habitacao_art156par3_multa_factibilidade` | public | `kernel-lean` | `scripts/formal/lean/Formal/Habitacao.lean:178` |
+| `Habitacao` | `habitacao_colisao_deontica_art48I_vs_art48IV_lc238` | public | `kernel-lean` | `scripts/formal/lean/Formal/Habitacao.lean:193` |
+| `Habitacao` | `habitacao_sensibilidade_politicas_art48_concordam_acima_teto_mei` | public | `kernel-lean` | `scripts/formal/lean/Formal/Habitacao.lean:202` |
+| `Habitacao` | `habitacao_empate_ficto_pregao_implica_geral` | public | `kernel-lean` | `scripts/formal/lean/Formal/Habitacao.lean:208` |
+| `Habitacao` | `habitacao_art75_consorcio_e_par7` | public | `kernel-lean` | `scripts/formal/lean/Formal/Habitacao.lean:213` |
+| `Habitacao` | `habitacao_cf_art24_par3_plena_sem_federal_no_topico` | public | `kernel-lean` | `scripts/formal/lean/Formal/Habitacao.lean:239` |
+| `Habitacao` | `habitacao_cf_art24_par4_suspensao_no_contrario` | public | `kernel-lean` | `scripts/formal/lean/Formal/Habitacao.lean:252` |
+| `Habitacao` | `habitacao_cf_art24_par2_coexistencia_suplementar` | public | `kernel-lean` | `scripts/formal/lean/Formal/Habitacao.lean:296` |
+| `Habitacao` | `habitacao_cf_art22_privativa_e_delegacao_lc` | public | `kernel-lean` | `scripts/formal/lean/Formal/Habitacao.lean:313` |
+| `Habitacao` | `habitacao_cf_art30_II_suplementar_municipal_cede_a_superior_contraria` | public | `kernel-lean` | `scripts/formal/lean/Formal/Habitacao.lean:326` |
+| `Habitacao` | `habitacao_cf_art25_par1_art32_par1_residual_estado_e_df` | public | `kernel-lean` | `scripts/formal/lean/Formal/Habitacao.lean:339` |
+| `Habitacao` | `habitacao_transicao_vazia_fora_2026_2028` | public | `kernel-lean` | `scripts/formal/lean/Formal/Habitacao.lean:355` |
+| `Habitacao` | `habitacao_soma_ibs_cbs_2027_2028_neutra` | public | `kernel-lean` | `scripts/formal/lean/Formal/Habitacao.lean:361` |
+| `Habitacao` | `habitacao_reducao_vazia_fora_2029_2032` | public | `kernel-lean` | `scripts/formal/lean/Formal/Habitacao.lean:367` |
+| `Habitacao` | `habitacao_ec132_art23_vigencia_escalonada` | public | `kernel-lean` | `scripts/formal/lean/Formal/Habitacao.lean:373` |
+| `Habitacao` | `habitacao_lc214_art544_vigencia_vs_efeitos` | public | `kernel-lean` | `scripts/formal/lean/Formal/Habitacao.lean:391` |
+| `Habitacao` | `habitacao_lc227_posterga_efeitos_lc214_art544_incIII` | public | `kernel-lean` | `scripts/formal/lean/Formal/Habitacao.lean:406` |
+| `Habitacao` | `habitacao_lc227_revogacao_art181_e_efeitos_art182` | public | `kernel-lean` | `scripts/formal/lean/Formal/Habitacao.lean:418` |
+| `Habitacao` | `habitacao_tabela_transicao_fecha_todo_ano` | public | `kernel-lean` | `scripts/formal/lean/Formal/Habitacao.lean:452` |
+| `Habitacao` | `habitacao_cenario_rejeita_fora_do_escopo` | public | `kernel-lean` | `scripts/formal/lean/Formal/Habitacao.lean:460` |
+| `Habitacao` | `habitacao_ano_teste_2026_neutro_apos_dispensa_ou_compensacao` | public | `kernel-lean` | `scripts/formal/lean/Formal/Habitacao.lean:470` |
+| `Habitacao` | `habitacao_cenario_empresa_nova_ibs_cbs_2026_vs_2027_universal` | public | `kernel-lean` | `scripts/formal/lean/Formal/Habitacao.lean:488` |
+| `Habitacao` | `habitacao_cenario_empresa_nova_carga_efetiva_2026_vs_2027_universal` | public | `kernel-lean` | `scripts/formal/lean/Formal/Habitacao.lean:497` |
+| `Habitacao` | `habitacao_cenario_simples_nacional_2026_isento_ibs_cbs` | public | `kernel-lean` | `scripts/formal/lean/Formal/Habitacao.lean:506` |
+| `Habitacao` | `habitacao_aliquota_residual_icms_iss_monotona_e_zera_2033` | public | `kernel-lean` | `scripts/formal/lean/Formal/Habitacao.lean:516` |
+| `Licitacoes` | `mem_todasLicitacoes` | private | `kernel-lean` | `scripts/formal/lean/Formal/Licitacoes.lean:89` |
+| `Licitacoes` | `forall_licitacao_of_all` | private | `kernel-lean` | `scripts/formal/lean/Formal/Licitacoes.lean:98` |
+| `Licitacoes` | `art55_cobertura_total_sem_lacuna` | public | `kernel-lean` | `scripts/formal/lean/Formal/Licitacoes.lean:219` |
+| `Licitacoes` | `art55_univoco_para_pregao_leilao_concurso` | public | `kernel-lean` | `scripts/formal/lean/Formal/Licitacoes.lean:229` |
+| `Licitacoes` | `art55_conflito_incIb_vs_incIV_bens_tic_art36par1iii` | public | `kernel-lean` | `scripts/formal/lean/Formal/Licitacoes.lean:257` |
+| `Licitacoes` | `art55_conflito_incIIb_vs_incIIc_integrada_menor_preco_art46v` | public | `kernel-lean` | `scripts/formal/lean/Formal/Licitacoes.lean:264` |
+| `Licitacoes` | `art55_conflito_incIIb_vs_incIId_semi_integrada_menor_preco_art46vi` | public | `kernel-lean` | `scripts/formal/lean/Formal/Licitacoes.lean:271` |
+| `Licitacoes` | `art55_conflito_incIIc_vs_incIV_integrada_tecnica_preco_art36par1iv_art46v` | public | `kernel-lean` | `scripts/formal/lean/Formal/Licitacoes.lean:278` |
+| `Licitacoes` | `art55_refuta_unicidade_em_concorrencia` | public | `kernel-lean` | `scripts/formal/lean/Formal/Licitacoes.lean:285` |
+| `Licitacoes` | `art55_classificacao_exaustiva_conflitos` | public | `kernel-lean` | `scripts/formal/lean/Formal/Licitacoes.lean:292` |
+| `Licitacoes` | `art55_confluencia_incIId_incIV_sem_conflito` | public | `kernel-lean` | `scripts/formal/lean/Formal/Licitacoes.lean:304` |
+| `Licitacoes` | `art55par2_sus_preserva_impugnacao_art164` | public | `kernel-lean` | `scripts/formal/lean/Formal/Licitacoes.lean:311` |
+| `Licitacoes` | `art156_toda_infracao_tem_sancao_e_restritivas_exclusivas` | public | `kernel-lean` | `scripts/formal/lean/Formal/Licitacoes.lean:452` |
+| `Licitacoes` | `art156_refutacao_conflito_fronteira_36_meses` | public | `kernel-lean` | `scripts/formal/lean/Formal/Licitacoes.lean:459` |
+| `Licitacoes` | `art156par2_lacuna_escalonamento_inexecucao_parcial` | public | `kernel-lean` | `scripts/formal/lean/Formal/Licitacoes.lean:467` |
+| `Licitacoes` | `arts157_158_lacuna_defesa_advertencia_vs_arts166_167` | public | `kernel-lean` | `scripts/formal/lean/Formal/Licitacoes.lean:496` |
+| `Licitacoes` | `art163iii_impossibilidade_reabilitacao_antecipada_piso` | public | `kernel-lean` | `scripts/formal/lean/Formal/Licitacoes.lean:525` |
+| `Licitacoes` | `art163iii_reabilitacao_antecipada_possivel_acima_piso` | public | `kernel-lean` | `scripts/formal/lean/Formal/Licitacoes.lean:534` |
+| `Licitacoes` | `art156par3_multa_factibilidade_e_limiar_centavos` | public | `kernel-lean` | `scripts/formal/lean/Formal/Licitacoes.lean:543` |
+| `Licitacoes` | `art156_ato_infracao_grave_exige_ritos_e_competencia` | public | `kernel-lean` | `scripts/formal/lean/Formal/Licitacoes.lean:552` |
+| `Licitacoes` | `art55_nucleo_conflito_equiv_prazosDistintos` | public | `kernel-lean` | `scripts/formal/lean/Formal/Licitacoes.lean:695` |
+| `Licitacoes` | `art55_politicas_concordam_sem_conflito` | public | `kernel-lean` | `scripts/formal/lean/Formal/Licitacoes.lean:707` |
+| `Licitacoes` | `art55_sensibilidade_politicas_divergencia_exata` | public | `kernel-lean` | `scripts/formal/lean/Formal/Licitacoes.lean:727` |
+| `Licitacoes` | `art55_testemunha_divergencia_politicas_e_calendario_art183` | public | `kernel-lean` | `scripts/formal/lean/Formal/Licitacoes.lean:754` |
+| `Licitacoes` | `art183_prorrogacao_nunca_antecipa` | public | `kernel-lean` | `scripts/formal/lean/Formal/Licitacoes.lean:793` |
+| `Licitacoes` | `art183_dias_uteis_ge_dias_corridos` | public | `kernel-lean` | `scripts/formal/lean/Formal/Licitacoes.lean:800` |
+| `Licitacoes` | `art183_dias_uteis_estritamente_crescente` | public | `kernel-lean` | `scripts/formal/lean/Formal/Licitacoes.lean:805` |
+| `Licitacoes` | `buscarDiaUtil_eh_dia_util` | private | `kernel-lean` | `scripts/formal/lean/Formal/Licitacoes.lean:809` |
+| `Licitacoes` | `art183_dias_uteis_termina_em_dia_util` | public | `kernel-lean` | `scripts/formal/lean/Formal/Licitacoes.lean:836` |
+| `Lindb` | `vigencia_lc95_art8par1` | public | `kernel-lean` | `scripts/formal/lean/Formal/Lindb.lean:82` |
+| `Lindb` | `lindb_art1_padrao_45` | public | `kernel-lean` | `scripts/formal/lean/Formal/Lindb.lean:90` |
+| `Lindb` | `lindb_art1par3_republicacao_reinicia` | public | `kernel-lean` | `scripts/formal/lean/Formal/Lindb.lean:100` |
+| `Lindb` | `lindb_art1par4_republicacao_na_vigencia_nao_reinicia` | public | `kernel-lean` | `scripts/formal/lean/Formal/Lindb.lean:112` |
+| `Lindb` | `exemplo_vacatio_lei13964` | public | `kernel-lean` | `scripts/formal/lean/Formal/Lindb.lean:123` |
+| `Lindb` | `maxDataRevogacao_some_of_mem` | private | `kernel-lean` | `scripts/formal/lean/Formal/Lindb.lean:199` |
+| `Lindb` | `maxDataRestauracao_none_of_forall` | private | `kernel-lean` | `scripts/formal/lean/Formal/Lindb.lean:221` |
+| `Lindb` | `maxDataRestauracao_some_of_mem` | private | `kernel-lean` | `scripts/formal/lean/Formal/Lindb.lean:240` |
+| `Lindb` | `maxDataRevogacao_le_of_forall` | private | `kernel-lean` | `scripts/formal/lean/Formal/Lindb.lean:262` |
+| `Lindb` | `lindb_art2par3_sem_repristinacao_automatica` | public | `kernel-lean` | `scripts/formal/lean/Formal/Lindb.lean:295` |
+| `Lindb` | `lindb_art2par3_repristinacao_expressa` | public | `kernel-lean` | `scripts/formal/lean/Formal/Lindb.lean:312` |
+| `Lindb` | `divergencia_lindb_vs_repristinacao_automatica` | public | `kernel-lean` | `scripts/formal/lean/Formal/Lindb.lean:334` |
+| `Lindb` | `maxDataRevogacao_disposicaoAPar_insert` | private | `kernel-lean` | `scripts/formal/lean/Formal/Lindb.lean:353` |
+| `Lindb` | `maxDataRestauracao_disposicaoAPar_insert` | private | `kernel-lean` | `scripts/formal/lean/Formal/Lindb.lean:362` |
+| `Lindb` | `lindb_art2par2_disposicao_a_par_nao_revoga` | public | `kernel-lean` | `scripts/formal/lean/Formal/Lindb.lean:375` |
+| `Lindb` | `exemplo_lindb_art1par1_exterior_3_meses` | public | `kernel-lean` | `scripts/formal/lean/Formal/Lindb.lean:395` |
+| `Lindb` | `lindb_art1par4_correcao_como_lei_nova` | public | `kernel-lean` | `scripts/formal/lean/Formal/Lindb.lean:416` |
+| `Nucleo` | `buscarDiaUtil_avanca_ge` | public | `kernel-lean` | `scripts/formal/lean/Formal/Nucleo.lean:67` |
+| `Nucleo` | `buscarDiaUtil_recua_le` | public | `kernel-lean` | `scripts/formal/lean/Formal/Nucleo.lean:78` |
+| `Nucleo` | `avancarDiasUteis_estritamente_crescente` | public | `kernel-lean` | `scripts/formal/lean/Formal/Nucleo.lean:89` |
+| `Nucleo` | `recuarDiasUteis_estritamente_decrescente` | public | `kernel-lean` | `scripts/formal/lean/Formal/Nucleo.lean:95` |
+| `Nucleo` | `avancarDiasUteis_ge_corridos` | public | `kernel-lean` | `scripts/formal/lean/Formal/Nucleo.lean:101` |
+| `Nucleo` | `divergencia_contagem_meses_lei810_vs_art183par3` | public | `kernel-lean` | `scripts/formal/lean/Formal/Nucleo.lean:109` |
+| `Nucleo` | `dispararRegras_congr` | public | `kernel-lean` | `scripts/formal/lean/Formal/Nucleo.lean:188` |
+| `Nucleo` | `aplicar_congr` | public | `kernel-lean` | `scripts/formal/lean/Formal/Nucleo.lean:198` |
+| `Nucleo` | `mem_dispararRegras_iff` | public | `kernel-lean` | `scripts/formal/lean/Formal/Nucleo.lean:204` |
+| `Nucleo` | `aplicar_vazio_iff` | public | `kernel-lean` | `scripts/formal/lean/Formal/Nucleo.lean:217` |
+| `Nucleo` | `aplicar_conflito_se_valores_distintos` | public | `kernel-lean` | `scripts/formal/lean/Formal/Nucleo.lean:256` |
+| `Nucleo` | `existe_false_of_all_false` | private | `kernel-lean` | `scripts/formal/lean/Formal/Nucleo.lean:299` |
+| `Nucleo` | `aplicar_conflito_tem_par_distinto` | public | `kernel-lean` | `scripts/formal/lean/Formal/Nucleo.lean:309` |
+| `Nucleo` | `operacional_preserva_unico` | public | `kernel-lean` | `scripts/formal/lean/Formal/Nucleo.lean:367` |
+| `Nucleo` | `operacional_preserva_confluencia` | public | `kernel-lean` | `scripts/formal/lean/Formal/Nucleo.lean:371` |
+| `Nucleo` | `operacional_invariancia_entre_politicas_sem_indeterminacao` | public | `kernel-lean` | `scripts/formal/lean/Formal/Nucleo.lean:375` |
+| `Nucleo` | `operacional_politica_neutra_expoe_indeterminacao` | public | `kernel-lean` | `scripts/formal/lean/Formal/Nucleo.lean:381` |
+| `Nucleo` | `versao_invisivel_antes_publicacao` | public | `kernel-lean` | `scripts/formal/lean/Formal/Nucleo.lean:410` |
+| `Nucleo` | `versao_inaplicavel_antes_efeitos` | public | `kernel-lean` | `scripts/formal/lean/Formal/Nucleo.lean:418` |
+| `Nucleo` | `versao_inaplicavel_a_partir_termino` | public | `kernel-lean` | `scripts/formal/lean/Formal/Nucleo.lean:426` |
+| `Nucleo` | `produzEfeitosEm_implica_vigente` | public | `kernel-lean` | `scripts/formal/lean/Formal/Nucleo.lean:451` |
+| `Nucleo` | `vigente_sem_efeitos_antes_efeitosInicio` | public | `kernel-lean` | `scripts/formal/lean/Formal/Nucleo.lean:460` |
+| `Nucleo` | `produzEfeitosEm_com_efeitos_retroativos` | public | `kernel-lean` | `scripts/formal/lean/Formal/Nucleo.lean:476` |
+| `Nucleo` | `produzEfeitosEm_false_a_partir_termino` | public | `kernel-lean` | `scripts/formal/lean/Formal/Nucleo.lean:496` |
+| `Nucleo` | `maisRestritivo_spec` | public | `kernel-lean` | `scripts/formal/lean/Formal/Nucleo.lean:560` |
+| `Nucleo` | `intervaloVazio_iff` | public | `kernel-lean` | `scripts/formal/lean/Formal/Nucleo.lean:583` |
+| `Nucleo` | `intervaloBuraco_iff` | public | `kernel-lean` | `scripts/formal/lean/Formal/Nucleo.lean:649` |
+| `Nucleo` | `intervaloBuraco_isSome_iff` | public | `kernel-lean` | `scripts/formal/lean/Formal/Nucleo.lean:674` |
+| `Nucleo` | `intervaloIntersecao_correto` | public | `kernel-lean` | `scripts/formal/lean/Formal/Nucleo.lean:693` |
+| `Nucleo` | `proximoDiaUtilFds_ge` | public | `kernel-lean` | `scripts/formal/lean/Formal/Nucleo.lean:752` |
+| `Nucleo` | `proximoDiaUtilFds_eh_dia_util` | public | `kernel-lean` | `scripts/formal/lean/Formal/Nucleo.lean:761` |
+| `Nucleo` | `prazoCorridoFds_ge_corrido` | public | `kernel-lean` | `scripts/formal/lean/Formal/Nucleo.lean:778` |
+| `Parametros14133` | `cadeia_art182_sem_lacuna_nem_conflito_2021_2026` | public | `kernel-lean` | `scripts/formal/lean/Formal/Parametros14133.lean:208` |
+| `Parametros14133` | `virada_2025_2026_e_bitemporalidade_decreto_12807` | public | `kernel-lean` | `scripts/formal/lean/Formal/Parametros14133.lean:306` |
+| `Parametros14133` | `arredondamento_ipcae_quebra_proporcao_2_para_1` | public | `kernel-lean` | `scripts/formal/lean/Formal/Parametros14133.lean:316` |
+| `Parametros14133` | `metade_art75II_decreto_12807_impar_em_centavos` | public | `kernel-lean` | `scripts/formal/lean/Formal/Parametros14133.lean:325` |
+| `Parametros14133` | `lc238_2026_vigente_sem_efeitos_em_2026` | public | `kernel-lean` | `scripts/formal/lean/Formal/Parametros14133.lean:332` |
+| `Parametros14133` | `descompasso_temporal_lc238_2027_vs_2028` | public | `kernel-lean` | `scripts/formal/lean/Formal/Parametros14133.lean:341` |
+| `ReformaTributaria` | `tributoValor_eq_iff` | public | `kernel-lean` | `scripts/formal/lean/Formal/ReformaTributaria.lean:250` |
+| `ReformaTributaria` | `condTransicao_denota_eq_legado` | public | `kernel-lean` | `scripts/formal/lean/Formal/ReformaTributaria.lean:257` |
+| `ReformaTributaria` | `regrasTransicao_aplica_equiv_legado` | public | `kernel-lean` | `scripts/formal/lean/Formal/ReformaTributaria.lean:291` |
+| `ReformaTributaria` | `regrasTransicao_aplicar_eq_legado` | public | `kernel-lean` | `scripts/formal/lean/Formal/ReformaTributaria.lean:305` |
+| `ReformaTributaria` | `transicao_2026_2028_ec132_e_lc214_confluem` | public | `kernel-lean` | `scripts/formal/lean/Formal/ReformaTributaria.lean:338` |
+| `ReformaTributaria` | `transicao_cbs_combustivel_2027_2028_so_adct127` | public | `kernel-lean` | `scripts/formal/lean/Formal/ReformaTributaria.lean:349` |
+| `ReformaTributaria` | `transicao_vazia_fora_2026_2028` | public | `kernel-lean` | `scripts/formal/lean/Formal/ReformaTributaria.lean:357` |
+| `ReformaTributaria` | `soma_ibs_cbs_2026_um_por_cento` | public | `kernel-lean` | `scripts/formal/lean/Formal/ReformaTributaria.lean:385` |
+| `ReformaTributaria` | `soma_ibs_cbs_2027_2028_neutra` | public | `kernel-lean` | `scripts/formal/lean/Formal/ReformaTributaria.lean:393` |
+| `ReformaTributaria` | `reducao_icms_iss_2029_2032_adct128_e_lc214_confluem` | public | `kernel-lean` | `scripts/formal/lean/Formal/ReformaTributaria.lean:442` |
+| `ReformaTributaria` | `reducao_vazia_fora_2029_2032` | public | `kernel-lean` | `scripts/formal/lean/Formal/ReformaTributaria.lean:453` |
+| `ReformaTributaria` | `transicao_icms_iss_2026_2033_monotona_e_extincao_2033` | public | `kernel-lean` | `scripts/formal/lean/Formal/ReformaTributaria.lean:526` |
+| `ReformaTributaria` | `marcos_cronologicos_reforma_estritos` | public | `kernel-lean` | `scripts/formal/lean/Formal/ReformaTributaria.lean:562` |
+| `ReformaTributaria` | `ec132_art23_vigencia_escalonada` | public | `kernel-lean` | `scripts/formal/lean/Formal/ReformaTributaria.lean:578` |
+| `ReformaTributaria` | `lc214_art544_vigencia_vs_efeitos` | public | `kernel-lean` | `scripts/formal/lean/Formal/ReformaTributaria.lean:612` |
+| `ReformaTributaria` | `lc227_posterga_efeitos_lc214_art544_incIII` | public | `kernel-lean` | `scripts/formal/lean/Formal/ReformaTributaria.lean:653` |
+| `ReformaTributaria` | `lc227_revogacao_art181_e_efeitos_art182` | public | `kernel-lean` | `scripts/formal/lean/Formal/ReformaTributaria.lean:687` |
+
+## Itens com nível `revisado-por-ia` (0)
+
+Nenhum item possui o nível `revisado-por-ia` neste inventário: nenhum registro em `scripts/formal/avaliacao/revisoes.jsonl` cumpriu integralmente o protocolo de `scripts/formal/avaliacao/conferir_revisoes.py` com validação contra `--textos-oficiais` (leituras existentes sem `--textos-oficiais` permanecem bloqueadas, conforme `REVISAO.md`).
+
+## Reprodução e conferência
+
+```sh
+python3 scripts/formal/gerar_niveis.py --conferir
+```
+
+Detalhes de cada camada: [`scripts/formal/README.md`](scripts/formal/README.md).
