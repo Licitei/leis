@@ -42,6 +42,8 @@ def _copiar_esqueleto(dest: Path) -> None:
         "scripts/formal/gerar_regras_pt.py",
         "scripts/formal/demo_lint_pl.py",
         "scripts/formal/testes/conferir_docs.py",
+        "scripts/formal/testes/pl/conferir.py",
+        "scripts/formal/testes/mutacao/conferir.py",
         "scripts/formal/lean-aeneas/Refinamento.lean",
         "scripts/formal/avaliacao/verificados.jsonl",
     ):
@@ -118,7 +120,10 @@ class TestInventarioReal(unittest.TestCase):
         self.assertEqual(por_id["pl-tecnica-lc95"]["nivel"], "teste")
         self.assertEqual(por_id["pl-alvo-fora-do-acervo"]["nivel"], "teste")
         self.assertEqual(por_id["pl-remissao-organizacional-incorreta"]["nivel"], "teste")
+        self.assertNotIn("pl-simulado", por_id)
         self.assertEqual(por_id["gerar_niveis.py"]["nivel"], "teste")
+        self.assertEqual(por_id["pl/conferir.py"]["nivel"], "teste")
+        self.assertEqual(por_id["mutacao/conferir.py"]["nivel"], "teste")
         # 24 harnesses Kani (inclui escalar_centimos e decimal_br)
         self.assertEqual(por_id["escalar_centimos_constantes_exato"]["nivel"], "kani")
         self.assertEqual(dados["resumo"]["por_nivel"]["kani"], 24)
@@ -229,41 +234,85 @@ class TestGuardas(unittest.TestCase):
             self.assertGreaterEqual(len(falhas), 2, falhas)
 
     def test_revisoes_jsonl_exige_leituras_a_e_b_independentes_conforme(self) -> None:
+        import hashlib
+
         with tempfile.TemporaryDirectory() as d:
             raiz = Path(d)
             _copiar_esqueleto(raiz)
+            textos_dir = raiz / "textos_oficiais"
+            textos_dir.mkdir()
+            conteudo_oficial = (
+                "Art. 125. Em 2026, o imposto previsto no art. 156-A será cobrado "
+                "à alíquota estadual de 0,1% (um décimo por cento).\n"
+            )
+            (textos_dir / "emc132.txt").write_text(conteudo_oficial, encoding="utf-8")
+            hash_oficial = hashlib.sha256(conteudo_oficial.encode("utf-8")).hexdigest()
+            trecho = "o imposto previsto no art. 156-A será cobrado à alíquota estadual de 0,1%"
+
+            def reg(id_regra: str, leitura: str, modelo: str, veredito: str = "conforme", **extra: object) -> str:
+                base: dict[str, object] = {
+                    "id_regra": id_regra,
+                    "hash_trecho": hash_oficial,
+                    "url_fonte": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm",
+                    "data_acesso": "2026-12-10",
+                    "veredito": veredito,
+                    "trecho_citado": trecho,
+                    "justificativa": "Alíquota e ano coincidem com o caput do art. 125.",
+                    "reviewer_type": "ia",
+                    "reviewer_model": modelo,
+                    "leitura": leitura,
+                    "data": "2026-12-10",
+                    "arquivo_oficial": "emc132.txt",
+                }
+                base.update(extra)
+                return json.dumps(base, ensure_ascii=False)
+
             rev = raiz / "scripts/formal/avaliacao/revisoes.jsonl"
             rev.write_text(
                 "\n".join(
                     [
-                        json.dumps({"item": "sem-evidencia-indep", "leitura": "A", "veredito": "conforme"}),
-                        json.dumps({"item": "sem-evidencia-indep", "leitura": "B", "veredito": "conforme"}),
-                        json.dumps({"item": "mesma-familia", "leitura": "A", "veredito": "conforme", "reviewer_model": "opencode-go/gpt-6-luna"}),
-                        json.dumps({"item": "mesma-familia", "leitura": "B", "veredito": "conforme", "reviewer_model": "openai/gpt-5"}),
-                        json.dumps({"item": "familia-autor", "leitura": "A", "veredito": "conforme", "reviewer_model": "google-vertex/gemini-4-neon"}),
-                        json.dumps({"item": "familia-autor", "leitura": "B", "veredito": "conforme", "reviewer_model": "opencode-go/deepseek-v4-pro"}),
-                        json.dumps({"item": "so-a", "leitura": "A", "veredito": "conforme", "sessao": "s1"}),
-                        json.dumps({"item": "b-divergente", "leitura": "A", "veredito": "conforme", "sessao": "s1"}),
-                        json.dumps({"item": "b-divergente", "leitura": "B", "veredito": "divergente", "sessao": "s2"}),
-                        json.dumps({"item": "mesma-sessao", "leitura": "A", "veredito": "conforme", "sessao": "s1"}),
-                        json.dumps({"item": "mesma-sessao", "leitura": "B", "veredito": "conforme", "sessao": "s1"}),
-                        json.dumps({"item": "duas-a", "leitura": "A", "veredito": "conforme", "sessao": "s1"}),
-                        json.dumps({"item": "duas-a", "leitura": "A", "veredito": "conforme", "sessao": "s2"}),
-                        json.dumps({"id_regra": "valida-ab", "leitura": "A", "veredito": "conforme", "reviewer_type": "ia", "reviewer_model": "opencode-go/gpt-6-luna", "sessao": "s1"}),
-                        json.dumps({"id_regra": "valida-ab", "leitura": "B", "veredito": "conforme", "reviewer_type": "ia", "reviewer_model": "opencode-go/deepseek-v4-pro", "sessao": "s2"}),
+                        # Incompleto (sem hash/url/trecho): deve falhar mesmo com A+B conforme
+                        json.dumps({"id_regra": "incompleta-sem-campos", "leitura": "A", "veredito": "conforme", "reviewer_type": "ia", "reviewer_model": "opencode-go/gpt-6-luna"}),
+                        json.dumps({"id_regra": "incompleta-sem-campos", "leitura": "B", "veredito": "conforme", "reviewer_type": "ia", "reviewer_model": "opencode-go/deepseek-v4-pro"}),
+                        # Mesma família: bloqueada
+                        reg("mesma-familia", "A", "opencode-go/gpt-6-luna"),
+                        reg("mesma-familia", "B", "openai/gpt-5"),
+                        # Família do autor (gemini): bloqueada
+                        reg("familia-autor", "A", "google-vertex/gemini-4-neon"),
+                        reg("familia-autor", "B", "opencode-go/deepseek-v4-pro"),
+                        # Apenas leitura A: bloqueada
+                        reg("so-a", "A", "opencode-go/gpt-6-luna"),
+                        # Divergência A/B: bloqueada
+                        reg("b-divergente", "A", "opencode-go/gpt-6-luna"),
+                        reg("b-divergente", "B", "opencode-go/deepseek-v4-pro", veredito="divergente"),
+                        # Trecho inexistente no texto oficial: bloqueada
+                        reg("trecho-falso", "A", "opencode-go/gpt-6-luna", trecho_citado="texto inventado"),
+                        reg("trecho-falso", "B", "opencode-go/deepseek-v4-pro", trecho_citado="texto inventado"),
+                        # Única regra que cumpre 100% do protocolo de conferir_revisoes.py
+                        reg("valida-ab", "A", "opencode-go/gpt-6-luna"),
+                        reg("valida-ab", "B", "opencode-go/deepseek-v4-pro"),
                     ]
                 )
                 + "\n",
                 encoding="utf-8",
             )
-            inv = gn.coletar_inventario(raiz)
+
+            # Sem textos_oficiais, NENHUM item pode receber revisado-por-ia (alinhado a REVISAO.md)
+            inv_sem_texto = gn.coletar_inventario(raiz)
+            self.assertEqual(
+                [it["id"] for it in inv_sem_texto["itens"] if it["nivel"] == "revisado-por-ia"],
+                [],
+            )
+
+            # Com textos_oficiais validados, apenas valida-ab se qualifica
+            inv = gn.coletar_inventario(raiz, textos_oficiais=textos_dir)
             revisoes_ia = [it["id"] for it in inv["itens"] if it["nivel"] == "revisado-por-ia"]
             self.assertEqual(revisoes_ia, ["valida-ab"])
 
-            # Regerar NIVEIS.md e results/niveis.json com valida-ab deve passar todas as guardas
+            # Regerar NIVEIS.md e results/niveis.json com valida-ab e conferir com textos_oficiais
             (raiz / "NIVEIS.md").write_text(gn.renderizar_niveis_md(inv), encoding="utf-8")
             (raiz / "results/niveis.json").write_text(gn.renderizar_niveis_json(inv), encoding="utf-8")
-            falhas = gn.verificar_guardas(raiz, conferir_gerados=True)
+            falhas = gn.verificar_guardas(raiz, conferir_gerados=True, textos_oficiais=textos_dir)
             self.assertEqual(falhas, [], falhas)
 
 

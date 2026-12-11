@@ -47,7 +47,7 @@
       "ordem": 7,
       "prova": false,
       "titulo": "Revisado por IA (duas leituras independentes A e B conforme)",
-      "garantia": "Não é prova formal e não é revisão humana nem revisão jurídica: exige duas leituras independentes (`A` e `B`) com veredito `conforme` registradas em `scripts/formal/avaliacao/revisoes.jsonl`. Sem as duas leituras `conforme`, nenhum item recebe este nível."
+      "garantia": "Não é prova formal e não é revisão humana nem revisão jurídica: exige validação integral em `scripts/formal/avaliacao/conferir_revisoes.py` (duas leituras independentes `A` e `B` de famílias distintas fora da família autoral com veredito `conforme`, `hash_trecho`, `url_fonte`, `trecho_citado` literal e conferência contra `--textos-oficiais`). Sem esses requisitos completos, nenhum item recebe este nível."
     }
   ],
   "regras_criticas": {
@@ -72,10 +72,10 @@
       "cvc5": 5,
       "kani": 24,
       "conferido-na-fonte": 8,
-      "teste": 41,
+      "teste": 42,
       "revisado-por-ia": 0
     },
-    "total_itens": 266
+    "total_itens": 267
   },
   "itens": [
     {
@@ -2160,7 +2160,7 @@
       "categoria": "tipo-achado",
       "nivel": "teste",
       "prova": false,
-      "fonte": "scripts/formal/src/lint_pl.rs:344"
+      "fonte": "scripts/formal/src/lint_pl.rs:637"
     },
     {
       "id": "pl-condicao-ou-faixa-invalida",
@@ -2176,7 +2176,7 @@
       "categoria": "tipo-achado",
       "nivel": "teste",
       "prova": false,
-      "fonte": "scripts/formal/src/lint_pl.rs:339"
+      "fonte": "scripts/formal/src/lint_pl.rs:623"
     },
     {
       "id": "pl-dispositivo-vetado-no-bloco",
@@ -2240,7 +2240,7 @@
       "categoria": "tipo-achado",
       "nivel": "teste",
       "prova": false,
-      "fonte": "scripts/formal/src/lint_pl.rs:246"
+      "fonte": "scripts/formal/src/lint_pl.rs:435"
     },
     {
       "id": "pl-remissao-organizacional-incorreta",
@@ -2265,14 +2265,6 @@
       "nivel": "teste",
       "prova": false,
       "fonte": "scripts/formal/src/lint_pl.rs:584"
-    },
-    {
-      "id": "pl-simulado",
-      "nome": "pl-simulado",
-      "categoria": "tipo-achado",
-      "nivel": "teste",
-      "prova": false,
-      "fonte": "scripts/formal/src/lint_pl.rs:210"
     },
     {
       "id": "pl-tecnica-lc95",
@@ -2393,6 +2385,22 @@
       "nivel": "teste",
       "prova": false,
       "fonte": "scripts/formal/testes/conferir_docs.py"
+    },
+    {
+      "id": "pl/conferir.py",
+      "nome": "pl/conferir.py",
+      "categoria": "ferramenta",
+      "nivel": "teste",
+      "prova": false,
+      "fonte": "scripts/formal/testes/pl/conferir.py"
+    },
+    {
+      "id": "mutacao/conferir.py",
+      "nome": "mutacao/conferir.py",
+      "categoria": "ferramenta",
+      "nivel": "teste",
+      "prova": false,
+      "fonte": "scripts/formal/testes/mutacao/conferir.py"
     }
   ]
 }

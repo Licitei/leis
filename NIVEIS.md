@@ -27,10 +27,10 @@ em `scripts/formal/` em exatamente um dos **7 níveis canônicos de garantia**.
 | `cvc5` | Sim | 5 | Fórmula SMT-LIB 2 (`QF_LIA`) emitida pelo Rust para `condicao-impossivel` (`unsat`) e `faixas-*` (`sat` com testemunha) e revalidada pelo `cvc5`. Certifica a conta emitida, não a extração ou leitura do texto. |
 | `kani` | Sim | 24 | Harnesses `#[kani::proof]` em `scripts/formal/src/nucleo.rs` para aritmética de datas, algarismos romanos, reais e intervalos dentro dos domínios assumidos em cada harness. Não prova regexes, parsers nem leitura de texto. |
 | `conferido-na-fonte` | Não | 8 | Não é prova formal: detecção por regex/parser com casos confirmados manualmente na fonte oficial em `scripts/formal/avaliacao/verificados.jsonl`. A cobertura fora dos casos conferidos não é garantida. |
-| `teste` | Não | 41 | Não é prova formal: sustentado por testes automatizados, fixtures e checagens determinísticas, ainda sem registros `confirmado` no conjunto dourado. |
-| `revisado-por-ia` | Não (não é prova nem revisão humana ou jurídica) | 0 | Não é prova formal e não é revisão humana nem revisão jurídica: exige duas leituras independentes (`A` e `B`) com veredito `conforme` registradas em `scripts/formal/avaliacao/revisoes.jsonl`. Sem as duas leituras `conforme`, nenhum item recebe este nível. |
+| `teste` | Não | 42 | Não é prova formal: sustentado por testes automatizados, fixtures e checagens determinísticas, ainda sem registros `confirmado` no conjunto dourado. |
+| `revisado-por-ia` | Não (não é prova nem revisão humana ou jurídica) | 0 | Não é prova formal e não é revisão humana nem revisão jurídica: exige validação integral em `scripts/formal/avaliacao/conferir_revisoes.py` (duas leituras independentes `A` e `B` de famílias distintas fora da família autoral com veredito `conforme`, `hash_trecho`, `url_fonte`, `trecho_citado` literal e conferência contra `--textos-oficiais`). Sem esses requisitos completos, nenhum item recebe este nível. |
 
-Total inventariado: **266** itens.
+Total inventariado: **267** itens.
 
 ## Tipos de achado e ferramentas
 
@@ -47,6 +47,8 @@ Total inventariado: **266** itens.
 | `gerar_regras_pt.py` | ferramenta | `teste` | `scripts/formal/gerar_regras_pt.py` |
 | `lean-aeneas/gerar.py` | ferramenta | `teste` | `scripts/formal/lean-aeneas/gerar.py` |
 | `lint-pl` | ferramenta | `teste` | `scripts/formal/src/lint_pl.rs` |
+| `mutacao/conferir.py` | ferramenta | `teste` | `scripts/formal/testes/mutacao/conferir.py` |
+| `pl/conferir.py` | ferramenta | `teste` | `scripts/formal/testes/pl/conferir.py` |
 | `preencher_proveniencia.py` | ferramenta | `teste` | `scripts/formal/avaliacao/preencher_proveniencia.py` |
 | `revalidar_smt2.py` | ferramenta | `teste` | `scripts/formal/revalidar_smt2.py` |
 | `verificar_ponte_lean.py` | ferramenta | `teste` | `scripts/formal/verificar_ponte_lean.py` |
@@ -72,9 +74,9 @@ Total inventariado: **266** itens.
 | `paragrafo-unico-com-irmaos` | tipo de achado | `teste` | `scripts/formal/README.md:21` |
 | `pl-acrescimo-colisao` | tipo de achado | `teste` | `scripts/formal/src/lint_pl.rs:664` |
 | `pl-alvo-fora-do-acervo` | tipo de achado | `teste` | `scripts/formal/src/lint_pl.rs:1083` |
-| `pl-alvo-inexistente` | tipo de achado | `teste` | `scripts/formal/src/lint_pl.rs:344` |
+| `pl-alvo-inexistente` | tipo de achado | `teste` | `scripts/formal/src/lint_pl.rs:637` |
 | `pl-condicao-ou-faixa-invalida` | tipo de achado | `teste` | `scripts/formal/src/lint_pl.rs:509` |
-| `pl-dispositivo-sem-numeracao` | tipo de achado | `teste` | `scripts/formal/src/lint_pl.rs:339` |
+| `pl-dispositivo-sem-numeracao` | tipo de achado | `teste` | `scripts/formal/src/lint_pl.rs:623` |
 | `pl-dispositivo-vetado-no-bloco` | tipo de achado | `teste` | `scripts/formal/src/lint_pl.rs:650` |
 | `pl-extenso-divergente` | tipo de achado | `teste` | `scripts/formal/src/lint_pl.rs:484` |
 | `pl-frase-truncada` | tipo de achado | `teste` | `scripts/formal/src/lint_pl.rs:600` |
@@ -82,11 +84,10 @@ Total inventariado: **266** itens.
 | `pl-numeracao-duplicata` | tipo de achado | `teste` | `scripts/formal/src/lint_pl.rs:611` |
 | `pl-numeracao-lacuna` | tipo de achado | `teste` | `scripts/formal/src/lint_pl.rs:692` |
 | `pl-remissao-externa-quebrada` | tipo de achado | `teste` | `scripts/formal/src/lint_pl.rs:462` |
-| `pl-remissao-interna-quebrada` | tipo de achado | `teste` | `scripts/formal/src/lint_pl.rs:246` |
+| `pl-remissao-interna-quebrada` | tipo de achado | `teste` | `scripts/formal/src/lint_pl.rs:435` |
 | `pl-remissao-organizacional-incorreta` | tipo de achado | `teste` | `scripts/formal/src/lint_pl.rs:1118` |
 | `pl-reuso-numero-revogado` | tipo de achado | `teste` | `scripts/formal/src/lint_pl.rs:671` |
 | `pl-rotulo-typo` | tipo de achado | `teste` | `scripts/formal/src/lint_pl.rs:584` |
-| `pl-simulado` | tipo de achado | `teste` | `scripts/formal/src/lint_pl.rs:210` |
 | `pl-tecnica-lc95` | tipo de achado | `teste` | `scripts/formal/src/lint_pl.rs:906` |
 | `remissao-anterior-seguinte` | tipo de achado | `teste` | `scripts/formal/README.md:21` |
 | `remissao-nao-vigente` | tipo de achado | `conferido-na-fonte` | `results/counts.json, scripts/formal/README.md:14` |

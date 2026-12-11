@@ -14,10 +14,12 @@ Uso:
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import json
 import re
 import sys
 from pathlib import Path
+from typing import Any
 
 RAIZ = Path(__file__).resolve().parents[2]
 SAIDA_MD = Path("NIVEIS.md")
@@ -98,9 +100,11 @@ CATALOGO_NIVEIS: tuple[dict[str, object], ...] = (
         "prova": False,
         "titulo": "Revisado por IA (duas leituras independentes A e B conforme)",
         "garantia": (
-            "Não é prova formal e não é revisão humana nem revisão jurídica: exige duas "
-            "leituras independentes (`A` e `B`) com veredito `conforme` registradas em "
-            "`scripts/formal/avaliacao/revisoes.jsonl`. Sem as duas leituras `conforme`, "
+            "Não é prova formal e não é revisão humana nem revisão jurídica: exige validação "
+            "integral em `scripts/formal/avaliacao/conferir_revisoes.py` (duas leituras "
+            "independentes `A` e `B` de famílias distintas fora da família autoral com "
+            "veredito `conforme`, `hash_trecho`, `url_fonte`, `trecho_citado` literal e "
+            "conferência contra `--textos-oficiais`). Sem esses requisitos completos, "
             "nenhum item recebe este nível."
         ),
     },
@@ -142,7 +146,7 @@ RE_TIERS_PROVA_TEXTO = re.compile(
     r"\b(kernel-lean\+aeneas|kernel-lean|kernel|lean\s*4?|aeneas|cvc5|kani)\b",
     re.I,
 )
-RE_CODIGO_PL = re.compile(r'"(pl-[a-z0-9-]+)"')
+RE_CODIGO_PL = re.compile(r'\bachado(?:_remissao)?\(\s*"(pl-[a-z0-9-]+)"', re.S)
 RE_META_NEGADO = re.compile(
     r"\bwhat\s+is\s+and\s+is\s+not\s+proved\b",
     re.I,
@@ -343,17 +347,17 @@ def carregar_confirmados_por_tipo(raiz: Path) -> tuple[set[str], set[str]]:
 
 
 def extrair_codigos_lint_pl(raiz: Path) -> list[dict[str, object]]:
-    """Extrai códigos de diagnóstico `pl-*` de scripts/formal/src/lint_pl.rs (nível 'teste')."""
+    """Extrai códigos de diagnóstico `pl-*` emitidos por `achado(...)`/`achado_remissao(...)` em lint_pl.rs."""
     arq = raiz / "scripts/formal/src/lint_pl.rs"
     if not arq.is_file():
         return []
-    linhas = arq.read_text(encoding="utf-8").splitlines()
+    texto = arq.read_text(encoding="utf-8")
+    prod = re.split(r"(?m)^\s*mod\s+tests\b", texto, maxsplit=1)[0]
     primeira_linha: dict[str, int] = {}
-    for num, linha in enumerate(linhas, 1):
-        if re.match(r"^\s*mod\s+tests\b", linha):
-            break
-        for m in RE_CODIGO_PL.finditer(linha):
-            primeira_linha.setdefault(m.group(1), num)
+    for m in RE_CODIGO_PL.finditer(prod):
+        cod = m.group(1)
+        linha = prod.count("\n", 0, m.start(1)) + 1
+        primeira_linha.setdefault(cod, linha)
     return [
         {
             "id": cod,
@@ -384,6 +388,8 @@ def extrair_ferramentas(raiz: Path) -> list[dict[str, object]]:
         ("gerar_regras_pt.py", raiz / "scripts/formal/gerar_regras_pt.py"),
         ("demo_lint_pl.py", raiz / "scripts/formal/demo_lint_pl.py"),
         ("conferir_docs.py", raiz / "scripts/formal/testes/conferir_docs.py"),
+        ("pl/conferir.py", raiz / "scripts/formal/testes/pl/conferir.py"),
+        ("mutacao/conferir.py", raiz / "scripts/formal/testes/mutacao/conferir.py"),
     ]
     out: list[dict[str, object]] = []
     for nome, arq in candidatos:
@@ -401,134 +407,60 @@ def extrair_ferramentas(raiz: Path) -> list[dict[str, object]]:
     return out
 
 
-def _familia_modelo(modelo: str) -> str:
-    s = modelo.strip().lower()
-    if "/" in s:
-        s = s.rsplit("/", 1)[-1]
-    s = re.split(r"[#:]", s, maxsplit=1)[0].strip()
-    for pref, fam in (
-        ("gpt", "openai"),
-        ("openai", "openai"),
-        ("deepseek", "deepseek"),
-        ("gemini", "gemini"),
-        ("claude", "claude"),
-        ("anthropic", "claude"),
-        ("grok", "grok"),
-        ("llama", "llama"),
-        ("qwen", "qwen"),
-        ("mistral", "mistral"),
-    ):
-        if s == pref or re.match(rf"^{re.escape(pref)}(?:[-_.\d]|$)", s):
-            return fam
-    return re.split(r"[-_.\s]+", s, maxsplit=1)[0] if s else ""
+_CONFERIR_REVISOES_MOD: Any | None = None
 
 
-def carregar_revisoes_ia(path: Path) -> dict[str, dict[str, object]]:
-    """Carrega revisoes.jsonl e avalia quais itens têm duas leituras independentes A e B conforme.
+def _carregar_modulo_conferir_revisoes() -> Any:
+    global _CONFERIR_REVISOES_MOD
+    if _CONFERIR_REVISOES_MOD is not None:
+        return _CONFERIR_REVISOES_MOD
+    caminho = Path(__file__).resolve().parent / "avaliacao" / "conferir_revisoes.py"
+    spec = importlib.util.spec_from_file_location("_leis_conferir_revisoes", caminho)
+    if spec is None or spec.loader is None:
+        raise RuntimeError(f"Não foi possível carregar {caminho}")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    _CONFERIR_REVISOES_MOD = mod
+    return mod
 
-    Independência exige evidência explícita em ambas as leituras A e B:
-    - `reviewer_model` (ou `modelo`) informado em A e B com modelos e famílias distintas
-      entre si (e fora da família autoral `gemini`), OU
-    - `sessao`/`execucao` distintos e não vazios em A e B (quando presente, ainda
-      rejeitando sobreposição ou modelos da mesma família / `gemini`).
-    Leituras sem nenhum identificador de independência (sem `reviewer_model` e sem
-    `sessao`/`execucao`) NUNCA qualificam `revisado-por-ia`.
+
+def carregar_revisoes_ia(
+    path: Path,
+    textos_oficiais: Path | None = None,
+) -> dict[str, dict[str, object]]:
+    """Delega integralmente a validação de revisoes.jsonl a `conferir_revisoes.avaliar_linhas`.
+
+    Sem `textos_oficiais` válidos (e sem todos os campos obrigatórios do protocolo em
+    `REVISAO.md`, independência de famílias fora de `gemini`, hashes e trechos literais),
+    nenhum item é marcado `qualificado=True`.
     """
-    por_item: dict[str, dict[str, object]] = {}
     if not path.is_file():
-        return por_item
-
-    linhas = path.read_text(encoding="utf-8").splitlines()
-    for num, raw in enumerate(linhas, 1):
+        return {}
+    linhas_raw = path.read_text(encoding="utf-8").splitlines()
+    linhas_por_regra: dict[str, list[int]] = {}
+    for num, raw in enumerate(linhas_raw, 1):
         if not raw.strip():
             continue
-        reg = json.loads(raw)
-        item = reg.get("id_regra") or reg.get("item") or reg.get("id") or reg.get("regra")
-        if not item or not isinstance(item, str):
+        try:
+            reg = json.loads(raw)
+        except json.JSONDecodeError:
             continue
-        estado = por_item.setdefault(
-            item,
-            {
-                "A": [],
-                "B": [],
-                "sessoes_A": set(),
-                "sessoes_B": set(),
-                "modelos_A": set(),
-                "modelos_B": set(),
-                "familias_A": set(),
-                "familias_B": set(),
-                "independente_invalida": False,
-                "linhas": [],
-            },
-        )
-        estado["linhas"].append(num)
+        if isinstance(reg, dict) and isinstance(reg.get("id_regra"), str) and reg["id_regra"].strip():
+            linhas_por_regra.setdefault(reg["id_regra"].strip(), []).append(num)
 
-        leituras_obj = reg.get("leituras")
-        if isinstance(leituras_obj, dict):
-            pares = [
-                (k, v if isinstance(v, dict) else {"veredito": v})
-                for k, v in leituras_obj.items()
-            ]
-        else:
-            pares = [(reg.get("leitura"), reg)]
-
-        for papel, dados in pares:
-            if papel not in ("A", "B"):
-                continue
-            veredito = str(dados.get("veredito", "")).strip()
-            estado[papel].append(veredito)
-            if dados.get("independente") is False or reg.get("independente") is False:
-                estado["independente_invalida"] = True
-            rtype = dados.get("reviewer_type") or reg.get("reviewer_type")
-            if rtype is not None and rtype != "ia":
-                estado["independente_invalida"] = True
-            sessao = dados.get("sessao") or dados.get("execucao")
-            modelo = dados.get("reviewer_model") or dados.get("modelo")
-            if sessao and isinstance(sessao, str) and sessao.strip():
-                estado[f"sessoes_{papel}"].add(sessao.strip())
-            if modelo and isinstance(modelo, str) and modelo.strip():
-                m_str = modelo.strip().lower()
-                fam = _familia_modelo(m_str)
-                estado[f"modelos_{papel}"].add(m_str)
-                if fam:
-                    estado[f"familias_{papel}"].add(fam)
-                    if fam == "gemini":
-                        estado["independente_invalida"] = True
-            if not (sessao and str(sessao).strip()) and not (modelo and str(modelo).strip()):
-                estado["independente_invalida"] = True
-
+    mod = _carregar_modulo_conferir_revisoes()
+    res = mod.avaliar_linhas(linhas_raw, textos_oficiais=textos_oficiais)
     resultado: dict[str, dict[str, object]] = {}
-    for item, est in sorted(por_item.items()):
-        leituras_a = est["A"]
-        leituras_b = est["B"]
-        sessoes_a = est["sessoes_A"]
-        sessoes_b = est["sessoes_B"]
-        modelos_a = est["modelos_A"]
-        modelos_b = est["modelos_B"]
-        familias_a = est["familias_A"]
-        familias_b = est["familias_B"]
-        sobreposicao_sessao = bool(sessoes_a & sessoes_b)
-        sobreposicao_modelo = bool(modelos_a & modelos_b) or bool(familias_a & familias_b)
-        tem_evidencia_indep = (
-            (bool(modelos_a) and bool(modelos_b) and not sobreposicao_modelo)
-            or (bool(sessoes_a) and bool(sessoes_b) and not sobreposicao_sessao and not sobreposicao_modelo)
-        )
-        qualificado = (
-            bool(leituras_a)
-            and bool(leituras_b)
-            and all(v == "conforme" for v in leituras_a)
-            and all(v == "conforme" for v in leituras_b)
-            and not est["independente_invalida"]
-            and not sobreposicao_sessao
-            and not sobreposicao_modelo
-            and tem_evidencia_indep
-        )
-        resultado[item] = {
-            "item": item,
-            "qualificado": qualificado,
-            "leituras_A": leituras_a,
-            "leituras_B": leituras_b,
-            "linhas": est["linhas"],
+    for item_id, info in sorted(res["por_regra"].items()):
+        ver_a = info.get("veredito_A")
+        ver_b = info.get("veredito_B")
+        resultado[item_id] = {
+            "item": item_id,
+            "qualificado": bool(info.get("elegivel_revisado_por_ia", False)),
+            "leituras_A": [ver_a] if isinstance(ver_a, str) else [],
+            "leituras_B": [ver_b] if isinstance(ver_b, str) else [],
+            "linhas": linhas_por_regra.get(item_id, []),
+            "motivos_bloqueio": list(info.get("motivos_bloqueio", [])),
         }
     return resultado
 
@@ -541,7 +473,11 @@ def nivel_tipo_achado(tipo: str, tipos_confirmados: set[str]) -> str:
     return "teste"
 
 
-def coletar_inventario(raiz: Path = RAIZ) -> dict[str, object]:
+def coletar_inventario(
+    raiz: Path = RAIZ,
+    *,
+    textos_oficiais: Path | None = None,
+) -> dict[str, object]:
     itens: list[dict[str, object]] = []
 
     # 1. Teoremas Lean em Formal/*.lean -> kernel-lean
@@ -587,9 +523,9 @@ def coletar_inventario(raiz: Path = RAIZ) -> dict[str, object]:
     # 5. Ferramentas (binários e scripts de verificação) -> teste
     itens.extend(extrair_ferramentas(raiz))
 
-    # 6. Revisões por IA em scripts/formal/avaliacao/revisoes.jsonl (quando existir)
+    # 6. Revisões por IA em scripts/formal/avaliacao/revisoes.jsonl (via conferir_revisoes.py)
     revisoes_path = raiz / "scripts/formal/avaliacao/revisoes.jsonl"
-    revisoes = carregar_revisoes_ia(revisoes_path)
+    revisoes = carregar_revisoes_ia(revisoes_path, textos_oficiais=textos_oficiais)
     ids_existentes = {str(i["id"]) for i in itens}
     for item_id, info in revisoes.items():
         if not info["qualificado"]:
@@ -974,10 +910,17 @@ def verificar_texto_documentos(raiz: Path, inventario: dict[str, object]) -> lis
     return falhas
 
 
-def verificar_revisoes_ia(raiz: Path) -> list[str]:
-    """Falha se qualquer item aparecer como revisado-por-ia sem A e B conforme em revisoes.jsonl."""
+def verificar_revisoes_ia(
+    raiz: Path,
+    *,
+    textos_oficiais: Path | None = None,
+) -> list[str]:
+    """Falha se qualquer item aparecer como revisado-por-ia sem passar em conferir_revisoes.py."""
     falhas: list[str] = []
-    revisoes = carregar_revisoes_ia(raiz / "scripts/formal/avaliacao/revisoes.jsonl")
+    revisoes = carregar_revisoes_ia(
+        raiz / "scripts/formal/avaliacao/revisoes.jsonl",
+        textos_oficiais=textos_oficiais,
+    )
     qualificados = {k for k, v in revisoes.items() if v["qualificado"]}
 
     niveis_json = raiz / SAIDA_JSON
@@ -1030,13 +973,18 @@ def verificar_arquivos_gerados(raiz: Path, inventario: dict[str, object]) -> lis
     return falhas
 
 
-def verificar_guardas(raiz: Path = RAIZ, *, conferir_gerados: bool = True) -> list[str]:
+def verificar_guardas(
+    raiz: Path = RAIZ,
+    *,
+    conferir_gerados: bool = True,
+    textos_oficiais: Path | None = None,
+) -> list[str]:
     """Executa todas as guardas verificáveis e retorna a lista de falhas."""
-    inventario = coletar_inventario(raiz)
+    inventario = coletar_inventario(raiz, textos_oficiais=textos_oficiais)
     falhas: list[str] = []
     if conferir_gerados:
         falhas.extend(verificar_arquivos_gerados(raiz, inventario))
-    falhas.extend(verificar_revisoes_ia(raiz))
+    falhas.extend(verificar_revisoes_ia(raiz, textos_oficiais=textos_oficiais))
     falhas.extend(verificar_texto_documentos(raiz, inventario))
     return falhas
 
@@ -1054,10 +1002,16 @@ def main(argv: list[str] | None = None) -> int:
         default=RAIZ,
         help="Raiz do repositório (padrão: raiz detectada automaticamente).",
     )
+    parser.add_argument(
+        "--textos-oficiais",
+        type=Path,
+        default=None,
+        help="Diretório opcional com textos oficiais para validar elegibilidade em conferir_revisoes.py.",
+    )
     args = parser.parse_args(argv)
     raiz: Path = args.raiz.resolve()
 
-    inventario = coletar_inventario(raiz)
+    inventario = coletar_inventario(raiz, textos_oficiais=args.textos_oficiais)
     if not args.conferir:
         md_path = raiz / SAIDA_MD
         json_path = raiz / SAIDA_JSON
@@ -1065,7 +1019,11 @@ def main(argv: list[str] | None = None) -> int:
         md_path.write_text(renderizar_niveis_md(inventario), encoding="utf-8")
         json_path.write_text(renderizar_niveis_json(inventario), encoding="utf-8")
 
-    falhas = verificar_guardas(raiz, conferir_gerados=True)
+    falhas = verificar_guardas(
+        raiz,
+        conferir_gerados=True,
+        textos_oficiais=args.textos_oficiais,
+    )
     for f in falhas:
         print(f"ERRO: {f}", file=sys.stderr)
     resumo = inventario["resumo"]["por_nivel"]  # type: ignore[index]
