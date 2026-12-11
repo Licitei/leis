@@ -25,13 +25,13 @@
     },
     "interna-deslocada/alta": {
       "amostrados": 2,
-      "verificados": 0,
-      "confirmado": 0,
+      "verificados": 1,
+      "confirmado": 1,
       "falso-positivo": 0,
       "erro-de-captura": 0,
       "inconclusivo": 0,
-      "pendentes": 2,
-      "precisao_viva": null
+      "pendentes": 1,
+      "precisao_viva": 1.0
     },
     "interna-deslocada/media": {
       "amostrados": 30,
