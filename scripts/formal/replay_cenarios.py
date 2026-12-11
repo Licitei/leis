@@ -247,6 +247,12 @@ def construir_manifesto(raiz: Path) -> dict[str, Any]:
 
     exe_cmd = [lake_bin, "exe", "--quiet", EXECUTAVEL_CENARIOS]
     exe_proc = executar_comando(exe_cmd, lean_dir, env, binario_modo=True)
+    exe_stderr = normalizar_saida_comando(
+        "",
+        exe_proc.stderr.decode("utf-8", errors="replace"),
+        raiz,
+        lean_dir,
+    )
     if exe_proc.returncode != 0:
         err = normalizar_saida_comando(
             exe_proc.stdout.decode("utf-8", errors="replace"),
@@ -255,6 +261,10 @@ def construir_manifesto(raiz: Path) -> dict[str, Any]:
             lean_dir,
         )
         raise ErroReplay(f"`lake exe --quiet {EXECUTAVEL_CENARIOS}` falhou (código {exe_proc.returncode}):\n{err}")
+    if exe_stderr:
+        raise ErroReplay(
+            f"`lake exe --quiet {EXECUTAVEL_CENARIOS}` emitiu stderr não vazio mesmo com código 0:\n{exe_stderr}"
+        )
 
     gerado_bytes: bytes = exe_proc.stdout
     versionado_bytes = json_cenarios.read_bytes()

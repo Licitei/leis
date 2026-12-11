@@ -14,8 +14,8 @@
     },
     "lakefile_toml": {
       "caminho": "scripts/formal/lean/lakefile.toml",
-      "sha256": "b8a514d9241cec4448f4ceff1168dff3738b80ed66a57b960e520680c1f25906",
-      "bytes": 140
+      "sha256": "31660fb598ba0d209a136c965d9abc40717beed07687a6eeecb073a0cef4e382",
+      "bytes": 208
     },
     "modulos_lean": [
       {
@@ -25,8 +25,8 @@
       },
       {
         "caminho": "scripts/formal/lean/Formal.lean",
-        "sha256": "97d98b6680fa60095673fea085b0c0d44f6dce4ae4a563b56ae0dfd9201bc3f1",
-        "bytes": 232
+        "sha256": "e15b80e274c086c7f3e951b9a9f7918bd89e8e7126751fdb655e0d5e202207ad",
+        "bytes": 251
       },
       {
         "caminho": "scripts/formal/lean/Formal/Auditoria.lean",
@@ -37,6 +37,11 @@
         "caminho": "scripts/formal/lean/Formal/CenariosReforma.lean",
         "sha256": "ad8427981eb5c0e7524ea42f0b59e45dbea4d47952c937ea3616c3fff0f68cb2",
         "bytes": 43760
+      },
+      {
+        "caminho": "scripts/formal/lean/Formal/Cond.lean",
+        "sha256": "fba59e486fa540c0d09ec106010c113572de89cf8619a188a147deb335171abb",
+        "bytes": 5354
       },
       {
         "caminho": "scripts/formal/lean/Formal/DispensaMEEPP.lean",
@@ -60,8 +65,8 @@
       },
       {
         "caminho": "scripts/formal/lean/Formal/Nucleo.lean",
-        "sha256": "6ab2c9347ede983cd55ad3bfa23bf6775995523c55e6847ac37b4c95a6deb5cc",
-        "bytes": 29915
+        "sha256": "f83b24a6779a0f58814530733cc8a766398db59595444ff9fad989d9e1854d4f",
+        "bytes": 31904
       },
       {
         "caminho": "scripts/formal/lean/Formal/Parametros14133.lean",
@@ -70,8 +75,13 @@
       },
       {
         "caminho": "scripts/formal/lean/Formal/ReformaTributaria.lean",
-        "sha256": "c4505d469081b4fb0e0c160780554855355b98c2f3b14344c2883676201e2713",
-        "bytes": 22791
+        "sha256": "d539dbcaf45a148b1dd50bb0eb1dfc4559754d5a280336bc51cd8db310f99d06",
+        "bytes": 40203
+      },
+      {
+        "caminho": "scripts/formal/lean/RegrasPtMain.lean",
+        "sha256": "5eb2225fceaab33022e6abb882385482ac185ad8e466c6644388c9e6f8fadd60",
+        "bytes": 3883
       }
     ]
   },
@@ -80,7 +90,7 @@
       "comando": "lake build",
       "diretorio": "scripts/formal/lean",
       "codigo_saida": 0,
-      "saida_normalizada": "info: Formal/CenariosReforma.lean:863:0: Formal.CenariosReforma: 9 teorema(s) declarado(s) (80 thmInfo auditados), axiomas [propext, Classical.choice, Quot.sound]\ninfo: Formal/DispensaMEEPP.lean:291:0: Formal.DispensaMEEPP: 8 teorema(s) declarado(s) (84 thmInfo auditados), axiomas [propext, Quot.sound]\ninfo: Formal/Esferas.lean:517:0: Formal.Esferas: 8 teorema(s) declarado(s) (77 thmInfo auditados), axiomas [propext, Quot.sound]\ninfo: Formal/Licitacoes.lean:843:0: Formal.Licitacoes: 26 teorema(s) declarado(s) (242 thmInfo auditados), axiomas [propext, Classical.choice, Quot.sound]\ninfo: Formal/Lindb.lean:427:0: Formal.Lindb: 11 teorema(s) declarado(s) (88 thmInfo auditados), axiomas [propext, Classical.choice, Quot.sound]\ninfo: Formal/Nucleo.lean:735:0: Formal.Nucleo: 29 teorema(s) declarado(s) (228 thmInfo auditados), axiomas [propext, Classical.choice, Quot.sound]\ninfo: Formal/Parametros14133.lean:355:0: Formal.Parametros14133: 6 teorema(s) declarado(s) (81 thmInfo auditados), axiomas [propext, Quot.sound]\ninfo: Formal/ReformaTributaria.lean:451:0: Formal.ReformaTributaria: 13 teorema(s) declarado(s) (172 thmInfo auditados), axiomas [propext, Classical.choice, Quot.sound]\nBuild completed successfully (30 jobs)."
+      "saida_normalizada": "info: Formal/CenariosReforma.lean:863:0: Formal.CenariosReforma: 9 teorema(s) declarado(s) (80 thmInfo auditados), axiomas [propext, Classical.choice, Quot.sound]\ninfo: Formal/Cond.lean:171:0: Formal.Cond: 12 teorema(s) declarado(s) (104 thmInfo auditados), axiomas [propext]\ninfo: Formal/DispensaMEEPP.lean:291:0: Formal.DispensaMEEPP: 8 teorema(s) declarado(s) (84 thmInfo auditados), axiomas [propext, Quot.sound]\ninfo: Formal/Esferas.lean:517:0: Formal.Esferas: 8 teorema(s) declarado(s) (77 thmInfo auditados), axiomas [propext, Quot.sound]\ninfo: Formal/Licitacoes.lean:843:0: Formal.Licitacoes: 26 teorema(s) declarado(s) (242 thmInfo auditados), axiomas [propext, Classical.choice, Quot.sound]\ninfo: Formal/Lindb.lean:427:0: Formal.Lindb: 11 teorema(s) declarado(s) (88 thmInfo auditados), axiomas [propext, Classical.choice, Quot.sound]\ninfo: Formal/Nucleo.lean:782:0: Formal.Nucleo: 31 teorema(s) declarado(s) (236 thmInfo auditados), axiomas [propext, Classical.choice, Quot.sound]\ninfo: Formal/Parametros14133.lean:355:0: Formal.Parametros14133: 6 teorema(s) declarado(s) (81 thmInfo auditados), axiomas [propext, Quot.sound]\ninfo: Formal/ReformaTributaria.lean:711:0: Formal.ReformaTributaria: 17 teorema(s) declarado(s) (193 thmInfo auditados), axiomas [propext, Classical.choice, Quot.sound]\nBuild completed successfully (37 jobs)."
     },
     "leanchecker": {
       "comando": "lake env leanchecker --fresh --verbose Formal",
