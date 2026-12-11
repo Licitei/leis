@@ -67,15 +67,15 @@
   },
   "resumo": {
     "por_nivel": {
-      "kernel-lean": 195,
+      "kernel-lean": 270,
       "kernel-lean+aeneas": 34,
       "cvc5": 5,
       "kani": 24,
       "conferido-na-fonte": 8,
-      "teste": 42,
+      "teste": 46,
       "revisado-por-ia": 0
     },
-    "total_itens": 308
+    "total_itens": 387
   },
   "itens": [
     {
@@ -355,6 +355,168 @@
       "nivel": "kernel-lean",
       "prova": true,
       "fonte": "scripts/formal/lean/Formal/Cond.lean:167",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Contradicoes.checarDominioRegras_eq_nil_iff",
+      "nome": "checarDominioRegras_eq_nil_iff",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Contradicoes.lean:55",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Contradicoes.checarDominioRegras_detecta_conflito",
+      "nome": "checarDominioRegras_detecta_conflito",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Contradicoes.lean:89",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Contradicoes.checarDominioRegras_completo_valores_distintos",
+      "nome": "checarDominioRegras_completo_valores_distintos",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Contradicoes.lean:100",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Contradicoes.reformaTributaria_sem_conflito_dominio",
+      "nome": "reformaTributaria_sem_conflito_dominio",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Contradicoes.lean:153",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Contradicoes.reformaTributaria_transicao_sem_conflito_universal",
+      "nome": "reformaTributaria_transicao_sem_conflito_universal",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Contradicoes.lean:160",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Contradicoes.reformaTributaria_reducao_sem_conflito_universal",
+      "nome": "reformaTributaria_reducao_sem_conflito_universal",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Contradicoes.lean:170",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Contradicoes.regrasSancaoRestritivaArt156_equiv_sancaoCabivelArt156",
+      "nome": "regrasSancaoRestritivaArt156_equiv_sancaoCabivelArt156",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Contradicoes.lean:266",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Contradicoes.licitacoes_conflitos_exatos",
+      "nome": "licitacoes_conflitos_exatos",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Contradicoes.lean:286",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Contradicoes.licitacoes_art55_caracterizacao_completa",
+      "nome": "licitacoes_art55_caracterizacao_completa",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Contradicoes.lean:296",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Contradicoes.dispensaMEEPP_conflitos_exatos",
+      "nome": "dispensaMEEPP_conflitos_exatos",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Contradicoes.lean:381",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Contradicoes.dispensaMEEPP_art48_caracterizacao_tabelas",
+      "nome": "dispensaMEEPP_art48_caracterizacao_tabelas",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Contradicoes.lean:386",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Contradicoes.regrasCompetenciaEsferas_sem_conflito_universal",
+      "nome": "regrasCompetenciaEsferas_sem_conflito_universal",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Contradicoes.lean:577",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Contradicoes.regrasCompetenciaEsferas_equiv_eficaciaEm",
+      "nome": "regrasCompetenciaEsferas_equiv_eficaciaEm",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Contradicoes.lean:677",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Contradicoes.esferas_coexistencia_conflitos_exatos",
+      "nome": "esferas_coexistencia_conflitos_exatos",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Contradicoes.lean:682",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Contradicoes.esferas_coexistencia_universal_sem_privativa_delegada",
+      "nome": "esferas_coexistencia_universal_sem_privativa_delegada",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Contradicoes.lean:695",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Contradicoes.regrasLindbVigencia_equiv_vigenteEm",
+      "nome": "regrasLindbVigencia_equiv_vigenteEm",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Contradicoes.lean:942",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Contradicoes.lindb_sem_conflito_dominio",
+      "nome": "lindb_sem_conflito_dominio",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Contradicoes.lean:948",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Contradicoes.lindb_vigencia_sem_conflito_universal",
+      "nome": "lindb_vigencia_sem_conflito_universal",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Contradicoes.lean:953",
       "visibilidade": "public"
     },
     {
@@ -922,6 +1084,240 @@
       "nivel": "kernel-lean",
       "prova": true,
       "fonte": "scripts/formal/lean/Formal/Habitacao.lean:516",
+      "visibilidade": "public"
+    },
+    {
+      "id": "IdaEVolta.denota_condFatoParaCond",
+      "nome": "denota_condFatoParaCond",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/IdaEVolta.lean:70",
+      "visibilidade": "public"
+    },
+    {
+      "id": "IdaEVolta.minLista_mem",
+      "nome": "minLista_mem",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/IdaEVolta.lean:111",
+      "visibilidade": "private"
+    },
+    {
+      "id": "IdaEVolta.minLista_le",
+      "nome": "minLista_le",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/IdaEVolta.lean:125",
+      "visibilidade": "private"
+    },
+    {
+      "id": "IdaEVolta.maxLista_mem",
+      "nome": "maxLista_mem",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/IdaEVolta.lean:136",
+      "visibilidade": "private"
+    },
+    {
+      "id": "IdaEVolta.le_maxLista",
+      "nome": "le_maxLista",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/IdaEVolta.lean:150",
+      "visibilidade": "private"
+    },
+    {
+      "id": "IdaEVolta.representanteAno_mem_pontos",
+      "nome": "representanteAno_mem_pontos",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/IdaEVolta.lean:171",
+      "visibilidade": "private"
+    },
+    {
+      "id": "IdaEVolta.representanteAno_preserva_ordem",
+      "nome": "representanteAno_preserva_ordem",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/IdaEVolta.lean:196",
+      "visibilidade": "private"
+    },
+    {
+      "id": "IdaEVolta.cmpValor_congr_ano",
+      "nome": "cmpValor_congr_ano",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/IdaEVolta.lean:235",
+      "visibilidade": "private"
+    },
+    {
+      "id": "IdaEVolta.denotaFato_congr_ano",
+      "nome": "denotaFato_congr_ano",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/IdaEVolta.lean:303",
+      "visibilidade": "private"
+    },
+    {
+      "id": "IdaEVolta.condFatoEquiv_sound",
+      "nome": "condFatoEquiv_sound",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/IdaEVolta.lean:341",
+      "visibilidade": "public"
+    },
+    {
+      "id": "IdaEVolta.condFatoParaCond_condTransicaoFato",
+      "nome": "condFatoParaCond_condTransicaoFato",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/IdaEVolta.lean:672",
+      "visibilidade": "public"
+    },
+    {
+      "id": "IdaEVolta.origFato_eq_regrasTransicaoCond",
+      "nome": "origFato_eq_regrasTransicaoCond",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/IdaEVolta.lean:695",
+      "visibilidade": "public"
+    },
+    {
+      "id": "IdaEVolta.len_regras",
+      "nome": "len_regras",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/IdaEVolta.lean:700",
+      "visibilidade": "private"
+    },
+    {
+      "id": "IdaEVolta.len_orig",
+      "nome": "len_orig",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/IdaEVolta.lean:701",
+      "visibilidade": "private"
+    },
+    {
+      "id": "IdaEVolta.len_textos",
+      "nome": "len_textos",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/IdaEVolta.lean:702",
+      "visibilidade": "private"
+    },
+    {
+      "id": "IdaEVolta.fin10_cases",
+      "nome": "fin10_cases",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/IdaEVolta.lean:704",
+      "visibilidade": "private"
+    },
+    {
+      "id": "IdaEVolta.origFato_cond_eq_regrasTransicaoCond",
+      "nome": "origFato_cond_eq_regrasTransicaoCond",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/IdaEVolta.lean:712",
+      "visibilidade": "public"
+    },
+    {
+      "id": "IdaEVolta.ida_e_volta_parse_e_textos",
+      "nome": "ida_e_volta_parse_e_textos",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/IdaEVolta.lean:732",
+      "visibilidade": "public"
+    },
+    {
+      "id": "IdaEVolta.ida_e_volta_equiv_decide",
+      "nome": "ida_e_volta_equiv_decide",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/IdaEVolta.lean:737",
+      "visibilidade": "public"
+    },
+    {
+      "id": "IdaEVolta.equiv_de_indice",
+      "nome": "equiv_de_indice",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/IdaEVolta.lean:748",
+      "visibilidade": "private"
+    },
+    {
+      "id": "IdaEVolta.ida_e_volta_por_regra",
+      "nome": "ida_e_volta_por_regra",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/IdaEVolta.lean:788",
+      "visibilidade": "public"
+    },
+    {
+      "id": "IdaEVolta.textoPtPorId_indice",
+      "nome": "textoPtPorId_indice",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/IdaEVolta.lean:807",
+      "visibilidade": "private"
+    },
+    {
+      "id": "IdaEVolta.regra_equiv_indice",
+      "nome": "regra_equiv_indice",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/IdaEVolta.lean:814",
+      "visibilidade": "private"
+    },
+    {
+      "id": "IdaEVolta.regrasEquiv_de_indice",
+      "nome": "regrasEquiv_de_indice",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/IdaEVolta.lean:830",
+      "visibilidade": "private"
+    },
+    {
+      "id": "IdaEVolta.regrasTransicao_equiv_reconstruidas",
+      "nome": "regrasTransicao_equiv_reconstruidas",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/IdaEVolta.lean:852",
+      "visibilidade": "public"
+    },
+    {
+      "id": "IdaEVolta.regrasTransicao_aplicar_eq_reconstruidas",
+      "nome": "regrasTransicao_aplicar_eq_reconstruidas",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/IdaEVolta.lean:858",
       "visibilidade": "public"
     },
     {
@@ -1678,6 +2074,285 @@
       "nivel": "kernel-lean",
       "prova": true,
       "fonte": "scripts/formal/lean/Formal/Parametros14133.lean:341",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Prioridade.excecoesAciclicas_implica_irreflexivas",
+      "nome": "excecoesAciclicas_implica_irreflexivas",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Prioridade.lean:85",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Prioridade.alcancavel_rank_gt",
+      "nome": "alcancavel_rank_gt",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Prioridade.lean:90",
+      "visibilidade": "private"
+    },
+    {
+      "id": "Prioridade.excecoesAciclicas_de_rank",
+      "nome": "excecoesAciclicas_de_rank",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Prioridade.lean:101",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Prioridade.excecoesAciclicas_nil",
+      "nome": "excecoesAciclicas_nil",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Prioridade.lean:109",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Prioridade.aplicarComPrioridade_nil",
+      "nome": "aplicarComPrioridade_nil",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Prioridade.lean:113",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Prioridade.aplicarComPrioridade_congr",
+      "nome": "aplicarComPrioridade_congr",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Prioridade.lean:120",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Prioridade.mem_filtrarDerrotadas_iff",
+      "nome": "mem_filtrarDerrotadas_iff",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Prioridade.lean:126",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Prioridade.aplicarComPrioridade_eq_aplicar_sem_excecao_aplicavel",
+      "nome": "aplicarComPrioridade_eq_aplicar_sem_excecao_aplicavel",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Prioridade.lean:133",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Prioridade.existe_max_rank",
+      "nome": "existe_max_rank",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Prioridade.lean:145",
+      "visibilidade": "private"
+    },
+    {
+      "id": "Prioridade.aplicarComPrioridade_nao_cria_lacuna_de_rank",
+      "nome": "aplicarComPrioridade_nao_cria_lacuna_de_rank",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Prioridade.lean:166",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Prioridade.aplicarComPrioridade_preserva_conflito_sem_prioridade",
+      "nome": "aplicarComPrioridade_preserva_conflito_sem_prioridade",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Prioridade.lean:208",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Prioridade.aplicarComPrioridade_resolve_com_conclusao_unica",
+      "nome": "aplicarComPrioridade_resolve_com_conclusao_unica",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Prioridade.lean:255",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Prioridade.aplicarComPrioridade_resolve_par_geral_excecao",
+      "nome": "aplicarComPrioridade_resolve_par_geral_excecao",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Prioridade.lean:289",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Prioridade.pontosEmConflito_nil_iff",
+      "nome": "pontosEmConflito_nil_iff",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Prioridade.lean:306",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Prioridade.excecoesReformaLC214_aciclicas",
+      "nome": "excecoesReformaLC214_aciclicas",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Prioridade.lean:422",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Prioridade.reforma_regras_existentes_sem_conflito_no_dominio",
+      "nome": "reforma_regras_existentes_sem_conflito_no_dominio",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Prioridade.lean:431",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Prioridade.reforma_lc214_art347_isolado_resolvido_por_excecao",
+      "nome": "reforma_lc214_art347_isolado_resolvido_por_excecao",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Prioridade.lean:439",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Prioridade.reforma_tensao_adct127_vs_lc214_art347_combustiveis_explicita",
+      "nome": "reforma_tensao_adct127_vs_lc214_art347_combustiveis_explicita",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Prioridade.lean:454",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Prioridade.licitacoes_art55_conflitos_sem_prioridade_exaustivos",
+      "nome": "licitacoes_art55_conflitos_sem_prioridade_exaustivos",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Prioridade.lean:494",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Prioridade.excecoesArt55Par1_aciclicas",
+      "nome": "excecoesArt55Par1_aciclicas",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Prioridade.lean:553",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Prioridade.licitacoes_art55_par1_excecao_resolve_sem_conflito",
+      "nome": "licitacoes_art55_par1_excecao_resolve_sem_conflito",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Prioridade.lean:560",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Prioridade.dispensa_art48_lc238_conflitos_sem_prioridade_exatos",
+      "nome": "dispensa_art48_lc238_conflitos_sem_prioridade_exatos",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Prioridade.lean:588",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Prioridade.excecoesArt49IV_aciclicas",
+      "nome": "excecoesArt49IV_aciclicas",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Prioridade.lean:656",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Prioridade.dispensa_art49_IV_cadeia_excecao_sem_conflito",
+      "nome": "dispensa_art49_IV_cadeia_excecao_sem_conflito",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Prioridade.lean:662",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Prioridade.excecoesEsferas_aciclicas",
+      "nome": "excecoesEsferas_aciclicas",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Prioridade.lean:897",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Prioridade.esferas_prioridade_sem_conflito_e_coincide_eficaciaEm",
+      "nome": "esferas_prioridade_sem_conflito_e_coincide_eficaciaEm",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Prioridade.lean:969",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Prioridade.excecoesLindbVacatio_aciclicas",
+      "nome": "excecoesLindbVacatio_aciclicas",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Prioridade.lean:1035",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Prioridade.lindb_vacatio_sem_conflito_e_coincide_modelo",
+      "nome": "lindb_vacatio_sem_conflito_e_coincide_modelo",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Prioridade.lean:1055",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Prioridade.excecoesLindbVigencia_aciclicas",
+      "nome": "excecoesLindbVigencia_aciclicas",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Prioridade.lean:1134",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Prioridade.lindb_vigencia_sem_conflito_e_coincide_vigenteEm",
+      "nome": "lindb_vigencia_sem_conflito_e_coincide_vigenteEm",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Prioridade.lean:1150",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Prioridade.auditoria_prioridade_cinco_modulos",
+      "nome": "auditoria_prioridade_cinco_modulos",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Prioridade.lean:1173",
       "visibilidade": "public"
     },
     {
@@ -2770,6 +3445,38 @@
       "nivel": "teste",
       "prova": false,
       "fonte": "scripts/formal/testes/mutacao/conferir.py"
+    },
+    {
+      "id": "replay_cenarios.py",
+      "nome": "replay_cenarios.py",
+      "categoria": "ferramenta",
+      "nivel": "teste",
+      "prova": false,
+      "fonte": "scripts/formal/replay_cenarios.py"
+    },
+    {
+      "id": "verificar_ida_e_volta.py",
+      "nome": "verificar_ida_e_volta.py",
+      "categoria": "ferramenta",
+      "nivel": "teste",
+      "prova": false,
+      "fonte": "scripts/formal/verificar_ida_e_volta.py"
+    },
+    {
+      "id": "checar_contradicoes.py",
+      "nome": "checar_contradicoes.py",
+      "categoria": "ferramenta",
+      "nivel": "teste",
+      "prova": false,
+      "fonte": "scripts/formal/checar_contradicoes.py"
+    },
+    {
+      "id": "mutacao_lean.py",
+      "nome": "mutacao_lean.py",
+      "categoria": "ferramenta",
+      "nivel": "teste",
+      "prova": false,
+      "fonte": "scripts/formal/testes/mutacao_lean.py"
     }
   ]
 }
