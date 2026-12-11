@@ -1,0 +1,512 @@
+{
+  "schema_versao": 1,
+  "descricao": "Casos de fronteira com valor esperado, URL oficial real e trecho literal conferido no acervo em federal/, validados contra a execução real dos modelos em Lean (Formal e lake exe cenarios).",
+  "dominios_oficiais_permitidos": [
+    "www.planalto.gov.br",
+    "planalto.gov.br",
+    "legislacao.planalto.gov.br",
+    "www2.camara.leg.br",
+    "normas.leg.br",
+    "www.in.gov.br"
+  ],
+  "casos": [
+    {
+      "id": "reforma-2025-pre-transicao-vazio",
+      "categoria": "reforma-tributaria",
+      "modulo": "Formal.ReformaTributaria",
+      "descricao": "Em 2025 (ano imediatamente anterior à transição de 2026), regrasTransicao devolve juízo vazio para IBS estadual.",
+      "modo_execucao": "lean_eval",
+      "expr_lean": "match Formal.Nucleo.aplicar Formal.ReformaTributaria.regrasTransicao ⟨.ibsEstadual, 2025, false⟩ with | .vazio => \"vazio\" | _ => \"nao_vazio\"",
+      "valor_esperado": "vazio",
+      "fonte_url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm",
+      "norma_arquivo": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+      "linha_inicio": 599,
+      "linha_fim": 599,
+      "trecho_oficial": "Em 2026, o imposto previsto no art. 156-A será cobrado à alíquota estadual de 0,1% (um décimo por cento), e a contribuição prevista no art. 195, V, ambos da Constituição Federal, será cobrada à alíquota de 0,9% (nove décimos por cento)."
+    },
+    {
+      "id": "reforma-2025-05-01-lc214-art544-incI",
+      "categoria": "reforma-tributaria",
+      "modulo": "Formal.CenariosReforma",
+      "descricao": "Em 2025-05-01 (primeiro dia do quarto mês subsequente à publicação da LC 214/2025), a regra geral do art. 544, VI ainda não produz efeitos (apenas a partir de 2026-01-01).",
+      "modo_execucao": "cenarios_json",
+      "consulta_cenarios": {
+        "secao": "marcos_vigencia_efeitos",
+        "filtro": {"data": "2025-05-01"},
+        "campos": [
+          "ato",
+          "lc214_regra_geral_produz_efeitos",
+          "lc214_art542_produz_efeitos"
+        ]
+      },
+      "valor_esperado": {
+        "ato": "LC 214/2025 (art. 544, I)",
+        "lc214_regra_geral_produz_efeitos": false,
+        "lc214_art542_produz_efeitos": false
+      },
+      "fonte_url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm",
+      "norma_arquivo": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+      "linha_inicio": 9367,
+      "linha_fim": 9379,
+      "trecho_oficial": "I – a partir do primeiro dia do quarto mês subsequente ao da sua publicação, em relação aos arts. 537 a 540;"
+    },
+    {
+      "id": "reforma-2026-aliquotas-teste-ibs-cbs",
+      "categoria": "reforma-tributaria",
+      "modulo": "Formal.CenariosReforma",
+      "descricao": "Em 2026, alíquota-teste nominal soma 1,00% (100 bps): IBS estadual 0,1% (10 bps), IBS municipal 0% (0 bps) e CBS 0,9% (90 bps).",
+      "modo_execucao": "cenarios_json",
+      "consulta_cenarios": {
+        "secao": "cenarios",
+        "filtro": {"id": "empresa-nova-servicos-r-menor-que-pis-cofins"},
+        "subobjeto": "ano_2026",
+        "campos": [
+          "aliquota_ibs_estadual_bps",
+          "aliquota_ibs_municipal_bps",
+          "aliquota_cbs_bps",
+          "aliquota_ibs_cbs_nominal_bps"
+        ]
+      },
+      "valor_esperado": {
+        "aliquota_ibs_estadual_bps": 10,
+        "aliquota_ibs_municipal_bps": 0,
+        "aliquota_cbs_bps": 90,
+        "aliquota_ibs_cbs_nominal_bps": 100
+      },
+      "fonte_url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm",
+      "norma_arquivo": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+      "linha_inicio": 5409,
+      "linha_fim": 5437,
+      "trecho_oficial": "Em relação aos fatos geradores ocorridos de 1º de janeiro a 31 de dezembro de 2026, o IBS será cobrado mediante aplicação da alíquota estadual de 0,1% (um décimo por cento)."
+    },
+    {
+      "id": "reforma-2026-01-01-vs-2026-01-14-lc227-posterga-art444",
+      "categoria": "reforma-tributaria",
+      "modulo": "Formal.CenariosReforma",
+      "descricao": "Na publicação da LC 227/2026 (2026-01-14), o art. 444 da LC 214 deixa de produzir efeitos até 2027-01-01, enquanto a regra geral da LC 227 passa a produzir efeitos.",
+      "modo_execucao": "cenarios_json",
+      "consulta_cenarios": {
+        "secao": "marcos_vigencia_efeitos",
+        "filtro": {"data": "2026-01-14"},
+        "campos": [
+          "lc214_regra_geral_produz_efeitos",
+          "lc214_art444_pos_lc227_produz_efeitos",
+          "lc227_regra_geral_produz_efeitos",
+          "lc227_art169_produz_efeitos"
+        ]
+      },
+      "valor_esperado": {
+        "lc214_regra_geral_produz_efeitos": true,
+        "lc214_art444_pos_lc227_produz_efeitos": false,
+        "lc227_regra_geral_produz_efeitos": true,
+        "lc227_art169_produz_efeitos": false
+      },
+      "fonte_url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/Lcp227.htm",
+      "norma_arquivo": "federal/br-federal-lei-complementar-2026-01-13-227.md",
+      "linha_inicio": 5302,
+      "linha_fim": 5308,
+      "trecho_oficial": "a partir de 1º de janeiro de 2027, em relação aos arts. 168 a 171, 309 a 315, 444, 450"
+    },
+    {
+      "id": "reforma-2027-aliquotas-ibs-cbs-e-extincao-pis-cofins",
+      "categoria": "reforma-tributaria",
+      "modulo": "Formal.CenariosReforma",
+      "descricao": "Em 2027 (r_CBS = 800 bps), IBS estadual = 5 bps, IBS municipal = 5 bps, CBS = 790 bps (r - 10 bps), soma = 800 bps e PIS/Cofins = 0.",
+      "modo_execucao": "cenarios_json",
+      "consulta_cenarios": {
+        "secao": "cenarios",
+        "filtro": {"id": "empresa-nova-servicos-r-menor-que-pis-cofins"},
+        "subobjeto": "ano_2027",
+        "campos": [
+          "aliquota_ibs_estadual_bps",
+          "aliquota_ibs_municipal_bps",
+          "aliquota_cbs_bps",
+          "aliquota_ibs_cbs_nominal_bps",
+          "aliquota_pis_cofins_liquida_bps"
+        ]
+      },
+      "valor_esperado": {
+        "aliquota_ibs_estadual_bps": 5,
+        "aliquota_ibs_municipal_bps": 5,
+        "aliquota_cbs_bps": 790,
+        "aliquota_ibs_cbs_nominal_bps": 800,
+        "aliquota_pis_cofins_liquida_bps": 0
+      },
+      "fonte_url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm",
+      "norma_arquivo": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+      "linha_inicio": 629,
+      "linha_fim": 631,
+      "trecho_oficial": "Em 2027 e 2028, o imposto previsto no art. 156-A da Constituição Federal será cobrado à alíquota estadual de 0,05% (cinco centésimos por cento) e à alíquota municipal de 0,05% (cinco centésimos por cento)."
+    },
+    {
+      "id": "reforma-2028-combustivel-cbs-excecao-lc214",
+      "categoria": "reforma-tributaria",
+      "modulo": "Formal.ReformaTributaria",
+      "descricao": "Em 2028, para CBS de combustível em regime específico, a regra lc214-art347 não dispara (exceção literal), restando apenas ec132-adct127-pu-cbs.",
+      "modo_execucao": "lean_eval",
+      "expr_lean": "match Formal.ReformaTributaria.unicoDe (Formal.Nucleo.aplicar Formal.ReformaTributaria.regrasTransicao ⟨.cbs, 2028, true⟩) with | some (.referenciaMenos 10, id) => id | _ => \"erro\"",
+      "valor_esperado": "ec132-adct127-pu-cbs",
+      "fonte_url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm",
+      "norma_arquivo": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+      "linha_inicio": 5439,
+      "linha_fim": 5439,
+      "trecho_oficial": "exceto em relação aos combustíveis sujeitos ao regime específico de que tratam os arts. 172 a 180 desta Lei Complementar."
+    },
+    {
+      "id": "reforma-2028-icms-iss-ainda-integrais",
+      "categoria": "reforma-tributaria",
+      "modulo": "Formal.CenariosReforma",
+      "descricao": "Em 2028 (último ano antes da redução gradual do ADCT art. 128), ICMS e ISS permanecem em 100%.",
+      "modo_execucao": "cenarios_json",
+      "consulta_cenarios": {
+        "secao": "trajetoria_icms_iss_2026_2033",
+        "filtro": {"ano": 2028},
+        "campos": [
+          "fator_remanescente_pct",
+          "reducao_acumulada_pct",
+          "extinto"
+        ]
+      },
+      "valor_esperado": {
+        "fator_remanescente_pct": 100,
+        "reducao_acumulada_pct": 0,
+        "extinto": false
+      },
+      "fonte_url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm",
+      "norma_arquivo": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+      "linha_inicio": 633,
+      "linha_fim": 635,
+      "trecho_oficial": "De 2029 a 2032, as alíquotas dos impostos previstos nos arts. 155, II, e 156, III, da Constituição Federal, serão fixadas nas seguintes proporções das alíquotas fixadas nas respectivas legislações:"
+    },
+    {
+      "id": "reforma-2029-inicio-reducao-icms-iss-90pct",
+      "categoria": "reforma-tributaria",
+      "modulo": "Formal.CenariosReforma",
+      "descricao": "Em 2029, primeiro ano do ADCT art. 128, ICMS e ISS ficam em 9/10 (90% remanescente, 10% de redução).",
+      "modo_execucao": "cenarios_json",
+      "consulta_cenarios": {
+        "secao": "trajetoria_icms_iss_2026_2033",
+        "filtro": {"ano": 2029},
+        "campos": [
+          "fator_remanescente_pct",
+          "reducao_acumulada_pct",
+          "extinto"
+        ]
+      },
+      "valor_esperado": {
+        "fator_remanescente_pct": 90,
+        "reducao_acumulada_pct": 10,
+        "extinto": false
+      },
+      "fonte_url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm",
+      "norma_arquivo": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+      "linha_inicio": 635,
+      "linha_fim": 635,
+      "trecho_oficial": "I - 9/10 (nove décimos), em 2029;"
+    },
+    {
+      "id": "reforma-2032-ultimo-ano-reducao-icms-iss-60pct",
+      "categoria": "reforma-tributaria",
+      "modulo": "Formal.CenariosReforma",
+      "descricao": "Em 2032, último ano da redução gradual do ADCT art. 128, ICMS e ISS ficam em 6/10 (60% remanescente, 40% de redução).",
+      "modo_execucao": "cenarios_json",
+      "consulta_cenarios": {
+        "secao": "trajetoria_icms_iss_2026_2033",
+        "filtro": {"ano": 2032},
+        "campos": [
+          "fator_remanescente_pct",
+          "reducao_acumulada_pct",
+          "extinto"
+        ]
+      },
+      "valor_esperado": {
+        "fator_remanescente_pct": 60,
+        "reducao_acumulada_pct": 40,
+        "extinto": false
+      },
+      "fonte_url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm",
+      "norma_arquivo": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+      "linha_inicio": 641,
+      "linha_fim": 641,
+      "trecho_oficial": "IV - 6/10 (seis décimos), em 2032."
+    },
+    {
+      "id": "reforma-2033-extincao-icms-iss",
+      "categoria": "reforma-tributaria",
+      "modulo": "Formal.CenariosReforma",
+      "descricao": "A partir de 2033, ICMS e ISS são extintos (fator remanescente 0%, extinto = true).",
+      "modo_execucao": "cenarios_json",
+      "consulta_cenarios": {
+        "secao": "trajetoria_icms_iss_2026_2033",
+        "filtro": {"ano": 2033},
+        "campos": [
+          "fator_remanescente_pct",
+          "reducao_acumulada_pct",
+          "extinto"
+        ]
+      },
+      "valor_esperado": {
+        "fator_remanescente_pct": 0,
+        "reducao_acumulada_pct": 100,
+        "extinto": true
+      },
+      "fonte_url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm",
+      "norma_arquivo": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+      "linha_inicio": 649,
+      "linha_fim": 649,
+      "trecho_oficial": "Ficam extintos, a partir de 2033, os impostos previstos nos arts. 155, II, e 156, III, da Constituição Federal."
+    },
+    {
+      "id": "lc123-art3-I-teto-me",
+      "categoria": "me-epp-lc123-lc238",
+      "modulo": "Formal.Parametros14133",
+      "descricao": "Limite anual de receita bruta de microempresa (ME): R$ 360.000,00 (36.000.000 centavos).",
+      "modo_execucao": "lean_eval",
+      "expr_lean": "Formal.Parametros14133.tetoReceitaMECentavos",
+      "valor_esperado": 36000000,
+      "fonte_url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm",
+      "norma_arquivo": "federal/edicoes/br-federal-lei-complementar-2006-12-14-123-planalto.md",
+      "linha_inicio": 164,
+      "linha_fim": 164,
+      "trecho_oficial": "I - no caso da microempresa, aufira, em cada ano-calendário, receita bruta igual ou inferior a R$ 360.000,00 (trezentos e sessenta mil reais); e"
+    },
+    {
+      "id": "lc123-art3-II-teto-epp",
+      "categoria": "me-epp-lc123-lc238",
+      "modulo": "Formal.Parametros14133",
+      "descricao": "Limite anual de receita bruta de empresa de pequeno porte (EPP): R$ 4.800.000,00 (480.000.000 centavos).",
+      "modo_execucao": "lean_eval",
+      "expr_lean": "Formal.Parametros14133.tetoReceitaEPPCentavos",
+      "valor_esperado": 480000000,
+      "fonte_url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm",
+      "norma_arquivo": "federal/edicoes/br-federal-lei-complementar-2006-12-14-123-planalto.md",
+      "linha_inicio": 168,
+      "linha_fim": 168,
+      "trecho_oficial": "II - no caso de empresa de pequeno porte, aufira, em cada ano-calendário, receita bruta superior a R$ 360.000,00 (trezentos e sessenta mil reais) e igual ou inferior a R$ 4.800.000,00 (quatro milhões e oitocentos mil reais)."
+    },
+    {
+      "id": "lc123-art18A-teto-mei-2027-12-31",
+      "categoria": "me-epp-lc123-lc238",
+      "modulo": "Formal.Parametros14133",
+      "descricao": "Em 2027-12-31 (véspera dos efeitos do art. 10, I da LC 238/2026), o parâmetro versionado do teto do MEI ainda retorna R$ 81.000,00 (8.100.000 centavos).",
+      "modo_execucao": "lean_eval",
+      "expr_lean": "match Formal.Nucleo.consultarParametro Formal.Parametros14133.versoesTetoReceitaMEI (Formal.Nucleo.diasNucleo 2027 12 31) (Formal.Nucleo.diasNucleo 2027 12 31) with | .unico v _ _ => v | _ => 0",
+      "valor_esperado": 8100000,
+      "fonte_url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm",
+      "norma_arquivo": "federal/edicoes/br-federal-lei-complementar-2006-12-14-123-planalto.md",
+      "linha_inicio": 1096,
+      "linha_fim": 1096,
+      "trecho_oficial": "considera-se MEI quem tenha auferido receita bruta, no ano-calendário anterior, de até R$ 81.000,00 (oitenta e um mil reais)"
+    },
+    {
+      "id": "lc238-art1-art10-I-teto-mei-2028-01-01",
+      "categoria": "me-epp-lc123-lc238",
+      "modulo": "Formal.Parametros14133",
+      "descricao": "Em 2028-01-01 (início dos efeitos da LC 238/2026, art. 10, I), o teto do MEI passa para R$ 140.000,00 (14.000.000 centavos).",
+      "modo_execucao": "lean_eval",
+      "expr_lean": "match Formal.Nucleo.consultarParametro Formal.Parametros14133.versoesTetoReceitaMEI (Formal.Nucleo.diasNucleo 2028 1 1) (Formal.Nucleo.diasNucleo 2028 1 1) with | .unico v _ _ => v | _ => 0",
+      "valor_esperado": 14000000,
+      "fonte_url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/Lcp238.htm",
+      "norma_arquivo": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+      "linha_inicio": 56,
+      "linha_fim": 136,
+      "trecho_oficial": "de até R$ 140.000,00 (cento e quarenta mil reais)"
+    },
+    {
+      "id": "lc123-art48-I-teto-fixo-2026-12-31",
+      "categoria": "me-epp-lc123-lc238",
+      "modulo": "Formal.Parametros14133",
+      "descricao": "Em 2026-12-31 (véspera dos efeitos do art. 10, II da LC 238/2026), o art. 48, I da LC 123 ainda usa o teto fixo de R$ 80.000,00 (8.000.000 centavos).",
+      "modo_execucao": "lean_eval",
+      "expr_lean": "match Formal.Nucleo.consultarParametro Formal.Parametros14133.versoesRegimeLC48I (Formal.Nucleo.diasNucleo 2026 12 31) (Formal.Nucleo.diasNucleo 2026 12 31) with | .unico (.fixoCentavos v) _ _ => s!\"fixo:{v}\" | _ => \"erro\"",
+      "valor_esperado": "fixo:8000000",
+      "fonte_url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm",
+      "norma_arquivo": "federal/edicoes/br-federal-lei-complementar-2006-12-14-123-planalto.md",
+      "linha_inicio": 1986,
+      "linha_fim": 1986,
+      "trecho_oficial": "nos itens de contratação cujo valor seja de até R$ 80.000,00 (oitenta mil reais);"
+    },
+    {
+      "id": "lc238-art8-art10-II-vinculado-2027-01-01",
+      "categoria": "me-epp-lc123-lc238",
+      "modulo": "Formal.Parametros14133",
+      "descricao": "Em 2027-01-01 (art. 10, II da LC 238/2026), o art. 48, I da LC 123 passa ao regime vinculado ao art. 75, I da Lei 14.133 atualizado pelo art. 182.",
+      "modo_execucao": "lean_eval",
+      "expr_lean": "match Formal.Nucleo.consultarParametro Formal.Parametros14133.versoesRegimeLC48I (Formal.Nucleo.diasNucleo 2027 1 1) (Formal.Nucleo.diasNucleo 2027 1 1) with | .unico .vinculadoArt75IArt182 _ _ => \"vinculadoArt75IArt182\" | _ => \"erro\"",
+      "valor_esperado": "vinculadoArt75IArt182",
+      "fonte_url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/Lcp238.htm",
+      "norma_arquivo": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+      "linha_inicio": 116,
+      "linha_fim": 138,
+      "trecho_oficial": "II - 1º de janeiro de 2027, quanto aos demais dispositivos."
+    },
+    {
+      "id": "lc238-art48-IV-metade-art75II-meio-centavo",
+      "categoria": "me-epp-lc123-lc238",
+      "modulo": "Formal.DispensaMEEPP",
+      "descricao": "Sob o Decreto 12.807/2025 (art. 75, II = R$ 65.492,11, ímpar em centavos), metade truncada é 3.274.605 centavos e arredondada para cima é 3.274.606 centavos.",
+      "modo_execucao": "lean_eval",
+      "expr_lean": "s!\"{Formal.DispensaMEEPP.tetoExclusivaMEIArt48IV Formal.Parametros14133.tabelaDecreto12807 .truncar}:{Formal.DispensaMEEPP.tetoExclusivaMEIArt48IV Formal.Parametros14133.tabelaDecreto12807 .arredondarCima}\"",
+      "valor_esperado": "3274605:3274606",
+      "fonte_url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/Lcp238.htm",
+      "norma_arquivo": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+      "linha_inicio": 120,
+      "linha_fim": 120,
+      "trecho_oficial": "IV - poderá realizar processo licitatório destinado exclusivamente à participação de microempreendedores individuais nos itens de contratação cujo valor seja igual ou inferior à metade do definido no"
+    },
+    {
+      "id": "lindb-art1-caput-prazo-padrao-45-dias",
+      "categoria": "lindb-lc95",
+      "modulo": "Formal.Lindb",
+      "descricao": "Salvo disposição contrária, a vacatio padrão da LINDB é de 45 dias (publicação em 2025-01-01 entra em vigor em 2025-02-15).",
+      "modo_execucao": "lean_eval",
+      "expr_lean": "decide (Formal.Lindb.inicioVigenciaPadrao (Formal.Nucleo.diasNucleo 2025 1 1) = Formal.Nucleo.diasNucleo 2025 2 15)",
+      "valor_esperado": true,
+      "fonte_url": "https://www.planalto.gov.br/ccivil_03/Decreto-Lei/Del4657.htm",
+      "norma_arquivo": "federal/br-federal-decreto-lei-1942-09-04-4657.md",
+      "linha_inicio": 7,
+      "linha_fim": 7,
+      "trecho_oficial": "Art. 1º Salvo disposição contrária, a lei começa a vigorar em todo o país quarenta e cinco dias depois de oficialmente publicada."
+    },
+    {
+      "id": "lc95-art8-par1-vacatio-30-dias-lei13964",
+      "categoria": "lindb-lc95",
+      "modulo": "Formal.Lindb",
+      "descricao": "Pela contagem inclusiva da LC 95/1998 art. 8º, § 1º, a Lei 13.964/2019 (publicada em 2019-12-24 com vacatio de 30 dias) entra em vigor em 2020-01-23.",
+      "modo_execucao": "lean_eval",
+      "expr_lean": "decide (Formal.Lindb.inicioVigenciaVacatio (Formal.Nucleo.diasNucleo 2019 12 24) 30 = Formal.Nucleo.diasNucleo 2020 1 23)",
+      "valor_esperado": true,
+      "fonte_url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp95.htm",
+      "norma_arquivo": "federal/br-federal-lei-complementar-1998-02-26-95.md",
+      "linha_inicio": 61,
+      "linha_fim": 61,
+      "trecho_oficial": "§ 1º A contagem do prazo para entrada em vigor das leis que estabeleçam período de vacância far-se-á com a inclusão da data da publicação e do último dia do prazo, entrando em vigor no dia subseqüente à sua consumação integral."
+    },
+    {
+      "id": "lindb-art1-par3-republicacao-ultimo-dia-vacatio-reinicia",
+      "categoria": "lindb-lc95",
+      "modulo": "Formal.Lindb",
+      "descricao": "Republicação no último dia da vacatio (p + 44, ainda antes da vigência) reinicia a contagem de 45 dias para p + 89.",
+      "modo_execucao": "lean_eval",
+      "expr_lean": "Formal.Lindb.inicioVigenciaAposRepublicacao 0 44 45",
+      "valor_esperado": 89,
+      "fonte_url": "https://www.planalto.gov.br/ccivil_03/Decreto-Lei/Del4657.htm",
+      "norma_arquivo": "federal/br-federal-decreto-lei-1942-09-04-4657.md",
+      "linha_inicio": 13,
+      "linha_fim": 13,
+      "trecho_oficial": "§ 3º Se, antes de entrar a lei em vigor, ocorrer nova publicação de seu texto, destinada a correção, o prazo deste artigo e dos parágrafos anteriores começará a correr da nova publicação."
+    },
+    {
+      "id": "lindb-art1-par4-republicacao-no-dia-vigencia-nao-reinicia",
+      "categoria": "lindb-lc95",
+      "modulo": "Formal.Lindb",
+      "descricao": "Republicação exatamente no dia de entrada em vigor (p + 45) não reinicia o prazo da publicação original (mantém 45).",
+      "modo_execucao": "lean_eval",
+      "expr_lean": "Formal.Lindb.inicioVigenciaAposRepublicacao 0 45 45",
+      "valor_esperado": 45,
+      "fonte_url": "https://www.planalto.gov.br/ccivil_03/Decreto-Lei/Del4657.htm",
+      "norma_arquivo": "federal/br-federal-decreto-lei-1942-09-04-4657.md",
+      "linha_inicio": 15,
+      "linha_fim": 15,
+      "trecho_oficial": "§ 4º As correções a texto de lei já em vigor consideram-se lei nova."
+    },
+    {
+      "id": "lindb-art1-par1-exterior-3-meses-fim-de-mes",
+      "categoria": "lindb-lc95",
+      "modulo": "Formal.Lindb",
+      "descricao": "No exterior (3 meses da publicação pela Lei 810/1949), publicação em 2024-11-30 desloca para 2025-03-01 por ausência de 30 de fevereiro.",
+      "modo_execucao": "lean_eval",
+      "expr_lean": "let (a, m, d) := Formal.Lindb.inicioVigenciaExterior 2024 11 30; s!\"{a}-{m}-{d}\"",
+      "valor_esperado": "2025-3-1",
+      "fonte_url": "https://www.planalto.gov.br/ccivil_03/Decreto-Lei/Del4657.htm",
+      "norma_arquivo": "federal/br-federal-decreto-lei-1942-09-04-4657.md",
+      "linha_inicio": 9,
+      "linha_fim": 9,
+      "trecho_oficial": "§ 1º Nos Estados estrangeiros, a obrigatoriedade da lei brasileira, quando admitida, se inicia três meses depois de oficialmente publicada."
+    },
+    {
+      "id": "lei14133-art75-I-original-100k",
+      "categoria": "lei-14133",
+      "modulo": "Formal.Parametros14133",
+      "descricao": "Limiar original do art. 75, I da Lei 14.133/2021 para obras e serviços de engenharia: R$ 100.000,00 (10.000.000 centavos).",
+      "modo_execucao": "lean_eval",
+      "expr_lean": "Formal.Parametros14133.tabelaLei14133Original.art75I",
+      "valor_esperado": 10000000,
+      "fonte_url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm",
+      "norma_arquivo": "federal/edicoes/br-federal-lei-2021-04-01-14133-consolidada.md",
+      "linha_inicio": 1622,
+      "linha_fim": 1622,
+      "trecho_oficial": "I - para contratação que envolva valores inferiores a R$ 100.000,00 (cem mil reais), no caso de obras e serviços de engenharia ou de serviços de manutenção de veículos automotores;"
+    },
+    {
+      "id": "lei14133-art182-virada-2025-12-31-dec12343",
+      "categoria": "lei-14133",
+      "modulo": "Formal.Parametros14133",
+      "descricao": "Em 2025-12-31 (último dia de vigência do Decreto 12.343/2024), art. 75, I vale R$ 125.451,15 (12.545.115 centavos).",
+      "modo_execucao": "lean_eval",
+      "expr_lean": "match Formal.Nucleo.consultarParametro Formal.Parametros14133.versoesArt182 (Formal.Nucleo.diasNucleo 2025 12 31) (Formal.Nucleo.diasNucleo 2026 6 1) with | .unico t _ _ => t.art75I | _ => 0",
+      "valor_esperado": 12545115,
+      "fonte_url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/decreto/d12343.htm",
+      "norma_arquivo": "federal/br-federal-decreto-2024-12-30-12343.md",
+      "linha_inicio": 50,
+      "linha_fim": 50,
+      "trecho_oficial": "| Art. 75, caput, inciso I | R$ 125.451,15 (cento e vinte e cinco mil quatrocentos e cinquenta e um reais e quinze centavos) |"
+    },
+    {
+      "id": "lei14133-art182-virada-2026-01-01-dec12807",
+      "categoria": "lei-14133",
+      "modulo": "Formal.Parametros14133",
+      "descricao": "Em 2026-01-01 (início de vigência do Decreto 12.807/2025), art. 75, I vale R$ 130.984,20 (13.098.420 centavos) e art. 75, II vale R$ 65.492,11 (6.549.211 centavos).",
+      "modo_execucao": "lean_eval",
+      "expr_lean": "match Formal.Nucleo.consultarParametro Formal.Parametros14133.versoesArt182 (Formal.Nucleo.diasNucleo 2026 1 1) (Formal.Nucleo.diasNucleo 2026 6 1) with | .unico t _ _ => s!\"{t.art75I}:{t.art75II}\" | _ => \"erro\"",
+      "valor_esperado": "13098420:6549211",
+      "fonte_url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/decreto/d12807.htm",
+      "norma_arquivo": "federal/br-federal-decreto-2025-12-29-12807.md",
+      "linha_inicio": 52,
+      "linha_fim": 53,
+      "trecho_oficial": "| Art. 75, caput, inciso I | R$ 130.984,20 (cento e trinta mil novecentos e oitenta e quatro reais e vinte centavos) |"
+    },
+    {
+      "id": "lei14133-art75-I-fronteira-estrita-dispensa-13098419-vs-13098420",
+      "categoria": "lei-14133",
+      "modulo": "Formal.DispensaMEEPP",
+      "descricao": "Sob o Decreto 12.807/2025, obra de R$ 130.984,19 (13.098.419 centavos) é dispensável por valor (<), mas R$ 130.984,20 (13.098.420) não é.",
+      "modo_execucao": "lean_eval",
+      "expr_lean": "let abaixo := decide (13098419 + 0 < Formal.DispensaMEEPP.tetoDispensaArt75 Formal.Parametros14133.tabelaDecreto12807 .obraOuEngenharia .orgaoComum); let exato := decide (13098420 + 0 < Formal.DispensaMEEPP.tetoDispensaArt75 Formal.Parametros14133.tabelaDecreto12807 .obraOuEngenharia .orgaoComum); s!\"{abaixo}:{exato}\"",
+      "valor_esperado": "true:false",
+      "fonte_url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/decreto/d12807.htm",
+      "norma_arquivo": "federal/br-federal-decreto-2025-12-29-12807.md",
+      "linha_inicio": 52,
+      "linha_fim": 52,
+      "trecho_oficial": "R$ 130.984,20 (cento e trinta mil novecentos e oitenta e quatro reais e vinte centavos)"
+    },
+    {
+      "id": "lei14133-art55-I-a-pregao-bens-8-dias-uteis",
+      "categoria": "lei-14133",
+      "modulo": "Formal.Licitacoes",
+      "descricao": "Pregão para aquisição de bem comum por menor preço possui prazo mínimo unívoco de 8 dias úteis (art. 55, I, a).",
+      "modo_execucao": "lean_eval",
+      "expr_lean": "match Formal.Licitacoes.prazosDistintosArt55 ⟨.pregao, .bemComum, .menorPreco, .naoAplicavel⟩ with | [d] => d | _ => 0",
+      "valor_esperado": 8,
+      "fonte_url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm",
+      "norma_arquivo": "federal/edicoes/br-federal-lei-2021-04-01-14133-consolidada.md",
+      "linha_inicio": 1270,
+      "linha_fim": 1270,
+      "trecho_oficial": "a) 8 (oito) dias úteis, quando adotados os critérios de julgamento de menor preço ou de maior desconto;"
+    },
+    {
+      "id": "lei14133-art55-II-b-c-conflito-integrada-25-vs-60",
+      "categoria": "lei-14133",
+      "modulo": "Formal.Licitacoes",
+      "descricao": "Concorrência de obra especial em contratação integrada por menor preço dispara dois prazos distintos: 25 (II, b) e 60 (II, c) dias úteis.",
+      "modo_execucao": "lean_eval",
+      "expr_lean": "match Formal.Licitacoes.prazosDistintosArt55 Formal.Licitacoes.licObraIntegradaMenorPreco with | [a, b] => s!\"{a},{b}\" | _ => \"erro\"",
+      "valor_esperado": "25,60",
+      "fonte_url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm",
+      "norma_arquivo": "federal/edicoes/br-federal-lei-2021-04-01-14133-consolidada.md",
+      "linha_inicio": 1278,
+      "linha_fim": 1280,
+      "trecho_oficial": "c) 60 (sessenta) dias úteis, quando o regime de execução for de contratação integrada;"
+    }
+  ]
+}
