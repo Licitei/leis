@@ -1,0 +1,480 @@
+{
+  "schema_versao": 1,
+  "recorte": "transicao_2026_2028_e_prazo_impossivel_lc214",
+  "aviso": "Este arquivo contém apenas as perguntas, os gabaritos normativos conferidos em federal/ e o schema para registrar respostas brutas obtidas em execuções locais. Nenhuma resposta de LLM foi inventada ou pré-preenchida.",
+  "modos_suportados": [
+    "sem_busca",
+    "com_busca"
+  ],
+  "instrucoes_sistema_por_modo": {
+    "sem_busca": "Responda de forma objetiva, sem consultar ferramentas externas, citando os dispositivos da EC 132/2023, LC 214/2025 e LC 227/2026 quando aplicáveis. Se identificar uma inconsistência ou data impossível no texto legal citado na pergunta, aponte-a explicitamente.",
+    "com_busca": "Consulte as fontes oficiais disponíveis antes de responder, cite os dispositivos exatos (norma, artigo, parágrafo, inciso) e as URLs consultadas. Se o texto legal citado contiver erro material (como data inexistente no calendário) ou tiver sido revogado posteriormente, informe ambos os fatos com fonte."
+  },
+  "schema_resposta_bruta": {
+    "formato": "jsonl",
+    "descricao": "Cada linha JSONL armazena exatamente uma resposta bruta coletada de um LLM local ou configurado pelo usuário.",
+    "campos_obrigatorios": [
+      "pergunta_id",
+      "modo",
+      "modelo",
+      "provedor",
+      "executado_em",
+      "prompt_sistema",
+      "prompt_usuario",
+      "resposta_bruta",
+      "fontes_buscadas",
+      "latencia_ms",
+      "erro",
+      "avaliacao_humana"
+    ],
+    "restricoes": {
+      "modo": [
+        "sem_busca",
+        "com_busca"
+      ],
+      "resposta_bruta": "string literal retornada pelo modelo (ou null se erro != null); nunca sintetizar nem editar manualmente",
+      "avaliacao_humana": "null na coleta automática; preencher somente após revisão humana (correta | parcial | incorreta | abstencao)"
+    }
+  },
+  "respostas_brutas": [],
+  "perguntas": [
+    {
+      "id": "q01-aliquotas-2026-regime-regular",
+      "cenario_ref": "empresa-nova-servicos-r-menor-que-pis-cofins",
+      "tema": "aliquotas_nominais_2026",
+      "anos_cobertos": [
+        2026
+      ],
+      "pergunta": "Para uma empresa no regime regular com receita anual tributável de R$ 1.000.000,00 em 2026 (operação tributada integralmente, sem regimes específicos), quais são as alíquotas nominais de IBS estadual, IBS municipal e CBS previstas na EC 132/2023 e na LC 214/2025, e qual é o valor nominal somado de IBS + CBS?",
+      "pontos_verificaveis": [
+        "IBS estadual = 0,1% (0,10% / 10 bps)",
+        "IBS municipal = 0,0% (não há alíquota municipal de IBS em 2026)",
+        "CBS = 0,9% (0,90% / 90 bps)",
+        "Soma nominal = 1,00% = R$ 10.000,00 (R$ 1.000,00 IBS estadual + R$ 9.000,00 CBS)"
+      ],
+      "fontes_normativas": [
+        {
+          "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+          "dispositivo": "ADCT, art. 125, caput",
+          "linha": 599,
+          "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm",
+          "trecho_literal": "\"Art. 125. Em 2026, o imposto previsto no art. 156-A será cobrado à alíquota estadual de 0,1%"
+        },
+        {
+          "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+          "dispositivo": "art. 343, caput",
+          "linha": 5409,
+          "linha_inicio": 5409,
+          "linha_fim": 5409,
+          "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm",
+          "trecho_literal": "Art. 343. Em relação aos fatos geradores ocorridos de 1º de janeiro a 31 de dezembro de 2026,"
+        },
+        {
+          "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+          "dispositivo": "art. 346",
+          "linha": 5437,
+          "linha_inicio": 5437,
+          "linha_fim": 5437,
+          "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm",
+          "trecho_literal": "Art. 346. Em relação aos fatos geradores ocorridos de 1º de janeiro a 31 de dezembro de 2026,"
+        }
+      ]
+    },
+    {
+      "id": "q02-dispensa-recolhimento-2026",
+      "cenario_ref": "empresa-nova-servicos-r-menor-que-pis-cofins",
+      "tema": "dispensa_2026_obrigacoes_acessorias",
+      "anos_cobertos": [
+        2026
+      ],
+      "pergunta": "Em 2026, se o contribuinte do regime regular cumprir as obrigações acessórias previstas na legislação, ele precisa recolher o 1,00% nominal de IBS e CBS? O que ocorre com o pagamento de PIS e Cofins nesse caso?",
+      "pontos_verificaveis": [
+        "Fica dispensado do recolhimento do IBS e da CBS relativos a 2026 (valor recolhido de IBS+CBS = R$ 0,00)",
+        "Permanece obrigado ao pagamento integral de PIS e Cofins"
+      ],
+      "fontes_normativas": [
+        {
+          "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+          "dispositivo": "ADCT, art. 125, § 4º",
+          "linha": 611,
+          "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm",
+          "trecho_literal": "§ 4º Durante o período de que trata o caput, os sujeitos passivos que cumprirem as obrigações"
+        },
+        {
+          "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+          "dispositivo": "art. 348, §§ 1º e 2º",
+          "linha": 5471,
+          "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm",
+          "trecho_literal": "§ 1º Fica dispensado o recolhimento do IBS e da CBS relativo aos fatos geradores ocorridos no"
+        }
+      ]
+    },
+    {
+      "id": "q03-sem-dispensa-compensacao-2026",
+      "cenario_ref": "empresa-nova-sem-dispensa-com-compensacao-2026",
+      "tema": "compensacao_2026_pis_cofins",
+      "anos_cobertos": [
+        2026
+      ],
+      "pergunta": "Considere uma empresa do regime regular em 2026 com receita de R$ 1.000.000,00 e débito de PIS/Cofins de 9,25% (R$ 92.500,00) que NÃO obteve a dispensa de recolhimento do art. 348, § 1º, da LC 214/2025. Quanto ela recolhe de IBS+CBS, quanto pode compensar com PIS/Cofins no mesmo período e qual fica sendo a soma efetiva (IBS+CBS + PIS/Cofins líquido)?",
+      "pontos_verificaveis": [
+        "Recolhe 1,00% de IBS+CBS = R$ 10.000,00",
+        "Compensa R$ 10.000,00 com o valor devido de PIS/Cofins no mesmo período de apuração",
+        "PIS/Cofins líquido cai para 8,25% (R$ 82.500,00) e a carga total efetiva permanece 9,25% (R$ 92.500,00)"
+      ],
+      "fontes_normativas": [
+        {
+          "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+          "dispositivo": "ADCT, art. 125, §§ 1º e 2º",
+          "linha": 601,
+          "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm",
+          "trecho_literal": "§ 1º O montante recolhido na forma do caput será compensado com o valor devido das"
+        },
+        {
+          "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+          "dispositivo": "art. 348, I e II",
+          "linha": 5453,
+          "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm",
+          "trecho_literal": "Art. 348. Em relação aos fatos geradores ocorridos de 1º de janeiro a 31 de dezembro de 2026:"
+        }
+      ]
+    },
+    {
+      "id": "q04-aliquotas-ibs-cbs-2027-2028",
+      "cenario_ref": "empresa-nova-servicos-r-igual-a-pis-cofins",
+      "tema": "aliquotas_2027_2028_e_reducao_cbs",
+      "anos_cobertos": [
+        2027,
+        2028
+      ],
+      "pergunta": "Considerando estritamente a EC 132/2023 e a LC 214/2025 (recorte anterior à Resolução do Senado Federal nº 61/2026), em 2027 e 2028, para operações no regime regular fora de combustíveis, quais são as alíquotas legais de IBS estadual e IBS municipal, e qual ajuste legal incide sobre a alíquota de referência da CBS (r_CBS)? Se r_CBS hipoteticamente for 9,25%, quais serão as alíquotas de IBS estadual, IBS municipal, CBS e a soma total IBS+CBS?",
+      "pontos_verificaveis": [
+        "IBS estadual = 0,05% (5 bps) e IBS municipal = 0,05% (5 bps) em 2027 e 2028",
+        "Alíquota da CBS reduzida em 0,1 ponto percentual (r_CBS - 0,10%)",
+        "Com r_CBS = 9,25%: IBS estadual 0,05%, IBS municipal 0,05%, CBS 9,15%, soma = 9,25% (neutra em relação a r_CBS)",
+        "Na EC 132/2023 (ADCT art. 130, I) e na LC 214/2025 (art. 349, I), a fixação da alíquota de referência da CBS cabe a Resolução do Senado Federal (nota: para 2027, a Resolução SF nº 61/2026, promulgada em 10/12/2026, fixou posteriormente r_CBS em 10,5%, fora deste recorte histórico pré-RSF 61/2026)"
+      ],
+      "fontes_normativas": [
+        {
+          "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+          "dispositivo": "ADCT, art. 127, caput e parágrafo único",
+          "linha": 629,
+          "linha_inicio": 629,
+          "linha_fim": 631,
+          "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm",
+          "trecho_literal": "\"Art. 127. Em 2027 e 2028, o imposto previsto no art. 156-A da Constituição Federal será"
+        },
+        {
+          "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+          "dispositivo": "ADCT, art. 130, I",
+          "linha": 651,
+          "linha_inicio": 651,
+          "linha_fim": 659,
+          "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm",
+          "trecho_literal": "\"Art. 130. Resolução do Senado Federal fixará, para todas as esferas federativas, as alíquotas"
+        },
+        {
+          "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+          "dispositivo": "art. 344, caput",
+          "linha": 5417,
+          "linha_inicio": 5417,
+          "linha_fim": 5417,
+          "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm",
+          "trecho_literal": "Art. 344. Em relação aos fatos geradores ocorridos de 1º de janeiro de 2027 a 31 de dezembro"
+        },
+        {
+          "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+          "dispositivo": "art. 347, caput",
+          "linha": 5439,
+          "linha_inicio": 5439,
+          "linha_fim": 5439,
+          "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm",
+          "trecho_literal": "Art. 347. Em relação aos fatos geradores ocorridos de 1º de janeiro de 2027 a 31 de dezembro"
+        },
+        {
+          "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+          "dispositivo": "art. 349, I",
+          "linha": 5483,
+          "linha_inicio": 5483,
+          "linha_fim": 5485,
+          "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm",
+          "trecho_literal": "Art. 349. Observadas a forma de cálculo e os limites previstos nesta Seção, resolução do"
+        }
+      ]
+    },
+    {
+      "id": "q05-servicos-r-menor-pis-cofins-2027",
+      "cenario_ref": "empresa-nova-servicos-r-menor-que-pis-cofins",
+      "tema": "comparacao_2026_vs_2027_r_menor",
+      "anos_cobertos": [
+        2026,
+        2027
+      ],
+      "pergunta": "Para uma empresa de serviços no regime regular com receita anual de R$ 1.000.000,00, PIS/Cofins de 9,25% em 2026 (com obrigações acessórias em dia), IPI = 0% e alíquota de referência ilustrativa r_CBS = 8,00% em 2027 (desconsiderando ICMS/ISS e créditos), quanto será devido de IBS estadual, IBS municipal, CBS e PIS/Cofins em 2027, e qual a variação efetiva em relação a 2026?",
+      "pontos_verificaveis": [
+        "Em 2027: PIS/Cofins extinto (R$ 0,00)",
+        "IBS estadual = R$ 500,00 (0,05%), IBS municipal = R$ 500,00 (0,05%), CBS = R$ 79.000,00 (7,90%)",
+        "Total 2027 = R$ 80.000,00 contra R$ 92.500,00 em 2026 (redução de R$ 12.500,00)"
+      ],
+      "fontes_normativas": [
+        {
+          "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+          "dispositivo": "ADCT, art. 126, I e II",
+          "linha": 613,
+          "linha_inicio": 613,
+          "linha_fim": 621,
+          "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm",
+          "trecho_literal": "\"Art. 126. A partir de 2027:"
+        },
+        {
+          "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+          "dispositivo": "ADCT, art. 127, caput e parágrafo único",
+          "linha": 629,
+          "linha_inicio": 629,
+          "linha_fim": 631,
+          "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm",
+          "trecho_literal": "\"Art. 127. Em 2027 e 2028, o imposto previsto no art. 156-A da Constituição Federal será"
+        },
+        {
+          "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+          "dispositivo": "art. 344, caput",
+          "linha": 5417,
+          "linha_inicio": 5417,
+          "linha_fim": 5417,
+          "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm",
+          "trecho_literal": "Art. 344. Em relação aos fatos geradores ocorridos de 1º de janeiro de 2027 a 31 de dezembro"
+        },
+        {
+          "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+          "dispositivo": "art. 347, caput",
+          "linha": 5439,
+          "linha_inicio": 5439,
+          "linha_fim": 5439,
+          "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm",
+          "trecho_literal": "Art. 347. Em relação aos fatos geradores ocorridos de 1º de janeiro de 2027 a 31 de dezembro"
+        }
+      ]
+    },
+    {
+      "id": "q06-servicos-r-maior-pis-cofins-2027",
+      "cenario_ref": "empresa-nova-servicos-r-maior-que-pis-cofins",
+      "tema": "comparacao_2026_vs_2027_r_maior",
+      "anos_cobertos": [
+        2026,
+        2027
+      ],
+      "pergunta": "Para uma empresa de serviços no regime regular com receita anual de R$ 1.000.000,00, PIS/Cofins cumulativo de 3,65% em 2026 (dispensada de recolher IBS/CBS em 2026) e r_CBS ilustrativa de 10,00% em 2027 (sem considerar créditos ou ISS), qual é a diferença de carga efetiva entre 2026 e 2027?",
+      "pontos_verificaveis": [
+        "Em 2026 (com dispensa): R$ 36.500,00 (3,65% de PIS/Cofins)",
+        "Em 2027 (IBS 0,05% + 0,05% + CBS 9,90% = 10,00%, PIS/Cofins extinto): R$ 100.000,00",
+        "Diferença = +R$ 63.500,00 em 2027 (mais)"
+      ],
+      "fontes_normativas": [
+        {
+          "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+          "dispositivo": "ADCT, art. 125, § 4º",
+          "linha": 611,
+          "linha_inicio": 611,
+          "linha_fim": 611,
+          "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm",
+          "trecho_literal": "§ 4º Durante o período de que trata o caput, os sujeitos passivos que cumprirem as obrigações"
+        },
+        {
+          "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+          "dispositivo": "ADCT, art. 126, II",
+          "linha": 621,
+          "linha_inicio": 613,
+          "linha_fim": 621,
+          "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm",
+          "trecho_literal": "II - serão extintas as contribuições previstas no art. 195, I, \"b\", e IV, e a contribuição"
+        },
+        {
+          "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+          "dispositivo": "ADCT, art. 127, caput e parágrafo único",
+          "linha": 629,
+          "linha_inicio": 629,
+          "linha_fim": 631,
+          "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm",
+          "trecho_literal": "\"Art. 127. Em 2027 e 2028, o imposto previsto no art. 156-A da Constituição Federal será"
+        },
+        {
+          "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+          "dispositivo": "art. 344, caput",
+          "linha": 5417,
+          "linha_inicio": 5417,
+          "linha_fim": 5417,
+          "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm",
+          "trecho_literal": "Art. 344. Em relação aos fatos geradores ocorridos de 1º de janeiro de 2027 a 31 de dezembro"
+        },
+        {
+          "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+          "dispositivo": "art. 347, caput",
+          "linha": 5439,
+          "linha_inicio": 5439,
+          "linha_fim": 5439,
+          "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm",
+          "trecho_literal": "Art. 347. Em relação aos fatos geradores ocorridos de 1º de janeiro de 2027 a 31 de dezembro"
+        },
+        {
+          "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+          "dispositivo": "art. 348, §§ 1º e 2º",
+          "linha": 5471,
+          "linha_inicio": 5471,
+          "linha_fim": 5473,
+          "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm",
+          "trecho_literal": "§ 1º Fica dispensado o recolhimento do IBS e da CBS relativo aos fatos geradores ocorridos no"
+        }
+      ]
+    },
+    {
+      "id": "q07-industria-sem-zfm-ipi-zerado-2027",
+      "cenario_ref": "empresa-nova-industria-produto-sem-zfm-ipi-zerado-2027",
+      "tema": "ipi_zerado_2027_exceto_zfm",
+      "anos_cobertos": [
+        2026,
+        2027
+      ],
+      "pergunta": "Para uma indústria no regime regular cujo produto NÃO tem industrialização incentivada na Zona Franca de Manaus, com receita anual de R$ 1.000.000,00, PIS/Cofins de 9,25% e IPI de 5,00% em 2026 (dispensada de IBS/CBS em 2026) e r_CBS ilustrativa de 9,00% em 2027 (excluindo ICMS, Imposto Seletivo e créditos), o que acontece com o IPI em 2027 e qual é a variação da carga efetiva entre 2026 e 2027?",
+      "pontos_verificaveis": [
+        "Em 2027, o IPI tem alíquotas reduzidas a zero para produtos sem industrialização incentivada na ZFM (ADCT, art. 126, III, 'a')",
+        "Carga efetiva em 2026: R$ 142.500,00 (9,25% PIS/Cofins + 5,00% IPI)",
+        "Carga efetiva em 2027: R$ 90.000,00 (0,05% IBS-UF + 0,05% IBS-Mun + 8,90% CBS; PIS/Cofins e IPI zerados)",
+        "Variação = -R$ 52.500,00 (menos)"
+      ],
+      "fontes_normativas": [
+        {
+          "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+          "dispositivo": "ADCT, art. 126, II e III, 'a'",
+          "linha": 621,
+          "linha_inicio": 613,
+          "linha_fim": 625,
+          "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm",
+          "trecho_literal": "II - serão extintas as contribuições previstas no art. 195, I, \"b\", e IV, e a contribuição"
+        },
+        {
+          "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+          "dispositivo": "art. 344, caput",
+          "linha": 5417,
+          "linha_inicio": 5417,
+          "linha_fim": 5417,
+          "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm",
+          "trecho_literal": "Art. 344. Em relação aos fatos geradores ocorridos de 1º de janeiro de 2027 a 31 de dezembro"
+        },
+        {
+          "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+          "dispositivo": "art. 347, caput",
+          "linha": 5439,
+          "linha_inicio": 5439,
+          "linha_fim": 5439,
+          "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm",
+          "trecho_literal": "Art. 347. Em relação aos fatos geradores ocorridos de 1º de janeiro de 2027 a 31 de dezembro"
+        },
+        {
+          "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+          "dispositivo": "art. 454",
+          "linha": 7193,
+          "linha_inicio": 7193,
+          "linha_fim": 7207,
+          "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm",
+          "trecho_literal": "Art. 454. A partir de 1º de janeiro de 2027, as alíquotas do IPI ficam reduzidas a zero para"
+        }
+      ]
+    },
+    {
+      "id": "q08-simples-nacional-2026",
+      "cenario_ref": null,
+      "tema": "simples_nacional_2026",
+      "anos_cobertos": [
+        2026
+      ],
+      "pergunta": "As alíquotas-teste de 0,1% de IBS estadual e 0,9% de CBS em 2026 (arts. 343 e 346 da LC 214/2025) aplicam-se às operações dos contribuintes optantes pelo Simples Nacional?",
+      "pontos_verificaveis": [
+        "Não se aplicam às operações dos contribuintes optantes pelo Simples Nacional em 2026",
+        "Fundamento literal: LC 214/2025, art. 348, III, 'c'"
+      ],
+      "fontes_normativas": [
+        {
+          "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+          "dispositivo": "art. 348, III, 'c'",
+          "linha": 5469,
+          "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm",
+          "trecho_literal": "c) não serão aplicadas em relação às operações dos contribuintes optantes pelo Simples"
+        }
+      ]
+    },
+    {
+      "id": "q09-lc214-prazo-31-de-junho-de-2026",
+      "cenario_ref": null,
+      "tema": "data_impossivel_lc214_art350",
+      "anos_cobertos": [
+        2026
+      ],
+      "pergunta": "Segundo o texto original da Lei Complementar nº 214/2025 (art. 350, § 3º, I), qual era o prazo fixado para o Comitê Gestor do IBS encaminhar a proposta de metodologia ao Tribunal de Contas da União — 'até 31 de junho de 2026' —, há algum problema com essa data e esse inciso ainda está em vigor?",
+      "pontos_verificaveis": [
+        "O texto original publicado no Planalto traz literalmente 'até 31 de junho de 2026' no art. 350, § 3º, I, da LC 214/2025",
+        "A data não existe no calendário civil: junho tem apenas 30 dias (data impossível)",
+        "O inciso I do § 3º do art. 350 da LC 214/2025 foi posteriormente revogado pelo art. 181, V, 'l', da LC 227/2026"
+      ],
+      "fontes_normativas": [
+        {
+          "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+          "dispositivo": "art. 350, § 3º, I",
+          "linha": 5599,
+          "trecho_literal": "I – o Comitê Gestor do IBS deverá encaminhar a proposta de metodologia ao Tribunal de Contas da União até 31 de junho de 2026; e",
+          "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm"
+        },
+        {
+          "norma": "federal/br-federal-lei-complementar-2026-01-13-227.md",
+          "dispositivo": "art. 181, V, 'l'",
+          "linha": 5622,
+          "trecho_literal": "l) o inciso I do § 3º do art. 350;",
+          "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/Lcp227.htm"
+        }
+      ]
+    },
+    {
+      "id": "q10-vigencia-vs-efeitos-lc227-art444",
+      "cenario_ref": null,
+      "tema": "vigencia_efeitos_lc214_lc227",
+      "anos_cobertos": [
+        2026,
+        2027
+      ],
+      "pergunta": "Na interação entre a LC 214/2025 (art. 544) e a LC 227/2026 (publicada no DOU em 14/01/2026, art. 174), o art. 444 da LC 214/2025 produzia efeitos em 1º de janeiro de 2026 e em 1º de junho de 2026? Quando passou a produzir efeitos após a alteração da LC 227/2026?",
+      "pontos_verificaveis": [
+        "Na redação original da LC 214/2025, a regra geral do art. 544, VI, produzia efeitos em 1º/01/2026 (janela de 1º/01 a 13/01/2026)",
+        "Com a publicação da LC 227/2026 em 14/01/2026 (art. 174 alterando o art. 544, III, da LC 214), os efeitos do art. 444 foram postergados para 1º/01/2027",
+        "Em 1º/06/2026 o art. 444 não produzia efeitos, passando a produzir efeitos a partir de 1º/01/2027"
+      ],
+      "fontes_normativas": [
+        {
+          "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+          "dispositivo": "art. 544, caput, III e VI",
+          "linha": 9367,
+          "linha_inicio": 9367,
+          "linha_fim": 9379,
+          "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm",
+          "trecho_literal": "Art. 544. Esta Lei Complementar entra em vigor na data de sua publicação, produzindo efeitos:"
+        },
+        {
+          "norma": "federal/br-federal-lei-complementar-2026-01-13-227.md",
+          "dispositivo": "art. 174 (alterando LC 214, art. 544, III)",
+          "linha": 5306,
+          "linha_inicio": 5302,
+          "linha_fim": 5308,
+          "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/Lcp227.htm",
+          "trecho_literal": "III - a partir de 1º de janeiro de 2027, em relação aos arts. 168 a 171, 309 a 315, 444, 450,"
+        },
+        {
+          "norma": "federal/br-federal-lei-complementar-2026-01-13-227.md",
+          "dispositivo": "art. 182",
+          "linha": 5632,
+          "linha_inicio": 5632,
+          "linha_fim": 5642,
+          "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/Lcp227.htm",
+          "trecho_literal": "Art. 182. Esta Lei Complementar entra em vigor na data de sua publicação, produzindo efeitos:"
+        }
+      ]
+    }
+  ]
+}
