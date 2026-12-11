@@ -54,10 +54,11 @@ abaixo de 37s cada). As 3 harnesses adicionadas para `escalar_centimos` e
 `formatar_decimal_br` também fecharam sem falhas, totalizando 24 harnesses
 verificadas, com domínios e propriedades declarados abaixo:
 
-- `escalar_centimos_constantes_exato` (~131s): `inteiro: i64` e `centimos`
-  (`0..=99`) simbólicos para as cinco escalas constantes usadas pelo parser
-  (`1`, `1_000`, `1_000_000`, `1_000_000_000`, `1_000_000_000_000`), provando
-  equivalência com aritmética em `i128` e detecção de overflow.
+- `escalar_centimos_constantes_exato` (~131s): `inteiro: i64` e `centimos: i64`
+  irrestritos (inclusive verificando rejeição fora de `0..=99`) para as cinco
+  escalas constantes usadas pelo parser (`1`, `1_000`, `1_000_000`,
+  `1_000_000_000`, `1_000_000_000_000`), provando equivalência com aritmética
+  em `i128` e detecção de overflow.
 - `decimal_br_sem_milhar` (~21s): `-99_999..=99_999` centésimos, verificando
   ausência de `.` e reconstrução numérica exata (sinal e centésimos).
 - `decimal_br_com_milhar` (~41s): `100_000..=999_999` centésimos em valor

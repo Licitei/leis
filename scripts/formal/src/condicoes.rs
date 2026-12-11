@@ -122,6 +122,7 @@ impl Grandeza {
 struct Limite {
     ini: usize,
     fim: usize,
+    fim_periodo: usize,
     g: Grandeza,
     min: Option<(i64, bool)>,
     max: Option<(i64, bool)>,
@@ -134,6 +135,7 @@ struct Limite {
 pub struct Intervalo {
     pub ini: usize,
     pub fim: usize,
+    fim_periodo: usize,
     pub g: Grandeza,
     pub min: Option<(i64, bool)>,
     pub max: Option<(i64, bool)>,
@@ -263,7 +265,7 @@ static RE_QUALIFICADOR_ANTES: LazyLock<Regex> =
     LazyLock::new(|| crate::compilar_regex(r"(?i)\b(?:quando|no\s+caso\s+de)\s+([^,;:.]+)"));
 static RE_PERIODO_TAXA: LazyLock<Regex> = LazyLock::new(|| {
     crate::compilar_regex(
-        r"(?i)^[\s,]*(?:(?:ao|por|a\s+cada)\s+(dia|semana|m[êe]s|bimestre|trimestre|quadrimestre|semestre|ano)\b|a\.(d|m|a)\.|/\s*(dia|semana|m[êe]s|ano)\b)",
+        r"(?i)^[\s,]*(?:(?:ao|por|a\s+cada)\s+(dia|semana|m[êe]s|bimestre|trimestre|quadrimestre|semestre|ano)\b|a\.(d|m|a)\.)",
     )
 });
 static RE_PERIODO_ANTES: LazyLock<Regex> = LazyLock::new(|| {
@@ -418,10 +420,11 @@ fn normalizar_periodo(bruto: &str) -> Option<&'static str> {
     }
 }
 
-fn periodo_apos(s: &str, fim: usize) -> Option<&'static str> {
+fn periodo_apos(s: &str, fim: usize) -> Option<(&'static str, usize)> {
     let c = RE_PERIODO_TAXA.captures(&s[fim..])?;
-    let tok = c.get(1).or_else(|| c.get(2)).or_else(|| c.get(3))?.as_str();
-    normalizar_periodo(tok)
+    let m0 = c.get(0)?;
+    let tok = c.get(1).or_else(|| c.get(2))?.as_str();
+    Some((normalizar_periodo(tok)?, fim + m0.end()))
 }
 
 fn periodo_antes_em(s: &str, ini: usize) -> Option<&'static str> {
@@ -533,15 +536,20 @@ fn limites(s: &str) -> Vec<Limite> {
                            min: Option<(i64, bool)>,
                            max: Option<(i64, bool)>,
                            curta_data: bool| {
+            let (periodo_depois, fim_periodo) = match periodo_apos(s, m0.end()) {
+                Some((p, fp)) => (Some(p), fp),
+                None => (None, m0.end()),
+            };
             out.push(Limite {
                 ini: m0.start(),
                 fim: m0.end(),
+                fim_periodo,
                 g,
                 min,
                 max,
                 curta_data,
                 periodo_antes: periodo_antes_em(s, m0.start()),
-                periodo_depois: periodo_apos(s, m0.end()),
+                periodo_depois,
             });
         };
         if let Some((g, a, b)) = par("e1", "e2") {
@@ -707,7 +715,7 @@ pub fn intervalos(s: &str) -> Vec<Intervalo> {
     for l in limites(s) {
         let p_l = l.periodo_depois.or(l.periodo_antes);
         if let Some(u) = out.last_mut() {
-            let elo = &s[u.fim.min(l.ini)..l.ini];
+            let elo = &s[u.fim_periodo.min(l.ini)..l.ini];
             let unilaterais = (u.n_limites > 1 || u.min.is_some() != u.max.is_some())
                 && (l.min.is_some() != l.max.is_some());
             let pode_encadear = RE_ELO_E.is_match(elo)
@@ -734,6 +742,7 @@ pub fn intervalos(s: &str) -> Vec<Intervalo> {
                 && pode_encadear
             {
                 u.fim = l.fim;
+                u.fim_periodo = l.fim_periodo;
                 u.n_limites += 1;
                 u.min = mais_restritivo(u.min, l.min, Extremo::Inferior);
                 u.max = mais_restritivo(u.max, l.max, Extremo::Superior);
@@ -744,6 +753,7 @@ pub fn intervalos(s: &str) -> Vec<Intervalo> {
         out.push(Intervalo {
             ini: l.ini,
             fim: l.fim,
+            fim_periodo: l.fim_periodo,
             g: l.g,
             min: l.min,
             max: l.max,
@@ -930,6 +940,7 @@ pub fn analisar(n: &Norma) -> Vec<Achado> {
         let iv = primeiro.unwrap_or(Intervalo {
             ini: 0,
             fim: 0,
+            fim_periodo: 0,
             g: Grandeza::Valor,
             min: None,
             max: None,
@@ -1552,5 +1563,10 @@ mod tests {
         let a2 = analisar(&parse(t_mesma_cond));
         assert_eq!(a2.len(), 1, "{a2:?}");
         assert_eq!(a2[0].tipo, "condicao-impossivel");
+
+        let t_mesmo_sufixo = "Art. 1º Juros superiores a 5% ao mês e inferiores a 2% ao mês.\n";
+        let a3 = analisar(&parse(t_mesmo_sufixo));
+        assert_eq!(a3.len(), 1, "{a3:?}");
+        assert_eq!(a3[0].tipo, "condicao-impossivel");
     }
 }
