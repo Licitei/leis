@@ -51,9 +51,19 @@ para `divisao_euclidiana_divisor_400` em 611s, `divisao_euclidiana_divisor_7`
 em 364s, `romano_ida_e_volta` em 202s, `divisao_euclidiana_divisor_arbitrario_faixa`
 em 139s e `soma_de_meses_e_monotona_e_valida` em 104s; as 16 demais fecharam
 abaixo de 37s cada). As 3 harnesses adicionadas para `escalar_centimos` e
-`formatar_decimal_br` (`escalar_centimos_constantes_exato` em 131s,
-`decimal_br_com_milhar` em 41s e `decimal_br_sem_milhar` em 21s) também
-fecharam sem falhas, totalizando 24 harnesses verificadas.
+`formatar_decimal_br` também fecharam sem falhas, totalizando 24 harnesses
+verificadas, com domínios e propriedades declarados abaixo:
+
+- `escalar_centimos_constantes_exato` (~131s): `inteiro: i64` e `centimos`
+  (`0..=99`) simbólicos para as cinco escalas constantes usadas pelo parser
+  (`1`, `1_000`, `1_000_000`, `1_000_000_000`, `1_000_000_000_000`), provando
+  equivalência com aritmética em `i128` e detecção de overflow.
+- `decimal_br_sem_milhar` (~21s): `-99_999..=99_999` centésimos, verificando
+  ausência de `.` e reconstrução numérica exata (sinal e centésimos).
+- `decimal_br_com_milhar` (~41s): `100_000..=999_999` centésimos em valor
+  absoluto (um único grupo de milhar), verificando presença de `.` e
+  reconstrução numérica exata (não cobre múltiplos grupos de milhar, a
+  posição exata de múltiplos separadores nem extremos de `i64`).
 
 A prova sem restrição de faixa — todo `a: i64` e todo `b > 0` — é a de
 `lean-aeneas/Refinamento.lean` (`div_euclid_spec`/`rem_euclid_spec`); as

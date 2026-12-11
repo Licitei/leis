@@ -126,6 +126,8 @@ struct Limite {
     min: Option<(i64, bool)>,
     max: Option<(i64, bool)>,
     curta_data: bool,
+    periodo_antes: Option<&'static str>,
+    periodo_depois: Option<&'static str>,
 }
 
 #[derive(Clone, Debug)]
@@ -137,6 +139,8 @@ pub struct Intervalo {
     pub max: Option<(i64, bool)>,
     pub n_limites: usize,
     curta_data: bool,
+    periodo: Option<&'static str>,
+    periodo_por_sufixo: bool,
 }
 
 #[derive(Debug)]
@@ -259,7 +263,12 @@ static RE_QUALIFICADOR_ANTES: LazyLock<Regex> =
     LazyLock::new(|| crate::compilar_regex(r"(?i)\b(?:quando|no\s+caso\s+de)\s+([^,;:.]+)"));
 static RE_PERIODO_TAXA: LazyLock<Regex> = LazyLock::new(|| {
     crate::compilar_regex(
-        r"(?i)^[\s,]*(ao\s+(?:dia|m[êe]s|bimestre|trimestre|semestre|ano)|a\.(?:d|m|a)\.)\b",
+        r"(?i)^[\s,]*(?:(?:ao|por|a\s+cada)\s+(dia|semana|m[êe]s|bimestre|trimestre|quadrimestre|semestre|ano)\b|a\.(d|m|a)\.|/\s*(dia|semana|m[êe]s|ano)\b)",
+    )
+});
+static RE_PERIODO_ANTES: LazyLock<Regex> = LazyLock::new(|| {
+    crate::compilar_regex(
+        r"(?i)\b(di[áa]ri[oa]s?|semanal(?:mente)?|semanais|mensal(?:mente)?|mensais|bimestral(?:mente)?|bimestrais|trimestral(?:mente)?|trimestrais|quadrimestral(?:mente)?|quadrimestrais|semestral(?:mente)?|semestrais|anual(?:mente)?|anuais)\b",
     )
 });
 static RE_DE_PROIBIDO_GERAL: LazyLock<Regex> = LazyLock::new(|| {
@@ -386,6 +395,56 @@ fn parse_num_para_grandeza(s: &str, g: Grandeza) -> Option<i64> {
     }
 }
 
+fn normalizar_periodo(bruto: &str) -> Option<&'static str> {
+    let t = bruto.to_lowercase();
+    if t.starts_with("di") || t == "d" {
+        Some("dia")
+    } else if t.starts_with("seman") {
+        Some("semana")
+    } else if t.starts_with("mê") || t.starts_with("me") || t == "m" {
+        Some("mes")
+    } else if t.starts_with("bimestr") {
+        Some("bimestre")
+    } else if t.starts_with("trimestr") {
+        Some("trimestre")
+    } else if t.starts_with("quadrimestr") {
+        Some("quadrimestre")
+    } else if t.starts_with("semestr") {
+        Some("semestre")
+    } else if t.starts_with("an") || t == "a" {
+        Some("ano")
+    } else {
+        None
+    }
+}
+
+fn periodo_apos(s: &str, fim: usize) -> Option<&'static str> {
+    let c = RE_PERIODO_TAXA.captures(&s[fim..])?;
+    let tok = c.get(1).or_else(|| c.get(2)).or_else(|| c.get(3))?.as_str();
+    normalizar_periodo(tok)
+}
+
+fn periodo_antes_em(s: &str, ini: usize) -> Option<&'static str> {
+    let pref = &s[..ini];
+    let bytes = pref.as_bytes();
+    let mut corte = 0;
+    for (i, &b) in bytes.iter().enumerate() {
+        let eh_sep = matches!(b, b';' | b':')
+            || (matches!(b, b',' | b'.')
+                && !(i > 0
+                    && i + 1 < bytes.len()
+                    && bytes[i - 1].is_ascii_digit()
+                    && bytes[i + 1].is_ascii_digit()));
+        if eh_sep {
+            corte = i + 1;
+        }
+    }
+    RE_PERIODO_ANTES
+        .captures_iter(&pref[corte..])
+        .last()
+        .and_then(|c| normalizar_periodo(&c[1]))
+}
+
 fn moeda_ou_unidade_colada(s: &str, m: &regex::Match) -> bool {
     let texto = m.as_str();
     let desloc = texto.find(|c: char| !c.is_whitespace()).unwrap_or(0);
@@ -469,32 +528,46 @@ fn limites(s: &str) -> Vec<Limite> {
                 Grandeza::Anos | Grandeza::Meses | Grandeza::Dias | Grandeza::DiasUteis
             ) && RE_INCOMPLETO.is_match(&s[fim..]))
         };
-        if let Some((g, a, b)) = par("e1", "e2") {
-            if ignorar_inversao_de_faixa(s, &m0, g, a, b) {
-                continue;
-            }
+        let push_limite = |out: &mut Vec<Limite>,
+                           g: Grandeza,
+                           min: Option<(i64, bool)>,
+                           max: Option<(i64, bool)>,
+                           curta_data: bool| {
             out.push(Limite {
                 ini: m0.start(),
                 fim: m0.end(),
                 g,
-                min: Some((a, true)),
-                max: Some((b, max_inc(m0.end(), g))),
-                curta_data: false,
+                min,
+                max,
+                curta_data,
+                periodo_antes: periodo_antes_em(s, m0.start()),
+                periodo_depois: periodo_apos(s, m0.end()),
             });
+        };
+        if let Some((g, a, b)) = par("e1", "e2") {
+            if ignorar_inversao_de_faixa(s, &m0, g, a, b) {
+                continue;
+            }
+            push_limite(
+                &mut out,
+                g,
+                Some((a, true)),
+                Some((b, max_inc(m0.end(), g))),
+                false,
+            );
             continue;
         }
         if let Some((g, a, b)) = par("r1", "r2") {
             if de_invalido_antes(s, m0.start()) || ignorar_inversao_de_faixa(s, &m0, g, a, b) {
                 continue;
             }
-            out.push(Limite {
-                ini: m0.start(),
-                fim: m0.end(),
+            push_limite(
+                &mut out,
                 g,
-                min: Some((a, true)),
-                max: Some((b, max_inc(m0.end(), g))),
-                curta_data: false,
-            });
+                Some((a, true)),
+                Some((b, max_inc(m0.end(), g))),
+                false,
+            );
             continue;
         }
         let par_su = |a: &str, b: &str| -> Option<(Grandeza, i64, i64)> {
@@ -506,14 +579,13 @@ fn limites(s: &str) -> Vec<Limite> {
             if ignorar_inversao_de_faixa(s, &m0, g, a, b) {
                 continue;
             }
-            out.push(Limite {
-                ini: m0.start(),
-                fim: m0.end(),
+            push_limite(
+                &mut out,
                 g,
-                min: Some((a, true)),
-                max: Some((b, max_inc(m0.end(), g))),
-                curta_data: false,
-            });
+                Some((a, true)),
+                Some((b, max_inc(m0.end(), g))),
+                false,
+            );
             continue;
         }
         if let Some((g, a, b)) = par_su("su_r1", "su_r2") {
@@ -522,14 +594,13 @@ fn limites(s: &str) -> Vec<Limite> {
             {
                 continue;
             }
-            out.push(Limite {
-                ini: m0.start(),
-                fim: m0.end(),
+            push_limite(
+                &mut out,
                 g,
-                min: Some((a, true)),
-                max: Some((b, max_inc(m0.end(), g))),
-                curta_data: false,
-            });
+                Some((a, true)),
+                Some((b, max_inc(m0.end(), g))),
+                false,
+            );
             continue;
         }
         let par_mesmo_ano = |a: &str, b: &str| -> Option<(i64, i64)> {
@@ -548,14 +619,13 @@ fn limites(s: &str) -> Vec<Limite> {
                 .then(|| par_mesmo_ano("dy_r1", "dy_r2"))
                 .flatten()
         }) {
-            out.push(Limite {
-                ini: m0.start(),
-                fim: m0.end(),
-                g: Grandeza::Data,
-                min: Some((a, true)),
-                max: Some((b, true)),
-                curta_data: true,
-            });
+            push_limite(
+                &mut out,
+                Grandeza::Data,
+                Some((a, true)),
+                Some((b, true)),
+                true,
+            );
             continue;
         }
         let par_mesmo_mes = |a: &str, b: &str| -> Option<(i64, i64)> {
@@ -571,14 +641,13 @@ fn limites(s: &str) -> Vec<Limite> {
                 .then(|| par_mesmo_mes("dm_r1", "dm_r2"))
                 .flatten()
         }) {
-            out.push(Limite {
-                ini: m0.start(),
-                fim: m0.end(),
-                g: Grandeza::Data,
-                min: Some((a, true)),
-                max: Some((b, true)),
-                curta_data: true,
-            });
+            push_limite(
+                &mut out,
+                Grandeza::Data,
+                Some((a, true)),
+                Some((b, true)),
+                true,
+            );
             continue;
         }
         let (Some(op), Some(q)) = (c.name("op"), c.name("q")) else {
@@ -628,14 +697,7 @@ fn limites(s: &str) -> Vec<Limite> {
         } else {
             (None, Some((v, false)))
         };
-        out.push(Limite {
-            ini: m0.start(),
-            fim: m0.end(),
-            g,
-            min,
-            max,
-            curta_data: false,
-        });
+        push_limite(&mut out, g, min, max, false);
     }
     out
 }
@@ -643,6 +705,7 @@ fn limites(s: &str) -> Vec<Limite> {
 pub fn intervalos(s: &str) -> Vec<Intervalo> {
     let mut out: Vec<Intervalo> = Vec::new();
     for l in limites(s) {
+        let p_l = l.periodo_depois.or(l.periodo_antes);
         if let Some(u) = out.last_mut() {
             let elo = &s[u.fim.min(l.ini)..l.ini];
             let unilaterais = (u.n_limites > 1 || u.min.is_some() != u.max.is_some())
@@ -653,7 +716,23 @@ pub fn intervalos(s: &str) -> Vec<Intervalo> {
                     && u.max.is_none()
                     && l.min.is_none()
                     && l.max.is_some());
-            if u.g == l.g && unilaterais && RE_ELO.is_match(elo) && pode_encadear {
+            // Só encadeia limites com a mesma periodicidade/taxa:
+            // - se `l` traz sufixo explícito (ex.: "por ano"), exige igualdade com `u`;
+            // - se `u` trouxe sufixo explícito (ex.: "ao mês"), exige que `l` coincida;
+            // - se nenhum tem sufixo divergente, ambos herdam o prefixo da mesma oração.
+            let periodo_compativel = if let Some(suf_l) = l.periodo_depois {
+                u.periodo == Some(suf_l)
+            } else if u.periodo_por_sufixo {
+                u.periodo == p_l
+            } else {
+                p_l.is_none() || u.periodo == p_l
+            };
+            if u.g == l.g
+                && periodo_compativel
+                && unilaterais
+                && RE_ELO.is_match(elo)
+                && pode_encadear
+            {
                 u.fim = l.fim;
                 u.n_limites += 1;
                 u.min = mais_restritivo(u.min, l.min, Extremo::Inferior);
@@ -670,6 +749,8 @@ pub fn intervalos(s: &str) -> Vec<Intervalo> {
             max: l.max,
             n_limites: 1,
             curta_data: l.curta_data,
+            periodo: p_l,
+            periodo_por_sufixo: l.periodo_depois.is_some(),
         });
     }
     out
@@ -747,12 +828,7 @@ fn qualificador(s: &str, iv: &Intervalo) -> Option<String> {
         .captures(&s[..iv.ini])
         .map(|c| c[1].to_lowercase());
     let depois = &s[iv.fim..];
-    let taxa = RE_PERIODO_TAXA.captures(depois).map(|c| {
-        c[1].to_lowercase()
-            .split_whitespace()
-            .collect::<Vec<_>>()
-            .join(" ")
-    });
+    let taxa = iv.periodo.map(str::to_string);
     let depois = RE_QUALIFICADOR.find(depois).and_then(|m| {
         depois[..m.start()]
             .chars()
@@ -859,6 +935,8 @@ pub fn analisar(n: &Norma) -> Vec<Achado> {
             max: None,
             n_limites: 0,
             curta_data: false,
+            periodo: None,
+            periodo_por_sufixo: false,
         });
         grupos.entry(chave).or_default().push((cam, linha, iv));
     }
@@ -870,7 +948,10 @@ pub fn analisar(n: &Norma) -> Vec<Achado> {
             continue;
         }
         let g = v[0].2.g;
-        if v.iter().any(|(_, _, iv)| iv.g != g) {
+        let periodo0 = v[0].2.periodo;
+        if v.iter()
+            .any(|(_, _, iv)| iv.g != g || iv.periodo != periodo0)
+        {
             continue;
         }
         if matches!(
@@ -1443,5 +1524,33 @@ mod tests {
         assert_eq!(a.len(), 1, "{a:?}");
         assert_eq!(a[0].tipo, "faixas-lacuna");
         assert_eq!(a[0].testemunha.as_deref(), Some("R$ 1.000,01"));
+    }
+
+    #[test]
+    fn periodicidade_distinta_nao_gera_falso_positivo_e_mesma_periodicidade_detecta() {
+        for texto in [
+            "Art. 1º Férias:\n\nI - de 10 a 20 dias: A;\n\nII - de 25 a 30 dias por ano: B.\n",
+            "Art. 1º Licença superior a 30 dias e inferior a 20 dias por ano.\n",
+            "Art. 1º Juros:\n\nI - taxa mensal de 1% a 2%: A;\n\nII - taxa anual de 3% a 4%: B.\n",
+            "Art. 1º Juros superiores a 5% ao mês e inferiores a 2% ao ano.\n",
+        ] {
+            assert!(
+                analisar(&parse(texto)).is_empty(),
+                "não deveria acusar periodicidades distintas: {texto}"
+            );
+        }
+
+        // Mesma periodicidade explícita continua sendo detectada e certificada.
+        let t_mesma_faixa =
+            "Art. 1º Juros:\n\nI - taxa mensal de 1% a 2%: A;\n\nII - taxa mensal de 3% a 4%: B.\n";
+        let a = analisar(&parse(t_mesma_faixa));
+        assert_eq!(a.len(), 1, "{a:?}");
+        assert_eq!(a[0].tipo, "faixas-lacuna-fronteira");
+        assert_eq!(a[0].testemunha.as_deref(), Some("2,01%"));
+
+        let t_mesma_cond = "Art. 1º Taxa mensal superior a 5% e inferior a 2%.\n";
+        let a2 = analisar(&parse(t_mesma_cond));
+        assert_eq!(a2.len(), 1, "{a2:?}");
+        assert_eq!(a2[0].tipo, "condicao-impossivel");
     }
 }
