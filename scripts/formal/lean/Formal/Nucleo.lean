@@ -1,6 +1,7 @@
 import Init.Omega
 import Lean.Elab.Tactic.Decide
 import Formal.Auditoria
+import Formal.Cond
 
 namespace Formal.Nucleo
 
@@ -131,6 +132,36 @@ structure Regra (α β : Type) where
   aplica : α → Bool
   conclusao : α → β
 
+/-- Regra declarativa cuja condição é representada como AST `Cond` e que registra
+explicitamente as cláusulas do dispositivo oficial deixadas de fora do modelo. -/
+structure RegraCond (α β : Type) where
+  id : String
+  fonte : Fonte
+  forca : ForcaNormativa
+  cond : Formal.Cond.Cond α
+  conclusao : β
+  foraDoModelo : List Formal.Cond.ClausulaForaDoModelo
+
+def RegraCond.paraRegra (r : RegraCond α β) : Regra α β := {
+  id := r.id
+  fonte := r.fonte
+  forca := r.forca
+  aplica := Formal.Cond.denota r.cond
+  conclusao := fun _ => r.conclusao
+}
+
+/-- Equivalência extensional entre duas regras: mesmo identificador, mesma fonte,
+mesma função de aplicabilidade em todo ponto e mesma conclusão em todo ponto. -/
+def RegraEquiv (r₁ r₂ : Regra α β) : Prop :=
+  r₁.id = r₂.id ∧ r₁.fonte = r₂.fonte ∧
+  (∀ x, r₁.aplica x = r₂.aplica x) ∧ (∀ x, r₁.conclusao x = r₂.conclusao x)
+
+/-- Equivalência ponto a ponto entre duas listas de regras. -/
+inductive RegrasEquiv : List (Regra α β) → List (Regra α β) → Prop where
+  | nil : RegrasEquiv [] []
+  | cons {r₁ r₂ : Regra α β} {t₁ t₂ : List (Regra α β)} :
+      RegraEquiv r₁ r₂ → RegrasEquiv t₁ t₂ → RegrasEquiv (r₁ :: t₁) (r₂ :: t₂)
+
 inductive Juizo (β : Type) where
   | vazio
   | unico (valor : β) (regraId : String) (fonte : Fonte)
@@ -153,6 +184,22 @@ def classificarDisparos [DecidableEq β] : List (String × Fonte × β) → Juiz
 
 def aplicar [DecidableEq β] (regras : List (Regra α β)) (x : α) : Juizo β :=
   classificarDisparos (dispararRegras regras x)
+
+theorem dispararRegras_congr (rs₁ rs₂ : List (Regra α β))
+    (h : RegrasEquiv rs₁ rs₂) (x : α) :
+    dispararRegras rs₁ x = dispararRegras rs₂ x := by
+  induction h with
+  | nil => rfl
+  | @cons r₁ r₂ t₁ t₂ hr _ ih =>
+    rcases hr with ⟨hid, hfonte, hap, hconc⟩
+    simp only [dispararRegras, List.filterMap_cons, hap x, hid, hfonte, hconc x] at ih ⊢
+    cases r₂.aplica x <;> simp [ih]
+
+theorem aplicar_congr [DecidableEq β] (rs₁ rs₂ : List (Regra α β))
+    (h : RegrasEquiv rs₁ rs₂) (x : α) :
+    aplicar rs₁ x = aplicar rs₂ x := by
+  unfold aplicar
+  rw [dispararRegras_congr rs₁ rs₂ h x]
 
 theorem mem_dispararRegras_iff (regras : List (Regra α β)) (x : α) (d : String × Fonte × β) :
     d ∈ dispararRegras regras x ↔

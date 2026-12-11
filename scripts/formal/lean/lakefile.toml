@@ -1,5 +1,5 @@
 name = "formal"
-defaultTargets = ["Formal", "cenarios"]
+defaultTargets = ["Formal", "cenarios", "regras_pt"]
 
 [[lean_lib]]
 name = "Formal"
@@ -7,3 +7,7 @@ name = "Formal"
 [[lean_exe]]
 name = "cenarios"
 root = "CenariosMain"
+
+[[lean_exe]]
+name = "regras_pt"
+root = "RegrasPtMain"
