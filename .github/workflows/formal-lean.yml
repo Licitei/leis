@@ -29,7 +29,11 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Compilar módulos semânticos e auditar axiomas
         working-directory: scripts/formal/lean
-        run: lake build
+        run: |
+          lake build
+          lake env leanchecker --fresh Formal
+          lake check
+          lake comparator
       - name: Conferir trava de ponte contra o acervo federal
         run: python3 scripts/formal/verificar_ponte_lean.py
       - name: Conferir cenários executáveis em Lean contra JSON versionado
