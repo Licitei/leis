@@ -33,14 +33,21 @@ verificador em `scripts/formal` ou a documentação.
   o que o Kani já prova sobre o mesmo código. Mudou `nucleo-legal`, rode
   `gerar.py` e versione o `NucleoLegal.lean` regenerado.
 - **Enunciados protegidos (`scripts/formal/lean/Formal/Enunciados/`):** os
-  enunciados e definições dos teoremas jurídicos ficam congelados em
-  `Formal/Enunciados/` e são conferidos contra `Formal` por
+  enunciados e definições dos 66 teoremas públicos dos cinco módulos jurídicos
+  (`Lindb`, `Licitacoes`, `DispensaMEEPP`, `Esferas` e `ReformaTributaria`)
+  ficam congelados em `Formal/Enunciados/` e são conferidos contra `Formal` por
   `lake comparator` (`scripts/formal/lean/comparator.json`, com
   `permitted_axioms = ["propext", "Quot.sound", "Classical.choice"]`, sem
   `sorry`), além de `lake env leanchecker --fresh Formal` e `lake check`.
-  **Regra permanente:** agentes mexem só nas provas; alterar um enunciado em
-  `Formal/Enunciados/` exige PR separado explicando a mudança em português +
-  revisão do SWE 2.1.
+  (As dependências compartilhadas `Formal/Nucleo.lean` e
+  `Formal/Parametros14133.lean`, bem como `Formal/CenariosReforma.lean`, não são
+  ainda congeladas separadamente em `Formal/Enunciados/` — ficam cobertas por
+  `lean-aeneas/Refinamento.lean`, `verificar_ponte_lean.py` e
+  `test_cenarios_reforma.py`.)
+  **Regra permanente:** agentes mexem só nas provas; alterar um enunciado ou
+  definição em `Formal/Enunciados/` (ou nas dependências compartilhadas dos
+  enunciados) exige PR separado explicando a mudança em português + revisão do
+  SWE 2.1.
 
 ## Erros confirmados e proveniência
 

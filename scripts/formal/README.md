@@ -135,13 +135,17 @@ AENEAS_DIR=/caminho/do/release/aeneas python3 scripts/formal/lean-aeneas/gerar.p
 (cd scripts/formal/lean-aeneas && lake exe cache get && lake build)
 ```
 
-Os enunciados protegidos dos módulos jurídicos ficam em
-`scripts/formal/lean/Formal/Enunciados/` e são conferidos contra `Formal` por
-`lake comparator` usando `scripts/formal/lean/comparator.json`
+Os 66 enunciados protegidos dos cinco módulos jurídicos cobertos pelo
+`comparator.json` ficam em `scripts/formal/lean/Formal/Enunciados/` e são
+conferidos contra `Formal` por `lake comparator`
 (`permitted_axioms = ["propext", "Quot.sound", "Classical.choice"]`, sem
-`sorry`). Agentes mexem apenas nas provas; alterar um enunciado ou definição em
-`Formal/Enunciados/` exige PR separado explicando a mudança em português e
-revisão do SWE 2.1.
+`sorry`). As dependências compartilhadas importadas por ambos os lados e o
+módulo de cenários executáveis ficam fora desse snapshot separado e seguem
+conferidos por `lean-aeneas/`, `verificar_ponte_lean.py` e
+`test_cenarios_reforma.py` (detalhes em [`EXPERIMENTOS.md`](EXPERIMENTOS.md)).
+Agentes mexem apenas nas provas; alterar um enunciado ou definição em
+`Formal/Enunciados/` (ou nas dependências compartilhadas) exige PR separado
+explicando a mudança em português e revisão do SWE 2.1.
 
 O `lake exe cache get` baixa o cache pré-compilado do Mathlib (alguns GB em
 disco); sem ele, o `lake build` de `lean-aeneas/` compila o Mathlib inteiro.

@@ -58,10 +58,12 @@ def env_com_elan() -> dict[str, str]:
 
 def base_temporaria() -> Path:
     tmpdir = os.environ.get("TMPDIR")
-    if tmpdir and Path(tmpdir).resolve() != Path("/tmp"):
-        p = Path(tmpdir)
-        p.mkdir(parents=True, exist_ok=True)
-        return p
+    tmp_root = Path("/tmp").resolve()
+    if tmpdir:
+        p = Path(tmpdir).resolve()
+        if p != tmp_root and not p.is_relative_to(tmp_root):
+            p.mkdir(parents=True, exist_ok=True)
+            return p
     cache_tmp = Path.home() / ".cache/ci-tmp"
     cache_tmp.mkdir(parents=True, exist_ok=True)
     return cache_tmp

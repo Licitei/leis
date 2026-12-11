@@ -3,7 +3,7 @@ import Formal.Nucleo
 /-! Enunciados protegidos de `Formal.Esferas` (verificados por `lake comparator`).
 Agentes mexem apenas nas provas em `Formal/Esferas.lean`.
 Alterar qualquer definição ou enunciado neste arquivo exige PR separado
-explicando a mudança em português e revisão humana. -/
+explicando a mudança em português e revisão do SWE 2.1. -/
 
 namespace Formal.Esferas
 
