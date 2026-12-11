@@ -538,6 +538,11 @@ fn alvo(c: &Captures, linha: &str, implicito: Implicito) -> Option<(Escopo, Opti
 /// quebra a ligação.
 fn norma_antes_do_artigo(prefixo: &str) -> Option<Externa> {
     let (_, dentro) = prefixo.rsplit_once('(')?;
+    // O "(" só vale se ainda estiver aberto na posição da remissão: um ")"
+    // depois dele fecha o parêntese antes do artigo.
+    if dentro.contains(')') {
+        return None;
+    }
     let mut ultimo: Option<(usize, Externa)> = None;
     for c in RE_CIT.captures_iter(dentro) {
         let m = c.get(0)?;
@@ -816,6 +821,8 @@ pub fn extrair(n: &Norma) -> (Vec<Remissao>, Vec<Citacao>, Vec<DataImpossivel>) 
                     // explícito ("desta Lei") vence a presunção.
                     if c.name("self").is_none()
                         && c.name("anexo").is_none()
+                        && c.name("xt").is_none()
+                        && c.name("cf").is_none()
                         && em_parentese_de_citacao_externa(s, m0.start())
                     {
                         continue;
@@ -1343,6 +1350,40 @@ mod tests {
         assert!(rems
             .iter()
             .all(|r| !(r.trecho.starts_with("art. 9º") && r.escopo != Escopo::Externo)));
+    }
+
+    #[test]
+    fn qualificador_explicito_vence_parlente_de_proveniencia() {
+        // "deste Regulamento" dentro de parêntese que já citou norma: o
+        // qualificador explícito mantém a leitura interna.
+        let texto = "Art. 5º Teste.\n\nI - hipótese (Lei nº 8.212, de 1991, art. 12; conforme o art. 7º deste Regulamento)\n";
+        let (rems, _, _) = extrair(&parse(texto));
+        assert!(rems
+            .iter()
+            .any(|r| r.trecho.contains("art. 7º") && r.escopo != Escopo::Externo));
+    }
+
+    #[test]
+    fn externa_explicita_sobrevive_a_parentese_com_outra_citacao() {
+        // O próprio match já nomeia a norma ("da Lei nº 9.656"): não pode ser
+        // descartado só porque o parêntese citou outra norma antes.
+        let texto = "Art. 5º Teste.\n\nI - hipótese (Lei nº 8.212, de 1991, art. 12; ver também o art. 30 da Lei nº 9.656, de 1998)\n";
+        let (rems, _, _) = extrair(&parse(texto));
+        assert!(rems
+            .iter()
+            .any(|r| r.escopo == Escopo::Externo
+                && r.ext.as_ref().is_some_and(|e| e.numero == "9656")));
+    }
+
+    #[test]
+    fn parentese_fechado_nao_contamina_remissao_posterior() {
+        // Depois do ")" o parêntese de proveniência não vale mais: a remissão
+        // implícita posterior segue o fluxo normal.
+        let texto = "Art. 5º Teste.\n\nI - hipótese (Lei nº 8.212, de 1991, art. 12) e o § 2º deste artigo\n";
+        let (rems, _, _) = extrair(&parse(texto));
+        assert!(rems
+            .iter()
+            .any(|r| r.trecho.contains("§ 2º") && r.escopo == Escopo::Relativo));
     }
 
     #[test]

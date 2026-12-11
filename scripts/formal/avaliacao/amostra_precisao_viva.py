@@ -7,14 +7,16 @@ Uso:
     python3 scripts/formal/avaliacao/amostra_precisao_viva.py achados.jsonl --computar
 
 Sem `--computar`, emite `results/precisao-viva-amostra.json` com até 30 casos
-por tipo (semente fixa 20261210, universo = achados em `alta` cujo par
+por tipo e por estrato de confiança (`alta` e `media`; a precisão em `alta`
+já é medida pelo próprio dourado, mas o estrato sai para cobrir o que escapar
+dele) — semente fixa 20261210, universo = achados do estrato cujo par
 (tipo, path, trecho) não está no dourado, porque os do dourado já têm veredito
-manual). Com `--computar`, lê os vereditos preenchidos em
+manual. Cada caso recebe id estável `tipo:{conf}-amostra-N`. Com `--computar`, lê os vereditos preenchidos em
 `results/precisao-viva-vereditos.jsonl` e emite `results/precisao-viva.json`
 com a taxa de precisão por tipo — tudo gerado, nada escrito à mão.
 
-Cada caso sorteado é identificado por (tipo, path, trecho, linha, contexto) e
-recebe um id estável `tipo:amostra-N`. O verificador humano registra em
+Cada caso sorteado é identificado por (tipo, path, trecho, linha, contexto).
+O verificador humano registra em
 `results/precisao-viva-vereditos.jsonl` uma linha por caso com `veredito`
 (`confirmado`, `falso-positivo`, `erro-de-captura`, `inconclusivo`),
 `fonte_url` e `evidencia` — os dois últimos obrigatórios para `confirmado` e
@@ -69,7 +71,7 @@ def amostrar(achados_path):
                 and h.get("confianca") == conf
                 and chave_achado(h) not in chaves_dourado
             ]
-            universo.sort(key=lambda h: (h.get("path", ""), h.get("linha", 0), str(h.get("trecho", ""))))
+            universo.sort(key=lambda h: (h.get("path", ""), h.get("linha", 0), str(h.get("trecho", "")), str(h.get("alvo") or h.get("quebra") or "")))
             rng = random.Random(f"{SEMENTE}:{tipo}:{conf}")
             sorteados = rng.sample(universo, min(TETO_POR_TIPO, len(universo))) if universo else []
             for i, h in enumerate(sorteados, 1):
@@ -89,7 +91,7 @@ def amostrar(achados_path):
     saida = {
         "semente": SEMENTE,
         "teto_por_tipo": TETO_POR_TIPO,
-        "achados": str(achados_path),
+        "achados": Path(achados_path).name,
         "casos": casos,
         "por_tipo": {
             t: {
@@ -122,6 +124,19 @@ def computar():
     }
     por_tipo = {}
     pendentes = []
+    VERD = {"confirmado", "falso-positivo", "erro-de-captura", "inconclusivo"}
+    problemas = []
+    for vid, v in vereditos.items():
+        if v.get("veredito") not in VERD:
+            problemas.append(f"{vid}: veredito inválido {v.get('veredito')!r}")
+        if v.get("veredito") in {"confirmado", "falso-positivo"}:
+            for campo in ("fonte_url", "evidencia"):
+                if not v.get(campo):
+                    problemas.append(f"{vid}: {campo} obrigatório para {v['veredito']}")
+    if problemas:
+        for p in problemas:
+            print("ERRO:", p)
+        sys.exit(1)
     for caso in amostra["casos"]:
         v = vereditos.get(caso["amostra_id"])
         tipo = caso["tipo"]
@@ -147,7 +162,14 @@ def computar():
         "semente": amostra["semente"],
         "gerado_por": "scripts/formal/avaliacao/amostra_precisao_viva.py --computar",
         "nota": "precisao_viva = confirmado / (confirmado + falso-positivo); "
-        "erro-de-captura e inconclusivo ficam fora do denominador, como no dourado.",
+        "erro-de-captura e inconclusivo ficam fora do denominador, como no dourado."
+        + (
+            " ATENÇÃO: verificação parcial e a ordem de verificação não é "
+            "aleatória — as taxas sobre subconjuntos verificados podem ser "
+            "enviesadas enquanto houver pendentes."
+            if pendentes
+            else ""
+        ),
         "por_tipo": por_tipo,
     }
     destino = RAIZ / "results/precisao-viva.json"

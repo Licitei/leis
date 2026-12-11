@@ -1,7 +1,7 @@
 {
   "semente": 20261210,
   "gerado_por": "scripts/formal/avaliacao/amostra_precisao_viva.py --computar",
-  "nota": "precisao_viva = confirmado / (confirmado + falso-positivo); erro-de-captura e inconclusivo ficam fora do denominador, como no dourado.",
+  "nota": "precisao_viva = confirmado / (confirmado + falso-positivo); erro-de-captura e inconclusivo ficam fora do denominador, como no dourado. ATENÇÃO: verificação parcial e a ordem de verificação não é aleatória — as taxas sobre subconjuntos verificados podem ser enviesadas enquanto houver pendentes.",
   "por_tipo": {
     "interna-inexistente/alta": {
       "amostrados": 1,
