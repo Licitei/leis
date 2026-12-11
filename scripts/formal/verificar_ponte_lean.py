@@ -39,6 +39,7 @@ def checar_fontes_em_modulos() -> int:
         "Lindb.lean",
         "CenariosReforma.lean",
         "Esferas.lean",
+        "Prioridade.lean",
     ):
         texto = (LEAN_DIR / nome).read_text(encoding="utf-8")
         for m in padrao_direto.finditer(texto):
@@ -378,6 +379,132 @@ def checar_esferas() -> int:
     return len(esperados)
 
 
+def checar_prioridade() -> tuple[int, int]:
+    texto = (LEAN_DIR / "Prioridade.lean").read_text(encoding="utf-8")
+    padrao_fonte = re.compile(
+        r'def\s+(fonte\w+)\s*:\s*Fonte\s*:=\s*\n\s*⟨"(federal/[^"]+)",\s*"([^"]+)",\s*(\d+),\s*(\d+)⟩'
+    )
+    fontes = {
+        m.group(1): (m.group(2), m.group(3), int(m.group(4)), int(m.group(5)))
+        for m in padrao_fonte.finditer(texto)
+    }
+    lei14133 = "federal/edicoes/br-federal-lei-2021-04-01-14133-consolidada.md"
+    lc123 = "federal/edicoes/br-federal-lei-complementar-2006-12-14-123-planalto.md"
+    ancoras: dict[str, tuple[str, str, tuple[str, ...]]] = {
+        "fonteEC132ADCT127PU": (
+            EC132,
+            "art. 2º (ADCT, art. 127, caput e parágrafo único)",
+            ("Art. 127", "Em 2027 e 2028", "Parágrafo único", "reduzida em 0,1 (um décimo) ponto percentual"),
+        ),
+        "fonteLC214Art347Caput": (
+            LC214,
+            "art. 347, caput",
+            (
+                "Art. 347",
+                "reduzida em 0,1 (um décimo) ponto percentual",
+                "exceto em relação aos combustíveis sujeitos ao regime específico",
+                "arts. 172 a 180",
+            ),
+        ),
+        "fonteLC214Art347Par2": (
+            LC214,
+            "art. 347, § 2º",
+            ("§ 2º", "deduzido do montante da CBS", "regime específico de combustíveis"),
+        ),
+        "fonteLei14133Art55Par1": (
+            lei14133,
+            "art. 55, § 1º",
+            (
+                "§ 1º",
+                "modificações no edital implicarão nova divulgação",
+                "exceto quando a alteração não comprometer a formulação das propostas",
+            ),
+        ),
+        "fonteLC123Art48I": (
+            lc123,
+            "art. 48, I",
+            ("I -", "deverá realizar processo licitatório destinado exclusivamente", "R$ 80.000,00"),
+        ),
+        "fonteLC123Art49CaputEIV": (
+            lc123,
+            "art. 49, caput e IV",
+            (
+                "Art. 49. Não se aplica o disposto nos arts. 47 e 48",
+                "dispensável ou inexigível",
+                "excetuando-se as dispensas tratadas pelos incisos I e II do art. 24",
+                "aplicando-se o disposto no inciso I do art. 48",
+            ),
+        ),
+        "fonteLC123Art49IVParteFinal": (
+            lc123,
+            "art. 49, IV (parte final)",
+            (
+                "excetuando-se as dispensas tratadas pelos incisos I e II do art. 24",
+                "preferencialmente de microempresas e empresas de pequeno porte",
+                "inciso I do art. 48",
+            ),
+        ),
+    }
+    if set(fontes) != set(ancoras):
+        raise SystemExit(
+            f"Prioridade.lean: conjunto de fontes ({sorted(fontes)}) difere das âncoras ({sorted(ancoras)})"
+        )
+    for nome, (rel_esperado, rotulo_esperado, trechos) in ancoras.items():
+        rel, rotulo, ini, fim = fontes[nome]
+        if rel != rel_esperado:
+            raise SystemExit(f"Prioridade.lean: {nome} aponta para {rel}, esperado {rel_esperado}")
+        if rotulo != rotulo_esperado:
+            raise SystemExit(
+                f"Prioridade.lean: {nome} espera rótulo '{rotulo_esperado}', obtido '{rotulo}'"
+            )
+        span = trecho_span(rel, ini, fim)
+        for trecho in trechos:
+            if trecho not in span:
+                raise SystemExit(
+                    f"Prioridade.lean: {nome} ({rotulo}) espera {trecho!r} em {rel}:{ini}-{fim}"
+                )
+
+    # Garante também a cláusula "Salvo disposição contrária" da LINDB art. 1º, caput (reutilizada em ExcecaoDe)
+    span_lindb = trecho_span("federal/br-federal-decreto-lei-1942-09-04-4657.md", 7, 7)
+    if "Salvo disposição contrária" not in span_lindb:
+        raise SystemExit("Prioridade.lean: LINDB art. 1º, caput sem 'Salvo disposição contrária' em L7")
+
+    fontes_oficiais_validas = set(fontes) | {
+        "fonteCFArt22PU",
+        "fonteCFArt24Par4",
+        "fonteCFArt30II",
+        "fonteCFArt25Par1",
+        "fonteLindbArt1Caput",
+        "fonteLindbArt1Par3",
+        "fonteLindbArt2Caput",
+        "fonteLindbArt2Par3",
+    }
+    blocos_excecoes = list(
+        re.finditer(r"def\s+(excecoes\w+)\s*:\s*List\s+ExcecaoDe\s*:=\s*\[(.*?)\]", texto, re.S)
+    )
+    if not blocos_excecoes:
+        raise SystemExit("Prioridade.lean: nenhuma definição `def excecoes* : List ExcecaoDe` encontrada")
+    n_excecoes = 0
+    for bloco in blocos_excecoes:
+        nome_bloco = bloco.group(1)
+        corpo = bloco.group(2).strip()
+        if not corpo:
+            continue
+        itens = list(re.finditer(r'⟨"([^"]+)",\s*"([^"]+)",\s*([^⟩]+)⟩', corpo))
+        if not itens:
+            raise SystemExit(f"Prioridade.lean: bloco {nome_bloco} não vazio sem entradas ExcecaoDe reconhecíveis")
+        for item in itens:
+            esp, ger, fund = item.group(1), item.group(2), item.group(3).strip()
+            if esp == ger:
+                raise SystemExit(f"Prioridade.lean: {nome_bloco} tem exceção reflexiva {esp!r}")
+            if fund not in fontes_oficiais_validas:
+                raise SystemExit(
+                    f"Prioridade.lean: {nome_bloco} ({esp} > {ger}) usa fundamento não ancorado em federal/: {fund!r}"
+                )
+            n_excecoes += 1
+    return len(ancoras), n_excecoes
+
+
 def main() -> None:
     fontes = checar_fontes_em_modulos()
     valores = checar_valores_art182()
@@ -386,10 +513,12 @@ def main() -> None:
     lindb = checar_lindb()
     cenarios = checar_cenarios_reforma()
     esferas = checar_esferas()
+    prio_fontes, prio_excecoes = checar_prioridade()
     print(
         f"ponte texto -> Lean ok: {fontes} fontes, {valores} valores art. 182, {ancoras} âncoras LC 123/LC 238, "
         f"{reforma} âncoras da reforma tributária, {lindb} âncoras LINDB/LC 95, "
-        f"{cenarios} âncoras de cenários da reforma e {esferas} âncoras CF/88 esferas conferidos contra o acervo"
+        f"{cenarios} âncoras de cenários da reforma, {esferas} âncoras CF/88 esferas e "
+        f"{prio_fontes} âncoras / {prio_excecoes} ExcecaoDe de prioridade conferidos contra o acervo"
     )
 
 
