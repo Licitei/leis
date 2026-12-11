@@ -1,0 +1,1073 @@
+{
+  "schema_versao": 1,
+  "recorte": "transicao_2026_2028_campos_comuns",
+  "aviso_auditoria": "As concordâncias entre Licitei/leis e a Calculadora oficial da Receita NÃO foram auditadas: concordância entre implementações não prova conformidade legal.",
+  "concordancias_auditadas": false,
+  "publicar_nota_agregada_readme": false,
+  "fonte_leis": {
+    "arquivo": "results/cenarios-reforma.json",
+    "gerador": "lake exe cenarios (Formal.CenariosReforma)",
+    "cenarios_total": 5,
+    "nota_2028": "Em Formal.ReformaTributaria (ADCT art. 127; LC 214 arts. 344 e 347), as alíquotas nominais de 2028 são idênticas às de 2027."
+  },
+  "calculadora_receita": {
+    "repositorio": "https://github.com/ReceitaFederal/calculadora-rtc-regime-regular",
+    "licenca": "MIT",
+    "tag": "1.7.3",
+    "commit_sha": "354241487cc78173aa4836084b4a29c4da29d353",
+    "app_version_header": "1.7.3",
+    "db_version_header": "V0074",
+    "uf_referencia": "SP",
+    "codigo_uf_referencia": 35,
+    "municipio_referencia": 3550308,
+    "cst": "000",
+    "cClassTrib": "000001",
+    "nbs_servico_exemplo": "101011100",
+    "ncm_bem_exemplo": "01012100"
+  },
+  "campos_comparados": [
+    "aliquota_ibs_estadual_bps",
+    "aliquota_ibs_municipal_bps",
+    "aliquota_cbs_bps",
+    "aliquota_ibs_cbs_nominal_bps",
+    "valor_ibs_cbs_nominal_centavos"
+  ],
+  "campos_fora_da_intersecao": [
+    "aliquota_ibs_cbs_recolhida_bps",
+    "aliquota_compensada_pis_cofins_bps",
+    "aliquota_excedente_art348_ii_bps",
+    "aliquota_pis_cofins_bruta_bps",
+    "aliquota_pis_cofins_liquida_bps",
+    "aliquota_ipi_bps",
+    "aliquota_total_efetiva_bps",
+    "valor_ibs_cbs_recolhido_centavos",
+    "valor_compensado_pis_cofins_centavos",
+    "valor_excedente_art348_ii_centavos",
+    "valor_pis_cofins_liquido_centavos",
+    "valor_ipi_centavos",
+    "valor_total_efetivo_centavos",
+    "dispensado_ibs_cbs"
+  ],
+  "resumo": {
+    "cenarios_operacionais": 5,
+    "execucoes_cenario_ano": 15,
+    "campos_nominais_comparados": 75,
+    "campos_nominais_concordantes": 75,
+    "campos_nominais_divergentes": 0,
+    "consultas_dados_abertos_total": 9,
+    "consultas_dados_abertos_concordantes": 5,
+    "consultas_dados_abertos_divergentes": 4,
+    "verificacoes_base_pis_cofins_total": 3,
+    "verificacoes_base_pis_cofins_concordantes": 3,
+    "divergencias_total": 4
+  },
+  "consultas_dados_abertos": [
+    {
+      "ano": 2026,
+      "tributo": "cbs",
+      "endpoint": "/dados-abertos/aliquota-uniao?data=2026-06-01",
+      "valor_leis_bps": 90,
+      "status_leis": "fixada_em_lei",
+      "http_status_calculadora": 200,
+      "valor_calculadora_bps": 90,
+      "concorda": true
+    },
+    {
+      "ano": 2026,
+      "tributo": "ibs_estadual",
+      "endpoint": "/dados-abertos/aliquota-uf?codigoUf=35&data=2026-06-01",
+      "valor_leis_bps": 10,
+      "status_leis": "fixada_em_lei",
+      "http_status_calculadora": 200,
+      "valor_calculadora_bps": 10,
+      "concorda": true
+    },
+    {
+      "ano": 2026,
+      "tributo": "ibs_municipal",
+      "endpoint": "/dados-abertos/aliquota-municipio?codigoMunicipio=3550308&data=2026-06-01",
+      "valor_leis_bps": 0,
+      "status_leis": "fixada_em_lei",
+      "http_status_calculadora": 200,
+      "valor_calculadora_bps": 0,
+      "concorda": true
+    },
+    {
+      "ano": 2027,
+      "tributo": "cbs",
+      "endpoint": "/dados-abertos/aliquota-uniao?data=2027-06-01",
+      "valor_leis_bps": null,
+      "status_leis": "pendente_resolucao_senado",
+      "http_status_calculadora": 404,
+      "valor_calculadora_bps": null,
+      "concorda": true
+    },
+    {
+      "ano": 2027,
+      "tributo": "ibs_estadual",
+      "endpoint": "/dados-abertos/aliquota-uf?codigoUf=35&data=2027-06-01",
+      "valor_leis_bps": 5,
+      "status_leis": "fixada_em_lei",
+      "http_status_calculadora": 404,
+      "valor_calculadora_bps": null,
+      "concorda": false
+    },
+    {
+      "ano": 2027,
+      "tributo": "ibs_municipal",
+      "endpoint": "/dados-abertos/aliquota-municipio?codigoMunicipio=3550308&data=2027-06-01",
+      "valor_leis_bps": 5,
+      "status_leis": "fixada_em_lei",
+      "http_status_calculadora": 404,
+      "valor_calculadora_bps": null,
+      "concorda": false
+    },
+    {
+      "ano": 2028,
+      "tributo": "cbs",
+      "endpoint": "/dados-abertos/aliquota-uniao?data=2028-06-01",
+      "valor_leis_bps": null,
+      "status_leis": "pendente_resolucao_senado",
+      "http_status_calculadora": 404,
+      "valor_calculadora_bps": null,
+      "concorda": true
+    },
+    {
+      "ano": 2028,
+      "tributo": "ibs_estadual",
+      "endpoint": "/dados-abertos/aliquota-uf?codigoUf=35&data=2028-06-01",
+      "valor_leis_bps": 5,
+      "status_leis": "fixada_em_lei",
+      "http_status_calculadora": 404,
+      "valor_calculadora_bps": null,
+      "concorda": false
+    },
+    {
+      "ano": 2028,
+      "tributo": "ibs_municipal",
+      "endpoint": "/dados-abertos/aliquota-municipio?codigoMunicipio=3550308&data=2028-06-01",
+      "valor_leis_bps": 5,
+      "status_leis": "fixada_em_lei",
+      "http_status_calculadora": 404,
+      "valor_calculadora_bps": null,
+      "concorda": false
+    }
+  ],
+  "vigencia_pis_cofins_base_calculo": [
+    {
+      "ano": 2026,
+      "pis_cofins_vigente_leis": true,
+      "pis_cofins_vigente_calculadora": true,
+      "base_rg_esperada_centavos": 90750000,
+      "base_rg_calculadora_centavos": 90750000,
+      "http_status_calculadora": 200,
+      "avisos_calculadora": [],
+      "concorda": true
+    },
+    {
+      "ano": 2027,
+      "pis_cofins_vigente_leis": false,
+      "pis_cofins_vigente_calculadora": false,
+      "base_rg_esperada_centavos": 100000000,
+      "base_rg_calculadora_centavos": 100000000,
+      "http_status_calculadora": 200,
+      "avisos_calculadora": [
+        "Campo vCOFINS não compõe as bases para o ano 2027 (vigência 2026–2026) e foi ignorado no cálculo",
+        "Campo vPIS não compõe as bases para o ano 2027 (vigência 2026–2026) e foi ignorado no cálculo"
+      ],
+      "concorda": true
+    },
+    {
+      "ano": 2028,
+      "pis_cofins_vigente_leis": false,
+      "pis_cofins_vigente_calculadora": false,
+      "base_rg_esperada_centavos": 100000000,
+      "base_rg_calculadora_centavos": 100000000,
+      "http_status_calculadora": 200,
+      "avisos_calculadora": [
+        "Campo vCOFINS não compõe as bases para o ano 2028 (vigência 2026–2026) e foi ignorado no cálculo",
+        "Campo vPIS não compõe as bases para o ano 2028 (vigência 2026–2026) e foi ignorado no cálculo"
+      ],
+      "concorda": true
+    }
+  ],
+  "cenarios": [
+    {
+      "id": "empresa-nova-servicos-r-menor-que-pis-cofins",
+      "descricao": "Empresa nova (servicos, regime regular, obrigacoes acessorias em dia em 2026) com parametro de exemplo r_CBS = 8,00% abaixo de PIS/Cofins de exemplo 9,25%",
+      "setor": "servicos (exemplo)",
+      "receita_anual_centavos": 100000000,
+      "anos": {
+        "2026": {
+          "ano": 2026,
+          "modo_calculadora": "autonomo",
+          "calculo_simulado": false,
+          "warning_dados_simulados": null,
+          "http_status": 200,
+          "leis": {
+            "aliquota_ibs_estadual_bps": 10,
+            "aliquota_ibs_municipal_bps": 0,
+            "aliquota_cbs_bps": 90,
+            "aliquota_ibs_cbs_nominal_bps": 100,
+            "valor_ibs_cbs_nominal_centavos": 1000000
+          },
+          "calculadora": {
+            "aliquota_ibs_estadual_bps": 10,
+            "aliquota_ibs_municipal_bps": 0,
+            "aliquota_cbs_bps": 90,
+            "aliquota_ibs_cbs_nominal_bps": 100,
+            "valor_ibs_cbs_nominal_centavos": 1000000
+          },
+          "comparacoes": [
+            {
+              "campo": "aliquota_ibs_estadual_bps",
+              "valor_leis": 10,
+              "valor_calculadora": 10,
+              "concorda": true
+            },
+            {
+              "campo": "aliquota_ibs_municipal_bps",
+              "valor_leis": 0,
+              "valor_calculadora": 0,
+              "concorda": true
+            },
+            {
+              "campo": "aliquota_cbs_bps",
+              "valor_leis": 90,
+              "valor_calculadora": 90,
+              "concorda": true
+            },
+            {
+              "campo": "aliquota_ibs_cbs_nominal_bps",
+              "valor_leis": 100,
+              "valor_calculadora": 100,
+              "concorda": true
+            },
+            {
+              "campo": "valor_ibs_cbs_nominal_centavos",
+              "valor_leis": 1000000,
+              "valor_calculadora": 1000000,
+              "concorda": true
+            }
+          ]
+        },
+        "2027": {
+          "ano": 2027,
+          "modo_calculadora": "simulado_aliquotas_nominais",
+          "calculo_simulado": true,
+          "warning_dados_simulados": "6",
+          "http_status": 200,
+          "leis": {
+            "aliquota_ibs_estadual_bps": 5,
+            "aliquota_ibs_municipal_bps": 5,
+            "aliquota_cbs_bps": 790,
+            "aliquota_ibs_cbs_nominal_bps": 800,
+            "valor_ibs_cbs_nominal_centavos": 8000000
+          },
+          "calculadora": {
+            "aliquota_ibs_estadual_bps": 5,
+            "aliquota_ibs_municipal_bps": 5,
+            "aliquota_cbs_bps": 790,
+            "aliquota_ibs_cbs_nominal_bps": 800,
+            "valor_ibs_cbs_nominal_centavos": 8000000
+          },
+          "comparacoes": [
+            {
+              "campo": "aliquota_ibs_estadual_bps",
+              "valor_leis": 5,
+              "valor_calculadora": 5,
+              "concorda": true
+            },
+            {
+              "campo": "aliquota_ibs_municipal_bps",
+              "valor_leis": 5,
+              "valor_calculadora": 5,
+              "concorda": true
+            },
+            {
+              "campo": "aliquota_cbs_bps",
+              "valor_leis": 790,
+              "valor_calculadora": 790,
+              "concorda": true
+            },
+            {
+              "campo": "aliquota_ibs_cbs_nominal_bps",
+              "valor_leis": 800,
+              "valor_calculadora": 800,
+              "concorda": true
+            },
+            {
+              "campo": "valor_ibs_cbs_nominal_centavos",
+              "valor_leis": 8000000,
+              "valor_calculadora": 8000000,
+              "concorda": true
+            }
+          ]
+        },
+        "2028": {
+          "ano": 2028,
+          "modo_calculadora": "simulado_aliquotas_nominais",
+          "calculo_simulado": true,
+          "warning_dados_simulados": "6",
+          "http_status": 200,
+          "leis": {
+            "aliquota_ibs_estadual_bps": 5,
+            "aliquota_ibs_municipal_bps": 5,
+            "aliquota_cbs_bps": 790,
+            "aliquota_ibs_cbs_nominal_bps": 800,
+            "valor_ibs_cbs_nominal_centavos": 8000000
+          },
+          "calculadora": {
+            "aliquota_ibs_estadual_bps": 5,
+            "aliquota_ibs_municipal_bps": 5,
+            "aliquota_cbs_bps": 790,
+            "aliquota_ibs_cbs_nominal_bps": 800,
+            "valor_ibs_cbs_nominal_centavos": 8000000
+          },
+          "comparacoes": [
+            {
+              "campo": "aliquota_ibs_estadual_bps",
+              "valor_leis": 5,
+              "valor_calculadora": 5,
+              "concorda": true
+            },
+            {
+              "campo": "aliquota_ibs_municipal_bps",
+              "valor_leis": 5,
+              "valor_calculadora": 5,
+              "concorda": true
+            },
+            {
+              "campo": "aliquota_cbs_bps",
+              "valor_leis": 790,
+              "valor_calculadora": 790,
+              "concorda": true
+            },
+            {
+              "campo": "aliquota_ibs_cbs_nominal_bps",
+              "valor_leis": 800,
+              "valor_calculadora": 800,
+              "concorda": true
+            },
+            {
+              "campo": "valor_ibs_cbs_nominal_centavos",
+              "valor_leis": 8000000,
+              "valor_calculadora": 8000000,
+              "concorda": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "empresa-nova-servicos-r-igual-a-pis-cofins",
+      "descricao": "Empresa nova (servicos, regime regular, obrigacoes acessorias em dia em 2026) no ponto de equilibrio de exemplo r_CBS = PIS/Cofins = 9,25%",
+      "setor": "servicos (exemplo)",
+      "receita_anual_centavos": 100000000,
+      "anos": {
+        "2026": {
+          "ano": 2026,
+          "modo_calculadora": "autonomo",
+          "calculo_simulado": false,
+          "warning_dados_simulados": null,
+          "http_status": 200,
+          "leis": {
+            "aliquota_ibs_estadual_bps": 10,
+            "aliquota_ibs_municipal_bps": 0,
+            "aliquota_cbs_bps": 90,
+            "aliquota_ibs_cbs_nominal_bps": 100,
+            "valor_ibs_cbs_nominal_centavos": 1000000
+          },
+          "calculadora": {
+            "aliquota_ibs_estadual_bps": 10,
+            "aliquota_ibs_municipal_bps": 0,
+            "aliquota_cbs_bps": 90,
+            "aliquota_ibs_cbs_nominal_bps": 100,
+            "valor_ibs_cbs_nominal_centavos": 1000000
+          },
+          "comparacoes": [
+            {
+              "campo": "aliquota_ibs_estadual_bps",
+              "valor_leis": 10,
+              "valor_calculadora": 10,
+              "concorda": true
+            },
+            {
+              "campo": "aliquota_ibs_municipal_bps",
+              "valor_leis": 0,
+              "valor_calculadora": 0,
+              "concorda": true
+            },
+            {
+              "campo": "aliquota_cbs_bps",
+              "valor_leis": 90,
+              "valor_calculadora": 90,
+              "concorda": true
+            },
+            {
+              "campo": "aliquota_ibs_cbs_nominal_bps",
+              "valor_leis": 100,
+              "valor_calculadora": 100,
+              "concorda": true
+            },
+            {
+              "campo": "valor_ibs_cbs_nominal_centavos",
+              "valor_leis": 1000000,
+              "valor_calculadora": 1000000,
+              "concorda": true
+            }
+          ]
+        },
+        "2027": {
+          "ano": 2027,
+          "modo_calculadora": "simulado_aliquotas_nominais",
+          "calculo_simulado": true,
+          "warning_dados_simulados": "6",
+          "http_status": 200,
+          "leis": {
+            "aliquota_ibs_estadual_bps": 5,
+            "aliquota_ibs_municipal_bps": 5,
+            "aliquota_cbs_bps": 915,
+            "aliquota_ibs_cbs_nominal_bps": 925,
+            "valor_ibs_cbs_nominal_centavos": 9250000
+          },
+          "calculadora": {
+            "aliquota_ibs_estadual_bps": 5,
+            "aliquota_ibs_municipal_bps": 5,
+            "aliquota_cbs_bps": 915,
+            "aliquota_ibs_cbs_nominal_bps": 925,
+            "valor_ibs_cbs_nominal_centavos": 9250000
+          },
+          "comparacoes": [
+            {
+              "campo": "aliquota_ibs_estadual_bps",
+              "valor_leis": 5,
+              "valor_calculadora": 5,
+              "concorda": true
+            },
+            {
+              "campo": "aliquota_ibs_municipal_bps",
+              "valor_leis": 5,
+              "valor_calculadora": 5,
+              "concorda": true
+            },
+            {
+              "campo": "aliquota_cbs_bps",
+              "valor_leis": 915,
+              "valor_calculadora": 915,
+              "concorda": true
+            },
+            {
+              "campo": "aliquota_ibs_cbs_nominal_bps",
+              "valor_leis": 925,
+              "valor_calculadora": 925,
+              "concorda": true
+            },
+            {
+              "campo": "valor_ibs_cbs_nominal_centavos",
+              "valor_leis": 9250000,
+              "valor_calculadora": 9250000,
+              "concorda": true
+            }
+          ]
+        },
+        "2028": {
+          "ano": 2028,
+          "modo_calculadora": "simulado_aliquotas_nominais",
+          "calculo_simulado": true,
+          "warning_dados_simulados": "6",
+          "http_status": 200,
+          "leis": {
+            "aliquota_ibs_estadual_bps": 5,
+            "aliquota_ibs_municipal_bps": 5,
+            "aliquota_cbs_bps": 915,
+            "aliquota_ibs_cbs_nominal_bps": 925,
+            "valor_ibs_cbs_nominal_centavos": 9250000
+          },
+          "calculadora": {
+            "aliquota_ibs_estadual_bps": 5,
+            "aliquota_ibs_municipal_bps": 5,
+            "aliquota_cbs_bps": 915,
+            "aliquota_ibs_cbs_nominal_bps": 925,
+            "valor_ibs_cbs_nominal_centavos": 9250000
+          },
+          "comparacoes": [
+            {
+              "campo": "aliquota_ibs_estadual_bps",
+              "valor_leis": 5,
+              "valor_calculadora": 5,
+              "concorda": true
+            },
+            {
+              "campo": "aliquota_ibs_municipal_bps",
+              "valor_leis": 5,
+              "valor_calculadora": 5,
+              "concorda": true
+            },
+            {
+              "campo": "aliquota_cbs_bps",
+              "valor_leis": 915,
+              "valor_calculadora": 915,
+              "concorda": true
+            },
+            {
+              "campo": "aliquota_ibs_cbs_nominal_bps",
+              "valor_leis": 925,
+              "valor_calculadora": 925,
+              "concorda": true
+            },
+            {
+              "campo": "valor_ibs_cbs_nominal_centavos",
+              "valor_leis": 9250000,
+              "valor_calculadora": 9250000,
+              "concorda": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "empresa-nova-servicos-r-maior-que-pis-cofins",
+      "descricao": "Empresa nova (servicos, regime regular, obrigacoes acessorias em dia em 2026) com parametro de exemplo r_CBS = 10,00% acima de PIS/Cofins de exemplo 3,65%",
+      "setor": "servicos (exemplo)",
+      "receita_anual_centavos": 100000000,
+      "anos": {
+        "2026": {
+          "ano": 2026,
+          "modo_calculadora": "autonomo",
+          "calculo_simulado": false,
+          "warning_dados_simulados": null,
+          "http_status": 200,
+          "leis": {
+            "aliquota_ibs_estadual_bps": 10,
+            "aliquota_ibs_municipal_bps": 0,
+            "aliquota_cbs_bps": 90,
+            "aliquota_ibs_cbs_nominal_bps": 100,
+            "valor_ibs_cbs_nominal_centavos": 1000000
+          },
+          "calculadora": {
+            "aliquota_ibs_estadual_bps": 10,
+            "aliquota_ibs_municipal_bps": 0,
+            "aliquota_cbs_bps": 90,
+            "aliquota_ibs_cbs_nominal_bps": 100,
+            "valor_ibs_cbs_nominal_centavos": 1000000
+          },
+          "comparacoes": [
+            {
+              "campo": "aliquota_ibs_estadual_bps",
+              "valor_leis": 10,
+              "valor_calculadora": 10,
+              "concorda": true
+            },
+            {
+              "campo": "aliquota_ibs_municipal_bps",
+              "valor_leis": 0,
+              "valor_calculadora": 0,
+              "concorda": true
+            },
+            {
+              "campo": "aliquota_cbs_bps",
+              "valor_leis": 90,
+              "valor_calculadora": 90,
+              "concorda": true
+            },
+            {
+              "campo": "aliquota_ibs_cbs_nominal_bps",
+              "valor_leis": 100,
+              "valor_calculadora": 100,
+              "concorda": true
+            },
+            {
+              "campo": "valor_ibs_cbs_nominal_centavos",
+              "valor_leis": 1000000,
+              "valor_calculadora": 1000000,
+              "concorda": true
+            }
+          ]
+        },
+        "2027": {
+          "ano": 2027,
+          "modo_calculadora": "simulado_aliquotas_nominais",
+          "calculo_simulado": true,
+          "warning_dados_simulados": "6",
+          "http_status": 200,
+          "leis": {
+            "aliquota_ibs_estadual_bps": 5,
+            "aliquota_ibs_municipal_bps": 5,
+            "aliquota_cbs_bps": 990,
+            "aliquota_ibs_cbs_nominal_bps": 1000,
+            "valor_ibs_cbs_nominal_centavos": 10000000
+          },
+          "calculadora": {
+            "aliquota_ibs_estadual_bps": 5,
+            "aliquota_ibs_municipal_bps": 5,
+            "aliquota_cbs_bps": 990,
+            "aliquota_ibs_cbs_nominal_bps": 1000,
+            "valor_ibs_cbs_nominal_centavos": 10000000
+          },
+          "comparacoes": [
+            {
+              "campo": "aliquota_ibs_estadual_bps",
+              "valor_leis": 5,
+              "valor_calculadora": 5,
+              "concorda": true
+            },
+            {
+              "campo": "aliquota_ibs_municipal_bps",
+              "valor_leis": 5,
+              "valor_calculadora": 5,
+              "concorda": true
+            },
+            {
+              "campo": "aliquota_cbs_bps",
+              "valor_leis": 990,
+              "valor_calculadora": 990,
+              "concorda": true
+            },
+            {
+              "campo": "aliquota_ibs_cbs_nominal_bps",
+              "valor_leis": 1000,
+              "valor_calculadora": 1000,
+              "concorda": true
+            },
+            {
+              "campo": "valor_ibs_cbs_nominal_centavos",
+              "valor_leis": 10000000,
+              "valor_calculadora": 10000000,
+              "concorda": true
+            }
+          ]
+        },
+        "2028": {
+          "ano": 2028,
+          "modo_calculadora": "simulado_aliquotas_nominais",
+          "calculo_simulado": true,
+          "warning_dados_simulados": "6",
+          "http_status": 200,
+          "leis": {
+            "aliquota_ibs_estadual_bps": 5,
+            "aliquota_ibs_municipal_bps": 5,
+            "aliquota_cbs_bps": 990,
+            "aliquota_ibs_cbs_nominal_bps": 1000,
+            "valor_ibs_cbs_nominal_centavos": 10000000
+          },
+          "calculadora": {
+            "aliquota_ibs_estadual_bps": 5,
+            "aliquota_ibs_municipal_bps": 5,
+            "aliquota_cbs_bps": 990,
+            "aliquota_ibs_cbs_nominal_bps": 1000,
+            "valor_ibs_cbs_nominal_centavos": 10000000
+          },
+          "comparacoes": [
+            {
+              "campo": "aliquota_ibs_estadual_bps",
+              "valor_leis": 5,
+              "valor_calculadora": 5,
+              "concorda": true
+            },
+            {
+              "campo": "aliquota_ibs_municipal_bps",
+              "valor_leis": 5,
+              "valor_calculadora": 5,
+              "concorda": true
+            },
+            {
+              "campo": "aliquota_cbs_bps",
+              "valor_leis": 990,
+              "valor_calculadora": 990,
+              "concorda": true
+            },
+            {
+              "campo": "aliquota_ibs_cbs_nominal_bps",
+              "valor_leis": 1000,
+              "valor_calculadora": 1000,
+              "concorda": true
+            },
+            {
+              "campo": "valor_ibs_cbs_nominal_centavos",
+              "valor_leis": 10000000,
+              "valor_calculadora": 10000000,
+              "concorda": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "empresa-nova-industria-produto-sem-zfm-ipi-zerado-2027",
+      "descricao": "Empresa nova industrial com produto sem industrializacao incentivada na ZFM (regime regular, obrigacoes acessorias em dia em 2026) com parametros de exemplo r_CBS = 9,00%, PIS/Cofins = 9,25% e IPI = 5,00% zerado em 2027",
+      "setor": "industria - produto sem industrializacao incentivada na ZFM (exemplo)",
+      "receita_anual_centavos": 100000000,
+      "anos": {
+        "2026": {
+          "ano": 2026,
+          "modo_calculadora": "autonomo",
+          "calculo_simulado": false,
+          "warning_dados_simulados": null,
+          "http_status": 200,
+          "leis": {
+            "aliquota_ibs_estadual_bps": 10,
+            "aliquota_ibs_municipal_bps": 0,
+            "aliquota_cbs_bps": 90,
+            "aliquota_ibs_cbs_nominal_bps": 100,
+            "valor_ibs_cbs_nominal_centavos": 1000000
+          },
+          "calculadora": {
+            "aliquota_ibs_estadual_bps": 10,
+            "aliquota_ibs_municipal_bps": 0,
+            "aliquota_cbs_bps": 90,
+            "aliquota_ibs_cbs_nominal_bps": 100,
+            "valor_ibs_cbs_nominal_centavos": 1000000
+          },
+          "comparacoes": [
+            {
+              "campo": "aliquota_ibs_estadual_bps",
+              "valor_leis": 10,
+              "valor_calculadora": 10,
+              "concorda": true
+            },
+            {
+              "campo": "aliquota_ibs_municipal_bps",
+              "valor_leis": 0,
+              "valor_calculadora": 0,
+              "concorda": true
+            },
+            {
+              "campo": "aliquota_cbs_bps",
+              "valor_leis": 90,
+              "valor_calculadora": 90,
+              "concorda": true
+            },
+            {
+              "campo": "aliquota_ibs_cbs_nominal_bps",
+              "valor_leis": 100,
+              "valor_calculadora": 100,
+              "concorda": true
+            },
+            {
+              "campo": "valor_ibs_cbs_nominal_centavos",
+              "valor_leis": 1000000,
+              "valor_calculadora": 1000000,
+              "concorda": true
+            }
+          ]
+        },
+        "2027": {
+          "ano": 2027,
+          "modo_calculadora": "simulado_aliquotas_nominais",
+          "calculo_simulado": true,
+          "warning_dados_simulados": "6",
+          "http_status": 200,
+          "leis": {
+            "aliquota_ibs_estadual_bps": 5,
+            "aliquota_ibs_municipal_bps": 5,
+            "aliquota_cbs_bps": 890,
+            "aliquota_ibs_cbs_nominal_bps": 900,
+            "valor_ibs_cbs_nominal_centavos": 9000000
+          },
+          "calculadora": {
+            "aliquota_ibs_estadual_bps": 5,
+            "aliquota_ibs_municipal_bps": 5,
+            "aliquota_cbs_bps": 890,
+            "aliquota_ibs_cbs_nominal_bps": 900,
+            "valor_ibs_cbs_nominal_centavos": 9000000
+          },
+          "comparacoes": [
+            {
+              "campo": "aliquota_ibs_estadual_bps",
+              "valor_leis": 5,
+              "valor_calculadora": 5,
+              "concorda": true
+            },
+            {
+              "campo": "aliquota_ibs_municipal_bps",
+              "valor_leis": 5,
+              "valor_calculadora": 5,
+              "concorda": true
+            },
+            {
+              "campo": "aliquota_cbs_bps",
+              "valor_leis": 890,
+              "valor_calculadora": 890,
+              "concorda": true
+            },
+            {
+              "campo": "aliquota_ibs_cbs_nominal_bps",
+              "valor_leis": 900,
+              "valor_calculadora": 900,
+              "concorda": true
+            },
+            {
+              "campo": "valor_ibs_cbs_nominal_centavos",
+              "valor_leis": 9000000,
+              "valor_calculadora": 9000000,
+              "concorda": true
+            }
+          ]
+        },
+        "2028": {
+          "ano": 2028,
+          "modo_calculadora": "simulado_aliquotas_nominais",
+          "calculo_simulado": true,
+          "warning_dados_simulados": "6",
+          "http_status": 200,
+          "leis": {
+            "aliquota_ibs_estadual_bps": 5,
+            "aliquota_ibs_municipal_bps": 5,
+            "aliquota_cbs_bps": 890,
+            "aliquota_ibs_cbs_nominal_bps": 900,
+            "valor_ibs_cbs_nominal_centavos": 9000000
+          },
+          "calculadora": {
+            "aliquota_ibs_estadual_bps": 5,
+            "aliquota_ibs_municipal_bps": 5,
+            "aliquota_cbs_bps": 890,
+            "aliquota_ibs_cbs_nominal_bps": 900,
+            "valor_ibs_cbs_nominal_centavos": 9000000
+          },
+          "comparacoes": [
+            {
+              "campo": "aliquota_ibs_estadual_bps",
+              "valor_leis": 5,
+              "valor_calculadora": 5,
+              "concorda": true
+            },
+            {
+              "campo": "aliquota_ibs_municipal_bps",
+              "valor_leis": 5,
+              "valor_calculadora": 5,
+              "concorda": true
+            },
+            {
+              "campo": "aliquota_cbs_bps",
+              "valor_leis": 890,
+              "valor_calculadora": 890,
+              "concorda": true
+            },
+            {
+              "campo": "aliquota_ibs_cbs_nominal_bps",
+              "valor_leis": 900,
+              "valor_calculadora": 900,
+              "concorda": true
+            },
+            {
+              "campo": "valor_ibs_cbs_nominal_centavos",
+              "valor_leis": 9000000,
+              "valor_calculadora": 9000000,
+              "concorda": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "empresa-nova-sem-dispensa-com-compensacao-2026",
+      "descricao": "Empresa nova (regime regular, sem dispensa em 2026: recolhe 1,00% de IBS+CBS e compensa com PIS/Cofins de exemplo 9,25% no mesmo periodo, contra r_CBS de exemplo 8,50% em 2027)",
+      "setor": "comercio (exemplo)",
+      "receita_anual_centavos": 100000000,
+      "anos": {
+        "2026": {
+          "ano": 2026,
+          "modo_calculadora": "autonomo",
+          "calculo_simulado": false,
+          "warning_dados_simulados": null,
+          "http_status": 200,
+          "leis": {
+            "aliquota_ibs_estadual_bps": 10,
+            "aliquota_ibs_municipal_bps": 0,
+            "aliquota_cbs_bps": 90,
+            "aliquota_ibs_cbs_nominal_bps": 100,
+            "valor_ibs_cbs_nominal_centavos": 1000000
+          },
+          "calculadora": {
+            "aliquota_ibs_estadual_bps": 10,
+            "aliquota_ibs_municipal_bps": 0,
+            "aliquota_cbs_bps": 90,
+            "aliquota_ibs_cbs_nominal_bps": 100,
+            "valor_ibs_cbs_nominal_centavos": 1000000
+          },
+          "comparacoes": [
+            {
+              "campo": "aliquota_ibs_estadual_bps",
+              "valor_leis": 10,
+              "valor_calculadora": 10,
+              "concorda": true
+            },
+            {
+              "campo": "aliquota_ibs_municipal_bps",
+              "valor_leis": 0,
+              "valor_calculadora": 0,
+              "concorda": true
+            },
+            {
+              "campo": "aliquota_cbs_bps",
+              "valor_leis": 90,
+              "valor_calculadora": 90,
+              "concorda": true
+            },
+            {
+              "campo": "aliquota_ibs_cbs_nominal_bps",
+              "valor_leis": 100,
+              "valor_calculadora": 100,
+              "concorda": true
+            },
+            {
+              "campo": "valor_ibs_cbs_nominal_centavos",
+              "valor_leis": 1000000,
+              "valor_calculadora": 1000000,
+              "concorda": true
+            }
+          ]
+        },
+        "2027": {
+          "ano": 2027,
+          "modo_calculadora": "simulado_aliquotas_nominais",
+          "calculo_simulado": true,
+          "warning_dados_simulados": "6",
+          "http_status": 200,
+          "leis": {
+            "aliquota_ibs_estadual_bps": 5,
+            "aliquota_ibs_municipal_bps": 5,
+            "aliquota_cbs_bps": 840,
+            "aliquota_ibs_cbs_nominal_bps": 850,
+            "valor_ibs_cbs_nominal_centavos": 8500000
+          },
+          "calculadora": {
+            "aliquota_ibs_estadual_bps": 5,
+            "aliquota_ibs_municipal_bps": 5,
+            "aliquota_cbs_bps": 840,
+            "aliquota_ibs_cbs_nominal_bps": 850,
+            "valor_ibs_cbs_nominal_centavos": 8500000
+          },
+          "comparacoes": [
+            {
+              "campo": "aliquota_ibs_estadual_bps",
+              "valor_leis": 5,
+              "valor_calculadora": 5,
+              "concorda": true
+            },
+            {
+              "campo": "aliquota_ibs_municipal_bps",
+              "valor_leis": 5,
+              "valor_calculadora": 5,
+              "concorda": true
+            },
+            {
+              "campo": "aliquota_cbs_bps",
+              "valor_leis": 840,
+              "valor_calculadora": 840,
+              "concorda": true
+            },
+            {
+              "campo": "aliquota_ibs_cbs_nominal_bps",
+              "valor_leis": 850,
+              "valor_calculadora": 850,
+              "concorda": true
+            },
+            {
+              "campo": "valor_ibs_cbs_nominal_centavos",
+              "valor_leis": 8500000,
+              "valor_calculadora": 8500000,
+              "concorda": true
+            }
+          ]
+        },
+        "2028": {
+          "ano": 2028,
+          "modo_calculadora": "simulado_aliquotas_nominais",
+          "calculo_simulado": true,
+          "warning_dados_simulados": "6",
+          "http_status": 200,
+          "leis": {
+            "aliquota_ibs_estadual_bps": 5,
+            "aliquota_ibs_municipal_bps": 5,
+            "aliquota_cbs_bps": 840,
+            "aliquota_ibs_cbs_nominal_bps": 850,
+            "valor_ibs_cbs_nominal_centavos": 8500000
+          },
+          "calculadora": {
+            "aliquota_ibs_estadual_bps": 5,
+            "aliquota_ibs_municipal_bps": 5,
+            "aliquota_cbs_bps": 840,
+            "aliquota_ibs_cbs_nominal_bps": 850,
+            "valor_ibs_cbs_nominal_centavos": 8500000
+          },
+          "comparacoes": [
+            {
+              "campo": "aliquota_ibs_estadual_bps",
+              "valor_leis": 5,
+              "valor_calculadora": 5,
+              "concorda": true
+            },
+            {
+              "campo": "aliquota_ibs_municipal_bps",
+              "valor_leis": 5,
+              "valor_calculadora": 5,
+              "concorda": true
+            },
+            {
+              "campo": "aliquota_cbs_bps",
+              "valor_leis": 840,
+              "valor_calculadora": 840,
+              "concorda": true
+            },
+            {
+              "campo": "aliquota_ibs_cbs_nominal_bps",
+              "valor_leis": 850,
+              "valor_calculadora": 850,
+              "concorda": true
+            },
+            {
+              "campo": "valor_ibs_cbs_nominal_centavos",
+              "valor_leis": 8500000,
+              "valor_calculadora": 8500000,
+              "concorda": true
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "divergencias": [
+    {
+      "cenario": "dados-abertos-ibs_estadual-2027",
+      "valor_leis": "5 bps (0,05%)",
+      "valor_calculadora": "HTTP 404 (aliquota-nao-encontrada)",
+      "conta": "consulta autonoma GET /dados-abertos/aliquota-uf?codigoUf=35&data=2027-06-01",
+      "motivo": "Calculadora 1.7.3 (migracao V0053) removeu da tabela ALIQUOTA_REFERENCIA todos os registros posteriores a 2026-12-31, inclusive ibs_estadual de 0,05% fixado em lei para 2027-2028; exige envio manual em aliquotasNominais no POST /regime-geral (calculoSimulado=true)",
+      "texto_oficial": "\"Em 2027 e 2028, o imposto previsto no art. 156-A da Constituição Federal será cobrado à alíquota estadual de 0,05% (cinco centésimos por cento) e à alíquota municipal de 0,05% (cinco centésimos por cento).\" (ADCT, art. 127, caput, incluído pela EC 132/2023); \"Em relação aos fatos geradores ocorridos de 1º de janeiro de 2027 a 31 de dezembro de 2028, o IBS será cobrado à alíquota estadual de 0,05% (cinco centésimos por cento) e à alíquota municipal de 0,05% (cinco centésimos por cento).\" (LC 214/2025, art. 344, caput)",
+      "fonte": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm | https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm",
+      "auditado": "nao"
+    },
+    {
+      "cenario": "dados-abertos-ibs_municipal-2027",
+      "valor_leis": "5 bps (0,05%)",
+      "valor_calculadora": "HTTP 404 (aliquota-nao-encontrada)",
+      "conta": "consulta autonoma GET /dados-abertos/aliquota-municipio?codigoMunicipio=3550308&data=2027-06-01",
+      "motivo": "Calculadora 1.7.3 (migracao V0053) removeu da tabela ALIQUOTA_REFERENCIA todos os registros posteriores a 2026-12-31, inclusive ibs_municipal de 0,05% fixado em lei para 2027-2028; exige envio manual em aliquotasNominais no POST /regime-geral (calculoSimulado=true)",
+      "texto_oficial": "\"Em 2027 e 2028, o imposto previsto no art. 156-A da Constituição Federal será cobrado à alíquota estadual de 0,05% (cinco centésimos por cento) e à alíquota municipal de 0,05% (cinco centésimos por cento).\" (ADCT, art. 127, caput, incluído pela EC 132/2023); \"Em relação aos fatos geradores ocorridos de 1º de janeiro de 2027 a 31 de dezembro de 2028, o IBS será cobrado à alíquota estadual de 0,05% (cinco centésimos por cento) e à alíquota municipal de 0,05% (cinco centésimos por cento).\" (LC 214/2025, art. 344, caput)",
+      "fonte": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm | https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm",
+      "auditado": "nao"
+    },
+    {
+      "cenario": "dados-abertos-ibs_estadual-2028",
+      "valor_leis": "5 bps (0,05%)",
+      "valor_calculadora": "HTTP 404 (aliquota-nao-encontrada)",
+      "conta": "consulta autonoma GET /dados-abertos/aliquota-uf?codigoUf=35&data=2028-06-01",
+      "motivo": "Calculadora 1.7.3 (migracao V0053) removeu da tabela ALIQUOTA_REFERENCIA todos os registros posteriores a 2026-12-31, inclusive ibs_estadual de 0,05% fixado em lei para 2027-2028; exige envio manual em aliquotasNominais no POST /regime-geral (calculoSimulado=true)",
+      "texto_oficial": "\"Em 2027 e 2028, o imposto previsto no art. 156-A da Constituição Federal será cobrado à alíquota estadual de 0,05% (cinco centésimos por cento) e à alíquota municipal de 0,05% (cinco centésimos por cento).\" (ADCT, art. 127, caput, incluído pela EC 132/2023); \"Em relação aos fatos geradores ocorridos de 1º de janeiro de 2027 a 31 de dezembro de 2028, o IBS será cobrado à alíquota estadual de 0,05% (cinco centésimos por cento) e à alíquota municipal de 0,05% (cinco centésimos por cento).\" (LC 214/2025, art. 344, caput)",
+      "fonte": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm | https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm",
+      "auditado": "nao"
+    },
+    {
+      "cenario": "dados-abertos-ibs_municipal-2028",
+      "valor_leis": "5 bps (0,05%)",
+      "valor_calculadora": "HTTP 404 (aliquota-nao-encontrada)",
+      "conta": "consulta autonoma GET /dados-abertos/aliquota-municipio?codigoMunicipio=3550308&data=2028-06-01",
+      "motivo": "Calculadora 1.7.3 (migracao V0053) removeu da tabela ALIQUOTA_REFERENCIA todos os registros posteriores a 2026-12-31, inclusive ibs_municipal de 0,05% fixado em lei para 2027-2028; exige envio manual em aliquotasNominais no POST /regime-geral (calculoSimulado=true)",
+      "texto_oficial": "\"Em 2027 e 2028, o imposto previsto no art. 156-A da Constituição Federal será cobrado à alíquota estadual de 0,05% (cinco centésimos por cento) e à alíquota municipal de 0,05% (cinco centésimos por cento).\" (ADCT, art. 127, caput, incluído pela EC 132/2023); \"Em relação aos fatos geradores ocorridos de 1º de janeiro de 2027 a 31 de dezembro de 2028, o IBS será cobrado à alíquota estadual de 0,05% (cinco centésimos por cento) e à alíquota municipal de 0,05% (cinco centésimos por cento).\" (LC 214/2025, art. 344, caput)",
+      "fonte": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm | https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm",
+      "auditado": "nao"
+    }
+  ]
+}
