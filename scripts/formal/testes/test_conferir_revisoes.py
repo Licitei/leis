@@ -77,13 +77,17 @@ def run_cli(arquivo: Path, *args: str) -> subprocess.CompletedProcess[str]:
     )
 
 
-class TestRevisaoDocEEsqueleto(unittest.TestCase):
-    def test_arquivos_existem_e_jsonl_inicialmente_vazio(self) -> None:
+class TestRevisaoDocERodada1(unittest.TestCase):
+    def test_arquivos_existem_e_rodada1_registrada(self) -> None:
         self.assertTrue(REVISAO_MD.is_file(), "REVISAO.md deve existir na raiz")
         self.assertTrue(REVISOES_JSONL.is_file(), "revisoes.jsonl deve existir")
         self.assertTrue(SCRIPT.is_file(), "conferir_revisoes.py deve existir")
         linhas = [l for l in REVISOES_JSONL.read_text(encoding="utf-8").splitlines() if l.strip()]
-        self.assertEqual(linhas, [], "revisoes.jsonl inicial deve ter 0 linhas")
+        self.assertEqual(
+            len(linhas),
+            20,
+            "revisoes.jsonl deve conter as 20 leituras da 1ª rodada (10 regras × A/B)",
+        )
 
     def test_conferir_repo_padrao_passa(self) -> None:
         proc = subprocess.run(
@@ -93,7 +97,53 @@ class TestRevisaoDocEEsqueleto(unittest.TestCase):
             cwd=RAIZ,
         )
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+        self.assertIn("20 leitura(s), 10 regra(s)", proc.stdout)
         self.assertIn("0 erro(s)", proc.stdout)
+        self.assertIn("BLOQUEADA (ec132-adct127-pu-cbs)", proc.stdout)
+        self.assertIn(
+            "divergência entre A ('divergente') e B ('conforme')",
+            proc.stdout,
+        )
+
+        # Verifica a matriz exata A/B de todas as 10 regras no JSONL versionado
+        # (evita falso positivo quando --conferir roda sem --textos-oficiais).
+        regs = [
+            json.loads(l)
+            for l in REVISOES_JSONL.read_text(encoding="utf-8").splitlines()
+            if l.strip()
+        ]
+        por_regra: dict[str, dict[str, dict[str, str]]] = {}
+        for r in regs:
+            por_regra.setdefault(r["id_regra"], {})[r["leitura"]] = r
+        self.assertEqual(len(por_regra), 10)
+        self.assertIn("ec132-adct127-pu-cbs", por_regra)
+
+        elegiveis_sem_texto = 0
+        for rid, par in por_regra.items():
+            self.assertEqual(set(par.keys()), {"A", "B"}, rid)
+            self.assertEqual(par["A"]["reviewer_model"], "opencode-go/gpt-6-luna")
+            self.assertEqual(par["B"]["reviewer_model"], "opencode-go/deepseek-v4-pro")
+            if rid == "ec132-adct127-pu-cbs":
+                self.assertEqual(par["A"]["veredito"], "divergente")
+                self.assertEqual(par["B"]["veredito"], "conforme")
+            else:
+                self.assertEqual(par["A"]["veredito"], "conforme", rid)
+                self.assertEqual(par["B"]["veredito"], "conforme", rid)
+                elegiveis_sem_texto += 1
+        self.assertEqual(elegiveis_sem_texto, 9)
+
+        # Se os textos oficiais em cache estiverem presentes localmente, confirma 9 elegiveis e 1 bloqueada.
+        cache_oficiais = Path.home() / ".cache" / "ci-tmp" / "leis-p5-oficiais"
+        if (cache_oficiais / "emc132.txt").is_file() and (cache_oficiais / "lcp214.txt").is_file():
+            proc_of = subprocess.run(
+                [sys.executable, str(SCRIPT), "--conferir", "--textos-oficiais", str(cache_oficiais)],
+                capture_output=True,
+                text=True,
+                cwd=RAIZ,
+            )
+            self.assertEqual(proc_of.returncode, 0, proc_of.stdout + proc_of.stderr)
+            self.assertIn("9 elegível(is) para revisado-por-ia, 1 bloqueada(s)/incompleta(s), 0 erro(s)", proc_of.stdout)
+            self.assertIn("BLOQUEADA (ec132-adct127-pu-cbs): leitura A com veredito 'divergente', divergência entre A ('divergente') e B ('conforme')", proc_of.stdout)
 
     def test_declaracoes_obrigatorias_em_revisao_md(self) -> None:
         texto = REVISAO_MD.read_text(encoding="utf-8")
@@ -125,11 +175,14 @@ class TestRevisaoDocEEsqueleto(unittest.TestCase):
         for v in ("conforme", "divergente", "ambiguo"):
             self.assertIn(v, texto)
 
-        # Secao explicita de itens abertos / divergencias inicialmente vazia
+        # Secao explicita de itens abertos / divergencias com o item da 1ª rodada
         self.assertIn("## Itens abertos e divergências", texto)
         pos_secao = texto.index("## Itens abertos e divergências")
         cauda = texto[pos_secao:]
-        self.assertIn("nenhum item aberto", cauda.lower())
+        self.assertIn("ec132-adct127-pu-cbs", cauda)
+        self.assertIn("bloqueada", cauda.lower())
+        self.assertIn("divergente", cauda.lower())
+        self.assertIn("conforme", cauda.lower())
 
     def test_revisao_md_sem_termos_proibidos_e_links_validos(self) -> None:
         texto = REVISAO_MD.read_text(encoding="utf-8")
