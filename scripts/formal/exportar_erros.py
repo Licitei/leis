@@ -74,7 +74,7 @@ METODO_DESCRICAO = {
 }
 COLUNAS = [
     "ref", "tipo", "esfera", "norma", "trecho", "evidencia", "fonte_url",
-    "introduzido_por", "corrigido_depois", "origem", "metodo", "status_norma",
+    "introduzido_por", "palavras_por", "corrigido_depois", "origem", "metodo", "status_norma",
 ]
 
 
@@ -111,7 +111,7 @@ def contar(registros: list[dict], acervo: dict, status: dict[str, str]) -> dict:
         d["total"] = sum(d[v] for v in VEREDITOS)
         d["confirmados_unicos"] = len({chave(r) for r in conf if r["tipo"] == t})
         d["metodo"] = metodo(t)
-    campos = ["fonte_url", "evidencia", "introduzido_por", "corrigido_depois", "origem"]
+    campos = ["fonte_url", "evidencia", "introduzido_por", "palavras_por", "corrigido_depois", "origem"]
     return {
         "acervo": acervo,
         "dourado": {
@@ -127,6 +127,9 @@ def contar(registros: list[dict], acervo: dict, status: dict[str, str]) -> dict:
             "por_esfera": dict(sorted(Counter(r["esfera"] for r in conf).items())),
             "por_metodo": dict(sorted(Counter(metodo(r["tipo"]) for r in conf).items())),
             "por_origem": dict(sorted(Counter(r.get("origem") or "sem origem" for r in conf).items())),
+            "por_palavras_por": dict(
+                sorted(Counter(r.get("palavras_por") or "nao-determinado" for r in conf).items())
+            ),
             "cobertura_campos": {c: sum(1 for r in conf if preenchido(r, c)) for c in campos},
             "status_norma": dict(
                 sorted(Counter(status.get(r["norma_arquivo"], "nao-informada") for r in conf).items())
@@ -149,6 +152,7 @@ def linhas_csv(registros: list[dict], status: dict[str, str]) -> list[dict]:
             "evidencia": r.get("evidencia") or "",
             "fonte_url": r.get("fonte_url") or "",
             "introduzido_por": r.get("introduzido_por") or "",
+            "palavras_por": r.get("palavras_por") or "nao-determinado",
             "corrigido_depois": "" if r.get("corrigido_depois") in (None, "desconhecido") else r["corrigido_depois"],
             "origem": r.get("origem") or "",
             "metodo": metodo(r["tipo"]),
@@ -249,6 +253,23 @@ def gerar_erros_md(c: dict, linhas: list[dict]) -> str:
         "conversão (a cópia local errou e a fonte oficial não) não entra nesta lista: fica no dourado",
         f"com veredito `erro-de-captura` ({fmt(pv['erro-de-captura'])} registros).",
         "",
+        "### Autoria das palavras (`palavras_por`)",
+        "",
+        "| Classificação | Registros confirmados |",
+        "|---|---:|",
+    ]
+    for classe, n in e["por_palavras_por"].items():
+        out.append(f"| `{classe}` | {n} |")
+    out += [
+        "",
+        "`palavras_por` distingue quando as palavras do trecho vêm da `redacao-original` da própria norma",
+        "(comprovada positivamente por publicação original, diário oficial, `introduzido_por` identificando",
+        "inequivocamente a própria norma ou evidência explícita de texto/publicação original) ou de",
+        "`ato-alterador` posterior (comprovado por nota editorial de redação/inclusão ou `introduzido_por`",
+        "apontando para ato alterador sem conflito com prova de edição original). Casos sem prova positiva",
+        "no próprio dispositivo/edição — inclusive compilações sem nota no dispositivo — ficam em",
+        "`nao-determinado`.",
+        "",
         "## Situação da norma",
         "",
         "`status_norma` vem de [`results/status-normas.json`](results/status-normas.json), gerado por",
@@ -267,14 +288,14 @@ def gerar_erros_md(c: dict, linhas: list[dict]) -> str:
         "",
         "## Lista",
         "",
-        "| Ref | Tipo | Esfera | Norma | Trecho | Fonte | Introduzido por | Corrigido depois | Origem | Método | Status da norma |",
-        "|---|---|---|---|---|---|---|---|---|---|---|",
+        "| Ref | Tipo | Esfera | Norma | Trecho | Fonte | Introduzido por | Palavras por | Corrigido depois | Origem | Método | Status da norma |",
+        "|---|---|---|---|---|---|---|---|---|---|---|---|",
     ]
     for l in linhas:
         fonte = f"[fonte]({l['fonte_url']})" if l["fonte_url"] else ""
         out.append(
             f"| {l['ref']} | `{l['tipo']}` | {l['esfera']} | [{celula(Path(l['norma']).stem)}]({l['norma']}) | "
-            f"{celula(l['trecho'], 160)} | {fonte} | {celula(l['introduzido_por'], 80)} | "
+            f"{celula(l['trecho'], 160)} | {fonte} | {celula(l['introduzido_por'], 80)} | {l['palavras_por']} | "
             f"{celula(l['corrigido_depois'], 80)} | {l['origem']} | {l['metodo']} | {l['status_norma']} |"
         )
     out += ["", "A evidência completa de cada registro está no CSV e no dourado."]

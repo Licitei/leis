@@ -474,12 +474,12 @@
     }
   },
   "dourado": {
-    "registros": 788,
-    "registros_unicos": 776,
+    "registros": 834,
+    "registros_unicos": 822,
     "por_veredito": {
-      "confirmado": 662,
-      "falso-positivo": 82,
-      "erro-de-captura": 42,
+      "confirmado": 706,
+      "falso-positivo": 83,
+      "erro-de-captura": 43,
       "inconclusivo": 2
     },
     "por_tipo": {
@@ -591,20 +591,29 @@
         "confirmados_unicos": 68,
         "metodo": "regex"
       },
-      "remissao-nao-vigente": {
-        "confirmado": 3,
+      "interna-revogada": {
+        "confirmado": 41,
         "falso-positivo": 0,
         "erro-de-captura": 0,
         "inconclusivo": 0,
-        "total": 3,
-        "confirmados_unicos": 3,
+        "total": 41,
+        "confirmados_unicos": 41,
+        "metodo": "regex"
+      },
+      "remissao-nao-vigente": {
+        "confirmado": 6,
+        "falso-positivo": 1,
+        "erro-de-captura": 1,
+        "inconclusivo": 0,
+        "total": 8,
+        "confirmados_unicos": 6,
         "metodo": "regex"
       }
     }
   },
   "erros_confirmados": {
-    "registros": 662,
-    "unicos": 653,
+    "registros": 706,
+    "unicos": 697,
     "por_tipo": {
       "citacao-data": 170,
       "condicao-impossivel": 1,
@@ -614,32 +623,39 @@
       "faixas-lacuna-fronteira": 15,
       "interna-deslocada": 14,
       "interna-inexistente": 68,
-      "remissao-nao-vigente": 3
+      "interna-revogada": 41,
+      "remissao-nao-vigente": 6
     },
     "por_esfera": {
-      "estadual": 311,
-      "federal": 304,
+      "estadual": 325,
+      "federal": 334,
       "municipal": 47
     },
     "por_metodo": {
       "SMT": 16,
-      "regex": 646
+      "regex": 690
     },
     "por_origem": {
       "lei": 212,
-      "sem origem": 450
+      "sem origem": 494
+    },
+    "por_palavras_por": {
+      "ato-alterador": 32,
+      "nao-determinado": 348,
+      "redacao-original": 326
     },
     "cobertura_campos": {
-      "fonte_url": 662,
-      "evidencia": 662,
-      "introduzido_por": 231,
-      "corrigido_depois": 323,
+      "fonte_url": 706,
+      "evidencia": 706,
+      "introduzido_por": 243,
+      "palavras_por": 358,
+      "corrigido_depois": 368,
       "origem": 212
     },
     "status_norma": {
-      "nao-informada": 358,
-      "revogada": 205,
-      "sem-revogacao-expressa": 95,
+      "nao-informada": 372,
+      "revogada": 207,
+      "sem-revogacao-expressa": 123,
       "vigencia-encerrada": 4
     }
   }
