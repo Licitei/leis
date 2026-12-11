@@ -169,7 +169,11 @@ def preenchido(r: dict, campo: str) -> bool:
     v = r.get(campo)
     if isinstance(v, str):
         v = v.strip()
-        return bool(v) and not (campo == "corrigido_depois" and v == "desconhecido")
+        return (
+            bool(v)
+            and not (campo == "corrigido_depois" and v == "desconhecido")
+            and not (campo == "palavras_por" and v == "nao-determinado")
+        )
     return v is not None
 
 
@@ -214,6 +218,8 @@ def normalizar_registro(bruto: dict, status_map: dict[str, str]) -> dict:
     caminho = str(bruto.get("caminho") or "").strip()
     alvo = str(bruto.get("alvo") or "").strip()
     introduzido_por = " ".join(str(bruto.get("introduzido_por") or "").split())
+    palavras_por_bruto = str(bruto.get("palavras_por") or "").strip()
+    palavras_por = "" if palavras_por_bruto in ("", "nao-determinado") else palavras_por_bruto
     corrigido_depois = normalizar_corrigido_depois(bruto.get("corrigido_depois"))
     evidencia = " ".join(str(bruto.get("evidencia") or "").split())
     fonte_url = str(bruto.get("fonte_url") or "").strip()
@@ -238,6 +244,7 @@ def normalizar_registro(bruto: dict, status_map: dict[str, str]) -> dict:
         "evidencia": evidencia,
         "fonte_url": fonte_url,
         "introduzido_por": introduzido_por,
+        "palavras_por": palavras_por,
         "corrigido_depois": corrigido_depois,
         "origem": origem,
         "status_norma": status_norma,
@@ -320,7 +327,7 @@ def resumir_confirmados(registros: list[dict]) -> dict:
     chave = lambda r: (r["tipo"], r["norma_arquivo"], r["trecho"])  # noqa: E731
     tipos = sorted({r["tipo"] for r in registros})
     por_tipo = {t: sum(1 for r in registros if r["tipo"] == t) for t in tipos}
-    campos = ["fonte_url", "evidencia", "introduzido_por", "corrigido_depois", "origem"]
+    campos = ["fonte_url", "evidencia", "introduzido_por", "palavras_por", "corrigido_depois", "origem"]
     return {
         "registros": len(registros),
         "unicos": len({chave(r) for r in registros}),
@@ -328,6 +335,9 @@ def resumir_confirmados(registros: list[dict]) -> dict:
         "por_esfera": dict(sorted(Counter(r["esfera"] for r in registros).items())),
         "por_metodo": dict(sorted(Counter(r["metodo"] for r in registros).items())),
         "por_origem": dict(sorted(Counter(r["origem"] or "sem origem" for r in registros).items())),
+        "por_palavras_por": dict(
+            sorted(Counter(r.get("palavras_por") or "nao-determinado" for r in registros).items())
+        ),
         "cobertura_campos": {c: sum(1 for r in registros if preenchido(r, c)) for c in campos},
         "status_norma": dict(sorted(Counter(r["status_norma"] for r in registros).items())),
     }

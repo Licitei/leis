@@ -2,9 +2,9 @@
 
 A [Lei Complementar nº 214/2025](federal/br-federal-lei-complementar-2025-01-16-214.md), da reforma tributária, mandava o Comitê Gestor do IBS enviar uma metodologia ao Tribunal de Contas da União "até 31 de junho de 2026". Junho só tem 30 dias: a data não existe. O erro está no [texto oficial no Planalto](https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm), e o inciso foi revogado depois pela Lei Complementar nº 227/2026.
 
-Um programa acha erros assim; uma pessoa confere cada um na fonte oficial. Hoje são <!-- n:erros_confirmados.registros -->662<!-- /n --> registros confirmados (<!-- n:erros_confirmados.unicos -->653<!-- /n --> casos únicos), cada um com link para a fonte e o trecho em [ERROS.md](ERROS.md).
+Um programa acha erros assim; uma pessoa confere cada um na fonte oficial. Hoje são <!-- n:erros_confirmados.registros -->706<!-- /n --> registros confirmados (<!-- n:erros_confirmados.unicos -->697<!-- /n --> casos únicos), cada um com link para a fonte e o trecho em [ERROS.md](ERROS.md).
 
-**"Isso não é erro da conversão do PDF?"** Não nesses casos: cada erro foi conferido no texto oficial. Quando o defeito estava só na nossa cópia, o caso fica fora da lista (<!-- n:dourado.por_veredito.erro-de-captura -->42<!-- /n --> casos assim). A coluna "Origem" do [ERROS.md](ERROS.md) marca `lei` quando a fonte mostra que o erro está na publicação oficial (<!-- n:erros_confirmados.por_origem.lei -->212<!-- /n --> registros) e fica vazia quando a fonte não permite saber.
+**"Isso não é erro da conversão do PDF?"** Não nesses casos: cada erro foi conferido no texto oficial. Quando o defeito estava só na nossa cópia, o caso fica fora da lista (<!-- n:dourado.por_veredito.erro-de-captura -->43<!-- /n --> casos assim). A coluna "Origem" do [ERROS.md](ERROS.md) marca `lei` quando a fonte mostra que o erro está na publicação oficial (<!-- n:erros_confirmados.por_origem.lei -->212<!-- /n --> registros) e fica vazia quando a fonte não permite saber.
 
 ## O que tem aqui
 
@@ -21,7 +21,7 @@ Leis, decretos e outros atos copiados de fontes oficiais, em edições originais
 | `faixas-lacuna-fronteira` | "até R$ 5.000,00" e "de R$ 5.001,00 até R$ 20.000,00": R$ 5.000,50 fica sem faixa | <!-- n:erros_confirmados.por_tipo.faixas-lacuna-fronteira -->15<!-- /n --> |
 | `interna-deslocada` | remete a um inciso que existe, mas em outro ponto do mesmo artigo | <!-- n:erros_confirmados.por_tipo.interna-deslocada -->14<!-- /n --> |
 | `conflito-constitucional` | constituição estadual que ainda manda aposentar aos 70 anos | <!-- n:erros_confirmados.por_tipo.conflito-constitucional -->9<!-- /n --> |
-| `remissao-nao-vigente` | remete a um dispositivo que já estava revogado | <!-- n:erros_confirmados.por_tipo.remissao-nao-vigente -->3<!-- /n --> |
+| `remissao-nao-vigente` | remete a um dispositivo que já estava revogado | <!-- n:erros_confirmados.por_tipo.remissao-nao-vigente -->6<!-- /n --> |
 | `condicao-impossivel` | condição que nenhum valor satisfaz: "superior a R$ 1.440.000,00 e igual ou inferior a R$ 13.000,00" | <!-- n:erros_confirmados.por_tipo.condicao-impossivel -->1<!-- /n --> |
 
 ## Como funciona

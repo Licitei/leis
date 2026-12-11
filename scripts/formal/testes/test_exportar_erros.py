@@ -26,16 +26,19 @@ ACERVO = {
 }
 
 
-def registro(tipo: str, veredito: str, n: int, origem: str | None = None) -> dict:
-    return {
+def registro(tipo: str, veredito: str, n: int, origem: str | None = None, palavras_por: str | None = None) -> dict:
+    r = {
         "id": n, "tipo": tipo, "esfera": "federal", "norma_arquivo": f"federal/n{n}.md",
         "trecho": f"t{n}", "veredito": veredito, "fonte_url": "https://exemplo.gov.br",
         "evidencia": "e", "origem": origem,
     }
+    if palavras_por is not None:
+        r["palavras_por"] = palavras_por
+    return r
 
 
 REGISTROS = [
-    registro("data-impossivel", "confirmado", 0, "lei"),
+    registro("data-impossivel", "confirmado", 0, "lei", "redacao-original"),
     registro("condicao-impossivel", "confirmado", 1),
     registro("extenso-divergente", "erro-de-captura", 2),
 ]
@@ -90,7 +93,24 @@ class ErrosMd(unittest.TestCase):
         self.assertEqual(c["erros_confirmados"]["status_norma"], {"nao-informada": 1, "revogada": 1})
 
     def test_csv_mantem_coluna_de_status(self):
-        self.assertIn("status_norma", ex.gerar_csv(ex.linhas_csv(REGISTROS, {})).splitlines()[0])
+        cabecalho = ex.gerar_csv(ex.linhas_csv(REGISTROS, {})).splitlines()[0]
+        self.assertIn("status_norma", cabecalho)
+        self.assertIn("palavras_por", cabecalho)
+
+    def test_palavras_por_na_contagem_e_no_erros_md(self):
+        regs = REGISTROS + [registro("data-impossivel", "confirmado", 3, None, "ato-alterador")]
+        c = ex.contar(regs, ACERVO, {})
+        self.assertEqual(
+            c["erros_confirmados"]["por_palavras_por"],
+            {"ato-alterador": 1, "nao-determinado": 1, "redacao-original": 1},
+        )
+        self.assertEqual(c["erros_confirmados"]["cobertura_campos"]["palavras_por"], 2)
+        md = ex.gerar_erros_md(c, ex.linhas_csv(regs, {}))
+        self.assertIn("### Autoria das palavras (`palavras_por`)", md)
+        self.assertIn("| `redacao-original` | 1 |", md)
+        self.assertIn("| `ato-alterador` | 1 |", md)
+        self.assertIn("| `nao-determinado` | 1 |", md)
+        self.assertIn("| Palavras por |", md)
 
 
 class Cobertura(unittest.TestCase):
