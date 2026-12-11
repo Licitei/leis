@@ -49,9 +49,17 @@ def denotaExpr {α : Type} : Expr α → α → Valor
   | .campo c, x => c.ler x
   | .constante v, _ => v
 
+/-- Igualdade semântica de `Valor`: símbolos são comparados apenas pelo `codigo` estável,
+ignorando o `rotulo` de apresentação em português. -/
+def valorEq : Valor → Valor → Bool
+  | .inteiro a, .inteiro b => decide (a = b)
+  | .booleano a, .booleano b => decide (a = b)
+  | .simbolo c₁ _, .simbolo c₂ _ => decide (c₁ = c₂)
+  | _, _ => false
+
 def cmpValor : Op → Valor → Valor → Bool
-  | .eq, a, b => decide (a = b)
-  | .ne, a, b => !decide (a = b)
+  | .eq, a, b => valorEq a b
+  | .ne, a, b => !valorEq a b
   | .le, .inteiro a, .inteiro b => decide (a ≤ b)
   | .lt, .inteiro a, .inteiro b => decide (a < b)
   | .ge, .inteiro a, .inteiro b => decide (a ≥ b)
@@ -145,9 +153,16 @@ theorem denota_ou_comm {α : Type} (a b : Cond α) (x : α) :
     denota (.ou a b) x = denota (.ou b a) x := by
   simp [denota, Bool.or_comm]
 
+theorem valorEq_refl (v : Valor) : valorEq v v = true := by
+  cases v <;> simp [valorEq]
+
+theorem cmpValor_simbolo_ignora_rotulo (c r₁ r₂ : String) :
+    cmpValor .eq (.simbolo c r₁) (.simbolo c r₂) = true := by
+  simp [cmpValor, valorEq]
+
 theorem denota_eq_refl {α : Type} (e : Expr α) (x : α) :
     denota (.cmp .eq e e) x = true := by
-  simp [denota, cmpValor]
+  simp [denota, cmpValor, valorEq_refl]
 
 theorem denota_ne_eq_not_eq {α : Type} (a b : Expr α) (x : α) :
     denota (.cmp .ne a b) x = !denota (.cmp .eq a b) x :=

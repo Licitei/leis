@@ -151,9 +151,9 @@ def RegraCond.paraRegra (r : RegraCond α β) : Regra α β := {
 }
 
 /-- Equivalência extensional entre duas regras: mesmo identificador, mesma fonte,
-mesma função de aplicabilidade em todo ponto e mesma conclusão em todo ponto. -/
+mesma força normativa, mesma função de aplicabilidade em todo ponto e mesma conclusão em todo ponto. -/
 def RegraEquiv (r₁ r₂ : Regra α β) : Prop :=
-  r₁.id = r₂.id ∧ r₁.fonte = r₂.fonte ∧
+  r₁.id = r₂.id ∧ r₁.fonte = r₂.fonte ∧ r₁.forca = r₂.forca ∧
   (∀ x, r₁.aplica x = r₂.aplica x) ∧ (∀ x, r₁.conclusao x = r₂.conclusao x)
 
 /-- Equivalência ponto a ponto entre duas listas de regras. -/
@@ -191,7 +191,7 @@ theorem dispararRegras_congr (rs₁ rs₂ : List (Regra α β))
   induction h with
   | nil => rfl
   | @cons r₁ r₂ t₁ t₂ hr _ ih =>
-    rcases hr with ⟨hid, hfonte, hap, hconc⟩
+    rcases hr with ⟨hid, hfonte, _hforca, hap, hconc⟩
     simp only [dispararRegras, List.filterMap_cons, hap x, hid, hfonte, hconc x] at ih ⊢
     cases r₂.aplica x <;> simp [ih]
 

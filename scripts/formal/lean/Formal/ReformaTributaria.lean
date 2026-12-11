@@ -214,16 +214,36 @@ def regrasTransicao : List (Regra FatoTransicao Aliquota) :=
   regrasTransicaoCond.map RegraCond.paraRegra
 
 def regrasTransicaoLegado : List (Regra FatoTransicao Aliquota) := [
-  regraTransicaoLegado "ec132-adct125-ibs" regrasTransicaoCond[0].fonte .ibsEstadual 2026 2026 (.fixa 10),
-  regraTransicaoLegado "ec132-adct125-cbs" regrasTransicaoCond[1].fonte .cbs 2026 2026 (.fixa 90),
-  regraTransicaoLegado "ec132-adct127-ibs-est" regrasTransicaoCond[2].fonte .ibsEstadual 2027 2028 (.fixa 5),
-  regraTransicaoLegado "ec132-adct127-ibs-mun" regrasTransicaoCond[3].fonte .ibsMunicipal 2027 2028 (.fixa 5),
-  regraTransicaoLegado "ec132-adct127-pu-cbs" regrasTransicaoCond[4].fonte .cbs 2027 2028 (.referenciaMenos 10),
-  regraTransicaoLegado "lc214-art343" regrasTransicaoCond[5].fonte .ibsEstadual 2026 2026 (.fixa 10),
-  regraTransicaoLegado "lc214-art344-est" regrasTransicaoCond[6].fonte .ibsEstadual 2027 2028 (.fixa 5),
-  regraTransicaoLegado "lc214-art344-mun" regrasTransicaoCond[7].fonte .ibsMunicipal 2027 2028 (.fixa 5),
-  regraTransicaoLegado "lc214-art346" regrasTransicaoCond[8].fonte .cbs 2026 2026 (.fixa 90),
-  regraTransicaoLegado "lc214-art347" regrasTransicaoCond[9].fonte .cbs 2027 2028 (.referenciaMenos 10)
+  regraTransicaoLegado "ec132-adct125-ibs"
+    ⟨"federal/br-federal-emenda-constitucional-2023-12-20-132.md", "art. 2º (ADCT, art. 125, caput)", 599, 599⟩
+    .ibsEstadual 2026 2026 (.fixa 10),
+  regraTransicaoLegado "ec132-adct125-cbs"
+    ⟨"federal/br-federal-emenda-constitucional-2023-12-20-132.md", "art. 2º (ADCT, art. 125, caput)", 599, 599⟩
+    .cbs 2026 2026 (.fixa 90),
+  regraTransicaoLegado "ec132-adct127-ibs-est"
+    ⟨"federal/br-federal-emenda-constitucional-2023-12-20-132.md", "art. 2º (ADCT, art. 127, caput)", 629, 629⟩
+    .ibsEstadual 2027 2028 (.fixa 5),
+  regraTransicaoLegado "ec132-adct127-ibs-mun"
+    ⟨"federal/br-federal-emenda-constitucional-2023-12-20-132.md", "art. 2º (ADCT, art. 127, caput)", 629, 629⟩
+    .ibsMunicipal 2027 2028 (.fixa 5),
+  regraTransicaoLegado "ec132-adct127-pu-cbs"
+    ⟨"federal/br-federal-emenda-constitucional-2023-12-20-132.md", "art. 2º (ADCT, art. 127, caput e parágrafo único)", 629, 631⟩
+    .cbs 2027 2028 (.referenciaMenos 10),
+  regraTransicaoLegado "lc214-art343"
+    ⟨"federal/br-federal-lei-complementar-2025-01-16-214.md", "art. 343, caput", 5409, 5409⟩
+    .ibsEstadual 2026 2026 (.fixa 10),
+  regraTransicaoLegado "lc214-art344-est"
+    ⟨"federal/br-federal-lei-complementar-2025-01-16-214.md", "art. 344, caput", 5417, 5417⟩
+    .ibsEstadual 2027 2028 (.fixa 5),
+  regraTransicaoLegado "lc214-art344-mun"
+    ⟨"federal/br-federal-lei-complementar-2025-01-16-214.md", "art. 344, caput", 5417, 5417⟩
+    .ibsMunicipal 2027 2028 (.fixa 5),
+  regraTransicaoLegado "lc214-art346"
+    ⟨"federal/br-federal-lei-complementar-2025-01-16-214.md", "art. 346", 5437, 5437⟩
+    .cbs 2026 2026 (.fixa 90),
+  regraTransicaoLegado "lc214-art347"
+    ⟨"federal/br-federal-lei-complementar-2025-01-16-214.md", "art. 347, caput", 5439, 5439⟩
+    .cbs 2027 2028 (.referenciaMenos 10)
     (excetoCombustivel := true)
 ]
 
@@ -245,11 +265,11 @@ theorem condTransicao_denota_eq_legado
   · subst hano
     cases excetoCombustivel <;>
       simp only [beq_self_eq_true, ↓reduceIte, Bool.false_eq_true, Bool.false_and, Bool.not_false,
-        Bool.true_and, Bool.and_true, denota, denotaExpr, cmpValor, campoTributo, campoAno,
+        Bool.true_and, Bool.and_true, denota, denotaExpr, cmpValor, valorEq, campoTributo, campoAno,
         campoCombustivel] <;>
       (cases xt <;> cases t <;> cases xc <;>
         rw [Bool.eq_iff_iff] <;>
-        simp only [tributoValor, Bool.and_eq_true, Bool.not_eq_true', decide_eq_true_eq,
+        simp only [tributoValor, valorEq, Bool.and_eq_true, Bool.not_eq_true', decide_eq_true_eq,
           decide_eq_false_iff_not, Valor.inteiro.injEq, Valor.booleano.injEq,
           Valor.simbolo.injEq] <;>
         (try simp) <;>
@@ -257,18 +277,18 @@ theorem condTransicao_denota_eq_legado
   · have hbeq : (anoIni == anoFim) = false := beq_false_of_ne hano
     cases excetoCombustivel <;>
       simp only [hbeq, Bool.false_eq_true, ↓reduceIte, Bool.false_and, Bool.not_false,
-        Bool.true_and, Bool.and_true, denota, denotaExpr, cmpValor, campoTributo, campoAno,
+        Bool.true_and, Bool.and_true, denota, denotaExpr, cmpValor, valorEq, campoTributo, campoAno,
         campoCombustivel] <;>
       (cases xt <;> cases t <;> cases xc <;>
         rw [Bool.eq_iff_iff] <;>
-        simp only [tributoValor, Bool.and_eq_true, Bool.not_eq_true', decide_eq_true_eq,
+        simp only [tributoValor, valorEq, Bool.and_eq_true, Bool.not_eq_true', decide_eq_true_eq,
           decide_eq_false_iff_not, Valor.booleano.injEq, Valor.simbolo.injEq] <;>
         (try simp) <;>
         omega)
 
 /-- Garante, regra a regra nas 10 regras de transição, equivalência extensional completa
-(`id`, `fonte`, `aplica` para todo `x`, `conclusao` para todo `x`) entre as regras expressas
-com `Cond` e as regras legadas. -/
+(`id`, `fonte`, `forca`, `aplica` para todo `x`, `conclusao` para todo `x`) entre as regras expressas
+com `Cond` e as regras legadas independentes. -/
 theorem regrasTransicao_aplica_equiv_legado :
     RegrasEquiv regrasTransicao regrasTransicaoLegado := by
   refine RegrasEquiv.cons ?_ (RegrasEquiv.cons ?_ (RegrasEquiv.cons ?_
@@ -276,7 +296,7 @@ theorem regrasTransicao_aplica_equiv_legado :
     (RegrasEquiv.cons ?_ (RegrasEquiv.cons ?_ (RegrasEquiv.cons ?_
     (RegrasEquiv.cons ?_ RegrasEquiv.nil)))))))))
   all_goals
-    refine ⟨rfl, rfl, ?_, fun _ => rfl⟩
+    refine ⟨rfl, rfl, rfl, ?_, fun _ => rfl⟩
     intro x
     simp only [regraTransicao, RegraCond.paraRegra, regraTransicaoLegado]
     exact condTransicao_denota_eq_legado _ _ _ _ x
