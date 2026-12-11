@@ -84,6 +84,7 @@ mod instrucoes;
 mod lint_pl;
 mod nucleo;
 mod remissoes;
+mod status_dispositivo;
 mod tecnica;
 mod vigencia;
 
@@ -130,6 +131,8 @@ struct Info {
     linhas_fonte: Vec<usize>,
     caminhos_unificados: Option<HashSet<String>>,
     segmentos: Vec<Segmento>,
+    status_dispositivos: Vec<HashMap<String, status_dispositivo::RegistroStatus>>,
+    contexto_remissoes: status_dispositivo::ContextoRemissoes,
     sombra: HashSet<String>,
     incertos: HashSet<String>,
     rems: Vec<Remissao>,
@@ -185,11 +188,53 @@ impl Info {
 
 fn processar(path: &Path) -> Option<Info> {
     let texto = std::fs::read_to_string(path).ok()?;
-    processar_norma(path, estrutura::parse(&texto))
+    processar_norma(path, &texto, estrutura::parse(&texto))
 }
 
-fn processar_norma(path: &Path, n: estrutura::Norma) -> Option<Info> {
+fn construir_segmentos(
+    caminhos: Vec<HashSet<String>>,
+    dispositivos: &[estrutura::Dispositivo],
+    inconstitucionais: &HashSet<usize>,
+) -> Vec<Segmento> {
+    let mut segmentos: Vec<_> = caminhos
+        .into_iter()
+        .map(|caminhos| Segmento {
+            caminhos,
+            ..Default::default()
+        })
+        .collect();
+    for d in dispositivos {
+        let segmento = &mut segmentos[d.seg];
+        if segmento.inicio == 0 {
+            segmento.inicio = d.linha;
+            segmento.rotulo = d.rotulo_segmento;
+        }
+        let estado = if d.vetado {
+            EstadoDispositivo::Vetado
+        } else if inconstitucionais.contains(&d.linha) {
+            EstadoDispositivo::Inconstitucional
+        } else if d.revogado {
+            EstadoDispositivo::Revogado
+        } else {
+            EstadoDispositivo::Vivo
+        };
+        let registrado = segmento.estados.entry(d.caminho.clone()).or_insert(estado);
+        *registrado = (*registrado).max(estado);
+    }
+    for segmento in &mut segmentos {
+        segmento
+            .estados
+            .retain(|_, estado| *estado != EstadoDispositivo::Vivo);
+        segmento.estados.shrink_to_fit();
+    }
+    segmentos
+}
+
+fn processar_norma(path: &Path, texto: &str, n: estrutura::Norma) -> Option<Info> {
     let (rems, cits, datas) = remissoes::extrair(&n);
+    let status_dispositivos = status_dispositivo::extrair_nao_vigentes(texto, &n);
+    let contexto_remissoes =
+        status_dispositivo::analisar_contexto_remissoes(texto, &n, &rems, &status_dispositivos);
     let conds = condicoes::analisar(&n);
     let extensos = extenso::analisar(&n);
 
@@ -219,38 +264,7 @@ fn processar_norma(path: &Path, n: estrutura::Norma) -> Option<Info> {
     } else {
         Vec::new()
     };
-    let mut segmentos: Vec<_> = n
-        .caminhos
-        .into_iter()
-        .map(|caminhos| Segmento {
-            caminhos,
-            ..Default::default()
-        })
-        .collect();
-    for d in &n.dispositivos {
-        let segmento = &mut segmentos[d.seg];
-        if segmento.inicio == 0 {
-            segmento.inicio = d.linha;
-            segmento.rotulo = d.rotulo_segmento;
-        }
-        let estado = if d.vetado {
-            EstadoDispositivo::Vetado
-        } else if inconstitucionais.contains(&d.linha) {
-            EstadoDispositivo::Inconstitucional
-        } else if d.revogado {
-            EstadoDispositivo::Revogado
-        } else {
-            EstadoDispositivo::Vivo
-        };
-        let registrado = segmento.estados.entry(d.caminho.clone()).or_insert(estado);
-        *registrado = (*registrado).max(estado);
-    }
-    for segmento in &mut segmentos {
-        segmento
-            .estados
-            .retain(|_, estado| *estado != EstadoDispositivo::Vivo);
-        segmento.estados.shrink_to_fit();
-    }
+    let segmentos = construir_segmentos(n.caminhos, &n.dispositivos, &inconstitucionais);
     let caminhos_unificados = (segmentos.len() > 1).then(|| {
         segmentos
             .iter()
@@ -281,6 +295,8 @@ fn processar_norma(path: &Path, n: estrutura::Norma) -> Option<Info> {
         linhas_fonte: n.linhas_fonte,
         caminhos_unificados,
         segmentos,
+        status_dispositivos,
+        contexto_remissoes,
         sombra: n.sombra,
         incertos: n.incertos,
         rems,
@@ -1000,6 +1016,30 @@ fn json_nao_vigente(v: &mut Value, nv: &NaoVigente) {
     }
 }
 
+fn json_achado_revogado(v: &mut Value, ach: &status_dispositivo::AchadoRevogado) {
+    v["estado_alvo"] = json!("revogado");
+    v["data_referencia"] = json!(nucleo::iso(ach.z_referencia));
+    v["origem_data_referencia"] = json!(ach.origem_data_referencia);
+    v["origem_deteccao"] = json!("status-dispositivo");
+    if let Some(ato) = &ach.ato_alterador {
+        v["ato_alterador"] = json!(ato);
+    }
+    if let Some(data) = &ach.data_alteracao {
+        v["data_alteracao"] = json!(data);
+    }
+    if let Some(anc) = &ach.por_ancestral {
+        v["revogado_por_ancestral"] = json!(anc);
+    }
+    if ach.vigencia_exata_por_nota {
+        v["revogacao_por_nota"] = json!({
+            "ato": ach.ato_alterador,
+            "norma": ach.ato_norma_id,
+            "data": ach.data_alteracao,
+            "origem_data": ach.origem_data_revogacao,
+        });
+    }
+}
+
 /// Confiança de uma citação com data divergente. O chamador já rebaixa para
 /// `media` a citação do próprio cabeçalho e a reedição inferida.
 fn confianca_citacao(c: &Citacao, datas: &[&str], da_serie: &[&str]) -> &'static str {
@@ -1566,6 +1606,30 @@ fn main() {
     };
     let grafo_scan = grafo::carregar_ou_construir(Path::new("."), &cache_formal("grafo"));
     let normas_grafo: HashSet<String> = grafo_scan.normas().into_keys().collect();
+    let buscar_ato_federal = |tipo: &str,
+                              numero: &str,
+                              ano: Option<u32>|
+     -> Option<status_dispositivo::AtoFederal<'_>> {
+        let cands = federais.get(tipo)?.get(numero)?;
+        let escolhido = ano.map_or_else(
+            || (cands.len() == 1).then(|| cands[0]),
+            |a| {
+                let ano_s = format!("{a:04}");
+                cands
+                    .iter()
+                    .find(|c| c.data.starts_with(&ano_s))
+                    .copied()
+                    .or_else(|| (cands.len() == 1).then(|| cands[0]))
+            },
+        )?;
+        Some(status_dispositivo::AtoFederal {
+            id: id_base(&escolhido.id),
+            path: &escolhido.path,
+            data: &escolhido.data,
+        })
+    };
+    let cache_vigencia: Mutex<HashMap<String, Option<vigencia::RegraVigencia>>> =
+        Mutex::new(HashMap::new());
 
     let w_scan = Mutex::new(BufWriter::new(f));
     let stats_scan = Mutex::new(BTreeMap::<String, u64>::new());
@@ -1582,7 +1646,7 @@ fn main() {
             let linha_fonte = |linha: usize| n.linhas_fonte.get(linha.saturating_sub(1)).copied().unwrap_or(linha);
             let mut vistos = HashSet::new();
 
-            for r in &n.rems {
+            for (idx_rem, r) in n.rems.iter().enumerate() {
                 conta("remissoes".into());
                 conta(format!("remissoes_{}", r.escopo.nome()));
                 if !vistos.insert(chave_remissao(r)) {
@@ -1590,18 +1654,58 @@ fn main() {
                 }
                 match r.escopo {
                     Escopo::Proprio | Escopo::Relativo | Escopo::Anexo => {
-                        if let Some(nv) =
-                            consulta_nao_vigente(&grafo_scan, &normas_grafo, n, r, id_base(&n.id))
-                        {
-                            let mut v = base("remissao-nao-vigente", nv.conf);
-                            v["linha"] = json!(linha_fonte(r.linha));
-                            v["trecho"] = json!(r.trecho);
-                            v["origem"] = json!(r.origem);
-                            v["alvo"] = json!(r.alvo);
-                            v["alvo_norma"] = json!(id_base(&n.id));
-                            json_nao_vigente(&mut v, &nv);
-                            conta(format!("remissao-nao-vigente/{}", nv.conf));
-                            out.push(v);
+                        let base_id_n = id_base(&n.id);
+                        if normas_grafo.contains(base_id_n) {
+                            if let Some(nv) =
+                                consulta_nao_vigente(&grafo_scan, &normas_grafo, n, r, base_id_n)
+                            {
+                                let mut v = base("remissao-nao-vigente", nv.conf);
+                                v["linha"] = json!(linha_fonte(r.linha));
+                                v["trecho"] = json!(r.trecho);
+                                v["origem"] = json!(r.origem);
+                                v["alvo"] = json!(r.alvo);
+                                v["alvo_norma"] = json!(base_id_n);
+                                json_nao_vigente(&mut v, &nv);
+                                conta(format!("remissao-nao-vigente/{}", nv.conf));
+                                out.push(v);
+                            }
+                        } else if n.esfera == "federal" {
+                            let seg = if r.escopo == Escopo::Anexo {
+                                n.segmento_anexo(r)
+                            } else {
+                                Some(n.segmento_de(r.linha))
+                            };
+                            if let Some(seg) = seg {
+                                if let (Some(st_alvo), Some(seg_info)) = (
+                                    n.status_dispositivos.get(seg),
+                                    n.segmentos.get(seg),
+                                ) {
+                                    let cit = status_dispositivo::ContextoCitante {
+                                        esfera: &n.esfera,
+                                        data_norma: &n.data,
+                                        idx_remissao: idx_rem,
+                                        contexto: &n.contexto_remissoes,
+                                    };
+                                    if let Some(ach) = status_dispositivo::avaliar_remissao_revogada(
+                                        &cit,
+                                        r,
+                                        st_alvo,
+                                        &seg_info.caminhos,
+                                        &buscar_ato_federal,
+                                        &cache_vigencia,
+                                    ) {
+                                        let mut v = base("remissao-nao-vigente", ach.confianca);
+                                        v["linha"] = json!(linha_fonte(r.linha));
+                                        v["trecho"] = json!(r.trecho);
+                                        v["origem"] = json!(r.origem);
+                                        v["alvo"] = json!(r.alvo);
+                                        v["alvo_norma"] = json!(base_id_n);
+                                        json_achado_revogado(&mut v, &ach);
+                                        conta(format!("remissao-nao-vigente/{}", ach.confianca));
+                                        out.push(v);
+                                    }
+                                }
+                            }
                         }
                         match remissao_interna(n, r) {
                         Interna::QualificadorIncompativel => conta("self_qualificador_incompativel".into()),
@@ -1617,13 +1721,52 @@ fn main() {
                                 out.push(v);
                             }
                         }
-                        Interna::Quebrada { segmento, quebra, confianca } => {
+                        Interna::Quebrada { segmento, quebra, mut confianca } => {
                             let tipo = quebra.tipo();
+                            let mut ato_rev_int: Option<&status_dispositivo::RegistroStatus> = None;
+                            if matches!(quebra, QuebraInterna::Revogada) {
+                                let par_unico_renumerado = r
+                                    .alvo
+                                    .strip_suffix("/par:unico")
+                                    .is_some_and(|art| {
+                                        let par1 = format!("{art}/par:1");
+                                        n.segmentos[segmento].caminhos.contains(&par1)
+                                            && !n.segmentos[segmento].estados.contains_key(&par1)
+                                    });
+                                if n.contexto_remissoes.suprimidas.contains(&idx_rem)
+                                    || par_unico_renumerado
+                                {
+                                    confianca = "baixa";
+                                } else if confianca == "media" && n.esfera == "federal" {
+                                    if let Some(reg) = n
+                                        .status_dispositivos
+                                        .get(segmento)
+                                        .and_then(|m| m.get(&r.alvo))
+                                    {
+                                        if status_dispositivo::revogacao_interna_efetiva(
+                                            reg,
+                                            "2026-01-01",
+                                        ) {
+                                            confianca = "alta";
+                                            ato_rev_int = Some(reg);
+                                        }
+                                    }
+                                }
+                            }
                             let mut v = base(tipo, confianca);
                             v["linha"] = json!(linha_fonte(r.linha));
                             v["trecho"] = json!(r.trecho);
                             v["origem"] = json!(r.origem);
                             v["alvo"] = json!(r.alvo);
+                            if let Some(reg) = ato_rev_int {
+                                v["origem_deteccao"] = json!("status-dispositivo");
+                                if let Some(ato) = &reg.ato_alterador {
+                                    v["ato_alterador"] = json!(ato);
+                                }
+                                if let Some(data) = &reg.data_alteracao {
+                                    v["data_alteracao"] = json!(data);
+                                }
+                            }
                             if let QuebraInterna::Ausente { prefixo, deslocada, renumerado } = quebra {
                                 if renumerado {
                                     conta("paragrafo_renumerado".into());
@@ -1651,19 +1794,53 @@ fn main() {
                             continue;
                         };
                         conta("ext_resolvidas".into());
-                        if let Some(nv) =
-                            consulta_nao_vigente(&grafo_scan, &normas_grafo, n, r, id_base(&a.id))
-                        {
-                            let mut v = base("remissao-nao-vigente", nv.conf);
-                            v["linha"] = json!(linha_fonte(r.linha));
-                            v["trecho"] = json!(r.trecho);
-                            v["origem"] = json!(r.origem);
-                            v["alvo"] = json!(r.alvo);
-                            v["alvo_norma"] = json!(id_base(&a.id));
-                            v["alvo_titulo"] = json!(a.titulo);
-                            json_nao_vigente(&mut v, &nv);
-                            conta(format!("remissao-nao-vigente/{}", nv.conf));
-                            out.push(v);
+                        let base_id_a = id_base(&a.id);
+                        if normas_grafo.contains(base_id_a) {
+                            if let Some(nv) =
+                                consulta_nao_vigente(&grafo_scan, &normas_grafo, n, r, base_id_a)
+                            {
+                                let mut v = base("remissao-nao-vigente", nv.conf);
+                                v["linha"] = json!(linha_fonte(r.linha));
+                                v["trecho"] = json!(r.trecho);
+                                v["origem"] = json!(r.origem);
+                                v["alvo"] = json!(r.alvo);
+                                v["alvo_norma"] = json!(base_id_a);
+                                v["alvo_titulo"] = json!(a.titulo);
+                                json_nao_vigente(&mut v, &nv);
+                                conta(format!("remissao-nao-vigente/{}", nv.conf));
+                                out.push(v);
+                            }
+                        } else if a.esfera == "federal" {
+                            if let (Some(st_alvo), Some(seg_info)) = (
+                                a.status_dispositivos.first(),
+                                a.segmentos.first(),
+                            ) {
+                                let cit = status_dispositivo::ContextoCitante {
+                                    esfera: &n.esfera,
+                                    data_norma: &n.data,
+                                    idx_remissao: idx_rem,
+                                    contexto: &n.contexto_remissoes,
+                                };
+                                if let Some(ach) = status_dispositivo::avaliar_remissao_revogada(
+                                    &cit,
+                                    r,
+                                    st_alvo,
+                                    &seg_info.caminhos,
+                                    &buscar_ato_federal,
+                                    &cache_vigencia,
+                                ) {
+                                    let mut v = base("remissao-nao-vigente", ach.confianca);
+                                    v["linha"] = json!(linha_fonte(r.linha));
+                                    v["trecho"] = json!(r.trecho);
+                                    v["origem"] = json!(r.origem);
+                                    v["alvo"] = json!(r.alvo);
+                                    v["alvo_norma"] = json!(base_id_a);
+                                    v["alvo_titulo"] = json!(a.titulo);
+                                    json_achado_revogado(&mut v, &ach);
+                                    conta(format!("remissao-nao-vigente/{}", ach.confianca));
+                                    out.push(v);
+                                }
+                            }
                         }
                         let caminhos = if a.tipo == "constituicao" {
                             &a.segmentos[0].caminhos
