@@ -287,15 +287,31 @@ class TestConferirRevisoes(unittest.TestCase):
         self.assertNotEqual(run_cli(self.jsonl, "--exigir-elegibilidade").returncode, 0)
 
     def test_familia_autor_padrao_bloqueia_gemini_sem_flag_cli(self) -> None:
+        # Mesmo se o registro declarar author_family diferente, gemini segue bloqueada.
+        for extra in ({}, {"author_family": "claude"}):
+            with self.subTest(extra=extra):
+                self.write_jsonl(
+                    [
+                        make_leitura(leitura="A", reviewer_model="google-vertex/gemini-4-neon", **extra),
+                        make_leitura(leitura="B", reviewer_model="opencode-go/deepseek-v4-pro", **extra),
+                    ]
+                )
+                proc = run_cli(self.jsonl, "--textos-oficiais", str(self.oficiais))
+                self.assertNotEqual(proc.returncode, 0)
+                self.assertIn("família do autor", proc.stdout)
+
+    def test_veredito_nao_textual_nao_gera_excecao(self) -> None:
         self.write_jsonl(
             [
-                make_leitura(leitura="A", reviewer_model="google-vertex/gemini-4-neon"),
-                make_leitura(leitura="B", reviewer_model="opencode-go/deepseek-v4-pro"),
+                make_leitura(leitura="A", reviewer_model="opencode-go/gpt-6-luna", veredito=[]),
+                make_leitura(leitura="B", reviewer_model="opencode-go/deepseek-v4-pro", veredito={}),
             ]
         )
-        proc = run_cli(self.jsonl, "--textos-oficiais", str(self.oficiais))
+        proc = run_cli(self.jsonl, "--textos-oficiais", str(self.oficiais), "--json")
         self.assertNotEqual(proc.returncode, 0)
-        self.assertIn("família do autor", proc.stdout)
+        data = json.loads(proc.stdout)
+        self.assertFalse(data["valido"])
+        self.assertEqual(data["elegiveis"], [])
 
     def test_checagem_literal_contra_textos_oficiais(self) -> None:
         # Trecho parafraseado nao esta literalmente no texto oficial -> leitura invalida

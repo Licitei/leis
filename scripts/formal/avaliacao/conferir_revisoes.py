@@ -217,10 +217,10 @@ def validar_registro(
         if not fam_revisor:
             erros.append(f"{prefixo}: não foi possível identificar a família de {reviewer_model!r}")
         else:
-            familias_autor: list[tuple[str, str]] = []
+            familias_autor: list[tuple[str, str]] = [("protocolo-padrao", FAMILIA_AUTOR_PADRAO)]
             if familia_autor_cli:
                 fam_cli = normalizar_familia(familia_autor_cli)
-                if fam_cli:
+                if fam_cli and fam_cli != FAMILIA_AUTOR_PADRAO:
                     familias_autor.append(("CLI", fam_cli))
             for campo_autor in CAMPOS_FAMILIA_AUTOR:
                 if campo_autor in reg and reg[campo_autor] is not None:
@@ -229,10 +229,8 @@ def validar_registro(
                         erros.append(f"{prefixo}: campo '{campo_autor}' inválido")
                     else:
                         fam_campo = normalizar_familia(val_autor)
-                        if fam_campo:
+                        if fam_campo and all(f != fam_campo for _, f in familias_autor):
                             familias_autor.append((campo_autor, fam_campo))
-            if not familias_autor:
-                familias_autor.append(("protocolo-padrao", FAMILIA_AUTOR_PADRAO))
             for origem, fam_autor in familias_autor:
                 if fam_revisor == fam_autor:
                     erros.append(
@@ -372,23 +370,26 @@ def avaliar_linhas(
             motivos_bloqueio.append("textos oficiais não validados (--textos-oficiais ausente ou inválido)")
         if errs_regra:
             motivos_bloqueio.append("leitura(s) ou independência inválida(s)")
+        ver_a = reg_a.get("veredito") if reg_a else None
+        ver_b = reg_b.get("veredito") if reg_b else None
+        ver_a_str = ver_a if isinstance(ver_a, str) else None
+        ver_b_str = ver_b if isinstance(ver_b, str) else None
+
         if reg_a is None:
             motivos_bloqueio.append("leitura A ausente")
-        elif reg_a.get("veredito") in {"divergente", "ambiguo"}:
-            motivos_bloqueio.append(f"leitura A com veredito {reg_a.get('veredito')!r}")
+        elif ver_a_str in {"divergente", "ambiguo"}:
+            motivos_bloqueio.append(f"leitura A com veredito {ver_a_str!r}")
         if reg_b is None:
             motivos_bloqueio.append("leitura B ausente")
-        elif reg_b.get("veredito") in {"divergente", "ambiguo"}:
-            motivos_bloqueio.append(f"leitura B com veredito {reg_b.get('veredito')!r}")
+        elif ver_b_str in {"divergente", "ambiguo"}:
+            motivos_bloqueio.append(f"leitura B com veredito {ver_b_str!r}")
         if (
-            reg_a is not None
-            and reg_b is not None
-            and reg_a.get("veredito") in VEREDITOS_VALIDOS
-            and reg_b.get("veredito") in VEREDITOS_VALIDOS
-            and reg_a.get("veredito") != reg_b.get("veredito")
+            ver_a_str in VEREDITOS_VALIDOS
+            and ver_b_str in VEREDITOS_VALIDOS
+            and ver_a_str != ver_b_str
         ):
             motivos_bloqueio.append(
-                f"divergência entre A ({reg_a.get('veredito')!r}) e B ({reg_b.get('veredito')!r})"
+                f"divergência entre A ({ver_a_str!r}) e B ({ver_b_str!r})"
             )
 
         elegivel = (
@@ -396,8 +397,8 @@ def avaliar_linhas(
             and not errs_regra
             and reg_a is not None
             and reg_b is not None
-            and reg_a.get("veredito") == "conforme"
-            and reg_b.get("veredito") == "conforme"
+            and ver_a_str == "conforme"
+            and ver_b_str == "conforme"
         )
         if elegivel:
             elegiveis.append(rid)
