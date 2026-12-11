@@ -1,3 +1,5 @@
+PROJETO DE LEI FICTÍCIO (fixture sintético de teste — não é proposição real)
+
 Art. 1º A Lei nº 14.133, de 1º de abril de 2021, passa a vigorar acrescida do art. 102-A:
 
 “Art. 102-A. Aplica-se o disposto no art. 999 da Lei Complementar nº 123, de 14 de dezembro de 2006.” (NR)

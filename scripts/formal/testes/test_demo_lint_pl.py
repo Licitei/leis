@@ -42,6 +42,19 @@ class TestDemoUnitario(unittest.TestCase):
         falhas = demo.validar_resultados("(vigencia_certificada: false)", ruim_jsonl)
         self.assertTrue(falhas)
 
+    def test_novos_fixtures_marcados_como_ficticios(self) -> None:
+        pl_dir = RAIZ / "scripts/formal/testes/pl"
+        for nome in (
+            "pl-06-lacuna-e-reuso.txt",
+            "pl-07-extenso-e-condicao.txt",
+            "pl-08-estrutura-e-rotulo.txt",
+            "pl-09-remissao-externa.txt",
+            "pl-10-veto-e-duplicata.txt",
+        ):
+            primeira = (pl_dir / nome).read_text(encoding="utf-8").splitlines()[0]
+            self.assertIn("FICTÍCIO", primeira, nome)
+            self.assertIn("sintético", primeira, nome)
+
     def test_demo_md_tem_links_validos_e_nao_menciona_z3(self) -> None:
         doc = RAIZ / "scripts/formal/DEMO-LINT-PL.md"
         texto = doc.read_text(encoding="utf-8")
@@ -89,6 +102,33 @@ class TestDemoIntegracao(unittest.TestCase):
             )
             self.assertEqual(resumo.returncode, 0, resumo.stderr)
             self.assertIn("Instruções: 6 | Achados: 11", resumo.stdout)
+            # Garante que o scan mínimo não materializou o grafo-piloto de dezenas de MiB
+            grafo_home = out_dir / "home/.cache/ci-tmp/leis-formal/grafo/grafo.jsonl"
+            if grafo_home.exists():
+                self.assertEqual(grafo_home.stat().st_size, 0)
+
+    def test_conferir_com_workdir_relativo_fora_da_raiz(self) -> None:
+        formal = demo.encontrar_binario(RAIZ, None)
+        with tempfile.TemporaryDirectory(prefix="test-demo-rel-", dir=_base_tmp()) as td:
+            cwd_externo = Path(td)
+            proc = subprocess.run(
+                [
+                    sys.executable,
+                    str(RAIZ / "scripts/formal/demo_lint_pl.py"),
+                    "--raiz",
+                    str(RAIZ),
+                    "--binario",
+                    str(formal),
+                    "--workdir",
+                    "reltest",
+                    "--conferir",
+                ],
+                cwd=cwd_externo,
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+            self.assertIn("ok: demo lint-pl determinística", proc.stdout)
 
     def test_fixtures_pl_passam_100_por_cento(self) -> None:
         formal = demo.encontrar_binario(RAIZ, None)

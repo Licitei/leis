@@ -9,7 +9,7 @@ em tramitação é utilizado ou diagnosticado aqui.
 Uso:
   python3 scripts/formal/demo_lint_pl.py
   python3 scripts/formal/demo_lint_pl.py --conferir
-  python3 scripts/formal/demo_lint_pl.py --workdir "$TMPDIR/minha-demo"
+  python3 scripts/formal/demo_lint_pl.py --workdir "${TMPDIR:-$HOME/.cache/ci-tmp}/minha-demo"
 """
 
 from __future__ import annotations
@@ -175,12 +175,14 @@ def preparar_indice_reverso(formal: Path, raiz: Path, workdir: Path) -> Path:
 
     fake_home = workdir / "home"
     fake_home.mkdir(parents=True, exist_ok=True)
+    scan_cwd = workdir / "scan-cwd"
+    scan_cwd.mkdir(parents=True, exist_ok=True)
     scan_out = workdir / "mini-scan.jsonl"
     env = os.environ.copy()
     env["HOME"] = str(fake_home)
     proc = subprocess.run(
         [str(formal), str(scan_out), str(mini_fed)],
-        cwd=raiz,
+        cwd=scan_cwd,
         env=env,
         capture_output=True,
         text=True,
@@ -199,6 +201,7 @@ def executar_demo(
     workdir: Path,
     em: str = DATA_BASE_PADRAO,
 ) -> tuple[Path, Path, Path]:
+    workdir = workdir.resolve()
     workdir.mkdir(parents=True, exist_ok=True)
     pl_path = workdir / ARQUIVO_PL_NOME
     pl_path.write_text(PL_FICTICIO, encoding="utf-8")
@@ -268,8 +271,8 @@ def conferir(formal: Path, raiz: Path, workdir: Path | None, em: str) -> int:
         base_tmp = Path(os.environ.get("TMPDIR") or (Path.home() / ".cache/ci-tmp"))
         base_tmp.mkdir(parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory(prefix="demo-lint-pl-check-", dir=base_tmp) as td:
-            return _conferir_em(formal, raiz, Path(td), em)
-    return _conferir_em(formal, raiz, workdir, em)
+            return _conferir_em(formal, raiz, Path(td).resolve(), em)
+    return _conferir_em(formal, raiz, workdir.resolve(), em)
 
 
 def _conferir_em(formal: Path, raiz: Path, workdir: Path, em: str) -> int:
@@ -312,7 +315,8 @@ def main(argv: list[str] | None = None) -> int:
     formal = encontrar_binario(raiz, args.binario)
 
     if args.conferir:
-        return conferir(formal, raiz, args.workdir, args.em)
+        workdir_conf = args.workdir.resolve() if args.workdir is not None else None
+        return conferir(formal, raiz, workdir_conf, args.em)
 
     workdir = (args.workdir or workdir_padrao()).resolve()
     pl_path, md_out, jsonl_out = executar_demo(formal, raiz, workdir, em=args.em)

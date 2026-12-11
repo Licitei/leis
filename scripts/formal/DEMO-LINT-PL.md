@@ -46,7 +46,8 @@ Opções úteis:
 Para rodar os fixtures de regressão de `lint-pl`:
 
 ```sh
-python3 scripts/formal/testes/pl/conferir.py scripts/formal/target/release/formal "$TMPDIR/grafo-pl" "$TMPDIR/fixtures-pl"
+tmpbase="${TMPDIR:-$HOME/.cache/ci-tmp}"
+python3 scripts/formal/testes/pl/conferir.py scripts/formal/target/release/formal "$tmpbase/grafo-pl" "$tmpbase/fixtures-pl"
 ```
 
 ## O que `formal lint-pl` checa
@@ -68,7 +69,7 @@ Todas as verificações abaixo são executadas pelo código atual de
 | `pl-remissao-externa-quebrada` | `erro` | Texto novo cita dispositivo inexistente em outra norma presente no grafo, ou revogação/renumeração quebra citações em normas do `--indice-reverso` | parser de remissões + grafo / índice reverso | [`pl-09`](testes/pl/pl-09-remissao-externa.txt), demo |
 | `pl-extenso-divergente` | `erro` | Algarismos e valor por extenso divergem no texto proposto pelo PL | regex + leitura de extenso ([`src/extenso.rs`](src/extenso.rs)) | [`pl-07`](testes/pl/pl-07-extenso-e-condicao.txt), demo |
 | `pl-condicao-ou-faixa-invalida` | `erro` | Condição impossível ou lacuna/sobreposição em faixas no texto do PL | regex + aritmética de intervalos ([`src/condicoes.rs`](src/condicoes.rs), [`src/nucleo.rs`](src/nucleo.rs)) | [`pl-07`](testes/pl/pl-07-extenso-e-condicao.txt), demo |
-| `pl-tecnica-lc95` | `erro` | Ausência de cláusula de vigência (`entra em vigor`), revogação genérica (`disposições em contrário`) ou bloco `passa a vigorar` sem `(NR)` | regras textuais sobre LC 95/1998 (arts. 8º e 9º) | [`pl-05`](testes/pl/pl-05-tecnica-lc95.txt), demo |
+| `pl-tecnica-lc95` | `erro` | Ausência de cláusula de vigência (`entra em vigor`), revogação genérica (`disposições em contrário`) ou uso de `passa a vigorar` sem nenhuma indicação `(NR)` no PL | regras textuais globais sobre LC 95/1998 (arts. 8º e 9º) | [`pl-05`](testes/pl/pl-05-tecnica-lc95.txt), demo |
 | `pl-remissao-organizacional-incorreta` | `erro` | Reorganização de agrupamentos remetida ao art. 1º enunciativo em vez do bloco normativo | regra de comando em `lint_pl.rs` | teste unitário em `lint_pl.rs` |
 | `pl-dispositivo-vetado-no-bloco` | `aviso` | Dispositivo marcado como `(VETADO)` no bloco de alteração | parser de bloco | [`pl-10`](testes/pl/pl-10-veto-e-duplicata.txt) |
 | `pl-alvo-fora-do-acervo` | `aviso` | Norma-alvo não localizada no acervo/grafo; instrução não validada contra texto vigente | resolução de alvo | [`pl-09`](testes/pl/pl-09-remissao-externa.txt) |
