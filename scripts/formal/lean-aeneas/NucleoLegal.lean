@@ -31,7 +31,7 @@ namespace nucleo_legal
 @[global_simps, irreducible] def ANO_MAX : Std.I64 := 2200#i64
 
 /-- [nucleo_legal::div_euclid]:
-    Source: 'src/lib.rs', lines 32:0-43:1
+    Source: 'src/lib.rs', lines 34:0-45:1
     Visibility: public -/
 def div_euclid (a : Std.I64) (b : Std.I64) : Result Std.I64 := do
   let q ← a / b
@@ -43,7 +43,7 @@ def div_euclid (a : Std.I64) (b : Std.I64) : Result Std.I64 := do
   else ok q
 
 /-- [nucleo_legal::rem_euclid]:
-    Source: 'src/lib.rs', lines 54:0-65:1
+    Source: 'src/lib.rs', lines 56:0-67:1
     Visibility: public -/
 def rem_euclid (a : Std.I64) (b : Std.I64) : Result Std.I64 := do
   let r ← a % b
@@ -54,7 +54,7 @@ def rem_euclid (a : Std.I64) (b : Std.I64) : Result Std.I64 := do
   else ok r
 
 /-- [nucleo_legal::bissexto]:
-    Source: 'src/lib.rs', lines 71:0-73:1
+    Source: 'src/lib.rs', lines 73:0-75:1
     Visibility: public -/
 def bissexto (a : Std.U32) : Result Bool := do
   let b ← core.num.U32.is_multiple_of a 4#u32
@@ -67,7 +67,7 @@ def bissexto (a : Std.U32) : Result Bool := do
   else core.num.U32.is_multiple_of a 400#u32
 
 /-- [nucleo_legal::dias_no_mes]:
-    Source: 'src/lib.rs', lines 80:0-93:1
+    Source: 'src/lib.rs', lines 82:0-95:1
     Visibility: public -/
 def dias_no_mes (a : Std.U32) (m : Std.U32) : Result Std.U32 := do
   match m with
@@ -89,7 +89,7 @@ def dias_no_mes (a : Std.U32) (m : Std.U32) : Result Std.U32 := do
   | _ => ok 0#u32
 
 /-- [nucleo_legal::data_valida]:
-    Source: 'src/lib.rs', lines 97:0-99:1
+    Source: 'src/lib.rs', lines 99:0-101:1
     Visibility: public -/
 def data_valida (a : Std.U32) (m : Std.U32) (d : Std.U32) : Result Bool := do
   if d >= 1#u32
@@ -98,7 +98,7 @@ def data_valida (a : Std.U32) (m : Std.U32) (d : Std.U32) : Result Bool := do
   else ok false
 
 /-- [nucleo_legal::dias]:
-    Source: 'src/lib.rs', lines 112:0-120:1
+    Source: 'src/lib.rs', lines 114:0-122:1
     Visibility: public -/
 def dias (a : Std.I64) (m : Std.I64) (d : Std.I64) : Result Std.I64 := do
   let a1 ← if m <= 2#i64
@@ -125,7 +125,7 @@ def dias (a : Std.I64) (m : Std.I64) (d : Std.I64) : Result Std.I64 := do
   i12 - 719468#i64
 
 /-- [nucleo_legal::somar_meses]:
-    Source: 'src/lib.rs', lines 139:0-150:1
+    Source: 'src/lib.rs', lines 141:0-152:1
     Visibility: public -/
 def somar_meses
   (a : Std.I64) (m : Std.I64) (d : Std.I64) (meses : Std.I64) :
@@ -151,15 +151,31 @@ def somar_meses
     else let i8 ← nm + 1#i64
          ok (na, i8, 1#i64)
 
+/-- [nucleo_legal::primeiro_dia_mes_subsequente]:
+    Source: 'src/lib.rs', lines 166:0-171:1
+    Visibility: public -/
+def primeiro_dia_mes_subsequente
+  (a : Std.I64) (m : Std.I64) (meses : Std.I64) :
+  Result (Std.I64 × Std.I64 × Std.I64)
+  := do
+  let i ← a * 12#i64
+  let i1 ← m - 1#i64
+  let i2 ← i + i1
+  let total ← i2 + meses
+  let na ← div_euclid total 12#i64
+  let i3 ← rem_euclid total 12#i64
+  let nm ← i3 + 1#i64
+  ok (na, nm, 1#i64)
+
 /-- [nucleo_legal::vacatio_dias]:
-    Source: 'src/lib.rs', lines 161:0-163:1
+    Source: 'src/lib.rs', lines 182:0-184:1
     Visibility: public -/
 def vacatio_dias
   (publicacao : Std.I64) (prazo_dias : Std.I64) : Result Std.I64 := do
   publicacao + prazo_dias
 
 /-- [nucleo_legal::em_intervalo_half_open]:
-    Source: 'src/lib.rs', lines 170:0-176:1
+    Source: 'src/lib.rs', lines 191:0-197:1
     Visibility: public -/
 def em_intervalo_half_open
   (inicio : Std.I64) (fim : Option Std.I64) (dia : Std.I64) : Result Bool := do
@@ -169,8 +185,23 @@ def em_intervalo_half_open
        | some f => ok (dia < f)
   else ok false
 
+/-- [nucleo_legal::produz_efeitos_em]:
+    Source: 'src/lib.rs', lines 206:0-217:1
+    Visibility: public -/
+def produz_efeitos_em
+  (vigencia_inicio : Std.I64) (vigencia_fim : Option Std.I64)
+  (efeitos_inicio : Option Std.I64) (dia : Std.I64) :
+  Result Bool
+  := do
+  let b ← em_intervalo_half_open vigencia_inicio vigencia_fim dia
+  if b
+  then match efeitos_inicio with
+       | none => ok true
+       | some e => ok (dia >= e)
+  else ok false
+
 /-- [nucleo_legal::Extremo]
-    Source: 'src/lib.rs', lines 183:0-188:1
+    Source: 'src/lib.rs', lines 224:0-229:1
     Visibility: public -/
 @[discriminant isize]
 inductive Extremo where
@@ -178,27 +209,27 @@ inductive Extremo where
 | Superior : Extremo
 
 /-- [nucleo_legal::{impl core::clone::Clone for nucleo_legal::Extremo}::clone]:
-    Source: 'src/lib.rs', lines 182:9-182:14
+    Source: 'src/lib.rs', lines 223:9-223:14
     Visibility: public -/
 def Extremo.Insts.CoreCloneClone.clone (self : Extremo) : Result Extremo := do
   ok self
 
 /-- Trait implementation: [nucleo_legal::{impl core::clone::Clone for nucleo_legal::Extremo}]
-    Source: 'src/lib.rs', lines 182:9-182:14 -/
+    Source: 'src/lib.rs', lines 223:9-223:14 -/
 @[reducible]
 def Extremo.Insts.CoreCloneClone : core.clone.Clone Extremo := {
   clone := Extremo.Insts.CoreCloneClone.clone
 }
 
 /-- Trait implementation: [nucleo_legal::{impl core::marker::Copy for nucleo_legal::Extremo}]
-    Source: 'src/lib.rs', lines 182:16-182:20 -/
+    Source: 'src/lib.rs', lines 223:16-223:20 -/
 @[reducible]
 def Extremo.Insts.CoreMarkerCopy : core.marker.Copy Extremo := {
   cloneInst := Extremo.Insts.CoreCloneClone
 }
 
 /-- [nucleo_legal::{impl core::fmt::Debug for nucleo_legal::Extremo}::fmt]:
-    Source: 'src/lib.rs', lines 182:22-182:27
+    Source: 'src/lib.rs', lines 223:22-223:27
     Visibility: public -/
 def Extremo.Insts.CoreFmtDebug.fmt
   (self : Extremo) (f : core.fmt.Formatter) :
@@ -209,14 +240,14 @@ def Extremo.Insts.CoreFmtDebug.fmt
   | Extremo.Superior => core.fmt.Formatter.write_str f (toStr "Superior")
 
 /-- Trait implementation: [nucleo_legal::{impl core::fmt::Debug for nucleo_legal::Extremo}]
-    Source: 'src/lib.rs', lines 182:22-182:27 -/
+    Source: 'src/lib.rs', lines 223:22-223:27 -/
 @[reducible]
 def Extremo.Insts.CoreFmtDebug : core.fmt.Debug Extremo := {
   fmt := Extremo.Insts.CoreFmtDebug.fmt
 }
 
 /-- [nucleo_legal::{impl core::cmp::PartialEq<nucleo_legal::Extremo> for nucleo_legal::Extremo}::eq]:
-    Source: 'src/lib.rs', lines 182:29-182:38
+    Source: 'src/lib.rs', lines 223:29-223:38
     Visibility: public -/
 def Extremo.Insts.CoreCmpPartialEqExtremo.eq
   (self : Extremo) (other : Extremo) : Result Bool := do
@@ -225,7 +256,7 @@ def Extremo.Insts.CoreCmpPartialEqExtremo.eq
   ok (self1 = other1)
 
 /-- Trait implementation: [nucleo_legal::{impl core::cmp::PartialEq<nucleo_legal::Extremo> for nucleo_legal::Extremo}]
-    Source: 'src/lib.rs', lines 182:29-182:38 -/
+    Source: 'src/lib.rs', lines 223:29-223:38 -/
 @[reducible]
 def Extremo.Insts.CoreCmpPartialEqExtremo : core.cmp.PartialEq Extremo Extremo
   := {
@@ -233,21 +264,21 @@ def Extremo.Insts.CoreCmpPartialEqExtremo : core.cmp.PartialEq Extremo Extremo
 }
 
 /-- Trait implementation: [nucleo_legal::{impl core::marker::StructuralPartialEq for nucleo_legal::Extremo}]
-    Source: 'src/lib.rs', lines 182:29-182:38 -/
+    Source: 'src/lib.rs', lines 223:29-223:38 -/
 @[reducible]
 def Extremo.Insts.CoreMarkerStructuralPartialEq :
   core.marker.StructuralPartialEq Extremo := {
 }
 
 /-- Trait implementation: [nucleo_legal::{impl core::cmp::Eq for nucleo_legal::Extremo}]
-    Source: 'src/lib.rs', lines 182:40-182:42 -/
+    Source: 'src/lib.rs', lines 223:40-223:42 -/
 @[reducible]
 def Extremo.Insts.CoreCmpEq : core.cmp.Eq Extremo := {
   partialEqInst := Extremo.Insts.CoreCmpPartialEqExtremo
 }
 
 /-- [nucleo_legal::mais_restritivo]:
-    Source: 'src/lib.rs', lines 194:0-205:1
+    Source: 'src/lib.rs', lines 235:0-246:1
     Visibility: public -/
 def mais_restritivo
   (a : Option (Std.I64 × Bool)) (b : Option (Std.I64 × Bool))
@@ -289,7 +320,7 @@ def mais_restritivo
       else ok (some (i1, b2))
 
 /-- [nucleo_legal::satisfaz]:
-    Source: 'src/lib.rs', lines 211:0-219:1
+    Source: 'src/lib.rs', lines 252:0-260:1
     Visibility: public -/
 def satisfaz
   (x : Std.I64) (l : Option (Std.I64 × Bool)) (extremo : Extremo) :
@@ -309,7 +340,7 @@ def satisfaz
                           else ok (x < v)
 
 /-- [nucleo_legal::satisfaz_intervalo]:
-    Source: 'src/lib.rs', lines 225:0-227:1
+    Source: 'src/lib.rs', lines 266:0-268:1
     Visibility: public -/
 def satisfaz_intervalo
   (x : Std.I64) (min : Option (Std.I64 × Bool))
@@ -322,7 +353,7 @@ def satisfaz_intervalo
   else ok false
 
 /-- [nucleo_legal::intervalo_vazio]:
-    Source: 'src/lib.rs', lines 238:0-245:1
+    Source: 'src/lib.rs', lines 279:0-286:1
     Visibility: public -/
 def intervalo_vazio
   (min : Option (Std.I64 × Bool)) (max : Option (Std.I64 × Bool)) :
@@ -350,7 +381,7 @@ def intervalo_vazio
                   ok (i = b1)
 
 /-- [nucleo_legal::intervalo_intersecao]:
-    Source: 'src/lib.rs', lines 257:0-290:1
+    Source: 'src/lib.rs', lines 298:0-331:1
     Visibility: public -/
 def intervalo_intersecao
   (min_a : Option (Std.I64 × Bool)) (max_a : Option (Std.I64 × Bool))
@@ -400,7 +431,7 @@ def intervalo_intersecao
               else ok none
 
 /-- [nucleo_legal::intervalo_buraco]:
-    Source: 'src/lib.rs', lines 302:0-328:1
+    Source: 'src/lib.rs', lines 343:0-369:1
     Visibility: public -/
 def intervalo_buraco
   (max_a : Option (Std.I64 × Bool)) (min_b : Option (Std.I64 × Bool)) :
@@ -451,14 +482,14 @@ def intervalo_buraco
              else ok none
 
 /-- [nucleo_legal::dia_semana]:
-    Source: 'src/lib.rs', lines 338:0-340:1
+    Source: 'src/lib.rs', lines 379:0-381:1
     Visibility: public -/
 def dia_semana (z : Std.I64) : Result Std.I64 := do
   let i ← z + 3#i64
   rem_euclid i 7#i64
 
 /-- [nucleo_legal::proximo_dia_util_fds]:
-    Source: 'src/lib.rs', lines 351:0-360:1
+    Source: 'src/lib.rs', lines 392:0-401:1
     Visibility: public -/
 def proximo_dia_util_fds (z : Std.I64) : Result Std.I64 := do
   let w ← dia_semana z
@@ -469,7 +500,7 @@ def proximo_dia_util_fds (z : Std.I64) : Result Std.I64 := do
        else ok z
 
 /-- [nucleo_legal::prazo_corrido_fds]:
-    Source: 'src/lib.rs', lines 372:0-374:1
+    Source: 'src/lib.rs', lines 413:0-415:1
     Visibility: public -/
 def prazo_corrido_fds
   (inicio : Std.I64) (prazo_dias : Std.I64) : Result Std.I64 := do

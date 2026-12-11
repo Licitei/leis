@@ -98,13 +98,38 @@ private def jsonResultado (indent : String) (res : ResultadoCenario) : String :=
     ("fontes", jList (indent ++ "  ") (res.fontes.map (jsonFonte (indent ++ "    "))))
   ]
 
+private def jsonMarcoVigencia (indent : String) (m : MarcoVigenciaEfeitos) : String :=
+  jObj indent [
+    ("data", jStr m.data),
+    ("ato", jStr m.ato),
+    ("resumo", jStr m.resumo),
+    ("lc214_regra_geral_produz_efeitos", jBool m.lc214RegraGeralProduzEfeitos),
+    ("lc214_art444_pos_lc227_produz_efeitos", jBool m.lc214Art444PosLc227ProduzEfeitos),
+    ("lc214_art542_produz_efeitos", jBool m.lc214Art542ProduzEfeitos),
+    ("lc214_art446_produz_efeitos", jBool m.lc214Art446ProduzEfeitos),
+    ("lc214_art543_produz_efeitos", jBool m.lc214Art543ProduzEfeitos),
+    ("lc227_regra_geral_produz_efeitos", jBool m.lc227RegraGeralProduzEfeitos),
+    ("lc227_art169_produz_efeitos", jBool m.lc227Art169ProduzEfeitos),
+    ("fontes", jList (indent ++ "  ") (m.fontes.map (jsonFonte (indent ++ "    "))))
+  ]
+
+private def jsonPontoTrajetoria (indent : String) (p : PontoTrajetoriaIcmsIss) : String :=
+  jObj indent [
+    ("ano", toString p.ano),
+    ("fator_remanescente_pct", toString p.fatorRemanescentePct),
+    ("reducao_acumulada_pct", toString p.reducaoAcumuladaPct),
+    ("extinto", jBool p.extinto)
+  ]
+
 def renderizarCenariosJson (resultados : List ResultadoCenario) : String :=
   jObj "" [
     ("gerador", jStr "lake exe cenarios (Formal.CenariosReforma)"),
     ("unidade_aliquota", jStr "bps (centesimos de ponto percentual; 100 = 1,00%)"),
     ("unidade_valor", jStr "centavos"),
-    ("escopo", jStr "Modelo experimental em Lean sobre EC 132/2023 e LC 214/2025 para empresa no regime regular; exclui ICMS e ISS (reducao so a partir de 2029, ADCT art. 128), produtos com industrializacao incentivada na ZFM (ADCT art. 126, III, a; LC 214, art. 454), combustiveis em regime especifico e o regime proprio do Simples Nacional em 2027. Dados da empresa e parametros nao fixados em lei sao exemplos ilustrativos."),
-    ("cenarios", jList "  " (resultados.map (jsonResultado "    ")))
+    ("escopo", jStr "Modelo experimental em Lean sobre EC 132/2023, LC 214/2025 e LC 227/2026 para empresa no regime regular, acompanhado dos marcos de vigência vs. produção de efeitos (2023–2033) e da trajetória legal de redução e extinção de ICMS/ISS (2026–2033, ADCT arts. 128–129). Os cenários 2026 vs. 2027 excluem ICMS/ISS, produtos com industrialização incentivada na ZFM (ADCT art. 126, III, a; LC 214, art. 454), combustíveis em regime específico e o regime próprio do Simples Nacional em 2027. Dados da empresa e parâmetros não fixados em lei são exemplos ilustrativos."),
+    ("cenarios", jList "  " (resultados.map (jsonResultado "    "))),
+    ("marcos_vigencia_efeitos", jList "  " (marcosVigenciaEfeitos.map (jsonMarcoVigencia "    "))),
+    ("trajetoria_icms_iss_2026_2033", jList "  " (trajetoriaIcmsIss2026a2033.map (jsonPontoTrajetoria "    ")))
   ]
 
 def main : IO Unit :=

@@ -151,6 +151,25 @@ pub const fn somar_meses(a: i64, m: i64, d: i64, meses: i64) -> (i64, i64, i64) 
     }
 }
 
+/// Primeiro dia do `meses`-ésimo mês subsequente ao mês `(a, m)` (como na
+/// LC 214/2025, art. 544, I: "primeiro dia do quarto mês subsequente ao da sua
+/// publicação").
+///
+/// `Refinamento.primeiro_dia_mes_subsequente_spec`: igual a
+/// `Formal.Nucleo.primeiroDiaMesSubsequente` e sem overflow para mês em
+/// `1..=12`, `0 ≤ a ≤ 2^30` e `|meses| ≤ 2^30`.
+#[must_use]
+#[expect(
+    clippy::arithmetic_side_effects,
+    reason = "sem overflow sob as hipóteses de Refinamento.primeiro_dia_mes_subsequente_spec"
+)]
+pub const fn primeiro_dia_mes_subsequente(a: i64, m: i64, meses: i64) -> (i64, i64, i64) {
+    let total = (a * 12 + (m - 1)) + meses;
+    let na = div_euclid(total, 12);
+    let nm = rem_euclid(total, 12) + 1;
+    (na, nm, 1)
+}
+
 /// Início da vigência após vacatio em dias (LC 95/1998, art. 8º, § 1º).
 ///
 /// `Refinamento.vacatio_dias_spec`: igual a `Formal.Lindb.inicioVigenciaVacatio`
@@ -174,6 +193,26 @@ pub const fn em_intervalo_half_open(inicio: i64, fim: Option<i64>, dia: i64) -> 
         && match fim {
             None => true,
             Some(f) => dia < f,
+        }
+}
+
+/// Decide se um dispositivo está vigente em `dia` (`vigencia_inicio <= dia < vigencia_fim`)
+/// **e** já iniciou a produção de efeitos (`efeitos_inicio <= dia`, quando presente;
+/// ausente significa produção de efeitos coincidente com a vigência).
+///
+/// `Refinamento.produz_efeitos_em_spec`: igual a `Formal.Nucleo.produzEfeitosEm`
+/// para quaisquer entradas `i64`.
+#[must_use]
+pub const fn produz_efeitos_em(
+    vigencia_inicio: i64,
+    vigencia_fim: Option<i64>,
+    efeitos_inicio: Option<i64>,
+    dia: i64,
+) -> bool {
+    em_intervalo_half_open(vigencia_inicio, vigencia_fim, dia)
+        && match efeitos_inicio {
+            None => true,
+            Some(e) => dia >= e,
         }
 }
 

@@ -2,7 +2,7 @@
   "gerador": "lake exe cenarios (Formal.CenariosReforma)",
   "unidade_aliquota": "bps (centesimos de ponto percentual; 100 = 1,00%)",
   "unidade_valor": "centavos",
-  "escopo": "Modelo experimental em Lean sobre EC 132/2023 e LC 214/2025 para empresa no regime regular; exclui ICMS e ISS (reducao so a partir de 2029, ADCT art. 128), produtos com industrializacao incentivada na ZFM (ADCT art. 126, III, a; LC 214, art. 454), combustiveis em regime especifico e o regime proprio do Simples Nacional em 2027. Dados da empresa e parametros nao fixados em lei sao exemplos ilustrativos.",
+  "escopo": "Modelo experimental em Lean sobre EC 132/2023, LC 214/2025 e LC 227/2026 para empresa no regime regular, acompanhado dos marcos de vigência vs. produção de efeitos (2023–2033) e da trajetória legal de redução e extinção de ICMS/ISS (2026–2033, ADCT arts. 128–129). Os cenários 2026 vs. 2027 excluem ICMS/ISS, produtos com industrialização incentivada na ZFM (ADCT art. 126, III, a; LC 214, art. 454), combustíveis em regime específico e o regime próprio do Simples Nacional em 2027. Dados da empresa e parâmetros não fixados em lei são exemplos ilustrativos.",
   "cenarios": [
     {
       "id": "empresa-nova-servicos-r-menor-que-pis-cofins",
@@ -1328,6 +1328,326 @@
           "linha_fim": 9373
         }
       ]
+    }
+  ],
+  "marcos_vigencia_efeitos": [
+    {
+      "data": "2023-12-21",
+      "ato": "EC 132/2023",
+      "resumo": "Publicação no DOU da EC 132/2023: vigoram os demais dispositivos (art. 23, III); arts. 3º/11 ficam para 2027 e arts. 4º/5º para 2033.",
+      "lc214_regra_geral_produz_efeitos": false,
+      "lc214_art444_pos_lc227_produz_efeitos": false,
+      "lc214_art542_produz_efeitos": false,
+      "lc214_art446_produz_efeitos": false,
+      "lc214_art543_produz_efeitos": false,
+      "lc227_regra_geral_produz_efeitos": false,
+      "lc227_art169_produz_efeitos": false,
+      "fontes": [
+        {
+          "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+          "dispositivo": "art. 23, I a III",
+          "linha_inicio": 1299,
+          "linha_fim": 1305
+        },
+        {
+          "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+          "dispositivo": "rodapé DOU",
+          "linha_inicio": 1319,
+          "linha_fim": 1319
+        }
+      ]
+    },
+    {
+      "data": "2025-01-16",
+      "ato": "LC 214/2025",
+      "resumo": "Publicação da LC 214/2025: vigência imediata, mas regra geral (art. 544, VI) só produz efeitos em 2026-01-01; art. 544, II (ex.: art. 480) já produz efeitos retroativos a 2025-01-01.",
+      "lc214_regra_geral_produz_efeitos": false,
+      "lc214_art444_pos_lc227_produz_efeitos": false,
+      "lc214_art542_produz_efeitos": false,
+      "lc214_art446_produz_efeitos": false,
+      "lc214_art543_produz_efeitos": false,
+      "lc227_regra_geral_produz_efeitos": false,
+      "lc227_art169_produz_efeitos": false,
+      "fontes": [
+        {
+          "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+          "dispositivo": "art. 544, I a VI",
+          "linha_inicio": 9367,
+          "linha_fim": 9379
+        }
+      ]
+    },
+    {
+      "data": "2025-05-01",
+      "ato": "LC 214/2025 (art. 544, I)",
+      "resumo": "Primeiro dia do quarto mês subsequente à publicação: arts. 537 a 540 da LC 214 passam a produzir efeitos.",
+      "lc214_regra_geral_produz_efeitos": false,
+      "lc214_art444_pos_lc227_produz_efeitos": false,
+      "lc214_art542_produz_efeitos": false,
+      "lc214_art446_produz_efeitos": false,
+      "lc214_art543_produz_efeitos": false,
+      "lc227_regra_geral_produz_efeitos": false,
+      "lc227_art169_produz_efeitos": false,
+      "fontes": [
+        {
+          "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+          "dispositivo": "art. 544, I a VI",
+          "linha_inicio": 9367,
+          "linha_fim": 9379
+        }
+      ]
+    },
+    {
+      "data": "2026-01-01",
+      "ato": "EC 132/2023 e LC 214/2025",
+      "resumo": "Início do ano-teste (IBS estadual 0,1% + CBS 0,9%) e da produção de efeitos da regra geral da LC 214 (art. 544, VI), ainda sob redação original pré-LC 227.",
+      "lc214_regra_geral_produz_efeitos": true,
+      "lc214_art444_pos_lc227_produz_efeitos": true,
+      "lc214_art542_produz_efeitos": false,
+      "lc214_art446_produz_efeitos": false,
+      "lc214_art543_produz_efeitos": false,
+      "lc227_regra_geral_produz_efeitos": false,
+      "lc227_art169_produz_efeitos": false,
+      "fontes": [
+        {
+          "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+          "dispositivo": "art. 544, I a VI",
+          "linha_inicio": 9367,
+          "linha_fim": 9379
+        },
+        {
+          "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+          "dispositivo": "art. 2º (ADCT, art. 125, §§ 1º e 2º)",
+          "linha_inicio": 601,
+          "linha_fim": 603
+        },
+        {
+          "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+          "dispositivo": "art. 2º (ADCT, art. 125, § 4º)",
+          "linha_inicio": 611,
+          "linha_fim": 611
+        }
+      ]
+    },
+    {
+      "data": "2026-01-14",
+      "ato": "LC 227/2026",
+      "resumo": "Publicação no DOU da LC 227/2026: altera e revoga dispositivos da LC 214 (arts. 174 e 181, V), acrescenta prazo de regularização de 60 dias no art. 348 §§ 3º-4º e posterga arts. 168–171, 309–315, 444 e 462 de 2026 para 2027 (art. 544, III).",
+      "lc214_regra_geral_produz_efeitos": true,
+      "lc214_art444_pos_lc227_produz_efeitos": false,
+      "lc214_art542_produz_efeitos": false,
+      "lc214_art446_produz_efeitos": false,
+      "lc214_art543_produz_efeitos": false,
+      "lc227_regra_geral_produz_efeitos": true,
+      "lc227_art169_produz_efeitos": false,
+      "fontes": [
+        {
+          "norma": "federal/br-federal-lei-complementar-2026-01-13-227.md",
+          "dispositivo": "rodapé DOU",
+          "linha_inicio": 5660,
+          "linha_fim": 5660
+        },
+        {
+          "norma": "federal/br-federal-lei-complementar-2026-01-13-227.md",
+          "dispositivo": "art. 174 (LC 214, art. 348, §§ 3º e 4º)",
+          "linha_inicio": 4640,
+          "linha_fim": 4646
+        },
+        {
+          "norma": "federal/br-federal-lei-complementar-2026-01-13-227.md",
+          "dispositivo": "art. 174 (LC 214, art. 544, III)",
+          "linha_inicio": 5302,
+          "linha_fim": 5308
+        },
+        {
+          "norma": "federal/br-federal-lei-complementar-2026-01-13-227.md",
+          "dispositivo": "art. 181, V",
+          "linha_inicio": 5598,
+          "linha_fim": 5630
+        },
+        {
+          "norma": "federal/br-federal-lei-complementar-2026-01-13-227.md",
+          "dispositivo": "art. 182, I a III",
+          "linha_inicio": 5632,
+          "linha_fim": 5642
+        }
+      ]
+    },
+    {
+      "data": "2027-01-01",
+      "ato": "EC 132/2023, LC 214/2025 e LC 227/2026",
+      "resumo": "Extinção de PIS/Cofins, IPI zerado (exceto ZFM), início da CBS cheia (r - 0,10%) + IBS 0,05%/0,05%, vigência dos arts. 3º e 11 da EC 132 e efeitos do art. 544, III da LC 214 e art. 182, I da LC 227.",
+      "lc214_regra_geral_produz_efeitos": true,
+      "lc214_art444_pos_lc227_produz_efeitos": true,
+      "lc214_art542_produz_efeitos": true,
+      "lc214_art446_produz_efeitos": false,
+      "lc214_art543_produz_efeitos": false,
+      "lc227_regra_geral_produz_efeitos": true,
+      "lc227_art169_produz_efeitos": true,
+      "fontes": [
+        {
+          "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+          "dispositivo": "art. 22, I e II",
+          "linha_inicio": 1289,
+          "linha_fim": 1297
+        },
+        {
+          "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+          "dispositivo": "art. 23, I a III",
+          "linha_inicio": 1299,
+          "linha_fim": 1305
+        },
+        {
+          "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+          "dispositivo": "art. 2º (ADCT, art. 126, I, a)",
+          "linha_inicio": 613,
+          "linha_fim": 617
+        },
+        {
+          "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+          "dispositivo": "art. 2º (ADCT, art. 126, II)",
+          "linha_inicio": 621,
+          "linha_fim": 621
+        },
+        {
+          "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+          "dispositivo": "art. 542, caput, I e III",
+          "linha_inicio": 8871,
+          "linha_fim": 8881
+        },
+        {
+          "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+          "dispositivo": "art. 544, I a VI",
+          "linha_inicio": 9367,
+          "linha_fim": 9379
+        },
+        {
+          "norma": "federal/br-federal-lei-complementar-2026-01-13-227.md",
+          "dispositivo": "art. 174 (LC 214, art. 544, III)",
+          "linha_inicio": 5302,
+          "linha_fim": 5308
+        },
+        {
+          "norma": "federal/br-federal-lei-complementar-2026-01-13-227.md",
+          "dispositivo": "art. 182, I a III",
+          "linha_inicio": 5632,
+          "linha_fim": 5642
+        }
+      ]
+    },
+    {
+      "data": "2029-01-01",
+      "ato": "EC 132/2023 e LC 214/2025",
+      "resumo": "Início da redução gradual de ICMS e ISS (9/10 em 2029, 8/10 em 2030, 7/10 em 2031, 6/10 em 2032) e produção de efeitos do art. 544, IV da LC 214.",
+      "lc214_regra_geral_produz_efeitos": true,
+      "lc214_art444_pos_lc227_produz_efeitos": true,
+      "lc214_art542_produz_efeitos": true,
+      "lc214_art446_produz_efeitos": true,
+      "lc214_art543_produz_efeitos": false,
+      "lc227_regra_geral_produz_efeitos": true,
+      "lc227_art169_produz_efeitos": true,
+      "fontes": [
+        {
+          "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+          "dispositivo": "art. 544, I a VI",
+          "linha_inicio": 9367,
+          "linha_fim": 9379
+        }
+      ]
+    },
+    {
+      "data": "2033-01-01",
+      "ato": "EC 132/2023 e LC 214/2025",
+      "resumo": "Extinção integral de ICMS e ISS (ADCT art. 129; EC 132 art. 22, II), vigência dos arts. 4º e 5º da EC 132 e efeitos dos arts. 518 e 543 da LC 214 (revogação da LC 87 e LC 116).",
+      "lc214_regra_geral_produz_efeitos": true,
+      "lc214_art444_pos_lc227_produz_efeitos": true,
+      "lc214_art542_produz_efeitos": true,
+      "lc214_art446_produz_efeitos": true,
+      "lc214_art543_produz_efeitos": true,
+      "lc227_regra_geral_produz_efeitos": true,
+      "lc227_art169_produz_efeitos": true,
+      "fontes": [
+        {
+          "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+          "dispositivo": "art. 2º (ADCT, art. 129)",
+          "linha_inicio": 649,
+          "linha_fim": 649
+        },
+        {
+          "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+          "dispositivo": "art. 22, I e II",
+          "linha_inicio": 1289,
+          "linha_fim": 1297
+        },
+        {
+          "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+          "dispositivo": "art. 23, I a III",
+          "linha_inicio": 1299,
+          "linha_fim": 1305
+        },
+        {
+          "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+          "dispositivo": "art. 543, I a VII",
+          "linha_inicio": 9317,
+          "linha_fim": 9365
+        },
+        {
+          "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+          "dispositivo": "art. 544, I a VI",
+          "linha_inicio": 9367,
+          "linha_fim": 9379
+        }
+      ]
+    }
+  ],
+  "trajetoria_icms_iss_2026_2033": [
+    {
+      "ano": 2026,
+      "fator_remanescente_pct": 100,
+      "reducao_acumulada_pct": 0,
+      "extinto": false
+    },
+    {
+      "ano": 2027,
+      "fator_remanescente_pct": 100,
+      "reducao_acumulada_pct": 0,
+      "extinto": false
+    },
+    {
+      "ano": 2028,
+      "fator_remanescente_pct": 100,
+      "reducao_acumulada_pct": 0,
+      "extinto": false
+    },
+    {
+      "ano": 2029,
+      "fator_remanescente_pct": 90,
+      "reducao_acumulada_pct": 10,
+      "extinto": false
+    },
+    {
+      "ano": 2030,
+      "fator_remanescente_pct": 80,
+      "reducao_acumulada_pct": 20,
+      "extinto": false
+    },
+    {
+      "ano": 2031,
+      "fator_remanescente_pct": 70,
+      "reducao_acumulada_pct": 30,
+      "extinto": false
+    },
+    {
+      "ano": 2032,
+      "fator_remanescente_pct": 60,
+      "reducao_acumulada_pct": 40,
+      "extinto": false
+    },
+    {
+      "ano": 2033,
+      "fator_remanescente_pct": 0,
+      "reducao_acumulada_pct": 100,
+      "extinto": true
     }
   ]
 }

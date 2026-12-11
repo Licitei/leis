@@ -159,6 +159,15 @@ theorem vacatio_dias_lindb_art1_padrao (p : Std.I64) (h : p.val + 45 ≤ Std.I64
   rw [hr, Formal.Lindb.lindb_art1_padrao_45, Formal.Lindb.vigencia_lc95_art8par1]
   simp
 
+/-- `nucleo_legal::em_intervalo_half_open` coincide com `Formal.Nucleo.emIntervaloHalfOpen`
+para quaisquer entradas `i64` sem overflow. -/
+@[step]
+theorem em_intervalo_half_open_spec (inicio dia : Std.I64) (fim : Option Std.I64) :
+    em_intervalo_half_open inicio fim dia
+      ⦃ b => b = Formal.Nucleo.emIntervaloHalfOpen inicio.val (fim.map (·.val)) dia.val ⦄ := by
+  unfold em_intervalo_half_open Formal.Nucleo.emIntervaloHalfOpen
+  cases fim <;> step* <;> simp_all
+
 /-- `nucleo_legal::em_intervalo_half_open`, usada em `src/grafo.rs` para decidir se
 um dispositivo vigora num dia, decide o mesmo que `Formal.Nucleo.versaoVigenteEm`
 (o modelo de parâmetros da Lei 14.133) para qualquer versão já publicada na data da
@@ -173,6 +182,76 @@ theorem em_intervalo_half_open_versaoVigenteEm {α : Type}
   unfold em_intervalo_half_open Formal.Nucleo.versaoVigenteEm
   rw [hini, hfim]
   cases fim <;> step* <;> simp_all
+
+/-- `nucleo_legal::produz_efeitos_em`, usada em `src/grafo.rs` para distinguir vigência de
+produção de efeitos (ex.: LC 214/2025 art. 544 e LC 227/2026 art. 182), coincide com
+`Formal.Nucleo.produzEfeitosEm` para quaisquer entradas `i64` sem overflow. -/
+@[step]
+theorem produz_efeitos_em_spec (vigencia_inicio dia : Std.I64)
+    (vigencia_fim efeitos_inicio : Option Std.I64) :
+    produz_efeitos_em vigencia_inicio vigencia_fim efeitos_inicio dia
+      ⦃ b => b = Formal.Nucleo.produzEfeitosEm vigencia_inicio.val
+                   (vigencia_fim.map (·.val)) (efeitos_inicio.map (·.val)) dia.val ⦄ := by
+  unfold produz_efeitos_em Formal.Nucleo.produzEfeitosEm
+  step with em_intervalo_half_open_spec as ⟨ bv, hbv ⟩
+  subst hbv
+  cases hv : Formal.Nucleo.emIntervaloHalfOpen vigencia_inicio.val (vigencia_fim.map (·.val)) dia.val
+  · simp
+  · simp only [↓reduceIte, Bool.true_and]
+    cases efeitos_inicio with
+    | none => simp
+    | some e =>
+      simp only [Option.map_some, Std.WP.spec_ok]
+      rw [Bool.eq_iff_iff]
+      simp only [decide_eq_true_eq]
+      constructor <;> intro h <;> scalar_tac
+
+/-- Transporte de `Formal.Nucleo.produzEfeitosEm_implica_vigente` para o Rust:
+se `produz_efeitos_em` devolve `true`, o dia está no intervalo de vigência. -/
+theorem produz_efeitos_em_implica_half_open (vigencia_inicio dia : Std.I64)
+    (vigencia_fim efeitos_inicio : Option Std.I64) :
+    produz_efeitos_em vigencia_inicio vigencia_fim efeitos_inicio dia
+      ⦃ b => b = true →
+        Formal.Nucleo.emIntervaloHalfOpen vigencia_inicio.val
+          (vigencia_fim.map (·.val)) dia.val = true ⦄ := by
+  apply Std.WP.spec_mono (produz_efeitos_em_spec vigencia_inicio dia vigencia_fim efeitos_inicio)
+  intro b hb htrue
+  rw [hb] at htrue
+  exact Formal.Nucleo.produzEfeitosEm_implica_vigente _ _ _ _ htrue
+
+/-- `nucleo_legal::primeiro_dia_mes_subsequente` coincide com
+`Formal.Nucleo.primeiroDiaMesSubsequente` e não sofre overflow para mês em `1..=12`,
+`0 ≤ a ≤ 2^30` e `|meses| ≤ 2^30`. -/
+@[step]
+theorem primeiro_dia_mes_subsequente_spec (a m meses : Std.I64)
+    (hm : 1 ≤ m.val ∧ m.val ≤ 12)
+    (ha : 0 ≤ a.val ∧ a.val ≤ 2 ^ 30)
+    (hmeses : -2 ^ 30 ≤ meses.val ∧ meses.val ≤ 2 ^ 30) :
+    primeiro_dia_mes_subsequente a m meses ⦃ r =>
+      (r.1.val, r.2.1.val, r.2.2.val) =
+        Formal.Nucleo.primeiroDiaMesSubsequente a.val m.val meses.val ⦄ := by
+  unfold primeiro_dia_mes_subsequente Formal.Nucleo.primeiroDiaMesSubsequente
+  step*
+  have e1 : (a.val * 12 + (m.val - 1) + meses.val).ediv 12 = na.val := by
+    show (a.val * 12 + (m.val - 1) + meses.val) / 12 = na.val; omega
+  have e2 : (a.val * 12 + (m.val - 1) + meses.val).emod 12 = nm.val - 1 := by
+    show (a.val * 12 + (m.val - 1) + meses.val) % 12 = nm.val - 1; omega
+  have l1 : (1#i64 : Std.I64).val = 1 := by decide
+  simp only [l1, and_true]
+  omega
+
+/-- Transporte concreto para a LC 214/2025, art. 544, I ("primeiro dia do quarto mês
+subsequente ao da sua publicação"): publicação em janeiro de 2025 produz efeitos a
+partir de 1º de maio de 2025 no código Rust. -/
+theorem primeiro_dia_mes_subsequente_lc214_art544_incI :
+    primeiro_dia_mes_subsequente 2025#i64 1#i64 4#i64 ⦃ r =>
+      (r.1.val, r.2.1.val, r.2.2.val) = (2025, 5, 1) ⦄ := by
+  apply Std.WP.spec_mono
+    (primeiro_dia_mes_subsequente_spec 2025#i64 1#i64 4#i64 (by decide) (by decide) (by decide))
+  intro r hr
+  simp only [Std.IScalar.ofInt_val_eq] at hr
+  rw [hr]
+  decide
 
 /-! ## Dias desde a época -/
 

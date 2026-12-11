@@ -200,6 +200,254 @@ theorem reducao_vazia_fora_2029_2032 (imp : ImpostoSubstituido) (a : Int)
   rcases hr with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
     simp only [Bool.and_eq_false_iff, decide_eq_false_iff_not] <;> omega
 
+/-! ## Transição completa 2026–2033, vigência vs. produção de efeitos e marcos da LC 227/2026 -/
+
+def fonteEC132ADCT129 : Fonte :=
+  ⟨"federal/br-federal-emenda-constitucional-2023-12-20-132.md", "art. 2º (ADCT, art. 129)", 649, 649⟩
+
+def fonteEC132Art22 : Fonte :=
+  ⟨"federal/br-federal-emenda-constitucional-2023-12-20-132.md", "art. 22, I e II", 1289, 1297⟩
+
+def fonteEC132Art23 : Fonte :=
+  ⟨"federal/br-federal-emenda-constitucional-2023-12-20-132.md", "art. 23, I a III", 1299, 1305⟩
+
+def fonteEC132DOU : Fonte :=
+  ⟨"federal/br-federal-emenda-constitucional-2023-12-20-132.md", "rodapé DOU", 1319, 1319⟩
+
+def fonteLC214Art543 : Fonte :=
+  ⟨"federal/br-federal-lei-complementar-2025-01-16-214.md", "art. 543, I a VII", 9317, 9365⟩
+
+def fonteLC214Art544 : Fonte :=
+  ⟨"federal/br-federal-lei-complementar-2025-01-16-214.md", "art. 544, I a VI", 9367, 9379⟩
+
+def fonteLC227Art174Art348Par3e4 : Fonte :=
+  ⟨"federal/br-federal-lei-complementar-2026-01-13-227.md", "art. 174 (LC 214, art. 348, §§ 3º e 4º)", 4640, 4646⟩
+
+def fonteLC227Art174Art544IncIII : Fonte :=
+  ⟨"federal/br-federal-lei-complementar-2026-01-13-227.md", "art. 174 (LC 214, art. 544, III)", 5302, 5308⟩
+
+def fonteLC227Art181IncV : Fonte :=
+  ⟨"federal/br-federal-lei-complementar-2026-01-13-227.md", "art. 181, V", 5598, 5630⟩
+
+def fonteLC227Art182 : Fonte :=
+  ⟨"federal/br-federal-lei-complementar-2026-01-13-227.md", "art. 182, I a III", 5632, 5642⟩
+
+def fonteLC227DOU : Fonte :=
+  ⟨"federal/br-federal-lei-complementar-2026-01-13-227.md", "rodapé DOU", 5660, 5660⟩
+
+def dataEC132DOU : Int := diasNucleo 2023 12 21
+def dataInicio2025 : Int := diasNucleo 2025 1 1
+def dataLC214Pub : Int := diasNucleo 2025 1 16
+def dataLC214Art544IncI : Int :=
+  let (a, m, d) := primeiroDiaMesSubsequente 2025 1 4
+  diasNucleo a m d
+def dataInicio2026 : Int := diasNucleo 2026 1 1
+def dataLC227DOU : Int := diasNucleo 2026 1 14
+def dataInicio2027 : Int := diasNucleo 2027 1 1
+def dataInicio2029 : Int := diasNucleo 2029 1 1
+def dataInicio2033 : Int := diasNucleo 2033 1 1
+
+/-- Percentual remanescente das alíquotas de ICMS e ISS (0 a 100) ao longo da transição
+2026–2033: 100% até 2028, redução gradual de 9/10 a 6/10 entre 2029 e 2032 (ADCT art. 128;
+LC 214 arts. 501 e 508) e 0% a partir de 2033 (extinção: ADCT art. 129; EC 132 art. 22, II;
+LC 214 art. 543). -/
+def fatorRemanescenteIcmsIss (ano : Int) : Nat :=
+  if ano ≤ 2028 then 100
+  else if ano == 2029 then 90
+  else if ano == 2030 then 80
+  else if ano == 2031 then 70
+  else if ano == 2032 then 60
+  else 0
+
+/-- Garante que `fatorRemanescenteIcmsIss` coincide com a confluência de `regrasReducao`
+(ADCT art. 128 e LC 214 arts. 501/508) em todos os anos 2029–2032, é monotonicamente
+não crescente em todo `Int`, decresce exatamente 10 p.p. por ano de 2028 a 2032 e zera a
+partir de 2033 (ADCT art. 129). Não modela benefícios fiscais ou regimes específicos. -/
+theorem transicao_icms_iss_2026_2033_monotona_e_extincao_2033 :
+    (∀ a ∈ [(2029 : Int), 2030, 2031, 2032],
+      (confluenciaDe (aplicar regrasReducao (.icms, a))).map Prod.fst =
+        some (fatorRemanescenteIcmsIss a) ∧
+      (confluenciaDe (aplicar regrasReducao (.iss, a))).map Prod.fst =
+        some (fatorRemanescenteIcmsIss a)) ∧
+    (∀ a₁ a₂ : Int, a₁ ≤ a₂ → fatorRemanescenteIcmsIss a₂ ≤ fatorRemanescenteIcmsIss a₁) ∧
+    (∀ a : Int, 2028 ≤ a → a ≤ 2031 →
+      fatorRemanescenteIcmsIss (a + 1) + 10 = fatorRemanescenteIcmsIss a) ∧
+    (fatorRemanescenteIcmsIss 2032 = 60 ∧ ∀ a : Int, 2033 ≤ a → fatorRemanescenteIcmsIss a = 0) := by
+  refine ⟨by decide +kernel, ?_, ?_, rfl, ?_⟩
+  · intro a₁ a₂ hle
+    have h1 : a₁ ≤ 2028 ∨ a₁ = 2029 ∨ a₁ = 2030 ∨ a₁ = 2031 ∨ a₁ = 2032 ∨ 2033 ≤ a₁ := by omega
+    have h2 : a₂ ≤ 2028 ∨ a₂ = 2029 ∨ a₂ = 2030 ∨ a₂ = 2031 ∨ a₂ = 2032 ∨ 2033 ≤ a₂ := by omega
+    unfold fatorRemanescenteIcmsIss
+    simp only [beq_iff_eq]
+    rcases h1 with c1 | rfl | rfl | rfl | rfl | c1 <;>
+      rcases h2 with c2 | rfl | rfl | rfl | rfl | c2 <;>
+      first | omega | (simp only [c1, c2, ↓reduceIte]; omega) | (repeat (split <;> try omega))
+  · intro a h1 h2
+    have hcases : a = 2028 ∨ a = 2029 ∨ a = 2030 ∨ a = 2031 := by omega
+    rcases hcases with rfl | rfl | rfl | rfl <;> decide
+  · intro a ha
+    unfold fatorRemanescenteIcmsIss
+    simp only [beq_iff_eq]
+    have h28 : ¬ a ≤ 2028 := by omega
+    have h29 : a ≠ 2029 := by omega
+    have h30 : a ≠ 2030 := by omega
+    have h31 : a ≠ 2031 := by omega
+    have h32 : a ≠ 2032 := by omega
+    simp [h28, h29, h30, h31, h32]
+
+/-- Garante a ordem cronológica estrita dos marcos da Reforma Tributária (EC 132 DOU ->
+início 2025 -> LC 214 publicação -> LC 214 art. 544 I [1º/5/2025] -> 2026 -> LC 227 DOU ->
+2027 -> 2029 -> 2033) e que o art. 544, I da LC 214 (primeiro dia do quarto mês subsequente
+à publicação em janeiro de 2025) cai em 1º de maio de 2025. -/
+theorem marcos_cronologicos_reforma_estritos :
+    dataEC132DOU < dataInicio2025 ∧
+    dataInicio2025 < dataLC214Pub ∧
+    dataLC214Pub < dataLC214Art544IncI ∧
+    dataLC214Art544IncI = diasNucleo 2025 5 1 ∧
+    dataLC214Art544IncI < dataInicio2026 ∧
+    dataInicio2026 < dataLC227DOU ∧
+    dataLC227DOU < dataInicio2027 ∧
+    dataInicio2027 < dataInicio2029 ∧
+    dataInicio2029 < dataInicio2033 := by
+  decide +kernel
+
+/-- Garante, no modelo de vigência escalonada da EC 132/2023 (art. 23, I a III), que:
+(1) os demais dispositivos vigoram a partir da publicação (21/12/2023);
+(2) os arts. 3º e 11 só vigoram a partir de 2027 (em 2023–2026 estão fora de vigor); e
+(3) os arts. 4º e 5º só vigoram a partir de 2033 (até 2032 estão fora de vigor). -/
+theorem ec132_art23_vigencia_escalonada (d : Int) :
+    (d < dataEC132DOU →
+      emIntervaloHalfOpen dataEC132DOU none d = false ∧
+      emIntervaloHalfOpen dataInicio2027 none d = false ∧
+      emIntervaloHalfOpen dataInicio2033 none d = false) ∧
+    (dataEC132DOU ≤ d → d < dataInicio2027 →
+      emIntervaloHalfOpen dataEC132DOU none d = true ∧
+      emIntervaloHalfOpen dataInicio2027 none d = false ∧
+      emIntervaloHalfOpen dataInicio2033 none d = false) ∧
+    (dataInicio2027 ≤ d → d < dataInicio2033 →
+      emIntervaloHalfOpen dataEC132DOU none d = true ∧
+      emIntervaloHalfOpen dataInicio2027 none d = true ∧
+      emIntervaloHalfOpen dataInicio2033 none d = false) ∧
+    (dataInicio2033 ≤ d →
+      emIntervaloHalfOpen dataEC132DOU none d = true ∧
+      emIntervaloHalfOpen dataInicio2027 none d = true ∧
+      emIntervaloHalfOpen dataInicio2033 none d = true) := by
+  have hm := marcos_cronologicos_reforma_estritos
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · intro hd
+    simp only [emIntervaloHalfOpen, Bool.and_true, decide_eq_false_iff_not]; omega
+  · intro h1 h2
+    simp only [emIntervaloHalfOpen, Bool.and_true, decide_eq_true_eq, decide_eq_false_iff_not]; omega
+  · intro h1 h2
+    simp only [emIntervaloHalfOpen, Bool.and_true, decide_eq_true_eq, decide_eq_false_iff_not]; omega
+  · intro hd
+    simp only [emIntervaloHalfOpen, Bool.and_true, decide_eq_true_eq]; omega
+
+/-- Garante, para a LC 214/2025 (art. 544, caput e incisos I, II e VI), a separação entre
+vigência (16/1/2025) e produção de efeitos:
+- regra geral (inciso VI): vigente em 2025-01-16..2025-12-31, porém sem produzir efeitos até 1º/1/2026;
+- inciso II (efeitos retroativos a 1º/1/2025, ex.: art. 480 CGIBS): inaplicável antes da publicação,
+  mas produz efeitos imediatamente a partir de 16/1/2025;
+- inciso I (arts. 537 a 540): vigente sem efeitos até 30/4/2025 e produzindo efeitos a partir de 1º/5/2025. -/
+theorem lc214_art544_vigencia_vs_efeitos (d : Int) :
+    (dataLC214Pub ≤ d → d < dataInicio2026 →
+      emIntervaloHalfOpen dataLC214Pub none d = true ∧
+      produzEfeitosEm dataLC214Pub none (some dataInicio2026) d = false) ∧
+    (dataInicio2026 ≤ d →
+      produzEfeitosEm dataLC214Pub none (some dataInicio2026) d = true) ∧
+    (d < dataLC214Pub →
+      produzEfeitosEm dataLC214Pub none (some dataInicio2025) d = false) ∧
+    (dataLC214Pub ≤ d →
+      produzEfeitosEm dataLC214Pub none (some dataInicio2025) d = true) ∧
+    (dataLC214Pub ≤ d → d < dataLC214Art544IncI →
+      produzEfeitosEm dataLC214Pub none (some dataLC214Art544IncI) d = false) ∧
+    (dataLC214Art544IncI ≤ d →
+      produzEfeitosEm dataLC214Pub none (some dataLC214Art544IncI) d = true) := by
+  have hm := marcos_cronologicos_reforma_estritos
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+  · intro h1 h2
+    exact vigente_sem_efeitos_antes_efeitosInicio dataLC214Pub dataInicio2026 d none h1 h2
+      (fun _ hf => nomatch hf)
+  · intro hd
+    have hge : dataLC214Pub ≤ d := by omega
+    simp [produzEfeitosEm, emIntervaloHalfOpen, hge, hd]
+  · intro hlt
+    exact (produzEfeitosEm_com_efeitos_retroativos dataLC214Pub dataInicio2025 d none (by omega)).1 hlt
+  · intro hge
+    exact (produzEfeitosEm_com_efeitos_retroativos dataLC214Pub dataInicio2025 d none (by omega)).2
+      hge (fun _ hf => nomatch hf)
+  · intro h1 h2
+    exact (vigente_sem_efeitos_antes_efeitosInicio dataLC214Pub dataLC214Art544IncI d none h1 h2
+      (fun _ hf => nomatch hf)).2
+  · intro hd
+    have hge : dataLC214Pub ≤ d := by omega
+    simp [produzEfeitosEm, emIntervaloHalfOpen, hge, hd]
+
+/-- Garante o efeito temporal da alteração da LC 227/2026 (art. 174) sobre o art. 544, III,
+da LC 214/2025 (postergando arts. 168–171, 309–315, 444 e 462 de 1º/1/2026 para 1º/1/2027):
+- em `2026-01-01 ≤ d < 2026-01-14`, a versão original da LC 214 vigora e produz efeitos;
+- em `2026-01-14 ≤ d < 2027-01-01`, a versão original encerrou-se e a versão pós-LC 227
+  vigora sem produzir efeitos (`produzEfeitosEm = false`);
+- para `d ≥ 2027-01-01`, a versão pós-LC 227 produz efeitos (`produzEfeitosEm = true`).
+Não garante a interpretação judicial sobre fatos geradores ocorridos entre 1º/1 e 13/1/2026. -/
+theorem lc227_posterga_efeitos_lc214_art544_incIII (d : Int) :
+    (dataInicio2026 ≤ d → d < dataLC227DOU →
+      produzEfeitosEm dataLC214Pub (some dataLC227DOU) (some dataInicio2026) d = true ∧
+      emIntervaloHalfOpen dataLC227DOU none d = false) ∧
+    (dataLC227DOU ≤ d → d < dataInicio2027 →
+      produzEfeitosEm dataLC214Pub (some dataLC227DOU) (some dataInicio2026) d = false ∧
+      emIntervaloHalfOpen dataLC227DOU none d = true ∧
+      produzEfeitosEm dataLC227DOU none (some dataInicio2027) d = false) ∧
+    (dataInicio2027 ≤ d →
+      produzEfeitosEm dataLC214Pub (some dataLC227DOU) (some dataInicio2026) d = false ∧
+      produzEfeitosEm dataLC227DOU none (some dataInicio2027) d = true) := by
+  have hm := marcos_cronologicos_reforma_estritos
+  refine ⟨?_, ?_, ?_⟩
+  · intro h1 h2
+    have hpub : dataLC214Pub ≤ d := by omega
+    have hnot : ¬ dataLC227DOU ≤ d := by omega
+    simp [produzEfeitosEm, emIntervaloHalfOpen, hpub, h1, h2, hnot]
+  · intro h1 h2
+    refine ⟨produzEfeitosEm_false_a_partir_termino dataLC214Pub dataLC227DOU d (some dataInicio2026) h1, ?_⟩
+    exact vigente_sem_efeitos_antes_efeitosInicio dataLC227DOU dataInicio2027 d none h1 h2
+      (fun _ hf => nomatch hf)
+  · intro hd
+    have h227 : dataLC227DOU ≤ d := by omega
+    refine ⟨produzEfeitosEm_false_a_partir_termino dataLC214Pub dataLC227DOU d (some dataInicio2026) h227, ?_⟩
+    simp [produzEfeitosEm, emIntervaloHalfOpen, h227, hd]
+
+/-- Garante, para dispositivos da LC 214/2025 (regra geral de efeitos em 1º/1/2026) revogados
+pela LC 227/2026, art. 181, V (ex.: art. 217 e art. 350, § 3º, I), e para o escalonamento da
+própria LC 227/2026 (art. 182, I e III):
+- o dispositivo revogado da LC 214 vigora sem efeitos em 2025, produz efeitos de 1º/1 a
+  13/1/2026 e encerra vigência e efeitos a partir de 14/1/2026;
+- na LC 227/2026, os demais dispositivos (art. 182, III) produzem efeitos já em 14/1/2026,
+  enquanto os do art. 182, I (art. 76, II, "c", e art. 169) vigoram sem efeitos em 2026 e
+  produzem efeitos a partir de 1º/1/2027. -/
+theorem lc227_revogacao_art181_e_efeitos_art182 (d : Int) :
+    (dataLC227DOU ≤ d →
+      emIntervaloHalfOpen dataLC214Pub (some dataLC227DOU) d = false ∧
+      produzEfeitosEm dataLC214Pub (some dataLC227DOU) (some dataInicio2026) d = false ∧
+      produzEfeitosEm dataLC227DOU none (some dataLC227DOU) d = true) ∧
+    (dataLC227DOU ≤ d → d < dataInicio2027 →
+      emIntervaloHalfOpen dataLC227DOU none d = true ∧
+      produzEfeitosEm dataLC227DOU none (some dataInicio2027) d = false) ∧
+    (dataInicio2027 ≤ d →
+      produzEfeitosEm dataLC227DOU none (some dataInicio2027) d = true) := by
+  have hm := marcos_cronologicos_reforma_estritos
+  refine ⟨?_, ?_, ?_⟩
+  · intro hd
+    have hnot : ¬ d < dataLC227DOU := by omega
+    refine ⟨by simp [emIntervaloHalfOpen, hnot],
+      produzEfeitosEm_false_a_partir_termino dataLC214Pub dataLC227DOU d (some dataInicio2026) hd,
+      by simp [produzEfeitosEm, emIntervaloHalfOpen, hd]⟩
+  · intro h1 h2
+    exact vigente_sem_efeitos_antes_efeitosInicio dataLC227DOU dataInicio2027 d none h1 h2
+      (fun _ hf => nomatch hf)
+  · intro hd
+    have h227 : dataLC227DOU ≤ d := by omega
+    simp [produzEfeitosEm, emIntervaloHalfOpen, h227, hd]
+
 #auditar_axiomas
 
 end Formal.ReformaTributaria

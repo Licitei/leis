@@ -117,6 +117,7 @@ pub struct ConsultaTexto {
     pub confianca: Option<Confianca>,
     pub proveniencia: Option<String>,
     pub alertas: Vec<String>,
+    pub produz_efeitos: Option<bool>,
     pub vigencia_certificada: bool,
 }
 
@@ -201,7 +202,16 @@ fn carregar_fonte(path: &Path) -> Option<FonteNorma> {
     let planalto =
         norma.meta.get("texto_riscado").is_some_and(|x| x == "true") || orgao.contains("planalto");
     let linhas = mapa_linhas(&texto, &norma);
-    let regra = vigencia_padrao(&texto, &norma.meta, Some(norma_id.as_str()));
+    let mut meta = norma.meta;
+    if !meta.contains_key("norma_data") {
+        if let Some(c) = NOME_FEDERAL.captures(&base) {
+            meta.insert(
+                "norma_data".into(),
+                format!("{}-{}-{}", &c[2], &c[3], &c[4]),
+            );
+        }
+    }
+    let regra = vigencia_padrao(&texto, &meta, Some(norma_id.as_str()));
     Some(FonteNorma {
         norma_id,
         edicao_id,
@@ -251,6 +261,20 @@ pub fn fontes_piloto(root: &Path) -> BTreeMap<String, Vec<PathBuf>> {
     m.insert(
         "br-federal-lei-2002-07-17-10520".into(),
         vec![rel("federal/br-federal-lei-2002-07-17-10520.md")],
+    );
+    m.insert(
+        "br-federal-emenda-constitucional-2023-12-20-132".into(),
+        vec![rel(
+            "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+        )],
+    );
+    m.insert(
+        "br-federal-lei-complementar-2025-01-16-214".into(),
+        vec![rel("federal/br-federal-lei-complementar-2025-01-16-214.md")],
+    );
+    m.insert(
+        "br-federal-lei-complementar-2026-01-13-227".into(),
+        vec![rel("federal/br-federal-lei-complementar-2026-01-13-227.md")],
     );
     m
 }
@@ -871,9 +895,11 @@ fn coletar_eventos(
         .filter(|(cam, evs)| {
             !cam.contains('/')
                 && evs.iter().any(|e| {
-                    e.redacao
-                        .as_deref()
-                        .is_some_and(|r| r.to_lowercase().contains("entra em vigor"))
+                    e.redacao.as_deref().is_some_and(|r| {
+                        let low = r.to_lowercase();
+                        low.contains("entra em vigor")
+                            && !(low.contains("produz") && low.contains("efeitos"))
+                    })
                 })
         })
         .map(|(cam, _)| cam.clone())
@@ -984,6 +1010,9 @@ fn construir_versoes(
                 && normalizar_redacao(a.redacao.as_deref().unwrap_or(""))
                     == normalizar_redacao(b.redacao.as_deref().unwrap_or(""))
                 && a.ato.norma_id == b.ato.norma_id
+                && a.efeitos.as_ref().and_then(|e| e.dia) == b.efeitos.as_ref().and_then(|e| e.dia)
+                && a.efeitos.as_ref().map(|e| e.origem.as_str())
+                    == b.efeitos.as_ref().map(|e| e.origem.as_str())
         });
         for i in 0..evs.len() {
             let e = evs[i].clone();
@@ -1497,24 +1526,654 @@ pub fn ids_alvos(root: &Path, instrucoes: &[instrucoes::Instrucao]) -> Vec<Strin
     out
 }
 
+#[derive(Clone, Debug)]
+struct AlvoEscalonado {
+    caminho: String,
+    apenas_exato: bool,
+    excecoes: Vec<String>,
+}
+
+impl AlvoEscalonado {
+    fn casa(&self, cam: &str) -> bool {
+        if self.apenas_exato {
+            return cam == self.caminho;
+        }
+        let dentro = cam == self.caminho
+            || cam
+                .strip_prefix(self.caminho.as_str())
+                .is_some_and(|rest| rest.starts_with('/'));
+        if !dentro {
+            return false;
+        }
+        !self.excecoes.iter().any(|ex| {
+            cam == ex
+                || cam
+                    .strip_prefix(ex.as_str())
+                    .is_some_and(|rest| rest.starts_with('/'))
+        })
+    }
+}
+
+static RE_FAIXA_NUM_ESC: LazyLock<Regex> = LazyLock::new(|| {
+    crate::compilar_regex(r"^\s*(\d+)(?:º|°)?\s*(?:a|ao|at[ée])\s*(\d+)(?:º|°)?\s*$")
+});
+static RE_UM_ART_ESC: LazyLock<Regex> =
+    LazyLock::new(|| crate::compilar_regex(r"^\s*(\d+)(?:º|°)?(?:[-–]([A-Z]{1,2}))?\s*$"));
+static RE_NUM_PAR_ESC: LazyLock<Regex> =
+    LazyLock::new(|| crate::compilar_regex(r"\b(\d+)(?:º|°)?"));
+static RE_SO_REVOGADO: LazyLock<Regex> = LazyLock::new(|| {
+    crate::compilar_regex(
+        r"(?i)^(?:Art\.|§|Par[áa]grafo|[IVXLCDM]+|[a-z][).])[^()]*\(Revogad[oa]\)\.?\s*$",
+    )
+});
+
+fn numeros_paragrafos_esc(s: &str) -> Vec<u32> {
+    RE_NUM_PAR_ESC
+        .captures_iter(s)
+        .filter_map(|c| c[1].parse::<u32>().ok())
+        .collect()
+}
+
+fn extrair_lista_artigos_escalonados(texto: &str) -> Vec<AlvoEscalonado> {
+    let lower = texto.to_lowercase();
+    let Some(pos_art) = lower.find("arts.").or_else(|| lower.find("art.")) else {
+        return Vec::new();
+    };
+    let mut corpo = texto[pos_art..].trim();
+    if let Some(p) = corpo.find(char::is_whitespace) {
+        corpo = corpo[p..].trim();
+    }
+    if let Some(p) = corpo.to_lowercase().find("desta ") {
+        corpo = corpo[..p].trim();
+    }
+    if let Some((antes_pv, _)) = corpo.split_once(';') {
+        corpo = antes_pv.trim();
+    }
+    corpo = corpo.trim_end_matches([';', '.', ' ']);
+
+    let mut out: Vec<AlvoEscalonado> = Vec::new();
+    for seg_virg in corpo.split(',') {
+        let seg = seg_virg.trim();
+        if seg.is_empty() {
+            continue;
+        }
+        let seg_low = seg.to_lowercase();
+        if seg_low == "caput" {
+            if let Some(ult) = out.last_mut() {
+                ult.apenas_exato = true;
+            }
+            continue;
+        }
+        if seg_low.starts_with("exceto") && seg.contains('§') {
+            if let Some(ult) = out.last_mut() {
+                let base = ult.caminho.clone();
+                for n in numeros_paragrafos_esc(seg) {
+                    ult.excecoes.push(format!("{base}/par:{n}"));
+                }
+            }
+            continue;
+        }
+        if seg.trim_start().starts_with('§') {
+            if let Some(ult) = out.pop() {
+                let base = ult.caminho;
+                for n in numeros_paragrafos_esc(seg) {
+                    out.push(AlvoEscalonado {
+                        caminho: format!("{base}/par:{n}"),
+                        apenas_exato: false,
+                        excecoes: Vec::new(),
+                    });
+                }
+            }
+            continue;
+        }
+        for parte in seg.split(" e ") {
+            let p = parte.trim().trim_start_matches("e ").trim();
+            if let Some(c) = RE_FAIXA_NUM_ESC.captures(p) {
+                if let (Ok(a), Ok(b)) = (c[1].parse::<u32>(), c[2].parse::<u32>()) {
+                    for k in a..=b {
+                        out.push(AlvoEscalonado {
+                            caminho: format!("art:{k}"),
+                            apenas_exato: false,
+                            excecoes: Vec::new(),
+                        });
+                    }
+                }
+            } else if let Some(c) = RE_UM_ART_ESC.captures(p) {
+                if let Ok(n) = c[1].parse::<u32>() {
+                    let cam = c.get(2).map_or_else(
+                        || format!("art:{n}"),
+                        |suf| format!("art:{n}-{}", suf.as_str()),
+                    );
+                    out.push(AlvoEscalonado {
+                        caminho: cam,
+                        apenas_exato: false,
+                        excecoes: Vec::new(),
+                    });
+                }
+            }
+        }
+    }
+    out
+}
+
+fn parse_alvos_escalonados(texto: &str) -> Vec<AlvoEscalonado> {
+    let lower = texto.to_lowercase();
+    let trecho = lower
+        .rfind("em relação")
+        .or_else(|| lower.rfind("em relacao"))
+        .map(|p| texto[p..].trim())
+        .or_else(|| lower.rfind("quanto a").map(|p| texto[p..].trim()))
+        .unwrap_or(texto)
+        .trim();
+    let trecho_low = trecho.to_lowercase();
+    if trecho_low.contains("do art") || trecho_low.contains("da art") {
+        let sub = instrucoes::caminhos_subitem_revogado(trecho);
+        if !sub.is_empty() {
+            return sub
+                .into_iter()
+                .map(|caminho| AlvoEscalonado {
+                    caminho,
+                    apenas_exato: false,
+                    excecoes: Vec::new(),
+                })
+                .collect();
+        }
+    }
+    extrair_lista_artigos_escalonados(trecho)
+}
+
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum ModoEscalonado {
+    Vigencia,
+    Efeitos,
+}
+
+#[derive(Clone)]
+struct RegraIncisoEscalonada {
+    data: DataJuridica,
+    alvos: Vec<AlvoEscalonado>,
+    demais: bool,
+}
+
+#[derive(Clone)]
+struct RegimeEscalonado {
+    modo: ModoEscalonado,
+    desde: i64,
+    ato: RefAto,
+    edicao: String,
+    regras: Vec<RegraIncisoEscalonada>,
+}
+
+impl RegimeEscalonado {
+    fn resolver(&self, cam: &str) -> Option<DataJuridica> {
+        for r in &self.regras {
+            if !r.demais && r.alvos.iter().any(|a| a.casa(cam)) {
+                return Some(r.data.clone());
+            }
+        }
+        self.regras
+            .iter()
+            .find(|r| r.demais)
+            .map(|r| r.data.clone())
+    }
+}
+
+fn regra_de_inciso_escalonado(
+    norma_id: &str,
+    publicacao: &DataJuridica,
+    eventos: &BTreeMap<String, Vec<Evento>>,
+    modo: ModoEscalonado,
+    inc: &str,
+    marco: i64,
+) -> Option<RegraIncisoEscalonada> {
+    let evs = eventos.get(inc)?;
+    let ev_ativo = evs
+        .iter()
+        .filter(|e| e.inicio.dia.is_some_and(|d| d <= marco))
+        .max_by_key(|e| (e.inicio.dia.unwrap_or(i64::MIN), e.ordem))?;
+    let red_inc = ev_ativo.redacao.as_deref()?;
+    let low = red_inc.to_lowercase();
+    let demais = low.contains("demais dispositivos") || low.contains("demais artigos");
+    let data = match modo {
+        ModoEscalonado::Vigencia => {
+            let (d, _) = vigencia::calcular_inicio(
+                publicacao,
+                &format!("entra em vigor {red_inc}"),
+                Some(norma_id.to_string()),
+            );
+            d
+        }
+        ModoEscalonado::Efeitos => {
+            vigencia::calcular_efeitos_clausula(publicacao, red_inc, Some(norma_id.to_string()))
+        }
+    };
+    let mut alvos = if demais {
+        Vec::new()
+    } else {
+        parse_alvos_escalonados(red_inc)
+    };
+    if !demais && alvos.is_empty() {
+        let prefixo_ali = format!("{inc}/ali:");
+        for (k_ali, evs_ali) in eventos {
+            if !k_ali.starts_with(&prefixo_ali) {
+                continue;
+            }
+            if let Some(r_ali) = evs_ali
+                .iter()
+                .filter(|e| e.inicio.dia.is_some_and(|d| d <= marco))
+                .max_by_key(|e| (e.inicio.dia.unwrap_or(i64::MIN), e.ordem))
+                .and_then(|e| e.redacao.as_deref())
+            {
+                alvos.extend(parse_alvos_escalonados(r_ali));
+            }
+        }
+    }
+    (demais || !alvos.is_empty()).then_some(RegraIncisoEscalonada {
+        data,
+        alvos,
+        demais,
+    })
+}
+
+fn coletar_regimes_escalonados(
+    norma_id: &str,
+    publicacao: &DataJuridica,
+    eventos: &BTreeMap<String, Vec<Evento>>,
+) -> Vec<RegimeEscalonado> {
+    let mut artigo_clausula: Option<(String, ModoEscalonado)> = None;
+    for (cam, evs) in eventos {
+        if cam.contains('/') {
+            continue;
+        }
+        let Some(red) = evs.iter().find_map(|e| e.redacao.as_deref()) else {
+            continue;
+        };
+        let low = red.to_lowercase();
+        if !low.contains("entra em vigor") {
+            continue;
+        }
+        if low.contains("produz") && low.contains("efeitos") && red.trim_end().ends_with(':') {
+            artigo_clausula = Some((cam.clone(), ModoEscalonado::Efeitos));
+        } else if red.trim_end().ends_with(':') {
+            artigo_clausula = Some((cam.clone(), ModoEscalonado::Vigencia));
+        }
+    }
+    let Some((art_cam, modo)) = artigo_clausula else {
+        return Vec::new();
+    };
+    let prefixo_inc = format!("{art_cam}/inc:");
+    let incisos: Vec<&String> = eventos
+        .keys()
+        .filter(|k| k.starts_with(&prefixo_inc) && !k[prefixo_inc.len()..].contains('/'))
+        .collect();
+    if incisos.is_empty() {
+        return Vec::new();
+    }
+    let mut datas_marcos: Vec<(i64, RefAto, String)> = Vec::new();
+    for inc in &incisos {
+        if let Some(evs) = eventos.get(*inc) {
+            for e in evs {
+                if let Some(d) = e.inicio.dia {
+                    if !datas_marcos.iter().any(|(x, _, _)| *x == d) {
+                        datas_marcos.push((d, e.ato.clone(), e.edicao.clone()));
+                    }
+                }
+            }
+        }
+    }
+    datas_marcos.sort_by_key(|(d, _, _)| *d);
+
+    let mut regimes = Vec::new();
+    for (marco, ato_marco, edicao_marco) in datas_marcos {
+        let regras: Vec<_> = incisos
+            .iter()
+            .filter_map(|inc| {
+                regra_de_inciso_escalonado(norma_id, publicacao, eventos, modo, inc, marco)
+            })
+            .collect();
+        if !regras.is_empty() {
+            regimes.push(RegimeEscalonado {
+                modo,
+                desde: marco,
+                ato: ato_marco,
+                edicao: edicao_marco,
+                regras,
+            });
+        }
+    }
+    regimes
+}
+
+fn data_posterior(a: Option<DataJuridica>, b: Option<DataJuridica>) -> Option<DataJuridica> {
+    match (a, b) {
+        (None, x) | (x, None) => x,
+        (Some(x), Some(y)) => {
+            if x.precisao == PrecisaoData::Desconhecido {
+                return Some(x);
+            }
+            if y.precisao == PrecisaoData::Desconhecido {
+                return Some(y);
+            }
+            if y.dia.unwrap_or(i64::MIN) > x.dia.unwrap_or(i64::MIN) {
+                Some(y)
+            } else {
+                Some(x)
+            }
+        }
+    }
+}
+
+fn aplicar_clausulas_escalonadas(
+    norma_id: &str,
+    publicacao: &DataJuridica,
+    eventos: &mut BTreeMap<String, Vec<Evento>>,
+) {
+    let regimes = coletar_regimes_escalonados(norma_id, publicacao, eventos);
+    let Some(inicial) = regimes.first() else {
+        return;
+    };
+    let mut ordem_extra = eventos
+        .values()
+        .flatten()
+        .map(|e| e.ordem)
+        .max()
+        .unwrap_or(0);
+
+    for (cam, evs) in eventos.iter_mut() {
+        for e in evs.iter_mut() {
+            if e.estado != EstadoDispositivo::Vigente {
+                continue;
+            }
+            let dia_ev = e.inicio.dia.unwrap_or(inicial.desde);
+            let regime = regimes
+                .iter()
+                .rev()
+                .find(|r| r.desde <= dia_ev)
+                .unwrap_or(inicial);
+            let Some(data_reg) = regime.resolver(cam) else {
+                continue;
+            };
+            match regime.modo {
+                ModoEscalonado::Vigencia => {
+                    if e.ato.norma_id == norma_id
+                        && data_reg
+                            .dia
+                            .is_some_and(|d| e.inicio.dia.is_none_or(|atual| d > atual))
+                    {
+                        e.inicio = data_reg;
+                    }
+                }
+                ModoEscalonado::Efeitos => {
+                    if e.ato.norma_id == norma_id {
+                        e.efeitos = Some(data_reg);
+                    } else {
+                        e.efeitos = data_posterior(e.efeitos.clone(), Some(data_reg));
+                    }
+                }
+            }
+        }
+        for par in regimes.windows(2) {
+            let (ant, prox) = (&par[0], &par[1]);
+            if prox.modo != ModoEscalonado::Efeitos {
+                continue;
+            }
+            let d_ant = ant.resolver(cam);
+            let d_prox = prox.resolver(cam);
+            if d_ant.as_ref().and_then(|d| d.dia) == d_prox.as_ref().and_then(|d| d.dia) {
+                continue;
+            }
+            let Some(d_novo) = d_prox else {
+                continue;
+            };
+            let ja_tem_no_marco = evs.iter().any(|e| e.inicio.dia == Some(prox.desde));
+            if ja_tem_no_marco {
+                continue;
+            }
+            let ultimo_antes = evs
+                .iter()
+                .filter(|e| e.inicio.dia.is_some_and(|d| d < prox.desde))
+                .max_by_key(|e| (e.inicio.dia.unwrap_or(i64::MIN), e.ordem))
+                .cloned();
+            if let Some(mut base) = ultimo_antes {
+                if base.estado == EstadoDispositivo::Vigente {
+                    ordem_extra += 1;
+                    base.inicio = DataJuridica::exata(
+                        prox.desde,
+                        "alteracao-clausula-efeitos",
+                        Some(nucleo::iso(prox.desde)),
+                        Some(prox.ato.rotulo.clone()),
+                    );
+                    base.efeitos = Some(d_novo);
+                    base.ato = prox.ato.clone();
+                    base.ato.tipo_ato = "alteracao-efeitos".into();
+                    base.fonte = FonteEvidencia::InstrucaoAlteracao;
+                    base.edicao.clone_from(&prox.edicao);
+                    base.confianca = Confianca::Alta;
+                    base.ordem = ordem_extra;
+                    evs.push(base);
+                }
+            }
+        }
+    }
+}
+
+fn datas_artigo_modificador(
+    eventos_mod: &BTreeMap<String, Vec<Evento>>,
+    regra_mod: &RegraVigencia,
+    artigo_pl: Option<&str>,
+) -> (DataJuridica, Option<DataJuridica>) {
+    if let Some(num) = artigo_pl {
+        let cam = format!("art:{num}");
+        if let Some(ev) = eventos_mod.get(&cam).and_then(|v| v.first()) {
+            return (ev.inicio.clone(), ev.efeitos.clone());
+        }
+    }
+    (regra_mod.inicio.clone(), regra_mod.efeitos.clone())
+}
+
+struct NormaModificadora {
+    norma_id: String,
+    regra: RegraVigencia,
+    instrucoes: Vec<instrucoes::Instrucao>,
+    eventos: BTreeMap<String, Vec<Evento>>,
+}
+
+fn propagar_revogacao_filhos(
+    evs_alvo: &mut BTreeMap<String, Vec<Evento>>,
+    raizes: &[String],
+    mod_id: &str,
+    inst: &instrucoes::Instrucao,
+    inicio: &DataJuridica,
+    efeitos: Option<&DataJuridica>,
+    ordem: &mut usize,
+) -> bool {
+    let mut alterou = false;
+    for raiz_rev in raizes {
+        let prefixo = format!("{raiz_rev}/");
+        let filhos: Vec<String> = evs_alvo
+            .keys()
+            .filter(|k| k.starts_with(&prefixo))
+            .cloned()
+            .collect();
+        for filho in filhos {
+            let ja_existe = evs_alvo.get(&filho).is_some_and(|v| {
+                v.iter()
+                    .any(|e| e.ato.norma_id == mod_id && e.estado == EstadoDispositivo::Revogado)
+            });
+            if !ja_existe {
+                *ordem += 1;
+                evs_alvo.entry(filho).or_default().push(Evento {
+                    estado: EstadoDispositivo::Revogado,
+                    redacao: None,
+                    inicio: inicio.clone(),
+                    efeitos: efeitos.cloned(),
+                    ato: RefAto {
+                        norma_id: mod_id.into(),
+                        rotulo: mod_id.into(),
+                        dispositivo: inst.artigo_pl.clone(),
+                        tipo_ato: "revogacao".into(),
+                    },
+                    fonte: FonteEvidencia::InstrucaoAlteracao,
+                    edicao: mod_id.into(),
+                    confianca: Confianca::Alta,
+                    linha: inst.linha,
+                    ordem: *ordem,
+                });
+                alterou = true;
+            }
+        }
+    }
+    alterou
+}
+
+fn aplicar_instrucoes_entre_normas(
+    modificadores: &[NormaModificadora],
+    alvos_originais: &HashSet<String>,
+    eventos_por_norma: &mut BTreeMap<String, BTreeMap<String, Vec<Evento>>>,
+) -> HashSet<String> {
+    let mut modificadas = HashSet::new();
+    for m in modificadores {
+        let mod_id = &m.norma_id;
+        for inst in &m.instrucoes {
+            for (alvo_id, evs_alvo) in eventos_por_norma.iter_mut() {
+                if alvo_id == mod_id
+                    || !alvos_originais.contains(alvo_id)
+                    || !instrucoes::alvo_casa_norma_id(alvo_id, &inst.alvo)
+                {
+                    continue;
+                }
+                let (inicio, efeitos) =
+                    datas_artigo_modificador(&m.eventos, &m.regra, inst.artigo_pl.as_deref());
+                let mut ordem = evs_alvo
+                    .values()
+                    .flatten()
+                    .map(|e| e.ordem)
+                    .max()
+                    .unwrap_or(0);
+                let mut caminhos_revogados_raiz = Vec::new();
+                for d in &inst.dispositivos {
+                    if d.reticencias || d.caminho == "integral" {
+                        continue;
+                    }
+                    let rev_em_texto = RE_SO_REVOGADO.is_match(d.texto.trim());
+                    let estado = match inst.operacao {
+                        instrucoes::OperacaoInstrucao::Revogacao => EstadoDispositivo::Revogado,
+                        _ if d.vetado => EstadoDispositivo::Vetado,
+                        _ if rev_em_texto => EstadoDispositivo::Revogado,
+                        _ => EstadoDispositivo::Vigente,
+                    };
+                    let redacao = (estado == EstadoDispositivo::Vigente).then(|| d.texto.clone());
+                    let tipo_ato = match estado {
+                        EstadoDispositivo::Revogado => "revogacao",
+                        _ => match inst.operacao {
+                            instrucoes::OperacaoInstrucao::Acrescimo => "inclusao",
+                            instrucoes::OperacaoInstrucao::NovaRedacao => "nova_redacao",
+                            _ => "alteracao",
+                        },
+                    };
+                    let ja_existe = evs_alvo.get(&d.caminho).is_some_and(|v| {
+                        v.iter()
+                            .any(|e| e.ato.norma_id == *mod_id && e.estado == estado)
+                    });
+                    if !ja_existe {
+                        ordem += 1;
+                        evs_alvo.entry(d.caminho.clone()).or_default().push(Evento {
+                            estado: estado.clone(),
+                            redacao,
+                            inicio: inicio.clone(),
+                            efeitos: efeitos.clone(),
+                            ato: RefAto {
+                                norma_id: mod_id.clone(),
+                                rotulo: mod_id.clone(),
+                                dispositivo: inst.artigo_pl.clone(),
+                                tipo_ato: tipo_ato.into(),
+                            },
+                            fonte: FonteEvidencia::InstrucaoAlteracao,
+                            edicao: mod_id.clone(),
+                            confianca: Confianca::Alta,
+                            linha: d.linha,
+                            ordem,
+                        });
+                        modificadas.insert(alvo_id.clone());
+                    }
+                    if estado == EstadoDispositivo::Revogado && !d.caminho.contains('/') {
+                        caminhos_revogados_raiz.push(d.caminho.clone());
+                    }
+                }
+                if propagar_revogacao_filhos(
+                    evs_alvo,
+                    &caminhos_revogados_raiz,
+                    mod_id,
+                    inst,
+                    &inicio,
+                    efeitos.as_ref(),
+                    &mut ordem,
+                ) {
+                    modificadas.insert(alvo_id.clone());
+                }
+            }
+        }
+    }
+    modificadas
+}
+
 fn construir_normas_com_indice(root: &Path, normas: &[String], indice: &mut IndiceAtos) -> Grafo {
     let mut versoes = Vec::new();
     let mut divergencias = Vec::new();
     let mut metas = Vec::new();
+    let mut eventos_por_norma: BTreeMap<String, BTreeMap<String, Vec<Evento>>> = BTreeMap::new();
+    let mut regras_por_norma: HashMap<String, RegraVigencia> = HashMap::new();
+    let mut alvos_originais: HashSet<String> = HashSet::new();
+    let mut modificadores = Vec::new();
+
     for norma_id in normas {
         let paths = fontes_da_norma(root, norma_id);
         let fontes: Vec<_> = paths.iter().filter_map(|p| carregar_fonte(p)).collect();
         if fontes.is_empty() {
             continue;
         }
+        if fontes.iter().all(|f| f.edicao_tipo == "original") {
+            alvos_originais.insert(norma_id.clone());
+        }
         for p in &paths {
             if let Some(f) = fonte_cache(p) {
                 metas.push(f);
             }
         }
-        let (eventos, mut divs) = coletar_eventos(&fontes, indice);
+        let regra_prim = fontes[0].regra.clone();
+        let (mut eventos, mut divs) = coletar_eventos(&fontes, indice);
         divergencias.append(&mut divs);
-        versoes.extend(construir_versoes(norma_id, eventos));
+        aplicar_clausulas_escalonadas(norma_id, &regra_prim.publicacao, &mut eventos);
+        let insts: Vec<instrucoes::Instrucao> = paths
+            .first()
+            .and_then(|p| fs::read_to_string(p).ok())
+            .map(|t| instrucoes::extrair(&t))
+            .unwrap_or_default();
+        if !insts.is_empty() {
+            modificadores.push(NormaModificadora {
+                norma_id: norma_id.clone(),
+                regra: regra_prim.clone(),
+                instrucoes: insts,
+                eventos: eventos.clone(),
+            });
+        }
+        regras_por_norma.insert(norma_id.clone(), regra_prim);
+        eventos_por_norma.insert(norma_id.clone(), eventos);
+    }
+
+    let modificadas =
+        aplicar_instrucoes_entre_normas(&modificadores, &alvos_originais, &mut eventos_por_norma);
+    for norma_id in modificadas {
+        if let (Some(regra), Some(evs)) = (
+            regras_por_norma.get(&norma_id),
+            eventos_por_norma.get_mut(&norma_id),
+        ) {
+            aplicar_clausulas_escalonadas(&norma_id, &regra.publicacao, evs);
+        }
+    }
+
+    for (norma_id, eventos) in eventos_por_norma {
+        versoes.extend(construir_versoes(&norma_id, eventos));
     }
     aplicar_revogacoes_diferidas(&mut versoes);
     Grafo {
@@ -1561,7 +2220,7 @@ fn ler_jsonl<T: for<'de> Deserialize<'de>>(path: &Path) -> std::io::Result<Vec<T
 
 pub fn gravar(grafo: &Grafo, dir: &Path) -> std::io::Result<()> {
     fs::create_dir_all(dir)?;
-    fs::write(dir.join("formato-v4"), b"4\n")?;
+    fs::write(dir.join("formato-v5"), b"5\n")?;
     escrever_jsonl(&dir.join("grafo-versoes.jsonl"), &grafo.versoes)?;
     escrever_jsonl(&dir.join("grafo-divergencias.jsonl"), &grafo.divergencias)?;
     escrever_jsonl(&dir.join("grafo-fontes.jsonl"), &grafo.fontes)?;
@@ -1570,7 +2229,7 @@ pub fn gravar(grafo: &Grafo, dir: &Path) -> std::io::Result<()> {
 }
 
 pub fn carregar(dir: &Path) -> std::io::Result<Grafo> {
-    if !dir.join("formato-v4").is_file() {
+    if !dir.join("formato-v5").is_file() {
         return Err(std::io::Error::other("cache de formato anterior"));
     }
     let hash_mps = hash64(MPS_JSONL);
@@ -1660,7 +2319,16 @@ pub fn carregar_ou_construir_normas(root: &Path, dir: &Path, normas: &[String]) 
         }
     }
     if !faltam.is_empty() {
-        let construido = construir_normas(root, &faltam);
+        let pilotos = fontes_piloto(root);
+        let mut a_construir = faltam.clone();
+        if faltam.iter().any(|n| pilotos.contains_key(n)) {
+            for p in pilotos.keys() {
+                if !a_construir.contains(p) {
+                    a_construir.push(p.clone());
+                }
+            }
+        }
+        let construido = construir_normas(root, &a_construir);
         for norma in &faltam {
             let parcial = grafo_da_norma(&construido, norma);
             if !parcial.versoes.is_empty() {
@@ -1775,6 +2443,7 @@ impl Grafo {
                 confianca: None,
                 proveniencia: None,
                 alertas,
+                produz_efeitos: None,
                 vigencia_certificada: false,
             };
         }
@@ -1786,14 +2455,28 @@ impl Grafo {
             {
                 alertas.push(format!("data-inicio-{}", v.vigencia_inicio.origem));
             }
-            if v.estado == EstadoDispositivo::Vigente
-                && v.efeitos_inicio
-                    .as_ref()
-                    .and_then(|e| e.dia)
-                    .is_some_and(|e| z < e)
-            {
-                alertas.push("vigente-sem-efeitos-na-data".into());
-            }
+            let produz_efeitos = if v.estado == EstadoDispositivo::Vigente {
+                match &v.efeitos_inicio {
+                    Some(e) if e.precisao == PrecisaoData::Desconhecido => {
+                        alertas.push(format!("efeitos-{}", e.origem));
+                        None
+                    }
+                    opt => {
+                        let ef_dia = opt.as_ref().and_then(|e| e.dia);
+                        let fim_dia = v.vigencia_fim.as_ref().and_then(|f| f.dia);
+                        let pe = v.vigencia_inicio.dia.map_or_else(
+                            || ef_dia.is_none_or(|e| z >= e),
+                            |ini| nucleo::produz_efeitos_em(ini, fim_dia, ef_dia, z),
+                        );
+                        if !pe {
+                            alertas.push("vigente-sem-efeitos-na-data".into());
+                        }
+                        Some(pe)
+                    }
+                }
+            } else {
+                None
+            };
             let estado = match v.estado {
                 EstadoDispositivo::Vigente => "vigente",
                 EstadoDispositivo::Revogado => "revogado",
@@ -1833,6 +2516,7 @@ impl Grafo {
                 confianca: Some(meta.confianca.clone()),
                 proveniencia: Some(format!("{}:linha {}", meta.edicao_origem, meta.linha_fonte)),
                 alertas,
+                produz_efeitos,
                 vigencia_certificada: false,
             };
         }
@@ -1904,6 +2588,7 @@ impl Grafo {
             confianca: anterior.map(|v| v.confianca.clone()),
             proveniencia: anterior.map(|v| format!("{}:linha {}", v.edicao_origem, v.linha_fonte)),
             alertas,
+            produz_efeitos: None,
             vigencia_certificada: false,
         }
     }
@@ -2162,5 +2847,206 @@ mod tests {
         assert!(MPS
             .iter()
             .all(|m| !m.fonte.is_empty() && !m.fonte_tramitacoes.is_empty()));
+    }
+
+    #[test]
+    fn reforma_tributaria_ec132_em_datas_marco() {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+        let ec132 = "br-federal-emenda-constitucional-2023-12-20-132";
+        let g = construir_normas(&root, &[ec132.into()]);
+        let estado = |cam: &str, a: i64, m: i64, d: i64| {
+            g.consultar(ec132, cam, nucleo::dias(a, m, d)).estado
+        };
+        assert_eq!(estado("art:1", 2023, 12, 20), "inexistente-na-data");
+        assert_eq!(estado("art:1", 2023, 12, 21), "vigente");
+        assert_eq!(estado("art:3", 2026, 1, 1), "inexistente-na-data");
+        assert_eq!(estado("art:3", 2027, 1, 1), "vigente");
+        assert_eq!(estado("art:11", 2026, 1, 14), "inexistente-na-data");
+        assert_eq!(estado("art:11", 2027, 1, 1), "vigente");
+        assert_eq!(estado("art:4", 2029, 1, 1), "inexistente-na-data");
+        assert_eq!(estado("art:4", 2033, 1, 1), "vigente");
+        assert_eq!(estado("art:5", 2029, 1, 1), "inexistente-na-data");
+        assert_eq!(estado("art:5", 2033, 1, 1), "vigente");
+    }
+
+    #[test]
+    fn reforma_tributaria_lc214_em_datas_marco() {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+        let lc214 = "br-federal-lei-complementar-2025-01-16-214";
+        let lc227 = "br-federal-lei-complementar-2026-01-13-227";
+        let g = construir_normas(&root, &[lc214.into(), lc227.into()]);
+        let efeitos = |cam: &str, a: i64, m: i64, d: i64| {
+            g.consultar(lc214, cam, nucleo::dias(a, m, d))
+                .produz_efeitos
+        };
+
+        assert_eq!(
+            g.consultar(lc214, "art:1", nucleo::dias(2025, 1, 15))
+                .estado,
+            "inexistente-na-data"
+        );
+        let art1_2025 = g.consultar(lc214, "art:1", nucleo::dias(2025, 1, 16));
+        assert_eq!(art1_2025.estado, "vigente");
+        assert_eq!(art1_2025.produz_efeitos, Some(false));
+        assert!(art1_2025
+            .alertas
+            .iter()
+            .any(|a| a == "vigente-sem-efeitos-na-data"));
+        assert_eq!(
+            art1_2025
+                .efeitos_inicio
+                .as_ref()
+                .and_then(|e| e.data.as_deref()),
+            Some("2026-01-01")
+        );
+        assert_eq!(efeitos("art:1", 2026, 1, 1), Some(true));
+
+        let art480_2025 = g.consultar(lc214, "art:480", nucleo::dias(2025, 1, 16));
+        assert_eq!(art480_2025.produz_efeitos, Some(true));
+        assert_eq!(
+            art480_2025
+                .efeitos_inicio
+                .as_ref()
+                .and_then(|e| e.data.as_deref()),
+            Some("2025-01-01")
+        );
+
+        let art537_jan = g.consultar(lc214, "art:537", nucleo::dias(2025, 1, 16));
+        assert_eq!(art537_jan.produz_efeitos, Some(false));
+        assert_eq!(
+            art537_jan
+                .efeitos_inicio
+                .as_ref()
+                .and_then(|e| e.data.as_deref()),
+            Some("2025-05-01")
+        );
+        assert_eq!(efeitos("art:537", 2025, 5, 1), Some(true));
+
+        assert_eq!(efeitos("art:542", 2026, 1, 14), Some(false));
+        assert_eq!(efeitos("art:542", 2027, 1, 1), Some(true));
+        assert_eq!(efeitos("art:450", 2027, 1, 1), Some(true));
+        assert_eq!(efeitos("art:450/par:1", 2027, 1, 1), Some(false));
+        assert_eq!(efeitos("art:450/par:1", 2029, 1, 1), Some(true));
+        assert_eq!(efeitos("art:446", 2027, 1, 1), Some(false));
+        assert_eq!(efeitos("art:446", 2029, 1, 1), Some(true));
+        assert_eq!(efeitos("art:543", 2029, 1, 1), Some(false));
+        assert_eq!(efeitos("art:543", 2033, 1, 1), Some(true));
+    }
+
+    #[test]
+    fn reforma_tributaria_lc227_alteracoes_revogacoes_e_efeitos() {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+        let lc214 = "br-federal-lei-complementar-2025-01-16-214";
+        let lc227 = "br-federal-lei-complementar-2026-01-13-227";
+        let g = construir_normas(&root, &[lc214.into(), lc227.into()]);
+
+        let d2026_01_01 = nucleo::dias(2026, 1, 1);
+        let d2026_01_14 = nucleo::dias(2026, 1, 14);
+        let d2027_01_01 = nucleo::dias(2027, 1, 1);
+
+        assert_eq!(
+            g.consultar(lc214, "art:348/par:3", d2026_01_01).estado,
+            "inexistente-na-data"
+        );
+        let art348_p3 = g.consultar(lc214, "art:348/par:3", d2026_01_14);
+        assert_eq!(art348_p3.estado, "vigente");
+        assert_eq!(art348_p3.produz_efeitos, Some(true));
+        assert!(art348_p3
+            .redacao
+            .as_deref()
+            .is_some_and(|r| r.contains("60 (sessenta) dias")));
+
+        assert_eq!(
+            g.consultar(lc214, "art:7-A", d2026_01_01).estado,
+            "inexistente-na-data"
+        );
+        assert_eq!(g.consultar(lc214, "art:7-A", d2026_01_14).estado, "vigente");
+
+        let art350_antes = g.consultar(lc214, "art:350/par:3/inc:1", d2026_01_01);
+        assert_eq!(art350_antes.estado, "vigente");
+        assert_eq!(art350_antes.produz_efeitos, Some(true));
+        assert_eq!(
+            g.consultar(lc214, "art:350/par:3/inc:1", d2026_01_14)
+                .estado,
+            "revogado"
+        );
+        assert_eq!(g.consultar(lc214, "art:217", d2026_01_01).estado, "vigente");
+        assert_eq!(
+            g.consultar(lc214, "art:217", d2026_01_14).estado,
+            "revogado"
+        );
+
+        let art444_jan1 = g.consultar(lc214, "art:444", d2026_01_01);
+        assert_eq!(art444_jan1.produz_efeitos, Some(true));
+        let art444_pos227 = g.consultar(lc214, "art:444", d2026_01_14);
+        assert_eq!(art444_pos227.estado, "vigente");
+        assert_eq!(art444_pos227.produz_efeitos, Some(false));
+        assert_eq!(
+            art444_pos227
+                .efeitos_inicio
+                .as_ref()
+                .and_then(|e| e.data.as_deref()),
+            Some("2027-01-01")
+        );
+        assert_eq!(
+            g.consultar(lc214, "art:444", d2027_01_01).produz_efeitos,
+            Some(true)
+        );
+
+        assert_eq!(
+            g.consultar(lc227, "art:1", d2026_01_14).produz_efeitos,
+            Some(true)
+        );
+        assert_eq!(
+            g.consultar(lc227, "art:169", d2026_01_14).produz_efeitos,
+            Some(false)
+        );
+        assert_eq!(
+            g.consultar(lc227, "art:169", d2027_01_01).produz_efeitos,
+            Some(true)
+        );
+        assert_eq!(
+            g.consultar(lc227, "art:76/inc:2/ali:c", d2026_01_14)
+                .produz_efeitos,
+            Some(false)
+        );
+        assert_eq!(
+            g.consultar(lc227, "art:76/inc:2/ali:c", d2027_01_01)
+                .produz_efeitos,
+            Some(true)
+        );
+        let art52_p4 = g.consultar(lc227, "art:52/par:4", d2026_01_14);
+        assert_eq!(art52_p4.estado, "vigente");
+        assert_eq!(art52_p4.produz_efeitos, None);
+        assert!(art52_p4
+            .alertas
+            .iter()
+            .any(|a| a == "efeitos-condicao-nao-computavel"));
+    }
+
+    #[test]
+    fn carregar_ou_construir_normas_cache_frio_aplica_lc227_sobre_lc214() {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+        let lc214 = "br-federal-lei-complementar-2025-01-16-214";
+        let base_tmp = std::env::var_os("TMPDIR").map_or_else(std::env::temp_dir, PathBuf::from);
+        let cache = base_tmp.join(format!("leis-grafo-frio-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&cache);
+        let g = carregar_ou_construir_normas(&root, &cache, &[lc214.to_string()]);
+        let d2026_02_01 = nucleo::dias(2026, 2, 1);
+        assert_eq!(
+            g.consultar(lc214, "art:217", d2026_02_01).estado,
+            "revogado"
+        );
+        assert_eq!(
+            g.consultar(lc214, "art:444", d2026_02_01).produz_efeitos,
+            Some(false)
+        );
+        // Releitura a partir do cache por norma deve preservar o estado pós-LC 227.
+        let g2 = carregar_ou_construir_normas(&root, &cache, &[lc214.to_string()]);
+        assert_eq!(
+            g2.consultar(lc214, "art:217", d2026_02_01).estado,
+            "revogado"
+        );
+        let _ = fs::remove_dir_all(&cache);
     }
 }
