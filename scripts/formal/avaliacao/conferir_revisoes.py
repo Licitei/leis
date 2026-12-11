@@ -2,14 +2,16 @@
 """Validador determinístico das revisões de fidelidade por IA (revisoes.jsonl).
 
 Valida exclusivamente com biblioteca padrão do Python:
-- esquema completo por linha (campos obrigatórios, tipos, datas, URL, veredito,
-  reviewer_type='ia', leitura A/B e sha256(trecho_citado) == hash_trecho);
+- esquema completo por linha (campos obrigatórios, tipos, datas YYYY-MM-DD,
+  URL, veredito, reviewer_type='ia', leitura A/B e formato SHA-256 de hash_trecho);
 - independência entre leitura A e leitura B por id_regra (modelos distintos,
-  famílias distintas e fora da família do autor quando informada);
-- presença literal de trecho_citado contra diretório de textos oficiais
-  (--textos-oficiais DIR);
+  famílias distintas e fora da família do autor — padrão 'gemini');
+- vinculação ao texto oficial baixado (--textos-oficiais DIR): hash_trecho deve
+  bater com o SHA-256 dos bytes UTF-8 exatos do arquivo oficial usado e
+  trecho_citado deve aparecer literalmente nesse mesmo arquivo;
 - elegibilidade para a etiqueta revisado-por-ia (somente quando há leituras A
-  e B válidas, independentes e ambas com veredito 'conforme').
+  e B válidas, independentes, verificadas contra --textos-oficiais e ambas com
+  veredito 'conforme').
 
 Uso:
     python3 scripts/formal/avaliacao/conferir_revisoes.py --conferir
@@ -47,10 +49,9 @@ CAMPOS_OBRIGATORIOS = (
 VEREDITOS_VALIDOS = frozenset({"conforme", "divergente", "ambiguo"})
 LEITURAS_VALIDAS = frozenset({"A", "B"})
 SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
-DATA_ISO_RE = re.compile(
-    r"^\d{4}-\d{2}-\d{2}(?:[T ]\d{2}:\d{2}(?::\d{2})?(?:\.\d+)?(?:Z|[+-]\d{2}:?\d{2})?)?$"
-)
+DATA_ISO_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 CAMPOS_FAMILIA_AUTOR = ("author_family", "familia_autor", "author_model", "modelo_autor")
+FAMILIA_AUTOR_PADRAO = "gemini"
 
 ALIAS_FAMILIA = {
     "openai": "openai",
@@ -108,26 +109,28 @@ def validar_data(valor: str) -> bool:
     if not DATA_ISO_RE.match(s):
         return False
     try:
-        dt.date.fromisoformat(s[:10])
-        if len(s) > 10:
-            dt.datetime.fromisoformat(s.replace("Z", "+00:00"))
+        dt.date.fromisoformat(s)
     except ValueError:
         return False
     return True
 
 
+def sha256_bytes(dados: bytes) -> str:
+    return hashlib.sha256(dados).hexdigest()
+
+
 def sha256_texto(texto: str) -> str:
-    return hashlib.sha256(texto.encode("utf-8")).hexdigest()
+    return sha256_bytes(texto.encode("utf-8"))
 
 
-def carregar_textos_oficiais(diretorio: Path) -> tuple[dict[str, str], list[str]]:
-    """Carrega textos oficiais UTF-8 em {caminho_relativo_posix: conteudo}."""
+def carregar_textos_oficiais(diretorio: Path) -> tuple[dict[str, tuple[str, str]], list[str]]:
+    """Carrega textos oficiais UTF-8 em {caminho_relativo_posix: (conteudo, sha256_bytes)}."""
     if not diretorio.exists():
         return {}, [f"diretório --textos-oficiais inexistente: {diretorio}"]
     if not diretorio.is_dir():
         return {}, [f"caminho --textos-oficiais não é diretório: {diretorio}"]
 
-    textos: dict[str, str] = {}
+    textos: dict[str, tuple[str, str]] = {}
     raiz_res = diretorio.resolve()
     for caminho in sorted(diretorio.rglob("*")):
         if not caminho.is_file():
@@ -137,9 +140,11 @@ def carregar_textos_oficiais(diretorio: Path) -> tuple[dict[str, str], list[str]
         except ValueError:
             continue
         try:
-            textos[caminho.relative_to(diretorio).as_posix()] = caminho.read_text(encoding="utf-8")
+            bruto = caminho.read_bytes()
+            conteudo = bruto.decode("utf-8")
         except (OSError, UnicodeDecodeError):
             continue
+        textos[caminho.relative_to(diretorio).as_posix()] = (conteudo, sha256_bytes(bruto))
 
     if not textos:
         return {}, [f"diretório --textos-oficiais sem arquivos UTF-8 legíveis: {diretorio}"]
@@ -149,7 +154,7 @@ def carregar_textos_oficiais(diretorio: Path) -> tuple[dict[str, str], list[str]
 def validar_registro(
     reg: object,
     num_linha: int,
-    textos: dict[str, str] | None,
+    textos: dict[str, tuple[str, str]] | None,
     textos_dir: Path | None,
     familia_autor_cli: str | None,
 ) -> list[str]:
@@ -197,17 +202,14 @@ def validar_registro(
 
     hash_trecho = reg.get("hash_trecho")
     trecho = reg.get("trecho_citado")
+    hash_valido = False
     if isinstance(hash_trecho, str) and hash_trecho.strip():
         if not SHA256_RE.match(hash_trecho):
             erros.append(
                 f"{prefixo}: hash_trecho deve ser SHA-256 hex minúsculo (64 chars), obtido {hash_trecho!r}"
             )
-        elif isinstance(trecho, str) and trecho.strip():
-            esperado = sha256_texto(trecho)
-            if hash_trecho != esperado:
-                erros.append(
-                    f"{prefixo}: hash_trecho {hash_trecho} diverge do sha256 de trecho_citado ({esperado})"
-                )
+        else:
+            hash_valido = True
 
     reviewer_model = reg.get("reviewer_model")
     if isinstance(reviewer_model, str) and reviewer_model.strip():
@@ -229,6 +231,8 @@ def validar_registro(
                         fam_campo = normalizar_familia(val_autor)
                         if fam_campo:
                             familias_autor.append((campo_autor, fam_campo))
+            if not familias_autor:
+                familias_autor.append(("protocolo-padrao", FAMILIA_AUTOR_PADRAO))
             for origem, fam_autor in familias_autor:
                 if fam_revisor == fam_autor:
                     erros.append(
@@ -256,14 +260,31 @@ def validar_registro(
                     erros.append(
                         f"{prefixo}: leitura inválida: arquivo_oficial não encontrado ou ilegível: {arquivo_oficial!r}"
                     )
-                elif trecho not in textos[rel]:
-                    erros.append(
-                        f"{prefixo}: leitura inválida: trecho_citado não aparece literalmente em {rel}"
-                    )
+                else:
+                    conteudo_arq, sha_arq = textos[rel]
+                    if hash_valido and hash_trecho != sha_arq:
+                        erros.append(
+                            f"{prefixo}: leitura inválida: hash_trecho {hash_trecho} diverge do sha256 "
+                            f"do texto oficial {rel} ({sha_arq})"
+                        )
+                    if trecho not in conteudo_arq:
+                        erros.append(
+                            f"{prefixo}: leitura inválida: trecho_citado não aparece literalmente em {rel}"
+                        )
         else:
-            if not any(trecho in conteudo for conteudo in textos.values()):
+            correspondentes = [
+                (rel, conteudo)
+                for rel, (conteudo, sha_arq) in textos.items()
+                if hash_valido and sha_arq == hash_trecho
+            ]
+            if not correspondentes:
                 erros.append(
-                    f"{prefixo}: leitura inválida: trecho_citado não aparece literalmente em nenhum texto oficial de {textos_dir}"
+                    f"{prefixo}: leitura inválida: nenhum texto oficial em {textos_dir} tem sha256 igual a hash_trecho ({hash_trecho})"
+                )
+            elif not any(trecho in conteudo for _, conteudo in correspondentes):
+                nomes = ", ".join(rel for rel, _ in correspondentes)
+                erros.append(
+                    f"{prefixo}: leitura inválida: trecho_citado não aparece literalmente no texto oficial identificado por hash_trecho ({nomes})"
                 )
 
     return erros
@@ -276,7 +297,7 @@ def avaliar_linhas(
 ) -> dict:
     """Valida linhas JSONL e calcula independência A/B e elegibilidade para revisado-por-ia."""
     erros: list[str] = []
-    textos: dict[str, str] | None = None
+    textos: dict[str, tuple[str, str]] | None = None
     if textos_oficiais is not None:
         textos, erros_dir = carregar_textos_oficiais(textos_oficiais)
         erros.extend(erros_dir)
@@ -347,6 +368,8 @@ def avaliar_linhas(
                         errs_regra.append(msg)
 
         motivos_bloqueio: list[str] = []
+        if textos is None:
+            motivos_bloqueio.append("textos oficiais não validados (--textos-oficiais ausente ou inválido)")
         if errs_regra:
             motivos_bloqueio.append("leitura(s) ou independência inválida(s)")
         if reg_a is None:
@@ -369,7 +392,8 @@ def avaliar_linhas(
             )
 
         elegivel = (
-            not errs_regra
+            textos is not None
+            and not errs_regra
             and reg_a is not None
             and reg_b is not None
             and reg_a.get("veredito") == "conforme"

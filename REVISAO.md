@@ -11,7 +11,7 @@ regras codificadas em Lean e os textos normativos oficiais publicados.
 > revisão **NÃO é prova formal**: o kernel Lean verifica apenas propriedades
 > internas dos modelos escritos no repositório, e **juiz LLM erra**. No
 > benchmark **DriftBench** (`arXiv:2606.16541`), o juiz LLM detectou apenas
-> **63,3%** dos desvios, contra **89,6%** do método BPF.
+> **63,3%** dos desvios, contra **89,6%** do método BPF + CPG.
 
 Nenhum revisor humano é citado, convidado ou creditado neste protocolo.
 
@@ -62,21 +62,24 @@ Cada leitura registra exatamente um dos três vereditos:
 
 Regras obrigatórias de evidência e bloqueio:
 
-1. **Trecho literal obrigatório:** toda leitura deve trazer `trecho_citado`
-   copiado **literalmente** do texto oficial baixado e `hash_trecho` igual ao
-   SHA-256 em hexadecimal minúsculo desse trecho em UTF-8. Se `trecho_citado`
-   não aparecer literalmente no texto oficial conferido, a leitura falha como
+1. **Trecho literal e hash do texto oficial obrigatórios:** toda leitura deve
+   trazer `hash_trecho` igual ao SHA-256 em hexadecimal minúsculo dos bytes
+   UTF-8 exatos do arquivo de texto oficial baixado e utilizado na leitura, e
+   `trecho_citado` copiado **literalmente** desse mesmo texto oficial. Se
+   `hash_trecho` não corresponder ao texto oficial baixado ou se `trecho_citado`
+   não aparecer literalmente nesse mesmo arquivo, a leitura falha como
    **inválida**.
 2. **Bloqueio de `revisado-por-ia`:** qualquer divergência entre A e B, ou
    qualquer veredito `divergente` ou `ambiguo` em A ou em B (assim como leitura
-   ausente ou inválida), abre obrigatoriamente um item na seção
+   ausente, inválida ou sem validação contra `--textos-oficiais`), abre
+   obrigatoriamente um item na seção
    [Itens abertos e divergências](#itens-abertos-e-divergências) deste documento e
    **bloqueia** a etiqueta `revisado-por-ia` para a regra até resolução.
 3. **Critério de liberação:** uma regra só fica elegível para a etiqueta
    `revisado-por-ia` quando possui leitura `A` e leitura `B` válidas, de
-   modelos e famílias independentes (fora da família do autor), com
-   `trecho_citado` literal validado contra o texto oficial baixado, e **ambas**
-   com veredito `conforme`.
+   modelos e famílias independentes (fora da família do autor, padrão `gemini`),
+   com `hash_trecho` e `trecho_citado` validados contra o texto oficial baixado
+   em `--textos-oficiais`, e **ambas** com veredito `conforme`.
 
 ## Registro auditável e validação determinística
 
@@ -87,7 +90,7 @@ As leituras são registradas em
 | Campo | Tipo / valores aceitos | Descrição |
 |---|---|---|
 | `id_regra` | string não vazia | Identificador da regra (ex.: `ec132-adct125-ibs`) |
-| `hash_trecho` | SHA-256 hex (64 chars) | `sha256` em UTF-8 do `trecho_citado` |
+| `hash_trecho` | SHA-256 hex (64 chars) | `sha256` dos bytes UTF-8 exatos do texto oficial baixado usado na leitura |
 | `url_fonte` | URL `http(s)://...` | Endereço da fonte oficial consultada |
 | `data_acesso` | `YYYY-MM-DD` | Data de acesso à fonte oficial |
 | `veredito` | `conforme` \| `divergente` \| `ambiguo` | Resultado da leitura |
