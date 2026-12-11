@@ -33,4 +33,4 @@ python3 scripts/formal/verificar_ida_e_volta.py --candidata caminho/candidata.js
 python3 scripts/formal/verificar_ida_e_volta.py --regra-id ec132-adct127-ibs-est --regra-pt "Se ..."
 ```
 
-Para regra nova ainda não incluída em `regrasTransicaoCond`, o JSON pode informar `original_pt` e `reconstruida_pt` (ou `cond_ast` e `reconstruida_pt`); o verificador aciona o kernel Lean para provar `∀ x, denota c1 x = denota c2 x`.
+Para regra nova ainda não incluída em `regrasTransicaoCond`, o JSON pode informar `original_pt` e `reconstruida_pt` (ou `original_ast`, opcionalmente com `original_conclusao_pt`, e `reconstruida_pt`); o verificador aciona o kernel Lean para provar `∀ x, denota c1 x = denota c2 x` (e igualdade de conclusão/alíquota quando informada).

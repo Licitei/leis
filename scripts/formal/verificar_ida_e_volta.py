@@ -30,8 +30,16 @@ FORMAL_LEAN = LEAN_DIR / "Formal.lean"
 
 
 def dir_temporario() -> Path:
+    tmp_raiz = Path("/tmp").resolve()
     base = os.environ.get("TMPDIR")
-    p = Path(base) if base else (Path.home() / ".cache/ci-tmp")
+    if base:
+        cand = Path(base).resolve()
+        if cand != tmp_raiz and not cand.is_relative_to(tmp_raiz):
+            cand.mkdir(parents=True, exist_ok=True)
+            return cand
+    p = (Path.home() / ".cache/ci-tmp").resolve()
+    if p == tmp_raiz or p.is_relative_to(tmp_raiz):
+        raise RuntimeError("diretório temporário não pode ficar sob /tmp")
     p.mkdir(parents=True, exist_ok=True)
     return p
 
@@ -315,6 +323,15 @@ def gerar_codigo_lean_candidata(dados: dict[str, Any]) -> str:
                 "def condOrig : Cond FatoTransicao := condFatoParaCond cfOrig",
             ]
         )
+        if "original_conclusao_pt" in dados:
+            linhas.extend(
+                [
+                    f"def resAliqOrig : Except String (Aliquota × List UInt8) := parseAliquotaPt {lean_str(dados['original_conclusao_pt'])}",
+                    "theorem orig_aliq_parse_ok : (match resAliqOrig with | .ok (_, rest) => rest.isEmpty | .error _ => false) = true := by decide +kernel",
+                    "def aliqOrig : Aliquota := match resAliqOrig with | .ok (a, _) => a | .error _ => .fixa 0",
+                ]
+            )
+            verificar_aliquota = True
     else:
         linhas.extend(
             [

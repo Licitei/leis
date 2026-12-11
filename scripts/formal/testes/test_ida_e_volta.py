@@ -25,8 +25,16 @@ REGRAS_PT_MD = REPO / "results/regras-pt.md"
 
 
 def dir_temporario() -> Path:
+    tmp_raiz = Path("/tmp").resolve()
     base = os.environ.get("TMPDIR")
-    p = Path(base) if base else (Path.home() / ".cache/ci-tmp")
+    if base:
+        cand = Path(base).resolve()
+        if cand != tmp_raiz and not cand.is_relative_to(tmp_raiz):
+            cand.mkdir(parents=True, exist_ok=True)
+            return cand
+    p = (Path.home() / ".cache/ci-tmp").resolve()
+    if p == tmp_raiz or p.is_relative_to(tmp_raiz):
+        raise RuntimeError("diretório temporário não pode ficar sob /tmp")
     p.mkdir(parents=True, exist_ok=True)
     return p
 
@@ -215,6 +223,62 @@ class TestIdaEVolta(unittest.TestCase):
             proc_ok.returncode,
             0,
             f"--regra-id com conjunção comutada deveria passar:\nstdout={proc_ok.stdout}\nstderr={proc_ok.stderr}",
+        )
+
+    def test_regra_nova_com_original_ast_e_conclusao_passa_e_rejeita_tmp(self) -> None:
+        import importlib.util
+
+        spec = importlib.util.spec_from_file_location("_verif_ida", VERIFICADOR)
+        assert spec is not None and spec.loader is not None
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+
+        orig_tmpdir = os.environ.get("TMPDIR")
+        try:
+            os.environ["TMPDIR"] = "/tmp"
+            d = mod.dir_temporario()
+            tmp_raiz = Path("/tmp").resolve()
+            self.assertFalse(d == tmp_raiz or d.is_relative_to(tmp_raiz), f"dir_temporario caiu em /tmp: {d}")
+        finally:
+            if orig_tmpdir is None:
+                os.environ.pop("TMPDIR", None)
+            else:
+                os.environ["TMPDIR"] = orig_tmpdir
+
+        payload = {
+            "id": "regra-nova-original-ast",
+            "original_ast": {
+                "no": "e",
+                "esq": {
+                    "no": "cmp",
+                    "op": "=",
+                    "esq": {"no": "campo", "id": "tributo"},
+                    "dir": {
+                        "no": "constante",
+                        "valor": {"tipo": "simbolo", "codigo": "ibs_estadual", "rotulo": "IBS estadual"},
+                    },
+                },
+                "dir": {
+                    "no": "cmp",
+                    "op": "=",
+                    "esq": {"no": "campo", "id": "ano"},
+                    "dir": {"no": "constante", "valor": {"tipo": "inteiro", "valor": 2026}},
+                },
+            },
+            "original_conclusao_pt": "alíquota fixa de 0,1% (10 centésimos de ponto percentual)",
+            "reconstruida_pt": (
+                "Se o ano do fato gerador é igual a 2026 e o tributo é igual a IBS estadual, "
+                "então aplica-se alíquota fixa de 0,1% (10 centésimos de ponto percentual)."
+            ),
+        }
+        with tempfile.TemporaryDirectory(dir=dir_temporario()) as td:
+            arq = Path(td) / "cand_ast.json"
+            arq.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
+            proc = rodar_verificador("--candidata", str(arq))
+        self.assertEqual(
+            proc.returncode,
+            0,
+            f"original_ast + original_conclusao_pt + reconstruida_pt deveria passar:\nstdout={proc.stdout}\nstderr={proc.stderr}",
         )
 
 
