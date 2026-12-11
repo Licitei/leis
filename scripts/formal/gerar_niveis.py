@@ -134,6 +134,10 @@ RE_NEGACAO = re.compile(
     r"\b(n[aã]o|nem|nunca|jamais|sem|not|never|neither|nor|no|without|fora\s+de|exclu\w*)\b",
     re.I,
 )
+RE_TIERS_PROVA_CANONICOS = re.compile(
+    r"\b(kernel-lean\+aeneas|kernel-lean|cvc5|kani)\b",
+    re.I,
+)
 RE_TIERS_PROVA_TEXTO = re.compile(
     r"\b(kernel-lean\+aeneas|kernel-lean|kernel|lean\s*4?|aeneas|cvc5|kani)\b",
     re.I,
@@ -346,7 +350,7 @@ def extrair_codigos_lint_pl(raiz: Path) -> list[dict[str, object]]:
     linhas = arq.read_text(encoding="utf-8").splitlines()
     primeira_linha: dict[str, int] = {}
     for num, linha in enumerate(linhas, 1):
-        if "#[cfg(test)]" in linha:
+        if re.match(r"^\s*mod\s+tests\b", linha):
             break
         for m in RE_CODIGO_PL.finditer(linha):
             primeira_linha.setdefault(m.group(1), num)
@@ -364,7 +368,7 @@ def extrair_codigos_lint_pl(raiz: Path) -> list[dict[str, object]]:
 
 
 def extrair_ferramentas(raiz: Path) -> list[dict[str, object]]:
-    """Descobre binários e scripts de verificação em scripts/formal/ classificados como 'teste'."""
+    """Descobre binários e scripts centrais de verificação em scripts/formal/ (nível 'teste')."""
     candidatos = [
         ("formal", raiz / "scripts/formal/src/main.rs"),
         ("lint-pl", raiz / "scripts/formal/src/lint_pl.rs"),
@@ -375,6 +379,11 @@ def extrair_ferramentas(raiz: Path) -> list[dict[str, object]]:
         ("verificar_ponte_lean.py", raiz / "scripts/formal/verificar_ponte_lean.py"),
         ("lean-aeneas/gerar.py", raiz / "scripts/formal/lean-aeneas/gerar.py"),
         ("conferir_revisoes.py", raiz / "scripts/formal/avaliacao/conferir_revisoes.py"),
+        ("preencher_proveniencia.py", raiz / "scripts/formal/avaliacao/preencher_proveniencia.py"),
+        ("gerar_niveis.py", raiz / "scripts/formal/gerar_niveis.py"),
+        ("gerar_regras_pt.py", raiz / "scripts/formal/gerar_regras_pt.py"),
+        ("demo_lint_pl.py", raiz / "scripts/formal/demo_lint_pl.py"),
+        ("conferir_docs.py", raiz / "scripts/formal/testes/conferir_docs.py"),
     ]
     out: list[dict[str, object]] = []
     for nome, arq in candidatos:
@@ -635,8 +644,9 @@ def renderizar_niveis_md(inventario: dict[str, object]) -> str:
         "",
         "<!-- Gerado por scripts/formal/gerar_niveis.py. Não edite à mão. -->",
         "",
-        "Este documento classifica cada teorema, harness, tipo de achado e ferramenta",
-        "deste repositório em exatamente um dos **7 níveis canônicos de garantia**.",
+        "Este documento classifica cada teorema Lean, harness Kani, tipo de achado",
+        "(incluindo os códigos `pl-*` de `lint_pl.rs`) e ferramenta central de verificação",
+        "em `scripts/formal/` em exatamente um dos **7 níveis canônicos de garantia**.",
         "",
         "## Regras críticas",
         "",
@@ -915,12 +925,19 @@ def verificar_texto_documentos(raiz: Path, inventario: dict[str, object]) -> lis
                         afirmativas = [
                             m
                             for m in RE_PROVA_PALAVRA.finditer(clausula)
-                            if not _clausula_negada(re.split(r",\s*", clausula[: m.start()])[-1])
+                            if not _clausula_negada(
+                                re.split(
+                                    r"(?:,\s*|\s+(?:e|and|mas|por[ée]m|but|however)\s+)",
+                                    clausula[: m.start()],
+                                    flags=re.I,
+                                )[-1]
+                            )
                         ]
                         if not afirmativas:
                             continue
-                        tem_tier_prova = bool(RE_TIERS_PROVA_TEXTO.search(clausula)) or bool(
-                            RE_TIERS_PROVA_TEXTO.search(frase)
+                        re_tier = RE_TIERS_PROVA_CANONICOS if nome_doc == "NIVEIS.md" else RE_TIERS_PROVA_TEXTO
+                        tem_tier_prova = bool(re_tier.search(clausula)) or bool(
+                            re_tier.search(frase)
                         )
                         if not tem_tier_prova:
                             falhas.append(

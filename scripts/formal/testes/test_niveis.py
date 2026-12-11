@@ -37,6 +37,11 @@ def _copiar_esqueleto(dest: Path) -> None:
         "scripts/formal/verificar_ponte_lean.py",
         "scripts/formal/lean-aeneas/gerar.py",
         "scripts/formal/avaliacao/conferir_revisoes.py",
+        "scripts/formal/avaliacao/preencher_proveniencia.py",
+        "scripts/formal/gerar_niveis.py",
+        "scripts/formal/gerar_regras_pt.py",
+        "scripts/formal/demo_lint_pl.py",
+        "scripts/formal/testes/conferir_docs.py",
         "scripts/formal/lean-aeneas/Refinamento.lean",
         "scripts/formal/avaliacao/verificados.jsonl",
     ):
@@ -111,6 +116,9 @@ class TestInventarioReal(unittest.TestCase):
         self.assertEqual(por_id["revalidar_smt2.py"]["nivel"], "teste")
         self.assertEqual(por_id["pl-acrescimo-colisao"]["nivel"], "teste")
         self.assertEqual(por_id["pl-tecnica-lc95"]["nivel"], "teste")
+        self.assertEqual(por_id["pl-alvo-fora-do-acervo"]["nivel"], "teste")
+        self.assertEqual(por_id["pl-remissao-organizacional-incorreta"]["nivel"], "teste")
+        self.assertEqual(por_id["gerar_niveis.py"]["nivel"], "teste")
         # 24 harnesses Kani (inclui escalar_centimos e decimal_br)
         self.assertEqual(por_id["escalar_centimos_constantes_exato"]["nivel"], "kani")
         self.assertEqual(dados["resumo"]["por_nivel"]["kani"], 24)
@@ -141,10 +149,12 @@ class TestGuardas(unittest.TestCase):
         casos = [
             ("README.md", "- `extenso-divergente` é provado pelo verificador.\n"),
             ("README.md", "- `extenso-divergente` é um tipo de achado e é provado pelo cvc5.\n"),
+            ("README.md", "- `extenso-divergente` não é prova e é provado pelo cvc5.\n"),
             ("README.md", "- O regex prova que a data não existe.\n"),
             ("README.en.md", "- `data-impossivel` is proved by the parser.\n"),
             ("README.en.md", "- `extenso-divergente` is proven by cvc5.\n"),
             ("README.en.md", "- The `lint-pl` tool provides formal proof of bills.\n"),
+            ("NIVEIS.md", "- Uma propriedade genérica foi provada sem citar nível canônico (só lean).\n"),
             ("NIVEIS.md", "| `extenso-divergente` | tipo de achado | `conferido-na-fonte` | provado |\n"),
             ("NIVEIS.md", "| `teste` | Sim | 1 | Erro |\n"),
         ]

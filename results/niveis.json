@@ -67,15 +67,15 @@
   },
   "resumo": {
     "por_nivel": {
-      "kernel-lean": 136,
+      "kernel-lean": 154,
       "kernel-lean+aeneas": 34,
       "cvc5": 5,
       "kani": 24,
       "conferido-na-fonte": 8,
-      "teste": 34,
+      "teste": 41,
       "revisado-por-ia": 0
     },
-    "total_itens": 241
+    "total_itens": 266
   },
   "itens": [
     {
@@ -247,6 +247,114 @@
       "nivel": "kernel-lean",
       "prova": true,
       "fonte": "scripts/formal/lean/Formal/CenariosReforma.lean:848",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Cond.denota_verdadeiro",
+      "nome": "denota_verdadeiro",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Cond.lean:124",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Cond.denota_falso",
+      "nome": "denota_falso",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Cond.lean:128",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Cond.denota_e",
+      "nome": "denota_e",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Cond.lean:132",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Cond.denota_ou",
+      "nome": "denota_ou",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Cond.lean:136",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Cond.denota_nao",
+      "nome": "denota_nao",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Cond.lean:140",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Cond.denota_nao_nao",
+      "nome": "denota_nao_nao",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Cond.lean:144",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Cond.denota_e_comm",
+      "nome": "denota_e_comm",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Cond.lean:148",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Cond.denota_ou_comm",
+      "nome": "denota_ou_comm",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Cond.lean:152",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Cond.valorEq_refl",
+      "nome": "valorEq_refl",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Cond.lean:156",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Cond.cmpValor_simbolo_ignora_rotulo",
+      "nome": "cmpValor_simbolo_ignora_rotulo",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Cond.lean:159",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Cond.denota_eq_refl",
+      "nome": "denota_eq_refl",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Cond.lean:163",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Cond.denota_ne_eq_not_eq",
+      "nome": "denota_ne_eq_not_eq",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Cond.lean:167",
       "visibilidade": "public"
     },
     {
@@ -867,7 +975,7 @@
       "categoria": "teorema-lean",
       "nivel": "kernel-lean",
       "prova": true,
-      "fonte": "scripts/formal/lean/Formal/Nucleo.lean:66",
+      "fonte": "scripts/formal/lean/Formal/Nucleo.lean:67",
       "visibilidade": "public"
     },
     {
@@ -876,7 +984,7 @@
       "categoria": "teorema-lean",
       "nivel": "kernel-lean",
       "prova": true,
-      "fonte": "scripts/formal/lean/Formal/Nucleo.lean:77",
+      "fonte": "scripts/formal/lean/Formal/Nucleo.lean:78",
       "visibilidade": "public"
     },
     {
@@ -885,7 +993,7 @@
       "categoria": "teorema-lean",
       "nivel": "kernel-lean",
       "prova": true,
-      "fonte": "scripts/formal/lean/Formal/Nucleo.lean:88",
+      "fonte": "scripts/formal/lean/Formal/Nucleo.lean:89",
       "visibilidade": "public"
     },
     {
@@ -894,7 +1002,7 @@
       "categoria": "teorema-lean",
       "nivel": "kernel-lean",
       "prova": true,
-      "fonte": "scripts/formal/lean/Formal/Nucleo.lean:94",
+      "fonte": "scripts/formal/lean/Formal/Nucleo.lean:95",
       "visibilidade": "public"
     },
     {
@@ -903,7 +1011,7 @@
       "categoria": "teorema-lean",
       "nivel": "kernel-lean",
       "prova": true,
-      "fonte": "scripts/formal/lean/Formal/Nucleo.lean:100",
+      "fonte": "scripts/formal/lean/Formal/Nucleo.lean:101",
       "visibilidade": "public"
     },
     {
@@ -912,7 +1020,25 @@
       "categoria": "teorema-lean",
       "nivel": "kernel-lean",
       "prova": true,
-      "fonte": "scripts/formal/lean/Formal/Nucleo.lean:108",
+      "fonte": "scripts/formal/lean/Formal/Nucleo.lean:109",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Nucleo.dispararRegras_congr",
+      "nome": "dispararRegras_congr",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Nucleo.lean:188",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Nucleo.aplicar_congr",
+      "nome": "aplicar_congr",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Nucleo.lean:198",
       "visibilidade": "public"
     },
     {
@@ -921,7 +1047,7 @@
       "categoria": "teorema-lean",
       "nivel": "kernel-lean",
       "prova": true,
-      "fonte": "scripts/formal/lean/Formal/Nucleo.lean:157",
+      "fonte": "scripts/formal/lean/Formal/Nucleo.lean:204",
       "visibilidade": "public"
     },
     {
@@ -930,7 +1056,7 @@
       "categoria": "teorema-lean",
       "nivel": "kernel-lean",
       "prova": true,
-      "fonte": "scripts/formal/lean/Formal/Nucleo.lean:170",
+      "fonte": "scripts/formal/lean/Formal/Nucleo.lean:217",
       "visibilidade": "public"
     },
     {
@@ -939,7 +1065,7 @@
       "categoria": "teorema-lean",
       "nivel": "kernel-lean",
       "prova": true,
-      "fonte": "scripts/formal/lean/Formal/Nucleo.lean:209",
+      "fonte": "scripts/formal/lean/Formal/Nucleo.lean:256",
       "visibilidade": "public"
     },
     {
@@ -948,7 +1074,7 @@
       "categoria": "teorema-lean",
       "nivel": "kernel-lean",
       "prova": true,
-      "fonte": "scripts/formal/lean/Formal/Nucleo.lean:252",
+      "fonte": "scripts/formal/lean/Formal/Nucleo.lean:299",
       "visibilidade": "private"
     },
     {
@@ -957,7 +1083,7 @@
       "categoria": "teorema-lean",
       "nivel": "kernel-lean",
       "prova": true,
-      "fonte": "scripts/formal/lean/Formal/Nucleo.lean:262",
+      "fonte": "scripts/formal/lean/Formal/Nucleo.lean:309",
       "visibilidade": "public"
     },
     {
@@ -966,7 +1092,7 @@
       "categoria": "teorema-lean",
       "nivel": "kernel-lean",
       "prova": true,
-      "fonte": "scripts/formal/lean/Formal/Nucleo.lean:320",
+      "fonte": "scripts/formal/lean/Formal/Nucleo.lean:367",
       "visibilidade": "public"
     },
     {
@@ -975,7 +1101,7 @@
       "categoria": "teorema-lean",
       "nivel": "kernel-lean",
       "prova": true,
-      "fonte": "scripts/formal/lean/Formal/Nucleo.lean:324",
+      "fonte": "scripts/formal/lean/Formal/Nucleo.lean:371",
       "visibilidade": "public"
     },
     {
@@ -984,7 +1110,7 @@
       "categoria": "teorema-lean",
       "nivel": "kernel-lean",
       "prova": true,
-      "fonte": "scripts/formal/lean/Formal/Nucleo.lean:328",
+      "fonte": "scripts/formal/lean/Formal/Nucleo.lean:375",
       "visibilidade": "public"
     },
     {
@@ -993,7 +1119,7 @@
       "categoria": "teorema-lean",
       "nivel": "kernel-lean",
       "prova": true,
-      "fonte": "scripts/formal/lean/Formal/Nucleo.lean:334",
+      "fonte": "scripts/formal/lean/Formal/Nucleo.lean:381",
       "visibilidade": "public"
     },
     {
@@ -1002,7 +1128,7 @@
       "categoria": "teorema-lean",
       "nivel": "kernel-lean",
       "prova": true,
-      "fonte": "scripts/formal/lean/Formal/Nucleo.lean:363",
+      "fonte": "scripts/formal/lean/Formal/Nucleo.lean:410",
       "visibilidade": "public"
     },
     {
@@ -1011,7 +1137,7 @@
       "categoria": "teorema-lean",
       "nivel": "kernel-lean",
       "prova": true,
-      "fonte": "scripts/formal/lean/Formal/Nucleo.lean:371",
+      "fonte": "scripts/formal/lean/Formal/Nucleo.lean:418",
       "visibilidade": "public"
     },
     {
@@ -1020,7 +1146,7 @@
       "categoria": "teorema-lean",
       "nivel": "kernel-lean",
       "prova": true,
-      "fonte": "scripts/formal/lean/Formal/Nucleo.lean:379",
+      "fonte": "scripts/formal/lean/Formal/Nucleo.lean:426",
       "visibilidade": "public"
     },
     {
@@ -1029,7 +1155,7 @@
       "categoria": "teorema-lean",
       "nivel": "kernel-lean",
       "prova": true,
-      "fonte": "scripts/formal/lean/Formal/Nucleo.lean:404",
+      "fonte": "scripts/formal/lean/Formal/Nucleo.lean:451",
       "visibilidade": "public"
     },
     {
@@ -1038,7 +1164,7 @@
       "categoria": "teorema-lean",
       "nivel": "kernel-lean",
       "prova": true,
-      "fonte": "scripts/formal/lean/Formal/Nucleo.lean:413",
+      "fonte": "scripts/formal/lean/Formal/Nucleo.lean:460",
       "visibilidade": "public"
     },
     {
@@ -1047,7 +1173,7 @@
       "categoria": "teorema-lean",
       "nivel": "kernel-lean",
       "prova": true,
-      "fonte": "scripts/formal/lean/Formal/Nucleo.lean:429",
+      "fonte": "scripts/formal/lean/Formal/Nucleo.lean:476",
       "visibilidade": "public"
     },
     {
@@ -1056,7 +1182,7 @@
       "categoria": "teorema-lean",
       "nivel": "kernel-lean",
       "prova": true,
-      "fonte": "scripts/formal/lean/Formal/Nucleo.lean:449",
+      "fonte": "scripts/formal/lean/Formal/Nucleo.lean:496",
       "visibilidade": "public"
     },
     {
@@ -1065,7 +1191,7 @@
       "categoria": "teorema-lean",
       "nivel": "kernel-lean",
       "prova": true,
-      "fonte": "scripts/formal/lean/Formal/Nucleo.lean:513",
+      "fonte": "scripts/formal/lean/Formal/Nucleo.lean:560",
       "visibilidade": "public"
     },
     {
@@ -1074,7 +1200,7 @@
       "categoria": "teorema-lean",
       "nivel": "kernel-lean",
       "prova": true,
-      "fonte": "scripts/formal/lean/Formal/Nucleo.lean:536",
+      "fonte": "scripts/formal/lean/Formal/Nucleo.lean:583",
       "visibilidade": "public"
     },
     {
@@ -1083,7 +1209,7 @@
       "categoria": "teorema-lean",
       "nivel": "kernel-lean",
       "prova": true,
-      "fonte": "scripts/formal/lean/Formal/Nucleo.lean:602",
+      "fonte": "scripts/formal/lean/Formal/Nucleo.lean:649",
       "visibilidade": "public"
     },
     {
@@ -1092,7 +1218,7 @@
       "categoria": "teorema-lean",
       "nivel": "kernel-lean",
       "prova": true,
-      "fonte": "scripts/formal/lean/Formal/Nucleo.lean:627",
+      "fonte": "scripts/formal/lean/Formal/Nucleo.lean:674",
       "visibilidade": "public"
     },
     {
@@ -1101,7 +1227,7 @@
       "categoria": "teorema-lean",
       "nivel": "kernel-lean",
       "prova": true,
-      "fonte": "scripts/formal/lean/Formal/Nucleo.lean:646",
+      "fonte": "scripts/formal/lean/Formal/Nucleo.lean:693",
       "visibilidade": "public"
     },
     {
@@ -1110,7 +1236,7 @@
       "categoria": "teorema-lean",
       "nivel": "kernel-lean",
       "prova": true,
-      "fonte": "scripts/formal/lean/Formal/Nucleo.lean:705",
+      "fonte": "scripts/formal/lean/Formal/Nucleo.lean:752",
       "visibilidade": "public"
     },
     {
@@ -1119,7 +1245,7 @@
       "categoria": "teorema-lean",
       "nivel": "kernel-lean",
       "prova": true,
-      "fonte": "scripts/formal/lean/Formal/Nucleo.lean:714",
+      "fonte": "scripts/formal/lean/Formal/Nucleo.lean:761",
       "visibilidade": "public"
     },
     {
@@ -1128,7 +1254,7 @@
       "categoria": "teorema-lean",
       "nivel": "kernel-lean",
       "prova": true,
-      "fonte": "scripts/formal/lean/Formal/Nucleo.lean:731",
+      "fonte": "scripts/formal/lean/Formal/Nucleo.lean:778",
       "visibilidade": "public"
     },
     {
@@ -1186,12 +1312,48 @@
       "visibilidade": "public"
     },
     {
+      "id": "ReformaTributaria.tributoValor_eq_iff",
+      "nome": "tributoValor_eq_iff",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/ReformaTributaria.lean:250",
+      "visibilidade": "public"
+    },
+    {
+      "id": "ReformaTributaria.condTransicao_denota_eq_legado",
+      "nome": "condTransicao_denota_eq_legado",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/ReformaTributaria.lean:257",
+      "visibilidade": "public"
+    },
+    {
+      "id": "ReformaTributaria.regrasTransicao_aplica_equiv_legado",
+      "nome": "regrasTransicao_aplica_equiv_legado",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/ReformaTributaria.lean:292",
+      "visibilidade": "public"
+    },
+    {
+      "id": "ReformaTributaria.regrasTransicao_aplicar_eq_legado",
+      "nome": "regrasTransicao_aplicar_eq_legado",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/ReformaTributaria.lean:306",
+      "visibilidade": "public"
+    },
+    {
       "id": "ReformaTributaria.transicao_2026_2028_ec132_e_lc214_confluem",
       "nome": "transicao_2026_2028_ec132_e_lc214_confluem",
       "categoria": "teorema-lean",
       "nivel": "kernel-lean",
       "prova": true,
-      "fonte": "scripts/formal/lean/Formal/ReformaTributaria.lean:79",
+      "fonte": "scripts/formal/lean/Formal/ReformaTributaria.lean:339",
       "visibilidade": "public"
     },
     {
@@ -1200,7 +1362,7 @@
       "categoria": "teorema-lean",
       "nivel": "kernel-lean",
       "prova": true,
-      "fonte": "scripts/formal/lean/Formal/ReformaTributaria.lean:90",
+      "fonte": "scripts/formal/lean/Formal/ReformaTributaria.lean:350",
       "visibilidade": "public"
     },
     {
@@ -1209,7 +1371,7 @@
       "categoria": "teorema-lean",
       "nivel": "kernel-lean",
       "prova": true,
-      "fonte": "scripts/formal/lean/Formal/ReformaTributaria.lean:98",
+      "fonte": "scripts/formal/lean/Formal/ReformaTributaria.lean:358",
       "visibilidade": "public"
     },
     {
@@ -1218,7 +1380,7 @@
       "categoria": "teorema-lean",
       "nivel": "kernel-lean",
       "prova": true,
-      "fonte": "scripts/formal/lean/Formal/ReformaTributaria.lean:125",
+      "fonte": "scripts/formal/lean/Formal/ReformaTributaria.lean:386",
       "visibilidade": "public"
     },
     {
@@ -1227,7 +1389,7 @@
       "categoria": "teorema-lean",
       "nivel": "kernel-lean",
       "prova": true,
-      "fonte": "scripts/formal/lean/Formal/ReformaTributaria.lean:133",
+      "fonte": "scripts/formal/lean/Formal/ReformaTributaria.lean:394",
       "visibilidade": "public"
     },
     {
@@ -1236,7 +1398,7 @@
       "categoria": "teorema-lean",
       "nivel": "kernel-lean",
       "prova": true,
-      "fonte": "scripts/formal/lean/Formal/ReformaTributaria.lean:182",
+      "fonte": "scripts/formal/lean/Formal/ReformaTributaria.lean:443",
       "visibilidade": "public"
     },
     {
@@ -1245,7 +1407,7 @@
       "categoria": "teorema-lean",
       "nivel": "kernel-lean",
       "prova": true,
-      "fonte": "scripts/formal/lean/Formal/ReformaTributaria.lean:193",
+      "fonte": "scripts/formal/lean/Formal/ReformaTributaria.lean:454",
       "visibilidade": "public"
     },
     {
@@ -1254,7 +1416,7 @@
       "categoria": "teorema-lean",
       "nivel": "kernel-lean",
       "prova": true,
-      "fonte": "scripts/formal/lean/Formal/ReformaTributaria.lean:266",
+      "fonte": "scripts/formal/lean/Formal/ReformaTributaria.lean:527",
       "visibilidade": "public"
     },
     {
@@ -1263,7 +1425,7 @@
       "categoria": "teorema-lean",
       "nivel": "kernel-lean",
       "prova": true,
-      "fonte": "scripts/formal/lean/Formal/ReformaTributaria.lean:302",
+      "fonte": "scripts/formal/lean/Formal/ReformaTributaria.lean:563",
       "visibilidade": "public"
     },
     {
@@ -1272,7 +1434,7 @@
       "categoria": "teorema-lean",
       "nivel": "kernel-lean",
       "prova": true,
-      "fonte": "scripts/formal/lean/Formal/ReformaTributaria.lean:318",
+      "fonte": "scripts/formal/lean/Formal/ReformaTributaria.lean:579",
       "visibilidade": "public"
     },
     {
@@ -1281,7 +1443,7 @@
       "categoria": "teorema-lean",
       "nivel": "kernel-lean",
       "prova": true,
-      "fonte": "scripts/formal/lean/Formal/ReformaTributaria.lean:352",
+      "fonte": "scripts/formal/lean/Formal/ReformaTributaria.lean:613",
       "visibilidade": "public"
     },
     {
@@ -1290,7 +1452,7 @@
       "categoria": "teorema-lean",
       "nivel": "kernel-lean",
       "prova": true,
-      "fonte": "scripts/formal/lean/Formal/ReformaTributaria.lean:393",
+      "fonte": "scripts/formal/lean/Formal/ReformaTributaria.lean:654",
       "visibilidade": "public"
     },
     {
@@ -1299,7 +1461,7 @@
       "categoria": "teorema-lean",
       "nivel": "kernel-lean",
       "prova": true,
-      "fonte": "scripts/formal/lean/Formal/ReformaTributaria.lean:427",
+      "fonte": "scripts/formal/lean/Formal/ReformaTributaria.lean:688",
       "visibilidade": "public"
     },
     {
@@ -1985,6 +2147,14 @@
       "fonte": "scripts/formal/src/lint_pl.rs:664"
     },
     {
+      "id": "pl-alvo-fora-do-acervo",
+      "nome": "pl-alvo-fora-do-acervo",
+      "categoria": "tipo-achado",
+      "nivel": "teste",
+      "prova": false,
+      "fonte": "scripts/formal/src/lint_pl.rs:1083"
+    },
+    {
       "id": "pl-alvo-inexistente",
       "nome": "pl-alvo-inexistente",
       "categoria": "tipo-achado",
@@ -2071,6 +2241,14 @@
       "nivel": "teste",
       "prova": false,
       "fonte": "scripts/formal/src/lint_pl.rs:246"
+    },
+    {
+      "id": "pl-remissao-organizacional-incorreta",
+      "nome": "pl-remissao-organizacional-incorreta",
+      "categoria": "tipo-achado",
+      "nivel": "teste",
+      "prova": false,
+      "fonte": "scripts/formal/src/lint_pl.rs:1118"
     },
     {
       "id": "pl-reuso-numero-revogado",
@@ -2175,6 +2353,46 @@
       "nivel": "teste",
       "prova": false,
       "fonte": "scripts/formal/avaliacao/conferir_revisoes.py"
+    },
+    {
+      "id": "preencher_proveniencia.py",
+      "nome": "preencher_proveniencia.py",
+      "categoria": "ferramenta",
+      "nivel": "teste",
+      "prova": false,
+      "fonte": "scripts/formal/avaliacao/preencher_proveniencia.py"
+    },
+    {
+      "id": "gerar_niveis.py",
+      "nome": "gerar_niveis.py",
+      "categoria": "ferramenta",
+      "nivel": "teste",
+      "prova": false,
+      "fonte": "scripts/formal/gerar_niveis.py"
+    },
+    {
+      "id": "gerar_regras_pt.py",
+      "nome": "gerar_regras_pt.py",
+      "categoria": "ferramenta",
+      "nivel": "teste",
+      "prova": false,
+      "fonte": "scripts/formal/gerar_regras_pt.py"
+    },
+    {
+      "id": "demo_lint_pl.py",
+      "nome": "demo_lint_pl.py",
+      "categoria": "ferramenta",
+      "nivel": "teste",
+      "prova": false,
+      "fonte": "scripts/formal/demo_lint_pl.py"
+    },
+    {
+      "id": "conferir_docs.py",
+      "nome": "conferir_docs.py",
+      "categoria": "ferramenta",
+      "nivel": "teste",
+      "prova": false,
+      "fonte": "scripts/formal/testes/conferir_docs.py"
     }
   ]
 }
