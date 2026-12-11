@@ -506,8 +506,26 @@ def verificar_proveniencia_clone(calculadora_dir: Path) -> tuple[str, bool]:
         raise RuntimeError(
             f"Commit divergente em {calculadora_dir}: esperado {CALCULADORA_COMMIT_SHA} (tag {CALCULADORA_TAG}), obtido {sha}"
         )
+    diff_wt = subprocess.run(
+        ["git", "-C", str(calculadora_dir), "diff", "--quiet"],
+        capture_output=True,
+        check=False,
+    )
+    diff_idx = subprocess.run(
+        ["git", "-C", str(calculadora_dir), "diff", "--cached", "--quiet"],
+        capture_output=True,
+        check=False,
+    )
+    if diff_wt.returncode != 0 or diff_idx.returncode != 0:
+        raise RuntimeError(
+            f"Clone {calculadora_dir} tem alterações locais em arquivos versionados; proveniência inválida."
+        )
     v0053 = list(calculadora_dir.rglob("V0053__ajustes_aliquotas.sql"))
-    tem_v0053 = any("ALIQUOTA_REFERENCIA" in p.read_text(encoding="utf-8", errors="ignore").upper() for p in v0053)
+    tem_v0053 = any(
+        "ALIQUOTA_REFERENCIA" in txt and "2026-12-31" in txt
+        for p in v0053
+        for txt in [p.read_text(encoding="utf-8", errors="ignore").upper()]
+    )
     return sha, tem_v0053
 
 

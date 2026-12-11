@@ -61,8 +61,18 @@
         },
         {
           "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
-          "dispositivo": "arts. 343, caput, e 346",
+          "dispositivo": "art. 343, caput",
           "linha": 5409,
+          "linha_inicio": 5409,
+          "linha_fim": 5409,
+          "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm"
+        },
+        {
+          "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+          "dispositivo": "art. 346",
+          "linha": 5437,
+          "linha_inicio": 5437,
+          "linha_fim": 5437,
           "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm"
         }
       ]
@@ -140,14 +150,42 @@
       "fontes_normativas": [
         {
           "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
-          "dispositivo": "ADCT, art. 127, caput e parágrafo único; art. 130, I",
+          "dispositivo": "ADCT, art. 127, caput e parágrafo único",
           "linha": 629,
+          "linha_inicio": 629,
+          "linha_fim": 631,
+          "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm"
+        },
+        {
+          "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+          "dispositivo": "ADCT, art. 130, I",
+          "linha": 651,
+          "linha_inicio": 651,
+          "linha_fim": 655,
           "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm"
         },
         {
           "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
-          "dispositivo": "arts. 344, caput, 347, caput, e 349, I",
+          "dispositivo": "art. 344, caput",
           "linha": 5417,
+          "linha_inicio": 5417,
+          "linha_fim": 5417,
+          "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm"
+        },
+        {
+          "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+          "dispositivo": "art. 347, caput",
+          "linha": 5439,
+          "linha_inicio": 5439,
+          "linha_fim": 5439,
+          "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm"
+        },
+        {
+          "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+          "dispositivo": "art. 349, I",
+          "linha": 5483,
+          "linha_inicio": 5483,
+          "linha_fim": 5485,
           "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm"
         }
       ]
@@ -169,14 +207,34 @@
       "fontes_normativas": [
         {
           "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
-          "dispositivo": "ADCT, arts. 126, I e II, e 127",
+          "dispositivo": "ADCT, art. 126, I e II",
           "linha": 613,
+          "linha_inicio": 613,
+          "linha_fim": 621,
+          "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm"
+        },
+        {
+          "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+          "dispositivo": "ADCT, art. 127, caput e parágrafo único",
+          "linha": 629,
+          "linha_inicio": 629,
+          "linha_fim": 631,
           "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm"
         },
         {
           "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
-          "dispositivo": "arts. 344, caput, 347, caput, e 542",
+          "dispositivo": "art. 344, caput",
           "linha": 5417,
+          "linha_inicio": 5417,
+          "linha_fim": 5417,
+          "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm"
+        },
+        {
+          "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+          "dispositivo": "art. 347, caput",
+          "linha": 5439,
+          "linha_inicio": 5439,
+          "linha_fim": 5439,
           "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm"
         }
       ]
@@ -198,14 +256,50 @@
       "fontes_normativas": [
         {
           "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
-          "dispositivo": "ADCT, arts. 125, § 4º, 126, II, e 127",
+          "dispositivo": "ADCT, art. 125, § 4º",
           "linha": 611,
+          "linha_inicio": 611,
+          "linha_fim": 611,
+          "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm"
+        },
+        {
+          "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+          "dispositivo": "ADCT, art. 126, II",
+          "linha": 621,
+          "linha_inicio": 613,
+          "linha_fim": 621,
+          "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm"
+        },
+        {
+          "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
+          "dispositivo": "ADCT, art. 127, caput e parágrafo único",
+          "linha": 629,
+          "linha_inicio": 629,
+          "linha_fim": 631,
           "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm"
         },
         {
           "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
-          "dispositivo": "arts. 344, 347 e 348, §§ 1º e 2º",
+          "dispositivo": "art. 344, caput",
           "linha": 5417,
+          "linha_inicio": 5417,
+          "linha_fim": 5417,
+          "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm"
+        },
+        {
+          "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+          "dispositivo": "art. 347, caput",
+          "linha": 5439,
+          "linha_inicio": 5439,
+          "linha_fim": 5439,
+          "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm"
+        },
+        {
+          "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+          "dispositivo": "art. 348, §§ 1º e 2º",
+          "linha": 5471,
+          "linha_inicio": 5471,
+          "linha_fim": 5473,
           "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm"
         }
       ]
@@ -230,12 +324,32 @@
           "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
           "dispositivo": "ADCT, art. 126, II e III, 'a'",
           "linha": 621,
+          "linha_inicio": 613,
+          "linha_fim": 625,
           "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm"
         },
         {
           "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
-          "dispositivo": "arts. 344, 347 e 454",
+          "dispositivo": "art. 344, caput",
+          "linha": 5417,
+          "linha_inicio": 5417,
+          "linha_fim": 5417,
+          "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm"
+        },
+        {
+          "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+          "dispositivo": "art. 347, caput",
+          "linha": 5439,
+          "linha_inicio": 5439,
+          "linha_fim": 5439,
+          "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm"
+        },
+        {
+          "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+          "dispositivo": "art. 454",
           "linha": 7193,
+          "linha_inicio": 7193,
+          "linha_fim": 7199,
           "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm"
         }
       ]
@@ -308,14 +422,26 @@
       "fontes_normativas": [
         {
           "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
-          "dispositivo": "art. 544, III e VI",
+          "dispositivo": "art. 544, caput, III e VI",
           "linha": 9367,
+          "linha_inicio": 9367,
+          "linha_fim": 9379,
           "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm"
         },
         {
           "norma": "federal/br-federal-lei-complementar-2026-01-13-227.md",
-          "dispositivo": "art. 174 (LC 214, art. 544, III) e art. 182",
-          "linha": 5302,
+          "dispositivo": "art. 174 (alterando LC 214, art. 544, III)",
+          "linha": 5306,
+          "linha_inicio": 5302,
+          "linha_fim": 5308,
+          "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/Lcp227.htm"
+        },
+        {
+          "norma": "federal/br-federal-lei-complementar-2026-01-13-227.md",
+          "dispositivo": "art. 182",
+          "linha": 5632,
+          "linha_inicio": 5632,
+          "linha_fim": 5642,
           "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/Lcp227.htm"
         }
       ]

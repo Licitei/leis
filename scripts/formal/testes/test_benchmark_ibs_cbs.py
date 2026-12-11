@@ -350,24 +350,50 @@ class TestBenchmarkLogicaDiferencialSintetica(unittest.TestCase):
 
     def test_rodar_llm_monta_payload_com_busca_real_do_acervo(self) -> None:
         doc = LLM.carregar_perguntas(PERGUNTAS_PATH)
-        p = doc["perguntas"][0]
-        ctx, fontes = LLM.recuperar_contexto_acervo(p, RAIZ)
-        self.assertGreaterEqual(len(ctx), 1)
-        self.assertEqual(len(ctx), len(fontes))
-        self.assertTrue(all("federal/" in f for f in fontes))
+        por_id = {p["id"]: p for p in doc["perguntas"]}
+        for p in doc["perguntas"]:
+            ctx, fontes = LLM.recuperar_contexto_acervo(p, RAIZ)
+            self.assertGreaterEqual(len(ctx), 1, p["id"])
+            self.assertEqual(len(ctx), len(fontes), p["id"])
+            self.assertTrue(all("federal/" in f for f in fontes), p["id"])
+
+        # Verifica que os dispositivos decisivos chegam de fato ao prompt de com_busca
+        def texto_busca(pid: str) -> str:
+            ctx, _ = LLM.recuperar_contexto_acervo(por_id[pid], RAIZ)
+            return "\n".join(c["trecho"] for c in ctx)
+
+        t_q04 = texto_busca("q04-aliquotas-ibs-cbs-2027-2028")
+        self.assertIn("Art. 130.", t_q04)
+        self.assertIn("Art. 347", t_q04)
+        self.assertIn("Art. 349", t_q04)
+
+        t_q05 = texto_busca("q05-servicos-r-menor-pis-cofins-2027")
+        self.assertIn("serão extintas", t_q05)
+        self.assertIn("Art. 127", t_q05)
+
+        t_q09 = texto_busca("q09-lc214-prazo-31-de-junho-de-2026")
+        self.assertIn("31 de junho de 2026", t_q09)
+        self.assertIn("art. 350", t_q09)
+
+        t_q10 = texto_busca("q10-vigencia-vs-efeitos-lc227-art444")
+        self.assertIn("1º de janeiro de 2026, em relação aos demais dispositivos", t_q10)
+        self.assertIn("1º de janeiro de 2027", t_q10)
+
+        p0 = doc["perguntas"][0]
+        ctx0, _ = LLM.recuperar_contexto_acervo(p0, RAIZ)
         payload = LLM.montar_payload_chat(
-            p,
+            p0,
             modo="com_busca",
             modelo="modelo-teste",
             instrucoes_sistema=doc["instrucoes_sistema_por_modo"],
-            contexto_busca=ctx,
+            contexto_busca=ctx0,
         )
         self.assertEqual(payload["model"], "modelo-teste")
         self.assertEqual(payload["temperature"], 0.0)
         self.assertIn("Contexto recuperado na busca", payload["messages"][1]["content"])
         with self.assertRaises(ValueError):
             LLM.montar_payload_chat(
-                p,
+                p0,
                 modo="com_busca",
                 modelo="modelo-teste",
                 instrucoes_sistema=doc["instrucoes_sistema_por_modo"],

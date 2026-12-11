@@ -20,6 +20,7 @@ import argparse
 import datetime as dt
 import json
 import os
+import re
 import sys
 import time
 import urllib.error
@@ -120,17 +121,26 @@ def recuperar_contexto_acervo(
     fontes: list[str] = []
     for fonte in pergunta.get("fontes_normativas", []):
         norma_rel = str(fonte.get("norma") or "").strip()
-        linha = int(fonte.get("linha") or 1)
+        linha_ini = int(fonte.get("linha_inicio") or fonte.get("linha") or 1)
+        linha_fim = int(fonte.get("linha_fim") or (linha_ini + janela_depois))
         url = str(fonte.get("url") or "").strip()
         disp = str(fonte.get("dispositivo") or "").strip()
         arq = repo_root / norma_rel
         if not norma_rel or not arq.is_file():
             continue
         linhas = arq.read_text(encoding="utf-8").splitlines()
-        lo = max(0, linha - 1 - janela_antes)
-        hi = min(len(linhas), linha + janela_depois)
+        lo = max(0, linha_ini - 1 - (0 if "linha_inicio" in fonte else janela_antes))
+        hi = min(len(linhas), linha_fim)
         trecho = "\n".join(linhas[lo:hi]).strip()
-        rotulo = f"{norma_rel}:{linha} ({disp}; {url})" if disp else f"{norma_rel}:{linha} ({url})"
+        trecho_lit = fonte.get("trecho_literal")
+        if trecho_lit:
+            trecho_plano = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", trecho).replace("\\.", ".")
+            if trecho_lit not in trecho and trecho_lit not in trecho_plano:
+                raise RuntimeError(
+                    f"trecho_literal ausente na janela L{lo + 1}..L{hi} de {norma_rel} ({pergunta.get('id')!r})"
+                )
+        span_txt = f"L{linha_ini}-{linha_fim}" if linha_fim != linha_ini else f"L{linha_ini}"
+        rotulo = f"{norma_rel}:{span_txt} ({disp}; {url})" if disp else f"{norma_rel}:{span_txt} ({url})"
         contextos.append({"fonte": rotulo, "trecho": trecho})
         fontes.append(rotulo)
     if not contextos:
