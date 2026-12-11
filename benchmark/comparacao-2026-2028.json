@@ -1,6 +1,8 @@
 {
   "schema_versao": 2,
   "recorte": "transicao_2026_2028_campos_comuns",
+  "recorte_normativo": "pre_rsf_61_2026_ec132_lc214_lc227",
+  "nota_rsf_61_2026": "Recorte histórico anterior à Resolução do Senado Federal nº 61/2026 (PRS 76/2026, promulgada em 10/12/2026), que fixou a alíquota de referência da CBS para 2027 em 10,5%. Nem a Calculadora 1.7.3 (DB V0074) nem o recorte atual de results/cenarios-reforma.json incorporam essa resolução; o HTTP 404 na CBS de 2027 representa desatualização compartilhada, não estado vigente pós-10/12/2026.",
   "aviso_auditoria": "As concordâncias entre Licitei/leis e a Calculadora oficial da Receita NÃO foram auditadas: concordância entre implementações não prova conformidade legal.",
   "concordancias_auditadas": false,
   "publicar_nota_agregada_readme": false,
@@ -16,7 +18,10 @@
     "licenca": "MIT",
     "tag": "1.7.3",
     "commit_sha": "354241487cc78173aa4836084b4a29c4da29d353",
-    "proveniencia_verificada": true,
+    "proveniencia_clone_verificada": true,
+    "escopo_proveniencia": "Verifica commit git, árvore versionada limpa e migração V0053 no clone local, e registra os hashes SHA-256 do JAR e do SQLite executados; não recompila o JAR nem remigra o banco nesta invocação.",
+    "jar_sha256": "2617774f9d6817b7b42a125a1f16d45c87e6e5ae02a56105f21c78580524ca37",
+    "banco_sqlite_sha256": "38e005a823178461462f1c2a9c1a8ec496d0cf0581c8d8303cc6b928d02539ed",
     "app_version_header": "1.7.3",
     "db_version_header": "V0074",
     "uf_referencia": "SP",
@@ -103,10 +108,11 @@
       "tributo": "cbs",
       "endpoint": "/dados-abertos/aliquota-uniao?data=2027-06-01",
       "valor_leis_bps": null,
-      "status_leis": "pendente_resolucao_senado",
+      "status_leis": "recorte_pre_rsf_61_2026_desatualizacao_compartilhada",
       "http_status_calculadora": 404,
       "valor_calculadora_bps": null,
-      "concorda": true
+      "concorda": true,
+      "nota_recorte": "Resolução do Senado nº 61/2026 (10/12/2026) fixou CBS 2027 em 10,5%; HTTP 404 em ambos reflete desatualização compartilhada no recorte pré-RSF 61/2026, não conformidade com o estado vigente pós-10/12/2026."
     },
     {
       "ano": 2027,

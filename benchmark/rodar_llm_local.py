@@ -87,13 +87,20 @@ def validar_conjunto_perguntas(doc: dict[str, Any], raiz: Path = REPO) -> list[s
             if not norma_path.is_file():
                 falhas.append(f"{pid}: norma ausente no repositório: {norma_rel}")
             trecho = fonte.get("trecho_literal")
-            if trecho and norma_path.is_file():
-                conteudo = norma_path.read_text(encoding="utf-8")
-                if trecho not in conteudo:
-                    # Permite links Markdown inseridos no corpo de federal/
-                    conteudo_sem_links = _remover_links_md(conteudo)
-                    if trecho not in conteudo_sem_links:
-                        falhas.append(f"{pid}: trecho_literal não encontrado em {norma_rel}")
+            if not trecho or not str(trecho).strip():
+                falhas.append(f"{pid}: trecho_literal obrigatório ausente em {norma_rel}")
+            elif norma_path.is_file():
+                linhas_norma = norma_path.read_text(encoding="utf-8").splitlines()
+                linha_ini = int(fonte.get("linha_inicio") or fonte.get("linha") or 1)
+                linha_fim = int(fonte.get("linha_fim") or (linha_ini + 4))
+                lo = max(0, linha_ini - 1 - (0 if "linha_inicio" in fonte else 1))
+                hi = min(len(linhas_norma), linha_fim)
+                janela_txt = "\n".join(linhas_norma[lo:hi])
+                janela_plana = _remover_links_md(janela_txt).replace("\\.", ".")
+                if trecho not in janela_txt and trecho not in janela_plana:
+                    falhas.append(
+                        f"{pid}: trecho_literal não encontrado na janela L{lo + 1}..L{hi} de {norma_rel}"
+                    )
             url = fonte.get("url", "")
             if not url.startswith("https://"):
                 falhas.append(f"{pid}: url inválida {url!r}")
@@ -133,12 +140,15 @@ def recuperar_contexto_acervo(
         hi = min(len(linhas), linha_fim)
         trecho = "\n".join(linhas[lo:hi]).strip()
         trecho_lit = fonte.get("trecho_literal")
-        if trecho_lit:
-            trecho_plano = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", trecho).replace("\\.", ".")
-            if trecho_lit not in trecho and trecho_lit not in trecho_plano:
-                raise RuntimeError(
-                    f"trecho_literal ausente na janela L{lo + 1}..L{hi} de {norma_rel} ({pergunta.get('id')!r})"
-                )
+        if not trecho_lit or not str(trecho_lit).strip():
+            raise RuntimeError(
+                f"trecho_literal obrigatório ausente para {norma_rel} ({pergunta.get('id')!r})"
+            )
+        trecho_plano = _remover_links_md(trecho).replace("\\.", ".")
+        if trecho_lit not in trecho and trecho_lit not in trecho_plano:
+            raise RuntimeError(
+                f"trecho_literal ausente na janela L{lo + 1}..L{hi} de {norma_rel} ({pergunta.get('id')!r})"
+            )
         span_txt = f"L{linha_ini}-{linha_fim}" if linha_fim != linha_ini else f"L{linha_ini}"
         rotulo = f"{norma_rel}:{span_txt} ({disp}; {url})" if disp else f"{norma_rel}:{span_txt} ({url})"
         contextos.append({"fonte": rotulo, "trecho": trecho})

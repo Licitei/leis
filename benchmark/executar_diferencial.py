@@ -20,10 +20,12 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import io
 import json
 import os
 import shutil
+import socket
 import subprocess
 import sys
 import time
@@ -336,24 +338,36 @@ def comparar_consulta_aliquotas(
     for ano, tributo, endpoint, esperado_bps in esperados:
         status, _headers, body = cliente.get_json(endpoint)
         if esperado_bps is None:
-            # CBS 2027/2028: pendente de Resolução do Senado em ambos os projetos.
+            # Recorte histórico pré-Resolução SF nº 61/2026 (promulgada em 10/12/2026, que fixou
+            # a alíquota de referência da CBS de 2027 em 10,5%). Nem a Calculadora 1.7.3/DB V0074
+            # nem o recorte atual de `results/cenarios-reforma.json` incorporam ainda a RSF 61/2026.
             concorda = status == 404
-            resultados.append(
-                {
-                    "ano": ano,
-                    "tributo": tributo,
-                    "endpoint": endpoint,
-                    "valor_leis_bps": None,
-                    "status_leis": "pendente_resolucao_senado",
-                    "http_status_calculadora": status,
-                    "valor_calculadora_bps": (
-                        pct_para_bps(body["aliquotaReferencia"])
-                        if status == 200 and isinstance(body, dict) and "aliquotaReferencia" in body
-                        else None
-                    ),
-                    "concorda": concorda,
-                }
+            status_leis = (
+                "recorte_pre_rsf_61_2026_desatualizacao_compartilhada"
+                if ano == 2027
+                else "pendente_resolucao_senado"
             )
+            item_res: dict[str, Any] = {
+                "ano": ano,
+                "tributo": tributo,
+                "endpoint": endpoint,
+                "valor_leis_bps": None,
+                "status_leis": status_leis,
+                "http_status_calculadora": status,
+                "valor_calculadora_bps": (
+                    pct_para_bps(body["aliquotaReferencia"])
+                    if status == 200 and isinstance(body, dict) and "aliquotaReferencia" in body
+                    else None
+                ),
+                "concorda": concorda,
+            }
+            if ano == 2027:
+                item_res["nota_recorte"] = (
+                    "Resolução do Senado nº 61/2026 (10/12/2026) fixou CBS 2027 em 10,5%; "
+                    "HTTP 404 em ambos reflete desatualização compartilhada no recorte pré-RSF 61/2026, "
+                    "não conformidade com o estado vigente pós-10/12/2026."
+                )
+            resultados.append(item_res)
             if not concorda:
                 divergencias.append(
                     {
@@ -489,8 +503,28 @@ def comparar_vigencia_pis_cofins_base(
     return resultados, divergencias
 
 
-def verificar_proveniencia_clone(calculadora_dir: Path) -> tuple[str, bool]:
-    """Confere o commit SHA exato e a migração V0053 no clone local da Calculadora."""
+def sha256_arquivo(caminho: Path) -> str:
+    h = hashlib.sha256()
+    with caminho.open("rb") as f:
+        for bloco in iter(lambda: f.read(1 << 20), b""):
+            h.update(bloco)
+    return h.hexdigest()
+
+
+def verificar_porta_livre(porta: int) -> None:
+    """Falha imediatamente se a porta TCP local já estiver ocupada por outro processo."""
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:
+        try:
+            sock.bind(("127.0.0.1", porta))
+        except OSError as exc:
+            raise RuntimeError(
+                f"Porta local 127.0.0.1:{porta} já está ocupada por outro processo; "
+                "recusando iniciar a Calculadora para evitar consultar uma instância alheia."
+            ) from exc
+
+
+def verificar_proveniencia_clone(calculadora_dir: Path) -> tuple[str, bool, str | None, str | None]:
+    """Confere commit, árvore versionada limpa, V0053 e hashes SHA-256 do JAR/SQLite no clone local."""
     proc = subprocess.run(
         ["git", "-C", str(calculadora_dir), "rev-parse", "HEAD"],
         capture_output=True,
@@ -526,7 +560,11 @@ def verificar_proveniencia_clone(calculadora_dir: Path) -> tuple[str, bool]:
         for p in v0053
         for txt in [p.read_text(encoding="utf-8", errors="ignore").upper()]
     )
-    return sha, tem_v0053
+    jar = calculadora_dir / "target" / "api-regime-geral.jar"
+    db = calculadora_dir / "calculadora" / "db" / "calculadora-pro.db"
+    jar_sha = sha256_arquivo(jar) if jar.is_file() else None
+    db_sha = sha256_arquivo(db) if db.is_file() else None
+    return sha, tem_v0053, jar_sha, db_sha
 
 
 def executar_comparacao_com_cliente(
@@ -537,6 +575,8 @@ def executar_comparacao_com_cliente(
     commit_calculadora: str | None = CALCULADORA_COMMIT_SHA,
     proveniencia_verificada: bool = False,
     causa_v0053_verificada: bool = False,
+    jar_sha256: str | None = None,
+    banco_sqlite_sha256: str | None = None,
 ) -> tuple[dict[str, Any], list[dict[str, str]]]:
     """Executa toda a bateria diferencial 2026–2028 usando um cliente (real ou sintético)."""
     versao_app: str | None = None
@@ -636,6 +676,14 @@ def executar_comparacao_com_cliente(
     relatorio = {
         "schema_versao": 2,
         "recorte": "transicao_2026_2028_campos_comuns",
+        "recorte_normativo": "pre_rsf_61_2026_ec132_lc214_lc227",
+        "nota_rsf_61_2026": (
+            "Recorte histórico anterior à Resolução do Senado Federal nº 61/2026 "
+            "(PRS 76/2026, promulgada em 10/12/2026), que fixou a alíquota de referência "
+            "da CBS para 2027 em 10,5%. Nem a Calculadora 1.7.3 (DB V0074) nem o recorte "
+            "atual de results/cenarios-reforma.json incorporam essa resolução; o HTTP 404 "
+            "na CBS de 2027 representa desatualização compartilhada, não estado vigente pós-10/12/2026."
+        ),
         "aviso_auditoria": (
             "As concordâncias entre Licitei/leis e a Calculadora oficial da Receita NÃO foram "
             "auditadas: concordância entre implementações não prova conformidade legal."
@@ -665,7 +713,16 @@ def executar_comparacao_com_cliente(
             "licenca": "MIT",
             "tag": tag_calculadora,
             "commit_sha": commit_calculadora,
-            "proveniencia_verificada": proveniencia_verificada,
+            "proveniencia_clone_verificada": proveniencia_verificada,
+            "escopo_proveniencia": (
+                "Verifica commit git, árvore versionada limpa e migração V0053 no clone local, "
+                "e registra os hashes SHA-256 do JAR e do SQLite executados; não recompila o JAR "
+                "nem remigra o banco nesta invocação."
+                if proveniencia_verificada
+                else "Instância externa via --base-url; clone local, JAR e SQLite não verificados."
+            ),
+            "jar_sha256": jar_sha256,
+            "banco_sqlite_sha256": banco_sqlite_sha256,
             "app_version_header": versao_app,
             "db_version_header": versao_db,
             "uf_referencia": UF_PADRAO,
@@ -743,6 +800,7 @@ def iniciar_calculadora_local(
         raise RuntimeError(f"JAR não encontrado em {jar}. Rode `./mvnw package -DskipTests` antes.")
     if not db.is_file():
         raise RuntimeError(f"Banco SQLite não encontrado em {db}. Rode a migração Flyway antes.")
+    verificar_porta_livre(porta)
 
     java = localizar_java(java_bin)
     proc = subprocess.Popen(
@@ -769,7 +827,7 @@ def iniciar_calculadora_local(
             )
         try:
             with urllib.request.urlopen(probe_url, timeout=2) as resp:
-                if resp.status == 200:
+                if resp.status == 200 and proc.poll() is None:
                     return proc, base_url
         except Exception:
             time.sleep(0.5)
@@ -877,8 +935,10 @@ def main(argv: list[str] | None = None) -> int:
             sha_exec: str | None = "nao-verificado-servidor-externo"
             prov_ok = False
             v0053_ok = False
+            jar_sha = None
+            db_sha = None
         else:
-            sha_exec, v0053_ok = verificar_proveniencia_clone(args.calculadora_dir)
+            sha_exec, v0053_ok, jar_sha, db_sha = verificar_proveniencia_clone(args.calculadora_dir)
             tag_exec = CALCULADORA_TAG
             prov_ok = True
             proc, base_url = iniciar_calculadora_local(args.calculadora_dir, args.porta, args.java_bin)
@@ -891,6 +951,8 @@ def main(argv: list[str] | None = None) -> int:
             commit_calculadora=sha_exec,
             proveniencia_verificada=prov_ok,
             causa_v0053_verificada=v0053_ok,
+            jar_sha256=jar_sha,
+            banco_sqlite_sha256=db_sha,
         )
         if prov_ok:
             hdr_app = relatorio["calculadora_receita"]["app_version_header"]

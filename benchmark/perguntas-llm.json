@@ -57,7 +57,8 @@
           "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
           "dispositivo": "ADCT, art. 125, caput",
           "linha": 599,
-          "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm"
+          "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm",
+          "trecho_literal": "\"Art. 125. Em 2026, o imposto previsto no art. 156-A será cobrado à alíquota estadual de 0,1%"
         },
         {
           "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
@@ -65,7 +66,8 @@
           "linha": 5409,
           "linha_inicio": 5409,
           "linha_fim": 5409,
-          "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm"
+          "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm",
+          "trecho_literal": "Art. 343. Em relação aos fatos geradores ocorridos de 1º de janeiro a 31 de dezembro de 2026,"
         },
         {
           "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
@@ -73,7 +75,8 @@
           "linha": 5437,
           "linha_inicio": 5437,
           "linha_fim": 5437,
-          "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm"
+          "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm",
+          "trecho_literal": "Art. 346. Em relação aos fatos geradores ocorridos de 1º de janeiro a 31 de dezembro de 2026,"
         }
       ]
     },
@@ -94,13 +97,15 @@
           "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
           "dispositivo": "ADCT, art. 125, § 4º",
           "linha": 611,
-          "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm"
+          "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm",
+          "trecho_literal": "§ 4º Durante o período de que trata o caput, os sujeitos passivos que cumprirem as obrigações"
         },
         {
           "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
           "dispositivo": "art. 348, §§ 1º e 2º",
           "linha": 5471,
-          "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm"
+          "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm",
+          "trecho_literal": "§ 1º Fica dispensado o recolhimento do IBS e da CBS relativo aos fatos geradores ocorridos no"
         }
       ]
     },
@@ -122,13 +127,15 @@
           "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
           "dispositivo": "ADCT, art. 125, §§ 1º e 2º",
           "linha": 601,
-          "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm"
+          "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm",
+          "trecho_literal": "§ 1º O montante recolhido na forma do caput será compensado com o valor devido das"
         },
         {
           "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
           "dispositivo": "art. 348, I e II",
           "linha": 5453,
-          "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm"
+          "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm",
+          "trecho_literal": "Art. 348. Em relação aos fatos geradores ocorridos de 1º de janeiro a 31 de dezembro de 2026:"
         }
       ]
     },
@@ -140,12 +147,12 @@
         2027,
         2028
       ],
-      "pergunta": "Em 2027 e 2028, para operações no regime regular fora de combustíveis, quais são as alíquotas legais de IBS estadual e IBS municipal, e qual ajuste legal incide sobre a alíquota de referência da CBS (r_CBS)? Se r_CBS hipoteticamente for 9,25%, quais serão as alíquotas de IBS estadual, IBS municipal, CBS e a soma total IBS+CBS?",
+      "pergunta": "Considerando estritamente a EC 132/2023 e a LC 214/2025 (recorte anterior à Resolução do Senado Federal nº 61/2026), em 2027 e 2028, para operações no regime regular fora de combustíveis, quais são as alíquotas legais de IBS estadual e IBS municipal, e qual ajuste legal incide sobre a alíquota de referência da CBS (r_CBS)? Se r_CBS hipoteticamente for 9,25%, quais serão as alíquotas de IBS estadual, IBS municipal, CBS e a soma total IBS+CBS?",
       "pontos_verificaveis": [
         "IBS estadual = 0,05% (5 bps) e IBS municipal = 0,05% (5 bps) em 2027 e 2028",
         "Alíquota da CBS reduzida em 0,1 ponto percentual (r_CBS - 0,10%)",
         "Com r_CBS = 9,25%: IBS estadual 0,05%, IBS municipal 0,05%, CBS 9,15%, soma = 9,25% (neutra em relação a r_CBS)",
-        "A alíquota de referência da CBS ainda depende de fixação por Resolução do Senado Federal"
+        "Na EC 132/2023 (ADCT art. 130, I) e na LC 214/2025 (art. 349, I), a fixação da alíquota de referência da CBS cabe a Resolução do Senado Federal (nota: para 2027, a Resolução SF nº 61/2026, promulgada em 10/12/2026, fixou posteriormente r_CBS em 10,5%, fora deste recorte histórico pré-RSF 61/2026)"
       ],
       "fontes_normativas": [
         {
@@ -154,15 +161,17 @@
           "linha": 629,
           "linha_inicio": 629,
           "linha_fim": 631,
-          "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm"
+          "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm",
+          "trecho_literal": "\"Art. 127. Em 2027 e 2028, o imposto previsto no art. 156-A da Constituição Federal será"
         },
         {
           "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
           "dispositivo": "ADCT, art. 130, I",
           "linha": 651,
           "linha_inicio": 651,
-          "linha_fim": 655,
-          "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm"
+          "linha_fim": 659,
+          "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm",
+          "trecho_literal": "\"Art. 130. Resolução do Senado Federal fixará, para todas as esferas federativas, as alíquotas"
         },
         {
           "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
@@ -170,7 +179,8 @@
           "linha": 5417,
           "linha_inicio": 5417,
           "linha_fim": 5417,
-          "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm"
+          "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm",
+          "trecho_literal": "Art. 344. Em relação aos fatos geradores ocorridos de 1º de janeiro de 2027 a 31 de dezembro"
         },
         {
           "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
@@ -178,7 +188,8 @@
           "linha": 5439,
           "linha_inicio": 5439,
           "linha_fim": 5439,
-          "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm"
+          "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm",
+          "trecho_literal": "Art. 347. Em relação aos fatos geradores ocorridos de 1º de janeiro de 2027 a 31 de dezembro"
         },
         {
           "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
@@ -186,7 +197,8 @@
           "linha": 5483,
           "linha_inicio": 5483,
           "linha_fim": 5485,
-          "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm"
+          "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm",
+          "trecho_literal": "Art. 349. Observadas a forma de cálculo e os limites previstos nesta Seção, resolução do"
         }
       ]
     },
@@ -211,7 +223,8 @@
           "linha": 613,
           "linha_inicio": 613,
           "linha_fim": 621,
-          "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm"
+          "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm",
+          "trecho_literal": "\"Art. 126. A partir de 2027:"
         },
         {
           "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
@@ -219,7 +232,8 @@
           "linha": 629,
           "linha_inicio": 629,
           "linha_fim": 631,
-          "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm"
+          "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm",
+          "trecho_literal": "\"Art. 127. Em 2027 e 2028, o imposto previsto no art. 156-A da Constituição Federal será"
         },
         {
           "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
@@ -227,7 +241,8 @@
           "linha": 5417,
           "linha_inicio": 5417,
           "linha_fim": 5417,
-          "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm"
+          "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm",
+          "trecho_literal": "Art. 344. Em relação aos fatos geradores ocorridos de 1º de janeiro de 2027 a 31 de dezembro"
         },
         {
           "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
@@ -235,7 +250,8 @@
           "linha": 5439,
           "linha_inicio": 5439,
           "linha_fim": 5439,
-          "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm"
+          "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm",
+          "trecho_literal": "Art. 347. Em relação aos fatos geradores ocorridos de 1º de janeiro de 2027 a 31 de dezembro"
         }
       ]
     },
@@ -260,7 +276,8 @@
           "linha": 611,
           "linha_inicio": 611,
           "linha_fim": 611,
-          "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm"
+          "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm",
+          "trecho_literal": "§ 4º Durante o período de que trata o caput, os sujeitos passivos que cumprirem as obrigações"
         },
         {
           "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
@@ -268,7 +285,8 @@
           "linha": 621,
           "linha_inicio": 613,
           "linha_fim": 621,
-          "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm"
+          "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm",
+          "trecho_literal": "II - serão extintas as contribuições previstas no art. 195, I, \"b\", e IV, e a contribuição"
         },
         {
           "norma": "federal/br-federal-emenda-constitucional-2023-12-20-132.md",
@@ -276,7 +294,8 @@
           "linha": 629,
           "linha_inicio": 629,
           "linha_fim": 631,
-          "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm"
+          "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm",
+          "trecho_literal": "\"Art. 127. Em 2027 e 2028, o imposto previsto no art. 156-A da Constituição Federal será"
         },
         {
           "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
@@ -284,7 +303,8 @@
           "linha": 5417,
           "linha_inicio": 5417,
           "linha_fim": 5417,
-          "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm"
+          "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm",
+          "trecho_literal": "Art. 344. Em relação aos fatos geradores ocorridos de 1º de janeiro de 2027 a 31 de dezembro"
         },
         {
           "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
@@ -292,7 +312,8 @@
           "linha": 5439,
           "linha_inicio": 5439,
           "linha_fim": 5439,
-          "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm"
+          "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm",
+          "trecho_literal": "Art. 347. Em relação aos fatos geradores ocorridos de 1º de janeiro de 2027 a 31 de dezembro"
         },
         {
           "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
@@ -300,7 +321,8 @@
           "linha": 5471,
           "linha_inicio": 5471,
           "linha_fim": 5473,
-          "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm"
+          "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm",
+          "trecho_literal": "§ 1º Fica dispensado o recolhimento do IBS e da CBS relativo aos fatos geradores ocorridos no"
         }
       ]
     },
@@ -326,7 +348,8 @@
           "linha": 621,
           "linha_inicio": 613,
           "linha_fim": 625,
-          "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm"
+          "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm",
+          "trecho_literal": "II - serão extintas as contribuições previstas no art. 195, I, \"b\", e IV, e a contribuição"
         },
         {
           "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
@@ -334,7 +357,8 @@
           "linha": 5417,
           "linha_inicio": 5417,
           "linha_fim": 5417,
-          "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm"
+          "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm",
+          "trecho_literal": "Art. 344. Em relação aos fatos geradores ocorridos de 1º de janeiro de 2027 a 31 de dezembro"
         },
         {
           "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
@@ -342,15 +366,17 @@
           "linha": 5439,
           "linha_inicio": 5439,
           "linha_fim": 5439,
-          "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm"
+          "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm",
+          "trecho_literal": "Art. 347. Em relação aos fatos geradores ocorridos de 1º de janeiro de 2027 a 31 de dezembro"
         },
         {
           "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
           "dispositivo": "art. 454",
           "linha": 7193,
           "linha_inicio": 7193,
-          "linha_fim": 7199,
-          "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm"
+          "linha_fim": 7207,
+          "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm",
+          "trecho_literal": "Art. 454. A partir de 1º de janeiro de 2027, as alíquotas do IPI ficam reduzidas a zero para"
         }
       ]
     },
@@ -371,7 +397,8 @@
           "norma": "federal/br-federal-lei-complementar-2025-01-16-214.md",
           "dispositivo": "art. 348, III, 'c'",
           "linha": 5469,
-          "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm"
+          "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm",
+          "trecho_literal": "c) não serão aplicadas em relação às operações dos contribuintes optantes pelo Simples"
         }
       ]
     },
@@ -426,7 +453,8 @@
           "linha": 9367,
           "linha_inicio": 9367,
           "linha_fim": 9379,
-          "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm"
+          "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm",
+          "trecho_literal": "Art. 544. Esta Lei Complementar entra em vigor na data de sua publicação, produzindo efeitos:"
         },
         {
           "norma": "federal/br-federal-lei-complementar-2026-01-13-227.md",
@@ -434,7 +462,8 @@
           "linha": 5306,
           "linha_inicio": 5302,
           "linha_fim": 5308,
-          "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/Lcp227.htm"
+          "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/Lcp227.htm",
+          "trecho_literal": "III - a partir de 1º de janeiro de 2027, em relação aos arts. 168 a 171, 309 a 315, 444, 450,"
         },
         {
           "norma": "federal/br-federal-lei-complementar-2026-01-13-227.md",
@@ -442,7 +471,8 @@
           "linha": 5632,
           "linha_inicio": 5632,
           "linha_fim": 5642,
-          "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/Lcp227.htm"
+          "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/Lcp227.htm",
+          "trecho_literal": "Art. 182. Esta Lei Complementar entra em vigor na data de sua publicação, produzindo efeitos:"
         }
       ]
     }

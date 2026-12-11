@@ -195,8 +195,20 @@ class TestBenchmarkIbsCbsArtefatos(unittest.TestCase):
 
         self.assertIs(dados["concordancias_auditadas"], False)
         self.assertIs(dados["publicar_nota_agregada_readme"], False)
-        self.assertIs(dados["calculadora_receita"]["proveniencia_verificada"], True)
+        self.assertEqual(dados["recorte_normativo"], "pre_rsf_61_2026_ec132_lc214_lc227")
+        self.assertIn("61/2026", dados["nota_rsf_61_2026"])
+        self.assertIs(dados["calculadora_receita"]["proveniencia_clone_verificada"], True)
+        self.assertEqual(len(dados["calculadora_receita"]["jar_sha256"]), 64)
+        self.assertEqual(len(dados["calculadora_receita"]["banco_sqlite_sha256"]), 64)
         self.assertEqual(dados["calculadora_receita"]["tag"], "1.7.3")
+        cbs_2027 = next(
+            r for r in dados["consultas_dados_abertos"] if r["ano"] == 2027 and r["tributo"] == "cbs"
+        )
+        self.assertEqual(
+            cbs_2027["status_leis"],
+            "recorte_pre_rsf_61_2026_desatualizacao_compartilhada",
+        )
+        self.assertIn("61/2026", cbs_2027["nota_recorte"])
         self.assertEqual(
             dados["calculadora_receita"]["commit_sha"],
             "354241487cc78173aa4836084b4a29c4da29d353",
@@ -399,6 +411,38 @@ class TestBenchmarkLogicaDiferencialSintetica(unittest.TestCase):
                 instrucoes_sistema=doc["instrucoes_sistema_por_modo"],
                 contexto_busca=[],
             )
+
+    def test_porta_ocupada_recusada_antes_de_iniciar_java(self) -> None:
+        import socket
+
+        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as srv:
+            srv.bind(("127.0.0.1", 0))
+            srv.listen(1)
+            porta = srv.getsockname()[1]
+            with self.assertRaises(RuntimeError) as ctx:
+                DIF.verificar_porta_livre(porta)
+            self.assertIn("ocupada", str(ctx.exception))
+
+    def test_deslocamento_de_linha_quebra_trecho_literal_obrigatorio(self) -> None:
+        import copy
+
+        doc = LLM.carregar_perguntas(PERGUNTAS_PATH)
+        mut = copy.deepcopy(doc)
+        mut["perguntas"][0]["fontes_normativas"][0]["linha_inicio"] = 1
+        mut["perguntas"][0]["fontes_normativas"][0]["linha_fim"] = 3
+        falhas = LLM.validar_conjunto_perguntas(mut, RAIZ)
+        self.assertTrue(
+            any("trecho_literal não encontrado na janela" in f for f in falhas),
+            falhas,
+        )
+
+        mut2 = copy.deepcopy(doc)
+        del mut2["perguntas"][0]["fontes_normativas"][0]["trecho_literal"]
+        falhas2 = LLM.validar_conjunto_perguntas(mut2, RAIZ)
+        self.assertTrue(
+            any("trecho_literal obrigatório ausente" in f for f in falhas2),
+            falhas2,
+        )
 
 
 if __name__ == "__main__":
