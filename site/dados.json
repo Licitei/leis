@@ -179,15 +179,15 @@
         "sem origem": 494
       },
       "por_palavras_por": {
-        "ato-alterador": 33,
-        "nao-determinado": 350,
-        "redacao-original": 323
+        "ato-alterador": 32,
+        "nao-determinado": 348,
+        "redacao-original": 326
       },
       "cobertura_campos": {
         "fonte_url": 706,
         "evidencia": 706,
         "introduzido_por": 243,
-        "palavras_por": 356,
+        "palavras_por": 358,
         "corrigido_depois": 368,
         "origem": 212
       },
@@ -1323,7 +1323,7 @@
       "evidencia": "Publicação original: \"1941, modificado pela Lei nº 2.736, de 21 de maio de 1956, a promoção da serv\"; norma citada: \"Lei nº 2.736, de 18 de Fevereiro de 1956 - LEI-2736-1956-02-18 - 2736/56\".",
       "fonte_url": "https://www2.camara.leg.br/legin/fed/decret/1950-1959/decreto-43120-28-janeiro-1958-381810-publicacaooriginal-1-pe.html",
       "introduzido_por": "DECRETO Nº 43.120, DE 28 DE JANEIRO DE 1959.",
-      "palavras_por": "ato-alterador",
+      "palavras_por": "",
       "corrigido_depois": "",
       "origem": "lei",
       "status_norma": "revogada",
@@ -12387,7 +12387,7 @@
       "evidencia": "Juiz de Direito de segunda entrância - 70% (setenta e três por cento)",
       "fonte_url": "https://www.al.sp.gov.br/repositorio/legislacao/lei.complementar/1984/lei.complementar-370-17.12.1984.html",
       "introduzido_por": "Lei Complementar nº 370, de 17 de dezembro de 1984",
-      "palavras_por": "",
+      "palavras_por": "redacao-original",
       "corrigido_depois": "sim: a retificação da Lei Complementar nº 614/1989 manda ler 73% (setenta e três por cento)",
       "origem": "",
       "status_norma": "nao-informada",
@@ -12411,7 +12411,7 @@
       "evidencia": "Juiz de Direito de terceira entrância- 81% (oitenta por cento)",
       "fonte_url": "https://www.al.sp.gov.br/repositorio/legislacao/lei.complementar/1984/lei.complementar-370-17.12.1984.html",
       "introduzido_por": "Lei Complementar nº 370, de 17 de dezembro de 1984",
-      "palavras_por": "",
+      "palavras_por": "redacao-original",
       "corrigido_depois": "não",
       "origem": "",
       "status_norma": "nao-informada",
@@ -15411,7 +15411,7 @@
       "evidencia": "Art. 29: \"afastamentos do serviço a que se refere o § 3° do artigo 22\"; o art. 22 tem incisos I a IV e parágrafo único, e o § 3º é do art. 23.",
       "fonte_url": "https://www.al.sp.gov.br/repositorio/legislacao/lei.complementar/2024/lei.complementar-1419-27.12.2024.html",
       "introduzido_por": "Lei Complementar nº 1.419/2024",
-      "palavras_por": "",
+      "palavras_por": "redacao-original",
       "corrigido_depois": "não",
       "origem": "",
       "status_norma": "nao-informada",

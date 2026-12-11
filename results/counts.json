@@ -640,15 +640,15 @@
       "sem origem": 494
     },
     "por_palavras_por": {
-      "ato-alterador": 33,
-      "nao-determinado": 350,
-      "redacao-original": 323
+      "ato-alterador": 32,
+      "nao-determinado": 348,
+      "redacao-original": 326
     },
     "cobertura_campos": {
       "fonte_url": 706,
       "evidencia": 706,
       "introduzido_por": 243,
-      "palavras_por": 356,
+      "palavras_por": 358,
       "corrigido_depois": 368,
       "origem": 212
     },

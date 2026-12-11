@@ -345,9 +345,10 @@ def propaga_de_ancestral(nota: dict, nivel_ancestral: int) -> bool:
     """True só quando a nota no ancestral cobre inequivocamente todos os filhos."""
     if nota["tipo"] != "redacao":
         return False
-    if nota["inclusao"]:
-        return True
-    return _escopo_bate_nivel(nota["escopo"], nivel_ancestral)
+    escopo = nota["escopo"]
+    if escopo:
+        return _escopo_bate_nivel(escopo, nivel_ancestral)
+    return bool(nota["inclusao"])
 
 
 def _notas_pos_descendentes(linhas: list[str], inicio_anc: int, lvl: int) -> list[dict]:
@@ -532,13 +533,42 @@ def _identidade_de_texto_ato(ato: str) -> tuple[str | None, str | None, str | No
     return tipo, num, ano, data_iso
 
 
+EDITORIAL_CAB_RE = re.compile(
+    r"^\s*(?:modificad[oa]|alterad[oa]|revogad[oa]|texto\s+compilado|atualizad[oa]|vide\b|observa[çc][ãa]o|nota\b)",
+    re.I,
+)
+URL_RE = re.compile(r"https?://\S+")
+
+
+def _limpar_cabecalho_para_identidade(linha: str) -> str:
+    s = limpar_links(linha)
+    s = URL_RE.sub("", s)
+    return re.sub(r"^[#>*\s_`-]+", "", s).strip()
+
+
 def identidade_da_norma(r: dict, texto: str) -> tuple[str | None, str | None, str | None, str | None]:
     stem = Path(r["norma_arquivo"]).stem
     ident = _identidade_de_stem(stem)
     if ident[0] is not None:
         return ident
-    for linha in [l for l in texto.splitlines()[:25] if l.strip()]:
-        cand = _identidade_de_texto_ato(linha)
+    candidatas: list[str] = []
+    titulo = (r.get("norma_titulo") or "").strip()
+    if titulo:
+        candidatas.append(titulo)
+    corpo = texto
+    if corpo.startswith("---\n"):
+        fim = corpo.find("\n---\n", 4)
+        if fim > 0:
+            corpo = corpo[fim + 5 :]
+    candidatas.extend(l for l in corpo.splitlines()[:25] if l.strip())
+    for bruta in candidatas:
+        limpa = _limpar_cabecalho_para_identidade(bruta)
+        if not limpa or EDITORIAL_CAB_RE.match(limpa):
+            continue
+        m_ini = TIPO_ATO_RE.match(limpa)
+        if not m_ini:
+            continue
+        cand = _identidade_de_texto_ato(limpa)
         if cand[0] and cand[1] and cand[2]:
             return cand
     return None, None, None, None
@@ -676,6 +706,9 @@ def preencher(r: dict, cache: dict[str, str], raiz: Path | None = None) -> dict:
 
     if not r.get("palavras_por"):
         ip_existente = (r.get("introduzido_por") or "").strip()
+        eh_original_explicito = edicao_original_explicita(r, texto) or (
+            not tem_nr_bloco and bool(ORIG_EVIDENCIA.search(ev_e_nota))
+        )
         if em_nota:
             pass
         elif nota_redacao is not None and ato_eh_propria_norma(nota_redacao["ato"], r, texto) is not True:
@@ -683,10 +716,12 @@ def preencher(r: dict, cache: dict[str, str], raiz: Path | None = None) -> dict:
             usada = usada or (linha_nota, nota_redacao["nota"])
         elif ip_existente:
             eh_prop = ato_eh_propria_norma(ip_existente, r, texto)
-            if eh_prop is False:
+            if eh_prop is False and not eh_original_explicito:
                 novo["palavras_por"] = "ato-alterador"
             elif eh_prop is True:
                 novo["palavras_por"] = "redacao-original"
+            # Se ip_existente indica ato diferente mas a fonte/evidência declara
+            # publicação original, há conflito de provas -> permanece indeterminado.
         elif len(redacoes) > 1 or renums:
             pass
         elif edicao_original_explicita(r, texto):

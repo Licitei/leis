@@ -124,14 +124,19 @@ class NotasEditoriais(unittest.TestCase):
         self.assertIn("Redação dada", texto.splitlines()[novo["proveniencia_nota"]["linha"] - 1])
 
     def test_caput_com_redacao_dada_nao_propaga_para_paragrafo_filho(self):
-        texto = (
-            "Art. 2º Caput alterado. (Redação dada pela Lei nº 14.200, de 2021)\n\n"
-            "§ 1º O prazo será de 10 (vinte) dias.\n"
-        )
-        r = base_registro(fonte_url="https://exemplo.gov.br/lei/12345")
-        novo = pp.preencher(r, {r["norma_arquivo"]: texto})
-        self.assertNotIn("introduzido_por", novo)
-        self.assertNotIn("palavras_por", novo)
+        for nota_caput in (
+            "(Redação dada pela Lei nº 14.200, de 2021)",
+            "(Caput acrescentado pelo art. 1º da Lei nº 14.200, de 2021.)",
+        ):
+            with self.subTest(nota_caput=nota_caput):
+                texto = (
+                    f"Art. 2º Caput alterado. {nota_caput}\n\n"
+                    "§ 1º O prazo será de 10 (vinte) dias.\n"
+                )
+                r = base_registro(fonte_url="https://exemplo.gov.br/lei/12345")
+                novo = pp.preencher(r, {r["norma_arquivo"]: texto})
+                self.assertNotIn("introduzido_por", novo)
+                self.assertNotIn("palavras_por", novo)
 
     def test_subdispositivo_inline_em_paragrafo_achatado(self):
         texto = (
@@ -253,6 +258,43 @@ class RedacaoOriginal(unittest.TestCase):
         )
         novo_data = pp.preencher(r_data, {r_data["norma_arquivo"]: "Art. 1º 10 (vinte) dias.\n"})
         self.assertEqual(novo_data["palavras_por"], "ato-alterador")
+
+    def test_conflito_entre_introduzido_por_e_publicacao_original_fica_indeterminado(self):
+        r_conf = base_registro(
+            norma_arquivo="federal/br-federal-decreto-1958-01-28-43120.md",
+            introduzido_por="DECRETO Nº 43.120, DE 28 DE JANEIRO DE 1959",
+            fonte_url="https://www2.camara.leg.br/legin/fed/decret/1950-1959/decreto-43120-28-janeiro-1958-publicacaooriginal.html",
+            evidencia="Publicação original: DECRETO Nº 43.120, DE 28 DE JANEIRO DE 1959",
+        )
+        novo = pp.preencher(r_conf, {r_conf["norma_arquivo"]: "Art. 1º 10 (vinte) dias.\n"})
+        self.assertNotIn("palavras_por", novo)
+
+    def test_identidade_ignora_urls_e_cabecalho_editorial_modificada_pela(self):
+        texto_sp = (
+            "[Texto compilado](https://www.al.sp.gov.br/lei.complementar/370)\n\n"
+            "LEI COMPLEMENTAR Nº 370, DE 19 DE DEZEMBRO DE 1984\n\n"
+            "Art. 1º 10 (vinte) dias.\n"
+        )
+        r_sp = base_registro(
+            norma_arquivo="estaduais/SP/br-sp-norma-27737.md",
+            norma_titulo="LEI COMPLEMENTAR Nº 370, DE 19 DE DEZEMBRO DE 1984",
+            introduzido_por="LEI COMPLEMENTAR Nº 370, DE 19 DE DEZEMBRO DE 1984",
+            fonte_url="https://www.al.sp.gov.br/repositorio/legislacao/lei.complementar/1984/lei.complementar-370-19.12.1984.html",
+        )
+        self.assertEqual(pp.preencher(r_sp, {r_sp["norma_arquivo"]: texto_sp})["palavras_por"], "redacao-original")
+
+        texto_ac = (
+            "Modificada pela Lei nº 3.658, de 2020.\n\n"
+            "LEI Nº 3.619, DE 27 DE MAIO DE 2020\n\n"
+            "Art. 1º 10 (vinte) dias.\n"
+        )
+        r_ac = base_registro(
+            norma_arquivo="estaduais/AC/br-ac-norma-138.md",
+            norma_titulo="LEI Nº 3.619, DE 27 DE MAIO DE 2020",
+            introduzido_por="LEI Nº 3.619, DE 27 DE MAIO DE 2020",
+            fonte_url="https://legis.ac.gov.br/detalhar/138",
+        )
+        self.assertEqual(pp.preencher(r_ac, {r_ac["norma_arquivo"]: texto_ac})["palavras_por"], "redacao-original")
 
 
 class CasosAmbiguosDevemFicarVazios(unittest.TestCase):

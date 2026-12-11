@@ -53,7 +53,7 @@ Cobertura dos campos nos 706 registros confirmados:
 | `fonte_url` | 706 |
 | `evidencia` | 706 |
 | `introduzido_por` | 243 |
-| `palavras_por` | 356 |
+| `palavras_por` | 358 |
 | `corrigido_depois` | 368 |
 | `origem` | 212 |
 
@@ -68,16 +68,17 @@ com veredito `erro-de-captura` (43 registros).
 
 | Classificação | Registros confirmados |
 |---|---:|
-| `ato-alterador` | 33 |
-| `nao-determinado` | 350 |
-| `redacao-original` | 323 |
+| `ato-alterador` | 32 |
+| `nao-determinado` | 348 |
+| `redacao-original` | 326 |
 
 `palavras_por` distingue quando as palavras do trecho vêm da `redacao-original` da própria norma
-(comprovada por publicação original, diário oficial, `introduzido_por` na própria norma, evidência
-explícita ou texto compilado de portal oficial anotado com histórico editorial no mesmo arquivo e
-sem nota alteradora no dispositivo/ancestrais) ou de `ato-alterador` posterior (comprovado por nota
-editorial de redação/inclusão ou `introduzido_por` apontando para ato alterador). Textos sem
-histórico editorial nem prova explícita de edição original ficam sem classificação (`nao-determinado`).
+(comprovada positivamente por publicação original, diário oficial, `introduzido_por` identificando
+inequivocamente a própria norma ou evidência explícita de texto/publicação original) ou de
+`ato-alterador` posterior (comprovado por nota editorial de redação/inclusão ou `introduzido_por`
+apontando para ato alterador sem conflito com prova de edição original). Casos sem prova positiva
+no próprio dispositivo/edição — inclusive compilações sem nota no dispositivo — ficam em
+`nao-determinado`.
 
 ## Situação da norma
 
@@ -184,7 +185,7 @@ Estaduais e municipais: `nao-informada`, sem consulta. Erro em norma revogada co
 | citacao-data:86 | `citacao-data` | federal | [br-federal-decreto-1956-12-27-40606](federal/br-federal-decreto-1956-12-27-40606.md) | Decreto-lei nº 2.627, de 26 de dezembro de 1940 | [fonte](https://www2.camara.leg.br/legin/fed/decret/1950-1959/decreto-40606-27-dezembro-1956-342515-publicacaooriginal-1-pe.html) | DECRETO Nº 40.606, DE 27 DE DEZEMBRO DE 1956. | redacao-original |  | lei | regex | revogada |
 | citacao-data:87 | `citacao-data` | federal | [br-federal-decreto-1957-09-26-42335](federal/br-federal-decreto-1957-09-26-42335.md) | Decreto nº 38.968, de 4 de abril de 1956 | [fonte](https://www2.camara.leg.br/legin/fed/decret/1950-1959/decreto-42335-26-setembro-1957-381058-publicacaooriginal-1-pe.html) | DECRETO Nº 42.335, DE 26 DE SETEMBRO DE 1957. | redacao-original |  | lei | regex | revogada |
 | citacao-data:88 | `citacao-data` | federal | [br-federal-decreto-1957-09-27-42338](federal/br-federal-decreto-1957-09-27-42338.md) | Decreto nº 41.224, de 20 de março de 1957 | [fonte](https://www2.camara.leg.br/legin/fed/decret/1950-1959/decreto-42338-27-setembro-1957-381069-publicacaooriginal-1-pe.html) | DECRETO Nº 42.338, DE 27 DE SETEMBRO DE 1957. | redacao-original |  | lei | regex | revogada |
-| citacao-data:89 | `citacao-data` | federal | [br-federal-decreto-1958-01-28-43120](federal/br-federal-decreto-1958-01-28-43120.md) | Lei nº 2.736, de 21 de maio de 1956 | [fonte](https://www2.camara.leg.br/legin/fed/decret/1950-1959/decreto-43120-28-janeiro-1958-381810-publicacaooriginal-1-pe.html) | DECRETO Nº 43.120, DE 28 DE JANEIRO DE 1959. | ato-alterador |  | lei | regex | revogada |
+| citacao-data:89 | `citacao-data` | federal | [br-federal-decreto-1958-01-28-43120](federal/br-federal-decreto-1958-01-28-43120.md) | Lei nº 2.736, de 21 de maio de 1956 | [fonte](https://www2.camara.leg.br/legin/fed/decret/1950-1959/decreto-43120-28-janeiro-1958-381810-publicacaooriginal-1-pe.html) | DECRETO Nº 43.120, DE 28 DE JANEIRO DE 1959. | nao-determinado |  | lei | regex | revogada |
 | citacao-data:90 | `citacao-data` | federal | [br-federal-decreto-1958-03-25-43421](federal/br-federal-decreto-1958-03-25-43421.md) | Decreto nº 42.431, de 16 de outubro de 1957 | [fonte](https://www2.camara.leg.br/legin/fed/decret/1950-1959/decreto-43421-25-marco-1958-382181-publicacaooriginal-1-pe.html) | DECRETO Nº 43.421, DE 25 DE MARÇO DE 1958. | redacao-original |  | lei | regex | revogada |
 | citacao-data:91 | `citacao-data` | federal | [br-federal-decreto-1958-06-10-43885](federal/br-federal-decreto-1958-06-10-43885.md) | Decreto-lei nº 9.121, de 2 de abril de 1946 | [fonte](https://www2.camara.leg.br/legin/fed/decret/1950-1959/decreto-43885-10-junho-1958-382992-publicacaooriginal-1-pe.html) | DECRETO Nº 43.885, DE 10 DE JUNHO DE 1958. | redacao-original |  | lei | regex | sem-revogacao-expressa |
 | citacao-data:92 | `citacao-data` | federal | [br-federal-decreto-1958-06-19-43913](federal/br-federal-decreto-1958-06-19-43913.md) | Lei nº 1.162, de 22 de junho de 1950 | [fonte](https://www2.camara.leg.br/legin/fed/decret/1950-1959/decreto-43913-19-junho-1958-383084-publicacaooriginal-1-pe.html) | Decreto nº 43.913, de 19 de Junho de 1958 | redacao-original |  | lei | regex | revogada |
@@ -572,8 +573,8 @@ Estaduais e municipais: `nao-informada`, sem consulta. Erro em norma revogada co
 | extenso-divergente:167 | `extenso-divergente` | estadual | [br-sp-norma-24841](estaduais/SP/br-sp-norma-24841.md) | 70% (setenta e três por cento) | [fonte](https://www.al.sp.gov.br/repositorio/legislacao/lei.complementar/1989/lei.complementar-614-16.06.1989.html) |  | nao-determinado | sim: retificação na própria LC 614 manda ler 73% (setenta e três por cento) |  | regex | nao-informada |
 | extenso-divergente:168 | `extenso-divergente` | estadual | [br-sp-norma-24841](estaduais/SP/br-sp-norma-24841.md) | 81% (oitenta por cento) | [fonte](https://www.al.sp.gov.br/repositorio/legislacao/lei.complementar/1989/lei.complementar-614-16.06.1989.html) |  | nao-determinado | não |  | regex | nao-informada |
 | extenso-divergente:169 | `extenso-divergente` | estadual | [br-sp-norma-24841](estaduais/SP/br-sp-norma-24841.md) | 70% (setenta e três por cento) | [fonte](https://www.al.sp.gov.br/repositorio/legislacao/lei.complementar/1989/lei.complementar-614-16.06.1989.html) |  | nao-determinado | sim: a própria retificação manda ler 73% (setenta e três por cento) |  | regex | nao-informada |
-| extenso-divergente:171 | `extenso-divergente` | estadual | [br-sp-norma-27737](estaduais/SP/br-sp-norma-27737.md) | 70% (setenta e três por cento) | [fonte](https://www.al.sp.gov.br/repositorio/legislacao/lei.complementar/1984/lei.complementar-370-17.12.1984.html) | Lei Complementar nº 370, de 17 de dezembro de 1984 | nao-determinado | sim: a retificação da Lei Complementar nº 614/1989 manda ler 73% (setenta e trê… |  | regex | nao-informada |
-| extenso-divergente:172 | `extenso-divergente` | estadual | [br-sp-norma-27737](estaduais/SP/br-sp-norma-27737.md) | 81% (oitenta por cento) | [fonte](https://www.al.sp.gov.br/repositorio/legislacao/lei.complementar/1984/lei.complementar-370-17.12.1984.html) | Lei Complementar nº 370, de 17 de dezembro de 1984 | nao-determinado | não |  | regex | nao-informada |
+| extenso-divergente:171 | `extenso-divergente` | estadual | [br-sp-norma-27737](estaduais/SP/br-sp-norma-27737.md) | 70% (setenta e três por cento) | [fonte](https://www.al.sp.gov.br/repositorio/legislacao/lei.complementar/1984/lei.complementar-370-17.12.1984.html) | Lei Complementar nº 370, de 17 de dezembro de 1984 | redacao-original | sim: a retificação da Lei Complementar nº 614/1989 manda ler 73% (setenta e trê… |  | regex | nao-informada |
+| extenso-divergente:172 | `extenso-divergente` | estadual | [br-sp-norma-27737](estaduais/SP/br-sp-norma-27737.md) | 81% (oitenta por cento) | [fonte](https://www.al.sp.gov.br/repositorio/legislacao/lei.complementar/1984/lei.complementar-370-17.12.1984.html) | Lei Complementar nº 370, de 17 de dezembro de 1984 | redacao-original | não |  | regex | nao-informada |
 | extenso-divergente:174 | `extenso-divergente` | estadual | [br-sp-norma-4373](estaduais/SP/br-sp-norma-4373.md) | 1,16% (dezesseis por cento) | [fonte](https://www.al.sp.gov.br/repositorio/legislacao/lei/2000/lei-10710-29.12.2000.html) |  | nao-determinado |  |  | regex | nao-informada |
 | extenso-divergente:175 | `extenso-divergente` | estadual | [br-sp-norma-6409](estaduais/SP/br-sp-norma-6409.md) | R$ 22.3000.000,00 (vinte e dois milhões e trezentos mil reais) | [fonte](https://www.al.sp.gov.br/repositorio/legislacao/lei/1998/lei-9929-31.03.1998.html) |  | nao-determinado |  |  | regex | nao-informada |
 | extenso-divergente:177 | `extenso-divergente` | estadual | [br-sp-norma-9286](estaduais/SP/br-sp-norma-9286.md) | R$ 115.87,49 (cento e quinze mil, oitocentos e trinta e sete reais e quarenta e nove centavos) | [fonte](https://www.al.sp.gov.br/repositorio/legislacao/lei/1997/lei-9516-11.04.1997.html) |  | nao-determinado |  |  | regex | nao-informada |
@@ -668,7 +669,7 @@ Estaduais e municipais: `nao-informada`, sem consulta. Erro em norma revogada co
 | interna-inexistente:58 | `interna-inexistente` | estadual | [br-sp-norma-189902](estaduais/SP/br-sp-norma-189902.md) | § 2º do artigo 218 deste decreto | [fonte](https://www.al.sp.gov.br/repositorio/legislacao/decreto/2019/decreto-64152-22.03.2019.html) |  | nao-determinado | não |  | regex | nao-informada |
 | interna-inexistente:60 | `interna-inexistente` | estadual | [br-sp-norma-206521](estaduais/SP/br-sp-norma-206521.md) | § 1º do artigo 1º deste decreto | [fonte](https://www.al.sp.gov.br/repositorio/legislacao/decreto/2022/decreto-67410-28.12.2022.html) | Decreto nº 67.410/2022 | redacao-original | não |  | regex | nao-informada |
 | interna-inexistente:61 | `interna-inexistente` | estadual | [br-sp-norma-207584](estaduais/SP/br-sp-norma-207584.md) | § 1º do artigo 1º deste decreto | [fonte](https://www.al.sp.gov.br/repositorio/legislacao/decreto/2023/decreto-67634-06.04.2023.html) | Decreto nº 67.634/2023 | redacao-original | não |  | regex | nao-informada |
-| interna-inexistente:62 | `interna-inexistente` | estadual | [br-sp-norma-210421](estaduais/SP/br-sp-norma-210421.md) | § 3° do artigo 22 desta lei complementar | [fonte](https://www.al.sp.gov.br/repositorio/legislacao/lei.complementar/2024/lei.complementar-1419-27.12.2024.html) | Lei Complementar nº 1.419/2024 | nao-determinado | não |  | regex | nao-informada |
+| interna-inexistente:62 | `interna-inexistente` | estadual | [br-sp-norma-210421](estaduais/SP/br-sp-norma-210421.md) | § 3° do artigo 22 desta lei complementar | [fonte](https://www.al.sp.gov.br/repositorio/legislacao/lei.complementar/2024/lei.complementar-1419-27.12.2024.html) | Lei Complementar nº 1.419/2024 | redacao-original | não |  | regex | nao-informada |
 | interna-inexistente:63 | `interna-inexistente` | estadual | [br-sp-norma-211125](estaduais/SP/br-sp-norma-211125.md) | inciso I do artigo 5° deste decreto | [fonte](https://www.al.sp.gov.br/repositorio/legislacao/decreto/2025/decreto-69666-30.06.2025.html) | Decreto nº 69.666/2025 | redacao-original | sim: Retificação do DOE-SP de 30/06/2025, publicada em 03/07/2025, p. 2, mandan… |  | regex | nao-informada |
 | interna-inexistente:64 | `interna-inexistente` | estadual | [br-sp-norma-211125](estaduais/SP/br-sp-norma-211125.md) | inciso II do artigo 5° deste decreto | [fonte](https://www.al.sp.gov.br/repositorio/legislacao/decreto/2025/decreto-69666-30.06.2025.html) | Decreto nº 69.666/2025 | redacao-original | sim: Retificação do DOE-SP de 30/06/2025, publicada em 03/07/2025, p. 2, mandan… |  | regex | nao-informada |
 | interna-inexistente:65 | `interna-inexistente` | estadual | [br-sp-norma-211289](estaduais/SP/br-sp-norma-211289.md) | inciso I do artigo 4° deste decreto | [fonte](https://www.al.sp.gov.br/repositorio/legislacao/decreto/2025/decreto-69775-11.08.2025.html) | Decreto nº 69.775/2025 | redacao-original | não |  | regex | nao-informada |
