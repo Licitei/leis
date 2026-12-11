@@ -110,9 +110,8 @@ static RE_DATA: LazyLock<Regex> = LazyLock::new(|| {
         r"\b(\d{{1,2}}){ORD}\s+de\s+(\p{{L}}+)\s+de\s+(\d{{4}})\b"
     ))
 });
-static RE_ANO_DE_NORMA: LazyLock<Regex> = LazyLock::new(|| {
-    crate::compilar_regex(r"(?i)\bde\s+\d{4}\s*,\s*$")
-});
+static RE_ANO_DE_NORMA: LazyLock<Regex> =
+    LazyLock::new(|| crate::compilar_regex(r"(?i)\bde\s+\d{4}\s*,\s*$"));
 
 /// O parêntese em que a remissão aparece já cita outra norma (numerada ou
 /// nomeada com ano) antes dela: é parêntese de proveniência de compilação,
@@ -1335,8 +1334,10 @@ mod tests {
             .filter(|r| r.trecho.starts_with("art. 12"))
             .collect::<Vec<_>>();
         assert!(!ext.is_empty());
-        assert!(ext.iter().all(|r| r.escopo == Escopo::Externo
-            && r.ext.as_ref().is_some_and(|e| e.numero == "8212")));
+        assert!(ext
+            .iter()
+            .all(|r| r.escopo == Escopo::Externo
+                && r.ext.as_ref().is_some_and(|e| e.numero == "8212")));
         // ...e a do Regulamento, que o extrator não sabe nomear, não vira
         // remissão interna ao art. 9º da própria norma em edição.
         assert!(rems
@@ -1348,7 +1349,8 @@ mod tests {
     fn anteposta_exige_ligacao_direta_com_o_artigo() {
         // Um segundo artigo no meio do parêntese quebra a ligação: "art. 9º"
         // aqui não pode ser lido como externo à Lei 8.212.
-        let texto = "Art. 5º Teste.\n\nI - hipótese (Lei nº 8.212, de 1991, art. 12; e art. 9º, § 8º)\n";
+        let texto =
+            "Art. 5º Teste.\n\nI - hipótese (Lei nº 8.212, de 1991, art. 12; e art. 9º, § 8º)\n";
         let (rems, _, _) = extrair(&parse(texto));
         assert!(rems
             .iter()
