@@ -14,6 +14,22 @@ The collection holds <!-- n:acervo.normas_total -->232.848<!-- /n --> federal, s
 
 How the checker works, what is and is not proved, and how to reproduce everything from scratch with pinned tool versions: [scripts/formal/README.md](scripts/formal/README.md#reproduzir-do-zero) (in Portuguese). Similar projects and credits: [README.md](README.md#projetos-parecidos-e-créditos).
 
+## Claimed level of assurance
+
+### What is proved by machine
+
+| Layer | What it proves | Object proved | Trust boundary |
+|---|---|---|---|
+| **Lean 4** (`scripts/formal/lean/`) | Logical and arithmetic properties of rules and deadlines (no `sorry`, no `native_decide`) and the scenarios in [results/cenarios-reforma.json](results/cenarios-reforma.json) | Hand-written formal models of excerpts from Law 14,133, LC 123/LC 238, EC 132/LC 214, LINDB/LC 95, and the 1988 Constitution (federal/state/municipal scopes) | Model fidelity to statutory text relies on human review (`verificar_ponte_lean.py` checks only file paths, line numbers, numeric parameters, and literal anchors against `federal/`); does not run over the corpus or detect errors; trusts the Lean 4 kernel |
+| **Aeneas** (`scripts/formal/lean-aeneas/`) | Panic/overflow-free termination and functional equivalence (`Refinamento.lean`) with the Lean models within the stated input bounds | Only the pure calendar, date, effectiveness, interval, and art. 183 deadline functions in `scripts/formal/nucleo-legal/` | Does not cover parsers, regexes, or error detection; depends on Lean model fidelity to the law and trusts Charon, Aeneas, `rustc`, LLVM, and Lean 4 |
+| **Kani** (`scripts/formal/src/nucleo.rs`) | Absence of panics/overflow and functional properties of pure arithmetic for dates, Roman numerals (1–3999), currency, intervals, and Euclidean division within each harness's stated bounds | Only the pure arithmetic functions in `scripts/formal/src/nucleo.rs` (and `nucleo-legal/`) | Does not prove regexes, structural parsing, prose extraction, or confidence scoring; trusts Kani and the SAT solvers (CaDiCaL/Kissat) |
+| **`cvc5`** (`scripts/formal/revalidar_smt2.py`) | Unsatisfiability (`unsat`) for `condicao-impossivel` and satisfiability with a counterexample witness (`sat`) for `faixas-*` | The SMT-LIB 2 (`QF_LIA`) formula emitted by the Rust checker for each finding of those two kinds | Certifies only the emitted formula, not regex extraction: if the text was misread, the proved formula is about the wrong number; trusts `cvc5` |
+
+### What is NOT a formal proof
+
+- **Text-level detection** (`interna-*`, `externa-inexistente`, `remissao-nao-vigente`, `data-impossivel`, `extenso-divergente`, `citacao-data`, `conflito-constitucional`, and legislative drafting checks in `src/tecnica.rs`): this is **not** a formal proof and carries no certificate. Findings come from regular expressions and a structural statute parser in Rust, backed by automated tests (including mutation and bill fixtures) and **individual verification against the official source** in the golden set ([ERROS.md](ERROS.md)).
+- **Outside any formal proof**: Markdown conversion of official texts, confidence classification (`alta`/`media`/`baixa`), and human curation of the golden set.
+
 ## License
 
 Code and organization under [MIT](LICENSE). Official legislative texts are not subject to copyright in Brazil (Law 9,610/1998, art. 8, IV).
