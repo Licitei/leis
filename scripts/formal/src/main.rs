@@ -1243,8 +1243,10 @@ fn resolver_id_norma<'a>(
         .or_else(|| grupos.first().copied())
         .unwrap_or(q.as_str())
         .to_string();
-    let tipo = if q.contains("complementar") {
+    let tipo = if q.contains("complementar") || q.starts_with("lc ") || q.starts_with("lc-") {
         Some("lei-complementar")
+    } else if q.contains("emenda") || q.starts_with("ec ") || q.starts_with("ec-") {
+        Some("emenda-constitucional")
     } else if q.contains("constitu") {
         Some("constituicao")
     } else if q.contains("lei") {
@@ -1311,6 +1313,16 @@ fn imprimir_consulta(c: &grafo::ConsultaTexto, formato: Formato) {
             f.data.clone().unwrap_or_else(|| "desconhecido".into()),
             f.origem
         );
+    }
+    if let Some(e) = &c.efeitos_inicio {
+        println!(
+            "efeitos: {} ({})",
+            e.data.clone().unwrap_or_else(|| "desconhecido".into()),
+            e.origem
+        );
+    }
+    if let Some(pe) = c.produz_efeitos {
+        println!("produz_efeitos: {pe}");
     }
     if let Some(p) = &c.proveniencia {
         println!("proveniência: {p}");
@@ -1931,6 +1943,23 @@ mod tests {
         assert_eq!(
             super::resolver_id_norma(&ids.iter().copied(), "lei 14.133").unwrap(),
             "br-federal-lei-2021-04-01-14133"
+        );
+        let ids_reforma = [
+            "br-federal-emenda-constitucional-2023-12-20-132",
+            "br-federal-lei-complementar-2025-01-16-214",
+            "br-federal-lei-complementar-2026-01-13-227",
+        ];
+        assert_eq!(
+            super::resolver_id_norma(&ids_reforma.iter().copied(), "EC 132").unwrap(),
+            "br-federal-emenda-constitucional-2023-12-20-132"
+        );
+        assert_eq!(
+            super::resolver_id_norma(&ids_reforma.iter().copied(), "LC 214").unwrap(),
+            "br-federal-lei-complementar-2025-01-16-214"
+        );
+        assert_eq!(
+            super::resolver_id_norma(&ids_reforma.iter().copied(), "LC 227").unwrap(),
+            "br-federal-lei-complementar-2026-01-13-227"
         );
     }
 

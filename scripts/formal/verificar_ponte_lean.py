@@ -143,6 +143,7 @@ def checar_constantes_lc123_lc238() -> int:
 
 EC132 = "federal/br-federal-emenda-constitucional-2023-12-20-132.md"
 LC214 = "federal/br-federal-lei-complementar-2025-01-16-214.md"
+LC227 = "federal/br-federal-lei-complementar-2026-01-13-227.md"
 
 
 def exigir(rel: str, ini: int, fim: int, *esperados: str) -> None:
@@ -200,6 +201,37 @@ def checar_reforma_tributaria() -> int:
             n += 1
     exigir(LC214, 7951, 7951, "Art. 501", "Lei Complementar nº 87")
     exigir(LC214, 8019, 8019, "Art. 508", "Lei Complementar nº 116")
+
+    padrao_fonte = re.compile(
+        r'def\s+(fonte\w+)\s*:\s*Fonte\s*:=\s*\n\s*⟨"(federal/[^"]+)",\s*"([^"]+)",\s*(\d+),\s*(\d+)⟩'
+    )
+    fontes = {
+        m.group(1): (m.group(2), m.group(3), int(m.group(4)), int(m.group(5)))
+        for m in padrao_fonte.finditer(texto)
+    }
+    ancoras_marcos: dict[str, tuple[str, tuple[str, ...]]] = {
+        "fonteEC132ADCT129": (EC132, ("Art. 129", "Ficam extintos, a partir de 2033", "155, II", "156, III")),
+        "fonteEC132Art22": (EC132, ("Art. 22. Revogam-se:", "em 2027", "em 2033")),
+        "fonteEC132Art23": (EC132, ("Art. 23. Esta Emenda Constitucional entra em vigor:", "em 2027, em relação aos arts. 3º e 11", "em 2033, em relação aos arts. 4º e 5º", "na data de sua publicação, em relação aos demais dispositivos")),
+        "fonteEC132DOU": (EC132, ("DOU 21.12.2023",)),
+        "fonteLC214Art543": (LC214, ("Art. 543", "1º de janeiro de 2033", "Lei Complementar nº 87", "Lei Complementar nº 116")),
+        "fonteLC214Art544": (LC214, ("Art. 544", "primeiro dia do quarto mês subsequente", "1º de janeiro de 2025", "1º de janeiro de 2027", "1º de janeiro de 2029", "1º de janeiro de 2033", "1º de janeiro de 2026")),
+        "fonteLC227Art174Art348Par3e4": (LC227, ("Art. 348.", "§ 3º", "60 (sessenta) dias", "§ 4º", "extinção da penalidade")),
+        "fonteLC227Art174Art544IncIII": (LC227, ("Art. 544.", "1º de janeiro de 2027", "168 a 171", "309 a 315", "444", "462")),
+        "fonteLC227Art181IncV": (LC227, ("Lei Complementar nº 214, de 16 de janeiro de 2025", "art. 217", "inciso I do § 3º do art. 350")),
+        "fonteLC227Art182": (LC227, ("Art. 182.", "1º de janeiro de 2027", "art. 76", "art. 169", "eleição do Presidente do CGIBS", "a partir da sua publicação, em relação aos demais dispositivos")),
+        "fonteLC227DOU": (LC227, ("DOU de 14.1.2026",)),
+    }
+    if set(fontes) != set(ancoras_marcos):
+        raise SystemExit(
+            f"ReformaTributaria.lean: conjunto de fontes ({sorted(fontes)}) difere das âncoras ({sorted(ancoras_marcos)})"
+        )
+    for nome, (rel_esperado, trechos) in ancoras_marcos.items():
+        rel, disp, ini, fim = fontes[nome]
+        if rel != rel_esperado:
+            raise SystemExit(f"ReformaTributaria.lean: {nome} aponta para {rel}, esperado {rel_esperado}")
+        exigir(rel, ini, fim, *trechos)
+        n += 1
     return n
 
 

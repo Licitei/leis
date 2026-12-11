@@ -164,6 +164,66 @@ static RE_N_ANOS: LazyLock<Regex> = LazyLock::new(|| {
 });
 static RE_ANO_SO: LazyLock<Regex> =
     LazyLock::new(|| crate::compilar_regex(r"(?i)\bem\s+(\d{4})\b"));
+static RE_PRIMEIRO_DIA_MES_SUB: LazyLock<Regex> = LazyLock::new(|| {
+    crate::compilar_regex(concat!(
+        r"(?i)primeiro\s+dia\s+do\s+",
+        r"(primeiro|segundo|terceiro|quarto|quinto|sexto|s[ée]timo|oitavo|nono|",
+        r"d[ée]cimo\s+primeiro|d[ée]cimo\s+segundo|d[ée]cimo|\d+[º°]?)",
+        r"\s+m[eê]s\s+subsequente\s+ao\s+da\s+(?:sua\s+)?publica[çc][ãa]o"
+    ))
+});
+static RE_DIVISAO_EFEITOS: LazyLock<Regex> =
+    LazyLock::new(|| crate::compilar_regex(r"(?i)\bproduz(?:ir[áa]|indo)?\s+efeitos\b"));
+static RE_FIM_TEMPORAL: LazyLock<Regex> = LazyLock::new(|| {
+    crate::compilar_regex(
+        r"(?i)(?:,\s*)?(?:\bem\s+rela[çc][ãa]o\b|\bquanto\s+a[os]?\b|\bprevist[oa]s?\s+n[oa]\b)",
+    )
+});
+
+fn ordinal_mes(s: &str) -> Option<i64> {
+    let t = s
+        .to_lowercase()
+        .replace('é', "e")
+        .trim_end_matches(['º', '°'])
+        .split_whitespace()
+        .collect::<Vec<_>>()
+        .join(" ");
+    match t.as_str() {
+        "primeiro" => Some(1),
+        "segundo" => Some(2),
+        "terceiro" => Some(3),
+        "quarto" => Some(4),
+        "quinto" => Some(5),
+        "sexto" => Some(6),
+        "setimo" => Some(7),
+        "oitavo" => Some(8),
+        "nono" => Some(9),
+        "decimo" => Some(10),
+        "decimo primeiro" => Some(11),
+        "decimo segundo" => Some(12),
+        outro => outro.parse().ok(),
+    }
+}
+
+fn trecho_demais(texto: &str) -> Option<&str> {
+    let lower = texto.to_lowercase();
+    let pos = lower
+        .rfind("demais dispositivos")
+        .or_else(|| lower.rfind("demais artigos"))?;
+    let antes = &texto[..pos];
+    let ini = antes
+        .rfind(';')
+        .map(|i| i + 1)
+        .or_else(|| antes.rfind(':').map(|i| i + 1))
+        .unwrap_or(0);
+    Some(texto[ini..].trim())
+}
+
+fn prefixo_temporal(texto: &str) -> &str {
+    RE_FIM_TEMPORAL
+        .find(texto)
+        .map_or(texto, |m| texto[..m.start()].trim())
+}
 
 fn numero_capturado(c: &regex::Captures) -> Option<i64> {
     (1..=2).find_map(|i| c.get(i))?.as_str().parse().ok()
@@ -199,8 +259,9 @@ fn data_valida_i64(a: i64, m: i64, d: i64) -> bool {
 }
 
 fn texto_sem_links(texto: &str) -> String {
-    crate::instrucoes::RE_LINK_MD
-        .replace_all(texto, "$1")
+    let sem_links = crate::instrucoes::RE_LINK_MD.replace_all(texto, "$1");
+    crate::estrutura::ESCAPE
+        .replace_all(&sem_links, "$1")
         .replace("\r\n", "\n")
 }
 
@@ -300,6 +361,82 @@ fn numerais_por_extenso(s: &str) -> String {
     out
 }
 
+fn avaliar_data_clausula(
+    publi: &DataJuridica,
+    trecho: &str,
+    literal: Option<String>,
+    fundamento: Option<String>,
+) -> DataJuridica {
+    let Some(pub_dia) = publi.dia else {
+        return DataJuridica::desconhecida("desconhecido");
+    };
+    let alvo = prefixo_temporal(trecho);
+    let c = numerais_por_extenso(&alvo.to_lowercase());
+    if let Some(m) = RE_PRIMEIRO_DIA_MES_SUB
+        .captures(&c)
+        .and_then(|cap| ordinal_mes(&cap[1]))
+    {
+        let dia = nucleo::primeiro_dia_mes_subsequente_dia(pub_dia, m);
+        return calculada(publi, dia, literal, fundamento);
+    }
+    if c.contains("na data de sua publicação")
+        || c.contains("na data da sua publicação")
+        || c.contains("na data de publicação")
+        || c.contains("a partir da sua publicação")
+        || c.contains("a partir de sua publicação")
+        || c.contains("a partir da data de sua publicação")
+        || c.contains("a partir da data da sua publicação")
+        || c.contains("a partir da publicação")
+    {
+        return calculada(publi, pub_dia, literal, fundamento);
+    }
+    if let Some(x) = RE_N_DIAS.captures(&c).and_then(|c| numero_capturado(&c)) {
+        return calculada(publi, nucleo::vacatio_dias(pub_dia, x), literal, fundamento);
+    }
+    if let Some(x) = RE_N_MESES.captures(&c).and_then(|c| numero_capturado(&c)) {
+        return calculada(
+            publi,
+            nucleo::inicio_apos_meses_dia(pub_dia, x),
+            literal,
+            fundamento,
+        );
+    }
+    if let Some(x) = RE_N_ANOS.captures(&c).and_then(|c| numero_capturado(&c)) {
+        return calculada(
+            publi,
+            nucleo::inicio_apos_anos_dia(pub_dia, x),
+            literal,
+            fundamento,
+        );
+    }
+    if let Some((dia, _)) = data_numerica(&c) {
+        return DataJuridica::exata(dia, "literal", literal, fundamento);
+    }
+    if let Some(a) = RE_ANO_SO
+        .captures(&c)
+        .and_then(|c| c[1].parse::<i64>().ok())
+    {
+        return DataJuridica::ano(a, "literal-ano", literal, fundamento);
+    }
+    let mut desc = DataJuridica::desconhecida("condicao-nao-computavel");
+    desc.expressao_literal = literal;
+    desc.fundamento = fundamento;
+    desc
+}
+
+pub fn calcular_efeitos_clausula(
+    publi: &DataJuridica,
+    clausula: &str,
+    fundamento: Option<String>,
+) -> DataJuridica {
+    avaliar_data_clausula(
+        publi,
+        clausula,
+        Some(clausula.trim().to_string()),
+        fundamento,
+    )
+}
+
 pub fn calcular_inicio(
     publi: &DataJuridica,
     clausula: &str,
@@ -308,60 +445,32 @@ pub fn calcular_inicio(
     let Some(pub_dia) = publi.dia else {
         return (DataJuridica::desconhecida("desconhecido"), None);
     };
-    let c = numerais_por_extenso(&clausula.to_lowercase());
     let literal = Some(clausula.trim().to_string());
-    if c.contains("na data de sua publicação")
-        || c.contains("na data da sua publicação")
-        || c.contains("na data de publicação")
-    {
-        return (
-            calculada(publi, pub_dia, literal, fundamento),
-            calcular_efeitos(publi, clausula, None),
-        );
+    let (parte_vig, parte_ef) = RE_DIVISAO_EFEITOS
+        .find(clausula)
+        .map_or((clausula, None), |m| {
+            (clausula[..m.start()].trim(), Some(&clausula[m.start()..]))
+        });
+    let efeitos = parte_ef
+        .and_then(|ef| calcular_efeitos(publi, ef, fundamento.clone()))
+        .or_else(|| calcular_efeitos(publi, clausula, fundamento.clone()));
+    if let Some(demais) = trecho_demais(parte_vig) {
+        let d = avaliar_data_clausula(publi, demais, literal.clone(), fundamento.clone());
+        if d.origem != "condicao-nao-computavel" {
+            return (d, efeitos);
+        }
     }
-    if let Some(x) = RE_N_DIAS.captures(&c).and_then(|c| numero_capturado(&c)) {
-        let ini = nucleo::vacatio_dias(pub_dia, x);
-        return (
-            calculada(publi, ini, literal, fundamento),
-            calcular_efeitos(publi, clausula, None),
-        );
+    let d = avaliar_data_clausula(publi, parte_vig, literal.clone(), fundamento.clone());
+    if d.origem != "condicao-nao-computavel" {
+        return (d, efeitos);
     }
-    if let Some(x) = RE_N_MESES.captures(&c).and_then(|c| numero_capturado(&c)) {
-        let ini = nucleo::inicio_apos_meses_dia(pub_dia, x);
-        return (
-            calculada(publi, ini, literal, fundamento),
-            calcular_efeitos(publi, clausula, None),
-        );
-    }
-    if let Some(x) = RE_N_ANOS.captures(&c).and_then(|c| numero_capturado(&c)) {
-        let ini = nucleo::inicio_apos_anos_dia(pub_dia, x);
-        return (
-            calculada(publi, ini, literal, fundamento),
-            calcular_efeitos(publi, clausula, None),
-        );
-    }
-    if let Some((dia, _)) = data_numerica(&c) {
-        return (
-            DataJuridica::exata(dia, "literal", literal, fundamento),
-            calcular_efeitos(publi, clausula, None),
-        );
-    }
-    if let Some(a) = RE_ANO_SO
-        .captures(&c)
-        .and_then(|c| c[1].parse::<i64>().ok())
-    {
-        return (
-            DataJuridica::ano(a, "literal-ano", literal, fundamento),
-            calcular_efeitos(publi, clausula, None),
-        );
-    }
-    if c.contains("produz") && c.contains("efeitos") {
+    if parte_ef.is_some() {
         return (
             DataJuridica::exata(pub_dia, "literal", literal, fundamento),
-            Some(DataJuridica::desconhecida("condicao-nao-computavel")),
+            efeitos.or_else(|| Some(DataJuridica::desconhecida("condicao-nao-computavel"))),
         );
     }
-    (DataJuridica::desconhecida("condicao-nao-computavel"), None)
+    (d, None)
 }
 
 fn calcular_efeitos(
@@ -369,56 +478,27 @@ fn calcular_efeitos(
     texto: &str,
     fundamento: Option<String>,
 ) -> Option<DataJuridica> {
-    let lower = numerais_por_extenso(&texto.to_lowercase());
+    let lower = texto.to_lowercase();
     if !(lower.contains("produz") && lower.contains("efeitos")) {
         return None;
     }
-    let pub_dia = publi.dia?;
-    let literal = Some(texto.trim().to_string());
-    if let Some(x) = RE_N_DIAS
-        .captures(&lower)
-        .and_then(|c| numero_capturado(&c))
-    {
-        return Some(calculada(
-            publi,
-            nucleo::vacatio_dias(pub_dia, x),
-            literal,
-            fundamento,
-        ));
-    }
-    if let Some(x) = RE_N_MESES
-        .captures(&lower)
-        .and_then(|c| numero_capturado(&c))
-    {
-        return Some(calculada(
-            publi,
-            nucleo::inicio_apos_meses_dia(pub_dia, x),
-            literal,
-            fundamento,
-        ));
-    }
-    if let Some(x) = RE_N_ANOS
-        .captures(&lower)
-        .and_then(|c| numero_capturado(&c))
-    {
-        return Some(calculada(
-            publi,
-            nucleo::inicio_apos_anos_dia(pub_dia, x),
-            literal,
-            fundamento,
-        ));
-    }
+    let _ = publi.dia?;
     let pos = lower.find("produz").unwrap_or(0);
-    if let Some((dia, lit)) = data_numerica(&lower[pos..]) {
-        return Some(DataJuridica::exata(dia, "literal", Some(lit), fundamento));
+    let trecho_ef = &texto[pos..];
+    if let Some(demais) = trecho_demais(trecho_ef) {
+        return Some(avaliar_data_clausula(
+            publi,
+            demais,
+            Some(demais.to_string()),
+            fundamento,
+        ));
     }
-    if let Some(a) = RE_ANO_SO
-        .captures(&lower[pos..])
-        .and_then(|c| c[1].parse::<i64>().ok())
-    {
-        return Some(DataJuridica::ano(a, "literal-ano", literal, fundamento));
-    }
-    Some(DataJuridica::desconhecida("condicao-nao-computavel"))
+    Some(avaliar_data_clausula(
+        publi,
+        trecho_ef,
+        Some(texto.trim().to_string()),
+        fundamento,
+    ))
 }
 
 fn janela_depois_da_linha(linhas: &[&str], i: usize) -> String {
@@ -637,5 +717,46 @@ mod tests {
         );
         assert_eq!(p.unwrap().data.as_deref(), Some("2025-09-17"));
         assert_eq!(e.unwrap().data.as_deref(), Some("2026-03-16"));
+    }
+
+    #[test]
+    fn reforma_tributaria_vigencia_e_efeitos_padrao() {
+        let ec132 =
+            include_str!("../../../federal/br-federal-emenda-constitucional-2023-12-20-132.md");
+        let r132 = vigencia_padrao(ec132, &meta("2023-12-20"), None);
+        assert_eq!(r132.publicacao.data.as_deref(), Some("2023-12-21"));
+        assert_eq!(r132.inicio.data.as_deref(), Some("2023-12-21"));
+
+        let lc214 = include_str!("../../../federal/br-federal-lei-complementar-2025-01-16-214.md");
+        let r214 = vigencia_padrao(lc214, &meta("2025-01-16"), None);
+        assert_eq!(r214.inicio.data.as_deref(), Some("2025-01-16"));
+        assert_eq!(
+            r214.efeitos.as_ref().and_then(|e| e.data.as_deref()),
+            Some("2026-01-01")
+        );
+
+        let lc227 = include_str!("../../../federal/br-federal-lei-complementar-2026-01-13-227.md");
+        let r227 = vigencia_padrao(lc227, &meta("2026-01-13"), None);
+        assert_eq!(r227.publicacao.data.as_deref(), Some("2026-01-14"));
+        assert_eq!(r227.inicio.data.as_deref(), Some("2026-01-14"));
+        assert_eq!(
+            r227.efeitos.as_ref().and_then(|e| e.data.as_deref()),
+            Some("2026-01-14")
+        );
+
+        let ef_i = calcular_efeitos_clausula(
+            &r214.publicacao,
+            "I – a partir do primeiro dia do quarto mês subsequente ao da sua publicação, em relação aos arts. 537 a 540;",
+            None,
+        );
+        assert_eq!(ef_i.data.as_deref(), Some("2025-05-01"));
+
+        let ef_cgibs = calcular_efeitos_clausula(
+            &r227.publicacao,
+            "II - a partir da data da eleição do Presidente do CGIBS, prevista no inciso III do § 1º do art. 483 da Lei Complementar nº 214, de 16 de janeiro de 2025, em relação aos §§ 4º e 5º do art. 52 desta Lei Complementar;",
+            None,
+        );
+        assert_eq!(ef_cgibs.precisao, PrecisaoData::Desconhecido);
+        assert_eq!(ef_cgibs.origem, "condicao-nao-computavel");
     }
 }

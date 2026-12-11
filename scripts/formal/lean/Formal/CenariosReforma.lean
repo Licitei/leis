@@ -740,6 +740,126 @@ def cenariosExemplo : List CenarioEmpresa := [
 def resultadosCenariosExemplo : Except String (List ResultadoCenario) :=
   cenariosExemplo.mapM cenarioEmpresaNova2026vs2027
 
+/-! ## Marcos de vigência vs. produção de efeitos (2023–2033) e trajetória ICMS/ISS -/
+
+structure MarcoVigenciaEfeitos where
+  data : String
+  ato : String
+  resumo : String
+  lc214RegraGeralProduzEfeitos : Bool
+  lc214Art444PosLc227ProduzEfeitos : Bool
+  lc214Art542ProduzEfeitos : Bool
+  lc214Art446ProduzEfeitos : Bool
+  lc214Art543ProduzEfeitos : Bool
+  lc227RegraGeralProduzEfeitos : Bool
+  lc227Art169ProduzEfeitos : Bool
+  fontes : List Fonte
+
+def avaliarMarco (data ato resumo : String) (dia : Int) (fontes : List Fonte) : MarcoVigenciaEfeitos :=
+  let lc214Art444 :=
+    produzEfeitosEm dataLC214Pub (some dataLC227DOU) (some dataInicio2026) dia ||
+    produzEfeitosEm dataLC227DOU none (some dataInicio2027) dia
+  {
+    data := data
+    ato := ato
+    resumo := resumo
+    lc214RegraGeralProduzEfeitos := produzEfeitosEm dataLC214Pub none (some dataInicio2026) dia
+    lc214Art444PosLc227ProduzEfeitos := lc214Art444
+    lc214Art542ProduzEfeitos := produzEfeitosEm dataLC214Pub none (some dataInicio2027) dia
+    lc214Art446ProduzEfeitos := produzEfeitosEm dataLC214Pub none (some dataInicio2029) dia
+    lc214Art543ProduzEfeitos := produzEfeitosEm dataLC214Pub none (some dataInicio2033) dia
+    lc227RegraGeralProduzEfeitos := produzEfeitosEm dataLC227DOU none (some dataLC227DOU) dia
+    lc227Art169ProduzEfeitos := produzEfeitosEm dataLC227DOU none (some dataInicio2027) dia
+    fontes := fontes
+  }
+
+def marcosVigenciaEfeitos : List MarcoVigenciaEfeitos := [
+  avaliarMarco "2023-12-21" "EC 132/2023"
+    "Publicação no DOU da EC 132/2023: vigoram os demais dispositivos (art. 23, III); arts. 3º/11 ficam para 2027 e arts. 4º/5º para 2033."
+    dataEC132DOU [fonteEC132Art23, fonteEC132DOU],
+  avaliarMarco "2025-01-16" "LC 214/2025"
+    "Publicação da LC 214/2025: vigência imediata, mas regra geral (art. 544, VI) só produz efeitos em 2026-01-01; art. 544, II (ex.: art. 480) já produz efeitos retroativos a 2025-01-01."
+    dataLC214Pub [fonteLC214Art544],
+  avaliarMarco "2025-05-01" "LC 214/2025 (art. 544, I)"
+    "Primeiro dia do quarto mês subsequente à publicação: arts. 537 a 540 da LC 214 passam a produzir efeitos."
+    dataLC214Art544IncI [fonteLC214Art544],
+  avaliarMarco "2026-01-01" "EC 132/2023 e LC 214/2025"
+    "Início do ano-teste (IBS estadual 0,1% + CBS 0,9%) e da produção de efeitos da regra geral da LC 214 (art. 544, VI), ainda sob redação original pré-LC 227."
+    dataInicio2026 [fonteLC214Art544, fonteADCT125Par1e2, fonteADCT125Par4],
+  avaliarMarco "2026-01-14" "LC 227/2026"
+    "Publicação no DOU da LC 227/2026: altera e revoga dispositivos da LC 214 (arts. 174 e 181, V), acrescenta prazo de regularização de 60 dias no art. 348 §§ 3º-4º e posterga arts. 168–171, 309–315, 444 e 462 de 2026 para 2027 (art. 544, III)."
+    dataLC227DOU [fonteLC227DOU, fonteLC227Art174Art348Par3e4, fonteLC227Art174Art544IncIII, fonteLC227Art181IncV, fonteLC227Art182],
+  avaliarMarco "2027-01-01" "EC 132/2023, LC 214/2025 e LC 227/2026"
+    "Extinção de PIS/Cofins, IPI zerado (exceto ZFM), início da CBS cheia (r - 0,10%) + IBS 0,05%/0,05%, vigência dos arts. 3º e 11 da EC 132 e efeitos do art. 544, III da LC 214 e art. 182, I da LC 227."
+    dataInicio2027 [fonteEC132Art22, fonteEC132Art23, fonteADCT126IncI, fonteADCT126IncII, fonteLC214Art542, fonteLC214Art544, fonteLC227Art174Art544IncIII, fonteLC227Art182],
+  avaliarMarco "2029-01-01" "EC 132/2023 e LC 214/2025"
+    "Início da redução gradual de ICMS e ISS (9/10 em 2029, 8/10 em 2030, 7/10 em 2031, 6/10 em 2032) e produção de efeitos do art. 544, IV da LC 214."
+    dataInicio2029 [fonteLC214Art544],
+  avaliarMarco "2033-01-01" "EC 132/2023 e LC 214/2025"
+    "Extinção integral de ICMS e ISS (ADCT art. 129; EC 132 art. 22, II), vigência dos arts. 4º e 5º da EC 132 e efeitos dos arts. 518 e 543 da LC 214 (revogação da LC 87 e LC 116)."
+    dataInicio2033 [fonteEC132ADCT129, fonteEC132Art22, fonteEC132Art23, fonteLC214Art543, fonteLC214Art544]
+]
+
+structure PontoTrajetoriaIcmsIss where
+  ano : Int
+  fatorRemanescentePct : Nat
+  reducaoAcumuladaPct : Nat
+  extinto : Bool
+
+def trajetoriaIcmsIss2026a2033 : List PontoTrajetoriaIcmsIss :=
+  ([(2026 : Int), 2027, 2028, 2029, 2030, 2031, 2032, 2033]).map fun ano =>
+    let f := fatorRemanescenteIcmsIss ano
+    {
+      ano := ano
+      fatorRemanescentePct := f
+      reducaoAcumuladaPct := 100 - f
+      extinto := decide (f = 0)
+    }
+
+def aliquotaResidualIcmsIss (aliquotaBaseBps : Nat) (ano : Int) : Nat :=
+  (aliquotaBaseBps * fatorRemanescenteIcmsIss ano) / 100
+
+/-- Garante, para qualquer alíquota-base `base : Nat` de ICMS ou ISS, que a alíquota residual
+`(base * fatorRemanescenteIcmsIss ano) / 100` é monotonicamente não crescente ao longo dos anos,
+mantém `base` integral até 2028 e zera a partir de 2033 (ADCT arts. 128 e 129).
+Não modela benefícios fiscais onerosos, fundos estaduais ou regimes diferenciados. -/
+theorem aliquota_residual_icms_iss_monotona_e_zera_2033 (base : Nat) :
+    (∀ a₁ a₂ : Int, a₁ ≤ a₂ →
+      aliquotaResidualIcmsIss base a₂ ≤ aliquotaResidualIcmsIss base a₁) ∧
+    (∀ a : Int, a ≤ 2028 → aliquotaResidualIcmsIss base a = base) ∧
+    (∀ a : Int, 2033 ≤ a → aliquotaResidualIcmsIss base a = 0) := by
+  have ht := transicao_icms_iss_2026_2033_monotona_e_extincao_2033
+  refine ⟨?_, ?_, ?_⟩
+  · intro a₁ a₂ hle
+    unfold aliquotaResidualIcmsIss
+    exact Nat.div_le_div_right (Nat.mul_le_mul_left base (ht.2.1 a₁ a₂ hle))
+  · intro a ha
+    unfold aliquotaResidualIcmsIss fatorRemanescenteIcmsIss
+    simp only [ha, ↓reduceIte]
+    omega
+  · intro a ha
+    unfold aliquotaResidualIcmsIss
+    rw [ht.2.2.2.2 a ha]
+    simp
+
+/-- Garante que os 8 marcos gerados em `marcosVigenciaEfeitos` refletem exatamente a transição
+de vigência e produção de efeitos (incluindo a janela de 13 dias do art. 444 em janeiro de 2026
+antes da postergação pela LC 227/2026 para 2027). -/
+theorem marcos_vigencia_efeitos_consistentes :
+    marcosVigenciaEfeitos.map (fun m =>
+      (m.data, m.lc214RegraGeralProduzEfeitos, m.lc214Art444PosLc227ProduzEfeitos,
+       m.lc214Art542ProduzEfeitos, m.lc214Art446ProduzEfeitos, m.lc214Art543ProduzEfeitos,
+       m.lc227RegraGeralProduzEfeitos, m.lc227Art169ProduzEfeitos)) =
+    [ ("2023-12-21", false, false, false, false, false, false, false),
+      ("2025-01-16", false, false, false, false, false, false, false),
+      ("2025-05-01", false, false, false, false, false, false, false),
+      ("2026-01-01", true,  true,  false, false, false, false, false),
+      ("2026-01-14", true,  false, false, false, false, true,  false),
+      ("2027-01-01", true,  true,  true,  false, false, true,  true),
+      ("2029-01-01", true,  true,  true,  true,  false, true,  true),
+      ("2033-01-01", true,  true,  true,  true,  true,  true,  true) ] := by
+  rfl
+
 #auditar_axiomas
 
 end Formal.CenariosReforma

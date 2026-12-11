@@ -57,6 +57,12 @@ def somarMesesLei810 (a m d meses : Int) : Int × Int × Int :=
   else if nm == 12 then (na + 1, 1, 1)
   else (na, nm + 1, 1)
 
+def primeiroDiaMesSubsequente (a m meses : Int) : Int × Int × Int :=
+  let total := (a * 12 + (m - 1)) + meses
+  let na := total.ediv 12
+  let nm := total.emod 12 + 1
+  (na, nm, 1)
+
 theorem buscarDiaUtil_avanca_ge (feriado : Int → Bool) (z : Int) (fuel : Nat) :
     buscarDiaUtil feriado 1 z fuel ≥ z := by
   induction fuel generalizing z with
@@ -377,6 +383,75 @@ theorem versao_inaplicavel_a_partir_termino
   unfold versaoVigenteEm
   have hnot : ¬ diaFato < fim := by omega
   simp [hfim, hnot]
+
+def emIntervaloHalfOpen (inicio : Int) (fim : Option Int) (dia : Int) : Bool :=
+  decide (inicio ≤ dia) &&
+  match fim with
+  | none => true
+  | some f => decide (dia < f)
+
+/-- Decide se um dispositivo está em vigor (`inicio ≤ dia < fim`) e já iniciou a produção
+de efeitos (`efeitosInicio ≤ dia`, quando distinto da vigência). -/
+def produzEfeitosEm (vigenciaInicio : Int) (vigenciaFim efeitosInicio : Option Int) (dia : Int) : Bool :=
+  emIntervaloHalfOpen vigenciaInicio vigenciaFim dia &&
+  match efeitosInicio with
+  | none => true
+  | some e => decide (e ≤ dia)
+
+/-- Garante que produzir efeitos em `dia` sempre implica vigência no intervalo semiaberto
+`[vigenciaInicio, vigenciaFim)`; não garante fidelidade da leitura textual das cláusulas
+de vigência e efeitos. -/
+theorem produzEfeitosEm_implica_vigente
+    (vigenciaInicio : Int) (vigenciaFim efeitosInicio : Option Int) (dia : Int)
+    (h : produzEfeitosEm vigenciaInicio vigenciaFim efeitosInicio dia = true) :
+    emIntervaloHalfOpen vigenciaInicio vigenciaFim dia = true := by
+  unfold produzEfeitosEm at h
+  exact (Bool.and_eq_true _ _ |>.mp h).1
+
+/-- Garante que, quando a produção de efeitos é diferida (`vigenciaInicio ≤ dia < e`) e o
+dispositivo ainda não terminou, ele vigora na data mas `produzEfeitosEm` devolve `false`. -/
+theorem vigente_sem_efeitos_antes_efeitosInicio
+    (vigenciaInicio e dia : Int) (vigenciaFim : Option Int)
+    (hini : vigenciaInicio ≤ dia) (he : dia < e)
+    (hfim : ∀ f, vigenciaFim = some f → dia < f) :
+    emIntervaloHalfOpen vigenciaInicio vigenciaFim dia = true ∧
+    produzEfeitosEm vigenciaInicio vigenciaFim (some e) dia = false := by
+  have hnot : ¬ e ≤ dia := by omega
+  cases vigenciaFim with
+  | none => simp [emIntervaloHalfOpen, produzEfeitosEm, hini, hnot]
+  | some f =>
+    have hf := hfim f rfl
+    simp [emIntervaloHalfOpen, produzEfeitosEm, hini, hf, hnot]
+
+/-- Garante que, quando a norma prevê efeitos retroativos (`e ≤ vigenciaInicio`), o dispositivo
+passa a produzir efeitos assim que entra em vigor (`vigenciaInicio ≤ dia`), mas continua sem
+produzir efeitos antes de `vigenciaInicio`. -/
+theorem produzEfeitosEm_com_efeitos_retroativos
+    (vigenciaInicio e dia : Int) (vigenciaFim : Option Int)
+    (hretro : e ≤ vigenciaInicio) :
+    (dia < vigenciaInicio → produzEfeitosEm vigenciaInicio vigenciaFim (some e) dia = false) ∧
+    (vigenciaInicio ≤ dia → (∀ f, vigenciaFim = some f → dia < f) →
+      produzEfeitosEm vigenciaInicio vigenciaFim (some e) dia = true) := by
+  constructor
+  · intro hlt
+    have hnot : ¬ vigenciaInicio ≤ dia := by omega
+    simp [produzEfeitosEm, emIntervaloHalfOpen, hnot]
+  · intro hge hfim
+    have he : e ≤ dia := by omega
+    cases vigenciaFim with
+    | none => simp [produzEfeitosEm, emIntervaloHalfOpen, hge, he]
+    | some f =>
+      have hf := hfim f rfl
+      simp [produzEfeitosEm, emIntervaloHalfOpen, hge, hf, he]
+
+/-- Garante que, encerrada a vigência em `fim`, `produzEfeitosEm` devolve `false` para todo
+`dia ≥ fim`, independentemente de `efeitosInicio`. -/
+theorem produzEfeitosEm_false_a_partir_termino
+    (vigenciaInicio fim dia : Int) (efeitosInicio : Option Int)
+    (h : fim ≤ dia) :
+    produzEfeitosEm vigenciaInicio (some fim) efeitosInicio dia = false := by
+  have hnot : ¬ dia < fim := by omega
+  simp [produzEfeitosEm, emIntervaloHalfOpen, hnot]
 
 /-! ## Intervalos inteiros (`faixas-*` e `condicao-impossivel`) -/
 

@@ -7,8 +7,8 @@
 use nucleo_legal::{bissexto, dias_no_mes, satisfaz, Lado};
 pub use nucleo_legal::{
     data_valida, dias, em_intervalo_half_open, intervalo_buraco, intervalo_intersecao,
-    intervalo_vazio, mais_restritivo, satisfaz_intervalo, somar_meses, vacatio_dias, Extremo,
-    ANO_MAX, ANO_MIN,
+    intervalo_vazio, mais_restritivo, primeiro_dia_mes_subsequente, produz_efeitos_em,
+    satisfaz_intervalo, somar_meses, vacatio_dias, Extremo, ANO_MAX, ANO_MIN,
 };
 
 pub const fn civil(z: i64) -> (i64, i64, i64) {
@@ -159,6 +159,12 @@ pub const fn inicio_apos_meses_dia(z: i64, meses: i64) -> i64 {
 
 pub const fn inicio_apos_anos_dia(z: i64, anos: i64) -> i64 {
     inicio_apos_meses_dia(z, anos * 12)
+}
+
+pub const fn primeiro_dia_mes_subsequente_dia(z: i64, meses: i64) -> i64 {
+    let (a, m, _) = civil(z);
+    let (na, nm, nd) = primeiro_dia_mes_subsequente(a, m, meses);
+    dias(na, nm, nd)
 }
 
 pub fn iso(z: i64) -> String {
@@ -599,5 +605,44 @@ mod tests {
         assert_eq!(intervalo_buraco(Some((10, true)), Some((10, false))), None);
         assert!(satisfaz_intervalo(6, Some((5, false)), Some((10, true))));
         assert!(!satisfaz_intervalo(5, Some((5, false)), Some((10, true))));
+        assert_eq!(primeiro_dia_mes_subsequente(2025, 1, 4), (2025, 5, 1));
+        assert_eq!(primeiro_dia_mes_subsequente(2025, 10, 4), (2026, 2, 1));
+        assert_eq!(
+            primeiro_dia_mes_subsequente_dia(dias(2025, 1, 16), 4),
+            dias(2025, 5, 1)
+        );
+        let pub_214 = dias(2025, 1, 16);
+        let ef_2026 = dias(2026, 1, 1);
+        let rev_227 = dias(2026, 1, 14);
+        assert!(!produz_efeitos_em(
+            pub_214,
+            Some(rev_227),
+            Some(ef_2026),
+            pub_214
+        ));
+        assert!(produz_efeitos_em(
+            pub_214,
+            Some(rev_227),
+            Some(ef_2026),
+            ef_2026
+        ));
+        assert!(!produz_efeitos_em(
+            pub_214,
+            Some(rev_227),
+            Some(ef_2026),
+            rev_227
+        ));
+        assert!(produz_efeitos_em(
+            pub_214,
+            None,
+            Some(dias(2025, 1, 1)),
+            pub_214
+        ));
+        assert!(!produz_efeitos_em(
+            pub_214,
+            None,
+            Some(dias(2025, 1, 1)),
+            dias(2025, 1, 10)
+        ));
     }
 }

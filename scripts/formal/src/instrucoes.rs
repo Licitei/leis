@@ -82,10 +82,17 @@ fn inicio_estrutural(t: &str) -> bool {
         || (RE_INICIO_PAR.is_match(t) && !RE_PAR_REMISSIVO.is_match(t))
         || RE_INICIO_INC.is_match(t)
         || RE_INICIO_ALI.is_match(t)
+        || t.starts_with(['“', '‘'])
+        || RE_CABECALHO_BLOCO.is_match(t)
 }
 
 fn linha_so_reticencias(t: &str) -> bool {
     t.matches("....").count() > 0 && t.chars().all(|c| c == '.' || c.is_whitespace())
+}
+
+fn linha_reticencias_fecho(t: &str) -> bool {
+    let limpo = limpar_citado(t).replace(['’', '\''], "");
+    linha_so_reticencias(limpo.trim())
 }
 
 pub fn juntar_linhas(texto: &str) -> Vec<String> {
@@ -97,7 +104,7 @@ pub fn juntar_linhas(texto: &str) -> Vec<String> {
         if ruido_pdf(t) {
             continue;
         }
-        if linha_so_reticencias(t) {
+        if linha_so_reticencias(t) || linha_reticencias_fecho(t) {
             if !atual.trim().is_empty() {
                 out.push(atual.trim().to_string());
             }
@@ -134,6 +141,37 @@ static RE_NOVO_BLOCO_ART: LazyLock<Regex> =
 
 fn novo_bloco_art(s: &str) -> bool {
     RE_NOVO_BLOCO_ART.is_match(s) || (RE_ART_BLOCO.is_match(s) && s.contains("...."))
+}
+
+fn continua_bloco_citado(prox: &str, artigo_pl: Option<u32>) -> bool {
+    if novo_bloco_art(prox)
+        || prox.trim_start().starts_with(['“', '"', '‘'])
+        || linha_so_reticencias(prox)
+        || linha_reticencias_fecho(prox)
+    {
+        return true;
+    }
+    if RE_COMANDO.is_match(prox) {
+        return false;
+    }
+    let low = prox.to_lowercase();
+    if low.contains("entra em vigor")
+        || low.contains("revogam-se")
+        || low.contains("fica revogad")
+        || low.contains("ficam revogad")
+    {
+        return false;
+    }
+    if let Some(c) = RE_ART_BLOCO.captures(prox) {
+        let num = sem_milhar(&c[1]);
+        if c.get(2).is_some() {
+            return true;
+        }
+        if let Some(pl) = artigo_pl {
+            return num != pl + 1 && num != pl;
+        }
+    }
+    false
 }
 static RE_ART_BLOCO: LazyLock<Regex> = LazyLock::new(|| {
     crate::compilar_regex(
@@ -246,10 +284,33 @@ fn limpar_citado(s: &str) -> String {
     t.split_whitespace().collect::<Vec<_>>().join(" ")
 }
 
+static RE_CABECALHO_BLOCO: LazyLock<Regex> = LazyLock::new(|| {
+    crate::compilar_regex(
+        r#"^["“”]?\s*(?:ANEXO|CAP[ÍI]TULO|T[ÍI]TULO|SE[ÇC][ÃA]O|SUBSE[ÇC][ÃA]O|LIVRO)\b"#,
+    )
+});
+
 pub fn parse_bloco(linhas: &[String], linha_base: usize) -> Vec<DispositivoInstrucao> {
     let mut cur = CursorBloco::default();
     let mut out: Vec<DispositivoInstrucao> = Vec::new();
+    let mut em_citacao_aninhada = false;
+    let mut em_cabecalho_agrupamento = false;
     for (j, bruta) in linhas.iter().enumerate() {
+        let trim_bruta = bruta.trim();
+        if trim_bruta.starts_with('‘') {
+            em_citacao_aninhada = !trim_bruta.contains('’');
+            continue;
+        }
+        if em_citacao_aninhada {
+            if trim_bruta.contains('’') || trim_bruta.starts_with(['“', '"']) {
+                em_citacao_aninhada = false;
+                if !trim_bruta.starts_with(['“', '"']) {
+                    continue;
+                }
+            } else {
+                continue;
+            }
+        }
         let s = limpar_citado(bruta);
         if s.is_empty() {
             continue;
@@ -260,9 +321,15 @@ pub fn parse_bloco(linhas: &[String], linha_base: usize) -> Vec<DispositivoInstr
             }
             continue;
         }
+        if RE_CABECALHO_BLOCO.is_match(&s) {
+            cur = CursorBloco::default();
+            em_cabecalho_agrupamento = true;
+            continue;
+        }
         let reticencias = s.matches("....").count() > 0;
         let vetado = s.to_uppercase().contains("(VETADO)");
         if let Some(cam) = cur.ler(&s) {
+            em_cabecalho_agrupamento = false;
             out.push(DispositivoInstrucao {
                 caminho: cam,
                 texto: s,
@@ -271,11 +338,13 @@ pub fn parse_bloco(linhas: &[String], linha_base: usize) -> Vec<DispositivoInstr
                 reticencias_apos: false,
                 vetado,
             });
-        } else if let Some(ult) = out.last_mut() {
-            if !ult.texto.is_empty() {
-                ult.texto.push(' ');
+        } else if !em_cabecalho_agrupamento {
+            if let Some(ult) = out.last_mut() {
+                if !ult.texto.is_empty() {
+                    ult.texto.push(' ');
+                }
+                ult.texto.push_str(&s);
             }
-            ult.texto.push_str(&s);
         }
     }
     out
@@ -598,12 +667,159 @@ fn caminhos_revogados_multilinha(prefixo: &str) -> Vec<String> {
     out
 }
 
+static RE_SUBITEM_ART_FINAL: LazyLock<Regex> = LazyLock::new(|| {
+    crate::compilar_regex(
+        r"(?i)(?:,\s*ambos\s+)?d[oa]\s+(?:caput\s+d[oa]\s+)?art(?:igo)?\.?\s*(\d{1,3}(?:\.\d{3})+|\d+)(?:º|°)?(?:[-–]([A-Z]{1,2}))?",
+    )
+});
+static RE_SUBITEM_SO_ART: LazyLock<Regex> = LazyLock::new(|| {
+    crate::compilar_regex(
+        r"(?i)\bart(?:igo)?\.?\s*(\d{1,3}(?:\.\d{3})+|\d+)(?:º|°)?(?:[-–]([A-Z]{1,2}))?",
+    )
+});
+static RE_SUBITEM_ALINEA: LazyLock<Regex> =
+    LazyLock::new(|| crate::compilar_regex(r#"(?i)\bal[íi]nea\s+[“"']?([a-z])[”"']?"#));
+static RE_SPLIT_SUBCLAUSULA: LazyLock<Regex> =
+    LazyLock::new(|| crate::compilar_regex(r"(?i)\s+e\s+(?:os?|as?)\s+"));
+
+fn caminhos_clausula_sob_artigo(base: &str, clausula: &str) -> Vec<String> {
+    let lower = clausula.to_lowercase();
+    let par_unico = lower.contains("parágrafo único") || lower.contains("paragrafo unico");
+    let pos_par = lower.find('§');
+    let pos_inc = lower.find("inciso");
+    let pos_ali = lower.find("alínea").or_else(|| lower.find("alinea"));
+
+    let pars: Vec<String> = if par_unico {
+        vec!["unico".into()]
+    } else if let Some(p) = pos_par {
+        expandir_numeros_lista(&clausula[p..])
+            .into_iter()
+            .map(|n| n.to_string())
+            .collect()
+    } else {
+        Vec::new()
+    };
+
+    let incs: Vec<u32> = pos_inc.map_or_else(Vec::new, |p| {
+        let fim = pos_par.filter(|&pp| pp > p).unwrap_or(clausula.len());
+        expandir_romanos_lista(&clausula[p..fim])
+    });
+
+    let alis: Vec<String> = if pos_ali.is_some() {
+        RE_SUBITEM_ALINEA
+            .captures_iter(clausula)
+            .map(|c| c[1].to_lowercase())
+            .collect()
+    } else {
+        Vec::new()
+    };
+
+    let mut bases = if pars.is_empty() {
+        vec![base.to_string()]
+    } else {
+        pars.iter().map(|p| format!("{base}/par:{p}")).collect()
+    };
+    if !incs.is_empty() {
+        let mut novos = Vec::new();
+        for b in &bases {
+            for i in &incs {
+                novos.push(format!("{b}/inc:{i}"));
+            }
+        }
+        bases = novos;
+    }
+    if !alis.is_empty() {
+        let mut novos = Vec::new();
+        for b in &bases {
+            for a in &alis {
+                novos.push(format!("{b}/ali:{a}"));
+            }
+        }
+        bases = novos;
+    }
+    bases
+}
+
+pub fn caminhos_subitem_revogado(subitem: &str) -> Vec<String> {
+    let t = subitem
+        .trim()
+        .trim_start_matches(|c: char| c.is_ascii_lowercase())
+        .trim_start_matches([')', '.', ' '])
+        .trim_end_matches([';', '.', ' ']);
+    if t.to_lowercase().contains("anexo ") {
+        return Vec::new();
+    }
+    if let Some(m) = RE_SUBITEM_ART_FINAL.captures_iter(t).last() {
+        let Some(m0) = m.get(0) else {
+            return Vec::new();
+        };
+        let art = chave(sem_milhar(&m[1]), m.get(2).map(|x| x.as_str()));
+        let base = format!("art:{art}");
+        let prefixo = t[..m0.start()].trim();
+        let mut out = Vec::new();
+        for parte in RE_SPLIT_SUBCLAUSULA.split(prefixo) {
+            let p = parte.trim();
+            if p.is_empty() {
+                continue;
+            }
+            out.extend(caminhos_clausula_sob_artigo(&base, p));
+        }
+        return out;
+    }
+    if let Some(m) = RE_SUBITEM_SO_ART.captures(t) {
+        let art = chave(sem_milhar(&m[1]), m.get(2).map(|x| x.as_str()));
+        return vec![format!("art:{art}")];
+    }
+    Vec::new()
+}
+
 fn instrucao_revogacao_item(
     item: &str,
     linha: usize,
     ordem: usize,
     artigo_pl: Option<String>,
 ) -> Option<Instrucao> {
+    if let Some((cabeca, corpo)) = item.split_once(':') {
+        let lower_cab = cabeca.to_lowercase();
+        if lower_cab.contains("seguintes dispositivos") {
+            let a = RE_REVOGA_ALVO.captures_iter(cabeca).last()?;
+            let alvo = alvo(&a);
+            let mut cams = Vec::new();
+            for sub in corpo.split(';') {
+                let s = sub.trim();
+                if s.is_empty() {
+                    continue;
+                }
+                let s = s.strip_prefix("e ").unwrap_or(s);
+                cams.extend(caminhos_subitem_revogado(s));
+            }
+            cams.sort();
+            cams.dedup();
+            if cams.is_empty() {
+                return None;
+            }
+            let dispositivos = cams
+                .into_iter()
+                .map(|caminho| DispositivoInstrucao {
+                    caminho,
+                    texto: String::new(),
+                    linha,
+                    reticencias: false,
+                    reticencias_apos: false,
+                    vetado: false,
+                })
+                .collect();
+            return Some(Instrucao {
+                ordem,
+                artigo_pl,
+                operacao: OperacaoInstrucao::Revogacao,
+                alvo,
+                comando: item.trim().to_string(),
+                dispositivos,
+                linha,
+            });
+        }
+    }
     let mut alvos = RE_REVOGA_ALVO.captures_iter(item).collect::<Vec<_>>();
     let a = alvos.pop()?;
     let alvo = alvo(&a);
@@ -768,6 +984,11 @@ pub fn extrair(texto: &str) -> Vec<Instrucao> {
         if let Some(c) = RE_COMANDO.captures(ln) {
             let alvo = alvo(&c);
             let modo = c.name("modo").map_or("", |m| m.as_str());
+            let artigo_pl_num = c
+                .name("artigo")
+                .and_then(|m| RE_ART_PL.captures(m.as_str()))
+                .or_else(|| RE_ART_PL.captures(ln))
+                .and_then(|x| x[1].parse::<u32>().ok());
             let mut bloco = Vec::new();
             let mut j = i + 1;
             while j < linhas.len() {
@@ -776,10 +997,7 @@ pub fn extrair(texto: &str) -> Vec<Instrucao> {
                 bloco.push(b);
                 j += 1;
                 if fecha {
-                    if j < linhas.len()
-                        && (novo_bloco_art(&linhas[j])
-                            || linhas[j].trim_start().starts_with(['“', '"']))
-                    {
+                    if j < linhas.len() && continua_bloco_citado(&linhas[j], artigo_pl_num) {
                         continue;
                     }
                     break;
@@ -1196,5 +1414,84 @@ mod tests {
             }),
             "{ins:?}"
         );
+    }
+
+    #[test]
+    fn lc227_extrai_alteracoes_e_revogacoes_sobre_lc214() {
+        let t = include_str!("../../../federal/br-federal-lei-complementar-2026-01-13-227.md");
+        let ins = extrair(t);
+        let alt214 = ins
+            .iter()
+            .find(|x| {
+                x.operacao == OperacaoInstrucao::NovaRedacao
+                    && alvo_casa_norma_id("br-federal-lei-complementar-2025-01-16-214", &x.alvo)
+            })
+            .unwrap_or_else(|| panic!("alteração da LC 214 ausente"));
+        let cams_alt: Vec<_> = alt214
+            .dispositivos
+            .iter()
+            .filter(|d| !d.reticencias)
+            .map(|d| d.caminho.as_str())
+            .collect();
+        for esperado in [
+            "art:3/par:3",
+            "art:7-A",
+            "art:341-C",
+            "art:344/par:unico/inc:4",
+            "art:348/par:3",
+            "art:348/par:4",
+            "art:482-A",
+            "art:544/inc:3",
+        ] {
+            assert!(
+                cams_alt.contains(&esperado),
+                "{esperado} ausente nas alterações da LC 227"
+            );
+        }
+        let art544_iii = alt214
+            .dispositivos
+            .iter()
+            .find(|d| d.caminho == "art:544/inc:3")
+            .unwrap_or_else(|| panic!("art:544/inc:3 ausente"));
+        assert!(
+            art544_iii.texto.contains("168 a 171") && !art544_iii.texto.contains("ANEXO VII"),
+            "{}",
+            art544_iii.texto
+        );
+
+        let rev214 = ins
+            .iter()
+            .find(|x| {
+                x.operacao == OperacaoInstrucao::Revogacao
+                    && alvo_casa_norma_id("br-federal-lei-complementar-2025-01-16-214", &x.alvo)
+            })
+            .unwrap_or_else(|| panic!("revogação da LC 214 ausente"));
+        let cams_rev: Vec<_> = rev214
+            .dispositivos
+            .iter()
+            .map(|d| d.caminho.as_str())
+            .collect();
+        for esperado in [
+            "art:11/par:8",
+            "art:22/par:8",
+            "art:22/par:9",
+            "art:26/par:7",
+            "art:64/par:5/inc:1/ali:b",
+            "art:64/par:7",
+            "art:201/inc:2/ali:c",
+            "art:217",
+            "art:350/par:3/inc:1",
+            "art:481/par:3",
+            "art:481/par:6",
+            "art:481/par:10",
+            "art:482/par:2/inc:1",
+            "art:482/par:5",
+            "art:542/inc:36/ali:i",
+        ] {
+            assert!(
+                cams_rev.contains(&esperado),
+                "{esperado} ausente em {cams_rev:?}"
+            );
+        }
     }
 }
