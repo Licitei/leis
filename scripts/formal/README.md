@@ -135,7 +135,7 @@ AENEAS_DIR=/caminho/do/release/aeneas python3 scripts/formal/lean-aeneas/gerar.p
 (cd scripts/formal/lean-aeneas && lake exe cache get && lake build)
 ```
 
-Os 66 enunciados protegidos dos cinco módulos jurídicos cobertos pelo
+Os enunciados protegidos dos cinco módulos jurídicos cobertos pelo
 `comparator.json` ficam em `scripts/formal/lean/Formal/Enunciados/` e são
 conferidos contra `Formal` por `lake comparator`
 (`permitted_axioms = ["propext", "Quot.sound", "Classical.choice"]`, sem
