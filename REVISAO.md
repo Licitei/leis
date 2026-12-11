@@ -117,6 +117,35 @@ Referências do projeto: [`scripts/formal/README.md`](scripts/formal/README.md),
 [`scripts/formal/EXPERIMENTOS.md`](scripts/formal/EXPERIMENTOS.md) e
 [`DIVULGACAO.md`](DIVULGACAO.md).
 
+## Resumo da 1ª rodada (2026-12-10)
+
+A 1ª rodada cega A/B sobre as 10 regras de `regrasTransicao` (confrontando
+[`results/regras-pt.md`](results/regras-pt.md) com os textos oficiais da
+EC 132/2023 e da LC 214/2025 baixados do Planalto em `2026-12-10`) produziu
+**20 leituras** registradas em
+[`scripts/formal/avaliacao/revisoes.jsonl`](scripts/formal/avaliacao/revisoes.jsonl):
+
+- **9 regras** obtiveram consenso A+B `conforme` (`ec132-adct125-ibs`,
+  `ec132-adct125-cbs`, `ec132-adct127-ibs-est`, `ec132-adct127-ibs-mun`,
+  `lc214-art343`, `lc214-art344-est`, `lc214-art344-mun`, `lc214-art346`,
+  `lc214-art347`), ficando elegíveis para a etiqueta `revisado-por-ia` quando
+  validadas com `--textos-oficiais`;
+- **1 regra** (`ec132-adct127-pu-cbs`) apresentou divergência entre a leitura A
+  e a leitura B e permanece bloqueada abaixo.
+
+Reafirma-se que a etiqueta `revisado-por-ia` **não é prova formal** nem
+constitui revisão humana ou jurídica.
+
 ## Itens abertos e divergências
 
-_Nenhum item aberto até o momento: aguardando a geração de `results/regras-pt.md` e a execução da primeira rodada A/B._
+- **`ec132-adct127-pu-cbs`** (ADCT, art. 127, caput e parágrafo único — EC 132/2023):
+  - **Leitura A (`opencode-go/gpt-6-luna`):** `divergente` — o parágrafo único
+    do art. 127 do ADCT determina que *"a alíquota da contribuição prevista no
+    art. 195, V, da Constituição Federal, será reduzida em 0,1 (um décimo)
+    ponto percentual"*, sem identificá-la expressamente como *"alíquota de
+    referência"* (expressão usada na tradução da regra codificada).
+  - **Leitura B (`opencode-go/deepseek-v4-pro`):** `conforme` — entendeu que a
+    regra captura a redução de 0,1 ponto percentual da CBS em 2027–2028.
+  - **Estado:** **bloqueada** para a etiqueta `revisado-por-ia` até resolução
+    (ajustar a regra em novo PR ou registrar decisão fundamentada seguida de
+    nova rodada A/B).

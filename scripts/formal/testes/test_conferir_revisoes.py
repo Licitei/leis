@@ -77,13 +77,17 @@ def run_cli(arquivo: Path, *args: str) -> subprocess.CompletedProcess[str]:
     )
 
 
-class TestRevisaoDocEEsqueleto(unittest.TestCase):
-    def test_arquivos_existem_e_jsonl_inicialmente_vazio(self) -> None:
+class TestRevisaoDocERodada1(unittest.TestCase):
+    def test_arquivos_existem_e_rodada1_registrada(self) -> None:
         self.assertTrue(REVISAO_MD.is_file(), "REVISAO.md deve existir na raiz")
         self.assertTrue(REVISOES_JSONL.is_file(), "revisoes.jsonl deve existir")
         self.assertTrue(SCRIPT.is_file(), "conferir_revisoes.py deve existir")
         linhas = [l for l in REVISOES_JSONL.read_text(encoding="utf-8").splitlines() if l.strip()]
-        self.assertEqual(linhas, [], "revisoes.jsonl inicial deve ter 0 linhas")
+        self.assertEqual(
+            len(linhas),
+            20,
+            "revisoes.jsonl deve conter as 20 leituras da 1ª rodada (10 regras × A/B)",
+        )
 
     def test_conferir_repo_padrao_passa(self) -> None:
         proc = subprocess.run(
@@ -93,7 +97,9 @@ class TestRevisaoDocEEsqueleto(unittest.TestCase):
             cwd=RAIZ,
         )
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+        self.assertIn("20 leitura(s), 10 regra(s)", proc.stdout)
         self.assertIn("0 erro(s)", proc.stdout)
+        self.assertIn("BLOQUEADA (ec132-adct127-pu-cbs)", proc.stdout)
 
     def test_declaracoes_obrigatorias_em_revisao_md(self) -> None:
         texto = REVISAO_MD.read_text(encoding="utf-8")
@@ -125,11 +131,14 @@ class TestRevisaoDocEEsqueleto(unittest.TestCase):
         for v in ("conforme", "divergente", "ambiguo"):
             self.assertIn(v, texto)
 
-        # Secao explicita de itens abertos / divergencias inicialmente vazia
+        # Secao explicita de itens abertos / divergencias com o item da 1ª rodada
         self.assertIn("## Itens abertos e divergências", texto)
         pos_secao = texto.index("## Itens abertos e divergências")
         cauda = texto[pos_secao:]
-        self.assertIn("nenhum item aberto", cauda.lower())
+        self.assertIn("ec132-adct127-pu-cbs", cauda)
+        self.assertIn("bloqueada", cauda.lower())
+        self.assertIn("divergente", cauda.lower())
+        self.assertIn("conforme", cauda.lower())
 
     def test_revisao_md_sem_termos_proibidos_e_links_validos(self) -> None:
         texto = REVISAO_MD.read_text(encoding="utf-8")
