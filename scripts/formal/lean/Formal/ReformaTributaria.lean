@@ -1,10 +1,12 @@
 import Init.Omega
 import Lean.Elab.Tactic.Decide
 import Formal.Auditoria
+import Formal.Cond
 import Formal.Nucleo
 
 namespace Formal.ReformaTributaria
 
+open Formal.Cond
 open Formal.Nucleo
 
 inductive TributoTransicao where
@@ -23,50 +25,308 @@ structure FatoTransicao where
   ano : Int
   combustivelRegimeEspecifico : Bool
 
-def regraTransicao (id : String) (fonte : Fonte) (t : TributoTransicao)
+def tributoValor : TributoTransicao → Valor
+  | .ibsEstadual => .simbolo "ibs_estadual" "IBS estadual"
+  | .ibsMunicipal => .simbolo "ibs_municipal" "IBS municipal"
+  | .cbs => .simbolo "cbs" "CBS"
+
+def campoTributo : Campo FatoTransicao := {
+  id := "tributo"
+  rotulo := "o tributo"
+  ler := fun x => tributoValor x.tributo
+}
+
+def campoAno : Campo FatoTransicao := {
+  id := "ano"
+  rotulo := "o ano do fato gerador"
+  ler := fun x => .inteiro x.ano
+}
+
+def campoCombustivel : Campo FatoTransicao := {
+  id := "combustivel_regime_especifico"
+  rotulo := "a operação envolve combustível sujeito ao regime específico (LC 214, arts. 172 a 180)"
+  ler := fun x => .booleano x.combustivelRegimeEspecifico
+}
+
+def condTransicao (t : TributoTransicao) (anoIni anoFim : Int)
+    (excetoCombustivel : Bool := false) : Cond FatoTransicao :=
+  let cTributo := Cond.cmp .eq (.campo campoTributo) (.constante (tributoValor t))
+  let cAno :=
+    if anoIni == anoFim then
+      Cond.cmp .eq (.campo campoAno) (.constante (.inteiro anoIni))
+    else
+      Cond.e
+        (.cmp .ge (.campo campoAno) (.constante (.inteiro anoIni)))
+        (.cmp .le (.campo campoAno) (.constante (.inteiro anoFim)))
+  let base := Cond.e cTributo cAno
+  if excetoCombustivel then
+    Cond.e base (.nao (.cmp .eq (.campo campoCombustivel) (.constante (.booleano true))))
+  else
+    base
+
+def aplicaTransicaoLegado (t : TributoTransicao) (anoIni anoFim : Int)
+    (excetoCombustivel : Bool) (x : FatoTransicao) : Bool :=
+  decide (x.tributo = t) && decide (anoIni ≤ x.ano) && decide (x.ano ≤ anoFim) &&
+    !(excetoCombustivel && x.combustivelRegimeEspecifico)
+
+def regraTransicaoLegado (id : String) (fonte : Fonte) (t : TributoTransicao)
     (anoIni anoFim : Int) (v : Aliquota) (excetoCombustivel : Bool := false) :
     Regra FatoTransicao Aliquota := {
   id := id
   fonte := fonte
   forca := .estrita
-  aplica := fun x =>
-    decide (x.tributo = t) && decide (anoIni ≤ x.ano) && decide (x.ano ≤ anoFim) &&
-      !(excetoCombustivel && x.combustivelRegimeEspecifico)
+  aplica := aplicaTransicaoLegado t anoIni anoFim excetoCombustivel
   conclusao := fun _ => v
 }
 
-def regrasTransicao : List (Regra FatoTransicao Aliquota) := [
+def regraTransicao (id : String) (fonte : Fonte) (t : TributoTransicao)
+    (anoIni anoFim : Int) (v : Aliquota) (excetoCombustivel : Bool := false)
+    (foraDoModelo : List ClausulaForaDoModelo := []) :
+    RegraCond FatoTransicao Aliquota := {
+  id := id
+  fonte := fonte
+  forca := .estrita
+  cond := condTransicao t anoIni anoFim excetoCombustivel
+  conclusao := v
+  foraDoModelo := foraDoModelo
+}
+
+def regrasTransicaoCond : List (RegraCond FatoTransicao Aliquota) := [
   regraTransicao "ec132-adct125-ibs"
     ⟨"federal/br-federal-emenda-constitucional-2023-12-20-132.md", "art. 2º (ADCT, art. 125, caput)", 599, 599⟩
-    .ibsEstadual 2026 2026 (.fixa 10),
+    .ibsEstadual 2026 2026 (.fixa 10)
+    (foraDoModelo := [
+      ⟨"e a contribuição prevista no art. 195, V, ambos da Constituição Federal, será cobrada à alíquota de 0,9% (nove décimos por cento)",
+       "Modelada separadamente na regra ec132-adct125-cbs, porque cada regra em regrasTransicao decide um tributo por vez."⟩,
+      ⟨"ADCT, art. 125, §§ 1º e 2º (compensação do montante recolhido com PIS/Cofins ou outro tributo federal e ressarcimento em até 60 dias)",
+       "Fora do escopo de regrasTransicao, que modela apenas a alíquota nominal por tributo e ano; compensação com PIS/Cofins aparece parcialmente em Formal.CenariosReforma."⟩,
+      ⟨"ADCT, art. 125, § 3º, I e II (destinação da arrecadação ao Comitê Gestor do IBS e ao Fundo de Compensação de Benefícios Fiscais do ICMS)",
+       "Regra orçamentária de destinação de receita, não representada em FatoTransicao nem em Aliquota."⟩,
+      ⟨"ADCT, art. 125, § 4º (dispensa de recolhimento para sujeitos passivos que cumprirem obrigações acessórias, nos termos de lei complementar)",
+       "Condição operacional de dispensa de recolhimento fora do modelo de alíquota nominal em regrasTransicao (tratada em Formal.CenariosReforma)."⟩
+    ]),
   regraTransicao "ec132-adct125-cbs"
     ⟨"federal/br-federal-emenda-constitucional-2023-12-20-132.md", "art. 2º (ADCT, art. 125, caput)", 599, 599⟩
-    .cbs 2026 2026 (.fixa 90),
+    .cbs 2026 2026 (.fixa 90)
+    (foraDoModelo := [
+      ⟨"o imposto previsto no art. 156-A será cobrado à alíquota estadual de 0,1% (um décimo por cento)",
+       "Modelado separadamente na regra ec132-adct125-ibs, porque cada regra em regrasTransicao decide um tributo por vez."⟩,
+      ⟨"ADCT, art. 125, §§ 1º e 2º (compensação do montante recolhido com PIS/Cofins ou outro tributo federal e ressarcimento em até 60 dias)",
+       "Fora do escopo de regrasTransicao, que modela apenas a alíquota nominal por tributo e ano; compensação com PIS/Cofins aparece parcialmente em Formal.CenariosReforma."⟩,
+      ⟨"ADCT, art. 125, § 4º (dispensa de recolhimento para sujeitos passivos que cumprirem obrigações acessórias, nos termos de lei complementar)",
+       "Condição operacional de dispensa de recolhimento fora do modelo de alíquota nominal em regrasTransicao (tratada em Formal.CenariosReforma)."⟩
+    ]),
   regraTransicao "ec132-adct127-ibs-est"
     ⟨"federal/br-federal-emenda-constitucional-2023-12-20-132.md", "art. 2º (ADCT, art. 127, caput)", 629, 629⟩
-    .ibsEstadual 2027 2028 (.fixa 5),
+    .ibsEstadual 2027 2028 (.fixa 5)
+    (foraDoModelo := [
+      ⟨"e à alíquota municipal de 0,05% (cinco centésimos por cento)",
+       "Modelada separadamente na regra ec132-adct127-ibs-mun, porque cada regra em regrasTransicao decide um tributo por vez."⟩,
+      ⟨"ADCT, art. 127, parágrafo único (redução em 0,1 ponto percentual na alíquota da contribuição prevista no art. 195, V)",
+       "Modelado separadamente na regra ec132-adct127-pu-cbs."⟩,
+      ⟨"Remissões materiais ao art. 156-A da Constituição Federal (base de cálculo, não cumulatividade, regimes diferenciados e específicos)",
+       "FatoTransicao não modela base de cálculo, créditos nem regimes diferenciados; fixa apenas a alíquota nominal de transição."⟩
+    ]),
   regraTransicao "ec132-adct127-ibs-mun"
     ⟨"federal/br-federal-emenda-constitucional-2023-12-20-132.md", "art. 2º (ADCT, art. 127, caput)", 629, 629⟩
-    .ibsMunicipal 2027 2028 (.fixa 5),
+    .ibsMunicipal 2027 2028 (.fixa 5)
+    (foraDoModelo := [
+      ⟨"à alíquota estadual de 0,05% (cinco centésimos por cento)",
+       "Modelada separadamente na regra ec132-adct127-ibs-est, porque cada regra em regrasTransicao decide um tributo por vez."⟩,
+      ⟨"ADCT, art. 127, parágrafo único (redução em 0,1 ponto percentual na alíquota da contribuição prevista no art. 195, V)",
+       "Modelado separadamente na regra ec132-adct127-pu-cbs."⟩,
+      ⟨"Remissões materiais ao art. 156-A da Constituição Federal (base de cálculo, não cumulatividade, regimes diferenciados e específicos)",
+       "FatoTransicao não modela base de cálculo, créditos nem regimes diferenciados; fixa apenas a alíquota nominal de transição."⟩
+    ]),
   regraTransicao "ec132-adct127-pu-cbs"
     ⟨"federal/br-federal-emenda-constitucional-2023-12-20-132.md", "art. 2º (ADCT, art. 127, caput e parágrafo único)", 629, 631⟩
-    .cbs 2027 2028 (.referenciaMenos 10),
+    .cbs 2027 2028 (.referenciaMenos 10)
+    (foraDoModelo := [
+      ⟨"o imposto previsto no art. 156-A da Constituição Federal será cobrado à alíquota estadual de 0,05% (cinco centésimos por cento) e à alíquota municipal de 0,05% (cinco centésimos por cento)",
+       "Modelado separadamente nas regras ec132-adct127-ibs-est e ec132-adct127-ibs-mun; o caput integra a fonte apenas para ancorar o período (2027 e 2028)."⟩,
+      ⟨"Fixação numérica da alíquota de referência da CBS (ADCT, art. 130, I — resolução do Senado Federal)",
+       "A conclusão usa o termo simbólico Aliquota.referenciaMenos 10 sem fixar o valor numérico da alíquota de referência, que depende de ato futuro do Senado."⟩,
+      ⟨"Ausência de exceção expressa para combustíveis em regime específico no ADCT, art. 127, parágrafo único",
+       "O modelo reproduz a literalidade do ADCT sem exceção de combustíveis (diferente da LC 214, art. 347) e não julga constitucionalidade."⟩
+    ]),
   regraTransicao "lc214-art343"
     ⟨"federal/br-federal-lei-complementar-2025-01-16-214.md", "art. 343, caput", 5409, 5409⟩
-    .ibsEstadual 2026 2026 (.fixa 10),
+    .ibsEstadual 2026 2026 (.fixa 10)
+    (foraDoModelo := [
+      ⟨"Em relação aos fatos geradores ocorridos de 1º de janeiro a 31 de dezembro de 2026 (granularidade por data do fato gerador)",
+       "FatoTransicao representa apenas o ano civil inteiro (ano = 2026), sem modelar data exata nem critérios de ocorrência do fato gerador."⟩,
+      ⟨"LC 214, art. 343, parágrafo único, I e II (destinação da arrecadação ao Comitê Gestor do IBS e ao Fundo de Compensação de Benefícios Fiscais do ICMS)",
+       "Regra orçamentária de destinação da receita, fora do escopo do modelo de alíquotas."⟩,
+      ⟨"LC 214, art. 348 (compensação com PIS/Cofins, ressarcimento, dispensa de recolhimento e exclusão do Simples Nacional e de combustíveis em 2026)",
+       "Disposições comuns de 2026 ficam fora das condições de regrasTransicao (tratadas parcialmente em Formal.CenariosReforma)."⟩
+    ]),
   regraTransicao "lc214-art344-est"
     ⟨"federal/br-federal-lei-complementar-2025-01-16-214.md", "art. 344, caput", 5417, 5417⟩
-    .ibsEstadual 2027 2028 (.fixa 5),
+    .ibsEstadual 2027 2028 (.fixa 5)
+    (foraDoModelo := [
+      ⟨"e à alíquota municipal de 0,05% (cinco centésimos por cento)",
+       "Modelada separadamente na regra lc214-art344-mun, porque cada regra em regrasTransicao decide um tributo por vez."⟩,
+      ⟨"Em relação aos fatos geradores ocorridos de 1º de janeiro de 2027 a 31 de dezembro de 2028 (granularidade por data do fato gerador)",
+       "FatoTransicao representa apenas o ano civil inteiro (2027 <= ano <= 2028), sem modelar data exata nem critérios de ocorrência do fato gerador."⟩,
+      ⟨"LC 214, art. 344, parágrafo único, I (aplicação com a respectiva redução nas operações sujeitas a alíquota reduzida em regimes diferenciados)",
+       "Regimes diferenciados e percentuais de redução não existem em FatoTransicao."⟩,
+      ⟨"LC 214, art. 344, parágrafo único, II e III (bases de cálculo dos regimes específicos e incidência sobre o valor da operação para combustíveis dos arts. 172 a 180)",
+       "Base de cálculo e momento de incidência estão fora do modelo de alíquota nominal em regrasTransicao."⟩
+    ]),
   regraTransicao "lc214-art344-mun"
     ⟨"federal/br-federal-lei-complementar-2025-01-16-214.md", "art. 344, caput", 5417, 5417⟩
-    .ibsMunicipal 2027 2028 (.fixa 5),
+    .ibsMunicipal 2027 2028 (.fixa 5)
+    (foraDoModelo := [
+      ⟨"à alíquota estadual de 0,05% (cinco centésimos por cento)",
+       "Modelada separadamente na regra lc214-art344-est, porque cada regra em regrasTransicao decide um tributo por vez."⟩,
+      ⟨"Em relação aos fatos geradores ocorridos de 1º de janeiro de 2027 a 31 de dezembro de 2028 (granularidade por data do fato gerador)",
+       "FatoTransicao representa apenas o ano civil inteiro (2027 <= ano <= 2028), sem modelar data exata nem critérios de ocorrência do fato gerador."⟩,
+      ⟨"LC 214, art. 344, parágrafo único, I (aplicação com a respectiva redução nas operações sujeitas a alíquota reduzida em regimes diferenciados)",
+       "Regimes diferenciados e percentuais de redução não existem em FatoTransicao."⟩,
+      ⟨"LC 214, art. 344, parágrafo único, II e III (bases de cálculo dos regimes específicos e incidência sobre o valor da operação para combustíveis dos arts. 172 a 180)",
+       "Base de cálculo e momento de incidência estão fora do modelo de alíquota nominal em regrasTransicao."⟩
+    ]),
   regraTransicao "lc214-art346"
     ⟨"federal/br-federal-lei-complementar-2025-01-16-214.md", "art. 346", 5437, 5437⟩
-    .cbs 2026 2026 (.fixa 90),
+    .cbs 2026 2026 (.fixa 90)
+    (foraDoModelo := [
+      ⟨"Em relação aos fatos geradores ocorridos de 1º de janeiro a 31 de dezembro de 2026 (granularidade por data do fato gerador)",
+       "FatoTransicao representa apenas o ano civil inteiro (ano = 2026), sem modelar data exata nem critérios de ocorrência do fato gerador."⟩,
+      ⟨"LC 214, art. 348 (compensação com PIS/Cofins, ressarcimento, dispensa de recolhimento e exclusão do Simples Nacional e de combustíveis em 2026)",
+       "Disposições comuns de 2026 ficam fora das condições de regrasTransicao (tratadas parcialmente em Formal.CenariosReforma)."⟩
+    ]),
   regraTransicao "lc214-art347"
     ⟨"federal/br-federal-lei-complementar-2025-01-16-214.md", "art. 347, caput", 5439, 5439⟩
     .cbs 2027 2028 (.referenciaMenos 10) (excetoCombustivel := true)
+    (foraDoModelo := [
+      ⟨"Em relação aos fatos geradores ocorridos de 1º de janeiro de 2027 a 31 de dezembro de 2028 (granularidade por data do fato gerador)",
+       "FatoTransicao representa apenas o ano civil inteiro (2027 <= ano <= 2028), sem modelar data exata nem critérios de ocorrência do fato gerador."⟩,
+      ⟨"aquela fixada nos termos do inciso I do caput e dos §§ 2º e 3º, todos do art. 14",
+       "O modelo representa a base por Aliquota.referenciaMenos 10 sem modelar o rito do art. 14 para fixação da alíquota padrão da União."⟩,
+      ⟨"LC 214, art. 347, § 1º, I e II (redução proporcional em operações sujeitas a alíquota reduzida em regimes diferenciados e aplicação em regimes específicos observadas as bases de cálculo)",
+       "Regimes diferenciados, redução proporcional e bases de cálculo específicas não existem em FatoTransicao."⟩,
+      ⟨"LC 214, art. 347, § 2º (dedução do IBS recolhido nos termos do art. 344, parágrafo único, III, do montante da CBS a recolher nos combustíveis dos arts. 172 a 180)",
+       "Regra de dedução do valor a recolher fora do modelo de alíquota nominal em regrasTransicao."⟩
+    ])
 ]
+
+def regrasTransicao : List (Regra FatoTransicao Aliquota) :=
+  regrasTransicaoCond.map RegraCond.paraRegra
+
+def regrasTransicaoLegado : List (Regra FatoTransicao Aliquota) := [
+  regraTransicaoLegado "ec132-adct125-ibs"
+    ⟨"federal/br-federal-emenda-constitucional-2023-12-20-132.md", "art. 2º (ADCT, art. 125, caput)", 599, 599⟩
+    .ibsEstadual 2026 2026 (.fixa 10),
+  regraTransicaoLegado "ec132-adct125-cbs"
+    ⟨"federal/br-federal-emenda-constitucional-2023-12-20-132.md", "art. 2º (ADCT, art. 125, caput)", 599, 599⟩
+    .cbs 2026 2026 (.fixa 90),
+  regraTransicaoLegado "ec132-adct127-ibs-est"
+    ⟨"federal/br-federal-emenda-constitucional-2023-12-20-132.md", "art. 2º (ADCT, art. 127, caput)", 629, 629⟩
+    .ibsEstadual 2027 2028 (.fixa 5),
+  regraTransicaoLegado "ec132-adct127-ibs-mun"
+    ⟨"federal/br-federal-emenda-constitucional-2023-12-20-132.md", "art. 2º (ADCT, art. 127, caput)", 629, 629⟩
+    .ibsMunicipal 2027 2028 (.fixa 5),
+  regraTransicaoLegado "ec132-adct127-pu-cbs"
+    ⟨"federal/br-federal-emenda-constitucional-2023-12-20-132.md", "art. 2º (ADCT, art. 127, caput e parágrafo único)", 629, 631⟩
+    .cbs 2027 2028 (.referenciaMenos 10),
+  regraTransicaoLegado "lc214-art343"
+    ⟨"federal/br-federal-lei-complementar-2025-01-16-214.md", "art. 343, caput", 5409, 5409⟩
+    .ibsEstadual 2026 2026 (.fixa 10),
+  regraTransicaoLegado "lc214-art344-est"
+    ⟨"federal/br-federal-lei-complementar-2025-01-16-214.md", "art. 344, caput", 5417, 5417⟩
+    .ibsEstadual 2027 2028 (.fixa 5),
+  regraTransicaoLegado "lc214-art344-mun"
+    ⟨"federal/br-federal-lei-complementar-2025-01-16-214.md", "art. 344, caput", 5417, 5417⟩
+    .ibsMunicipal 2027 2028 (.fixa 5),
+  regraTransicaoLegado "lc214-art346"
+    ⟨"federal/br-federal-lei-complementar-2025-01-16-214.md", "art. 346", 5437, 5437⟩
+    .cbs 2026 2026 (.fixa 90),
+  regraTransicaoLegado "lc214-art347"
+    ⟨"federal/br-federal-lei-complementar-2025-01-16-214.md", "art. 347, caput", 5439, 5439⟩
+    .cbs 2027 2028 (.referenciaMenos 10)
+    (excetoCombustivel := true)
+]
+
+theorem tributoValor_eq_iff (a b : TributoTransicao) :
+    decide (tributoValor a = tributoValor b) = decide (a = b) := by
+  cases a <;> cases b <;> rfl
+
+/-- Garante, para quaisquer parâmetros e qualquer `x : FatoTransicao`, que a semântica
+executável `denota` do AST `condTransicao` coincide ponto a ponto com o predicado legado
+`aplicaTransicaoLegado`. -/
+theorem condTransicao_denota_eq_legado
+    (t : TributoTransicao) (anoIni anoFim : Int) (excetoCombustivel : Bool)
+    (x : FatoTransicao) :
+    denota (condTransicao t anoIni anoFim excetoCombustivel) x =
+      aplicaTransicaoLegado t anoIni anoFim excetoCombustivel x := by
+  rcases x with ⟨xt, xa, xc⟩
+  unfold condTransicao aplicaTransicaoLegado
+  by_cases hano : anoIni = anoFim
+  · subst hano
+    cases excetoCombustivel <;>
+      simp only [beq_self_eq_true, ↓reduceIte, Bool.false_eq_true, Bool.false_and, Bool.not_false,
+        Bool.true_and, Bool.and_true, denota, denotaExpr, cmpValor, valorEq, campoTributo, campoAno,
+        campoCombustivel] <;>
+      (cases xt <;> cases t <;> cases xc <;>
+        rw [Bool.eq_iff_iff] <;>
+        simp only [tributoValor, valorEq, Bool.and_eq_true, Bool.not_eq_true', decide_eq_true_eq,
+          decide_eq_false_iff_not, Valor.inteiro.injEq, Valor.booleano.injEq,
+          Valor.simbolo.injEq] <;>
+        (try simp) <;>
+        omega)
+  · have hbeq : (anoIni == anoFim) = false := beq_false_of_ne hano
+    cases excetoCombustivel <;>
+      simp only [hbeq, Bool.false_eq_true, ↓reduceIte, Bool.false_and, Bool.not_false,
+        Bool.true_and, Bool.and_true, denota, denotaExpr, cmpValor, valorEq, campoTributo, campoAno,
+        campoCombustivel] <;>
+      (cases xt <;> cases t <;> cases xc <;>
+        rw [Bool.eq_iff_iff] <;>
+        simp only [tributoValor, valorEq, Bool.and_eq_true, Bool.not_eq_true', decide_eq_true_eq,
+          decide_eq_false_iff_not, Valor.booleano.injEq, Valor.simbolo.injEq] <;>
+        (try simp) <;>
+        omega)
+
+/-- Garante, regra a regra nas 10 regras de transição, equivalência extensional completa
+(`id`, `fonte`, `forca`, `aplica` para todo `x`, `conclusao` para todo `x`) entre as regras expressas
+com `Cond` e as regras legadas independentes. -/
+theorem regrasTransicao_aplica_equiv_legado :
+    RegrasEquiv regrasTransicao regrasTransicaoLegado := by
+  refine RegrasEquiv.cons ?_ (RegrasEquiv.cons ?_ (RegrasEquiv.cons ?_
+    (RegrasEquiv.cons ?_ (RegrasEquiv.cons ?_ (RegrasEquiv.cons ?_
+    (RegrasEquiv.cons ?_ (RegrasEquiv.cons ?_ (RegrasEquiv.cons ?_
+    (RegrasEquiv.cons ?_ RegrasEquiv.nil)))))))))
+  all_goals
+    refine ⟨rfl, rfl, rfl, ?_, fun _ => rfl⟩
+    intro x
+    simp only [regraTransicao, RegraCond.paraRegra, regraTransicaoLegado]
+    exact condTransicao_denota_eq_legado _ _ _ _ x
+
+/-- Garante equivalência extensional de `aplicar` entre `regrasTransicao` (AST `Cond`) e
+`regrasTransicaoLegado` para toda entrada `x : FatoTransicao`. -/
+theorem regrasTransicao_aplicar_eq_legado (x : FatoTransicao) :
+    aplicar regrasTransicao x = aplicar regrasTransicaoLegado x :=
+  aplicar_congr regrasTransicao regrasTransicaoLegado regrasTransicao_aplica_equiv_legado x
+
+def formatarPercentualCentesimos (c : Nat) : String :=
+  let inteiro := c / 100
+  let resto := c % 100
+  if resto == 0 then
+    s!"{inteiro}"
+  else if resto % 10 == 0 then
+    s!"{inteiro},{resto / 10}"
+  else if resto < 10 then
+    s!"{inteiro},0{resto}"
+  else
+    s!"{inteiro},{resto}"
+
+def aliquotaParaPt : Aliquota → String
+  | .fixa c =>
+    s!"alíquota fixa de {formatarPercentualCentesimos c}% ({c} centésimos de ponto percentual)"
+  | .referenciaMenos c =>
+    s!"alíquota de referência reduzida em {formatarPercentualCentesimos c} ponto percentual ({c} centésimos de ponto percentual)"
+
+def regraTransicaoParaPt (r : RegraCond FatoTransicao Aliquota) : String :=
+  s!"Se {condParaPt r.cond}, então aplica-se {aliquotaParaPt r.conclusao}."
 
 def confluenciaDe : Juizo β → Option (β × List String)
   | .confluencia v rs => some (v, rs.map Prod.fst)
@@ -97,11 +357,12 @@ theorem transicao_cbs_combustivel_2027_2028_so_adct127 :
 
 theorem transicao_vazia_fora_2026_2028 (x : FatoTransicao) (h : x.ano < 2026 ∨ 2028 < x.ano) :
     aplicar regrasTransicao x = .vazio := by
-  rw [aplicar_vazio_iff]
+  rw [regrasTransicao_aplicar_eq_legado, aplicar_vazio_iff]
   intro r hr
-  simp only [regrasTransicao, List.mem_cons, List.mem_nil_iff, or_false] at hr
+  simp only [regrasTransicaoLegado, List.mem_cons, List.mem_nil_iff, or_false] at hr
   rcases hr with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
-    simp only [regraTransicao, Bool.and_eq_false_iff, decide_eq_false_iff_not] <;> omega
+    simp only [regraTransicaoLegado, aplicaTransicaoLegado, Bool.and_eq_false_iff,
+      decide_eq_false_iff_not] <;> omega
 
 def avaliarAliquota (ref : Nat) : Aliquota → Nat
   | .fixa c => c
