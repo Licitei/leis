@@ -655,14 +655,14 @@ impl Cursor {
             .as_deref()
             .and_then(|p| p.split('-').next().and_then(|v| v.parse::<u32>().ok()))
             .unwrap_or(0)
-            + 1;
+            .saturating_add(1);
         if n != esperado {
             return None;
         }
         self.par = Some(n.to_string());
         self.inc = None;
         self.ali = None;
-        Some((self.base()?, None, &s[c.get(0)?.end()..]))
+        Some((self.base()?, None, &s[c.get(2)?.start()..]))
     }
 
     fn caminho_alinea(&self) -> Option<String> {
@@ -734,9 +734,29 @@ fn modo_tratado(corpo: &str) -> bool {
     let mut corpo_tratado = false;
     let mut paragrafos_no_tratado = 0usize;
     let mut unicos_no_tratado = 0usize;
+    let mut em_citacao = false;
+    let mut abertura = '“';
     for linha in corpo.lines() {
         let t = linha
             .trim_start_matches(|c: char| c.is_whitespace() || c == '#' || c == '*' || c == '_');
+        // Texto citado (o decreto que altera outro entre aspas, por exemplo)
+        // não conta em nenhuma das estatísticas: os números nus e os
+        // parágrafos com § lá dentro pertencem à norma citada, não ao
+        // documento. Sem isso, decretos de alteração que transcrevem
+        // parágrafos com listas numeradas passam por tratados.
+        let abre = !em_citacao && abre_citacao(t);
+        if em_citacao || abre {
+            if abre {
+                abertura = t.chars().next().unwrap_or('“');
+            }
+            let texto = if em_citacao {
+                t
+            } else {
+                &t[abertura.len_utf8().min(t.len())..]
+            };
+            em_citacao = !fecha_citacao(texto, abertura);
+            continue;
+        }
         let extenso = RE_ART_EXTENSO_LINHA.is_match(t);
         if extenso {
             extensos += 1;
@@ -1022,12 +1042,35 @@ mod tests {
     }
 
     #[test]
-    fn tratado_paragrafo_ordinal_sem_sinal() {
-        // Convênio do café: "1º promover...", "2º proporcionar..." sob o artigo 2º
+    fn ordinal_sem_sinal_fora_do_modo_tratado_nao_vira_paragrafo() {
+        // um único artigo com ordinais nus não liga o modo tratado
         let texto = "Artigo 2º\n\nObjetivos\n\n1º promover a cooperação internacional;\n\n2º proporcionar um foro para consultas.\n";
         let n = parse(texto);
-        // sem massa crítica de tratado (poucos artigos), nada muda
         assert!(!n.dispositivos.iter().any(|d| d.caminho.contains("par:")));
+    }
+
+    #[test]
+    fn tratado_com_paragrafos_ordinais_sem_sinal() {
+        // Convênio Internacional do Café: "1º promover...", "2º proporcionar..."
+        let n = acervo("federal/br-federal-decreto-2002-01-15-4089.md");
+        for alvo in ["art:2/par:1", "art:2/par:2", "art:3/par:1"] {
+            assert!(
+                n.dispositivos.iter().any(|d| d.caminho == alvo),
+                "{alvo} ausente"
+            );
+        }
+    }
+
+    #[test]
+    fn decreto_de_alteracao_com_citacoes_nao_vira_tratado() {
+        // Decreto SP 62.710/2017: altera outro decreto transcrevendo
+        // dispositivos entre aspas — as listas numeradas são da norma
+        // citada e não ligam o modo tratado.
+        let n = acervo("estaduais/SP/br-sp-norma-182500.md");
+        assert!(!n
+            .dispositivos
+            .iter()
+            .any(|d| d.caminho.contains("/par:1") && !d.caminho.contains("unico")));
     }
 
     #[test]

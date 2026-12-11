@@ -47,8 +47,8 @@
       "amostrados": 30,
       "verificados": 2,
       "confirmado": 0,
-      "falso-positivo": 1,
-      "erro-de-captura": 1,
+      "falso-positivo": 2,
+      "erro-de-captura": 0,
       "inconclusivo": 0,
       "pendentes": 28,
       "precisao_viva": 0.0
