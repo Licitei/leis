@@ -39,6 +39,7 @@ def checar_fontes_em_modulos() -> int:
         "Lindb.lean",
         "CenariosReforma.lean",
         "Esferas.lean",
+        "Prioridade.lean",
     ):
         texto = (LEAN_DIR / nome).read_text(encoding="utf-8")
         for m in padrao_direto.finditer(texto):
@@ -378,6 +379,179 @@ def checar_esferas() -> int:
     return len(esperados)
 
 
+def checar_prioridade() -> tuple[int, int]:
+    texto = (LEAN_DIR / "Prioridade.lean").read_text(encoding="utf-8")
+    padrao_fonte = re.compile(
+        r'def\s+(fonte\w+)\s*:\s*Fonte\s*:=\s*\n\s*⟨"(federal/[^"]+)",\s*"([^"]+)",\s*(\d+),\s*(\d+)⟩'
+    )
+    fontes = {
+        m.group(1): (m.group(2), m.group(3), int(m.group(4)), int(m.group(5)))
+        for m in padrao_fonte.finditer(texto)
+    }
+    lei14133 = "federal/edicoes/br-federal-lei-2021-04-01-14133-consolidada.md"
+    lc123 = "federal/edicoes/br-federal-lei-complementar-2006-12-14-123-planalto.md"
+    ancoras: dict[str, tuple[str, str, tuple[str, ...]]] = {
+        "fonteEC132ADCT127PU": (
+            EC132,
+            "art. 2º (ADCT, art. 127, caput e parágrafo único)",
+            ("Art. 127", "Em 2027 e 2028", "Parágrafo único", "reduzida em 0,1 (um décimo) ponto percentual"),
+        ),
+        "fonteLC214Art347Caput": (
+            LC214,
+            "art. 347, caput",
+            (
+                "Art. 347",
+                "reduzida em 0,1 (um décimo) ponto percentual",
+                "exceto em relação aos combustíveis sujeitos ao regime específico",
+                "arts. 172 a 180",
+            ),
+        ),
+        "fonteLei14133Art55Par1": (
+            lei14133,
+            "art. 55, § 1º",
+            (
+                "§ 1º",
+                "modificações no edital implicarão nova divulgação",
+                "exceto quando a alteração não comprometer a formulação das propostas",
+            ),
+        ),
+        "fonteLC123Art48I": (
+            lc123,
+            "art. 48, I",
+            ("I -", "deverá realizar processo licitatório destinado exclusivamente", "R$ 80.000,00"),
+        ),
+        "fonteLC123Art49CaputEIV": (
+            lc123,
+            "art. 49, caput e IV",
+            (
+                "Art. 49. Não se aplica o disposto nos arts. 47 e 48",
+                "dispensável ou inexigível",
+                "excetuando-se as dispensas tratadas pelos incisos I e II do art. 24",
+                "aplicando-se o disposto no inciso I do art. 48",
+            ),
+        ),
+        "fonteLC123Art49IVParteFinal": (
+            lc123,
+            "art. 49, IV (parte final)",
+            (
+                "excetuando-se as dispensas tratadas pelos incisos I e II do art. 24",
+                "preferencialmente de microempresas e empresas de pequeno porte",
+                "inciso I do art. 48",
+            ),
+        ),
+    }
+    if set(fontes) != set(ancoras):
+        raise SystemExit(
+            f"Prioridade.lean: conjunto de fontes ({sorted(fontes)}) difere das âncoras ({sorted(ancoras)})"
+        )
+    for nome, (rel_esperado, rotulo_esperado, trechos) in ancoras.items():
+        rel, rotulo, ini, fim = fontes[nome]
+        if rel != rel_esperado:
+            raise SystemExit(f"Prioridade.lean: {nome} aponta para {rel}, esperado {rel_esperado}")
+        if rotulo != rotulo_esperado:
+            raise SystemExit(
+                f"Prioridade.lean: {nome} espera rótulo '{rotulo_esperado}', obtido '{rotulo}'"
+            )
+        span = trecho_span(rel, ini, fim)
+        for trecho in trechos:
+            if trecho not in span:
+                raise SystemExit(
+                    f"Prioridade.lean: {nome} ({rotulo}) espera {trecho!r} em {rel}:{ini}-{fim}"
+                )
+
+    # Garante também a cláusula "Salvo disposição contrária" da LINDB art. 1º, caput (reutilizada em ExcecaoDe)
+    span_lindb = trecho_span("federal/br-federal-decreto-lei-1942-09-04-4657.md", 7, 7)
+    if "Salvo disposição contrária" not in span_lindb:
+        raise SystemExit("Prioridade.lean: LINDB art. 1º, caput sem 'Salvo disposição contrária' em L7")
+
+    fontes_oficiais_validas = set(fontes) | {
+        "fonteCFArt22PU",
+        "fonteCFArt24Par4",
+        "fonteCFArt30II",
+        "fonteCFArt25Par1",
+        "fonteLindbArt1Caput",
+        "fonteLindbArt1Par3",
+        "fonteLindbArt2Caput",
+        "fonteLindbArt2Par3",
+    }
+    excecoes_esperadas: set[tuple[str, str, str, str]] = {
+        ("excecoesReformaLC214", "lc214-art347-exceto-combustivel", "lc214-art347-regra-geral", "fonteLC214Art347Caput"),
+        ("excecoesArt55Par1", "art55-par1-exceto-sem-comprometimento", "art55-par1-regra-geral", "fonteLei14133Art55Par1"),
+        ("excecoesArt49IV", "lc123-art49-IV-afasta-dispensa", "lc123-art48-I-regra-geral", "fonteLC123Art49CaputEIV"),
+        ("excecoesArt49IV", "lc123-art49-IV-exceto-24IeII", "lc123-art49-IV-afasta-dispensa", "fonteLC123Art49IVParteFinal"),
+        ("excecoesEsferas", "cf-art22-pu-delegacao-estado", "cf-art22-caput-nao-uniao", "fonteCFArt22PU"),
+        ("excecoesEsferas", "cf-art24-par4-suspensao", "cf-art24-par3-plena-estadual", "fonteCFArt24Par4"),
+        ("excecoesEsferas", "cf-art24-par4-suspensao", "cf-art24-par2-suplementar-contraria", "fonteCFArt24Par4"),
+        ("excecoesEsferas", "cf-art30-II-cede-superior", "cf-art30-II-suplementar-municipal", "fonteCFArt30II"),
+        ("excecoesEsferas", "cf-art25-par1-residual-vedada", "cf-art25-par1-residual-estado-df", "fonteCFArt25Par1"),
+        ("excecoesLindbVacatio", "lindb-art1-caput-disposicao-contraria", "lindb-art1-caput-padrao-45", "fonteLindbArt1Caput"),
+        ("excecoesLindbVacatio", "lindb-art1-par3-republicacao", "lindb-art1-caput-padrao-45", "fonteLindbArt1Par3"),
+        ("excecoesLindbVacatio", "lindb-art1-par3-republicacao", "lindb-art1-caput-disposicao-contraria", "fonteLindbArt1Par3"),
+        ("excecoesLindbVigencia", "lindb-art2-par3-revogada", "lindb-art2-caput-em-vigor", "fonteLindbArt2Caput"),
+        ("excecoesLindbVigencia", "lindb-art2-par3-restauracao-expressa", "lindb-art2-par3-revogada", "fonteLindbArt2Par3"),
+    }
+    ids_declarados = set(re.findall(r'\bid\s*:=\s*"([^"]+)"', texto))
+
+    # Captura a definicao inteira ate a proxima declaracao de topo para rejeitar concatenacoes como `[...] ++ [...]`
+    item_re = re.compile(r'⟨"([^"]+)",\s*"([^"]+)",\s*([A-Za-z0-9_.]+)⟩')
+    blocos_excecoes = list(
+        re.finditer(
+            r"^[ \t]*def\s+(excecoes\w+)\s*:\s*List\s+ExcecaoDe\s*:=(.*?)(?=^[ \t]*(?:def|private|theorem|lemma|structure|inductive|section|end|/-!|/--|#)|\Z)",
+            texto,
+            re.M | re.S,
+        )
+    )
+    if not blocos_excecoes:
+        raise SystemExit("Prioridade.lean: nenhuma definição `def excecoes* : List ExcecaoDe` encontrada")
+    extraidas: list[tuple[str, str, str, str]] = []
+    for bloco in blocos_excecoes:
+        nome_bloco = bloco.group(1)
+        expr_sem_coment = re.sub(r"--[^\n]*", "", bloco.group(2)).strip()
+        if not (expr_sem_coment.startswith("[") and expr_sem_coment.endswith("]")):
+            raise SystemExit(
+                f"Prioridade.lean: bloco {nome_bloco} deve ser uma lista literal única `[...]` sem operadores externos"
+            )
+        corpo = expr_sem_coment[1:-1].strip()
+        if "[" in corpo or "]" in corpo:
+            raise SystemExit(
+                f"Prioridade.lean: bloco {nome_bloco} contém colchetes aninhados/concatenação não permitida"
+            )
+        if not corpo:
+            continue
+        # Remove todas as entradas reconhecidas + vírgulas/espaços; qualquer sobra indica sintaxe não auditada
+        restante = item_re.sub("", corpo)
+        restante = re.sub(r"[\s,]+", "", restante)
+        if restante:
+            raise SystemExit(
+                f"Prioridade.lean: bloco {nome_bloco} contém conteúdo não interpretado pela ponte: {restante!r}"
+            )
+        itens = list(item_re.finditer(corpo))
+        for item in itens:
+            esp, ger, fund = item.group(1), item.group(2), item.group(3).strip()
+            if esp == ger:
+                raise SystemExit(f"Prioridade.lean: {nome_bloco} tem exceção reflexiva {esp!r}")
+            if fund not in fontes_oficiais_validas:
+                raise SystemExit(
+                    f"Prioridade.lean: {nome_bloco} ({esp} > {ger}) usa fundamento não ancorado em federal/: {fund!r}"
+                )
+            if esp not in ids_declarados or ger not in ids_declarados:
+                raise SystemExit(
+                    f"Prioridade.lean: {nome_bloco} ({esp} > {ger}) referencia ID de regra não declarado em Prioridade.lean"
+                )
+            extraidas.append((nome_bloco, esp, ger, fund))
+
+    if len(extraidas) != len(set(extraidas)):
+        raise SystemExit("Prioridade.lean: entradas ExcecaoDe duplicadas detectadas")
+    if set(extraidas) != excecoes_esperadas:
+        faltando = sorted(excecoes_esperadas - set(extraidas))
+        sobrando = sorted(set(extraidas) - excecoes_esperadas)
+        raise SystemExit(
+            f"Prioridade.lean: conjunto fechado de ExcecaoDe divergiu (esperadas={len(excecoes_esperadas)}, "
+            f"encontradas={len(extraidas)}): faltando={faltando}, sobrando={sobrando}"
+        )
+    return len(ancoras), len(extraidas)
+
+
 def main() -> None:
     fontes = checar_fontes_em_modulos()
     valores = checar_valores_art182()
@@ -386,10 +560,12 @@ def main() -> None:
     lindb = checar_lindb()
     cenarios = checar_cenarios_reforma()
     esferas = checar_esferas()
+    prio_fontes, prio_excecoes = checar_prioridade()
     print(
         f"ponte texto -> Lean ok: {fontes} fontes, {valores} valores art. 182, {ancoras} âncoras LC 123/LC 238, "
         f"{reforma} âncoras da reforma tributária, {lindb} âncoras LINDB/LC 95, "
-        f"{cenarios} âncoras de cenários da reforma e {esferas} âncoras CF/88 esferas conferidos contra o acervo"
+        f"{cenarios} âncoras de cenários da reforma, {esferas} âncoras CF/88 esferas e "
+        f"{prio_fontes} âncoras / {prio_excecoes} ExcecaoDe de prioridade conferidos contra o acervo"
     )
 
 

@@ -259,22 +259,37 @@ reimplementar nenhuma alíquota ou regra legal em Python ou Rust.
 | `cf_art23_comum_nao_altera_competencia_legislativa` | para qualquer conjunto de leis, alternar `comumArt23` não altera `eficaciaEm` (o modelo assume ortogonalidade) | CF/88, art. 23, caput |
 | `exemplo_ilustrativo_suspensao_parcial_art24_par4` | exemplo ilustrativo (`decide`): suspensão parcial da lei estadual plena no tópico contrário | CF/88, art. 24, § 4º |
 
+### `Formal/Prioridade.lean`
+
+| Teorema | O que o modelo afirma | Dispositivo |
+|---|---|---|
+| `excecoesAciclicas_implica_irreflexivas`, `excecoesAciclicas_de_rank`, `aplicarComPrioridade_nil`, `aplicarComPrioridade_eq_aplicar_sem_excecao_aplicavel`, `aplicarComPrioridade_nao_cria_lacuna_de_rank`, `aplicarComPrioridade_preserva_conflito_sem_prioridade`, `aplicarComPrioridade_resolve_com_conclusao_unica`, `aplicarComPrioridade_resolve_par_geral_excecao` | `ExcecaoDe` exige `fundamento : Fonte` oficial; sem exceção aplicável, `aplicarComPrioridade` coincide com `aplicar`; hierarquia acíclica não cria lacuna; conflitos sem prioridade declarada continuam `Juizo.conflito` | motor genérico |
+| `reforma_regras_existentes_sem_conflito_no_dominio`, `reforma_lc214_art347_isolado_resolvido_por_excecao`, `reforma_tensao_adct127_vs_lc214_art347_combustiveis_explicita` | na LC 214 isolada, a exceção de combustíveis (art. 347, caput) derrota a regra geral; ao combinar com o ADCT art. 127, p.ú., o conflito em `(cbs, 2027/2028, combustivel = true)` permanece explícito sem prioridade inventada | ADCT, art. 127, p.ú.; LC 214, art. 347, caput |
+| `licitacoes_art55_conflitos_sem_prioridade_exaustivos`, `licitacoes_art55_par1_excecao_resolve_sem_conflito` | o art. 55 preserva os 7 pontos admissíveis de conflito sem prioridade legal declarada; no art. 55, § 1º, a exceção de modificação sem comprometimento resolve o conflito | Lei 14.133, art. 55, I–IV e § 1º |
+| `dispensa_art48_lc238_conflitos_sem_prioridade_exatos`, `dispensa_art49_IV_cadeia_excecao_sem_conflito` | no art. 48 pós-LC 238, nos seis valores representativos de `dominioValoresArt48`, os valores até o teto do MEI permanecem em conflito explícito; a cadeia de três níveis do art. 48, I → art. 49, IV → art. 49, IV parte final fecha sem conflito | LC 123, arts. 48, I e IV, e 49, caput e IV; LC 238, art. 8º |
+| `esferas_prioridade_sem_conflito_e_coincide_eficaciaEm` | com `ExcecaoDe` ancoradas na CF/88 (arts. 22 p.ú., 24 § 4º, 25 § 1º e 30 II), o conjunto de regras federativas resolve sem conflito e coincide com `eficaciaEm` no domínio finito representativo | CF/88, arts. 22, 24, 25 § 1º, 30 e 32 § 1º |
+| `lindb_vacatio_sem_conflito_e_coincide_modelo`, `lindb_vigencia_sem_conflito_e_coincide_vigenteEm` | com `ExcecaoDe` ancoradas na LINDB (art. 1º caput e § 3º; art. 2º caput e § 3º), vacatio e vigência/revogação/restauração fecham sem conflito e coincidem com os modelos de `Formal.Lindb` | LINDB, arts. 1º e 2º |
+| `auditoria_prioridade_cinco_modulos` | consolida aciclicidade de todas as `ExcecaoDe` e a classificação exata de conflitos nos cinco módulos | cinco módulos jurídicos |
+
 ## Trava de ponte (`verificar_ponte_lean.py`)
 
 Confere, contra os arquivos em `federal/`, que cada `Fonte` declarada nos
 módulos aponta para arquivo e linhas existentes, que os prazos numéricos do
 art. 55 e os valores em centavos das tabelas do art. 182 batem com o texto, e
 que as âncoras literais da LC 123, LC 238, EC 132, LC 214 (incluindo
-`CenariosReforma.lean`), LINDB, LC 95/1998, Lei 13.964/2019 e CF/88 (esferas) estão onde o
+`CenariosReforma.lean`), LINDB, LC 95/1998, Lei 13.964/2019, CF/88 (esferas) e
+todas as `ExcecaoDe` de `Prioridade.lean` estão onde o
 modelo diz. `testes/test_ponte_lean_mutacao.py` confere que a trava falha
-quando o prazo de 45 dias ou uma linha de `Fonte` em `Lindb.lean`, ou uma linha/rótulo de `Fonte` em `Esferas.lean`, é alterado. A contagem de cada grupo sai na linha
+quando o prazo de 45 dias ou uma linha de `Fonte` em `Lindb.lean`, uma linha/rótulo de `Fonte` em `Esferas.lean`, ou uma linha/fundamento de `ExcecaoDe` em `Prioridade.lean` é alterado. A contagem de cada grupo sai na linha
 `ponte texto -> Lean ok: …` do próprio script. A trava não prova que a tradução
 de frases em português para predicados Lean é fiel; isso continua sendo revisão
 humana, a partir das `Fonte`s declaradas em cada regra.
 
 Ficam fora dos modelos: diálogo competitivo, inexigibilidade (art. 74),
-hipóteses não valorativas de dispensa (art. 75, III–XVIII), modificação de
-edital (art. 55, § 1º), regulamentos infralegais, cota reservada (LC 123,
+hipóteses não valorativas de dispensa (art. 75, III–XVIII), cálculo operacional
+completo de republicação e reabertura de prazos por modificação de edital
+(art. 55, § 1º; apenas a relação geral/exceção entra em `Prioridade.lean`),
+regulamentos infralegais, cota reservada (LC 123,
 art. 48, III), programa de integridade na reabilitação, feriados locais
 (parâmetro `feriado`), diferença de base entre as alíquotas da LC 214 e do
 ADCT, art. 128, extinção em 2033 (ADCT, art. 129), produtos com
