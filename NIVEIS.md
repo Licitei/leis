@@ -22,22 +22,28 @@ deste repositório em exatamente um dos **7 níveis canônicos de garantia**.
 | Nível | É prova? | Itens | O que garante e o que fica fora |
 |---|---|---:|---|
 | `kernel-lean` | Sim | 136 | Dedução checada pelo kernel do Lean 4 sobre modelos escritos à mão em `scripts/formal/lean/Formal/*.lean` (sem `sorry` nem `native_decide`). Não prova que o modelo corresponde ao texto legal. |
-| `kernel-lean+aeneas` | Sim | 34 | Dedução no kernel do Lean 4 sobre a tradução Charon/Aeneas de `scripts/formal/nucleo-legal/src/lib.rs` em `Refinamento.lean`: prova que as funções puras traduzidas terminam sem overflow e coincidem com as definições de `Formal.Nucleo` e `Formal.Lindb` nas faixas declaradas. Confia em Charon, Aeneas, rustc e LLVM, e não cobre a fidelidade do modelo ao texto. |
+| `kernel-lean+aeneas` | Sim | 34 | Dedução no kernel do Lean 4 sobre a tradução Charon/Aeneas de `scripts/formal/nucleo-legal/src/lib.rs` em `Refinamento.lean` (incluindo os teoremas de refinamento e os lemas auxiliares do arquivo): prova que as funções puras traduzidas terminam sem overflow e coincidem com as definições de `Formal.Nucleo` e `Formal.Lindb` nas faixas declaradas. Confia em Charon, Aeneas, rustc e LLVM, e não cobre a fidelidade do modelo ao texto. |
 | `cvc5` | Sim | 5 | Fórmula SMT-LIB 2 (`QF_LIA`) emitida pelo Rust para `condicao-impossivel` (`unsat`) e `faixas-*` (`sat` com testemunha) e revalidada pelo `cvc5`. Certifica a conta emitida, não a extração ou leitura do texto. |
-| `kani` | Sim | 21 | Harnesses `#[kani::proof]` em `scripts/formal/src/nucleo.rs` para aritmética de datas, algarismos romanos, reais e intervalos dentro dos domínios assumidos em cada harness. Não prova regexes, parsers nem leitura de texto. |
+| `kani` | Sim | 24 | Harnesses `#[kani::proof]` em `scripts/formal/src/nucleo.rs` para aritmética de datas, algarismos romanos, reais e intervalos dentro dos domínios assumidos em cada harness. Não prova regexes, parsers nem leitura de texto. |
 | `conferido-na-fonte` | Não | 8 | Não é prova formal: detecção por regex/parser com casos confirmados manualmente na fonte oficial em `scripts/formal/avaliacao/verificados.jsonl`. A cobertura fora dos casos conferidos não é garantida. |
-| `teste` | Não | 12 | Não é prova formal: sustentado por testes automatizados, fixtures e checagens determinísticas, ainda sem registros `confirmado` no conjunto dourado. |
+| `teste` | Não | 34 | Não é prova formal: sustentado por testes automatizados, fixtures e checagens determinísticas, ainda sem registros `confirmado` no conjunto dourado. |
 | `revisado-por-ia` | Não (não é prova nem revisão humana ou jurídica) | 0 | Não é prova formal e não é revisão humana nem revisão jurídica: exige duas leituras independentes (`A` e `B`) com veredito `conforme` registradas em `scripts/formal/avaliacao/revisoes.jsonl`. Sem as duas leituras `conforme`, nenhum item recebe este nível. |
 
-Total inventariado: **216** itens.
+Total inventariado: **241** itens.
 
 ## Tipos de achado e ferramentas
 
 | Item | Categoria | Nível | Origem |
 |---|---|---|---|
 | `avaliar` | ferramenta | `teste` | `scripts/formal/src/bin/avaliar.rs` |
+| `conferir_revisoes.py` | ferramenta | `teste` | `scripts/formal/avaliacao/conferir_revisoes.py` |
 | `dispositivos` | ferramenta | `teste` | `scripts/formal/src/bin/dispositivos.rs` |
+| `exportar_erros.py` | ferramenta | `teste` | `scripts/formal/exportar_erros.py` |
+| `formal` | ferramenta | `teste` | `scripts/formal/src/main.rs` |
+| `lean-aeneas/gerar.py` | ferramenta | `teste` | `scripts/formal/lean-aeneas/gerar.py` |
 | `lint-pl` | ferramenta | `teste` | `scripts/formal/src/lint_pl.rs` |
+| `revalidar_smt2.py` | ferramenta | `teste` | `scripts/formal/revalidar_smt2.py` |
+| `verificar_ponte_lean.py` | ferramenta | `teste` | `scripts/formal/verificar_ponte_lean.py` |
 | `citacao-data` | tipo de achado | `conferido-na-fonte` | `results/counts.json, scripts/formal/README.md:15` |
 | `condicao-impossivel` | tipo de achado | `cvc5` | `results/counts.json, scripts/formal/README.md:18` |
 | `conflito-constitucional` | tipo de achado | `conferido-na-fonte` | `results/counts.json, scripts/formal/README.md:20` |
@@ -58,34 +64,53 @@ Total inventariado: **216** itens.
 | `numeracao-lacuna` | tipo de achado | `teste` | `scripts/formal/README.md:21` |
 | `numero-reaproveitado` | tipo de achado | `teste` | `scripts/formal/README.md:21` |
 | `paragrafo-unico-com-irmaos` | tipo de achado | `teste` | `scripts/formal/README.md:21` |
+| `pl-acrescimo-colisao` | tipo de achado | `teste` | `scripts/formal/src/lint_pl.rs:664` |
+| `pl-alvo-inexistente` | tipo de achado | `teste` | `scripts/formal/src/lint_pl.rs:344` |
+| `pl-condicao-ou-faixa-invalida` | tipo de achado | `teste` | `scripts/formal/src/lint_pl.rs:509` |
+| `pl-dispositivo-sem-numeracao` | tipo de achado | `teste` | `scripts/formal/src/lint_pl.rs:339` |
+| `pl-dispositivo-vetado-no-bloco` | tipo de achado | `teste` | `scripts/formal/src/lint_pl.rs:650` |
+| `pl-extenso-divergente` | tipo de achado | `teste` | `scripts/formal/src/lint_pl.rs:484` |
+| `pl-frase-truncada` | tipo de achado | `teste` | `scripts/formal/src/lint_pl.rs:600` |
+| `pl-instrucao-sem-dispositivo` | tipo de achado | `teste` | `scripts/formal/src/lint_pl.rs:540` |
+| `pl-numeracao-duplicata` | tipo de achado | `teste` | `scripts/formal/src/lint_pl.rs:611` |
+| `pl-numeracao-lacuna` | tipo de achado | `teste` | `scripts/formal/src/lint_pl.rs:692` |
+| `pl-remissao-externa-quebrada` | tipo de achado | `teste` | `scripts/formal/src/lint_pl.rs:462` |
+| `pl-remissao-interna-quebrada` | tipo de achado | `teste` | `scripts/formal/src/lint_pl.rs:246` |
+| `pl-reuso-numero-revogado` | tipo de achado | `teste` | `scripts/formal/src/lint_pl.rs:671` |
+| `pl-rotulo-typo` | tipo de achado | `teste` | `scripts/formal/src/lint_pl.rs:584` |
+| `pl-simulado` | tipo de achado | `teste` | `scripts/formal/src/lint_pl.rs:210` |
+| `pl-tecnica-lc95` | tipo de achado | `teste` | `scripts/formal/src/lint_pl.rs:906` |
 | `remissao-anterior-seguinte` | tipo de achado | `teste` | `scripts/formal/README.md:21` |
 | `remissao-nao-vigente` | tipo de achado | `conferido-na-fonte` | `results/counts.json, scripts/formal/README.md:14` |
 
-## Harnesses Kani (21)
+## Harnesses Kani (24)
 
 | Harness | Nível | Origem |
 |---|---|---|
-| `divisao_euclidiana_divisor_7` | `kani` | `scripts/formal/src/nucleo.rs:204` |
-| `divisao_euclidiana_divisor_12` | `kani` | `scripts/formal/src/nucleo.rs:205` |
-| `divisao_euclidiana_divisor_400` | `kani` | `scripts/formal/src/nucleo.rs:206` |
-| `divisao_euclidiana_divisor_arbitrario_faixa` | `kani` | `scripts/formal/src/nucleo.rs:220` |
-| `data_ida_e_volta` | `kani` | `scripts/formal/src/nucleo.rs:237` |
-| `dia_ida_e_volta` | `kani` | `scripts/formal/src/nucleo.rs:248` |
-| `ordem_do_calendario` | `kani` | `scripts/formal/src/nucleo.rs:258` |
-| `datas_impossiveis` | `kani` | `scripts/formal/src/nucleo.rs:269` |
-| `intersecao_de_limites` | `kani` | `scripts/formal/src/nucleo.rs:279` |
-| `intervalo_vazio_correto` | `kani` | `scripts/formal/src/nucleo.rs:297` |
-| `intersecao_intervalos_exata` | `kani` | `scripts/formal/src/nucleo.rs:313` |
-| `buraco_intervalos_exato` | `kani` | `scripts/formal/src/nucleo.rs:330` |
-| `romano_ida_e_volta` | `kani` | `scripts/formal/src/nucleo.rs:345` |
-| `reais_sem_milhar` | `kani` | `scripts/formal/src/nucleo.rs:374` |
-| `reais_com_milhar` | `kani` | `scripts/formal/src/nucleo.rs:383` |
-| `vacatio_nunca_retrocede` | `kani` | `scripts/formal/src/nucleo.rs:392` |
-| `soma_de_meses_e_monotona_e_valida` | `kani` | `scripts/formal/src/nucleo.rs:406` |
-| `soma_meses_zero_e_identidade` | `kani` | `scripts/formal/src/nucleo.rs:419` |
-| `soma_meses_regra_lei_810` | `kani` | `scripts/formal/src/nucleo.rs:430` |
-| `intervalos_half_open_disjuntos_nao_se_sobrepoem` | `kani` | `scripts/formal/src/nucleo.rs:440` |
-| `fim_de_mes_e_consistente` | `kani` | `scripts/formal/src/nucleo.rs:454` |
+| `divisao_euclidiana_divisor_7` | `kani` | `scripts/formal/src/nucleo.rs:247` |
+| `divisao_euclidiana_divisor_12` | `kani` | `scripts/formal/src/nucleo.rs:248` |
+| `divisao_euclidiana_divisor_400` | `kani` | `scripts/formal/src/nucleo.rs:249` |
+| `divisao_euclidiana_divisor_arbitrario_faixa` | `kani` | `scripts/formal/src/nucleo.rs:263` |
+| `data_ida_e_volta` | `kani` | `scripts/formal/src/nucleo.rs:280` |
+| `dia_ida_e_volta` | `kani` | `scripts/formal/src/nucleo.rs:291` |
+| `ordem_do_calendario` | `kani` | `scripts/formal/src/nucleo.rs:301` |
+| `datas_impossiveis` | `kani` | `scripts/formal/src/nucleo.rs:312` |
+| `intersecao_de_limites` | `kani` | `scripts/formal/src/nucleo.rs:322` |
+| `intervalo_vazio_correto` | `kani` | `scripts/formal/src/nucleo.rs:340` |
+| `intersecao_intervalos_exata` | `kani` | `scripts/formal/src/nucleo.rs:356` |
+| `buraco_intervalos_exato` | `kani` | `scripts/formal/src/nucleo.rs:373` |
+| `romano_ida_e_volta` | `kani` | `scripts/formal/src/nucleo.rs:388` |
+| `reais_sem_milhar` | `kani` | `scripts/formal/src/nucleo.rs:417` |
+| `reais_com_milhar` | `kani` | `scripts/formal/src/nucleo.rs:426` |
+| `decimal_br_sem_milhar` | `kani` | `scripts/formal/src/nucleo.rs:482` |
+| `decimal_br_com_milhar` | `kani` | `scripts/formal/src/nucleo.rs:491` |
+| `escalar_centimos_constantes_exato` | `kani` | `scripts/formal/src/nucleo.rs:500` |
+| `vacatio_nunca_retrocede` | `kani` | `scripts/formal/src/nucleo.rs:517` |
+| `soma_de_meses_e_monotona_e_valida` | `kani` | `scripts/formal/src/nucleo.rs:531` |
+| `soma_meses_zero_e_identidade` | `kani` | `scripts/formal/src/nucleo.rs:544` |
+| `soma_meses_regra_lei_810` | `kani` | `scripts/formal/src/nucleo.rs:555` |
+| `intervalos_half_open_disjuntos_nao_se_sobrepoem` | `kani` | `scripts/formal/src/nucleo.rs:565` |
+| `fim_de_mes_e_consistente` | `kani` | `scripts/formal/src/nucleo.rs:579` |
 
 ## Teoremas de refinamento Aeneas (34)
 

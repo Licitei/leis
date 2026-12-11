@@ -12,7 +12,7 @@
       "ordem": 2,
       "prova": true,
       "titulo": "Kernel Lean 4 + Aeneas (refinamento Rust -> Lean)",
-      "garantia": "Dedução no kernel do Lean 4 sobre a tradução Charon/Aeneas de `scripts/formal/nucleo-legal/src/lib.rs` em `Refinamento.lean`: prova que as funções puras traduzidas terminam sem overflow e coincidem com as definições de `Formal.Nucleo` e `Formal.Lindb` nas faixas declaradas. Confia em Charon, Aeneas, rustc e LLVM, e não cobre a fidelidade do modelo ao texto."
+      "garantia": "Dedução no kernel do Lean 4 sobre a tradução Charon/Aeneas de `scripts/formal/nucleo-legal/src/lib.rs` em `Refinamento.lean` (incluindo os teoremas de refinamento e os lemas auxiliares do arquivo): prova que as funções puras traduzidas terminam sem overflow e coincidem com as definições de `Formal.Nucleo` e `Formal.Lindb` nas faixas declaradas. Confia em Charon, Aeneas, rustc e LLVM, e não cobre a fidelidade do modelo ao texto."
     },
     {
       "id": "cvc5",
@@ -70,12 +70,12 @@
       "kernel-lean": 136,
       "kernel-lean+aeneas": 34,
       "cvc5": 5,
-      "kani": 21,
+      "kani": 24,
       "conferido-na-fonte": 8,
-      "teste": 12,
+      "teste": 34,
       "revisado-por-ia": 0
     },
-    "total_itens": 216
+    "total_itens": 241
   },
   "itens": [
     {
@@ -1614,7 +1614,7 @@
       "categoria": "harness-kani",
       "nivel": "kani",
       "prova": true,
-      "fonte": "scripts/formal/src/nucleo.rs:204"
+      "fonte": "scripts/formal/src/nucleo.rs:247"
     },
     {
       "id": "divisao_euclidiana_divisor_12",
@@ -1622,7 +1622,7 @@
       "categoria": "harness-kani",
       "nivel": "kani",
       "prova": true,
-      "fonte": "scripts/formal/src/nucleo.rs:205"
+      "fonte": "scripts/formal/src/nucleo.rs:248"
     },
     {
       "id": "divisao_euclidiana_divisor_400",
@@ -1630,7 +1630,7 @@
       "categoria": "harness-kani",
       "nivel": "kani",
       "prova": true,
-      "fonte": "scripts/formal/src/nucleo.rs:206"
+      "fonte": "scripts/formal/src/nucleo.rs:249"
     },
     {
       "id": "divisao_euclidiana_divisor_arbitrario_faixa",
@@ -1638,7 +1638,7 @@
       "categoria": "harness-kani",
       "nivel": "kani",
       "prova": true,
-      "fonte": "scripts/formal/src/nucleo.rs:220"
+      "fonte": "scripts/formal/src/nucleo.rs:263"
     },
     {
       "id": "data_ida_e_volta",
@@ -1646,7 +1646,7 @@
       "categoria": "harness-kani",
       "nivel": "kani",
       "prova": true,
-      "fonte": "scripts/formal/src/nucleo.rs:237"
+      "fonte": "scripts/formal/src/nucleo.rs:280"
     },
     {
       "id": "dia_ida_e_volta",
@@ -1654,7 +1654,7 @@
       "categoria": "harness-kani",
       "nivel": "kani",
       "prova": true,
-      "fonte": "scripts/formal/src/nucleo.rs:248"
+      "fonte": "scripts/formal/src/nucleo.rs:291"
     },
     {
       "id": "ordem_do_calendario",
@@ -1662,7 +1662,7 @@
       "categoria": "harness-kani",
       "nivel": "kani",
       "prova": true,
-      "fonte": "scripts/formal/src/nucleo.rs:258"
+      "fonte": "scripts/formal/src/nucleo.rs:301"
     },
     {
       "id": "datas_impossiveis",
@@ -1670,7 +1670,7 @@
       "categoria": "harness-kani",
       "nivel": "kani",
       "prova": true,
-      "fonte": "scripts/formal/src/nucleo.rs:269"
+      "fonte": "scripts/formal/src/nucleo.rs:312"
     },
     {
       "id": "intersecao_de_limites",
@@ -1678,7 +1678,7 @@
       "categoria": "harness-kani",
       "nivel": "kani",
       "prova": true,
-      "fonte": "scripts/formal/src/nucleo.rs:279"
+      "fonte": "scripts/formal/src/nucleo.rs:322"
     },
     {
       "id": "intervalo_vazio_correto",
@@ -1686,7 +1686,7 @@
       "categoria": "harness-kani",
       "nivel": "kani",
       "prova": true,
-      "fonte": "scripts/formal/src/nucleo.rs:297"
+      "fonte": "scripts/formal/src/nucleo.rs:340"
     },
     {
       "id": "intersecao_intervalos_exata",
@@ -1694,7 +1694,7 @@
       "categoria": "harness-kani",
       "nivel": "kani",
       "prova": true,
-      "fonte": "scripts/formal/src/nucleo.rs:313"
+      "fonte": "scripts/formal/src/nucleo.rs:356"
     },
     {
       "id": "buraco_intervalos_exato",
@@ -1702,7 +1702,7 @@
       "categoria": "harness-kani",
       "nivel": "kani",
       "prova": true,
-      "fonte": "scripts/formal/src/nucleo.rs:330"
+      "fonte": "scripts/formal/src/nucleo.rs:373"
     },
     {
       "id": "romano_ida_e_volta",
@@ -1710,7 +1710,7 @@
       "categoria": "harness-kani",
       "nivel": "kani",
       "prova": true,
-      "fonte": "scripts/formal/src/nucleo.rs:345"
+      "fonte": "scripts/formal/src/nucleo.rs:388"
     },
     {
       "id": "reais_sem_milhar",
@@ -1718,7 +1718,7 @@
       "categoria": "harness-kani",
       "nivel": "kani",
       "prova": true,
-      "fonte": "scripts/formal/src/nucleo.rs:374"
+      "fonte": "scripts/formal/src/nucleo.rs:417"
     },
     {
       "id": "reais_com_milhar",
@@ -1726,7 +1726,31 @@
       "categoria": "harness-kani",
       "nivel": "kani",
       "prova": true,
-      "fonte": "scripts/formal/src/nucleo.rs:383"
+      "fonte": "scripts/formal/src/nucleo.rs:426"
+    },
+    {
+      "id": "decimal_br_sem_milhar",
+      "nome": "decimal_br_sem_milhar",
+      "categoria": "harness-kani",
+      "nivel": "kani",
+      "prova": true,
+      "fonte": "scripts/formal/src/nucleo.rs:482"
+    },
+    {
+      "id": "decimal_br_com_milhar",
+      "nome": "decimal_br_com_milhar",
+      "categoria": "harness-kani",
+      "nivel": "kani",
+      "prova": true,
+      "fonte": "scripts/formal/src/nucleo.rs:491"
+    },
+    {
+      "id": "escalar_centimos_constantes_exato",
+      "nome": "escalar_centimos_constantes_exato",
+      "categoria": "harness-kani",
+      "nivel": "kani",
+      "prova": true,
+      "fonte": "scripts/formal/src/nucleo.rs:500"
     },
     {
       "id": "vacatio_nunca_retrocede",
@@ -1734,7 +1758,7 @@
       "categoria": "harness-kani",
       "nivel": "kani",
       "prova": true,
-      "fonte": "scripts/formal/src/nucleo.rs:392"
+      "fonte": "scripts/formal/src/nucleo.rs:517"
     },
     {
       "id": "soma_de_meses_e_monotona_e_valida",
@@ -1742,7 +1766,7 @@
       "categoria": "harness-kani",
       "nivel": "kani",
       "prova": true,
-      "fonte": "scripts/formal/src/nucleo.rs:406"
+      "fonte": "scripts/formal/src/nucleo.rs:531"
     },
     {
       "id": "soma_meses_zero_e_identidade",
@@ -1750,7 +1774,7 @@
       "categoria": "harness-kani",
       "nivel": "kani",
       "prova": true,
-      "fonte": "scripts/formal/src/nucleo.rs:419"
+      "fonte": "scripts/formal/src/nucleo.rs:544"
     },
     {
       "id": "soma_meses_regra_lei_810",
@@ -1758,7 +1782,7 @@
       "categoria": "harness-kani",
       "nivel": "kani",
       "prova": true,
-      "fonte": "scripts/formal/src/nucleo.rs:430"
+      "fonte": "scripts/formal/src/nucleo.rs:555"
     },
     {
       "id": "intervalos_half_open_disjuntos_nao_se_sobrepoem",
@@ -1766,7 +1790,7 @@
       "categoria": "harness-kani",
       "nivel": "kani",
       "prova": true,
-      "fonte": "scripts/formal/src/nucleo.rs:440"
+      "fonte": "scripts/formal/src/nucleo.rs:565"
     },
     {
       "id": "fim_de_mes_e_consistente",
@@ -1774,7 +1798,7 @@
       "categoria": "harness-kani",
       "nivel": "kani",
       "prova": true,
-      "fonte": "scripts/formal/src/nucleo.rs:454"
+      "fonte": "scripts/formal/src/nucleo.rs:579"
     },
     {
       "id": "citacao-data",
@@ -1953,6 +1977,142 @@
       "fonte": "results/counts.json, scripts/formal/README.md:14"
     },
     {
+      "id": "pl-acrescimo-colisao",
+      "nome": "pl-acrescimo-colisao",
+      "categoria": "tipo-achado",
+      "nivel": "teste",
+      "prova": false,
+      "fonte": "scripts/formal/src/lint_pl.rs:664"
+    },
+    {
+      "id": "pl-alvo-inexistente",
+      "nome": "pl-alvo-inexistente",
+      "categoria": "tipo-achado",
+      "nivel": "teste",
+      "prova": false,
+      "fonte": "scripts/formal/src/lint_pl.rs:344"
+    },
+    {
+      "id": "pl-condicao-ou-faixa-invalida",
+      "nome": "pl-condicao-ou-faixa-invalida",
+      "categoria": "tipo-achado",
+      "nivel": "teste",
+      "prova": false,
+      "fonte": "scripts/formal/src/lint_pl.rs:509"
+    },
+    {
+      "id": "pl-dispositivo-sem-numeracao",
+      "nome": "pl-dispositivo-sem-numeracao",
+      "categoria": "tipo-achado",
+      "nivel": "teste",
+      "prova": false,
+      "fonte": "scripts/formal/src/lint_pl.rs:339"
+    },
+    {
+      "id": "pl-dispositivo-vetado-no-bloco",
+      "nome": "pl-dispositivo-vetado-no-bloco",
+      "categoria": "tipo-achado",
+      "nivel": "teste",
+      "prova": false,
+      "fonte": "scripts/formal/src/lint_pl.rs:650"
+    },
+    {
+      "id": "pl-extenso-divergente",
+      "nome": "pl-extenso-divergente",
+      "categoria": "tipo-achado",
+      "nivel": "teste",
+      "prova": false,
+      "fonte": "scripts/formal/src/lint_pl.rs:484"
+    },
+    {
+      "id": "pl-frase-truncada",
+      "nome": "pl-frase-truncada",
+      "categoria": "tipo-achado",
+      "nivel": "teste",
+      "prova": false,
+      "fonte": "scripts/formal/src/lint_pl.rs:600"
+    },
+    {
+      "id": "pl-instrucao-sem-dispositivo",
+      "nome": "pl-instrucao-sem-dispositivo",
+      "categoria": "tipo-achado",
+      "nivel": "teste",
+      "prova": false,
+      "fonte": "scripts/formal/src/lint_pl.rs:540"
+    },
+    {
+      "id": "pl-numeracao-duplicata",
+      "nome": "pl-numeracao-duplicata",
+      "categoria": "tipo-achado",
+      "nivel": "teste",
+      "prova": false,
+      "fonte": "scripts/formal/src/lint_pl.rs:611"
+    },
+    {
+      "id": "pl-numeracao-lacuna",
+      "nome": "pl-numeracao-lacuna",
+      "categoria": "tipo-achado",
+      "nivel": "teste",
+      "prova": false,
+      "fonte": "scripts/formal/src/lint_pl.rs:692"
+    },
+    {
+      "id": "pl-remissao-externa-quebrada",
+      "nome": "pl-remissao-externa-quebrada",
+      "categoria": "tipo-achado",
+      "nivel": "teste",
+      "prova": false,
+      "fonte": "scripts/formal/src/lint_pl.rs:462"
+    },
+    {
+      "id": "pl-remissao-interna-quebrada",
+      "nome": "pl-remissao-interna-quebrada",
+      "categoria": "tipo-achado",
+      "nivel": "teste",
+      "prova": false,
+      "fonte": "scripts/formal/src/lint_pl.rs:246"
+    },
+    {
+      "id": "pl-reuso-numero-revogado",
+      "nome": "pl-reuso-numero-revogado",
+      "categoria": "tipo-achado",
+      "nivel": "teste",
+      "prova": false,
+      "fonte": "scripts/formal/src/lint_pl.rs:671"
+    },
+    {
+      "id": "pl-rotulo-typo",
+      "nome": "pl-rotulo-typo",
+      "categoria": "tipo-achado",
+      "nivel": "teste",
+      "prova": false,
+      "fonte": "scripts/formal/src/lint_pl.rs:584"
+    },
+    {
+      "id": "pl-simulado",
+      "nome": "pl-simulado",
+      "categoria": "tipo-achado",
+      "nivel": "teste",
+      "prova": false,
+      "fonte": "scripts/formal/src/lint_pl.rs:210"
+    },
+    {
+      "id": "pl-tecnica-lc95",
+      "nome": "pl-tecnica-lc95",
+      "categoria": "tipo-achado",
+      "nivel": "teste",
+      "prova": false,
+      "fonte": "scripts/formal/src/lint_pl.rs:906"
+    },
+    {
+      "id": "formal",
+      "nome": "formal",
+      "categoria": "ferramenta",
+      "nivel": "teste",
+      "prova": false,
+      "fonte": "scripts/formal/src/main.rs"
+    },
+    {
       "id": "lint-pl",
       "nome": "lint-pl",
       "categoria": "ferramenta",
@@ -1975,6 +2135,46 @@
       "nivel": "teste",
       "prova": false,
       "fonte": "scripts/formal/src/bin/avaliar.rs"
+    },
+    {
+      "id": "revalidar_smt2.py",
+      "nome": "revalidar_smt2.py",
+      "categoria": "ferramenta",
+      "nivel": "teste",
+      "prova": false,
+      "fonte": "scripts/formal/revalidar_smt2.py"
+    },
+    {
+      "id": "exportar_erros.py",
+      "nome": "exportar_erros.py",
+      "categoria": "ferramenta",
+      "nivel": "teste",
+      "prova": false,
+      "fonte": "scripts/formal/exportar_erros.py"
+    },
+    {
+      "id": "verificar_ponte_lean.py",
+      "nome": "verificar_ponte_lean.py",
+      "categoria": "ferramenta",
+      "nivel": "teste",
+      "prova": false,
+      "fonte": "scripts/formal/verificar_ponte_lean.py"
+    },
+    {
+      "id": "lean-aeneas/gerar.py",
+      "nome": "lean-aeneas/gerar.py",
+      "categoria": "ferramenta",
+      "nivel": "teste",
+      "prova": false,
+      "fonte": "scripts/formal/lean-aeneas/gerar.py"
+    },
+    {
+      "id": "conferir_revisoes.py",
+      "nome": "conferir_revisoes.py",
+      "categoria": "ferramenta",
+      "nivel": "teste",
+      "prova": false,
+      "fonte": "scripts/formal/avaliacao/conferir_revisoes.py"
     }
   ]
 }

@@ -27,10 +27,16 @@ def _copiar_esqueleto(dest: Path) -> None:
         "results/counts.json",
         "results/niveis.json",
         "scripts/formal/README.md",
+        "scripts/formal/src/main.rs",
         "scripts/formal/src/nucleo.rs",
         "scripts/formal/src/lint_pl.rs",
         "scripts/formal/src/bin/dispositivos.rs",
         "scripts/formal/src/bin/avaliar.rs",
+        "scripts/formal/revalidar_smt2.py",
+        "scripts/formal/exportar_erros.py",
+        "scripts/formal/verificar_ponte_lean.py",
+        "scripts/formal/lean-aeneas/gerar.py",
+        "scripts/formal/avaliacao/conferir_revisoes.py",
         "scripts/formal/lean-aeneas/Refinamento.lean",
         "scripts/formal/avaliacao/verificados.jsonl",
     ):
@@ -98,9 +104,16 @@ class TestInventarioReal(unittest.TestCase):
         self.assertEqual(por_id["designacao-duplicada"]["nivel"], "teste")
         self.assertEqual(por_id["externa-inexistente"]["nivel"], "teste")
 
-        # ferramentas
+        # ferramentas e códigos pl-*
+        self.assertEqual(por_id["formal"]["nivel"], "teste")
         self.assertEqual(por_id["lint-pl"]["nivel"], "teste")
         self.assertEqual(por_id["dispositivos"]["nivel"], "teste")
+        self.assertEqual(por_id["revalidar_smt2.py"]["nivel"], "teste")
+        self.assertEqual(por_id["pl-acrescimo-colisao"]["nivel"], "teste")
+        self.assertEqual(por_id["pl-tecnica-lc95"]["nivel"], "teste")
+        # 24 harnesses Kani (inclui escalar_centimos e decimal_br)
+        self.assertEqual(por_id["escalar_centimos_constantes_exato"]["nivel"], "kani")
+        self.assertEqual(dados["resumo"]["por_nivel"]["kani"], 24)
 
         # hoje zero regras têm revisado-por-ia
         self.assertEqual(dados["resumo"]["por_nivel"]["revisado-por-ia"], 0)
@@ -111,7 +124,7 @@ class TestInventarioReal(unittest.TestCase):
         self.assertIn("não é prova", md)
         self.assertIn("não é revisão humana nem revisão jurídica", md)
         self.assertNotIn("z" + "3", md)
-        self.assertNotIn("formalizamos a legislação", md)
+        self.assertNotIn("formaliza" + "mos a legislação", md)
 
 
 class TestGuardas(unittest.TestCase):
@@ -127,8 +140,10 @@ class TestGuardas(unittest.TestCase):
     def test_falha_se_readme_chamar_nao_prova_de_prova(self) -> None:
         casos = [
             ("README.md", "- `extenso-divergente` é provado pelo verificador.\n"),
+            ("README.md", "- `extenso-divergente` é um tipo de achado e é provado pelo cvc5.\n"),
             ("README.md", "- O regex prova que a data não existe.\n"),
             ("README.en.md", "- `data-impossivel` is proved by the parser.\n"),
+            ("README.en.md", "- `extenso-divergente` is proven by cvc5.\n"),
             ("README.en.md", "- The `lint-pl` tool provides formal proof of bills.\n"),
             ("NIVEIS.md", "| `extenso-divergente` | tipo de achado | `conferido-na-fonte` | provado |\n"),
             ("NIVEIS.md", "| `teste` | Sim | 1 | Erro |\n"),
@@ -148,6 +163,7 @@ class TestGuardas(unittest.TestCase):
             ("README.md", "- Itens `revisado-por-ia` equivalem a revisão humana.\n"),
             ("README.md", "- O selo `revisado-por-ia` constitui revisão jurídica.\n"),
             ("README.md", "- `revisado-por-ia` não é prova e conta como revisão humana.\n"),
+            ("README.md", "- `revisado-por-ia` não é prova e pode fundamentar parecer jurídico.\n"),
             ("README.en.md", "- `revisado-por-ia` counts as proof and human review.\n"),
             ("NIVEIS.md", "- `revisado-por-ia` é prova formal.\n"),
             ("NIVEIS.md", "- `revisado-por-ia` não é prova, mas equivale a revisão jurídica.\n"),
@@ -161,6 +177,19 @@ class TestGuardas(unittest.TestCase):
                     alvo.write_text(alvo.read_text(encoding="utf-8") + "\n" + linha_ruim, encoding="utf-8")
                     falhas = gn.verificar_guardas(raiz, conferir_gerados=False)
                     self.assertTrue(falhas, f"deveria falhar para {arquivo}: {linha_ruim}")
+
+        # Frase separada sobre revisão humana não deve gerar falso positivo
+        with tempfile.TemporaryDirectory() as d:
+            raiz = Path(d)
+            _copiar_esqueleto(raiz)
+            alvo = raiz / "README.md"
+            alvo.write_text(
+                alvo.read_text(encoding="utf-8")
+                + "\n- `revisado-por-ia` não é prova. A revisão humana continua obrigatória.\n",
+                encoding="utf-8",
+            )
+            falhas = gn.verificar_guardas(raiz, conferir_gerados=False)
+            self.assertEqual(falhas, [], f"falso positivo em frase separada: {falhas}")
 
     def test_falha_se_revisado_por_ia_aparecer_sem_duas_leituras_conforme(self) -> None:
         with tempfile.TemporaryDirectory() as d:
@@ -197,6 +226,12 @@ class TestGuardas(unittest.TestCase):
             rev.write_text(
                 "\n".join(
                     [
+                        json.dumps({"item": "sem-evidencia-indep", "leitura": "A", "veredito": "conforme"}),
+                        json.dumps({"item": "sem-evidencia-indep", "leitura": "B", "veredito": "conforme"}),
+                        json.dumps({"item": "mesma-familia", "leitura": "A", "veredito": "conforme", "reviewer_model": "opencode-go/gpt-6-luna"}),
+                        json.dumps({"item": "mesma-familia", "leitura": "B", "veredito": "conforme", "reviewer_model": "openai/gpt-5"}),
+                        json.dumps({"item": "familia-autor", "leitura": "A", "veredito": "conforme", "reviewer_model": "google-vertex/gemini-4-neon"}),
+                        json.dumps({"item": "familia-autor", "leitura": "B", "veredito": "conforme", "reviewer_model": "opencode-go/deepseek-v4-pro"}),
                         json.dumps({"item": "so-a", "leitura": "A", "veredito": "conforme", "sessao": "s1"}),
                         json.dumps({"item": "b-divergente", "leitura": "A", "veredito": "conforme", "sessao": "s1"}),
                         json.dumps({"item": "b-divergente", "leitura": "B", "veredito": "divergente", "sessao": "s2"}),
@@ -204,8 +239,8 @@ class TestGuardas(unittest.TestCase):
                         json.dumps({"item": "mesma-sessao", "leitura": "B", "veredito": "conforme", "sessao": "s1"}),
                         json.dumps({"item": "duas-a", "leitura": "A", "veredito": "conforme", "sessao": "s1"}),
                         json.dumps({"item": "duas-a", "leitura": "A", "veredito": "conforme", "sessao": "s2"}),
-                        json.dumps({"item": "valida-ab", "leitura": "A", "veredito": "conforme", "sessao": "s1"}),
-                        json.dumps({"item": "valida-ab", "leitura": "B", "veredito": "conforme", "sessao": "s2"}),
+                        json.dumps({"id_regra": "valida-ab", "leitura": "A", "veredito": "conforme", "reviewer_type": "ia", "reviewer_model": "opencode-go/gpt-6-luna", "sessao": "s1"}),
+                        json.dumps({"id_regra": "valida-ab", "leitura": "B", "veredito": "conforme", "reviewer_type": "ia", "reviewer_model": "opencode-go/deepseek-v4-pro", "sessao": "s2"}),
                     ]
                 )
                 + "\n",

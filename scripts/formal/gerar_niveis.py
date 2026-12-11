@@ -42,7 +42,8 @@ CATALOGO_NIVEIS: tuple[dict[str, object], ...] = (
         "titulo": "Kernel Lean 4 + Aeneas (refinamento Rust -> Lean)",
         "garantia": (
             "Dedução no kernel do Lean 4 sobre a tradução Charon/Aeneas de "
-            "`scripts/formal/nucleo-legal/src/lib.rs` em `Refinamento.lean`: "
+            "`scripts/formal/nucleo-legal/src/lib.rs` em `Refinamento.lean` "
+            "(incluindo os teoremas de refinamento e os lemas auxiliares do arquivo): "
             "prova que as funções puras traduzidas terminam sem overflow e coincidem "
             "com as definições de `Formal.Nucleo` e `Formal.Lindb` nas faixas declaradas. "
             "Confia em Charon, Aeneas, rustc e LLVM, e não cobre a fidelidade do modelo ao texto."
@@ -122,7 +123,7 @@ RE_KANI_MACRO_DEF = re.compile(
 )
 RE_BACKTICK = re.compile(r"`([a-z0-9][a-z0-9-]*)`")
 RE_PROVA_PALAVRA = re.compile(
-    r"\b(prova|provas|provam|provamos|provado|provada|provados|provadas|proof|proofs|proved|proves|prove)\b",
+    r"\b(prova|provas|provam|provamos|provado|provada|provados|provadas|proof|proofs|proved|proven|provable|proves|prove)\b",
     re.I,
 )
 RE_REV_HUMANA_JURIDICA = re.compile(
@@ -134,9 +135,10 @@ RE_NEGACAO = re.compile(
     re.I,
 )
 RE_TIERS_PROVA_TEXTO = re.compile(
-    r"\b(kernel-lean\+aeneas|kernel-lean|kernel|lean|aeneas|cvc5|kani|smt|condicao-impossivel|faixas-[a-z-]+)\b",
+    r"\b(kernel-lean\+aeneas|kernel-lean|kernel|lean\s*4?|aeneas|cvc5|kani)\b",
     re.I,
 )
+RE_CODIGO_PL = re.compile(r'"(pl-[a-z0-9-]+)"')
 RE_META_NEGADO = re.compile(
     r"\bwhat\s+is\s+and\s+is\s+not\s+proved\b",
     re.I,
@@ -336,12 +338,43 @@ def carregar_confirmados_por_tipo(raiz: Path) -> tuple[set[str], set[str]]:
     return todos, confirmados
 
 
+def extrair_codigos_lint_pl(raiz: Path) -> list[dict[str, object]]:
+    """Extrai códigos de diagnóstico `pl-*` de scripts/formal/src/lint_pl.rs (nível 'teste')."""
+    arq = raiz / "scripts/formal/src/lint_pl.rs"
+    if not arq.is_file():
+        return []
+    linhas = arq.read_text(encoding="utf-8").splitlines()
+    primeira_linha: dict[str, int] = {}
+    for num, linha in enumerate(linhas, 1):
+        if "#[cfg(test)]" in linha:
+            break
+        for m in RE_CODIGO_PL.finditer(linha):
+            primeira_linha.setdefault(m.group(1), num)
+    return [
+        {
+            "id": cod,
+            "nome": cod,
+            "categoria": "tipo-achado",
+            "nivel": "teste",
+            "prova": False,
+            "fonte": f"scripts/formal/src/lint_pl.rs:{linha}",
+        }
+        for cod, linha in sorted(primeira_linha.items())
+    ]
+
+
 def extrair_ferramentas(raiz: Path) -> list[dict[str, object]]:
-    """Descobre ferramentas em scripts/formal/src/ classificadas como 'teste'."""
+    """Descobre binários e scripts de verificação em scripts/formal/ classificados como 'teste'."""
     candidatos = [
+        ("formal", raiz / "scripts/formal/src/main.rs"),
         ("lint-pl", raiz / "scripts/formal/src/lint_pl.rs"),
         ("dispositivos", raiz / "scripts/formal/src/bin/dispositivos.rs"),
         ("avaliar", raiz / "scripts/formal/src/bin/avaliar.rs"),
+        ("revalidar_smt2.py", raiz / "scripts/formal/revalidar_smt2.py"),
+        ("exportar_erros.py", raiz / "scripts/formal/exportar_erros.py"),
+        ("verificar_ponte_lean.py", raiz / "scripts/formal/verificar_ponte_lean.py"),
+        ("lean-aeneas/gerar.py", raiz / "scripts/formal/lean-aeneas/gerar.py"),
+        ("conferir_revisoes.py", raiz / "scripts/formal/avaliacao/conferir_revisoes.py"),
     ]
     out: list[dict[str, object]] = []
     for nome, arq in candidatos:
@@ -359,14 +392,38 @@ def extrair_ferramentas(raiz: Path) -> list[dict[str, object]]:
     return out
 
 
+def _familia_modelo(modelo: str) -> str:
+    s = modelo.strip().lower()
+    if "/" in s:
+        s = s.rsplit("/", 1)[-1]
+    s = re.split(r"[#:]", s, maxsplit=1)[0].strip()
+    for pref, fam in (
+        ("gpt", "openai"),
+        ("openai", "openai"),
+        ("deepseek", "deepseek"),
+        ("gemini", "gemini"),
+        ("claude", "claude"),
+        ("anthropic", "claude"),
+        ("grok", "grok"),
+        ("llama", "llama"),
+        ("qwen", "qwen"),
+        ("mistral", "mistral"),
+    ):
+        if s == pref or re.match(rf"^{re.escape(pref)}(?:[-_.\d]|$)", s):
+            return fam
+    return re.split(r"[-_.\s]+", s, maxsplit=1)[0] if s else ""
+
+
 def carregar_revisoes_ia(path: Path) -> dict[str, dict[str, object]]:
     """Carrega revisoes.jsonl e avalia quais itens têm duas leituras independentes A e B conforme.
 
-    Formato aceito por linha:
-    - Uma leitura por linha:
-      {"item": "...", "leitura": "A"|"B", "veredito": "conforme"|..., ...}
-    - Ou leituras aninhadas num único objeto:
-      {"item": "...", "leituras": {"A": {"veredito": "..."}, "B": {"veredito": "..."}}}
+    Independência exige evidência explícita em ambas as leituras A e B:
+    - `reviewer_model` (ou `modelo`) informado em A e B com modelos e famílias distintas
+      entre si (e fora da família autoral `gemini`), OU
+    - `sessao`/`execucao` distintos e não vazios em A e B (quando presente, ainda
+      rejeitando sobreposição ou modelos da mesma família / `gemini`).
+    Leituras sem nenhum identificador de independência (sem `reviewer_model` e sem
+    `sessao`/`execucao`) NUNCA qualificam `revisado-por-ia`.
     """
     por_item: dict[str, dict[str, object]] = {}
     if not path.is_file():
@@ -377,7 +434,7 @@ def carregar_revisoes_ia(path: Path) -> dict[str, dict[str, object]]:
         if not raw.strip():
             continue
         reg = json.loads(raw)
-        item = reg.get("item") or reg.get("id") or reg.get("regra")
+        item = reg.get("id_regra") or reg.get("item") or reg.get("id") or reg.get("regra")
         if not item or not isinstance(item, str):
             continue
         estado = por_item.setdefault(
@@ -387,6 +444,10 @@ def carregar_revisoes_ia(path: Path) -> dict[str, dict[str, object]]:
                 "B": [],
                 "sessoes_A": set(),
                 "sessoes_B": set(),
+                "modelos_A": set(),
+                "modelos_B": set(),
+                "familias_A": set(),
+                "familias_B": set(),
                 "independente_invalida": False,
                 "linhas": [],
             },
@@ -409,9 +470,23 @@ def carregar_revisoes_ia(path: Path) -> dict[str, dict[str, object]]:
             estado[papel].append(veredito)
             if dados.get("independente") is False or reg.get("independente") is False:
                 estado["independente_invalida"] = True
+            rtype = dados.get("reviewer_type") or reg.get("reviewer_type")
+            if rtype is not None and rtype != "ia":
+                estado["independente_invalida"] = True
             sessao = dados.get("sessao") or dados.get("execucao")
-            if sessao:
-                estado[f"sessoes_{papel}"].add(str(sessao))
+            modelo = dados.get("reviewer_model") or dados.get("modelo")
+            if sessao and isinstance(sessao, str) and sessao.strip():
+                estado[f"sessoes_{papel}"].add(sessao.strip())
+            if modelo and isinstance(modelo, str) and modelo.strip():
+                m_str = modelo.strip().lower()
+                fam = _familia_modelo(m_str)
+                estado[f"modelos_{papel}"].add(m_str)
+                if fam:
+                    estado[f"familias_{papel}"].add(fam)
+                    if fam == "gemini":
+                        estado["independente_invalida"] = True
+            if not (sessao and str(sessao).strip()) and not (modelo and str(modelo).strip()):
+                estado["independente_invalida"] = True
 
     resultado: dict[str, dict[str, object]] = {}
     for item, est in sorted(por_item.items()):
@@ -419,7 +494,16 @@ def carregar_revisoes_ia(path: Path) -> dict[str, dict[str, object]]:
         leituras_b = est["B"]
         sessoes_a = est["sessoes_A"]
         sessoes_b = est["sessoes_B"]
+        modelos_a = est["modelos_A"]
+        modelos_b = est["modelos_B"]
+        familias_a = est["familias_A"]
+        familias_b = est["familias_B"]
         sobreposicao_sessao = bool(sessoes_a & sessoes_b)
+        sobreposicao_modelo = bool(modelos_a & modelos_b) or bool(familias_a & familias_b)
+        tem_evidencia_indep = (
+            (bool(modelos_a) and bool(modelos_b) and not sobreposicao_modelo)
+            or (bool(sessoes_a) and bool(sessoes_b) and not sobreposicao_sessao and not sobreposicao_modelo)
+        )
         qualificado = (
             bool(leituras_a)
             and bool(leituras_b)
@@ -427,6 +511,8 @@ def carregar_revisoes_ia(path: Path) -> dict[str, dict[str, object]]:
             and all(v == "conforme" for v in leituras_b)
             and not est["independente_invalida"]
             and not sobreposicao_sessao
+            and not sobreposicao_modelo
+            and tem_evidencia_indep
         )
         resultado[item] = {
             "item": item,
@@ -486,7 +572,10 @@ def coletar_inventario(raiz: Path = RAIZ) -> dict[str, object]:
             }
         )
 
-    # 5. Ferramentas (lint-pl, dispositivos, avaliar) -> teste
+    # 4b. Códigos de diagnóstico pl-* em scripts/formal/src/lint_pl.rs -> teste
+    itens.extend(extrair_codigos_lint_pl(raiz))
+
+    # 5. Ferramentas (binários e scripts de verificação) -> teste
     itens.extend(extrair_ferramentas(raiz))
 
     # 6. Revisões por IA em scripts/formal/avaliacao/revisoes.jsonl (quando existir)
@@ -677,12 +766,24 @@ def _clausula_negada(clausula: str) -> bool:
 
 def _dividir_clausulas(texto: str) -> list[str]:
     # Quebra em fronteiras fortes de cláusula (ponto, ponto e vírgula, pipe, parêntese,
-    # conjunções adversativas ou "e <verbo afirmativo>" que reiniciam polaridade).
+    # conjunções adversativas), SEM quebrar sujeito copulativo em "e é/são" que ocultaria
+    # um sujeito não-prova na oração anterior.
     partes = re.split(
         r"(?:\s*[;|()]\s*|(?<!\d)\.(?!\d)\s*"
-        r"|,\s+(?:mas|por[ée]m|contudo|entretanto|todavia|but|however)\b"
-        r"|\s+(?:e|and)\s+(?=(?:[ée]h?|s[aã]o|conta|contam|vale|valem|equivale|equivalem|substitui|substituem|is|are|counts|acts|serves)\b))",
+        r"|,\s+(?:mas|por[ée]m|contudo|entretanto|todavia|enquanto|but|however|whereas|while)\b)",
         texto,
+        flags=re.I,
+    )
+    return [p.strip() for p in partes if p and p.strip()]
+
+
+def _dividir_subclausulas_revisao_ia(frase: str) -> list[str]:
+    # Em frases sobre revisado-por-ia, reinicia o escopo de negação após vírgulas e
+    # conjunções ("e", "mas", "and", "but") para impedir falso negativo do tipo
+    # "`revisado-por-ia` não é prova e pode fundamentar parecer jurídico".
+    partes = re.split(
+        r"(?:\s*[;,|()]\s*|\s+(?:e|mas|por[ée]m|and|but|however)\s+)",
+        frase,
         flags=re.I,
     )
     return [p.strip() for p in partes if p and p.strip()]
@@ -695,14 +796,19 @@ def _linha_catalogo_revisado_por_ia(linha: str) -> bool:
     return bool(cols) and cols[0] == "revisado-por-ia"
 
 
-def _itens_nao_prova(inventario: dict[str, object]) -> set[str]:
+def _itens_nao_prova(inventario: dict[str, object]) -> tuple[set[str], set[str]]:
+    """Retorna (ids_livres_hifenizados, ids_so_em_backtick) para itens sem prova."""
     itens = inventario.get("itens", [])
-    nomes: set[str] = set()
+    livres: set[str] = set()
+    backtick: set[str] = set()
     for it in itens:  # type: ignore[union-attr]
         if it.get("nivel") not in NIVEIS_PROVA:
-            nomes.add(str(it["id"]).lower())
-            nomes.add(str(it["nome"]).lower())
-    return nomes
+            for k in (str(it["id"]).lower(), str(it["nome"]).lower()):
+                if "-" in k or "." in k:
+                    livres.add(k)
+                else:
+                    backtick.add(k)
+    return livres, backtick
 
 
 def _blocos_markdown(linhas: list[str]) -> list[tuple[int, str, bool]]:
@@ -750,12 +856,16 @@ def _blocos_markdown(linhas: list[str]) -> list[tuple[int, str, bool]]:
 def verificar_texto_documentos(raiz: Path, inventario: dict[str, object]) -> list[str]:
     """Verifica README.md, README.en.md e NIVEIS.md contra superdeclarações de prova e uso indevido de revisado-por-ia."""
     falhas: list[str] = []
-    nao_prova_itens = _itens_nao_prova(inventario)
-    entidades_nao_prova = tuple(sorted(set(RE_NAO_PROVA_ENTIDADES_BASE) | nao_prova_itens, key=len, reverse=True))
-    re_nao_prova = re.compile(
-        r"(?<![a-z0-9-])(" + "|".join(re.escape(e) for e in entidades_nao_prova) + r")(?![a-z0-9-])",
-        re.I,
+    nao_prova_livres, nao_prova_bt = _itens_nao_prova(inventario)
+    entidades_livres = tuple(
+        sorted((set(RE_NAO_PROVA_ENTIDADES_BASE) - {"teste"}) | nao_prova_livres, key=len, reverse=True)
     )
+    nao_prova_bt = nao_prova_bt | {"teste"}
+    partes_re = [
+        r"(?<![a-z0-9-])(?:" + "|".join(re.escape(e) for e in entidades_livres) + r")(?![a-z0-9-])",
+        r"`(?:" + "|".join(re.escape(e) for e in sorted(nao_prova_bt, key=len, reverse=True)) + r")`",
+    ]
+    re_nao_prova = re.compile("|".join(partes_re), re.I)
 
     docs = [raiz / "README.md", raiz / "README.en.md", raiz / "NIVEIS.md"]
     for doc in docs:
@@ -764,12 +874,13 @@ def verificar_texto_documentos(raiz: Path, inventario: dict[str, object]) -> lis
         nome_doc = doc.name
         linhas = doc.read_text(encoding="utf-8").splitlines()
         for num, bloco, eh_tabela in _blocos_markdown(linhas):
+            bloco_limpo = bloco.replace("#[kani::proof]", "#[kani::attr]")
             # Checa tabela Markdown especificamente
             if eh_tabela:
-                celulas = [c.strip() for c in bloco.strip("|").split("|")]
+                celulas = [c.strip() for c in bloco_limpo.strip("|").split("|")]
                 if not celulas or all(set(c) <= {"-", ":"} for c in celulas if c):
                     continue
-                linha_tem_nao_prova = bool(re_nao_prova.search(bloco))
+                linha_tem_nao_prova = bool(re_nao_prova.search(bloco_limpo))
                 if linha_tem_nao_prova:
                     for celula in celulas:
                         if celula.strip("? ").lower() in ("é prova", "prova"):
@@ -790,8 +901,8 @@ def verificar_texto_documentos(raiz: Path, inventario: dict[str, object]) -> lis
                         )
 
             # Checa afirmações de prova em prosa (bloco não tabular)
-            if not eh_tabela and RE_PROVA_PALAVRA.search(bloco):
-                frases = re.split(r"(?<!\d)\.(?!\d)\s+", bloco)
+            if not eh_tabela and RE_PROVA_PALAVRA.search(bloco_limpo):
+                frases = re.split(r"(?<!\d)\.(?!\d)\s+", bloco_limpo)
                 for frase in frases:
                     if not RE_PROVA_PALAVRA.search(frase):
                         continue
@@ -821,22 +932,28 @@ def verificar_texto_documentos(raiz: Path, inventario: dict[str, object]) -> lis
                                 f"{nome_doc}:{num}: afirmação de prova associada a item/nível sem prova: '{clausula}'"
                             )
 
-            # Regra específica de revisado-por-ia: nunca prova e nunca revisão humana/jurídica
+            # Regra específica de revisado-por-ia: nunca prova e nunca revisão humana/jurídica.
+            # Analisa frase a frase para não gerar falso positivo em frases seguintes que
+            # não tratam de `revisado-por-ia`, e divide subcláusulas dentro da frase para
+            # impedir negação anterior de mascarar afirmação após "e"/"mas".
             if re.search(r"revisad[oa][- ]por[- ]ia|revis[aã]o[- ]por[- ]ia", bloco, re.I):
-                for clausula in _dividir_clausulas(bloco):
-                    for regex_proibido, rotulo in (
-                        (RE_PROVA_PALAVRA, "prova"),
-                        (RE_REV_HUMANA_JURIDICA, "revisão humana ou jurídica"),
-                    ):
-                        for m in regex_proibido.finditer(clausula):
-                            trecho_antes = clausula[: m.start()]
-                            sub_antes = re.split(r",\s*", trecho_antes)[-1]
-                            if not _clausula_negada(sub_antes):
-                                if m.group(0).strip().lower() == "prova" and clausula.strip("? ").lower() in ("é prova?", "é prova"):
-                                    continue
-                                falhas.append(
-                                    f"{nome_doc}:{num}: 'revisado-por-ia' associado sem negação a {rotulo}: '{clausula}'"
-                                )
+                frases_ia = re.split(r"(?<!\d)\.(?!\d)\s+", bloco)
+                for frase_ia in frases_ia:
+                    if not re.search(r"revisad[oa][- ]por[- ]ia|revis[aã]o[- ]por[- ]ia", frase_ia, re.I):
+                        continue
+                    for subclausula in _dividir_subclausulas_revisao_ia(frase_ia):
+                        for regex_proibido, rotulo in (
+                            (RE_PROVA_PALAVRA, "prova"),
+                            (RE_REV_HUMANA_JURIDICA, "revisão humana ou jurídica"),
+                        ):
+                            for m in regex_proibido.finditer(subclausula):
+                                trecho_antes = subclausula[: m.start()]
+                                if not _clausula_negada(trecho_antes):
+                                    if m.group(0).strip().lower() == "prova" and subclausula.strip("? ").lower() in ("é prova?", "é prova"):
+                                        continue
+                                    falhas.append(
+                                        f"{nome_doc}:{num}: 'revisado-por-ia' associado sem negação a {rotulo}: '{subclausula}'"
+                                    )
     return falhas
 
 
