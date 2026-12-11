@@ -34,19 +34,23 @@ Leis, decretos e outros atos copiados de fontes oficiais, em edições originais
 
 ## Nível alegado
 
-### O que é provado por máquina
+O inventário completo item a item nos **7 níveis canônicos de garantia** (`kernel-lean`, `kernel-lean+aeneas`, `cvc5`, `kani`, `conferido-na-fonte`, `teste` e `revisado-por-ia`) fica em [NIVEIS.md](NIVEIS.md), gerado mecanicamente por `scripts/formal/gerar_niveis.py`.
+
+### O que é provado por máquina (Lean 4, Aeneas, Kani e `cvc5`)
 
 | Camada | O que prova | Sobre qual objeto | Fronteira de confiança |
 |---|---|---|---|
-| **Lean 4** (`scripts/formal/lean/`) | Propriedades lógicas e aritméticas de regras e prazos (sem `sorry` nem `native_decide`) e os cenários de [results/cenarios-reforma.json](results/cenarios-reforma.json) | Modelos escritos à mão de trechos da Lei 14.133, LC 123/LC 238, EC 132/LC 214, LINDB/LC 95 e CF/88 (esferas) | Fidelidade do modelo à lei depende de revisão humana (`verificar_ponte_lean.py` checa só arquivos, linhas, números e âncoras contra `federal/`); não roda sobre o acervo nem detecta erros; confia no kernel do Lean 4 |
+| **Lean 4** (`scripts/formal/lean/`) | Propriedades lógicas e aritméticas de regras e prazos (sem `sorry` nem `native_decide`), enunciados congelados conferidos por `lake comparator` (`Formal/Enunciados/`), checagem de contradições/prioridade/ida e volta e os cenários de [results/cenarios-reforma.json](results/cenarios-reforma.json) com replay assinado em [results/cenarios-reforma.replay.json](results/cenarios-reforma.replay.json) | Modelos escritos à mão de trechos da Lei 14.133, LC 123/LC 238, EC 132/LC 214/LC 227, LINDB/LC 95 e CF/88 (esferas) | Fidelidade do modelo à lei depende de revisão humana (`verificar_ponte_lean.py` checa só arquivos, linhas, números e âncoras contra `federal/`); não roda sobre o acervo nem detecta erros; confia no kernel do Lean 4 e no `leanchecker` |
 | **Aeneas** (`scripts/formal/lean-aeneas/`) | Terminação sem pânico/overflow e equivalência funcional (`Refinamento.lean`) com os modelos Lean nas faixas de entrada declaradas | Apenas as funções puras de calendário, datas, vigência, intervalos e prazo do art. 183 em `scripts/formal/nucleo-legal/` | Não cobre parsers, regexes nem detecção de erros; depende da fidelidade dos modelos Lean à lei e confia em Charon, Aeneas, `rustc`, LLVM e Lean 4 |
-| **Kani** (`scripts/formal/src/nucleo.rs`) | Ausência de pânico/overflow e propriedades funcionais da aritmética pura de datas, romanos (1–3999), reais, intervalos e divisão euclidiana nas faixas declaradas em cada harness | Apenas as funções aritméticas puras de `scripts/formal/src/nucleo.rs` (e `nucleo-legal/`) | Não prova regexes, parser estrutural, leitura de frases nem classificação de confiança; confia no Kani e nos solvers SAT (CaDiCaL/Kissat) |
+| **Kani** (`scripts/formal/src/nucleo.rs`) | Ausência de pânico/overflow e propriedades funcionais da aritmética pura de datas, romanos (1–3999), reais, intervalos e divisão euclidiana nas faixas declaradas em cada harness | Apenas as funções aritméticas puras de `scripts/formal/src/nucleo.rs` e `scripts/formal/nucleo-legal/` | Não prova regexes, parser estrutural, leitura de frases nem classificação de confiança; confia em Kani/CBMC e no solver SAT |
 | **`cvc5`** (`scripts/formal/revalidar_smt2.py`) | Insatisfatibilidade (`unsat`) em `condicao-impossivel` e satisfatibilidade com testemunha (`sat`) em `faixas-*` | A fórmula SMT-LIB 2 (`QF_LIA`) emitida pelo verificador Rust para cada achado desses dois tipos | Certifica só a fórmula emitida, não a extração por regex: se o texto foi lido errado, a fórmula certa é sobre o número errado; confia no `cvc5` |
 
 ### O que não é prova formal
 
 - **Detecção no texto** (`interna-*`, `externa-inexistente`, `remissao-nao-vigente`, `data-impossivel`, `extenso-divergente`, `citacao-data`, `conflito-constitucional` e técnica legislativa em `src/tecnica.rs`): **não** é prova formal nem tem certificado. Depende de expressões regulares e parser estrutural da norma em Rust, cobertos por testes automatizados (inclusive mutação e fixtures de PL) e **conferência individual na fonte oficial** nos registros do conjunto dourado ([ERROS.md](ERROS.md)).
-- **Fora de qualquer prova formal**: conversão das normas originais para Markdown, atribuição de confiança (`alta`/`media`/`baixa`) e revisão manual do conjunto dourado.
+- **Revisão por IA (`revisado-por-ia`)**: descrita em [REVISAO.md](REVISAO.md), exige duas leituras cegas independentes com validação contra textos oficiais; **não** é prova formal e **não** é revisão humana nem revisão jurídica.
+- **Benchmark diferencial e divulgação**: o roteiro local de comparação 2026–2028 fica em [benchmark/README.md](benchmark/README.md) (concordâncias não auditadas; nenhuma nota agregada publicada aqui), e a política de relato responsável de achados fica em [DIVULGACAO.md](DIVULGACAO.md).
+- **Fora de qualquer prova formal**: conversão das normas originais para Markdown, atribuição de confiança (`alta`/`media`/`baixa`) e curadoria manual do conjunto dourado.
 
 ## Projetos parecidos e créditos
 

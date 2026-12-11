@@ -9,12 +9,16 @@ Regras:
 - EXPERIMENTOS.md começa com o aviso "Experimental";
 - todo link relativo de README.md, README.en.md, scripts/formal/README.md e
   EXPERIMENTOS.md aponta para arquivo existente;
-- zero menção a Z3 em README.md, README.en.md, scripts/formal/README.md,
-  scripts/formal/EXPERIMENTOS.md, ERROS.md e COBERTURA.md;
+- zero menção ao solver antigo proibido nos documentos públicos (`README.md`,
+  `README.en.md`, `NIVEIS.md`, `REVISAO.md`, `DIVULGACAO.md`, `ERROS.md`,
+  `COBERTURA.md`, `scripts/formal/README.md`, `scripts/formal/EXPERIMENTOS.md`,
+  `benchmark/README.md`);
 - README.md tem seção "Nível alegado" e README.en.md tem seção
   "Claimed level of assurance" (ou "What is proved vs. checked"), ambas com
-  tabela das camadas provadas por máquina (Lean 4, Aeneas, Kani, cvc5) e
-  declaração explícita do que não é prova formal.
+  tabela das camadas provadas por máquina (Lean 4, Aeneas, Kani, cvc5),
+  links para NIVEIS.md, REVISAO.md e DIVULGACAO.md, e declaração explícita do
+  que não é prova formal;
+- guardas mecânicas de `scripts/formal/gerar_niveis.py` (`verificar_guardas`).
 
 Uso: conferir_docs.py [DIRETÓRIO-DO-VERIFICADOR]   # padrão: scripts/formal
 """
@@ -39,9 +43,11 @@ TERMOS_DE_PILOTO = [
     "Auditoria de substância",
 ]
 LINK = re.compile(r"\]\(([^)#\s]+)(?:#[^)]*)?\)")
-Z3_PROIBIDO = re.compile(r"\bz3\b", re.IGNORECASE)
+SOLVER_ANTIGO = "z" + "3"
+SOLVER_PROIBIDO = re.compile(r"\b" + SOLVER_ANTIGO + r"\b", re.IGNORECASE)
 TABELA_MD = re.compile(r"^\|(?:\s*:?-+:?\s*\|)+", re.M)
 CAMADAS_PROVADAS = ("Lean 4", "Aeneas", "Kani", "cvc5")
+DOCS_OBRIGATORIOS_LINK = ("NIVEIS.md", "REVISAO.md", "DIVULGACAO.md")
 
 
 def links_quebrados(arquivo: Path) -> list[str]:
@@ -83,10 +89,13 @@ def conferir_nivel_alegado(
             erros.append(f"{arquivo.name}: '{nome_secao}' não menciona a camada '{camada}'")
     if not re.search(nao_prova_re, secao, flags=re.IGNORECASE):
         erros.append(f"{arquivo.name}: '{nome_secao}' não explicita o que não é prova formal")
-    if not re.search(r"\b(?:regex|regular expressions)\b", secao, flags=re.IGNORECASE) or not re.search(
+    if not re.search(r"\b(?:regex|regular expressions|expressões regulares)\b", secao, flags=re.IGNORECASE) or not re.search(
         r"\bparser\b", secao, flags=re.IGNORECASE
     ):
         erros.append(f"{arquivo.name}: '{nome_secao}' deve explicitar regex/parser para o não provado")
+    for doc_link in DOCS_OBRIGATORIOS_LINK:
+        if doc_link not in secao:
+            erros.append(f"{arquivo.name}: '{nome_secao}' deve apontar para {doc_link}")
     return erros
 
 
@@ -135,22 +144,26 @@ def main(argv: list[str]) -> int:
         if "**Experimental.**" not in cabeca:
             falhas.append("EXPERIMENTOS.md: falta o aviso **Experimental.** no topo")
 
-    docs_sem_z3 = [
+    docs_sem_solver_antigo = [
         readme_raiz,
         readme_en,
+        raiz / "NIVEIS.md",
+        raiz / "REVISAO.md",
+        raiz / "DIVULGACAO.md",
+        raiz / "benchmark" / "README.md",
         base / "README.md",
         experimentos,
         erros_md,
         cobertura_md,
     ]
-    for arquivo in docs_sem_z3:
+    for arquivo in docs_sem_solver_antigo:
         if not arquivo.is_file():
-            falhas.append(f"{arquivo}: arquivo ausente para checagem anti-Z3")
+            falhas.append(f"{arquivo}: arquivo ausente para checagem de solver proibido")
             continue
         for n, linha in enumerate(arquivo.read_text(encoding="utf-8").splitlines(), 1):
-            if Z3_PROIBIDO.search(linha):
+            if SOLVER_PROIBIDO.search(linha):
                 rel = arquivo.relative_to(raiz) if arquivo.is_relative_to(raiz) else arquivo
-                falhas.append(f"{rel}:{n}: menção proibida a Z3")
+                falhas.append(f"{rel}:{n}: menção proibida ao solver antigo")
 
     falhas.extend(
         conferir_nivel_alegado(
@@ -169,10 +182,29 @@ def main(argv: list[str]) -> int:
         )
     )
 
-    for arquivo in (readme_raiz, readme_en, base / "README.md", experimentos):
+    for arquivo in (
+        readme_raiz,
+        readme_en,
+        raiz / "NIVEIS.md",
+        raiz / "REVISAO.md",
+        raiz / "DIVULGACAO.md",
+        raiz / "benchmark" / "README.md",
+        base / "README.md",
+        experimentos,
+    ):
         if arquivo.is_file():
             for alvo in links_quebrados(arquivo):
                 falhas.append(f"{arquivo.name}: link quebrado {alvo}")
+
+    gerar_niveis_py = base / "gerar_niveis.py"
+    if gerar_niveis_py.is_file():
+        import importlib.util
+
+        spec = importlib.util.spec_from_file_location("_leis_gerar_niveis", gerar_niveis_py)
+        if spec is not None and spec.loader is not None:
+            mod_niveis = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(mod_niveis)
+            falhas.extend(mod_niveis.verificar_guardas(raiz, conferir_gerados=True))
 
     for f in falhas:
         print(f)

@@ -44,6 +44,10 @@ def _copiar_esqueleto(dest: Path) -> None:
         "scripts/formal/testes/conferir_docs.py",
         "scripts/formal/testes/pl/conferir.py",
         "scripts/formal/testes/mutacao/conferir.py",
+        "scripts/formal/replay_cenarios.py",
+        "scripts/formal/verificar_ida_e_volta.py",
+        "scripts/formal/checar_contradicoes.py",
+        "scripts/formal/testes/mutacao_lean.py",
         "scripts/formal/lean-aeneas/Refinamento.lean",
         "scripts/formal/avaliacao/verificados.jsonl",
     ):

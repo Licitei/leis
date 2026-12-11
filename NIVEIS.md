@@ -22,21 +22,22 @@ em `scripts/formal/` em exatamente um dos **7 níveis canônicos de garantia**.
 
 | Nível | É prova? | Itens | O que garante e o que fica fora |
 |---|---|---:|---|
-| `kernel-lean` | Sim | 195 | Dedução checada pelo kernel do Lean 4 sobre modelos escritos à mão em `scripts/formal/lean/Formal/*.lean` (sem `sorry` nem `native_decide`). Não prova que o modelo corresponde ao texto legal. |
+| `kernel-lean` | Sim | 270 | Dedução checada pelo kernel do Lean 4 sobre modelos escritos à mão em `scripts/formal/lean/Formal/*.lean` (sem `sorry` nem `native_decide`). Não prova que o modelo corresponde ao texto legal. |
 | `kernel-lean+aeneas` | Sim | 34 | Dedução no kernel do Lean 4 sobre a tradução Charon/Aeneas de `scripts/formal/nucleo-legal/src/lib.rs` em `Refinamento.lean` (incluindo os teoremas de refinamento e os lemas auxiliares do arquivo): prova que as funções puras traduzidas terminam sem overflow e coincidem com as definições de `Formal.Nucleo` e `Formal.Lindb` nas faixas declaradas. Confia em Charon, Aeneas, rustc e LLVM, e não cobre a fidelidade do modelo ao texto. |
 | `cvc5` | Sim | 5 | Fórmula SMT-LIB 2 (`QF_LIA`) emitida pelo Rust para `condicao-impossivel` (`unsat`) e `faixas-*` (`sat` com testemunha) e revalidada pelo `cvc5`. Certifica a conta emitida, não a extração ou leitura do texto. |
 | `kani` | Sim | 24 | Harnesses `#[kani::proof]` em `scripts/formal/src/nucleo.rs` para aritmética de datas, algarismos romanos, reais e intervalos dentro dos domínios assumidos em cada harness. Não prova regexes, parsers nem leitura de texto. |
 | `conferido-na-fonte` | Não | 8 | Não é prova formal: detecção por regex/parser com casos confirmados manualmente na fonte oficial em `scripts/formal/avaliacao/verificados.jsonl`. A cobertura fora dos casos conferidos não é garantida. |
-| `teste` | Não | 42 | Não é prova formal: sustentado por testes automatizados, fixtures e checagens determinísticas, ainda sem registros `confirmado` no conjunto dourado. |
+| `teste` | Não | 46 | Não é prova formal: sustentado por testes automatizados, fixtures e checagens determinísticas, ainda sem registros `confirmado` no conjunto dourado. |
 | `revisado-por-ia` | Não (não é prova nem revisão humana ou jurídica) | 0 | Não é prova formal e não é revisão humana nem revisão jurídica: exige validação integral em `scripts/formal/avaliacao/conferir_revisoes.py` (duas leituras independentes `A` e `B` de famílias distintas fora da família autoral com veredito `conforme`, `hash_trecho`, `url_fonte`, `trecho_citado` literal e conferência contra `--textos-oficiais`). Sem esses requisitos completos, nenhum item recebe este nível. |
 
-Total inventariado: **308** itens.
+Total inventariado: **387** itens.
 
 ## Tipos de achado e ferramentas
 
 | Item | Categoria | Nível | Origem |
 |---|---|---|---|
 | `avaliar` | ferramenta | `teste` | `scripts/formal/src/bin/avaliar.rs` |
+| `checar_contradicoes.py` | ferramenta | `teste` | `scripts/formal/checar_contradicoes.py` |
 | `conferir_docs.py` | ferramenta | `teste` | `scripts/formal/testes/conferir_docs.py` |
 | `conferir_revisoes.py` | ferramenta | `teste` | `scripts/formal/avaliacao/conferir_revisoes.py` |
 | `demo_lint_pl.py` | ferramenta | `teste` | `scripts/formal/demo_lint_pl.py` |
@@ -48,9 +49,12 @@ Total inventariado: **308** itens.
 | `lean-aeneas/gerar.py` | ferramenta | `teste` | `scripts/formal/lean-aeneas/gerar.py` |
 | `lint-pl` | ferramenta | `teste` | `scripts/formal/src/lint_pl.rs` |
 | `mutacao/conferir.py` | ferramenta | `teste` | `scripts/formal/testes/mutacao/conferir.py` |
+| `mutacao_lean.py` | ferramenta | `teste` | `scripts/formal/testes/mutacao_lean.py` |
 | `pl/conferir.py` | ferramenta | `teste` | `scripts/formal/testes/pl/conferir.py` |
 | `preencher_proveniencia.py` | ferramenta | `teste` | `scripts/formal/avaliacao/preencher_proveniencia.py` |
+| `replay_cenarios.py` | ferramenta | `teste` | `scripts/formal/replay_cenarios.py` |
 | `revalidar_smt2.py` | ferramenta | `teste` | `scripts/formal/revalidar_smt2.py` |
+| `verificar_ida_e_volta.py` | ferramenta | `teste` | `scripts/formal/verificar_ida_e_volta.py` |
 | `verificar_ponte_lean.py` | ferramenta | `teste` | `scripts/formal/verificar_ponte_lean.py` |
 | `citacao-data` | tipo de achado | `conferido-na-fonte` | `results/counts.json, scripts/formal/README.md:15` |
 | `condicao-impossivel` | tipo de achado | `cvc5` | `results/counts.json, scripts/formal/README.md:18` |
@@ -160,7 +164,7 @@ Total inventariado: **308** itens.
 | `proximo_dia_util_fds_spec` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:602` |
 | `prazo_corrido_fds_spec` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:620` |
 
-## Teoremas Lean em modelos (195)
+## Teoremas Lean em modelos (270)
 
 | Módulo | Teorema | Visibilidade | Nível | Origem |
 |---|---|---|---|---|
@@ -195,6 +199,24 @@ Total inventariado: **308** itens.
 | `Cond` | `cmpValor_simbolo_ignora_rotulo` | public | `kernel-lean` | `scripts/formal/lean/Formal/Cond.lean:159` |
 | `Cond` | `denota_eq_refl` | public | `kernel-lean` | `scripts/formal/lean/Formal/Cond.lean:163` |
 | `Cond` | `denota_ne_eq_not_eq` | public | `kernel-lean` | `scripts/formal/lean/Formal/Cond.lean:167` |
+| `Contradicoes` | `checarDominioRegras_eq_nil_iff` | public | `kernel-lean` | `scripts/formal/lean/Formal/Contradicoes.lean:55` |
+| `Contradicoes` | `checarDominioRegras_detecta_conflito` | public | `kernel-lean` | `scripts/formal/lean/Formal/Contradicoes.lean:89` |
+| `Contradicoes` | `checarDominioRegras_completo_valores_distintos` | public | `kernel-lean` | `scripts/formal/lean/Formal/Contradicoes.lean:100` |
+| `Contradicoes` | `reformaTributaria_sem_conflito_dominio` | public | `kernel-lean` | `scripts/formal/lean/Formal/Contradicoes.lean:153` |
+| `Contradicoes` | `reformaTributaria_transicao_sem_conflito_universal` | public | `kernel-lean` | `scripts/formal/lean/Formal/Contradicoes.lean:160` |
+| `Contradicoes` | `reformaTributaria_reducao_sem_conflito_universal` | public | `kernel-lean` | `scripts/formal/lean/Formal/Contradicoes.lean:170` |
+| `Contradicoes` | `regrasSancaoRestritivaArt156_equiv_sancaoCabivelArt156` | public | `kernel-lean` | `scripts/formal/lean/Formal/Contradicoes.lean:266` |
+| `Contradicoes` | `licitacoes_conflitos_exatos` | public | `kernel-lean` | `scripts/formal/lean/Formal/Contradicoes.lean:286` |
+| `Contradicoes` | `licitacoes_art55_caracterizacao_completa` | public | `kernel-lean` | `scripts/formal/lean/Formal/Contradicoes.lean:296` |
+| `Contradicoes` | `dispensaMEEPP_conflitos_exatos` | public | `kernel-lean` | `scripts/formal/lean/Formal/Contradicoes.lean:381` |
+| `Contradicoes` | `dispensaMEEPP_art48_caracterizacao_tabelas` | public | `kernel-lean` | `scripts/formal/lean/Formal/Contradicoes.lean:386` |
+| `Contradicoes` | `regrasCompetenciaEsferas_sem_conflito_universal` | public | `kernel-lean` | `scripts/formal/lean/Formal/Contradicoes.lean:577` |
+| `Contradicoes` | `regrasCompetenciaEsferas_equiv_eficaciaEm` | public | `kernel-lean` | `scripts/formal/lean/Formal/Contradicoes.lean:677` |
+| `Contradicoes` | `esferas_coexistencia_conflitos_exatos` | public | `kernel-lean` | `scripts/formal/lean/Formal/Contradicoes.lean:682` |
+| `Contradicoes` | `esferas_coexistencia_universal_sem_privativa_delegada` | public | `kernel-lean` | `scripts/formal/lean/Formal/Contradicoes.lean:695` |
+| `Contradicoes` | `regrasLindbVigencia_equiv_vigenteEm` | public | `kernel-lean` | `scripts/formal/lean/Formal/Contradicoes.lean:942` |
+| `Contradicoes` | `lindb_sem_conflito_dominio` | public | `kernel-lean` | `scripts/formal/lean/Formal/Contradicoes.lean:948` |
+| `Contradicoes` | `lindb_vigencia_sem_conflito_universal` | public | `kernel-lean` | `scripts/formal/lean/Formal/Contradicoes.lean:953` |
 | `DispensaMEEPP` | `fronteira_estrita_art75I_vs_art48I_lc238` | public | `kernel-lean` | `scripts/formal/lean/Formal/DispensaMEEPP.lean:168` |
 | `DispensaMEEPP` | `colisao_deontica_art48I_vs_art48IV_lc238` | public | `kernel-lean` | `scripts/formal/lean/Formal/DispensaMEEPP.lean:184` |
 | `DispensaMEEPP` | `sensibilidade_meio_centavo_art48IV_decreto12807` | public | `kernel-lean` | `scripts/formal/lean/Formal/DispensaMEEPP.lean:206` |
@@ -258,6 +280,32 @@ Total inventariado: **308** itens.
 | `Habitacao` | `habitacao_cenario_empresa_nova_carga_efetiva_2026_vs_2027_universal` | public | `kernel-lean` | `scripts/formal/lean/Formal/Habitacao.lean:497` |
 | `Habitacao` | `habitacao_cenario_simples_nacional_2026_isento_ibs_cbs` | public | `kernel-lean` | `scripts/formal/lean/Formal/Habitacao.lean:506` |
 | `Habitacao` | `habitacao_aliquota_residual_icms_iss_monotona_e_zera_2033` | public | `kernel-lean` | `scripts/formal/lean/Formal/Habitacao.lean:516` |
+| `IdaEVolta` | `denota_condFatoParaCond` | public | `kernel-lean` | `scripts/formal/lean/Formal/IdaEVolta.lean:70` |
+| `IdaEVolta` | `minLista_mem` | private | `kernel-lean` | `scripts/formal/lean/Formal/IdaEVolta.lean:111` |
+| `IdaEVolta` | `minLista_le` | private | `kernel-lean` | `scripts/formal/lean/Formal/IdaEVolta.lean:125` |
+| `IdaEVolta` | `maxLista_mem` | private | `kernel-lean` | `scripts/formal/lean/Formal/IdaEVolta.lean:136` |
+| `IdaEVolta` | `le_maxLista` | private | `kernel-lean` | `scripts/formal/lean/Formal/IdaEVolta.lean:150` |
+| `IdaEVolta` | `representanteAno_mem_pontos` | private | `kernel-lean` | `scripts/formal/lean/Formal/IdaEVolta.lean:171` |
+| `IdaEVolta` | `representanteAno_preserva_ordem` | private | `kernel-lean` | `scripts/formal/lean/Formal/IdaEVolta.lean:196` |
+| `IdaEVolta` | `cmpValor_congr_ano` | private | `kernel-lean` | `scripts/formal/lean/Formal/IdaEVolta.lean:235` |
+| `IdaEVolta` | `denotaFato_congr_ano` | private | `kernel-lean` | `scripts/formal/lean/Formal/IdaEVolta.lean:303` |
+| `IdaEVolta` | `condFatoEquiv_sound` | public | `kernel-lean` | `scripts/formal/lean/Formal/IdaEVolta.lean:341` |
+| `IdaEVolta` | `condFatoParaCond_condTransicaoFato` | public | `kernel-lean` | `scripts/formal/lean/Formal/IdaEVolta.lean:672` |
+| `IdaEVolta` | `origFato_eq_regrasTransicaoCond` | public | `kernel-lean` | `scripts/formal/lean/Formal/IdaEVolta.lean:695` |
+| `IdaEVolta` | `len_regras` | private | `kernel-lean` | `scripts/formal/lean/Formal/IdaEVolta.lean:700` |
+| `IdaEVolta` | `len_orig` | private | `kernel-lean` | `scripts/formal/lean/Formal/IdaEVolta.lean:701` |
+| `IdaEVolta` | `len_textos` | private | `kernel-lean` | `scripts/formal/lean/Formal/IdaEVolta.lean:702` |
+| `IdaEVolta` | `fin10_cases` | private | `kernel-lean` | `scripts/formal/lean/Formal/IdaEVolta.lean:704` |
+| `IdaEVolta` | `origFato_cond_eq_regrasTransicaoCond` | public | `kernel-lean` | `scripts/formal/lean/Formal/IdaEVolta.lean:712` |
+| `IdaEVolta` | `ida_e_volta_parse_e_textos` | public | `kernel-lean` | `scripts/formal/lean/Formal/IdaEVolta.lean:732` |
+| `IdaEVolta` | `ida_e_volta_equiv_decide` | public | `kernel-lean` | `scripts/formal/lean/Formal/IdaEVolta.lean:737` |
+| `IdaEVolta` | `equiv_de_indice` | private | `kernel-lean` | `scripts/formal/lean/Formal/IdaEVolta.lean:748` |
+| `IdaEVolta` | `ida_e_volta_por_regra` | public | `kernel-lean` | `scripts/formal/lean/Formal/IdaEVolta.lean:788` |
+| `IdaEVolta` | `textoPtPorId_indice` | private | `kernel-lean` | `scripts/formal/lean/Formal/IdaEVolta.lean:807` |
+| `IdaEVolta` | `regra_equiv_indice` | private | `kernel-lean` | `scripts/formal/lean/Formal/IdaEVolta.lean:814` |
+| `IdaEVolta` | `regrasEquiv_de_indice` | private | `kernel-lean` | `scripts/formal/lean/Formal/IdaEVolta.lean:830` |
+| `IdaEVolta` | `regrasTransicao_equiv_reconstruidas` | public | `kernel-lean` | `scripts/formal/lean/Formal/IdaEVolta.lean:852` |
+| `IdaEVolta` | `regrasTransicao_aplicar_eq_reconstruidas` | public | `kernel-lean` | `scripts/formal/lean/Formal/IdaEVolta.lean:858` |
 | `Licitacoes` | `mem_todasLicitacoes` | private | `kernel-lean` | `scripts/formal/lean/Formal/Licitacoes.lean:89` |
 | `Licitacoes` | `forall_licitacao_of_all` | private | `kernel-lean` | `scripts/formal/lean/Formal/Licitacoes.lean:98` |
 | `Licitacoes` | `art55_cobertura_total_sem_lacuna` | public | `kernel-lean` | `scripts/formal/lean/Formal/Licitacoes.lean:219` |
@@ -342,6 +390,37 @@ Total inventariado: **308** itens.
 | `Parametros14133` | `metade_art75II_decreto_12807_impar_em_centavos` | public | `kernel-lean` | `scripts/formal/lean/Formal/Parametros14133.lean:325` |
 | `Parametros14133` | `lc238_2026_vigente_sem_efeitos_em_2026` | public | `kernel-lean` | `scripts/formal/lean/Formal/Parametros14133.lean:332` |
 | `Parametros14133` | `descompasso_temporal_lc238_2027_vs_2028` | public | `kernel-lean` | `scripts/formal/lean/Formal/Parametros14133.lean:341` |
+| `Prioridade` | `excecoesAciclicas_implica_irreflexivas` | public | `kernel-lean` | `scripts/formal/lean/Formal/Prioridade.lean:85` |
+| `Prioridade` | `alcancavel_rank_gt` | private | `kernel-lean` | `scripts/formal/lean/Formal/Prioridade.lean:90` |
+| `Prioridade` | `excecoesAciclicas_de_rank` | public | `kernel-lean` | `scripts/formal/lean/Formal/Prioridade.lean:101` |
+| `Prioridade` | `excecoesAciclicas_nil` | public | `kernel-lean` | `scripts/formal/lean/Formal/Prioridade.lean:109` |
+| `Prioridade` | `aplicarComPrioridade_nil` | public | `kernel-lean` | `scripts/formal/lean/Formal/Prioridade.lean:113` |
+| `Prioridade` | `aplicarComPrioridade_congr` | public | `kernel-lean` | `scripts/formal/lean/Formal/Prioridade.lean:120` |
+| `Prioridade` | `mem_filtrarDerrotadas_iff` | public | `kernel-lean` | `scripts/formal/lean/Formal/Prioridade.lean:126` |
+| `Prioridade` | `aplicarComPrioridade_eq_aplicar_sem_excecao_aplicavel` | public | `kernel-lean` | `scripts/formal/lean/Formal/Prioridade.lean:133` |
+| `Prioridade` | `existe_max_rank` | private | `kernel-lean` | `scripts/formal/lean/Formal/Prioridade.lean:145` |
+| `Prioridade` | `aplicarComPrioridade_nao_cria_lacuna_de_rank` | public | `kernel-lean` | `scripts/formal/lean/Formal/Prioridade.lean:166` |
+| `Prioridade` | `aplicarComPrioridade_preserva_conflito_sem_prioridade` | public | `kernel-lean` | `scripts/formal/lean/Formal/Prioridade.lean:208` |
+| `Prioridade` | `aplicarComPrioridade_resolve_com_conclusao_unica` | public | `kernel-lean` | `scripts/formal/lean/Formal/Prioridade.lean:255` |
+| `Prioridade` | `aplicarComPrioridade_resolve_par_geral_excecao` | public | `kernel-lean` | `scripts/formal/lean/Formal/Prioridade.lean:289` |
+| `Prioridade` | `pontosEmConflito_nil_iff` | public | `kernel-lean` | `scripts/formal/lean/Formal/Prioridade.lean:306` |
+| `Prioridade` | `excecoesReformaLC214_aciclicas` | public | `kernel-lean` | `scripts/formal/lean/Formal/Prioridade.lean:422` |
+| `Prioridade` | `reforma_regras_existentes_sem_conflito_no_dominio` | public | `kernel-lean` | `scripts/formal/lean/Formal/Prioridade.lean:431` |
+| `Prioridade` | `reforma_lc214_art347_isolado_resolvido_por_excecao` | public | `kernel-lean` | `scripts/formal/lean/Formal/Prioridade.lean:439` |
+| `Prioridade` | `reforma_tensao_adct127_vs_lc214_art347_combustiveis_explicita` | public | `kernel-lean` | `scripts/formal/lean/Formal/Prioridade.lean:454` |
+| `Prioridade` | `licitacoes_art55_conflitos_sem_prioridade_exaustivos` | public | `kernel-lean` | `scripts/formal/lean/Formal/Prioridade.lean:494` |
+| `Prioridade` | `excecoesArt55Par1_aciclicas` | public | `kernel-lean` | `scripts/formal/lean/Formal/Prioridade.lean:553` |
+| `Prioridade` | `licitacoes_art55_par1_excecao_resolve_sem_conflito` | public | `kernel-lean` | `scripts/formal/lean/Formal/Prioridade.lean:560` |
+| `Prioridade` | `dispensa_art48_lc238_conflitos_sem_prioridade_exatos` | public | `kernel-lean` | `scripts/formal/lean/Formal/Prioridade.lean:588` |
+| `Prioridade` | `excecoesArt49IV_aciclicas` | public | `kernel-lean` | `scripts/formal/lean/Formal/Prioridade.lean:656` |
+| `Prioridade` | `dispensa_art49_IV_cadeia_excecao_sem_conflito` | public | `kernel-lean` | `scripts/formal/lean/Formal/Prioridade.lean:662` |
+| `Prioridade` | `excecoesEsferas_aciclicas` | public | `kernel-lean` | `scripts/formal/lean/Formal/Prioridade.lean:897` |
+| `Prioridade` | `esferas_prioridade_sem_conflito_e_coincide_eficaciaEm` | public | `kernel-lean` | `scripts/formal/lean/Formal/Prioridade.lean:969` |
+| `Prioridade` | `excecoesLindbVacatio_aciclicas` | public | `kernel-lean` | `scripts/formal/lean/Formal/Prioridade.lean:1035` |
+| `Prioridade` | `lindb_vacatio_sem_conflito_e_coincide_modelo` | public | `kernel-lean` | `scripts/formal/lean/Formal/Prioridade.lean:1055` |
+| `Prioridade` | `excecoesLindbVigencia_aciclicas` | public | `kernel-lean` | `scripts/formal/lean/Formal/Prioridade.lean:1134` |
+| `Prioridade` | `lindb_vigencia_sem_conflito_e_coincide_vigenteEm` | public | `kernel-lean` | `scripts/formal/lean/Formal/Prioridade.lean:1150` |
+| `Prioridade` | `auditoria_prioridade_cinco_modulos` | public | `kernel-lean` | `scripts/formal/lean/Formal/Prioridade.lean:1173` |
 | `ReformaTributaria` | `tributoValor_eq_iff` | public | `kernel-lean` | `scripts/formal/lean/Formal/ReformaTributaria.lean:250` |
 | `ReformaTributaria` | `condTransicao_denota_eq_legado` | public | `kernel-lean` | `scripts/formal/lean/Formal/ReformaTributaria.lean:257` |
 | `ReformaTributaria` | `regrasTransicao_aplica_equiv_legado` | public | `kernel-lean` | `scripts/formal/lean/Formal/ReformaTributaria.lean:291` |
