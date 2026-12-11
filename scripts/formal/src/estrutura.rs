@@ -66,6 +66,19 @@ static RE_PAR: LazyLock<Regex> =
 static RE_PAR_UNICO: LazyLock<Regex> = LazyLock::new(|| {
     crate::compilar_regex(r"^(?:P(?i:ar[áa]grafo\s+[úu]nico)\b|§\s*(?i:[úu]nico)\b)")
 });
+static RE_PAR_TRATADO: LazyLock<Regex> =
+    LazyLock::new(|| crate::compilar_regex(r"^(\d{1,3})(?:\.\s+|[º°]\s+)(\S)"));
+static RE_ART_EXTENSO_LINHA: LazyLock<Regex> =
+    LazyLock::new(|| crate::compilar_regex(r"^(?:Artigo|ARTIGO)\s*\d"));
+static RE_ART_ABREV_LINHA: LazyLock<Regex> =
+    LazyLock::new(|| crate::compilar_regex(r"^(?:Art\.|ART\.)\s*\d"));
+static RE_PARAGRAFO_LINHA: LazyLock<Regex> = LazyLock::new(|| crate::compilar_regex(r"^§\s*\d"));
+static RE_PAR_UNICO_LINHA: LazyLock<Regex> =
+    LazyLock::new(|| crate::compilar_regex(r"^(?i:Par[áa]grafo\s+[úu]nico|§\s*[úu]nico)\b"));
+static RE_NUMERO_NU_LINHA: LazyLock<Regex> =
+    LazyLock::new(|| crate::compilar_regex(r"^\d{1,3}(?:\\?\.\s|[º°]\s)"));
+static RE_REINICIO_TRATADO: LazyLock<Regex> =
+    LazyLock::new(|| crate::compilar_regex(r"^1(?:\\?\.\s|[º°]\s)"));
 static RE_INC: LazyLock<Regex> = LazyLock::new(|| {
     crate::compilar_regex(r"^([IVXLCDMivxlcdm]+)(?:[-–]([A-Z]))?\s*(?:[-–—]\s*|\.\s+)(\S)")
 });
@@ -511,6 +524,7 @@ struct Cursor {
     ali: Option<String>,
     ult_inc_caput: u32,
     incipit_caput: Option<String>,
+    tratado: bool,
 }
 
 type LeituraDispositivo<'a> = (String, Option<(u32, bool)>, &'a str);
@@ -531,6 +545,7 @@ impl Cursor {
             let a = chave(num, suf);
             *self = Self {
                 art: Some(a.clone()),
+                tratado: self.tratado,
                 ..Default::default()
             };
             return Some((format!("art:{a}"), Some((num, suf.is_some())), resto));
@@ -550,6 +565,9 @@ impl Cursor {
             self.inc = None;
             self.ali = None;
             return Some((self.base()?, None, &s[m.end()..]));
+        }
+        if let Some(leitura) = self.ler_paragrafo_de_tratado(s) {
+            return Some(leitura);
         }
         let inciso = RE_INC
             .captures(s)
@@ -622,6 +640,31 @@ impl Cursor {
         ))
     }
 
+    /// Parágrafo de tratado internacional: numerado sem o sinal de §
+    /// ("1. Texto" ou "1º Texto"), em sequência dentro do artigo. Só é lido
+    /// quando o documento inteiro foi classificado como tratado — ver
+    /// `modo_tratado`.
+    fn ler_paragrafo_de_tratado<'a>(&mut self, s: &'a str) -> Option<LeituraDispositivo<'a>> {
+        if !self.tratado {
+            return None;
+        }
+        let c = RE_PAR_TRATADO.captures(s)?;
+        let n = c[1].parse::<u32>().unwrap_or(0);
+        let esperado = self
+            .par
+            .as_deref()
+            .and_then(|p| p.split('-').next().and_then(|v| v.parse::<u32>().ok()))
+            .unwrap_or(0)
+            .saturating_add(1);
+        if n != esperado {
+            return None;
+        }
+        self.par = Some(n.to_string());
+        self.inc = None;
+        self.ali = None;
+        Some((self.base()?, None, &s[c.get(2)?.start()..]))
+    }
+
     fn caminho_alinea(&self) -> Option<String> {
         let alinea = self.ali.as_ref()?;
         let base = self.base()?;
@@ -676,6 +719,80 @@ fn linha_html_densa(linha: &str) -> bool {
             .is_some()
 }
 
+/// Tratados internacionais promulgados por decreto numeram os parágrafos dos
+/// artigos sem o sinal de § — "1. Texto", "2. Texto" ou "1º Texto" — e os
+/// artigos por extenso ("Artigo 4º"). O formato é aceito só quando o documento
+/// inteiro tem a cara de um tratado: artigos por extenso dominantes, quase
+/// nenhum parágrafo com §, numeração que reinicia a cada artigo e na proporção
+/// esperada de alguns parágrafos por artigo. As travas de proporção mantêm fora
+/// leis comuns e documentos que são só listas numeradas longas (nomes, cargos).
+fn modo_tratado(corpo: &str) -> bool {
+    let mut extensos = 0usize;
+    let mut abreviados = 0usize;
+    let mut numeros_nus = 0usize;
+    let mut reinicios = 0usize;
+    let mut corpo_tratado = false;
+    let mut paragrafos_no_tratado = 0usize;
+    let mut unicos_no_tratado = 0usize;
+    let mut em_citacao = false;
+    let mut abertura = '“';
+    for linha in corpo.lines() {
+        let t = linha
+            .trim_start_matches(|c: char| c.is_whitespace() || c == '#' || c == '*' || c == '_');
+        // Texto citado (o decreto que altera outro entre aspas, por exemplo)
+        // não conta em nenhuma das estatísticas: os números nus e os
+        // parágrafos com § lá dentro pertencem à norma citada, não ao
+        // documento. Sem isso, decretos de alteração que transcrevem
+        // parágrafos com listas numeradas passam por tratados.
+        let abre = !em_citacao && abre_citacao(t);
+        if em_citacao || abre {
+            if abre {
+                abertura = t.chars().next().unwrap_or('“');
+            }
+            let texto = if em_citacao {
+                t
+            } else {
+                &t[abertura.len_utf8().min(t.len())..]
+            };
+            em_citacao = !fecha_citacao(texto, abertura);
+            continue;
+        }
+        let extenso = RE_ART_EXTENSO_LINHA.is_match(t);
+        if extenso {
+            extensos += 1;
+            corpo_tratado = true;
+        } else if RE_ART_ABREV_LINHA.is_match(t) {
+            abreviados += 1;
+        }
+        if corpo_tratado {
+            // O decreto que promulga usa "Parágrafo único"/§ nos próprios
+            // artigos de promulgação, antes do texto do tratado; só o corpo
+            // do tratado (do primeiro "Artigo" por extenso em diante) precisa
+            // estar livre de parágrafos no estilo comum.
+            if RE_PARAGRAFO_LINHA.is_match(t) {
+                paragrafos_no_tratado += 1;
+            }
+            if RE_PAR_UNICO_LINHA.is_match(t) {
+                unicos_no_tratado += 1;
+            }
+        }
+        if RE_NUMERO_NU_LINHA.is_match(t) {
+            numeros_nus += 1;
+        }
+        if RE_REINICIO_TRATADO.is_match(t) {
+            reinicios += 1;
+        }
+    }
+    extensos >= 3
+        && extensos > abreviados
+        && numeros_nus >= 5
+        && reinicios >= 2
+        && reinicios <= extensos + 2
+        && numeros_nus <= 8 * extensos
+        && paragrafos_no_tratado == 0
+        && unicos_no_tratado == 0
+}
+
 pub fn parse(texto: &str) -> Norma {
     parse_com(texto, ArtigoEmAlteracao::Dispensado)
 }
@@ -715,11 +832,18 @@ fn parse_com(texto: &str, artigo_em_alteracao: ArtigoEmAlteracao) -> Norma {
         citacoes_inline: HashMap::new(),
     };
 
+    let tratado = modo_tratado(&corpo);
     let mut seg = 0usize;
     let mut rotulo_segmento = Some(RotuloSegmento::Corpo);
     let mut proximo_rotulo = None;
-    let mut cur = Cursor::default();
-    let mut alheio = Cursor::default();
+    let mut cur = Cursor {
+        tratado,
+        ..Default::default()
+    };
+    let mut alheio = Cursor {
+        tratado,
+        ..Default::default()
+    };
     let mut em_citacao = false;
     let mut abertura = '"';
     let mut citacao_multipla = false;
@@ -799,7 +923,10 @@ fn parse_com(texto: &str, artigo_em_alteracao: ArtigoEmAlteracao) -> Norma {
             n.corpo.push(s);
             continue;
         }
-        alheio = Cursor::default();
+        alheio = Cursor {
+            tratado,
+            ..Default::default()
+        };
 
         let texto = RE_PROVENIENCIA.replace(&s, "");
         let proprio: std::borrow::Cow<'_, str> =
@@ -900,6 +1027,91 @@ mod tests {
     fn acervo(path: &str) -> Norma {
         let raiz = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
         parse(&std::fs::read_to_string(raiz.join(path)).unwrap())
+    }
+
+    #[test]
+    fn tratado_com_paragrafos_numerados_sem_sinal() {
+        let n = acervo("federal/br-federal-decreto-2014-11-12-8335.md");
+        // Artigo 4º do tratado tributário tem os parágrafos 1 a 3 como "1.", "2.", "3."
+        for alvo in ["art:4/par:1", "art:4/par:2", "art:4/par:3"] {
+            assert!(
+                n.dispositivos.iter().any(|d| d.caminho == alvo),
+                "{alvo} ausente"
+            );
+        }
+    }
+
+    #[test]
+    fn ordinal_sem_sinal_fora_do_modo_tratado_nao_vira_paragrafo() {
+        // um único artigo com ordinais nus não liga o modo tratado
+        let texto = "Artigo 2º\n\nObjetivos\n\n1º promover a cooperação internacional;\n\n2º proporcionar um foro para consultas.\n";
+        let n = parse(texto);
+        assert!(!n.dispositivos.iter().any(|d| d.caminho.contains("par:")));
+    }
+
+    #[test]
+    fn tratado_com_paragrafos_ordinais_sem_sinal() {
+        // Convênio Internacional do Café: "1º promover...", "2º proporcionar..."
+        let n = acervo("federal/br-federal-decreto-2002-01-15-4089.md");
+        for alvo in ["art:2/par:1", "art:2/par:2", "art:3/par:1"] {
+            assert!(
+                n.dispositivos.iter().any(|d| d.caminho == alvo),
+                "{alvo} ausente"
+            );
+        }
+    }
+
+    #[test]
+    fn decreto_de_alteracao_com_citacoes_nao_vira_tratado() {
+        // Decreto SP 62.710/2017: altera outro decreto transcrevendo
+        // dispositivos entre aspas — as listas numeradas são da norma
+        // citada e não ligam o modo tratado.
+        let n = acervo("estaduais/SP/br-sp-norma-182500.md");
+        assert!(!n
+            .dispositivos
+            .iter()
+            .any(|d| d.caminho.contains("/par:1") && !d.caminho.contains("unico")));
+    }
+
+    #[test]
+    fn lei_comum_com_lista_numerada_nao_vira_tratado() {
+        // Artigos abreviados dominantes + lista numerada: fora do modo tratado
+        let texto = "Art. 1º Fica criado o cadastro.\n\nArt. 2º Inscrevem-se:\n\n1. Abelardo Correia Machado\n\n2. Dalvo Augusto Jacinto\n\nArt. 3º Esta lei entra em vigor na data de sua publicação.\n";
+        let n = parse(texto);
+        assert!(!n.dispositivos.iter().any(|d| d.caminho.contains("/par:1")));
+    }
+
+    #[test]
+    fn decreto_estadual_com_listas_e_paragrafo_unico_nao_vira_tratado() {
+        // Decreto estadual com "Artigo" por extenso, listas numeradas nos
+        // artigos e "Parágrafo único" no corpo: as listas não são parágrafos.
+        let mut partes = Vec::new();
+        for i in 1..=4 {
+            partes.push(format!(
+                "Artigo {i}º\n\nNo uso das atribuições:\n\n1. articular ações de eliminação;\n\n2. estimular a reciclagem;\n\nParágrafo único - Em casos de emergência, caberá ao Núcleo.\n"
+            ));
+        }
+        let n = parse(&partes.join("\n"));
+        assert!(!n.dispositivos.iter().any(|d| d.caminho.contains("/par:1")));
+        assert!(n
+            .dispositivos
+            .iter()
+            .any(|d| d.caminho == "art:1/par:unico"));
+    }
+
+    #[test]
+    fn sequencia_quebrada_nao_vira_paragrafo() {
+        // no modo tratado, "3." sem "1." e "2." antes não é parágrafo
+        let mut partes = vec!["Artigo 1º\n\nCaput.\n\n3. fora de sequência\n".to_string()];
+        for i in 2..=4 {
+            partes.push(format!(
+                "Artigo {i}º\n\nTexto.\n\n1. primeiro\n\n2. segundo\n"
+            ));
+        }
+        let n = parse(&partes.join("\n"));
+        assert!(!n.dispositivos.iter().any(|d| d.caminho == "art:1/par:3"));
+        assert!(n.dispositivos.iter().any(|d| d.caminho == "art:2/par:1"));
+        assert!(n.dispositivos.iter().any(|d| d.caminho == "art:2/par:2"));
     }
 
     #[test]
