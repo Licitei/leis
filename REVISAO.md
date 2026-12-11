@@ -1,0 +1,119 @@
+# Protocolo de revisão de fidelidade por IA
+
+Este documento define o protocolo de revisão comparativa de fidelidade entre
+regras codificadas em Lean e os textos normativos oficiais publicados.
+
+> **Declaração obrigatória:** a revisão de fidelidade descrita neste protocolo
+> é executada **exclusivamente por modelos de IA** — leitura **A** com
+> `opencode-go/gpt-6-luna` e leitura **B** com `opencode-go/deepseek-v4-pro`,
+> ambos fora da família dos modelos autores (`gemini-4-neon` e
+> `gemini-4-hydrogen`) — e **NÃO é feita por advogado ou jurista humano**. Esta
+> revisão **NÃO é prova formal**: o kernel Lean verifica apenas propriedades
+> internas dos modelos escritos no repositório, e **juiz LLM erra**. No
+> benchmark **DriftBench** (`arXiv:2606.16541`), o juiz LLM detectou apenas
+> **63,3%** dos desvios, contra **89,6%** do método BPF.
+
+Nenhum revisor humano é citado, convidado ou creditado neste protocolo.
+
+## Escopo inicial e condição de início
+
+As rodadas A/B começarão sobre as **10 regras** de `regrasTransicao` definidas
+em [`scripts/formal/lean/Formal/ReformaTributaria.lean`](scripts/formal/lean/Formal/ReformaTributaria.lean)
+assim que o gerador mecânico produzir `results/regras-pt.md`:
+
+- `ec132-adct125-ibs`
+- `ec132-adct125-cbs`
+- `ec132-adct127-ibs-est`
+- `ec132-adct127-ibs-mun`
+- `ec132-adct127-pu-cbs`
+- `lc214-art343`
+- `lc214-art344-est`
+- `lc214-art344-mun`
+- `lc214-art346`
+- `lc214-art347`
+
+## Independência entre leituras e isolamento de entrada
+
+1. **Cegueira entre A e B:** a leitura **B** não recebe nem visualiza a
+   resposta, a justificativa ou o veredito da leitura **A** (e vice-versa).
+2. **Famílias distintas e fora da família do autor:** para um mesmo `id_regra`,
+   `A` e `B` devem usar modelos distintos e de famílias de modelos distintas
+   entre si, ambos fora da família dos modelos autores (`gemini`).
+3. **Entrada restrita por regra:** cada leitura recebe lado a lado apenas:
+   - o texto oficial baixado diretamente da fonte oficial (Planalto, Senado
+     Federal ou Receita Federal), acompanhado da respectiva `url_fonte` e
+     `data_acesso`; e
+   - a tradução mecânica em português da regra gerada em `results/regras-pt.md`.
+4. **Proibição de código e explicação do autor:** o prompt de revisão **não**
+   exibe o código-fonte Lean (`.lean`) nem comentários ou explicações escritas
+   pelos autores do modelo, para evitar que o modelo revisor repita o
+   racional do autor em vez de comparar a regra mecânica com o texto oficial.
+
+## Vereditos, citação literal e bloqueio de etiqueta
+
+Cada leitura registra exatamente um dos três vereditos:
+
+- `conforme`: a regra traduzida em português corresponde fielmente ao trecho
+  citado do texto oficial baixado;
+- `divergente`: há discrepância material (valor, alíquota, prazo, condição,
+  exceção ou escopo) entre a regra traduzida e o texto oficial citado;
+- `ambiguo`: o trecho oficial ou a regra admite mais de uma leitura possível, ou
+  faltam elementos no trecho para sustentar conformidade sem suposição adicional.
+
+Regras obrigatórias de evidência e bloqueio:
+
+1. **Trecho literal obrigatório:** toda leitura deve trazer `trecho_citado`
+   copiado **literalmente** do texto oficial baixado e `hash_trecho` igual ao
+   SHA-256 em hexadecimal minúsculo desse trecho em UTF-8. Se `trecho_citado`
+   não aparecer literalmente no texto oficial conferido, a leitura falha como
+   **inválida**.
+2. **Bloqueio de `revisado-por-ia`:** qualquer divergência entre A e B, ou
+   qualquer veredito `divergente` ou `ambiguo` em A ou em B (assim como leitura
+   ausente ou inválida), abre obrigatoriamente um item na seção
+   [Itens abertos e divergências](#itens-abertos-e-divergências) deste documento e
+   **bloqueia** a etiqueta `revisado-por-ia` para a regra até resolução.
+3. **Critério de liberação:** uma regra só fica elegível para a etiqueta
+   `revisado-por-ia` quando possui leitura `A` e leitura `B` válidas, de
+   modelos e famílias independentes (fora da família do autor), com
+   `trecho_citado` literal validado contra o texto oficial baixado, e **ambas**
+   com veredito `conforme`.
+
+## Registro auditável e validação determinística
+
+As leituras são registradas em
+[`scripts/formal/avaliacao/revisoes.jsonl`](scripts/formal/avaliacao/revisoes.jsonl)
+(uma linha JSON por leitura). Campos obrigatórios por linha:
+
+| Campo | Tipo / valores aceitos | Descrição |
+|---|---|---|
+| `id_regra` | string não vazia | Identificador da regra (ex.: `ec132-adct125-ibs`) |
+| `hash_trecho` | SHA-256 hex (64 chars) | `sha256` em UTF-8 do `trecho_citado` |
+| `url_fonte` | URL `http(s)://...` | Endereço da fonte oficial consultada |
+| `data_acesso` | `YYYY-MM-DD` | Data de acesso à fonte oficial |
+| `veredito` | `conforme` \| `divergente` \| `ambiguo` | Resultado da leitura |
+| `trecho_citado` | string não vazia | Trecho literal do texto oficial baixado |
+| `justificativa` | string não vazia | Razão objetiva do veredito |
+| `reviewer_type` | `"ia"` | Tipo do revisor (sempre `"ia"`) |
+| `reviewer_model` | string não vazia | Identificador do modelo (ex.: `opencode-go/gpt-6-luna`) |
+| `leitura` | `"A"` \| `"B"` | Rótulo da leitura independente |
+| `data` | `YYYY-MM-DD` | Data da execução da leitura |
+
+Campos opcionais aceitos pelo validador: `author_family` / `familia_autor`
+(para verificar explicitamente que `reviewer_model` está fora da família do
+autor quando informado na linha) e `arquivo_oficial` (caminho relativo dentro
+do diretório passado em `--textos-oficiais`).
+
+Validação determinística com [`scripts/formal/avaliacao/conferir_revisoes.py`](scripts/formal/avaliacao/conferir_revisoes.py) (apenas biblioteca padrão do Python):
+
+```sh
+python3 scripts/formal/avaliacao/conferir_revisoes.py --conferir
+python3 scripts/formal/avaliacao/conferir_revisoes.py --conferir --textos-oficiais CAMINHO_TEXTOS --familia-autor gemini
+```
+
+Referências do projeto: [`scripts/formal/README.md`](scripts/formal/README.md),
+[`scripts/formal/EXPERIMENTOS.md`](scripts/formal/EXPERIMENTOS.md) e
+[`DIVULGACAO.md`](DIVULGACAO.md).
+
+## Itens abertos e divergências
+
+_Nenhum item aberto até o momento: aguardando a geração de `results/regras-pt.md` e a execução da primeira rodada A/B._
