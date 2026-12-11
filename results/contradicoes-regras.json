@@ -1,0 +1,2951 @@
+{
+  "gerador": "lake exe contradicoes (Formal.Contradicoes) + scripts/formal/checar_contradicoes.py",
+  "escopo": "Checagem exaustiva sobre domínios finitos de entrada dos módulos Lean experimentais (ReformaTributaria, Licitacoes, DispensaMEEPP, Esferas e Lindb). Qualquer conflito encontrado no modelo vira candidato a achado para conferência manual na fonte oficial e nunca entra automaticamente em ERROS.md nem em scripts/formal/avaliacao/verificados.jsonl.",
+  "regra_honestidade": "Conflitos detectados no modelo Lean não provam defeito no texto legal nem substituem conferência na fonte oficial; permanecem exclusivamente como candidatos em results/contradicoes-regras.json.",
+  "resumo": {
+    "modulos_verificados": 5,
+    "modulos_sem_conflito": 2,
+    "modulos_com_conflito": 3,
+    "total_pontos_testados": 3397,
+    "total_conflitos": 91,
+    "total_candidatos_a_achado": 6,
+    "entra_automaticamente_em_erros_ou_dourado": false
+  },
+  "modulos": [
+    {
+      "modulo": "Formal.ReformaTributaria",
+      "dominio_verificado": "3 tributos x 11 anos (2023..2033) x 2 combustivel + 2 impostos substituidos x 9 anos (2026..2034)",
+      "pontos_testados": 84,
+      "sem_conflito": true,
+      "conflitos_encontrados": 0,
+      "subverificacoes": [
+        {
+          "nome": "regrasTransicao",
+          "dominio_verificado": "TributoTransicao (3) x anos 2023..2033 (11) x combustivelRegimeEspecifico (2)",
+          "pontos_testados": 66,
+          "sem_conflito": true,
+          "conflitos_encontrados": 0
+        },
+        {
+          "nome": "regrasReducao",
+          "dominio_verificado": "ImpostoSubstituido (2) x anos 2026..2034 (9)",
+          "pontos_testados": 18,
+          "sem_conflito": true,
+          "conflitos_encontrados": 0
+        }
+      ],
+      "conflitos": []
+    },
+    {
+      "modulo": "Formal.Licitacoes",
+      "dominio_verificado": "Todas as 41 licitações admissíveis (filtradas de 960 combinações modalidade x objeto x critério x regime) + 24 combinações infração x justificaMaisGrave (arts. 55 e 155/156)",
+      "pontos_testados": 65,
+      "sem_conflito": false,
+      "conflitos_encontrados": 7,
+      "subverificacoes": [
+        {
+          "nome": "regrasArt55",
+          "dominio_verificado": "todasLicitacoes (960) filtradas por licitacaoAdmissivelBool (41)",
+          "pontos_testados": 41,
+          "sem_conflito": false,
+          "conflitos_encontrados": 7
+        },
+        {
+          "nome": "regrasSancaoRestritivaArt156",
+          "dominio_verificado": "InfracaoArt155 (12) x justificaMaisGrave (2)",
+          "pontos_testados": 24,
+          "sem_conflito": true,
+          "conflitos_encontrados": 0
+        }
+      ],
+      "conflitos": [
+        {
+          "entrada": "modalidade=concorrencia, objeto=bem_especial_tic, criterio=tecnica_e_preco, regime=nao_aplicavel",
+          "regra_ids": [
+            "art55-I-b",
+            "art55-IV"
+          ],
+          "regras": [
+            {
+              "id": "art55-I-b",
+              "conclusao": "15 dias úteis",
+              "fonte": {
+                "norma": "federal/edicoes/br-federal-lei-2021-04-01-14133-consolidada.md",
+                "dispositivo": "art. 55, I, b (15 dias úteis)",
+                "linha_inicio": 1272,
+                "linha_fim": 1272
+              }
+            },
+            {
+              "id": "art55-IV",
+              "conclusao": "35 dias úteis",
+              "fonte": {
+                "norma": "federal/edicoes/br-federal-lei-2021-04-01-14133-consolidada.md",
+                "dispositivo": "art. 55, IV (35 dias úteis)",
+                "linha_inicio": 1286,
+                "linha_fim": 1286
+              }
+            }
+          ]
+        },
+        {
+          "entrada": "modalidade=concorrencia, objeto=obra_ou_servico_especial_engenharia, criterio=menor_preco, regime=contratacao_integrada",
+          "regra_ids": [
+            "art55-II-b",
+            "art55-II-c"
+          ],
+          "regras": [
+            {
+              "id": "art55-II-b",
+              "conclusao": "25 dias úteis",
+              "fonte": {
+                "norma": "federal/edicoes/br-federal-lei-2021-04-01-14133-consolidada.md",
+                "dispositivo": "art. 55, II, b (25 dias úteis)",
+                "linha_inicio": 1278,
+                "linha_fim": 1278
+              }
+            },
+            {
+              "id": "art55-II-c",
+              "conclusao": "60 dias úteis",
+              "fonte": {
+                "norma": "federal/edicoes/br-federal-lei-2021-04-01-14133-consolidada.md",
+                "dispositivo": "art. 55, II, c (60 dias úteis)",
+                "linha_inicio": 1280,
+                "linha_fim": 1280
+              }
+            }
+          ]
+        },
+        {
+          "entrada": "modalidade=concorrencia, objeto=obra_ou_servico_especial_engenharia, criterio=menor_preco, regime=contratacao_semi_integrada",
+          "regra_ids": [
+            "art55-II-b",
+            "art55-II-d"
+          ],
+          "regras": [
+            {
+              "id": "art55-II-b",
+              "conclusao": "25 dias úteis",
+              "fonte": {
+                "norma": "federal/edicoes/br-federal-lei-2021-04-01-14133-consolidada.md",
+                "dispositivo": "art. 55, II, b (25 dias úteis)",
+                "linha_inicio": 1278,
+                "linha_fim": 1278
+              }
+            },
+            {
+              "id": "art55-II-d",
+              "conclusao": "35 dias úteis",
+              "fonte": {
+                "norma": "federal/edicoes/br-federal-lei-2021-04-01-14133-consolidada.md",
+                "dispositivo": "art. 55, II, d (35 dias úteis)",
+                "linha_inicio": 1282,
+                "linha_fim": 1282
+              }
+            }
+          ]
+        },
+        {
+          "entrada": "modalidade=concorrencia, objeto=obra_ou_servico_especial_engenharia, criterio=maior_desconto, regime=contratacao_integrada",
+          "regra_ids": [
+            "art55-II-b",
+            "art55-II-c"
+          ],
+          "regras": [
+            {
+              "id": "art55-II-b",
+              "conclusao": "25 dias úteis",
+              "fonte": {
+                "norma": "federal/edicoes/br-federal-lei-2021-04-01-14133-consolidada.md",
+                "dispositivo": "art. 55, II, b (25 dias úteis)",
+                "linha_inicio": 1278,
+                "linha_fim": 1278
+              }
+            },
+            {
+              "id": "art55-II-c",
+              "conclusao": "60 dias úteis",
+              "fonte": {
+                "norma": "federal/edicoes/br-federal-lei-2021-04-01-14133-consolidada.md",
+                "dispositivo": "art. 55, II, c (60 dias úteis)",
+                "linha_inicio": 1280,
+                "linha_fim": 1280
+              }
+            }
+          ]
+        },
+        {
+          "entrada": "modalidade=concorrencia, objeto=obra_ou_servico_especial_engenharia, criterio=maior_desconto, regime=contratacao_semi_integrada",
+          "regra_ids": [
+            "art55-II-b",
+            "art55-II-d"
+          ],
+          "regras": [
+            {
+              "id": "art55-II-b",
+              "conclusao": "25 dias úteis",
+              "fonte": {
+                "norma": "federal/edicoes/br-federal-lei-2021-04-01-14133-consolidada.md",
+                "dispositivo": "art. 55, II, b (25 dias úteis)",
+                "linha_inicio": 1278,
+                "linha_fim": 1278
+              }
+            },
+            {
+              "id": "art55-II-d",
+              "conclusao": "35 dias úteis",
+              "fonte": {
+                "norma": "federal/edicoes/br-federal-lei-2021-04-01-14133-consolidada.md",
+                "dispositivo": "art. 55, II, d (35 dias úteis)",
+                "linha_inicio": 1282,
+                "linha_fim": 1282
+              }
+            }
+          ]
+        },
+        {
+          "entrada": "modalidade=concorrencia, objeto=obra_ou_servico_especial_engenharia, criterio=melhor_tecnica_ou_artistico, regime=contratacao_integrada",
+          "regra_ids": [
+            "art55-II-c",
+            "art55-IV"
+          ],
+          "regras": [
+            {
+              "id": "art55-II-c",
+              "conclusao": "60 dias úteis",
+              "fonte": {
+                "norma": "federal/edicoes/br-federal-lei-2021-04-01-14133-consolidada.md",
+                "dispositivo": "art. 55, II, c (60 dias úteis)",
+                "linha_inicio": 1280,
+                "linha_fim": 1280
+              }
+            },
+            {
+              "id": "art55-IV",
+              "conclusao": "35 dias úteis",
+              "fonte": {
+                "norma": "federal/edicoes/br-federal-lei-2021-04-01-14133-consolidada.md",
+                "dispositivo": "art. 55, IV (35 dias úteis)",
+                "linha_inicio": 1286,
+                "linha_fim": 1286
+              }
+            }
+          ]
+        },
+        {
+          "entrada": "modalidade=concorrencia, objeto=obra_ou_servico_especial_engenharia, criterio=tecnica_e_preco, regime=contratacao_integrada",
+          "regra_ids": [
+            "art55-II-c",
+            "art55-IV"
+          ],
+          "regras": [
+            {
+              "id": "art55-II-c",
+              "conclusao": "60 dias úteis",
+              "fonte": {
+                "norma": "federal/edicoes/br-federal-lei-2021-04-01-14133-consolidada.md",
+                "dispositivo": "art. 55, II, c (60 dias úteis)",
+                "linha_inicio": 1280,
+                "linha_fim": 1280
+              }
+            },
+            {
+              "id": "art55-IV",
+              "conclusao": "35 dias úteis",
+              "fonte": {
+                "norma": "federal/edicoes/br-federal-lei-2021-04-01-14133-consolidada.md",
+                "dispositivo": "art. 55, IV (35 dias úteis)",
+                "linha_inicio": 1286,
+                "linha_fim": 1286
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modulo": "Formal.DispensaMEEPP",
+      "dominio_verificado": "6 tabelas art. 182 (Lei 14.133 e Decretos 10.922 a 12.807) x 2 modos de arredondamento x valores de fronteira (art. 48 I/IV)",
+      "pontos_testados": 128,
+      "sem_conflito": false,
+      "conflitos_encontrados": 52,
+      "subverificacoes": [
+        {
+          "nome": "regrasArt48PosLC238",
+          "dominio_verificado": "6 tabelas art. 182 x 2 modos de arredondamento x fronteiras de centavos",
+          "pontos_testados": 128,
+          "sem_conflito": false,
+          "conflitos_encontrados": 52
+        }
+      ],
+      "conflitos": [
+        {
+          "entrada": "tabela=lei-14133-2021, arredondamento=truncar, valor_centavos=0",
+          "regra_ids": [
+            "lc123-art48-I-lc238",
+            "lc123-art48-IV-lc238"
+          ],
+          "regras": [
+            {
+              "id": "lc123-art48-I-lc238",
+              "conclusao": "exclusiva_me_epp",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, I)",
+                "linha_inicio": 116,
+                "linha_fim": 116
+              }
+            },
+            {
+              "id": "lc123-art48-IV-lc238",
+              "conclusao": "exclusiva_mei",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, IV)",
+                "linha_inicio": 120,
+                "linha_fim": 120
+              }
+            }
+          ]
+        },
+        {
+          "entrada": "tabela=lei-14133-2021, arredondamento=truncar, valor_centavos=1",
+          "regra_ids": [
+            "lc123-art48-I-lc238",
+            "lc123-art48-IV-lc238"
+          ],
+          "regras": [
+            {
+              "id": "lc123-art48-I-lc238",
+              "conclusao": "exclusiva_me_epp",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, I)",
+                "linha_inicio": 116,
+                "linha_fim": 116
+              }
+            },
+            {
+              "id": "lc123-art48-IV-lc238",
+              "conclusao": "exclusiva_mei",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, IV)",
+                "linha_inicio": 120,
+                "linha_fim": 120
+              }
+            }
+          ]
+        },
+        {
+          "entrada": "tabela=lei-14133-2021, arredondamento=truncar, valor_centavos=2499999",
+          "regra_ids": [
+            "lc123-art48-I-lc238",
+            "lc123-art48-IV-lc238"
+          ],
+          "regras": [
+            {
+              "id": "lc123-art48-I-lc238",
+              "conclusao": "exclusiva_me_epp",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, I)",
+                "linha_inicio": 116,
+                "linha_fim": 116
+              }
+            },
+            {
+              "id": "lc123-art48-IV-lc238",
+              "conclusao": "exclusiva_mei",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, IV)",
+                "linha_inicio": 120,
+                "linha_fim": 120
+              }
+            }
+          ]
+        },
+        {
+          "entrada": "tabela=lei-14133-2021, arredondamento=truncar, valor_centavos=2500000",
+          "regra_ids": [
+            "lc123-art48-I-lc238",
+            "lc123-art48-IV-lc238"
+          ],
+          "regras": [
+            {
+              "id": "lc123-art48-I-lc238",
+              "conclusao": "exclusiva_me_epp",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, I)",
+                "linha_inicio": 116,
+                "linha_fim": 116
+              }
+            },
+            {
+              "id": "lc123-art48-IV-lc238",
+              "conclusao": "exclusiva_mei",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, IV)",
+                "linha_inicio": 120,
+                "linha_fim": 120
+              }
+            }
+          ]
+        },
+        {
+          "entrada": "tabela=lei-14133-2021, arredondamento=arredondar_cima, valor_centavos=0",
+          "regra_ids": [
+            "lc123-art48-I-lc238",
+            "lc123-art48-IV-lc238"
+          ],
+          "regras": [
+            {
+              "id": "lc123-art48-I-lc238",
+              "conclusao": "exclusiva_me_epp",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, I)",
+                "linha_inicio": 116,
+                "linha_fim": 116
+              }
+            },
+            {
+              "id": "lc123-art48-IV-lc238",
+              "conclusao": "exclusiva_mei",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, IV)",
+                "linha_inicio": 120,
+                "linha_fim": 120
+              }
+            }
+          ]
+        },
+        {
+          "entrada": "tabela=lei-14133-2021, arredondamento=arredondar_cima, valor_centavos=1",
+          "regra_ids": [
+            "lc123-art48-I-lc238",
+            "lc123-art48-IV-lc238"
+          ],
+          "regras": [
+            {
+              "id": "lc123-art48-I-lc238",
+              "conclusao": "exclusiva_me_epp",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, I)",
+                "linha_inicio": 116,
+                "linha_fim": 116
+              }
+            },
+            {
+              "id": "lc123-art48-IV-lc238",
+              "conclusao": "exclusiva_mei",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, IV)",
+                "linha_inicio": 120,
+                "linha_fim": 120
+              }
+            }
+          ]
+        },
+        {
+          "entrada": "tabela=lei-14133-2021, arredondamento=arredondar_cima, valor_centavos=2499999",
+          "regra_ids": [
+            "lc123-art48-I-lc238",
+            "lc123-art48-IV-lc238"
+          ],
+          "regras": [
+            {
+              "id": "lc123-art48-I-lc238",
+              "conclusao": "exclusiva_me_epp",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, I)",
+                "linha_inicio": 116,
+                "linha_fim": 116
+              }
+            },
+            {
+              "id": "lc123-art48-IV-lc238",
+              "conclusao": "exclusiva_mei",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, IV)",
+                "linha_inicio": 120,
+                "linha_fim": 120
+              }
+            }
+          ]
+        },
+        {
+          "entrada": "tabela=lei-14133-2021, arredondamento=arredondar_cima, valor_centavos=2500000",
+          "regra_ids": [
+            "lc123-art48-I-lc238",
+            "lc123-art48-IV-lc238"
+          ],
+          "regras": [
+            {
+              "id": "lc123-art48-I-lc238",
+              "conclusao": "exclusiva_me_epp",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, I)",
+                "linha_inicio": 116,
+                "linha_fim": 116
+              }
+            },
+            {
+              "id": "lc123-art48-IV-lc238",
+              "conclusao": "exclusiva_mei",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, IV)",
+                "linha_inicio": 120,
+                "linha_fim": 120
+              }
+            }
+          ]
+        },
+        {
+          "entrada": "tabela=decreto-10922-2021, arredondamento=truncar, valor_centavos=0",
+          "regra_ids": [
+            "lc123-art48-I-lc238",
+            "lc123-art48-IV-lc238"
+          ],
+          "regras": [
+            {
+              "id": "lc123-art48-I-lc238",
+              "conclusao": "exclusiva_me_epp",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, I)",
+                "linha_inicio": 116,
+                "linha_fim": 116
+              }
+            },
+            {
+              "id": "lc123-art48-IV-lc238",
+              "conclusao": "exclusiva_mei",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, IV)",
+                "linha_inicio": 120,
+                "linha_fim": 120
+              }
+            }
+          ]
+        },
+        {
+          "entrada": "tabela=decreto-10922-2021, arredondamento=truncar, valor_centavos=1",
+          "regra_ids": [
+            "lc123-art48-I-lc238",
+            "lc123-art48-IV-lc238"
+          ],
+          "regras": [
+            {
+              "id": "lc123-art48-I-lc238",
+              "conclusao": "exclusiva_me_epp",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, I)",
+                "linha_inicio": 116,
+                "linha_fim": 116
+              }
+            },
+            {
+              "id": "lc123-art48-IV-lc238",
+              "conclusao": "exclusiva_mei",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, IV)",
+                "linha_inicio": 120,
+                "linha_fim": 120
+              }
+            }
+          ]
+        },
+        {
+          "entrada": "tabela=decreto-10922-2021, arredondamento=truncar, valor_centavos=2701019",
+          "regra_ids": [
+            "lc123-art48-I-lc238",
+            "lc123-art48-IV-lc238"
+          ],
+          "regras": [
+            {
+              "id": "lc123-art48-I-lc238",
+              "conclusao": "exclusiva_me_epp",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, I)",
+                "linha_inicio": 116,
+                "linha_fim": 116
+              }
+            },
+            {
+              "id": "lc123-art48-IV-lc238",
+              "conclusao": "exclusiva_mei",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, IV)",
+                "linha_inicio": 120,
+                "linha_fim": 120
+              }
+            }
+          ]
+        },
+        {
+          "entrada": "tabela=decreto-10922-2021, arredondamento=truncar, valor_centavos=2701020",
+          "regra_ids": [
+            "lc123-art48-I-lc238",
+            "lc123-art48-IV-lc238"
+          ],
+          "regras": [
+            {
+              "id": "lc123-art48-I-lc238",
+              "conclusao": "exclusiva_me_epp",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, I)",
+                "linha_inicio": 116,
+                "linha_fim": 116
+              }
+            },
+            {
+              "id": "lc123-art48-IV-lc238",
+              "conclusao": "exclusiva_mei",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, IV)",
+                "linha_inicio": 120,
+                "linha_fim": 120
+              }
+            }
+          ]
+        },
+        {
+          "entrada": "tabela=decreto-10922-2021, arredondamento=arredondar_cima, valor_centavos=0",
+          "regra_ids": [
+            "lc123-art48-I-lc238",
+            "lc123-art48-IV-lc238"
+          ],
+          "regras": [
+            {
+              "id": "lc123-art48-I-lc238",
+              "conclusao": "exclusiva_me_epp",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, I)",
+                "linha_inicio": 116,
+                "linha_fim": 116
+              }
+            },
+            {
+              "id": "lc123-art48-IV-lc238",
+              "conclusao": "exclusiva_mei",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, IV)",
+                "linha_inicio": 120,
+                "linha_fim": 120
+              }
+            }
+          ]
+        },
+        {
+          "entrada": "tabela=decreto-10922-2021, arredondamento=arredondar_cima, valor_centavos=1",
+          "regra_ids": [
+            "lc123-art48-I-lc238",
+            "lc123-art48-IV-lc238"
+          ],
+          "regras": [
+            {
+              "id": "lc123-art48-I-lc238",
+              "conclusao": "exclusiva_me_epp",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, I)",
+                "linha_inicio": 116,
+                "linha_fim": 116
+              }
+            },
+            {
+              "id": "lc123-art48-IV-lc238",
+              "conclusao": "exclusiva_mei",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, IV)",
+                "linha_inicio": 120,
+                "linha_fim": 120
+              }
+            }
+          ]
+        },
+        {
+          "entrada": "tabela=decreto-10922-2021, arredondamento=arredondar_cima, valor_centavos=2701019",
+          "regra_ids": [
+            "lc123-art48-I-lc238",
+            "lc123-art48-IV-lc238"
+          ],
+          "regras": [
+            {
+              "id": "lc123-art48-I-lc238",
+              "conclusao": "exclusiva_me_epp",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, I)",
+                "linha_inicio": 116,
+                "linha_fim": 116
+              }
+            },
+            {
+              "id": "lc123-art48-IV-lc238",
+              "conclusao": "exclusiva_mei",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, IV)",
+                "linha_inicio": 120,
+                "linha_fim": 120
+              }
+            }
+          ]
+        },
+        {
+          "entrada": "tabela=decreto-10922-2021, arredondamento=arredondar_cima, valor_centavos=2701020",
+          "regra_ids": [
+            "lc123-art48-I-lc238",
+            "lc123-art48-IV-lc238"
+          ],
+          "regras": [
+            {
+              "id": "lc123-art48-I-lc238",
+              "conclusao": "exclusiva_me_epp",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, I)",
+                "linha_inicio": 116,
+                "linha_fim": 116
+              }
+            },
+            {
+              "id": "lc123-art48-IV-lc238",
+              "conclusao": "exclusiva_mei",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, IV)",
+                "linha_inicio": 120,
+                "linha_fim": 120
+              }
+            }
+          ]
+        },
+        {
+          "entrada": "tabela=decreto-10922-2021, arredondamento=arredondar_cima, valor_centavos=2701021",
+          "regra_ids": [
+            "lc123-art48-I-lc238",
+            "lc123-art48-IV-lc238"
+          ],
+          "regras": [
+            {
+              "id": "lc123-art48-I-lc238",
+              "conclusao": "exclusiva_me_epp",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, I)",
+                "linha_inicio": 116,
+                "linha_fim": 116
+              }
+            },
+            {
+              "id": "lc123-art48-IV-lc238",
+              "conclusao": "exclusiva_mei",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, IV)",
+                "linha_inicio": 120,
+                "linha_fim": 120
+              }
+            }
+          ]
+        },
+        {
+          "entrada": "tabela=decreto-11317-2022, arredondamento=truncar, valor_centavos=0",
+          "regra_ids": [
+            "lc123-art48-I-lc238",
+            "lc123-art48-IV-lc238"
+          ],
+          "regras": [
+            {
+              "id": "lc123-art48-I-lc238",
+              "conclusao": "exclusiva_me_epp",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, I)",
+                "linha_inicio": 116,
+                "linha_fim": 116
+              }
+            },
+            {
+              "id": "lc123-art48-IV-lc238",
+              "conclusao": "exclusiva_mei",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, IV)",
+                "linha_inicio": 120,
+                "linha_fim": 120
+              }
+            }
+          ]
+        },
+        {
+          "entrada": "tabela=decreto-11317-2022, arredondamento=truncar, valor_centavos=1",
+          "regra_ids": [
+            "lc123-art48-I-lc238",
+            "lc123-art48-IV-lc238"
+          ],
+          "regras": [
+            {
+              "id": "lc123-art48-I-lc238",
+              "conclusao": "exclusiva_me_epp",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, I)",
+                "linha_inicio": 116,
+                "linha_fim": 116
+              }
+            },
+            {
+              "id": "lc123-art48-IV-lc238",
+              "conclusao": "exclusiva_mei",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, IV)",
+                "linha_inicio": 120,
+                "linha_fim": 120
+              }
+            }
+          ]
+        },
+        {
+          "entrada": "tabela=decreto-11317-2022, arredondamento=truncar, valor_centavos=2860415",
+          "regra_ids": [
+            "lc123-art48-I-lc238",
+            "lc123-art48-IV-lc238"
+          ],
+          "regras": [
+            {
+              "id": "lc123-art48-I-lc238",
+              "conclusao": "exclusiva_me_epp",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, I)",
+                "linha_inicio": 116,
+                "linha_fim": 116
+              }
+            },
+            {
+              "id": "lc123-art48-IV-lc238",
+              "conclusao": "exclusiva_mei",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, IV)",
+                "linha_inicio": 120,
+                "linha_fim": 120
+              }
+            }
+          ]
+        },
+        {
+          "entrada": "tabela=decreto-11317-2022, arredondamento=truncar, valor_centavos=2860416",
+          "regra_ids": [
+            "lc123-art48-I-lc238",
+            "lc123-art48-IV-lc238"
+          ],
+          "regras": [
+            {
+              "id": "lc123-art48-I-lc238",
+              "conclusao": "exclusiva_me_epp",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, I)",
+                "linha_inicio": 116,
+                "linha_fim": 116
+              }
+            },
+            {
+              "id": "lc123-art48-IV-lc238",
+              "conclusao": "exclusiva_mei",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, IV)",
+                "linha_inicio": 120,
+                "linha_fim": 120
+              }
+            }
+          ]
+        },
+        {
+          "entrada": "tabela=decreto-11317-2022, arredondamento=arredondar_cima, valor_centavos=0",
+          "regra_ids": [
+            "lc123-art48-I-lc238",
+            "lc123-art48-IV-lc238"
+          ],
+          "regras": [
+            {
+              "id": "lc123-art48-I-lc238",
+              "conclusao": "exclusiva_me_epp",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, I)",
+                "linha_inicio": 116,
+                "linha_fim": 116
+              }
+            },
+            {
+              "id": "lc123-art48-IV-lc238",
+              "conclusao": "exclusiva_mei",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, IV)",
+                "linha_inicio": 120,
+                "linha_fim": 120
+              }
+            }
+          ]
+        },
+        {
+          "entrada": "tabela=decreto-11317-2022, arredondamento=arredondar_cima, valor_centavos=1",
+          "regra_ids": [
+            "lc123-art48-I-lc238",
+            "lc123-art48-IV-lc238"
+          ],
+          "regras": [
+            {
+              "id": "lc123-art48-I-lc238",
+              "conclusao": "exclusiva_me_epp",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, I)",
+                "linha_inicio": 116,
+                "linha_fim": 116
+              }
+            },
+            {
+              "id": "lc123-art48-IV-lc238",
+              "conclusao": "exclusiva_mei",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, IV)",
+                "linha_inicio": 120,
+                "linha_fim": 120
+              }
+            }
+          ]
+        },
+        {
+          "entrada": "tabela=decreto-11317-2022, arredondamento=arredondar_cima, valor_centavos=2860415",
+          "regra_ids": [
+            "lc123-art48-I-lc238",
+            "lc123-art48-IV-lc238"
+          ],
+          "regras": [
+            {
+              "id": "lc123-art48-I-lc238",
+              "conclusao": "exclusiva_me_epp",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, I)",
+                "linha_inicio": 116,
+                "linha_fim": 116
+              }
+            },
+            {
+              "id": "lc123-art48-IV-lc238",
+              "conclusao": "exclusiva_mei",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, IV)",
+                "linha_inicio": 120,
+                "linha_fim": 120
+              }
+            }
+          ]
+        },
+        {
+          "entrada": "tabela=decreto-11317-2022, arredondamento=arredondar_cima, valor_centavos=2860416",
+          "regra_ids": [
+            "lc123-art48-I-lc238",
+            "lc123-art48-IV-lc238"
+          ],
+          "regras": [
+            {
+              "id": "lc123-art48-I-lc238",
+              "conclusao": "exclusiva_me_epp",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, I)",
+                "linha_inicio": 116,
+                "linha_fim": 116
+              }
+            },
+            {
+              "id": "lc123-art48-IV-lc238",
+              "conclusao": "exclusiva_mei",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, IV)",
+                "linha_inicio": 120,
+                "linha_fim": 120
+              }
+            }
+          ]
+        },
+        {
+          "entrada": "tabela=decreto-11317-2022, arredondamento=arredondar_cima, valor_centavos=2860417",
+          "regra_ids": [
+            "lc123-art48-I-lc238",
+            "lc123-art48-IV-lc238"
+          ],
+          "regras": [
+            {
+              "id": "lc123-art48-I-lc238",
+              "conclusao": "exclusiva_me_epp",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, I)",
+                "linha_inicio": 116,
+                "linha_fim": 116
+              }
+            },
+            {
+              "id": "lc123-art48-IV-lc238",
+              "conclusao": "exclusiva_mei",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, IV)",
+                "linha_inicio": 120,
+                "linha_fim": 120
+              }
+            }
+          ]
+        },
+        {
+          "entrada": "tabela=decreto-11871-2023, arredondamento=truncar, valor_centavos=0",
+          "regra_ids": [
+            "lc123-art48-I-lc238",
+            "lc123-art48-IV-lc238"
+          ],
+          "regras": [
+            {
+              "id": "lc123-art48-I-lc238",
+              "conclusao": "exclusiva_me_epp",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, I)",
+                "linha_inicio": 116,
+                "linha_fim": 116
+              }
+            },
+            {
+              "id": "lc123-art48-IV-lc238",
+              "conclusao": "exclusiva_mei",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, IV)",
+                "linha_inicio": 120,
+                "linha_fim": 120
+              }
+            }
+          ]
+        },
+        {
+          "entrada": "tabela=decreto-11871-2023, arredondamento=truncar, valor_centavos=1",
+          "regra_ids": [
+            "lc123-art48-I-lc238",
+            "lc123-art48-IV-lc238"
+          ],
+          "regras": [
+            {
+              "id": "lc123-art48-I-lc238",
+              "conclusao": "exclusiva_me_epp",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, I)",
+                "linha_inicio": 116,
+                "linha_fim": 116
+              }
+            },
+            {
+              "id": "lc123-art48-IV-lc238",
+              "conclusao": "exclusiva_mei",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, IV)",
+                "linha_inicio": 120,
+                "linha_fim": 120
+              }
+            }
+          ]
+        },
+        {
+          "entrada": "tabela=decreto-11871-2023, arredondamento=truncar, valor_centavos=2995300",
+          "regra_ids": [
+            "lc123-art48-I-lc238",
+            "lc123-art48-IV-lc238"
+          ],
+          "regras": [
+            {
+              "id": "lc123-art48-I-lc238",
+              "conclusao": "exclusiva_me_epp",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, I)",
+                "linha_inicio": 116,
+                "linha_fim": 116
+              }
+            },
+            {
+              "id": "lc123-art48-IV-lc238",
+              "conclusao": "exclusiva_mei",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, IV)",
+                "linha_inicio": 120,
+                "linha_fim": 120
+              }
+            }
+          ]
+        },
+        {
+          "entrada": "tabela=decreto-11871-2023, arredondamento=truncar, valor_centavos=2995301",
+          "regra_ids": [
+            "lc123-art48-I-lc238",
+            "lc123-art48-IV-lc238"
+          ],
+          "regras": [
+            {
+              "id": "lc123-art48-I-lc238",
+              "conclusao": "exclusiva_me_epp",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, I)",
+                "linha_inicio": 116,
+                "linha_fim": 116
+              }
+            },
+            {
+              "id": "lc123-art48-IV-lc238",
+              "conclusao": "exclusiva_mei",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, IV)",
+                "linha_inicio": 120,
+                "linha_fim": 120
+              }
+            }
+          ]
+        },
+        {
+          "entrada": "tabela=decreto-11871-2023, arredondamento=arredondar_cima, valor_centavos=0",
+          "regra_ids": [
+            "lc123-art48-I-lc238",
+            "lc123-art48-IV-lc238"
+          ],
+          "regras": [
+            {
+              "id": "lc123-art48-I-lc238",
+              "conclusao": "exclusiva_me_epp",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, I)",
+                "linha_inicio": 116,
+                "linha_fim": 116
+              }
+            },
+            {
+              "id": "lc123-art48-IV-lc238",
+              "conclusao": "exclusiva_mei",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, IV)",
+                "linha_inicio": 120,
+                "linha_fim": 120
+              }
+            }
+          ]
+        },
+        {
+          "entrada": "tabela=decreto-11871-2023, arredondamento=arredondar_cima, valor_centavos=1",
+          "regra_ids": [
+            "lc123-art48-I-lc238",
+            "lc123-art48-IV-lc238"
+          ],
+          "regras": [
+            {
+              "id": "lc123-art48-I-lc238",
+              "conclusao": "exclusiva_me_epp",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, I)",
+                "linha_inicio": 116,
+                "linha_fim": 116
+              }
+            },
+            {
+              "id": "lc123-art48-IV-lc238",
+              "conclusao": "exclusiva_mei",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, IV)",
+                "linha_inicio": 120,
+                "linha_fim": 120
+              }
+            }
+          ]
+        },
+        {
+          "entrada": "tabela=decreto-11871-2023, arredondamento=arredondar_cima, valor_centavos=2995300",
+          "regra_ids": [
+            "lc123-art48-I-lc238",
+            "lc123-art48-IV-lc238"
+          ],
+          "regras": [
+            {
+              "id": "lc123-art48-I-lc238",
+              "conclusao": "exclusiva_me_epp",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, I)",
+                "linha_inicio": 116,
+                "linha_fim": 116
+              }
+            },
+            {
+              "id": "lc123-art48-IV-lc238",
+              "conclusao": "exclusiva_mei",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, IV)",
+                "linha_inicio": 120,
+                "linha_fim": 120
+              }
+            }
+          ]
+        },
+        {
+          "entrada": "tabela=decreto-11871-2023, arredondamento=arredondar_cima, valor_centavos=2995301",
+          "regra_ids": [
+            "lc123-art48-I-lc238",
+            "lc123-art48-IV-lc238"
+          ],
+          "regras": [
+            {
+              "id": "lc123-art48-I-lc238",
+              "conclusao": "exclusiva_me_epp",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, I)",
+                "linha_inicio": 116,
+                "linha_fim": 116
+              }
+            },
+            {
+              "id": "lc123-art48-IV-lc238",
+              "conclusao": "exclusiva_mei",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, IV)",
+                "linha_inicio": 120,
+                "linha_fim": 120
+              }
+            }
+          ]
+        },
+        {
+          "entrada": "tabela=decreto-12343-2024, arredondamento=truncar, valor_centavos=0",
+          "regra_ids": [
+            "lc123-art48-I-lc238",
+            "lc123-art48-IV-lc238"
+          ],
+          "regras": [
+            {
+              "id": "lc123-art48-I-lc238",
+              "conclusao": "exclusiva_me_epp",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, I)",
+                "linha_inicio": 116,
+                "linha_fim": 116
+              }
+            },
+            {
+              "id": "lc123-art48-IV-lc238",
+              "conclusao": "exclusiva_mei",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, IV)",
+                "linha_inicio": 120,
+                "linha_fim": 120
+              }
+            }
+          ]
+        },
+        {
+          "entrada": "tabela=decreto-12343-2024, arredondamento=truncar, valor_centavos=1",
+          "regra_ids": [
+            "lc123-art48-I-lc238",
+            "lc123-art48-IV-lc238"
+          ],
+          "regras": [
+            {
+              "id": "lc123-art48-I-lc238",
+              "conclusao": "exclusiva_me_epp",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, I)",
+                "linha_inicio": 116,
+                "linha_fim": 116
+              }
+            },
+            {
+              "id": "lc123-art48-IV-lc238",
+              "conclusao": "exclusiva_mei",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, IV)",
+                "linha_inicio": 120,
+                "linha_fim": 120
+              }
+            }
+          ]
+        },
+        {
+          "entrada": "tabela=decreto-12343-2024, arredondamento=truncar, valor_centavos=3136278",
+          "regra_ids": [
+            "lc123-art48-I-lc238",
+            "lc123-art48-IV-lc238"
+          ],
+          "regras": [
+            {
+              "id": "lc123-art48-I-lc238",
+              "conclusao": "exclusiva_me_epp",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, I)",
+                "linha_inicio": 116,
+                "linha_fim": 116
+              }
+            },
+            {
+              "id": "lc123-art48-IV-lc238",
+              "conclusao": "exclusiva_mei",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, IV)",
+                "linha_inicio": 120,
+                "linha_fim": 120
+              }
+            }
+          ]
+        },
+        {
+          "entrada": "tabela=decreto-12343-2024, arredondamento=truncar, valor_centavos=3136279",
+          "regra_ids": [
+            "lc123-art48-I-lc238",
+            "lc123-art48-IV-lc238"
+          ],
+          "regras": [
+            {
+              "id": "lc123-art48-I-lc238",
+              "conclusao": "exclusiva_me_epp",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, I)",
+                "linha_inicio": 116,
+                "linha_fim": 116
+              }
+            },
+            {
+              "id": "lc123-art48-IV-lc238",
+              "conclusao": "exclusiva_mei",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, IV)",
+                "linha_inicio": 120,
+                "linha_fim": 120
+              }
+            }
+          ]
+        },
+        {
+          "entrada": "tabela=decreto-12343-2024, arredondamento=arredondar_cima, valor_centavos=0",
+          "regra_ids": [
+            "lc123-art48-I-lc238",
+            "lc123-art48-IV-lc238"
+          ],
+          "regras": [
+            {
+              "id": "lc123-art48-I-lc238",
+              "conclusao": "exclusiva_me_epp",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, I)",
+                "linha_inicio": 116,
+                "linha_fim": 116
+              }
+            },
+            {
+              "id": "lc123-art48-IV-lc238",
+              "conclusao": "exclusiva_mei",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, IV)",
+                "linha_inicio": 120,
+                "linha_fim": 120
+              }
+            }
+          ]
+        },
+        {
+          "entrada": "tabela=decreto-12343-2024, arredondamento=arredondar_cima, valor_centavos=1",
+          "regra_ids": [
+            "lc123-art48-I-lc238",
+            "lc123-art48-IV-lc238"
+          ],
+          "regras": [
+            {
+              "id": "lc123-art48-I-lc238",
+              "conclusao": "exclusiva_me_epp",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, I)",
+                "linha_inicio": 116,
+                "linha_fim": 116
+              }
+            },
+            {
+              "id": "lc123-art48-IV-lc238",
+              "conclusao": "exclusiva_mei",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, IV)",
+                "linha_inicio": 120,
+                "linha_fim": 120
+              }
+            }
+          ]
+        },
+        {
+          "entrada": "tabela=decreto-12343-2024, arredondamento=arredondar_cima, valor_centavos=3136278",
+          "regra_ids": [
+            "lc123-art48-I-lc238",
+            "lc123-art48-IV-lc238"
+          ],
+          "regras": [
+            {
+              "id": "lc123-art48-I-lc238",
+              "conclusao": "exclusiva_me_epp",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, I)",
+                "linha_inicio": 116,
+                "linha_fim": 116
+              }
+            },
+            {
+              "id": "lc123-art48-IV-lc238",
+              "conclusao": "exclusiva_mei",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, IV)",
+                "linha_inicio": 120,
+                "linha_fim": 120
+              }
+            }
+          ]
+        },
+        {
+          "entrada": "tabela=decreto-12343-2024, arredondamento=arredondar_cima, valor_centavos=3136279",
+          "regra_ids": [
+            "lc123-art48-I-lc238",
+            "lc123-art48-IV-lc238"
+          ],
+          "regras": [
+            {
+              "id": "lc123-art48-I-lc238",
+              "conclusao": "exclusiva_me_epp",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, I)",
+                "linha_inicio": 116,
+                "linha_fim": 116
+              }
+            },
+            {
+              "id": "lc123-art48-IV-lc238",
+              "conclusao": "exclusiva_mei",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, IV)",
+                "linha_inicio": 120,
+                "linha_fim": 120
+              }
+            }
+          ]
+        },
+        {
+          "entrada": "tabela=decreto-12343-2024, arredondamento=arredondar_cima, valor_centavos=3136280",
+          "regra_ids": [
+            "lc123-art48-I-lc238",
+            "lc123-art48-IV-lc238"
+          ],
+          "regras": [
+            {
+              "id": "lc123-art48-I-lc238",
+              "conclusao": "exclusiva_me_epp",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, I)",
+                "linha_inicio": 116,
+                "linha_fim": 116
+              }
+            },
+            {
+              "id": "lc123-art48-IV-lc238",
+              "conclusao": "exclusiva_mei",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, IV)",
+                "linha_inicio": 120,
+                "linha_fim": 120
+              }
+            }
+          ]
+        },
+        {
+          "entrada": "tabela=decreto-12807-2025, arredondamento=truncar, valor_centavos=0",
+          "regra_ids": [
+            "lc123-art48-I-lc238",
+            "lc123-art48-IV-lc238"
+          ],
+          "regras": [
+            {
+              "id": "lc123-art48-I-lc238",
+              "conclusao": "exclusiva_me_epp",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, I)",
+                "linha_inicio": 116,
+                "linha_fim": 116
+              }
+            },
+            {
+              "id": "lc123-art48-IV-lc238",
+              "conclusao": "exclusiva_mei",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, IV)",
+                "linha_inicio": 120,
+                "linha_fim": 120
+              }
+            }
+          ]
+        },
+        {
+          "entrada": "tabela=decreto-12807-2025, arredondamento=truncar, valor_centavos=1",
+          "regra_ids": [
+            "lc123-art48-I-lc238",
+            "lc123-art48-IV-lc238"
+          ],
+          "regras": [
+            {
+              "id": "lc123-art48-I-lc238",
+              "conclusao": "exclusiva_me_epp",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, I)",
+                "linha_inicio": 116,
+                "linha_fim": 116
+              }
+            },
+            {
+              "id": "lc123-art48-IV-lc238",
+              "conclusao": "exclusiva_mei",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, IV)",
+                "linha_inicio": 120,
+                "linha_fim": 120
+              }
+            }
+          ]
+        },
+        {
+          "entrada": "tabela=decreto-12807-2025, arredondamento=truncar, valor_centavos=3274604",
+          "regra_ids": [
+            "lc123-art48-I-lc238",
+            "lc123-art48-IV-lc238"
+          ],
+          "regras": [
+            {
+              "id": "lc123-art48-I-lc238",
+              "conclusao": "exclusiva_me_epp",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, I)",
+                "linha_inicio": 116,
+                "linha_fim": 116
+              }
+            },
+            {
+              "id": "lc123-art48-IV-lc238",
+              "conclusao": "exclusiva_mei",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, IV)",
+                "linha_inicio": 120,
+                "linha_fim": 120
+              }
+            }
+          ]
+        },
+        {
+          "entrada": "tabela=decreto-12807-2025, arredondamento=truncar, valor_centavos=3274605",
+          "regra_ids": [
+            "lc123-art48-I-lc238",
+            "lc123-art48-IV-lc238"
+          ],
+          "regras": [
+            {
+              "id": "lc123-art48-I-lc238",
+              "conclusao": "exclusiva_me_epp",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, I)",
+                "linha_inicio": 116,
+                "linha_fim": 116
+              }
+            },
+            {
+              "id": "lc123-art48-IV-lc238",
+              "conclusao": "exclusiva_mei",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, IV)",
+                "linha_inicio": 120,
+                "linha_fim": 120
+              }
+            }
+          ]
+        },
+        {
+          "entrada": "tabela=decreto-12807-2025, arredondamento=arredondar_cima, valor_centavos=0",
+          "regra_ids": [
+            "lc123-art48-I-lc238",
+            "lc123-art48-IV-lc238"
+          ],
+          "regras": [
+            {
+              "id": "lc123-art48-I-lc238",
+              "conclusao": "exclusiva_me_epp",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, I)",
+                "linha_inicio": 116,
+                "linha_fim": 116
+              }
+            },
+            {
+              "id": "lc123-art48-IV-lc238",
+              "conclusao": "exclusiva_mei",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, IV)",
+                "linha_inicio": 120,
+                "linha_fim": 120
+              }
+            }
+          ]
+        },
+        {
+          "entrada": "tabela=decreto-12807-2025, arredondamento=arredondar_cima, valor_centavos=1",
+          "regra_ids": [
+            "lc123-art48-I-lc238",
+            "lc123-art48-IV-lc238"
+          ],
+          "regras": [
+            {
+              "id": "lc123-art48-I-lc238",
+              "conclusao": "exclusiva_me_epp",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, I)",
+                "linha_inicio": 116,
+                "linha_fim": 116
+              }
+            },
+            {
+              "id": "lc123-art48-IV-lc238",
+              "conclusao": "exclusiva_mei",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, IV)",
+                "linha_inicio": 120,
+                "linha_fim": 120
+              }
+            }
+          ]
+        },
+        {
+          "entrada": "tabela=decreto-12807-2025, arredondamento=arredondar_cima, valor_centavos=3274604",
+          "regra_ids": [
+            "lc123-art48-I-lc238",
+            "lc123-art48-IV-lc238"
+          ],
+          "regras": [
+            {
+              "id": "lc123-art48-I-lc238",
+              "conclusao": "exclusiva_me_epp",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, I)",
+                "linha_inicio": 116,
+                "linha_fim": 116
+              }
+            },
+            {
+              "id": "lc123-art48-IV-lc238",
+              "conclusao": "exclusiva_mei",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, IV)",
+                "linha_inicio": 120,
+                "linha_fim": 120
+              }
+            }
+          ]
+        },
+        {
+          "entrada": "tabela=decreto-12807-2025, arredondamento=arredondar_cima, valor_centavos=3274605",
+          "regra_ids": [
+            "lc123-art48-I-lc238",
+            "lc123-art48-IV-lc238"
+          ],
+          "regras": [
+            {
+              "id": "lc123-art48-I-lc238",
+              "conclusao": "exclusiva_me_epp",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, I)",
+                "linha_inicio": 116,
+                "linha_fim": 116
+              }
+            },
+            {
+              "id": "lc123-art48-IV-lc238",
+              "conclusao": "exclusiva_mei",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, IV)",
+                "linha_inicio": 120,
+                "linha_fim": 120
+              }
+            }
+          ]
+        },
+        {
+          "entrada": "tabela=decreto-12807-2025, arredondamento=arredondar_cima, valor_centavos=3274606",
+          "regra_ids": [
+            "lc123-art48-I-lc238",
+            "lc123-art48-IV-lc238"
+          ],
+          "regras": [
+            {
+              "id": "lc123-art48-I-lc238",
+              "conclusao": "exclusiva_me_epp",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, I)",
+                "linha_inicio": 116,
+                "linha_fim": 116
+              }
+            },
+            {
+              "id": "lc123-art48-IV-lc238",
+              "conclusao": "exclusiva_mei",
+              "fonte": {
+                "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+                "dispositivo": "art. 8º (LC 123, art. 48, IV)",
+                "linha_inicio": 120,
+                "linha_fim": 120
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modulo": "Formal.Esferas",
+      "dominio_verificado": "1536 combinações individuais e de coexistência entre entes federativos distintos x 6 competências x 4x4 tipos de lei x 2 ordens temporais x 2 delegação LC",
+      "pontos_testados": 3072,
+      "sem_conflito": false,
+      "conflitos_encontrados": 32,
+      "subverificacoes": [
+        {
+          "nome": "regrasCompetenciaEsferas",
+          "dominio_verificado": "classificação individual de eficácia por dispositivo da CF/88 (1536 entradas, equivalência provada com eficaciaEm)",
+          "pontos_testados": 1536,
+          "sem_conflito": true,
+          "conflitos_encontrados": 0
+        },
+        {
+          "nome": "coexistenciaEficaciaEsferas",
+          "dominio_verificado": "pares de leis sintéticas concorrentes (lei-uniao/lei-estado/lei-municipio/lei-df) x 6 competências x 16 tipos x 2 ordens x 2 delegação (1536 pares)",
+          "pontos_testados": 1536,
+          "sem_conflito": false,
+          "conflitos_encontrados": 32
+        }
+      ],
+      "conflitos": [
+        {
+          "entrada": "comp=privativa_uniao, lei1=(uniao, norma_geral, inicio=2020, delegada=false, regra=10), lei2=(estado, norma_geral, inicio=2022, delegada=true, regra=20)",
+          "regra_ids": [
+            "lei-uniao",
+            "lei-estado"
+          ],
+          "regras": [
+            {
+              "id": "lei-uniao",
+              "conclusao": "eficaz (regra=10)",
+              "fonte": {
+                "norma": "federal/br-federal-constituicao-1988-10-05.md",
+                "dispositivo": "art. 22, caput",
+                "linha_inicio": 715,
+                "linha_fim": 715
+              }
+            },
+            {
+              "id": "lei-estado",
+              "conclusao": "eficaz (regra=20)",
+              "fonte": {
+                "norma": "federal/br-federal-constituicao-1988-10-05.md",
+                "dispositivo": "art. 22, parágrafo único",
+                "linha_inicio": 777,
+                "linha_fim": 777
+              }
+            }
+          ]
+        },
+        {
+          "entrada": "comp=privativa_uniao, lei1=(uniao, norma_geral, inicio=2022, delegada=false, regra=10), lei2=(estado, norma_geral, inicio=2020, delegada=true, regra=20)",
+          "regra_ids": [
+            "lei-uniao",
+            "lei-estado"
+          ],
+          "regras": [
+            {
+              "id": "lei-uniao",
+              "conclusao": "eficaz (regra=10)",
+              "fonte": {
+                "norma": "federal/br-federal-constituicao-1988-10-05.md",
+                "dispositivo": "art. 22, caput",
+                "linha_inicio": 715,
+                "linha_fim": 715
+              }
+            },
+            {
+              "id": "lei-estado",
+              "conclusao": "eficaz (regra=20)",
+              "fonte": {
+                "norma": "federal/br-federal-constituicao-1988-10-05.md",
+                "dispositivo": "art. 22, parágrafo único",
+                "linha_inicio": 777,
+                "linha_fim": 777
+              }
+            }
+          ]
+        },
+        {
+          "entrada": "comp=privativa_uniao, lei1=(uniao, norma_geral, inicio=2020, delegada=false, regra=10), lei2=(estado, suplementar, inicio=2022, delegada=true, regra=20)",
+          "regra_ids": [
+            "lei-uniao",
+            "lei-estado"
+          ],
+          "regras": [
+            {
+              "id": "lei-uniao",
+              "conclusao": "eficaz (regra=10)",
+              "fonte": {
+                "norma": "federal/br-federal-constituicao-1988-10-05.md",
+                "dispositivo": "art. 22, caput",
+                "linha_inicio": 715,
+                "linha_fim": 715
+              }
+            },
+            {
+              "id": "lei-estado",
+              "conclusao": "eficaz (regra=20)",
+              "fonte": {
+                "norma": "federal/br-federal-constituicao-1988-10-05.md",
+                "dispositivo": "art. 22, parágrafo único",
+                "linha_inicio": 777,
+                "linha_fim": 777
+              }
+            }
+          ]
+        },
+        {
+          "entrada": "comp=privativa_uniao, lei1=(uniao, norma_geral, inicio=2022, delegada=false, regra=10), lei2=(estado, suplementar, inicio=2020, delegada=true, regra=20)",
+          "regra_ids": [
+            "lei-uniao",
+            "lei-estado"
+          ],
+          "regras": [
+            {
+              "id": "lei-uniao",
+              "conclusao": "eficaz (regra=10)",
+              "fonte": {
+                "norma": "federal/br-federal-constituicao-1988-10-05.md",
+                "dispositivo": "art. 22, caput",
+                "linha_inicio": 715,
+                "linha_fim": 715
+              }
+            },
+            {
+              "id": "lei-estado",
+              "conclusao": "eficaz (regra=20)",
+              "fonte": {
+                "norma": "federal/br-federal-constituicao-1988-10-05.md",
+                "dispositivo": "art. 22, parágrafo único",
+                "linha_inicio": 777,
+                "linha_fim": 777
+              }
+            }
+          ]
+        },
+        {
+          "entrada": "comp=privativa_uniao, lei1=(uniao, norma_geral, inicio=2020, delegada=false, regra=10), lei2=(estado, plena, inicio=2022, delegada=true, regra=20)",
+          "regra_ids": [
+            "lei-uniao",
+            "lei-estado"
+          ],
+          "regras": [
+            {
+              "id": "lei-uniao",
+              "conclusao": "eficaz (regra=10)",
+              "fonte": {
+                "norma": "federal/br-federal-constituicao-1988-10-05.md",
+                "dispositivo": "art. 22, caput",
+                "linha_inicio": 715,
+                "linha_fim": 715
+              }
+            },
+            {
+              "id": "lei-estado",
+              "conclusao": "eficaz (regra=20)",
+              "fonte": {
+                "norma": "federal/br-federal-constituicao-1988-10-05.md",
+                "dispositivo": "art. 22, parágrafo único",
+                "linha_inicio": 777,
+                "linha_fim": 777
+              }
+            }
+          ]
+        },
+        {
+          "entrada": "comp=privativa_uniao, lei1=(uniao, norma_geral, inicio=2022, delegada=false, regra=10), lei2=(estado, plena, inicio=2020, delegada=true, regra=20)",
+          "regra_ids": [
+            "lei-uniao",
+            "lei-estado"
+          ],
+          "regras": [
+            {
+              "id": "lei-uniao",
+              "conclusao": "eficaz (regra=10)",
+              "fonte": {
+                "norma": "federal/br-federal-constituicao-1988-10-05.md",
+                "dispositivo": "art. 22, caput",
+                "linha_inicio": 715,
+                "linha_fim": 715
+              }
+            },
+            {
+              "id": "lei-estado",
+              "conclusao": "eficaz (regra=20)",
+              "fonte": {
+                "norma": "federal/br-federal-constituicao-1988-10-05.md",
+                "dispositivo": "art. 22, parágrafo único",
+                "linha_inicio": 777,
+                "linha_fim": 777
+              }
+            }
+          ]
+        },
+        {
+          "entrada": "comp=privativa_uniao, lei1=(uniao, norma_geral, inicio=2020, delegada=false, regra=10), lei2=(estado, local, inicio=2022, delegada=true, regra=20)",
+          "regra_ids": [
+            "lei-uniao",
+            "lei-estado"
+          ],
+          "regras": [
+            {
+              "id": "lei-uniao",
+              "conclusao": "eficaz (regra=10)",
+              "fonte": {
+                "norma": "federal/br-federal-constituicao-1988-10-05.md",
+                "dispositivo": "art. 22, caput",
+                "linha_inicio": 715,
+                "linha_fim": 715
+              }
+            },
+            {
+              "id": "lei-estado",
+              "conclusao": "eficaz (regra=20)",
+              "fonte": {
+                "norma": "federal/br-federal-constituicao-1988-10-05.md",
+                "dispositivo": "art. 22, parágrafo único",
+                "linha_inicio": 777,
+                "linha_fim": 777
+              }
+            }
+          ]
+        },
+        {
+          "entrada": "comp=privativa_uniao, lei1=(uniao, norma_geral, inicio=2022, delegada=false, regra=10), lei2=(estado, local, inicio=2020, delegada=true, regra=20)",
+          "regra_ids": [
+            "lei-uniao",
+            "lei-estado"
+          ],
+          "regras": [
+            {
+              "id": "lei-uniao",
+              "conclusao": "eficaz (regra=10)",
+              "fonte": {
+                "norma": "federal/br-federal-constituicao-1988-10-05.md",
+                "dispositivo": "art. 22, caput",
+                "linha_inicio": 715,
+                "linha_fim": 715
+              }
+            },
+            {
+              "id": "lei-estado",
+              "conclusao": "eficaz (regra=20)",
+              "fonte": {
+                "norma": "federal/br-federal-constituicao-1988-10-05.md",
+                "dispositivo": "art. 22, parágrafo único",
+                "linha_inicio": 777,
+                "linha_fim": 777
+              }
+            }
+          ]
+        },
+        {
+          "entrada": "comp=privativa_uniao, lei1=(uniao, suplementar, inicio=2020, delegada=false, regra=10), lei2=(estado, norma_geral, inicio=2022, delegada=true, regra=20)",
+          "regra_ids": [
+            "lei-uniao",
+            "lei-estado"
+          ],
+          "regras": [
+            {
+              "id": "lei-uniao",
+              "conclusao": "eficaz (regra=10)",
+              "fonte": {
+                "norma": "federal/br-federal-constituicao-1988-10-05.md",
+                "dispositivo": "art. 22, caput",
+                "linha_inicio": 715,
+                "linha_fim": 715
+              }
+            },
+            {
+              "id": "lei-estado",
+              "conclusao": "eficaz (regra=20)",
+              "fonte": {
+                "norma": "federal/br-federal-constituicao-1988-10-05.md",
+                "dispositivo": "art. 22, parágrafo único",
+                "linha_inicio": 777,
+                "linha_fim": 777
+              }
+            }
+          ]
+        },
+        {
+          "entrada": "comp=privativa_uniao, lei1=(uniao, suplementar, inicio=2022, delegada=false, regra=10), lei2=(estado, norma_geral, inicio=2020, delegada=true, regra=20)",
+          "regra_ids": [
+            "lei-uniao",
+            "lei-estado"
+          ],
+          "regras": [
+            {
+              "id": "lei-uniao",
+              "conclusao": "eficaz (regra=10)",
+              "fonte": {
+                "norma": "federal/br-federal-constituicao-1988-10-05.md",
+                "dispositivo": "art. 22, caput",
+                "linha_inicio": 715,
+                "linha_fim": 715
+              }
+            },
+            {
+              "id": "lei-estado",
+              "conclusao": "eficaz (regra=20)",
+              "fonte": {
+                "norma": "federal/br-federal-constituicao-1988-10-05.md",
+                "dispositivo": "art. 22, parágrafo único",
+                "linha_inicio": 777,
+                "linha_fim": 777
+              }
+            }
+          ]
+        },
+        {
+          "entrada": "comp=privativa_uniao, lei1=(uniao, suplementar, inicio=2020, delegada=false, regra=10), lei2=(estado, suplementar, inicio=2022, delegada=true, regra=20)",
+          "regra_ids": [
+            "lei-uniao",
+            "lei-estado"
+          ],
+          "regras": [
+            {
+              "id": "lei-uniao",
+              "conclusao": "eficaz (regra=10)",
+              "fonte": {
+                "norma": "federal/br-federal-constituicao-1988-10-05.md",
+                "dispositivo": "art. 22, caput",
+                "linha_inicio": 715,
+                "linha_fim": 715
+              }
+            },
+            {
+              "id": "lei-estado",
+              "conclusao": "eficaz (regra=20)",
+              "fonte": {
+                "norma": "federal/br-federal-constituicao-1988-10-05.md",
+                "dispositivo": "art. 22, parágrafo único",
+                "linha_inicio": 777,
+                "linha_fim": 777
+              }
+            }
+          ]
+        },
+        {
+          "entrada": "comp=privativa_uniao, lei1=(uniao, suplementar, inicio=2022, delegada=false, regra=10), lei2=(estado, suplementar, inicio=2020, delegada=true, regra=20)",
+          "regra_ids": [
+            "lei-uniao",
+            "lei-estado"
+          ],
+          "regras": [
+            {
+              "id": "lei-uniao",
+              "conclusao": "eficaz (regra=10)",
+              "fonte": {
+                "norma": "federal/br-federal-constituicao-1988-10-05.md",
+                "dispositivo": "art. 22, caput",
+                "linha_inicio": 715,
+                "linha_fim": 715
+              }
+            },
+            {
+              "id": "lei-estado",
+              "conclusao": "eficaz (regra=20)",
+              "fonte": {
+                "norma": "federal/br-federal-constituicao-1988-10-05.md",
+                "dispositivo": "art. 22, parágrafo único",
+                "linha_inicio": 777,
+                "linha_fim": 777
+              }
+            }
+          ]
+        },
+        {
+          "entrada": "comp=privativa_uniao, lei1=(uniao, suplementar, inicio=2020, delegada=false, regra=10), lei2=(estado, plena, inicio=2022, delegada=true, regra=20)",
+          "regra_ids": [
+            "lei-uniao",
+            "lei-estado"
+          ],
+          "regras": [
+            {
+              "id": "lei-uniao",
+              "conclusao": "eficaz (regra=10)",
+              "fonte": {
+                "norma": "federal/br-federal-constituicao-1988-10-05.md",
+                "dispositivo": "art. 22, caput",
+                "linha_inicio": 715,
+                "linha_fim": 715
+              }
+            },
+            {
+              "id": "lei-estado",
+              "conclusao": "eficaz (regra=20)",
+              "fonte": {
+                "norma": "federal/br-federal-constituicao-1988-10-05.md",
+                "dispositivo": "art. 22, parágrafo único",
+                "linha_inicio": 777,
+                "linha_fim": 777
+              }
+            }
+          ]
+        },
+        {
+          "entrada": "comp=privativa_uniao, lei1=(uniao, suplementar, inicio=2022, delegada=false, regra=10), lei2=(estado, plena, inicio=2020, delegada=true, regra=20)",
+          "regra_ids": [
+            "lei-uniao",
+            "lei-estado"
+          ],
+          "regras": [
+            {
+              "id": "lei-uniao",
+              "conclusao": "eficaz (regra=10)",
+              "fonte": {
+                "norma": "federal/br-federal-constituicao-1988-10-05.md",
+                "dispositivo": "art. 22, caput",
+                "linha_inicio": 715,
+                "linha_fim": 715
+              }
+            },
+            {
+              "id": "lei-estado",
+              "conclusao": "eficaz (regra=20)",
+              "fonte": {
+                "norma": "federal/br-federal-constituicao-1988-10-05.md",
+                "dispositivo": "art. 22, parágrafo único",
+                "linha_inicio": 777,
+                "linha_fim": 777
+              }
+            }
+          ]
+        },
+        {
+          "entrada": "comp=privativa_uniao, lei1=(uniao, suplementar, inicio=2020, delegada=false, regra=10), lei2=(estado, local, inicio=2022, delegada=true, regra=20)",
+          "regra_ids": [
+            "lei-uniao",
+            "lei-estado"
+          ],
+          "regras": [
+            {
+              "id": "lei-uniao",
+              "conclusao": "eficaz (regra=10)",
+              "fonte": {
+                "norma": "federal/br-federal-constituicao-1988-10-05.md",
+                "dispositivo": "art. 22, caput",
+                "linha_inicio": 715,
+                "linha_fim": 715
+              }
+            },
+            {
+              "id": "lei-estado",
+              "conclusao": "eficaz (regra=20)",
+              "fonte": {
+                "norma": "federal/br-federal-constituicao-1988-10-05.md",
+                "dispositivo": "art. 22, parágrafo único",
+                "linha_inicio": 777,
+                "linha_fim": 777
+              }
+            }
+          ]
+        },
+        {
+          "entrada": "comp=privativa_uniao, lei1=(uniao, suplementar, inicio=2022, delegada=false, regra=10), lei2=(estado, local, inicio=2020, delegada=true, regra=20)",
+          "regra_ids": [
+            "lei-uniao",
+            "lei-estado"
+          ],
+          "regras": [
+            {
+              "id": "lei-uniao",
+              "conclusao": "eficaz (regra=10)",
+              "fonte": {
+                "norma": "federal/br-federal-constituicao-1988-10-05.md",
+                "dispositivo": "art. 22, caput",
+                "linha_inicio": 715,
+                "linha_fim": 715
+              }
+            },
+            {
+              "id": "lei-estado",
+              "conclusao": "eficaz (regra=20)",
+              "fonte": {
+                "norma": "federal/br-federal-constituicao-1988-10-05.md",
+                "dispositivo": "art. 22, parágrafo único",
+                "linha_inicio": 777,
+                "linha_fim": 777
+              }
+            }
+          ]
+        },
+        {
+          "entrada": "comp=privativa_uniao, lei1=(uniao, plena, inicio=2020, delegada=false, regra=10), lei2=(estado, norma_geral, inicio=2022, delegada=true, regra=20)",
+          "regra_ids": [
+            "lei-uniao",
+            "lei-estado"
+          ],
+          "regras": [
+            {
+              "id": "lei-uniao",
+              "conclusao": "eficaz (regra=10)",
+              "fonte": {
+                "norma": "federal/br-federal-constituicao-1988-10-05.md",
+                "dispositivo": "art. 22, caput",
+                "linha_inicio": 715,
+                "linha_fim": 715
+              }
+            },
+            {
+              "id": "lei-estado",
+              "conclusao": "eficaz (regra=20)",
+              "fonte": {
+                "norma": "federal/br-federal-constituicao-1988-10-05.md",
+                "dispositivo": "art. 22, parágrafo único",
+                "linha_inicio": 777,
+                "linha_fim": 777
+              }
+            }
+          ]
+        },
+        {
+          "entrada": "comp=privativa_uniao, lei1=(uniao, plena, inicio=2022, delegada=false, regra=10), lei2=(estado, norma_geral, inicio=2020, delegada=true, regra=20)",
+          "regra_ids": [
+            "lei-uniao",
+            "lei-estado"
+          ],
+          "regras": [
+            {
+              "id": "lei-uniao",
+              "conclusao": "eficaz (regra=10)",
+              "fonte": {
+                "norma": "federal/br-federal-constituicao-1988-10-05.md",
+                "dispositivo": "art. 22, caput",
+                "linha_inicio": 715,
+                "linha_fim": 715
+              }
+            },
+            {
+              "id": "lei-estado",
+              "conclusao": "eficaz (regra=20)",
+              "fonte": {
+                "norma": "federal/br-federal-constituicao-1988-10-05.md",
+                "dispositivo": "art. 22, parágrafo único",
+                "linha_inicio": 777,
+                "linha_fim": 777
+              }
+            }
+          ]
+        },
+        {
+          "entrada": "comp=privativa_uniao, lei1=(uniao, plena, inicio=2020, delegada=false, regra=10), lei2=(estado, suplementar, inicio=2022, delegada=true, regra=20)",
+          "regra_ids": [
+            "lei-uniao",
+            "lei-estado"
+          ],
+          "regras": [
+            {
+              "id": "lei-uniao",
+              "conclusao": "eficaz (regra=10)",
+              "fonte": {
+                "norma": "federal/br-federal-constituicao-1988-10-05.md",
+                "dispositivo": "art. 22, caput",
+                "linha_inicio": 715,
+                "linha_fim": 715
+              }
+            },
+            {
+              "id": "lei-estado",
+              "conclusao": "eficaz (regra=20)",
+              "fonte": {
+                "norma": "federal/br-federal-constituicao-1988-10-05.md",
+                "dispositivo": "art. 22, parágrafo único",
+                "linha_inicio": 777,
+                "linha_fim": 777
+              }
+            }
+          ]
+        },
+        {
+          "entrada": "comp=privativa_uniao, lei1=(uniao, plena, inicio=2022, delegada=false, regra=10), lei2=(estado, suplementar, inicio=2020, delegada=true, regra=20)",
+          "regra_ids": [
+            "lei-uniao",
+            "lei-estado"
+          ],
+          "regras": [
+            {
+              "id": "lei-uniao",
+              "conclusao": "eficaz (regra=10)",
+              "fonte": {
+                "norma": "federal/br-federal-constituicao-1988-10-05.md",
+                "dispositivo": "art. 22, caput",
+                "linha_inicio": 715,
+                "linha_fim": 715
+              }
+            },
+            {
+              "id": "lei-estado",
+              "conclusao": "eficaz (regra=20)",
+              "fonte": {
+                "norma": "federal/br-federal-constituicao-1988-10-05.md",
+                "dispositivo": "art. 22, parágrafo único",
+                "linha_inicio": 777,
+                "linha_fim": 777
+              }
+            }
+          ]
+        },
+        {
+          "entrada": "comp=privativa_uniao, lei1=(uniao, plena, inicio=2020, delegada=false, regra=10), lei2=(estado, plena, inicio=2022, delegada=true, regra=20)",
+          "regra_ids": [
+            "lei-uniao",
+            "lei-estado"
+          ],
+          "regras": [
+            {
+              "id": "lei-uniao",
+              "conclusao": "eficaz (regra=10)",
+              "fonte": {
+                "norma": "federal/br-federal-constituicao-1988-10-05.md",
+                "dispositivo": "art. 22, caput",
+                "linha_inicio": 715,
+                "linha_fim": 715
+              }
+            },
+            {
+              "id": "lei-estado",
+              "conclusao": "eficaz (regra=20)",
+              "fonte": {
+                "norma": "federal/br-federal-constituicao-1988-10-05.md",
+                "dispositivo": "art. 22, parágrafo único",
+                "linha_inicio": 777,
+                "linha_fim": 777
+              }
+            }
+          ]
+        },
+        {
+          "entrada": "comp=privativa_uniao, lei1=(uniao, plena, inicio=2022, delegada=false, regra=10), lei2=(estado, plena, inicio=2020, delegada=true, regra=20)",
+          "regra_ids": [
+            "lei-uniao",
+            "lei-estado"
+          ],
+          "regras": [
+            {
+              "id": "lei-uniao",
+              "conclusao": "eficaz (regra=10)",
+              "fonte": {
+                "norma": "federal/br-federal-constituicao-1988-10-05.md",
+                "dispositivo": "art. 22, caput",
+                "linha_inicio": 715,
+                "linha_fim": 715
+              }
+            },
+            {
+              "id": "lei-estado",
+              "conclusao": "eficaz (regra=20)",
+              "fonte": {
+                "norma": "federal/br-federal-constituicao-1988-10-05.md",
+                "dispositivo": "art. 22, parágrafo único",
+                "linha_inicio": 777,
+                "linha_fim": 777
+              }
+            }
+          ]
+        },
+        {
+          "entrada": "comp=privativa_uniao, lei1=(uniao, plena, inicio=2020, delegada=false, regra=10), lei2=(estado, local, inicio=2022, delegada=true, regra=20)",
+          "regra_ids": [
+            "lei-uniao",
+            "lei-estado"
+          ],
+          "regras": [
+            {
+              "id": "lei-uniao",
+              "conclusao": "eficaz (regra=10)",
+              "fonte": {
+                "norma": "federal/br-federal-constituicao-1988-10-05.md",
+                "dispositivo": "art. 22, caput",
+                "linha_inicio": 715,
+                "linha_fim": 715
+              }
+            },
+            {
+              "id": "lei-estado",
+              "conclusao": "eficaz (regra=20)",
+              "fonte": {
+                "norma": "federal/br-federal-constituicao-1988-10-05.md",
+                "dispositivo": "art. 22, parágrafo único",
+                "linha_inicio": 777,
+                "linha_fim": 777
+              }
+            }
+          ]
+        },
+        {
+          "entrada": "comp=privativa_uniao, lei1=(uniao, plena, inicio=2022, delegada=false, regra=10), lei2=(estado, local, inicio=2020, delegada=true, regra=20)",
+          "regra_ids": [
+            "lei-uniao",
+            "lei-estado"
+          ],
+          "regras": [
+            {
+              "id": "lei-uniao",
+              "conclusao": "eficaz (regra=10)",
+              "fonte": {
+                "norma": "federal/br-federal-constituicao-1988-10-05.md",
+                "dispositivo": "art. 22, caput",
+                "linha_inicio": 715,
+                "linha_fim": 715
+              }
+            },
+            {
+              "id": "lei-estado",
+              "conclusao": "eficaz (regra=20)",
+              "fonte": {
+                "norma": "federal/br-federal-constituicao-1988-10-05.md",
+                "dispositivo": "art. 22, parágrafo único",
+                "linha_inicio": 777,
+                "linha_fim": 777
+              }
+            }
+          ]
+        },
+        {
+          "entrada": "comp=privativa_uniao, lei1=(uniao, local, inicio=2020, delegada=false, regra=10), lei2=(estado, norma_geral, inicio=2022, delegada=true, regra=20)",
+          "regra_ids": [
+            "lei-uniao",
+            "lei-estado"
+          ],
+          "regras": [
+            {
+              "id": "lei-uniao",
+              "conclusao": "eficaz (regra=10)",
+              "fonte": {
+                "norma": "federal/br-federal-constituicao-1988-10-05.md",
+                "dispositivo": "art. 22, caput",
+                "linha_inicio": 715,
+                "linha_fim": 715
+              }
+            },
+            {
+              "id": "lei-estado",
+              "conclusao": "eficaz (regra=20)",
+              "fonte": {
+                "norma": "federal/br-federal-constituicao-1988-10-05.md",
+                "dispositivo": "art. 22, parágrafo único",
+                "linha_inicio": 777,
+                "linha_fim": 777
+              }
+            }
+          ]
+        },
+        {
+          "entrada": "comp=privativa_uniao, lei1=(uniao, local, inicio=2022, delegada=false, regra=10), lei2=(estado, norma_geral, inicio=2020, delegada=true, regra=20)",
+          "regra_ids": [
+            "lei-uniao",
+            "lei-estado"
+          ],
+          "regras": [
+            {
+              "id": "lei-uniao",
+              "conclusao": "eficaz (regra=10)",
+              "fonte": {
+                "norma": "federal/br-federal-constituicao-1988-10-05.md",
+                "dispositivo": "art. 22, caput",
+                "linha_inicio": 715,
+                "linha_fim": 715
+              }
+            },
+            {
+              "id": "lei-estado",
+              "conclusao": "eficaz (regra=20)",
+              "fonte": {
+                "norma": "federal/br-federal-constituicao-1988-10-05.md",
+                "dispositivo": "art. 22, parágrafo único",
+                "linha_inicio": 777,
+                "linha_fim": 777
+              }
+            }
+          ]
+        },
+        {
+          "entrada": "comp=privativa_uniao, lei1=(uniao, local, inicio=2020, delegada=false, regra=10), lei2=(estado, suplementar, inicio=2022, delegada=true, regra=20)",
+          "regra_ids": [
+            "lei-uniao",
+            "lei-estado"
+          ],
+          "regras": [
+            {
+              "id": "lei-uniao",
+              "conclusao": "eficaz (regra=10)",
+              "fonte": {
+                "norma": "federal/br-federal-constituicao-1988-10-05.md",
+                "dispositivo": "art. 22, caput",
+                "linha_inicio": 715,
+                "linha_fim": 715
+              }
+            },
+            {
+              "id": "lei-estado",
+              "conclusao": "eficaz (regra=20)",
+              "fonte": {
+                "norma": "federal/br-federal-constituicao-1988-10-05.md",
+                "dispositivo": "art. 22, parágrafo único",
+                "linha_inicio": 777,
+                "linha_fim": 777
+              }
+            }
+          ]
+        },
+        {
+          "entrada": "comp=privativa_uniao, lei1=(uniao, local, inicio=2022, delegada=false, regra=10), lei2=(estado, suplementar, inicio=2020, delegada=true, regra=20)",
+          "regra_ids": [
+            "lei-uniao",
+            "lei-estado"
+          ],
+          "regras": [
+            {
+              "id": "lei-uniao",
+              "conclusao": "eficaz (regra=10)",
+              "fonte": {
+                "norma": "federal/br-federal-constituicao-1988-10-05.md",
+                "dispositivo": "art. 22, caput",
+                "linha_inicio": 715,
+                "linha_fim": 715
+              }
+            },
+            {
+              "id": "lei-estado",
+              "conclusao": "eficaz (regra=20)",
+              "fonte": {
+                "norma": "federal/br-federal-constituicao-1988-10-05.md",
+                "dispositivo": "art. 22, parágrafo único",
+                "linha_inicio": 777,
+                "linha_fim": 777
+              }
+            }
+          ]
+        },
+        {
+          "entrada": "comp=privativa_uniao, lei1=(uniao, local, inicio=2020, delegada=false, regra=10), lei2=(estado, plena, inicio=2022, delegada=true, regra=20)",
+          "regra_ids": [
+            "lei-uniao",
+            "lei-estado"
+          ],
+          "regras": [
+            {
+              "id": "lei-uniao",
+              "conclusao": "eficaz (regra=10)",
+              "fonte": {
+                "norma": "federal/br-federal-constituicao-1988-10-05.md",
+                "dispositivo": "art. 22, caput",
+                "linha_inicio": 715,
+                "linha_fim": 715
+              }
+            },
+            {
+              "id": "lei-estado",
+              "conclusao": "eficaz (regra=20)",
+              "fonte": {
+                "norma": "federal/br-federal-constituicao-1988-10-05.md",
+                "dispositivo": "art. 22, parágrafo único",
+                "linha_inicio": 777,
+                "linha_fim": 777
+              }
+            }
+          ]
+        },
+        {
+          "entrada": "comp=privativa_uniao, lei1=(uniao, local, inicio=2022, delegada=false, regra=10), lei2=(estado, plena, inicio=2020, delegada=true, regra=20)",
+          "regra_ids": [
+            "lei-uniao",
+            "lei-estado"
+          ],
+          "regras": [
+            {
+              "id": "lei-uniao",
+              "conclusao": "eficaz (regra=10)",
+              "fonte": {
+                "norma": "federal/br-federal-constituicao-1988-10-05.md",
+                "dispositivo": "art. 22, caput",
+                "linha_inicio": 715,
+                "linha_fim": 715
+              }
+            },
+            {
+              "id": "lei-estado",
+              "conclusao": "eficaz (regra=20)",
+              "fonte": {
+                "norma": "federal/br-federal-constituicao-1988-10-05.md",
+                "dispositivo": "art. 22, parágrafo único",
+                "linha_inicio": 777,
+                "linha_fim": 777
+              }
+            }
+          ]
+        },
+        {
+          "entrada": "comp=privativa_uniao, lei1=(uniao, local, inicio=2020, delegada=false, regra=10), lei2=(estado, local, inicio=2022, delegada=true, regra=20)",
+          "regra_ids": [
+            "lei-uniao",
+            "lei-estado"
+          ],
+          "regras": [
+            {
+              "id": "lei-uniao",
+              "conclusao": "eficaz (regra=10)",
+              "fonte": {
+                "norma": "federal/br-federal-constituicao-1988-10-05.md",
+                "dispositivo": "art. 22, caput",
+                "linha_inicio": 715,
+                "linha_fim": 715
+              }
+            },
+            {
+              "id": "lei-estado",
+              "conclusao": "eficaz (regra=20)",
+              "fonte": {
+                "norma": "federal/br-federal-constituicao-1988-10-05.md",
+                "dispositivo": "art. 22, parágrafo único",
+                "linha_inicio": 777,
+                "linha_fim": 777
+              }
+            }
+          ]
+        },
+        {
+          "entrada": "comp=privativa_uniao, lei1=(uniao, local, inicio=2022, delegada=false, regra=10), lei2=(estado, local, inicio=2020, delegada=true, regra=20)",
+          "regra_ids": [
+            "lei-uniao",
+            "lei-estado"
+          ],
+          "regras": [
+            {
+              "id": "lei-uniao",
+              "conclusao": "eficaz (regra=10)",
+              "fonte": {
+                "norma": "federal/br-federal-constituicao-1988-10-05.md",
+                "dispositivo": "art. 22, caput",
+                "linha_inicio": 715,
+                "linha_fim": 715
+              }
+            },
+            {
+              "id": "lei-estado",
+              "conclusao": "eficaz (regra=20)",
+              "fonte": {
+                "norma": "federal/br-federal-constituicao-1988-10-05.md",
+                "dispositivo": "art. 22, parágrafo único",
+                "linha_inicio": 777,
+                "linha_fim": 777
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modulo": "Formal.Lindb",
+      "dominio_verificado": "8 cadeias normativas x 6 datas fronteira (vigência/revogação/restauração — LINDB arts. 1º e 2º, equivalência provada com vigenteEm)",
+      "pontos_testados": 48,
+      "sem_conflito": true,
+      "conflitos_encontrados": 0,
+      "subverificacoes": [
+        {
+          "nome": "regrasLindbVigencia",
+          "dominio_verificado": "8 cadeias de eventos x 6 datas fronteira (9, 10, 15, 20, 25, 30)",
+          "pontos_testados": 48,
+          "sem_conflito": true,
+          "conflitos_encontrados": 0
+        }
+      ],
+      "conflitos": []
+    }
+  ],
+  "candidatos_a_achado": [
+    {
+      "id": "candidato-formal-licitacoes-art55-i-b-art55-iv",
+      "status": "candidato_pendente_conferencia_manual",
+      "modulo": "Formal.Licitacoes",
+      "origem": "checagem_exaustiva_modelo_lean",
+      "regra_ids": [
+        "art55-I-b",
+        "art55-IV"
+      ],
+      "fontes": [
+        {
+          "norma": "federal/edicoes/br-federal-lei-2021-04-01-14133-consolidada.md",
+          "dispositivo": "art. 55, I, b (15 dias úteis)",
+          "linha_inicio": 1272,
+          "linha_fim": 1272
+        },
+        {
+          "norma": "federal/edicoes/br-federal-lei-2021-04-01-14133-consolidada.md",
+          "dispositivo": "art. 55, IV (35 dias úteis)",
+          "linha_inicio": 1286,
+          "linha_fim": 1286
+        }
+      ],
+      "pontos_afetados": 1,
+      "exemplos_entradas": [
+        "modalidade=concorrencia, objeto=bem_especial_tic, criterio=tecnica_e_preco, regime=nao_aplicavel"
+      ],
+      "nota_honestidade": "Candidato a achado detectado no modelo Lean sobre o domínio finito verificado. Requer conferência manual na fonte oficial; nunca é inserido automaticamente em ERROS.md ou scripts/formal/avaliacao/verificados.jsonl."
+    },
+    {
+      "id": "candidato-formal-licitacoes-art55-ii-b-art55-ii-c",
+      "status": "candidato_pendente_conferencia_manual",
+      "modulo": "Formal.Licitacoes",
+      "origem": "checagem_exaustiva_modelo_lean",
+      "regra_ids": [
+        "art55-II-b",
+        "art55-II-c"
+      ],
+      "fontes": [
+        {
+          "norma": "federal/edicoes/br-federal-lei-2021-04-01-14133-consolidada.md",
+          "dispositivo": "art. 55, II, b (25 dias úteis)",
+          "linha_inicio": 1278,
+          "linha_fim": 1278
+        },
+        {
+          "norma": "federal/edicoes/br-federal-lei-2021-04-01-14133-consolidada.md",
+          "dispositivo": "art. 55, II, c (60 dias úteis)",
+          "linha_inicio": 1280,
+          "linha_fim": 1280
+        }
+      ],
+      "pontos_afetados": 2,
+      "exemplos_entradas": [
+        "modalidade=concorrencia, objeto=obra_ou_servico_especial_engenharia, criterio=menor_preco, regime=contratacao_integrada",
+        "modalidade=concorrencia, objeto=obra_ou_servico_especial_engenharia, criterio=maior_desconto, regime=contratacao_integrada"
+      ],
+      "nota_honestidade": "Candidato a achado detectado no modelo Lean sobre o domínio finito verificado. Requer conferência manual na fonte oficial; nunca é inserido automaticamente em ERROS.md ou scripts/formal/avaliacao/verificados.jsonl."
+    },
+    {
+      "id": "candidato-formal-licitacoes-art55-ii-b-art55-ii-d",
+      "status": "candidato_pendente_conferencia_manual",
+      "modulo": "Formal.Licitacoes",
+      "origem": "checagem_exaustiva_modelo_lean",
+      "regra_ids": [
+        "art55-II-b",
+        "art55-II-d"
+      ],
+      "fontes": [
+        {
+          "norma": "federal/edicoes/br-federal-lei-2021-04-01-14133-consolidada.md",
+          "dispositivo": "art. 55, II, b (25 dias úteis)",
+          "linha_inicio": 1278,
+          "linha_fim": 1278
+        },
+        {
+          "norma": "federal/edicoes/br-federal-lei-2021-04-01-14133-consolidada.md",
+          "dispositivo": "art. 55, II, d (35 dias úteis)",
+          "linha_inicio": 1282,
+          "linha_fim": 1282
+        }
+      ],
+      "pontos_afetados": 2,
+      "exemplos_entradas": [
+        "modalidade=concorrencia, objeto=obra_ou_servico_especial_engenharia, criterio=menor_preco, regime=contratacao_semi_integrada",
+        "modalidade=concorrencia, objeto=obra_ou_servico_especial_engenharia, criterio=maior_desconto, regime=contratacao_semi_integrada"
+      ],
+      "nota_honestidade": "Candidato a achado detectado no modelo Lean sobre o domínio finito verificado. Requer conferência manual na fonte oficial; nunca é inserido automaticamente em ERROS.md ou scripts/formal/avaliacao/verificados.jsonl."
+    },
+    {
+      "id": "candidato-formal-licitacoes-art55-ii-c-art55-iv",
+      "status": "candidato_pendente_conferencia_manual",
+      "modulo": "Formal.Licitacoes",
+      "origem": "checagem_exaustiva_modelo_lean",
+      "regra_ids": [
+        "art55-II-c",
+        "art55-IV"
+      ],
+      "fontes": [
+        {
+          "norma": "federal/edicoes/br-federal-lei-2021-04-01-14133-consolidada.md",
+          "dispositivo": "art. 55, II, c (60 dias úteis)",
+          "linha_inicio": 1280,
+          "linha_fim": 1280
+        },
+        {
+          "norma": "federal/edicoes/br-federal-lei-2021-04-01-14133-consolidada.md",
+          "dispositivo": "art. 55, IV (35 dias úteis)",
+          "linha_inicio": 1286,
+          "linha_fim": 1286
+        }
+      ],
+      "pontos_afetados": 2,
+      "exemplos_entradas": [
+        "modalidade=concorrencia, objeto=obra_ou_servico_especial_engenharia, criterio=melhor_tecnica_ou_artistico, regime=contratacao_integrada",
+        "modalidade=concorrencia, objeto=obra_ou_servico_especial_engenharia, criterio=tecnica_e_preco, regime=contratacao_integrada"
+      ],
+      "nota_honestidade": "Candidato a achado detectado no modelo Lean sobre o domínio finito verificado. Requer conferência manual na fonte oficial; nunca é inserido automaticamente em ERROS.md ou scripts/formal/avaliacao/verificados.jsonl."
+    },
+    {
+      "id": "candidato-formal-dispensameepp-lc123-art48-i-lc238-lc123-art48-iv-lc238",
+      "status": "candidato_pendente_conferencia_manual",
+      "modulo": "Formal.DispensaMEEPP",
+      "origem": "checagem_exaustiva_modelo_lean",
+      "regra_ids": [
+        "lc123-art48-I-lc238",
+        "lc123-art48-IV-lc238"
+      ],
+      "fontes": [
+        {
+          "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+          "dispositivo": "art. 8º (LC 123, art. 48, I)",
+          "linha_inicio": 116,
+          "linha_fim": 116
+        },
+        {
+          "norma": "federal/br-federal-lei-complementar-2026-10-21-238.md",
+          "dispositivo": "art. 8º (LC 123, art. 48, IV)",
+          "linha_inicio": 120,
+          "linha_fim": 120
+        }
+      ],
+      "pontos_afetados": 52,
+      "exemplos_entradas": [
+        "tabela=lei-14133-2021, arredondamento=truncar, valor_centavos=0",
+        "tabela=lei-14133-2021, arredondamento=truncar, valor_centavos=1",
+        "tabela=lei-14133-2021, arredondamento=truncar, valor_centavos=2499999",
+        "tabela=lei-14133-2021, arredondamento=truncar, valor_centavos=2500000",
+        "tabela=lei-14133-2021, arredondamento=arredondar_cima, valor_centavos=0"
+      ],
+      "nota_honestidade": "Candidato a achado detectado no modelo Lean sobre o domínio finito verificado. Requer conferência manual na fonte oficial; nunca é inserido automaticamente em ERROS.md ou scripts/formal/avaliacao/verificados.jsonl."
+    },
+    {
+      "id": "candidato-formal-esferas-lei-uniao-lei-estado",
+      "status": "candidato_pendente_conferencia_manual",
+      "modulo": "Formal.Esferas",
+      "origem": "checagem_exaustiva_modelo_lean",
+      "regra_ids": [
+        "lei-uniao",
+        "lei-estado"
+      ],
+      "fontes": [
+        {
+          "norma": "federal/br-federal-constituicao-1988-10-05.md",
+          "dispositivo": "art. 22, caput",
+          "linha_inicio": 715,
+          "linha_fim": 715
+        },
+        {
+          "norma": "federal/br-federal-constituicao-1988-10-05.md",
+          "dispositivo": "art. 22, parágrafo único",
+          "linha_inicio": 777,
+          "linha_fim": 777
+        }
+      ],
+      "pontos_afetados": 32,
+      "exemplos_entradas": [
+        "comp=privativa_uniao, lei1=(uniao, norma_geral, inicio=2020, delegada=false, regra=10), lei2=(estado, norma_geral, inicio=2022, delegada=true, regra=20)",
+        "comp=privativa_uniao, lei1=(uniao, norma_geral, inicio=2022, delegada=false, regra=10), lei2=(estado, norma_geral, inicio=2020, delegada=true, regra=20)",
+        "comp=privativa_uniao, lei1=(uniao, norma_geral, inicio=2020, delegada=false, regra=10), lei2=(estado, suplementar, inicio=2022, delegada=true, regra=20)",
+        "comp=privativa_uniao, lei1=(uniao, norma_geral, inicio=2022, delegada=false, regra=10), lei2=(estado, suplementar, inicio=2020, delegada=true, regra=20)",
+        "comp=privativa_uniao, lei1=(uniao, norma_geral, inicio=2020, delegada=false, regra=10), lei2=(estado, plena, inicio=2022, delegada=true, regra=20)"
+      ],
+      "nota_honestidade": "Candidato a achado detectado no modelo Lean sobre o domínio finito verificado. Requer conferência manual na fonte oficial; nunca é inserido automaticamente em ERROS.md ou scripts/formal/avaliacao/verificados.jsonl."
+    }
+  ]
+}

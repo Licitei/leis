@@ -10,3 +10,4 @@ import Formal.Lindb
 import Formal.CenariosReforma
 import Formal.Esferas
 import Formal.Habitacao
+import Formal.Contradicoes
