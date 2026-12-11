@@ -110,6 +110,26 @@ static RE_DATA: LazyLock<Regex> = LazyLock::new(|| {
         r"\b(\d{{1,2}}){ORD}\s+de\s+(\p{{L}}+)\s+de\s+(\d{{4}})\b"
     ))
 });
+static RE_ANO_DE_NORMA: LazyLock<Regex> =
+    LazyLock::new(|| crate::compilar_regex(r"(?i)\bde\s+\d{4}\s*,\s*$"));
+
+/// O parêntese em que a remissão aparece já cita outra norma (numerada ou
+/// nomeada com ano) antes dela: é parêntese de proveniência de compilação,
+/// padrão "(Lei nº X, de 1991, art. 12; e Regulamento Y, de 1999, art. 9º)".
+/// A remissão ali remete à norma citada — numerada ou não — e nunca à norma
+/// em edição. Como o parser de estrutura remove a sintaxe dos links markdown
+/// antes da extração, o sinal é o próprio texto do parêntese.
+fn em_parentese_de_citacao_externa(s: &str, pos: usize) -> bool {
+    let antes = &s[..pos.min(s.len())];
+    let Some(abertura) = antes.rfind('(') else {
+        return false;
+    };
+    if antes.rfind(')').is_some_and(|f| f > abertura) {
+        return false;
+    }
+    let dentro = &antes[abertura + 1..];
+    RE_CIT.is_match(dentro) || RE_ANO_DE_NORMA.is_match(dentro)
+}
 static RE_DATA_NUMERICA: LazyLock<Regex> =
     LazyLock::new(|| crate::compilar_regex(r"\b([0-9]{1,2})([./])([0-9]{1,2})([./])([0-9]{4})\b"));
 static RE_DIA_MES: LazyLock<Regex> = LazyLock::new(|| {
@@ -511,12 +531,26 @@ fn alvo(c: &Captures, linha: &str, implicito: Implicito) -> Option<(Escopo, Opti
     })
 }
 
+/// Norma citada antes do artigo no mesmo parêntese, como nos parênteses de
+/// proveniência das compilações ("(Lei nº 8.212, de 1991, art. 12, ...)").
+/// Vale a última norma nomeada dentro do parêntese desde que entre ela e o
+/// artigo só haja separadores — um segundo artigo ou outro texto no meio
+/// quebra a ligação.
 fn norma_antes_do_artigo(prefixo: &str) -> Option<Externa> {
-    let (_, prefixo) = prefixo.rsplit_once('(')?;
-    let c = RE_CIT.captures(prefixo)?;
-    let m = c.get(0)?;
-    (prefixo[..m.start()].trim().is_empty() && prefixo[m.end()..].trim() == ",")
-        .then(|| externa(&c))
+    let (_, dentro) = prefixo.rsplit_once('(')?;
+    // O "(" só vale se ainda estiver aberto na posição da remissão: um ")"
+    // depois dele fecha o parêntese antes do artigo.
+    if dentro.contains(')') {
+        return None;
+    }
+    let mut ultimo: Option<(usize, Externa)> = None;
+    for c in RE_CIT.captures_iter(dentro) {
+        let m = c.get(0)?;
+        ultimo = Some((m.end(), externa(&c)));
+    }
+    let (fim, ext) = ultimo?;
+    let gap = dentro[fim..].trim_matches(|ch| ch == ',' || ch == ';' || ch == ' ');
+    (gap.is_empty() || gap == "e" || gap == "E").then_some(ext)
 }
 
 fn sub_caminhos(c: &Captures) -> Option<Vec<String>> {
@@ -779,6 +813,20 @@ pub fn extrair(n: &Norma) -> (Vec<Remissao>, Vec<Citacao>, Vec<DataImpossivel>) 
                 let (escopo, ext) = if let Some(ext) = externa_anteposta {
                     (Escopo::Externo, Some(ext))
                 } else {
+                    // Sem norma externa identificável, a remissão dentro de
+                    // parêntese de proveniência não é interna: ela remete à
+                    // norma citada no parêntese, numerada ou não (ex.
+                    // "Regulamento da Previdência Social"). Lê-la como interna
+                    // fabrica alvo inexistente na norma em edição. Qualificador
+                    // explícito ("desta Lei") vence a presunção.
+                    if c.name("self").is_none()
+                        && c.name("anexo").is_none()
+                        && c.name("xt").is_none()
+                        && c.name("cf").is_none()
+                        && em_parentese_de_citacao_externa(s, m0.start())
+                    {
+                        continue;
+                    }
                     let implicito = if posposta && origem.is_some() {
                         Implicito::Permitido
                     } else {
@@ -1279,6 +1327,75 @@ mod tests {
             artigos_da_lista("1-A a 4"),
             [("1-A".into(), false, false), ("4".into(), false, false)]
         );
+    }
+
+    #[test]
+    fn proveniencia_de_compilacao_com_link_nao_e_interna() {
+        // Linha de compilação (padrão IN RFB 2.110/2022): os dispositivos
+        // citados no parêntese de proveniência remetem às normas linkadas.
+        let texto = "Art. 5º Teste.\n\nI - hipótese; ([Lei nº 8.212, de 1991](http://www.planalto.gov.br/ccivil_03/Leis/L8212cons.htm#art12), art. 12, § 10, inciso VI; e [Regulamento da Previdência Social, de 1999](http://www.planalto.gov.br/ccivil_03/decreto/D3048.htm#art9), art. 9º, § 8º, inciso VI)\n";
+        let (rems, _, _) = extrair(&parse(texto));
+        // A citação numerada liga como externa à Lei 8.212...
+        let ext = rems
+            .iter()
+            .filter(|r| r.trecho.starts_with("art. 12"))
+            .collect::<Vec<_>>();
+        assert!(!ext.is_empty());
+        assert!(ext
+            .iter()
+            .all(|r| r.escopo == Escopo::Externo
+                && r.ext.as_ref().is_some_and(|e| e.numero == "8212")));
+        // ...e a do Regulamento, que o extrator não sabe nomear, não vira
+        // remissão interna ao art. 9º da própria norma em edição.
+        assert!(rems
+            .iter()
+            .all(|r| !(r.trecho.starts_with("art. 9º") && r.escopo != Escopo::Externo)));
+    }
+
+    #[test]
+    fn qualificador_explicito_vence_parlente_de_proveniencia() {
+        // "deste Regulamento" dentro de parêntese que já citou norma: o
+        // qualificador explícito mantém a leitura interna.
+        let texto = "Art. 5º Teste.\n\nI - hipótese (Lei nº 8.212, de 1991, art. 12; conforme o art. 7º deste Regulamento)\n";
+        let (rems, _, _) = extrair(&parse(texto));
+        assert!(rems
+            .iter()
+            .any(|r| r.trecho.contains("art. 7º") && r.escopo != Escopo::Externo));
+    }
+
+    #[test]
+    fn externa_explicita_sobrevive_a_parentese_com_outra_citacao() {
+        // O próprio match já nomeia a norma ("da Lei nº 9.656"): não pode ser
+        // descartado só porque o parêntese citou outra norma antes.
+        let texto = "Art. 5º Teste.\n\nI - hipótese (Lei nº 8.212, de 1991, art. 12; ver também o art. 30 da Lei nº 9.656, de 1998)\n";
+        let (rems, _, _) = extrair(&parse(texto));
+        assert!(rems
+            .iter()
+            .any(|r| r.escopo == Escopo::Externo
+                && r.ext.as_ref().is_some_and(|e| e.numero == "9656")));
+    }
+
+    #[test]
+    fn parentese_fechado_nao_contamina_remissao_posterior() {
+        // Depois do ")" o parêntese de proveniência não vale mais: a remissão
+        // implícita posterior segue o fluxo normal.
+        let texto = "Art. 5º Teste.\n\nI - hipótese (Lei nº 8.212, de 1991, art. 12) e o § 2º deste artigo\n";
+        let (rems, _, _) = extrair(&parse(texto));
+        assert!(rems
+            .iter()
+            .any(|r| r.trecho.contains("§ 2º") && r.escopo == Escopo::Relativo));
+    }
+
+    #[test]
+    fn anteposta_exige_ligacao_direta_com_o_artigo() {
+        // Um segundo artigo no meio do parêntese quebra a ligação: "art. 9º"
+        // aqui não pode ser lido como externo à Lei 8.212.
+        let texto =
+            "Art. 5º Teste.\n\nI - hipótese (Lei nº 8.212, de 1991, art. 12; e art. 9º, § 8º)\n";
+        let (rems, _, _) = extrair(&parse(texto));
+        assert!(rems
+            .iter()
+            .all(|r| !(r.trecho.starts_with("art. 9º") && r.escopo == Escopo::Externo)));
     }
 
     #[test]

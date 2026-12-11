@@ -1,0 +1,1113 @@
+{
+  "semente": 20261210,
+  "teto_por_tipo": 30,
+  "achados": "achados-ciclo3b.jsonl",
+  "casos": [
+    {
+      "amostra_id": "interna-inexistente:alta-amostra-1",
+      "tipo": "interna-inexistente",
+      "confianca": "alta",
+      "path": "municipais/2304400/br-municipal-2304400-lei-organica.md",
+      "linha": 979,
+      "trecho": "§ 1º do art. 47 desta Lei",
+      "alvo": "art:47/par:1",
+      "contexto": null,
+      "universo_fora_do_dourado": 1
+    },
+    {
+      "amostra_id": "interna-inexistente:media-amostra-1",
+      "tipo": "interna-inexistente",
+      "confianca": "media",
+      "path": "federal/br-federal-resolucao-camara-deputados-1989-02-23-5.md",
+      "linha": 107,
+      "trecho": "incisos I, II, III, IV, V, IX E X do art. 1º desta Resolução",
+      "alvo": "art:1/inc:10",
+      "contexto": null,
+      "universo_fora_do_dourado": 250
+    },
+    {
+      "amostra_id": "interna-inexistente:media-amostra-2",
+      "tipo": "interna-inexistente",
+      "confianca": "media",
+      "path": "federal/br-federal-decreto-2002-01-15-4089.md",
+      "linha": 191,
+      "trecho": "parágrafos 3º, 4º, 5º e 6º deste artigo",
+      "alvo": "art:6/par:3",
+      "contexto": null,
+      "universo_fora_do_dourado": 250
+    },
+    {
+      "amostra_id": "interna-inexistente:media-amostra-3",
+      "tipo": "interna-inexistente",
+      "confianca": "media",
+      "path": "federal/br-federal-emenda-constitucional-2017-12-06-98.md",
+      "linha": 93,
+      "trecho": "§ 1º deste artigo",
+      "alvo": "art:3/par:1",
+      "contexto": null,
+      "universo_fora_do_dourado": 250
+    },
+    {
+      "amostra_id": "interna-inexistente:media-amostra-4",
+      "tipo": "interna-inexistente",
+      "confianca": "media",
+      "path": "federal/br-federal-decreto-2013-11-14-8140.md",
+      "linha": 319,
+      "trecho": "parágrafos 1, 2 e 3 deste Artigo",
+      "alvo": "art:11/par:1",
+      "contexto": null,
+      "universo_fora_do_dourado": 250
+    },
+    {
+      "amostra_id": "interna-inexistente:media-amostra-5",
+      "tipo": "interna-inexistente",
+      "confianca": "media",
+      "path": "federal/br-federal-decreto-2010-09-01-7281.md",
+      "linha": 193,
+      "trecho": "parágrafos 2 e 3 deste Artigo",
+      "alvo": "art:11/par:3",
+      "contexto": null,
+      "universo_fora_do_dourado": 250
+    },
+    {
+      "amostra_id": "interna-inexistente:media-amostra-6",
+      "tipo": "interna-inexistente",
+      "confianca": "media",
+      "path": "estaduais/SP/br-sp-norma-59545.md",
+      "linha": 1077,
+      "trecho": "artigo 1º, § 3º, inciso III",
+      "alvo": "art:1/par:3/inc:3",
+      "contexto": null,
+      "universo_fora_do_dourado": 250
+    },
+    {
+      "amostra_id": "interna-inexistente:media-amostra-7",
+      "tipo": "interna-inexistente",
+      "confianca": "media",
+      "path": "federal/br-federal-decreto-2005-11-08-5575.md",
+      "linha": 51,
+      "trecho": "parágrafos 1 e 2 deste Artigo",
+      "alvo": "art:1/par:2",
+      "contexto": null,
+      "universo_fora_do_dourado": 250
+    },
+    {
+      "amostra_id": "interna-inexistente:media-amostra-8",
+      "tipo": "interna-inexistente",
+      "confianca": "media",
+      "path": "federal/br-federal-decreto-2003-10-02-4852.md",
+      "linha": 279,
+      "trecho": "parágrafos 1 e 2 deste Artigo",
+      "alvo": "art:12/par:2",
+      "contexto": null,
+      "universo_fora_do_dourado": 250
+    },
+    {
+      "amostra_id": "interna-inexistente:media-amostra-9",
+      "tipo": "interna-inexistente",
+      "confianca": "media",
+      "path": "estaduais/SP/br-sp-norma-57021.md",
+      "linha": 475,
+      "trecho": "§§1º e 1º-A do artigo 45 desta lei",
+      "alvo": "art:45/par:1-A",
+      "contexto": null,
+      "universo_fora_do_dourado": 250
+    },
+    {
+      "amostra_id": "interna-inexistente:media-amostra-10",
+      "tipo": "interna-inexistente",
+      "confianca": "media",
+      "path": "federal/br-federal-medida-provisoria-2000-06-29-1981-49.md",
+      "linha": 51,
+      "trecho": "§§ 1º, 2º, 3º e 4º deste artigo",
+      "alvo": "art:2/par:4",
+      "contexto": null,
+      "universo_fora_do_dourado": 250
+    },
+    {
+      "amostra_id": "interna-inexistente:media-amostra-11",
+      "tipo": "interna-inexistente",
+      "confianca": "media",
+      "path": "federal/br-federal-resolucao-camara-deputados-1989-02-23-5.md",
+      "linha": 107,
+      "trecho": "incisos I, II, III, IV, V, IX E X do art. 1º desta Resolução",
+      "alvo": "art:1/inc:1",
+      "contexto": null,
+      "universo_fora_do_dourado": 250
+    },
+    {
+      "amostra_id": "interna-inexistente:media-amostra-12",
+      "tipo": "interna-inexistente",
+      "confianca": "media",
+      "path": "estaduais/MT/br-mt-lei-complementar-aae2ba619fc5028c032567be006a6a20.md",
+      "linha": 277,
+      "trecho": "Art. 61, inciso I, desta Lei",
+      "alvo": "art:61/inc:1",
+      "contexto": null,
+      "universo_fora_do_dourado": 250
+    },
+    {
+      "amostra_id": "interna-inexistente:media-amostra-13",
+      "tipo": "interna-inexistente",
+      "confianca": "media",
+      "path": "federal/br-federal-decreto-1973-03-26-71989.md",
+      "linha": 63,
+      "trecho": "parágrafos 2 e 3 deste Artigo",
+      "alvo": "art:5/par:3",
+      "contexto": null,
+      "universo_fora_do_dourado": 250
+    },
+    {
+      "amostra_id": "interna-inexistente:media-amostra-14",
+      "tipo": "interna-inexistente",
+      "confianca": "media",
+      "path": "estaduais/MG/br-mg-lei-1999-10-28-13341.md",
+      "linha": 119,
+      "trecho": "parágrafo único do art. 2º desta lei",
+      "alvo": "art:2/par:unico",
+      "contexto": null,
+      "universo_fora_do_dourado": 250
+    },
+    {
+      "amostra_id": "interna-inexistente:media-amostra-15",
+      "tipo": "interna-inexistente",
+      "confianca": "media",
+      "path": "estaduais/SP/br-sp-norma-191802.md",
+      "linha": 135,
+      "trecho": "incisos I, III, IV e V deste artigo",
+      "alvo": "art:8/inc:5",
+      "contexto": null,
+      "universo_fora_do_dourado": 250
+    },
+    {
+      "amostra_id": "interna-inexistente:media-amostra-16",
+      "tipo": "interna-inexistente",
+      "confianca": "media",
+      "path": "federal/br-federal-decreto-1998-08-04-2707.md",
+      "linha": 619,
+      "trecho": "parágrafos 1 e 2 deste Artigo",
+      "alvo": "art:26/par:1",
+      "contexto": null,
+      "universo_fora_do_dourado": 250
+    },
+    {
+      "amostra_id": "interna-inexistente:media-amostra-17",
+      "tipo": "interna-inexistente",
+      "confianca": "media",
+      "path": "federal/br-federal-decreto-2007-06-26-6136.md",
+      "linha": 133,
+      "trecho": "parágrafos 1 e 2 deste Artigo",
+      "alvo": "art:6/par:2",
+      "contexto": null,
+      "universo_fora_do_dourado": 250
+    },
+    {
+      "amostra_id": "interna-inexistente:media-amostra-18",
+      "tipo": "interna-inexistente",
+      "confianca": "media",
+      "path": "federal/br-federal-decreto-2014-11-17-8363.md",
+      "linha": 311,
+      "trecho": "parágrafos 1 e 2 deste Artigo",
+      "alvo": "art:11/par:2",
+      "contexto": null,
+      "universo_fora_do_dourado": 250
+    },
+    {
+      "amostra_id": "interna-inexistente:media-amostra-19",
+      "tipo": "interna-inexistente",
+      "confianca": "media",
+      "path": "federal/br-federal-decreto-2002-02-15-4134.md",
+      "linha": 135,
+      "trecho": "parágrafos 1º e 2º deste Artigo",
+      "alvo": "art:7/par:1",
+      "contexto": null,
+      "universo_fora_do_dourado": 250
+    },
+    {
+      "amostra_id": "interna-inexistente:media-amostra-20",
+      "tipo": "interna-inexistente",
+      "confianca": "media",
+      "path": "estaduais/SP/br-sp-norma-23984.md",
+      "linha": 521,
+      "trecho": "incisos XIII e XIV do artigo 42 desta lei",
+      "alvo": "art:42/inc:14",
+      "contexto": null,
+      "universo_fora_do_dourado": 250
+    },
+    {
+      "amostra_id": "interna-inexistente:media-amostra-21",
+      "tipo": "interna-inexistente",
+      "confianca": "media",
+      "path": "municipais/5201405/br-municipal-5201405-norma-112035.md",
+      "linha": 27,
+      "trecho": "incisos I e II do caput deste artigo",
+      "alvo": "art:2/inc:2",
+      "contexto": null,
+      "universo_fora_do_dourado": 250
+    },
+    {
+      "amostra_id": "interna-inexistente:media-amostra-22",
+      "tipo": "interna-inexistente",
+      "confianca": "media",
+      "path": "federal/br-federal-decreto-1998-10-05-2796.md",
+      "linha": 97,
+      "trecho": "parágrafos 1 e 2 deste Artigo",
+      "alvo": "art:3/par:1",
+      "contexto": null,
+      "universo_fora_do_dourado": 250
+    },
+    {
+      "amostra_id": "interna-inexistente:media-amostra-23",
+      "tipo": "interna-inexistente",
+      "confianca": "media",
+      "path": "federal/br-federal-decreto-2001-02-16-3752.md",
+      "linha": 697,
+      "trecho": "parágrafos 1, 2 e 3 deste Artigo",
+      "alvo": "art:27/par:3",
+      "contexto": null,
+      "universo_fora_do_dourado": 250
+    },
+    {
+      "amostra_id": "interna-inexistente:media-amostra-24",
+      "tipo": "interna-inexistente",
+      "confianca": "media",
+      "path": "federal/br-federal-decreto-2014-11-12-8335.md",
+      "linha": 283,
+      "trecho": "parágrafos 1 e 2 deste Artigo",
+      "alvo": "art:8/par:2",
+      "contexto": null,
+      "universo_fora_do_dourado": 250
+    },
+    {
+      "amostra_id": "interna-inexistente:media-amostra-25",
+      "tipo": "interna-inexistente",
+      "confianca": "media",
+      "path": "federal/br-federal-decreto-1998-10-05-2796.md",
+      "linha": 133,
+      "trecho": "parágrafos 1 e 2 deste Artigo",
+      "alvo": "art:6/par:1",
+      "contexto": null,
+      "universo_fora_do_dourado": 250
+    },
+    {
+      "amostra_id": "interna-inexistente:media-amostra-26",
+      "tipo": "interna-inexistente",
+      "confianca": "media",
+      "path": "estaduais/SP/br-sp-norma-59545.md",
+      "linha": 1077,
+      "trecho": "artigo 1º, § 3º, inciso IV",
+      "alvo": "art:1/par:3/inc:4",
+      "contexto": null,
+      "universo_fora_do_dourado": 250
+    },
+    {
+      "amostra_id": "interna-inexistente:media-amostra-27",
+      "tipo": "interna-inexistente",
+      "confianca": "media",
+      "path": "federal/br-federal-decreto-2016-07-18-8814.md",
+      "linha": 213,
+      "trecho": "parágrafos 1 e 2 deste artigo",
+      "alvo": "art:14/par:2",
+      "contexto": null,
+      "universo_fora_do_dourado": 250
+    },
+    {
+      "amostra_id": "interna-inexistente:media-amostra-28",
+      "tipo": "interna-inexistente",
+      "confianca": "media",
+      "path": "federal/br-federal-decreto-2001-02-16-3752.md",
+      "linha": 459,
+      "trecho": "parágrafos 3, 4 e 5 deste Artigo",
+      "alvo": "art:19/par:5",
+      "contexto": null,
+      "universo_fora_do_dourado": 250
+    },
+    {
+      "amostra_id": "interna-inexistente:media-amostra-29",
+      "tipo": "interna-inexistente",
+      "confianca": "media",
+      "path": "federal/br-federal-decreto-2004-04-19-5051.md",
+      "linha": 129,
+      "trecho": "parágrafos 1 e 2 deste Artigo",
+      "alvo": "art:8/par:2",
+      "contexto": null,
+      "universo_fora_do_dourado": 250
+    },
+    {
+      "amostra_id": "interna-inexistente:media-amostra-30",
+      "tipo": "interna-inexistente",
+      "confianca": "media",
+      "path": "federal/br-federal-decreto-2014-11-12-8335.md",
+      "linha": 419,
+      "trecho": "parágrafos 1 e 2 deste Artigo",
+      "alvo": "art:18/par:2",
+      "contexto": null,
+      "universo_fora_do_dourado": 250
+    },
+    {
+      "amostra_id": "interna-deslocada:alta-amostra-1",
+      "tipo": "interna-deslocada",
+      "confianca": "alta",
+      "path": "federal/br-federal-lei-2011-08-12-12465.md",
+      "linha": 1763,
+      "trecho": "inciso IV do caput deste artigo",
+      "alvo": "art:91/inc:4",
+      "contexto": null,
+      "universo_fora_do_dourado": 2
+    },
+    {
+      "amostra_id": "interna-deslocada:alta-amostra-2",
+      "tipo": "interna-deslocada",
+      "confianca": "alta",
+      "path": "estaduais/MT/br-mt-constituicao-1989.md",
+      "linha": 537,
+      "trecho": "inciso II do § 2º do art. 140-A desta Constituição",
+      "alvo": "art:140-A/par:2/inc:2",
+      "contexto": null,
+      "universo_fora_do_dourado": 2
+    },
+    {
+      "amostra_id": "interna-deslocada:media-amostra-1",
+      "tipo": "interna-deslocada",
+      "confianca": "media",
+      "path": "estaduais/BA/br-ba-norma-127116.md",
+      "linha": 19,
+      "trecho": "incisos I e II deste artigo",
+      "alvo": "art:1/inc:2",
+      "contexto": null,
+      "universo_fora_do_dourado": 39
+    },
+    {
+      "amostra_id": "interna-deslocada:media-amostra-2",
+      "tipo": "interna-deslocada",
+      "confianca": "media",
+      "path": "municipais/5201405/br-municipal-5201405-norma-115427.md",
+      "linha": 403,
+      "trecho": "art. 23, inciso I, desta Lei",
+      "alvo": "art:23/inc:1",
+      "contexto": null,
+      "universo_fora_do_dourado": 39
+    },
+    {
+      "amostra_id": "interna-deslocada:media-amostra-3",
+      "tipo": "interna-deslocada",
+      "confianca": "media",
+      "path": "estaduais/MS/br-ms-conleg-govato-85573c13e3fb7c8f042583de0044a7be.md",
+      "linha": 39,
+      "trecho": "incisos I, II e III deste artigo",
+      "alvo": "art:3/inc:2",
+      "contexto": null,
+      "universo_fora_do_dourado": 39
+    },
+    {
+      "amostra_id": "interna-deslocada:media-amostra-4",
+      "tipo": "interna-deslocada",
+      "confianca": "media",
+      "path": "federal/br-federal-decreto-2002-12-26-4544.md",
+      "linha": 1775,
+      "trecho": "incisos I e III deste artigo",
+      "alvo": "art:150/inc:3",
+      "contexto": null,
+      "universo_fora_do_dourado": 39
+    },
+    {
+      "amostra_id": "interna-deslocada:media-amostra-5",
+      "tipo": "interna-deslocada",
+      "confianca": "media",
+      "path": "estaduais/BA/br-ba-norma-110485.md",
+      "linha": 15,
+      "trecho": "inciso II do § 2º deste artigo",
+      "alvo": "art:88-A/par:2/inc:2",
+      "contexto": null,
+      "universo_fora_do_dourado": 39
+    },
+    {
+      "amostra_id": "interna-deslocada:media-amostra-6",
+      "tipo": "interna-deslocada",
+      "confianca": "media",
+      "path": "estaduais/MG/br-mg-decreto-2011-12-23-45840.md",
+      "linha": 69,
+      "trecho": "incisos IV, VI e VIII deste artigo",
+      "alvo": "art:8/inc:8",
+      "contexto": null,
+      "universo_fora_do_dourado": 39
+    },
+    {
+      "amostra_id": "interna-deslocada:media-amostra-7",
+      "tipo": "interna-deslocada",
+      "confianca": "media",
+      "path": "estaduais/MS/br-ms-conleg-govato-85573c13e3fb7c8f042583de0044a7be.md",
+      "linha": 39,
+      "trecho": "incisos I, II e III deste artigo",
+      "alvo": "art:3/inc:1",
+      "contexto": null,
+      "universo_fora_do_dourado": 39
+    },
+    {
+      "amostra_id": "interna-deslocada:media-amostra-8",
+      "tipo": "interna-deslocada",
+      "confianca": "media",
+      "path": "federal/br-federal-lei-2010-04-29-12232.md",
+      "linha": 169,
+      "trecho": "incisos XI, XII e XIII deste artigo",
+      "alvo": "art:11/inc:11",
+      "contexto": null,
+      "universo_fora_do_dourado": 39
+    },
+    {
+      "amostra_id": "interna-deslocada:media-amostra-9",
+      "tipo": "interna-deslocada",
+      "confianca": "media",
+      "path": "federal/br-federal-decreto-2015-09-30-8533.md",
+      "linha": 179,
+      "trecho": "incisos II e III deste artigo",
+      "alvo": "art:27/inc:3",
+      "contexto": null,
+      "universo_fora_do_dourado": 39
+    },
+    {
+      "amostra_id": "interna-deslocada:media-amostra-10",
+      "tipo": "interna-deslocada",
+      "confianca": "media",
+      "path": "municipais/3550308/br-municipal-3550308-lei-2003-03-14-13530.md",
+      "linha": 451,
+      "trecho": "incisos I e II do artigo 31 desta lei",
+      "alvo": "art:31/inc:2",
+      "contexto": null,
+      "universo_fora_do_dourado": 39
+    },
+    {
+      "amostra_id": "interna-deslocada:media-amostra-11",
+      "tipo": "interna-deslocada",
+      "confianca": "media",
+      "path": "estaduais/MS/br-ms-conleg-govato-85573c13e3fb7c8f042583de0044a7be.md",
+      "linha": 39,
+      "trecho": "incisos I, II e III deste artigo",
+      "alvo": "art:3/inc:3",
+      "contexto": null,
+      "universo_fora_do_dourado": 39
+    },
+    {
+      "amostra_id": "interna-deslocada:media-amostra-12",
+      "tipo": "interna-deslocada",
+      "confianca": "media",
+      "path": "estaduais/BA/br-ba-norma-109481.md",
+      "linha": 295,
+      "trecho": "incisos I e II do caput deste artigo",
+      "alvo": "art:19/inc:2",
+      "contexto": null,
+      "universo_fora_do_dourado": 39
+    },
+    {
+      "amostra_id": "interna-deslocada:media-amostra-13",
+      "tipo": "interna-deslocada",
+      "confianca": "media",
+      "path": "federal/br-federal-lei-2010-04-29-12232.md",
+      "linha": 169,
+      "trecho": "incisos XI, XII e XIII deste artigo",
+      "alvo": "art:11/inc:12",
+      "contexto": null,
+      "universo_fora_do_dourado": 39
+    },
+    {
+      "amostra_id": "interna-deslocada:media-amostra-14",
+      "tipo": "interna-deslocada",
+      "confianca": "media",
+      "path": "federal/br-federal-decreto-1992-01-24-433.md",
+      "linha": 73,
+      "trecho": "art. 2°, inciso II, deste Decreto",
+      "alvo": "art:2/inc:2",
+      "contexto": null,
+      "universo_fora_do_dourado": 39
+    },
+    {
+      "amostra_id": "interna-deslocada:media-amostra-15",
+      "tipo": "interna-deslocada",
+      "confianca": "media",
+      "path": "municipais/5201405/br-municipal-5201405-norma-116562.md",
+      "linha": 415,
+      "trecho": "art. 23, inciso I, desta Lei",
+      "alvo": "art:23/inc:1",
+      "contexto": null,
+      "universo_fora_do_dourado": 39
+    },
+    {
+      "amostra_id": "interna-deslocada:media-amostra-16",
+      "tipo": "interna-deslocada",
+      "confianca": "media",
+      "path": "federal/br-federal-decreto-2015-09-30-8533.md",
+      "linha": 179,
+      "trecho": "incisos II e III deste artigo",
+      "alvo": "art:27/inc:2",
+      "contexto": null,
+      "universo_fora_do_dourado": 39
+    },
+    {
+      "amostra_id": "interna-deslocada:media-amostra-17",
+      "tipo": "interna-deslocada",
+      "confianca": "media",
+      "path": "federal/br-federal-lei-2010-04-29-12232.md",
+      "linha": 169,
+      "trecho": "incisos XI, XII e XIII deste artigo",
+      "alvo": "art:11/inc:13",
+      "contexto": null,
+      "universo_fora_do_dourado": 39
+    },
+    {
+      "amostra_id": "interna-deslocada:media-amostra-18",
+      "tipo": "interna-deslocada",
+      "confianca": "media",
+      "path": "estaduais/BA/br-ba-norma-127116.md",
+      "linha": 19,
+      "trecho": "incisos I e II deste artigo",
+      "alvo": "art:1/inc:1",
+      "contexto": null,
+      "universo_fora_do_dourado": 39
+    },
+    {
+      "amostra_id": "interna-deslocada:media-amostra-19",
+      "tipo": "interna-deslocada",
+      "confianca": "media",
+      "path": "municipais/5201405/br-municipal-5201405-norma-116241.md",
+      "linha": 413,
+      "trecho": "art. 23, inciso I, desta Lei",
+      "alvo": "art:23/inc:1",
+      "contexto": null,
+      "universo_fora_do_dourado": 39
+    },
+    {
+      "amostra_id": "interna-deslocada:media-amostra-20",
+      "tipo": "interna-deslocada",
+      "confianca": "media",
+      "path": "municipais/3550308/br-municipal-3550308-lei-2003-03-24-13540.md",
+      "linha": 125,
+      "trecho": "incisos I e II deste artigo",
+      "alvo": "art:7/inc:1",
+      "contexto": null,
+      "universo_fora_do_dourado": 39
+    },
+    {
+      "amostra_id": "interna-deslocada:media-amostra-21",
+      "tipo": "interna-deslocada",
+      "confianca": "media",
+      "path": "municipais/3550308/br-municipal-3550308-lei-2001-11-28-13259.md",
+      "linha": 43,
+      "trecho": "incisos II, III, IV e V deste artigo",
+      "alvo": "art:4/inc:4",
+      "contexto": null,
+      "universo_fora_do_dourado": 39
+    },
+    {
+      "amostra_id": "interna-deslocada:media-amostra-22",
+      "tipo": "interna-deslocada",
+      "confianca": "media",
+      "path": "municipais/5201405/br-municipal-5201405-norma-116660.md",
+      "linha": 445,
+      "trecho": "art. 23, inciso I, desta Lei",
+      "alvo": "art:23/inc:1",
+      "contexto": null,
+      "universo_fora_do_dourado": 39
+    },
+    {
+      "amostra_id": "interna-deslocada:media-amostra-23",
+      "tipo": "interna-deslocada",
+      "confianca": "media",
+      "path": "municipais/3550308/br-municipal-3550308-lei-2001-11-28-13259.md",
+      "linha": 43,
+      "trecho": "incisos II, III, IV e V deste artigo",
+      "alvo": "art:4/inc:5",
+      "contexto": null,
+      "universo_fora_do_dourado": 39
+    },
+    {
+      "amostra_id": "interna-deslocada:media-amostra-24",
+      "tipo": "interna-deslocada",
+      "confianca": "media",
+      "path": "estaduais/RJ/br-rj-contlei-nsf-c1edcea0d58464d20325871a007844a3.md",
+      "linha": 31,
+      "trecho": "incisos I, II e III deste artigo",
+      "alvo": "art:4/inc:2",
+      "contexto": null,
+      "universo_fora_do_dourado": 39
+    },
+    {
+      "amostra_id": "interna-deslocada:media-amostra-25",
+      "tipo": "interna-deslocada",
+      "confianca": "media",
+      "path": "municipais/5201405/br-municipal-5201405-norma-116019.md",
+      "linha": 121,
+      "trecho": "art. 2º, inciso I, desta lei",
+      "alvo": "art:2/inc:1",
+      "contexto": null,
+      "universo_fora_do_dourado": 39
+    },
+    {
+      "amostra_id": "interna-deslocada:media-amostra-26",
+      "tipo": "interna-deslocada",
+      "confianca": "media",
+      "path": "estaduais/MT/br-mt-decreto-2022-11-23-1525.md",
+      "linha": 3540,
+      "trecho": "incisos I e II do caput deste artigo",
+      "alvo": "art:296/inc:1",
+      "contexto": null,
+      "universo_fora_do_dourado": 39
+    },
+    {
+      "amostra_id": "interna-deslocada:media-amostra-27",
+      "tipo": "interna-deslocada",
+      "confianca": "media",
+      "path": "estaduais/MT/br-mt-decreto-2022-11-23-1525.md",
+      "linha": 3540,
+      "trecho": "incisos I e II do caput deste artigo",
+      "alvo": "art:296/inc:2",
+      "contexto": null,
+      "universo_fora_do_dourado": 39
+    },
+    {
+      "amostra_id": "interna-deslocada:media-amostra-28",
+      "tipo": "interna-deslocada",
+      "confianca": "media",
+      "path": "municipais/3550308/br-municipal-3550308-lei-2003-03-24-13540.md",
+      "linha": 125,
+      "trecho": "incisos I e II deste artigo",
+      "alvo": "art:7/inc:2",
+      "contexto": null,
+      "universo_fora_do_dourado": 39
+    },
+    {
+      "amostra_id": "interna-deslocada:media-amostra-29",
+      "tipo": "interna-deslocada",
+      "confianca": "media",
+      "path": "municipais/3550308/br-municipal-3550308-lei-2003-03-14-13530.md",
+      "linha": 451,
+      "trecho": "incisos I e II do artigo 31 desta lei",
+      "alvo": "art:31/inc:1",
+      "contexto": null,
+      "universo_fora_do_dourado": 39
+    },
+    {
+      "amostra_id": "interna-deslocada:media-amostra-30",
+      "tipo": "interna-deslocada",
+      "confianca": "media",
+      "path": "estaduais/MG/br-mg-decreto-2011-12-23-45840.md",
+      "linha": 69,
+      "trecho": "incisos IV, VI e VIII deste artigo",
+      "alvo": "art:8/inc:6",
+      "contexto": null,
+      "universo_fora_do_dourado": 39
+    },
+    {
+      "amostra_id": "externa-inexistente:media-amostra-1",
+      "tipo": "externa-inexistente",
+      "confianca": "media",
+      "path": "municipais/2304400/br-municipal-2304400-decreto-2022-05-06-15317.md",
+      "linha": 106,
+      "trecho": "arts. 89 a 108, da Lei Federal n° 10.520/2002",
+      "alvo": "art:103",
+      "contexto": null,
+      "universo_fora_do_dourado": 879
+    },
+    {
+      "amostra_id": "externa-inexistente:media-amostra-2",
+      "tipo": "externa-inexistente",
+      "confianca": "media",
+      "path": "federal/br-federal-decreto-lei-1938-05-19-433.md",
+      "linha": 9,
+      "trecho": "art. 34 do decreto-lei n. 107, de 27 de dezembro de 1937",
+      "alvo": "art:34",
+      "contexto": null,
+      "universo_fora_do_dourado": 879
+    },
+    {
+      "amostra_id": "externa-inexistente:media-amostra-3",
+      "tipo": "externa-inexistente",
+      "confianca": "media",
+      "path": "federal/br-federal-decreto-2025-10-02-12649.md",
+      "linha": 157,
+      "trecho": "art. 4º-C da Lei nº 14.237, de 19 de novembro de 2021",
+      "alvo": "art:4-C",
+      "contexto": null,
+      "universo_fora_do_dourado": 879
+    },
+    {
+      "amostra_id": "externa-inexistente:media-amostra-4",
+      "tipo": "externa-inexistente",
+      "confianca": "media",
+      "path": "federal/br-federal-decreto-1960-09-10-48934.md",
+      "linha": 3,
+      "trecho": "art. 7º do Decreto n.º 42.570, de 25 de outubro de 1957",
+      "alvo": "art:7",
+      "contexto": null,
+      "universo_fora_do_dourado": 879
+    },
+    {
+      "amostra_id": "externa-inexistente:media-amostra-5",
+      "tipo": "externa-inexistente",
+      "confianca": "media",
+      "path": "federal/br-federal-medida-provisoria-2000-10-26-2048-30.md",
+      "linha": 485,
+      "trecho": "arts. 4º, 8º, 9º, 10, 11, 12 e 13 do Decreto-Lei nº 2.260 de 6 de março de 1985",
+      "alvo": "art:4",
+      "contexto": null,
+      "universo_fora_do_dourado": 879
+    },
+    {
+      "amostra_id": "externa-inexistente:media-amostra-6",
+      "tipo": "externa-inexistente",
+      "confianca": "media",
+      "path": "federal/br-federal-lei-complementar-2025-01-16-214.md",
+      "linha": 9313,
+      "trecho": "arts. 9º a 9º-B da Lei Complementar nº 192, de 11 de março de 2022",
+      "alvo": "art:9-B",
+      "contexto": null,
+      "universo_fora_do_dourado": 879
+    },
+    {
+      "amostra_id": "externa-inexistente:media-amostra-7",
+      "tipo": "externa-inexistente",
+      "confianca": "media",
+      "path": "federal/br-federal-decreto-2015-08-31-8510.md",
+      "linha": 3,
+      "trecho": "parágrafo único do art. 23 da Lei nº 12.529, de 30 de novembro de 2011",
+      "alvo": "art:23/par:unico",
+      "contexto": null,
+      "universo_fora_do_dourado": 879
+    },
+    {
+      "amostra_id": "externa-inexistente:media-amostra-8",
+      "tipo": "externa-inexistente",
+      "confianca": "media",
+      "path": "federal/br-federal-decreto-2025-10-02-12649.md",
+      "linha": 303,
+      "trecho": "art. 4º-B da Lei nº 14.237, de 19 de novembro de 2021",
+      "alvo": "art:4-B",
+      "contexto": null,
+      "universo_fora_do_dourado": 879
+    },
+    {
+      "amostra_id": "externa-inexistente:media-amostra-9",
+      "tipo": "externa-inexistente",
+      "confianca": "media",
+      "path": "federal/br-federal-decreto-lei-1946-02-20-9002.md",
+      "linha": 15,
+      "trecho": "art. 15 do Decreto-lei número 3.665, de 21 de Junho de 1941",
+      "alvo": "art:15",
+      "contexto": null,
+      "universo_fora_do_dourado": 879
+    },
+    {
+      "amostra_id": "externa-inexistente:media-amostra-10",
+      "tipo": "externa-inexistente",
+      "confianca": "media",
+      "path": "federal/br-federal-decreto-1961-01-28-50242.md",
+      "linha": 3,
+      "trecho": "parágrafo único do artigo 3º do Decreto nº 46.363, de 7 de julho de 1959",
+      "alvo": "art:3/par:unico",
+      "contexto": null,
+      "universo_fora_do_dourado": 879
+    },
+    {
+      "amostra_id": "externa-inexistente:media-amostra-11",
+      "tipo": "externa-inexistente",
+      "confianca": "media",
+      "path": "federal/br-federal-decreto-2006-11-30-5975.md",
+      "linha": 243,
+      "trecho": "art. 4o-A do Decreto no 3.420, de 20 de abril de 2000",
+      "alvo": "art:4-A",
+      "contexto": null,
+      "universo_fora_do_dourado": 879
+    },
+    {
+      "amostra_id": "externa-inexistente:media-amostra-12",
+      "tipo": "externa-inexistente",
+      "confianca": "media",
+      "path": "federal/br-federal-decreto-1972-01-11-69919.md",
+      "linha": 921,
+      "trecho": "alínea b do artigo 3º da Lei Complementar nº 11, de 25 de maio de 1971",
+      "alvo": "art:3/ali:b",
+      "contexto": null,
+      "universo_fora_do_dourado": 879
+    },
+    {
+      "amostra_id": "externa-inexistente:media-amostra-13",
+      "tipo": "externa-inexistente",
+      "confianca": "media",
+      "path": "federal/br-federal-decreto-2026-04-29-12955.md",
+      "linha": 3197,
+      "trecho": "Art. 98-B da Lei Complementar nº 214, de 16 de janeiro de 2025",
+      "alvo": "art:98-B",
+      "contexto": null,
+      "universo_fora_do_dourado": 879
+    },
+    {
+      "amostra_id": "externa-inexistente:media-amostra-14",
+      "tipo": "externa-inexistente",
+      "confianca": "media",
+      "path": "federal/br-federal-decreto-lei-1946-08-21-9617.md",
+      "linha": 35,
+      "trecho": "arts. 3º e 4º do Decreto-lei nº 9.130, de 22 de abril de 1946",
+      "alvo": "art:4",
+      "contexto": null,
+      "universo_fora_do_dourado": 879
+    },
+    {
+      "amostra_id": "externa-inexistente:media-amostra-15",
+      "tipo": "externa-inexistente",
+      "confianca": "media",
+      "path": "federal/br-federal-decreto-2017-11-27-9209.md",
+      "linha": 81,
+      "trecho": "incisos X e XVI do caput do art. 4º do Decreto nº 4.376, de 13 de setembro de 2002",
+      "alvo": "art:4/inc:16",
+      "contexto": null,
+      "universo_fora_do_dourado": 879
+    },
+    {
+      "amostra_id": "externa-inexistente:media-amostra-16",
+      "tipo": "externa-inexistente",
+      "confianca": "media",
+      "path": "federal/br-federal-decreto-2026-04-29-12955.md",
+      "linha": 2451,
+      "trecho": "art. 471-E da Lei Complementar nº 214, de 16 de janeiro de 2025",
+      "alvo": "art:471-E",
+      "contexto": null,
+      "universo_fora_do_dourado": 879
+    },
+    {
+      "amostra_id": "externa-inexistente:media-amostra-17",
+      "tipo": "externa-inexistente",
+      "confianca": "media",
+      "path": "federal/br-federal-medida-provisoria-2023-07-25-1182.md",
+      "linha": 307,
+      "trecho": "inciso VI do caput do art. 30 da Lei nº 13.756, de 2018",
+      "alvo": "art:30/inc:6",
+      "contexto": null,
+      "universo_fora_do_dourado": 879
+    },
+    {
+      "amostra_id": "externa-inexistente:media-amostra-18",
+      "tipo": "externa-inexistente",
+      "confianca": "media",
+      "path": "federal/br-federal-decreto-1978-10-27-82500.md",
+      "linha": 5,
+      "trecho": "artigo 58, do Decreto-lei nº 277, de 28 de fevereiro de 1967",
+      "alvo": "art:58",
+      "contexto": null,
+      "universo_fora_do_dourado": 879
+    },
+    {
+      "amostra_id": "externa-inexistente:media-amostra-19",
+      "tipo": "externa-inexistente",
+      "confianca": "media",
+      "path": "federal/br-federal-decreto-lei-1945-11-29-8249.md",
+      "linha": 23,
+      "trecho": "parágrafo único do art. 1º do Decreto-lei número 8.079 de 11 de outubro de 1945",
+      "alvo": "art:1/par:unico",
+      "contexto": null,
+      "universo_fora_do_dourado": 879
+    },
+    {
+      "amostra_id": "externa-inexistente:media-amostra-20",
+      "tipo": "externa-inexistente",
+      "confianca": "media",
+      "path": "federal/br-federal-decreto-2003-02-11-4592.md",
+      "linha": 9,
+      "trecho": "art. 47-A do Decreto no 3.179, de 21 de setembro de 1999",
+      "alvo": "art:47-A",
+      "contexto": null,
+      "universo_fora_do_dourado": 879
+    },
+    {
+      "amostra_id": "externa-inexistente:media-amostra-21",
+      "tipo": "externa-inexistente",
+      "confianca": "media",
+      "path": "federal/br-federal-decreto-1975-09-02-76186.md",
+      "linha": 4479,
+      "trecho": "art. 64, § 1°",
+      "alvo": "art:64/par:1",
+      "contexto": null,
+      "universo_fora_do_dourado": 879
+    },
+    {
+      "amostra_id": "externa-inexistente:media-amostra-22",
+      "tipo": "externa-inexistente",
+      "confianca": "media",
+      "path": "federal/br-federal-decreto-2021-11-10-10854.md",
+      "linha": 929,
+      "trecho": "art. 384 do Decreto nº 9.580, de 22 de novembro de 2018",
+      "alvo": "art:384",
+      "contexto": null,
+      "universo_fora_do_dourado": 879
+    },
+    {
+      "amostra_id": "externa-inexistente:media-amostra-23",
+      "tipo": "externa-inexistente",
+      "confianca": "media",
+      "path": "federal/br-federal-decreto-1959-06-05-46160.md",
+      "linha": 5,
+      "trecho": "artigo 12 do Decreto nº 22.239",
+      "alvo": "art:12",
+      "contexto": null,
+      "universo_fora_do_dourado": 879
+    },
+    {
+      "amostra_id": "externa-inexistente:media-amostra-24",
+      "tipo": "externa-inexistente",
+      "confianca": "media",
+      "path": "federal/br-federal-lei-1953-06-13-1888.md",
+      "linha": 7,
+      "trecho": "artigo 29 do Decreto nº 20.377",
+      "alvo": "art:29",
+      "contexto": null,
+      "universo_fora_do_dourado": 879
+    },
+    {
+      "amostra_id": "externa-inexistente:media-amostra-25",
+      "tipo": "externa-inexistente",
+      "confianca": "media",
+      "path": "federal/br-federal-decreto-1954-07-12-35798.md",
+      "linha": 9,
+      "trecho": "artigo 11, do Decreto nº 24.655",
+      "alvo": "art:11",
+      "contexto": null,
+      "universo_fora_do_dourado": 879
+    },
+    {
+      "amostra_id": "externa-inexistente:media-amostra-26",
+      "tipo": "externa-inexistente",
+      "confianca": "media",
+      "path": "federal/br-federal-decreto-1989-01-15-97454.md",
+      "linha": 5,
+      "trecho": "§§ 3° e 4° do art. 1° do Decreto-Lei n° 2.351, de 7 de agosto de 1987",
+      "alvo": "art:1/par:4",
+      "contexto": null,
+      "universo_fora_do_dourado": 879
+    },
+    {
+      "amostra_id": "externa-inexistente:media-amostra-27",
+      "tipo": "externa-inexistente",
+      "confianca": "media",
+      "path": "federal/br-federal-decreto-2018-03-15-9310.md",
+      "linha": 171,
+      "trecho": "§ 3º-B do art. 30 da Lei nº 6.015, de 31 de dezembro de 1973",
+      "alvo": "art:30/par:3-B",
+      "contexto": null,
+      "universo_fora_do_dourado": 879
+    },
+    {
+      "amostra_id": "externa-inexistente:media-amostra-28",
+      "tipo": "externa-inexistente",
+      "confianca": "media",
+      "path": "federal/br-federal-decreto-1949-01-28-26266.md",
+      "linha": 9,
+      "trecho": "arts. 3º, 6º e 8º da Lei nº 488",
+      "alvo": "art:8",
+      "contexto": null,
+      "universo_fora_do_dourado": 879
+    },
+    {
+      "amostra_id": "externa-inexistente:media-amostra-29",
+      "tipo": "externa-inexistente",
+      "confianca": "media",
+      "path": "federal/br-federal-decreto-1999-03-26-3000.md",
+      "linha": 5343,
+      "trecho": "art. 2º, § 8º",
+      "alvo": "art:2/par:8",
+      "contexto": null,
+      "universo_fora_do_dourado": 879
+    },
+    {
+      "amostra_id": "externa-inexistente:media-amostra-30",
+      "tipo": "externa-inexistente",
+      "confianca": "media",
+      "path": "federal/br-federal-decreto-2019-12-02-10150.md",
+      "linha": 101,
+      "trecho": "incisos V e VI do caput do art. 20 do Decreto nº 7.775, de 2012",
+      "alvo": "art:20/inc:5",
+      "contexto": null,
+      "universo_fora_do_dourado": 879
+    },
+    {
+      "amostra_id": "faixas-lacuna-fronteira:media-amostra-1",
+      "tipo": "faixas-lacuna-fronteira",
+      "confianca": "media",
+      "path": "federal/br-federal-medida-provisoria-2002-01-23-24.md",
+      "linha": 45,
+      "trecho": "inc:1: ≥ 20/06/1995 e ≤ 31/12/1997; inc:2: ≥ 02/01/1998 e ≤ 30/06/2000",
+      "alvo": null,
+      "contexto": "data não coberta por nenhuma faixa; tamanho da lacuna ≈ 1 dia",
+      "universo_fora_do_dourado": 1
+    }
+  ],
+  "por_tipo": {
+    "interna-inexistente": {
+      "alta": {
+        "universo": 1,
+        "amostrados": 1
+      },
+      "media": {
+        "universo": 250,
+        "amostrados": 30
+      }
+    },
+    "interna-deslocada": {
+      "alta": {
+        "universo": 2,
+        "amostrados": 2
+      },
+      "media": {
+        "universo": 39,
+        "amostrados": 30
+      }
+    },
+    "externa-inexistente": {
+      "alta": {
+        "universo": 0,
+        "amostrados": 0
+      },
+      "media": {
+        "universo": 879,
+        "amostrados": 30
+      }
+    },
+    "faixas-lacuna": {
+      "alta": {
+        "universo": 0,
+        "amostrados": 0
+      },
+      "media": {
+        "universo": 0,
+        "amostrados": 0
+      }
+    },
+    "faixas-lacuna-fronteira": {
+      "alta": {
+        "universo": 0,
+        "amostrados": 0
+      },
+      "media": {
+        "universo": 1,
+        "amostrados": 1
+      }
+    },
+    "faixas-sobreposicao": {
+      "alta": {
+        "universo": 0,
+        "amostrados": 0
+      },
+      "media": {
+        "universo": 0,
+        "amostrados": 0
+      }
+    },
+    "faixas-sobreposicao-fronteira": {
+      "alta": {
+        "universo": 0,
+        "amostrados": 0
+      },
+      "media": {
+        "universo": 0,
+        "amostrados": 0
+      }
+    }
+  }
+}
