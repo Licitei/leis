@@ -827,15 +827,26 @@ def iniciar_calculadora_local(
     verificar_porta_livre(porta)
 
     java = localizar_java(java_bin)
+    env_proc = {
+        k: v
+        for k, v in os.environ.items()
+        if not k.upper().startswith(("SPRING_", "APPLICATION_"))
+    }
+    datasource_url = (
+        f"jdbc:sqlite:file:{db.resolve()}?mode=ro&date_class=TEXT&date_string_format=yyyy-MM-dd"
+    )
     proc = subprocess.Popen(
         [
             java,
             "-Dspring.profiles.active=offline",
             f"-Dserver.port={porta}",
+            f"-Dspring.datasource.url={datasource_url}",
+            f"-Dapplication.db.filename={db.name}",
             "-jar",
             str(jar),
         ],
         cwd=calculadora_dir,
+        env=env_proc,
         stdout=subprocess.PIPE,
         stderr=subprocess.STDOUT,
         text=True,
