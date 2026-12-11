@@ -605,7 +605,9 @@ def dominioArt49IV : List FatoArt49IV :=
       ([diasNucleo 2023 6 1, diasNucleo 2026 6 1]).map fun d => ⟨dt, orig, d⟩
 
 /-- Cadeia de três níveis da LC 123/2006 (arts. 48, I e 49, caput e IV):
-1. Regra geral (`lc123-art48-I-regra-geral`): preferência/exclusividade ME/EPP dentro do teto.
+1. Regra geral (`lc123-art48-I-regra-geral`): preferência/exclusividade ME/EPP dentro do teto
+   (abstém-se em `.lei14133Art75IeII`, preservando como `.vazio` a lacuna da remissão congelada à
+   Lei 8.666 já modelada em `DispensaMEEPP.lean`, sem assumir tacitamente o art. 189 da Lei 14.133).
 2. Exceção (`lc123-art49-IV-afasta-dispensa`): art. 49, caput e IV afasta os arts. 47 e 48 na
    dispensa/inexigibilidade.
 3. Contra-exceção (`lc123-art49-IV-exceto-24IeII`): parte final do art. 49, IV restaura a
@@ -615,7 +617,7 @@ def regrasArt49IVCadeia : List (Regra FatoArt49IV EfeitoArt49IV) := [
     id := "lc123-art48-I-regra-geral"
     fonte := fonteLC123Art48I
     forca := .estrita
-    aplica := fun x => x.dentroTetoArt48I
+    aplica := fun x => x.dentroTetoArt48I && decide (x.origem ≠ .lei14133Art75IeII)
     conclusao := fun _ => .preferenciaMEEPP
   },
   {
@@ -666,6 +668,8 @@ theorem dispensa_art49_IV_cadeia_excecao_sem_conflito :
     aplicarComPrioridade regrasArt49IVCadeia excecoesArt49IV
       ⟨true, .outraDispensaOuInexigibilidade, diasNucleo 2026 6 1⟩ =
       .unico .afastaBeneficiosArts47e48 "lc123-art49-IV-afasta-dispensa" fonteLC123Art49CaputEIV ∧
+    aplicarComPrioridade regrasArt49IVCadeia excecoesArt49IV
+      ⟨true, .lei14133Art75IeII, diasNucleo 2026 6 1⟩ = .vazio ∧
     aplicarComPrioridade regrasArt49IVCadeia excecoesArt49IV
       ⟨false, .lei14133Art75IeII, diasNucleo 2026 6 1⟩ = .vazio := by
   decide +kernel

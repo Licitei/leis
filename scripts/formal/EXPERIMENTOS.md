@@ -286,8 +286,10 @@ de frases em português para predicados Lean é fiel; isso continua sendo revis�
 humana, a partir das `Fonte`s declaradas em cada regra.
 
 Ficam fora dos modelos: diálogo competitivo, inexigibilidade (art. 74),
-hipóteses não valorativas de dispensa (art. 75, III–XVIII), modificação de
-edital (art. 55, § 1º), regulamentos infralegais, cota reservada (LC 123,
+hipóteses não valorativas de dispensa (art. 75, III–XVIII), cálculo operacional
+completo de republicação e reabertura de prazos por modificação de edital
+(art. 55, § 1º; apenas a relação geral/exceção entra em `Prioridade.lean`),
+regulamentos infralegais, cota reservada (LC 123,
 art. 48, III), programa de integridade na reabilitação, feriados locais
 (parâmetro `feriado`), diferença de base entre as alíquotas da LC 214 e do
 ADCT, art. 128, extinção em 2033 (ADCT, art. 129), produtos com
