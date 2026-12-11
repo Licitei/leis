@@ -21,12 +21,6 @@ def rodar(workdir, script, *args):
     )
 
 
-def montar_repo(tmp):
-    """Estrutura mínima: script espera RAIZ fixa — roda no repo real, mas com
-    results/ temporário via monkeypatch não é trivial; aqui testamos a lógica
-    através de uma cópia isolada do script com RAIZ redirecionada."""
-    pass
-
 
 class TestaAmostraViva(unittest.TestCase):
     def setUp(self):

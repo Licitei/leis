@@ -15,12 +15,12 @@
     },
     "interna-inexistente/media": {
       "amostrados": 30,
-      "verificados": 12,
+      "verificados": 3,
       "confirmado": 0,
-      "falso-positivo": 12,
+      "falso-positivo": 3,
       "erro-de-captura": 0,
       "inconclusivo": 0,
-      "pendentes": 18,
+      "pendentes": 27,
       "precisao_viva": 0.0
     },
     "interna-deslocada/alta": {
@@ -45,13 +45,13 @@
     },
     "externa-inexistente/media": {
       "amostrados": 30,
-      "verificados": 1,
+      "verificados": 2,
       "confirmado": 0,
-      "falso-positivo": 0,
+      "falso-positivo": 1,
       "erro-de-captura": 1,
       "inconclusivo": 0,
-      "pendentes": 29,
-      "precisao_viva": null
+      "pendentes": 28,
+      "precisao_viva": 0.0
     },
     "faixas-lacuna-fronteira/media": {
       "amostrados": 1,

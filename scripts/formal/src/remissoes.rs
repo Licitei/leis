@@ -1353,7 +1353,7 @@ mod tests {
     }
 
     #[test]
-    fn qualificador_explicito_vence_parlente_de_proveniencia() {
+    fn qualificador_explicito_vence_parentese_de_proveniencia() {
         // "deste Regulamento" dentro de parêntese que já citou norma: o
         // qualificador explícito mantém a leitura interna.
         let texto = "Art. 5º Teste.\n\nI - hipótese (Lei nº 8.212, de 1991, art. 12; conforme o art. 7º deste Regulamento)\n";

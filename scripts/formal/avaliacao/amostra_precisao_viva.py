@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Amostra viva de precisão: sorteia, com semente determinística, achados em
-`alta` fora do conjunto dourado para conferência manual na fonte oficial.
+"""Amostra viva de precisão: sorteia, com semente determinística, achados
+fora do conjunto dourado, nos estratos `alta` e `media`, para conferência
+manual na fonte oficial.
 
 Uso:
     python3 scripts/formal/avaliacao/amostra_precisao_viva.py achados.jsonl
