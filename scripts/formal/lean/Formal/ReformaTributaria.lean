@@ -269,9 +269,8 @@ theorem condTransicao_denota_eq_legado
         campoCombustivel] <;>
       (cases xt <;> cases t <;> cases xc <;>
         rw [Bool.eq_iff_iff] <;>
-        simp only [tributoValor, valorEq, Bool.and_eq_true, Bool.not_eq_true', decide_eq_true_eq,
-          decide_eq_false_iff_not, Valor.inteiro.injEq, Valor.booleano.injEq,
-          Valor.simbolo.injEq] <;>
+        simp only [tributoValor, Bool.and_eq_true, Bool.not_eq_true', decide_eq_true_eq,
+          decide_eq_false_iff_not] <;>
         (try simp) <;>
         omega)
   · have hbeq : (anoIni == anoFim) = false := beq_false_of_ne hano
@@ -281,8 +280,8 @@ theorem condTransicao_denota_eq_legado
         campoCombustivel] <;>
       (cases xt <;> cases t <;> cases xc <;>
         rw [Bool.eq_iff_iff] <;>
-        simp only [tributoValor, valorEq, Bool.and_eq_true, Bool.not_eq_true', decide_eq_true_eq,
-          decide_eq_false_iff_not, Valor.booleano.injEq, Valor.simbolo.injEq] <;>
+        simp only [tributoValor, Bool.and_eq_true, Bool.not_eq_true', decide_eq_true_eq,
+          decide_eq_false_iff_not] <;>
         (try simp) <;>
         omega)
 

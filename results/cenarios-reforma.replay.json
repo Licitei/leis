@@ -1,0 +1,146 @@
+{
+  "versao": 1,
+  "escopo": "Replay determinístico dos módulos Lean experimentais em scripts/formal/lean e conferência byte a byte de results/cenarios-reforma.json.",
+  "ferramenta": {
+    "lean_toolchain": "leanprover/lean4:v4.36.0",
+    "modulo_verificado": "Formal",
+    "executavel_cenarios": "cenarios"
+  },
+  "entradas": {
+    "lean_toolchain": {
+      "caminho": "scripts/formal/lean/lean-toolchain",
+      "sha256": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+      "bytes": 25
+    },
+    "lakefile_toml": {
+      "caminho": "scripts/formal/lean/lakefile.toml",
+      "sha256": "31660fb598ba0d209a136c965d9abc40717beed07687a6eeecb073a0cef4e382",
+      "bytes": 208
+    },
+    "modulos_lean": [
+      {
+        "caminho": "scripts/formal/lean/CenariosMain.lean",
+        "sha256": "64850944844c4dd910e0949111b0a655ea796ce9f4a09da7a47843de336ed188",
+        "bytes": 7026
+      },
+      {
+        "caminho": "scripts/formal/lean/Formal.lean",
+        "sha256": "e15b80e274c086c7f3e951b9a9f7918bd89e8e7126751fdb655e0d5e202207ad",
+        "bytes": 251
+      },
+      {
+        "caminho": "scripts/formal/lean/Formal/Auditoria.lean",
+        "sha256": "46751cbd8b2b635155ecdabd374527f2bf0f973c99b8698d99552f98216f7f36",
+        "bytes": 1035
+      },
+      {
+        "caminho": "scripts/formal/lean/Formal/CenariosReforma.lean",
+        "sha256": "ad8427981eb5c0e7524ea42f0b59e45dbea4d47952c937ea3616c3fff0f68cb2",
+        "bytes": 43760
+      },
+      {
+        "caminho": "scripts/formal/lean/Formal/Cond.lean",
+        "sha256": "fba59e486fa540c0d09ec106010c113572de89cf8619a188a147deb335171abb",
+        "bytes": 5354
+      },
+      {
+        "caminho": "scripts/formal/lean/Formal/DispensaMEEPP.lean",
+        "sha256": "fed88848d921d2ac32ab175fc802f771b87a54b1ad799f30efd46496dce3526b",
+        "bytes": 12538
+      },
+      {
+        "caminho": "scripts/formal/lean/Formal/Enunciados.lean",
+        "sha256": "4a12d0e544c8cb3834834b94cd7b46551709b873950817d696d61f89315a311e",
+        "bytes": 182
+      },
+      {
+        "caminho": "scripts/formal/lean/Formal/Enunciados/DispensaMEEPP.lean",
+        "sha256": "ec9a91342d6a9626a311669b5b8dc957dae57de6cf95fbd49d8c222cbcb87533",
+        "bytes": 10384
+      },
+      {
+        "caminho": "scripts/formal/lean/Formal/Enunciados/Esferas.lean",
+        "sha256": "6a546a5b497be7a41d47236a6e4c2678c9eb1618ca6bf07f4247d55de3e0923a",
+        "bytes": 10866
+      },
+      {
+        "caminho": "scripts/formal/lean/Formal/Enunciados/Licitacoes.lean",
+        "sha256": "ed421ed0876f18b5ac0e7b96065adf6aaf600b7986d6964b07615b530211fffe",
+        "bytes": 23797
+      },
+      {
+        "caminho": "scripts/formal/lean/Formal/Enunciados/Lindb.lean",
+        "sha256": "7a1946bf0cabc0a6875450ae76b8349b3af9cc33e837fd3c0f782902edf886ba",
+        "bytes": 6466
+      },
+      {
+        "caminho": "scripts/formal/lean/Formal/Enunciados/ReformaTributaria.lean",
+        "sha256": "8b684f438662591ef62aca0c463ad967bb1500f1e096915712701209d491b7e2",
+        "bytes": 33929
+      },
+      {
+        "caminho": "scripts/formal/lean/Formal/Esferas.lean",
+        "sha256": "c6e3ec06d97f8faa1ce8c91fb3a23cf4088b9100e3b9e49177f3fe5c21efeabe",
+        "bytes": 24930
+      },
+      {
+        "caminho": "scripts/formal/lean/Formal/Licitacoes.lean",
+        "sha256": "78cfa9665c9abe6155a1a4c81592e6965f92c0543a089dd8a95b89a0368475b9",
+        "bytes": 35141
+      },
+      {
+        "caminho": "scripts/formal/lean/Formal/Lindb.lean",
+        "sha256": "253aa9f830223aa69f6ad432cf5e027ec8c4d814d3404906e7be202ca5007f08",
+        "bytes": 19832
+      },
+      {
+        "caminho": "scripts/formal/lean/Formal/Nucleo.lean",
+        "sha256": "f83b24a6779a0f58814530733cc8a766398db59595444ff9fad989d9e1854d4f",
+        "bytes": 31904
+      },
+      {
+        "caminho": "scripts/formal/lean/Formal/Parametros14133.lean",
+        "sha256": "130bd224d9be383fe37c9defad27ca6be6f576c2f044d8999f8d4bfdba321ca1",
+        "bytes": 14655
+      },
+      {
+        "caminho": "scripts/formal/lean/Formal/ReformaTributaria.lean",
+        "sha256": "d539dbcaf45a148b1dd50bb0eb1dfc4559754d5a280336bc51cd8db310f99d06",
+        "bytes": 40203
+      },
+      {
+        "caminho": "scripts/formal/lean/RegrasPtMain.lean",
+        "sha256": "5eb2225fceaab33022e6abb882385482ac185ad8e466c6644388c9e6f8fadd60",
+        "bytes": 3883
+      }
+    ]
+  },
+  "etapas": {
+    "lake_build": {
+      "comando": "lake build",
+      "diretorio": "scripts/formal/lean",
+      "codigo_saida": 0,
+      "saida_normalizada": "info: Formal/CenariosReforma.lean:863:0: Formal.CenariosReforma: 9 teorema(s) declarado(s) (80 thmInfo auditados), axiomas [propext, Classical.choice, Quot.sound]\ninfo: Formal/Cond.lean:171:0: Formal.Cond: 12 teorema(s) declarado(s) (104 thmInfo auditados), axiomas [propext]\ninfo: Formal/DispensaMEEPP.lean:291:0: Formal.DispensaMEEPP: 8 teorema(s) declarado(s) (84 thmInfo auditados), axiomas [propext, Quot.sound]\ninfo: Formal/Esferas.lean:517:0: Formal.Esferas: 8 teorema(s) declarado(s) (77 thmInfo auditados), axiomas [propext, Quot.sound]\ninfo: Formal/Licitacoes.lean:843:0: Formal.Licitacoes: 26 teorema(s) declarado(s) (242 thmInfo auditados), axiomas [propext, Classical.choice, Quot.sound]\ninfo: Formal/Lindb.lean:427:0: Formal.Lindb: 11 teorema(s) declarado(s) (88 thmInfo auditados), axiomas [propext, Classical.choice, Quot.sound]\ninfo: Formal/Nucleo.lean:782:0: Formal.Nucleo: 31 teorema(s) declarado(s) (236 thmInfo auditados), axiomas [propext, Classical.choice, Quot.sound]\ninfo: Formal/Parametros14133.lean:355:0: Formal.Parametros14133: 6 teorema(s) declarado(s) (81 thmInfo auditados), axiomas [propext, Quot.sound]\ninfo: Formal/ReformaTributaria.lean:711:0: Formal.ReformaTributaria: 17 teorema(s) declarado(s) (193 thmInfo auditados), axiomas [propext, Classical.choice, Quot.sound]\nBuild completed successfully (37 jobs)."
+    },
+    "leanchecker": {
+      "comando": "lake env leanchecker --fresh --verbose Formal",
+      "diretorio": "scripts/formal/lean",
+      "modulo": "Formal",
+      "codigo_saida": 0,
+      "saida_normalizada": "replaying Formal with --fresh"
+    },
+    "cenarios_exe": {
+      "comando": "lake exe --quiet cenarios",
+      "diretorio": "scripts/formal/lean",
+      "codigo_saida": 0,
+      "sha256": "29ae7546081695e397d19aa6c3c0631416cb6affc2d8a9a46f855feed9519ba1",
+      "bytes": 61806
+    }
+  },
+  "saida_cenarios": {
+    "caminho": "results/cenarios-reforma.json",
+    "sha256": "29ae7546081695e397d19aa6c3c0631416cb6affc2d8a9a46f855feed9519ba1",
+    "bytes": 61806,
+    "igual_byte_a_byte": true
+  }
+}
