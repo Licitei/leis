@@ -53,7 +53,12 @@ def _flip_1_byte(caminho: Path) -> bytes:
     return original
 
 
-def _criar_stub_lake(bin_dir: Path, saida_cenarios: bytes, arquivo_lc_saida: Path) -> None:
+def _criar_stub_lake(
+    bin_dir: Path,
+    saida_cenarios: bytes,
+    arquivo_lc_saida: Path,
+    arquivo_build_saida: Path,
+) -> None:
     bin_dir.mkdir(parents=True, exist_ok=True)
     cenarios_ref = bin_dir / "cenarios_esperado.json"
     cenarios_ref.write_bytes(saida_cenarios)
@@ -66,7 +71,7 @@ from pathlib import Path
 
 args = sys.argv[1:]
 if args == ["build"]:
-    print("Build completed successfully (2 jobs).")
+    sys.stdout.write(Path({str(arquivo_build_saida)!r}).read_text(encoding="utf-8"))
     sys.exit(0)
 if args == ["env", "leanchecker", "--fresh", "--verbose", "Formal"]:
     texto = Path({str(arquivo_lc_saida)!r}).read_text(encoding="utf-8")
@@ -120,10 +125,10 @@ class TestManifestoVersionado(unittest.TestCase):
 
         for rotulo, texto in (("manifesto", manifesto_texto), ("script", script_texto)):
             self.assertNotIn("z" + "3", texto.lower(), rotulo)
-            self.assertNotIn("formalizamos a legislação", texto.lower(), rotulo)
-            self.assertNotIn("edital", texto.lower(), rotulo)
-            self.assertNotIn("licitação", texto.lower(), rotulo)
-            self.assertNotRegex(texto.lower(), r"\bbll\b", rotulo)
+            self.assertNotIn("formaliza" + "mos a legislação", texto.lower(), rotulo)
+            self.assertNotIn("edi" + "tal", texto.lower(), rotulo)
+            self.assertNotIn("licita" + "ção", texto.lower(), rotulo)
+            self.assertNotRegex(texto.lower(), r"\bb" + r"ll\b", rotulo)
 
         self.assertNotRegex(manifesto_texto, r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}")
         manifesto_obj = json.loads(manifesto_texto)
@@ -197,8 +202,11 @@ class TestMutacoesNegativas(unittest.TestCase):
         self.lc_saida = Path(self._tmp.name) / "leanchecker_stdout.txt"
         self.lc_saida.write_text("replaying Formal with --fresh\n", encoding="utf-8")
 
+        self.build_saida = Path(self._tmp.name) / "build_stdout.txt"
+        self.build_saida.write_text("Build completed successfully (2 jobs).\n", encoding="utf-8")
+
         self.bin_dir = Path(self._tmp.name) / "bin"
-        _criar_stub_lake(self.bin_dir, self.cenarios_json.read_bytes(), self.lc_saida)
+        _criar_stub_lake(self.bin_dir, self.cenarios_json.read_bytes(), self.lc_saida, self.build_saida)
 
         self.env = os.environ.copy()
         self.env["PATH"] = f"{self.bin_dir}{os.pathsep}{self.env.get('PATH', '')}"
@@ -273,6 +281,35 @@ class TestMutacoesNegativas(unittest.TestCase):
         (self.lean_dir / "Formal/Extra.lean").write_text("def extra : Nat := 1\n", encoding="utf-8")
         res = self._rodar_replay("--conferir")
         self.assertNotEqual(res.returncode, 0, "novo arquivo .lean fora do manifesto deveria falhar")
+
+    def test_mutacao_1_byte_em_lakefile_falha_e_dot_lake_ignorado(self) -> None:
+        dot_lake = self.lean_dir / ".lake/packages/fake/Ignorado.lean"
+        dot_lake.parent.mkdir(parents=True, exist_ok=True)
+        dot_lake.write_text("def ignorado : Nat := 0\n", encoding="utf-8")
+        res_ok = self._rodar_replay("--conferir")
+        self.assertEqual(res_ok.returncode, 0, f".lake deveria ser ignorado: {res_ok.stderr}")
+
+        _flip_1_byte(self.lean_dir / "lakefile.toml")
+        res_fail = self._rodar_replay("--conferir")
+        self.assertNotEqual(res_fail.returncode, 0, "1 byte alterado em lakefile.toml deveria falhar")
+
+    def test_saida_inesperada_leanchecker_ou_x_built_com_exit_zero_falha_no_gerar(self) -> None:
+        self.lc_saida.write_text(
+            "replaying Formal with --fresh\nwarning: unexpected axiom\n", encoding="utf-8"
+        )
+        res_lc = self._rodar_replay("--gerar")
+        self.assertNotEqual(
+            res_lc.returncode, 0, "saída inesperada do leanchecker com exit 0 deveria falhar em --gerar"
+        )
+
+        self.lc_saida.write_text("replaying Formal with --fresh\n", encoding="utf-8")
+        self.build_saida.write_text(
+            "✖ [1/2] Built Formal.Nucleo\nBuild completed successfully (2 jobs).\n", encoding="utf-8"
+        )
+        res_bld = self._rodar_replay("--gerar")
+        self.assertNotEqual(
+            res_bld.returncode, 0, "linha ✖ Built com exit 0 deveria falhar em --gerar"
+        )
 
 
 if __name__ == "__main__":

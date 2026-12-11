@@ -29,7 +29,9 @@ EXECUTAVEL_CENARIOS = "cenarios"
 
 ANSI_RE = re.compile(r"\x1b\[[0-9;]*[A-Za-z]")
 HOME_RE = re.compile(r"/(?:home|Users)/[^/\s:\"']+")
-LAKE_PROGRESS_RE = re.compile(r"^(?:[✔✖ℹ]\s+\[\d+/\d+\]\s+(?:Built|Replayed)\b.*|info:\s+(?:formal:\s+no previous manifest.*|toolchain not updated;\s+already up-to-date))$")
+LAKE_PROGRESS_RE = re.compile(r"^(?:[✔ℹ]\s+\[\d+/\d+\]\s+(?:Built|Replayed)\b.*|info:\s+(?:formal:\s+no previous manifest.*|toolchain not updated;\s+already up-to-date))$")
+LAKE_ERRO_RE = re.compile(r"(?:^✖\s|\berror:|\bwarning:|sorryAx|native_decide)", re.I)
+LEANCHECKER_SAIDA_ESPERADA = f"replaying {MODULO_ALVO} with --fresh"
 AXIOM_AUDIT_RE = re.compile(r"^info:\s+(Formal/[^\s:]+\.lean:\d+:\d+:\s+Formal\.[^\s:]+:\s+.+)$")
 
 CHAVES_VOLATEIS_PROIBIDAS = {
@@ -221,9 +223,13 @@ def construir_manifesto(raiz: Path) -> dict[str, Any]:
     env = ambiente_lake(lake_bin)
 
     build_proc = executar_comando([lake_bin, "build"], lean_dir, env)
-    build_saida = normalizar_saida_lake_build(build_proc.stdout, build_proc.stderr, raiz, lean_dir)
+    build_bruto = normalizar_saida_comando(build_proc.stdout, build_proc.stderr, raiz, lean_dir)
     if build_proc.returncode != 0:
-        raise ErroReplay(f"`lake build` falhou (código {build_proc.returncode}):\n{build_saida}")
+        raise ErroReplay(f"`lake build` falhou (código {build_proc.returncode}):\n{build_bruto}")
+    for linha in build_bruto.splitlines():
+        if LAKE_ERRO_RE.search(linha):
+            raise ErroReplay(f"`lake build` emitiu erro/aviso não permitido mesmo com código 0: {linha}")
+    build_saida = normalizar_saida_lake_build(build_proc.stdout, build_proc.stderr, raiz, lean_dir)
 
     lc_cmd = [lake_bin, "env", "leanchecker", "--fresh", "--verbose", MODULO_ALVO]
     lc_proc = executar_comando(lc_cmd, lean_dir, env)
@@ -232,6 +238,11 @@ def construir_manifesto(raiz: Path) -> dict[str, Any]:
         raise ErroReplay(
             f"`lake env leanchecker --fresh --verbose {MODULO_ALVO}` falhou "
             f"(código {lc_proc.returncode}):\n{lc_saida}"
+        )
+    if lc_saida != LEANCHECKER_SAIDA_ESPERADA:
+        raise ErroReplay(
+            f"`leanchecker` produziu saída inesperada: esperado {LEANCHECKER_SAIDA_ESPERADA!r}, "
+            f"obtido {lc_saida!r}"
         )
 
     exe_cmd = [lake_bin, "exe", "--quiet", EXECUTAVEL_CENARIOS]

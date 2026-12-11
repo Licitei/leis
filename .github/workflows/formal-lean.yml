@@ -6,7 +6,10 @@ on:
       - 'scripts/formal/lean/**'
       - 'scripts/formal/verificar_ponte_lean.py'
       - 'scripts/formal/testes/test_cenarios_reforma.py'
+      - 'scripts/formal/replay_cenarios.py'
+      - 'scripts/formal/testes/test_replay_cenarios.py'
       - 'results/cenarios-reforma.json'
+      - 'results/cenarios-reforma.replay.json'
       - 'federal/**'
   workflow_dispatch:
 permissions:
@@ -38,3 +41,5 @@ jobs:
         run: python3 scripts/formal/verificar_ponte_lean.py
       - name: Conferir cenários executáveis em Lean contra JSON versionado
         run: python3 scripts/formal/testes/test_cenarios_reforma.py
+      - name: Conferir replay assinado de cenários (hashes, leanchecker e byte a byte)
+        run: python3 scripts/formal/replay_cenarios.py --conferir
