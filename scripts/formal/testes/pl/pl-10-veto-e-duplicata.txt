@@ -1,0 +1,12 @@
+PROJETO DE LEI FICTÍCIO (fixture sintético de teste — não é proposição real)
+
+Art. 1º A Lei nº 14.133, de 1º de abril de 2021, passa a vigorar acrescida do art. 102-A:
+
+“Art. 102-A. Dispositivo inicial.
+§ 1º (VETADO)” (NR)
+
+Art. 2º A Lei nº 14.133, de 1º de abril de 2021, passa a vigorar acrescida do art. 102-A:
+
+“Art. 102-A. Segunda instrução para o mesmo artigo no próprio PL.” (NR)
+
+Art. 3º Esta Lei entra em vigor na data de sua publicação.

@@ -1,0 +1,9 @@
+PROJETO DE LEI FICTÍCIO (fixture sintético de teste — não é proposição real)
+
+Art. 1º A Lei nº 14.133, de 1º de abril de 2021, passa a vigorar acrescida dos arts. 102-B e 172:
+
+“Art. 102-B. Dispositivo com lacuna de numeração antes do art. 102-A.” (NR)
+
+“Art. 172. Tentativa de reaproveitar número vetado na lei original.” (NR)
+
+Art. 2º Esta Lei entra em vigor na data de sua publicação.
