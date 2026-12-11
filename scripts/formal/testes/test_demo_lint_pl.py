@@ -103,9 +103,9 @@ class TestDemoIntegracao(unittest.TestCase):
             self.assertEqual(resumo.returncode, 0, resumo.stderr)
             self.assertIn("Instruções: 6 | Achados: 11", resumo.stdout)
             # Garante que o scan mínimo não materializou o grafo-piloto de dezenas de MiB
-            grafo_home = out_dir / "home/.cache/ci-tmp/leis-formal/grafo/grafo.jsonl"
-            if grafo_home.exists():
-                self.assertEqual(grafo_home.stat().st_size, 0)
+            grafo_home = out_dir / "home/.cache/ci-tmp/leis-formal/grafo/grafo-versoes.jsonl"
+            self.assertTrue(grafo_home.is_file(), f"esperado {grafo_home}")
+            self.assertEqual(grafo_home.stat().st_size, 0)
 
     def test_conferir_com_workdir_relativo_fora_da_raiz(self) -> None:
         formal = demo.encontrar_binario(RAIZ, None)
