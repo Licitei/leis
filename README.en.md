@@ -1,6 +1,6 @@
 # Brazilian legislation in Markdown
 
-[Complementary Law 214/2025](federal/br-federal-lei-complementar-2025-01-16-214.md), part of Brazil's tax reform, set a deadline of "31 June 2026". June has 30 days, so that date does not exist. The error is in the [official text](https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm), and the provision was later repealed by Complementary Law 227/2026.
+Article 350, § 3, I of [Complementary Law 214/2025](federal/br-federal-lei-complementar-2025-01-16-214.md), part of Brazil's tax reform, set a deadline of "31 June 2026". June has 30 days, so that date does not exist. The mistake is in the law itself, not in our copy: the date appears that way in the [official text](https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm), and the provision was later repealed by [Complementary Law 227/2026](federal/br-federal-lei-complementar-2026-01-13-227.md) (art. 181, V, "l").
 
 A program finds errors like this; a person checks each one against the official source. So far: <!-- n:erros_confirmados.registros -->706<!-- /n --> confirmed records (<!-- n:erros_confirmados.unicos -->697<!-- /n --> unique cases), each with source link and excerpt in [ERROS.md](ERROS.md). Errors that existed only in our own copy (bad PDF conversion) are kept out of that list.
 
