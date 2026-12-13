@@ -1,0 +1,395 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Licitei/leis/blob/main/scripts/formal/dados/calendario/schema.json",
+  "title": "Calendário de dias não úteis",
+  "description": "Esquema para registros de feriados, pontos facultativos, suspensões, recessos e indisponibilidades com norma e trecho literal verificável.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "versao_schema",
+    "descricao",
+    "registros"
+  ],
+  "properties": {
+    "versao_schema": {
+      "type": "integer",
+      "const": 1
+    },
+    "descricao": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "registros": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/registro"
+      }
+    }
+  },
+  "$defs": {
+    "data_iso": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "registro": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "nome",
+        "regra",
+        "abrangencia",
+        "tipo",
+        "norma",
+        "vigente_de",
+        "vigente_ate"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "nome": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "regra": {
+          "$ref": "#/$defs/regra"
+        },
+        "abrangencia": {
+          "$ref": "#/$defs/abrangencia"
+        },
+        "tipo": {
+          "type": "string",
+          "enum": [
+            "feriado",
+            "ponto_facultativo",
+            "suspensao",
+            "recesso",
+            "indisponibilidade"
+          ]
+        },
+        "norma": {
+          "$ref": "#/$defs/norma"
+        },
+        "vigente_de": {
+          "$ref": "#/$defs/data_iso"
+        },
+        "vigente_ate": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/data_iso"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "observacao": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "regra": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "tipo",
+            "mes",
+            "dia"
+          ],
+          "properties": {
+            "tipo": {
+              "type": "string",
+              "const": "data_fixa"
+            },
+            "mes": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 12
+            },
+            "dia": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 31
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "tipo",
+            "data"
+          ],
+          "properties": {
+            "tipo": {
+              "type": "string",
+              "const": "data_unica"
+            },
+            "data": {
+              "$ref": "#/$defs/data_iso"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "tipo",
+            "deslocamento_dias"
+          ],
+          "properties": {
+            "tipo": {
+              "type": "string",
+              "const": "movel_pascoa"
+            },
+            "deslocamento_dias": {
+              "type": "integer",
+              "minimum": -60,
+              "maximum": 120
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "tipo",
+            "deslocamento_inicio",
+            "deslocamento_fim"
+          ],
+          "properties": {
+            "tipo": {
+              "type": "string",
+              "const": "movel_pascoa_intervalo"
+            },
+            "deslocamento_inicio": {
+              "type": "integer",
+              "minimum": -60,
+              "maximum": 120
+            },
+            "deslocamento_fim": {
+              "type": "integer",
+              "minimum": -60,
+              "maximum": 120
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "tipo",
+            "inicio_mes",
+            "inicio_dia",
+            "fim_mes",
+            "fim_dia"
+          ],
+          "properties": {
+            "tipo": {
+              "type": "string",
+              "const": "intervalo_anual"
+            },
+            "inicio_mes": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 12
+            },
+            "inicio_dia": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 31
+            },
+            "fim_mes": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 12
+            },
+            "fim_dia": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 31
+            }
+          }
+        }
+      ]
+    },
+    "abrangencia": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "escopo",
+            "codigo"
+          ],
+          "properties": {
+            "escopo": {
+              "type": "string",
+              "const": "nacional"
+            },
+            "codigo": {
+              "type": "string",
+              "const": "BR"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "escopo",
+            "codigo"
+          ],
+          "properties": {
+            "escopo": {
+              "type": "string",
+              "const": "uf"
+            },
+            "codigo": {
+              "type": "string",
+              "enum": [
+                "AC",
+                "AL",
+                "AP",
+                "AM",
+                "BA",
+                "CE",
+                "DF",
+                "ES",
+                "GO",
+                "MA",
+                "MT",
+                "MS",
+                "MG",
+                "PA",
+                "PB",
+                "PR",
+                "PE",
+                "PI",
+                "RJ",
+                "RN",
+                "RS",
+                "RO",
+                "RR",
+                "SC",
+                "SP",
+                "SE",
+                "TO"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "escopo",
+            "codigo"
+          ],
+          "properties": {
+            "escopo": {
+              "type": "string",
+              "const": "municipio_ibge"
+            },
+            "codigo": {
+              "type": "string",
+              "pattern": "^[0-9]{7}$"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "escopo",
+            "codigo"
+          ],
+          "properties": {
+            "escopo": {
+              "type": "string",
+              "const": "tribunal"
+            },
+            "codigo": {
+              "type": "string",
+              "pattern": "^[A-Z0-9_-]{2,20}$"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "escopo",
+            "codigo"
+          ],
+          "properties": {
+            "escopo": {
+              "type": "string",
+              "const": "orgao_comarca"
+            },
+            "codigo": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9._:/-]{2,80}$"
+            }
+          }
+        }
+      ]
+    },
+    "norma": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "urn_lexml",
+        "artigo",
+        "link_oficial",
+        "trecho",
+        "sha256_trecho"
+      ],
+      "properties": {
+        "urn_lexml": {
+          "type": "string",
+          "pattern": "^urn:lex:br:\\S+$"
+        },
+        "artigo": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "link_oficial": {
+          "type": "string",
+          "pattern": "^https?://\\S+$"
+        },
+        "trecho": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "sha256_trecho": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "arquivo_corpus": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    }
+  }
+}
