@@ -48,6 +48,8 @@ def _copiar_esqueleto(dest: Path) -> None:
         "scripts/formal/verificar_ida_e_volta.py",
         "scripts/formal/checar_contradicoes.py",
         "scripts/formal/testes/mutacao_lean.py",
+        "scripts/formal/validar_calendario.py",
+        "scripts/formal/conferir_prazos_rust_lean.py",
         "scripts/formal/lean-aeneas/Refinamento.lean",
         "scripts/formal/avaliacao/verificados.jsonl",
     ):
@@ -56,6 +58,11 @@ def _copiar_esqueleto(dest: Path) -> None:
             alvo = dest / rel
             alvo.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(orig, alvo)
+    prazos_src_dir = RAIZ / "scripts/formal/prazos/src"
+    if prazos_src_dir.is_dir():
+        (dest / "scripts/formal/prazos/src").mkdir(parents=True, exist_ok=True)
+        for arq in prazos_src_dir.glob("*.rs"):
+            shutil.copy2(arq, dest / "scripts/formal/prazos/src" / arq.name)
     lean_dir = RAIZ / "scripts/formal/lean/Formal"
     (dest / "scripts/formal/lean/Formal").mkdir(parents=True, exist_ok=True)
     for arq in lean_dir.glob("*.lean"):
@@ -128,9 +135,16 @@ class TestInventarioReal(unittest.TestCase):
         self.assertEqual(por_id["gerar_niveis.py"]["nivel"], "teste")
         self.assertEqual(por_id["pl/conferir.py"]["nivel"], "teste")
         self.assertEqual(por_id["mutacao/conferir.py"]["nivel"], "teste")
-        # 24 harnesses Kani (inclui escalar_centimos e decimal_br)
+        self.assertEqual(por_id["prazos"]["nivel"], "teste")
+        self.assertEqual(por_id["validar_calendario.py"]["nivel"], "teste")
+        self.assertEqual(por_id["conferir_prazos_rust_lean.py"]["nivel"], "teste")
+        # 28 harnesses Kani (24 em nucleo.rs + 4 em prazos/src/*.rs)
         self.assertEqual(por_id["escalar_centimos_constantes_exato"]["nivel"], "kani")
-        self.assertEqual(dados["resumo"]["por_nivel"]["kani"], 24)
+        self.assertEqual(por_id["de_dias_ida_e_volta"]["nivel"], "kani")
+        self.assertEqual(por_id["dias_de_dias_ida_e_volta"]["nivel"], "kani")
+        self.assertEqual(por_id["pascoa_gregoriana_valida_e_domingo"]["nivel"], "kani")
+        self.assertEqual(por_id["intervalo_anual_contem_extremos"]["nivel"], "kani")
+        self.assertEqual(dados["resumo"]["por_nivel"]["kani"], 28)
 
         # hoje zero regras têm revisado-por-ia
         self.assertEqual(dados["resumo"]["por_nivel"]["revisado-por-ia"], 0)

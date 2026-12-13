@@ -25,12 +25,12 @@ em `scripts/formal/` em exatamente um dos **7 níveis canônicos de garantia**.
 | `kernel-lean` | Sim | 308 | Dedução checada pelo kernel do Lean 4 sobre modelos escritos à mão em `scripts/formal/lean/Formal/*.lean` (sem `sorry` nem `native_decide`). Não prova que o modelo corresponde ao texto legal. |
 | `kernel-lean+aeneas` | Sim | 34 | Dedução no kernel do Lean 4 sobre a tradução Charon/Aeneas de `scripts/formal/nucleo-legal/src/lib.rs` em `Refinamento.lean` (incluindo os teoremas de refinamento e os lemas auxiliares do arquivo): prova que as funções puras traduzidas terminam sem overflow e coincidem com as definições de `Formal.Nucleo` e `Formal.Lindb` nas faixas declaradas. Confia em Charon, Aeneas, rustc e LLVM, e não cobre a fidelidade do modelo ao texto. |
 | `cvc5` | Sim | 5 | Fórmula SMT-LIB 2 (`QF_LIA`) emitida pelo Rust para `condicao-impossivel` (`unsat`) e `faixas-*` (`sat` com testemunha) e revalidada pelo `cvc5`. Certifica a conta emitida, não a extração ou leitura do texto. |
-| `kani` | Sim | 24 | Harnesses `#[kani::proof]` em `scripts/formal/src/nucleo.rs` para aritmética de datas, algarismos romanos, reais e intervalos dentro dos domínios assumidos em cada harness. Não prova regexes, parsers nem leitura de texto. |
+| `kani` | Sim | 28 | Harnesses `#[kani::proof]` em `scripts/formal/src/nucleo.rs` e `scripts/formal/prazos/src/*.rs` para aritmética de datas, Páscoa gregoriana, algarismos romanos, reais e intervalos dentro dos domínios assumidos em cada harness. Não prova regexes, parsers nem leitura de texto. |
 | `conferido-na-fonte` | Não | 8 | Não é prova formal: detecção por regex/parser com casos confirmados manualmente na fonte oficial em `scripts/formal/avaliacao/verificados.jsonl`. A cobertura fora dos casos conferidos não é garantida. |
-| `teste` | Não | 46 | Não é prova formal: sustentado por testes automatizados, fixtures e checagens determinísticas, ainda sem registros `confirmado` no conjunto dourado. |
+| `teste` | Não | 49 | Não é prova formal: sustentado por testes automatizados, fixtures e checagens determinísticas, ainda sem registros `confirmado` no conjunto dourado. |
 | `revisado-por-ia` | Não (não é prova nem revisão humana ou jurídica) | 0 | Não é prova formal e não é revisão humana nem revisão jurídica: exige validação integral em `scripts/formal/avaliacao/conferir_revisoes.py` (duas leituras independentes `A` e `B` de famílias distintas fora da família autoral com veredito `conforme`, `hash_trecho`, `url_fonte`, `trecho_citado` literal e conferência contra `--textos-oficiais`). Sem esses requisitos completos, nenhum item recebe este nível. |
 
-Total inventariado: **425** itens.
+Total inventariado: **432** itens.
 
 ## Tipos de achado e ferramentas
 
@@ -39,6 +39,7 @@ Total inventariado: **425** itens.
 | `avaliar` | ferramenta | `teste` | `scripts/formal/src/bin/avaliar.rs` |
 | `checar_contradicoes.py` | ferramenta | `teste` | `scripts/formal/checar_contradicoes.py` |
 | `conferir_docs.py` | ferramenta | `teste` | `scripts/formal/testes/conferir_docs.py` |
+| `conferir_prazos_rust_lean.py` | ferramenta | `teste` | `scripts/formal/conferir_prazos_rust_lean.py` |
 | `conferir_revisoes.py` | ferramenta | `teste` | `scripts/formal/avaliacao/conferir_revisoes.py` |
 | `demo_lint_pl.py` | ferramenta | `teste` | `scripts/formal/demo_lint_pl.py` |
 | `dispositivos` | ferramenta | `teste` | `scripts/formal/src/bin/dispositivos.rs` |
@@ -51,9 +52,11 @@ Total inventariado: **425** itens.
 | `mutacao/conferir.py` | ferramenta | `teste` | `scripts/formal/testes/mutacao/conferir.py` |
 | `mutacao_lean.py` | ferramenta | `teste` | `scripts/formal/testes/mutacao_lean.py` |
 | `pl/conferir.py` | ferramenta | `teste` | `scripts/formal/testes/pl/conferir.py` |
+| `prazos` | ferramenta | `teste` | `scripts/formal/prazos/src/main.rs` |
 | `preencher_proveniencia.py` | ferramenta | `teste` | `scripts/formal/avaliacao/preencher_proveniencia.py` |
 | `replay_cenarios.py` | ferramenta | `teste` | `scripts/formal/replay_cenarios.py` |
 | `revalidar_smt2.py` | ferramenta | `teste` | `scripts/formal/revalidar_smt2.py` |
+| `validar_calendario.py` | ferramenta | `teste` | `scripts/formal/validar_calendario.py` |
 | `verificar_ida_e_volta.py` | ferramenta | `teste` | `scripts/formal/verificar_ida_e_volta.py` |
 | `verificar_ponte_lean.py` | ferramenta | `teste` | `scripts/formal/verificar_ponte_lean.py` |
 | `citacao-data` | tipo de achado | `conferido-na-fonte` | `results/counts.json, scripts/formal/README.md:15` |
@@ -96,7 +99,7 @@ Total inventariado: **425** itens.
 | `remissao-anterior-seguinte` | tipo de achado | `teste` | `scripts/formal/README.md:21` |
 | `remissao-nao-vigente` | tipo de achado | `conferido-na-fonte` | `results/counts.json, scripts/formal/README.md:14` |
 
-## Harnesses Kani (24)
+## Harnesses Kani (28)
 
 | Harness | Nível | Origem |
 |---|---|---|
@@ -124,6 +127,10 @@ Total inventariado: **425** itens.
 | `soma_meses_regra_lei_810` | `kani` | `scripts/formal/src/nucleo.rs:555` |
 | `intervalos_half_open_disjuntos_nao_se_sobrepoem` | `kani` | `scripts/formal/src/nucleo.rs:565` |
 | `fim_de_mes_e_consistente` | `kani` | `scripts/formal/src/nucleo.rs:579` |
+| `intervalo_anual_contem_extremos` | `kani` | `scripts/formal/prazos/src/calendario.rs:762` |
+| `de_dias_ida_e_volta` | `kani` | `scripts/formal/prazos/src/data.rs:183` |
+| `dias_de_dias_ida_e_volta` | `kani` | `scripts/formal/prazos/src/data.rs:196` |
+| `pascoa_gregoriana_valida_e_domingo` | `kani` | `scripts/formal/prazos/src/pascoa.rs:52` |
 
 ## Teoremas de refinamento Aeneas (34)
 

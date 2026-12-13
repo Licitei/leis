@@ -12,7 +12,7 @@ Regras:
 - zero menção ao solver antigo proibido nos documentos públicos (`README.md`,
   `README.en.md`, `NIVEIS.md`, `REVISAO.md`, `DIVULGACAO.md`, `ERROS.md`,
   `COBERTURA.md`, `scripts/formal/README.md`, `scripts/formal/EXPERIMENTOS.md`,
-  `benchmark/README.md`);
+  `scripts/formal/prazos/README.md`, `benchmark/README.md`);
 - README.md tem seção "Nível alegado" e README.en.md tem seção
   "Claimed level of assurance" (ou "What is proved vs. checked"), ambas com
   tabela das camadas provadas por máquina (Lean 4, Aeneas, Kani, cvc5),
@@ -152,6 +152,7 @@ def main(argv: list[str]) -> int:
         raiz / "DIVULGACAO.md",
         raiz / "benchmark" / "README.md",
         base / "README.md",
+        base / "prazos" / "README.md",
         experimentos,
         erros_md,
         cobertura_md,
@@ -190,6 +191,7 @@ def main(argv: list[str]) -> int:
         raiz / "DIVULGACAO.md",
         raiz / "benchmark" / "README.md",
         base / "README.md",
+        base / "prazos" / "README.md",
         experimentos,
     ):
         if arquivo.is_file():

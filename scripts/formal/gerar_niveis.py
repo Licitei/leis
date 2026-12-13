@@ -68,8 +68,9 @@ CATALOGO_NIVEIS: tuple[dict[str, object], ...] = (
         "prova": True,
         "titulo": "Model checker Kani (aritmética e faixas em Rust)",
         "garantia": (
-            "Harnesses `#[kani::proof]` em `scripts/formal/src/nucleo.rs` para aritmética "
-            "de datas, algarismos romanos, reais e intervalos dentro dos domínios "
+            "Harnesses `#[kani::proof]` em `scripts/formal/src/nucleo.rs` e "
+            "`scripts/formal/prazos/src/*.rs` para aritmética de datas, Páscoa "
+            "gregoriana, algarismos romanos, reais e intervalos dentro dos domínios "
             "assumidos em cada harness. Não prova regexes, parsers nem leitura de texto."
         ),
     },
@@ -394,6 +395,9 @@ def extrair_ferramentas(raiz: Path) -> list[dict[str, object]]:
         ("verificar_ida_e_volta.py", raiz / "scripts/formal/verificar_ida_e_volta.py"),
         ("checar_contradicoes.py", raiz / "scripts/formal/checar_contradicoes.py"),
         ("mutacao_lean.py", raiz / "scripts/formal/testes/mutacao_lean.py"),
+        ("prazos", raiz / "scripts/formal/prazos/src/main.rs"),
+        ("validar_calendario.py", raiz / "scripts/formal/validar_calendario.py"),
+        ("conferir_prazos_rust_lean.py", raiz / "scripts/formal/conferir_prazos_rust_lean.py"),
     ]
     out: list[dict[str, object]] = []
     for nome, arq in candidatos:
@@ -494,9 +498,13 @@ def coletar_inventario(
     ref_arq = raiz / "scripts/formal/lean-aeneas/Refinamento.lean"
     itens.extend(extrair_teoremas_lean(ref_arq, raiz, "kernel-lean+aeneas", "teorema-refinamento"))
 
-    # 3. Harnesses Kani em scripts/formal/src/nucleo.rs -> kani
+    # 3. Harnesses Kani em scripts/formal/src/nucleo.rs e scripts/formal/prazos/src/*.rs -> kani
     nucleo_rs = raiz / "scripts/formal/src/nucleo.rs"
     itens.extend(extrair_harnesses_kani(nucleo_rs, raiz))
+    prazos_src_dir = raiz / "scripts/formal/prazos/src"
+    if prazos_src_dir.is_dir():
+        for arq in sorted(prazos_src_dir.glob("*.rs")):
+            itens.extend(extrair_harnesses_kani(arq, raiz))
 
     # 4. Tipos de achado em results/counts.json e scripts/formal/README.md
     readme_formal = raiz / "scripts/formal/README.md"

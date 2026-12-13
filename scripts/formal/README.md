@@ -199,4 +199,10 @@ Nenhum deles alimenta os achados em JSONL ou o conjunto dourado:
   e o kernel prova, para todas as entradas nas faixas declaradas, que o Rust
   da varredura termina sem overflow e devolve o valor dos modelos de calendário
   e vigência de `lean/`; os teoremas jurídicos sobre esses modelos passam a
-  valer para o código executado.
+  valer para o código executado;
+- o piloto de cálculo de prazos processuais do CPC (1ª onda —
+  [`prazos/README.md`](prazos/README.md)): módulo [`Formal/Prazos.lean`](lean/Formal/Prazos.lean),
+  4 harnesses Kani em `prazos/src/*.rs`, calendário nacional e da Justiça Federal
+  com fonte oficial ([`dados/calendario/nacionais.json`](dados/calendario/nacionais.json))
+  e conferência diferencial Rust × Lean (`conferir_prazos_rust_lean.py`).
+  A ponte Aeneas para `prazos/` permanece aberta para onda futura.
