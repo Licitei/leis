@@ -1,0 +1,994 @@
+{
+  "versao_schema": 1,
+  "descricao": "Vetores reais 2015–2026 contra nacionais.json (feriados nacionais, Lei 14.759/2023, recesso CPC art. 220 pós-vacatio, feriados da Justiça Federal da Lei 5.010/1966 e comparação úteis vs corridos).",
+  "calendario": "nacionais.json",
+  "vetores": [
+    {
+      "id": "feriado-2015-01-01-confraternizacao",
+      "descricao": "2015: Confraternização Universal (01/01 quinta) prorroga começo para 02/01",
+      "comeco": "2015-01-01",
+      "dias": 1,
+      "regime": "uteis",
+      "incluir_nacional": true,
+      "tribunais": [],
+      "esperado": {
+        "comeco_efetivo": "2015-01-02",
+        "inicio_contagem": "2015-01-05",
+        "vencimento": "2015-01-05",
+        "ids_normas_puladas": [
+          "confraternizacao-universal-nacional"
+        ]
+      }
+    },
+    {
+      "id": "feriado-2016-04-21-tiradentes",
+      "descricao": "2016: Tiradentes (21/04 quinta) pulado em contagem útil",
+      "comeco": "2016-04-20",
+      "dias": 2,
+      "regime": "uteis",
+      "incluir_nacional": true,
+      "tribunais": [],
+      "esperado": {
+        "comeco_efetivo": "2016-04-20",
+        "inicio_contagem": "2016-04-22",
+        "vencimento": "2016-04-25",
+        "ids_normas_puladas": [
+          "tiradentes-nacional"
+        ]
+      }
+    },
+    {
+      "id": "feriado-2017-05-01-trabalho",
+      "descricao": "2017: Dia do Trabalho (01/05 segunda) pulado após fim de semana",
+      "comeco": "2017-04-28",
+      "dias": 1,
+      "regime": "uteis",
+      "incluir_nacional": true,
+      "tribunais": [],
+      "esperado": {
+        "comeco_efetivo": "2017-04-28",
+        "inicio_contagem": "2017-05-02",
+        "vencimento": "2017-05-02",
+        "ids_normas_puladas": [
+          "dia-do-trabalho-nacional"
+        ]
+      }
+    },
+    {
+      "id": "feriado-2018-09-07-independencia",
+      "descricao": "2018: Independência (07/09 sexta) pulado antes de fim de semana",
+      "comeco": "2018-09-06",
+      "dias": 2,
+      "regime": "uteis",
+      "incluir_nacional": true,
+      "tribunais": [],
+      "esperado": {
+        "comeco_efetivo": "2018-09-06",
+        "inicio_contagem": "2018-09-10",
+        "vencimento": "2018-09-11",
+        "ids_normas_puladas": [
+          "independencia-do-brasil-nacional"
+        ]
+      }
+    },
+    {
+      "id": "feriado-2019-10-12-aparecida-sabado",
+      "descricao": "2019: Nossa Senhora Aparecida (12/10 sábado) prorroga começo com fim de semana + feriado",
+      "comeco": "2019-10-12",
+      "dias": 1,
+      "regime": "uteis",
+      "incluir_nacional": true,
+      "tribunais": [],
+      "esperado": {
+        "comeco_efetivo": "2019-10-14",
+        "inicio_contagem": "2019-10-15",
+        "vencimento": "2019-10-15",
+        "ids_normas_puladas": [
+          "nossa-senhora-aparecida-nacional"
+        ]
+      }
+    },
+    {
+      "id": "feriado-2020-10-12-aparecida-segunda",
+      "descricao": "2020: Nossa Senhora Aparecida (12/10 segunda) pulado em contagem útil",
+      "comeco": "2020-10-09",
+      "dias": 2,
+      "regime": "uteis",
+      "incluir_nacional": true,
+      "tribunais": [],
+      "esperado": {
+        "comeco_efetivo": "2020-10-09",
+        "inicio_contagem": "2020-10-13",
+        "vencimento": "2020-10-14",
+        "ids_normas_puladas": [
+          "nossa-senhora-aparecida-nacional"
+        ]
+      }
+    },
+    {
+      "id": "feriado-2021-11-02-finados",
+      "descricao": "2021: Finados (02/11 terça) pulado em contagem útil",
+      "comeco": "2021-11-01",
+      "dias": 2,
+      "regime": "uteis",
+      "incluir_nacional": true,
+      "tribunais": [],
+      "esperado": {
+        "comeco_efetivo": "2021-11-01",
+        "inicio_contagem": "2021-11-03",
+        "vencimento": "2021-11-04",
+        "ids_normas_puladas": [
+          "finados-nacional"
+        ]
+      }
+    },
+    {
+      "id": "feriado-2022-11-15-proclamacao",
+      "descricao": "2022: Proclamação da República (15/11 terça) pulado em contagem útil",
+      "comeco": "2022-11-14",
+      "dias": 2,
+      "regime": "uteis",
+      "incluir_nacional": true,
+      "tribunais": [],
+      "esperado": {
+        "comeco_efetivo": "2022-11-14",
+        "inicio_contagem": "2022-11-16",
+        "vencimento": "2022-11-17",
+        "ids_normas_puladas": [
+          "proclamacao-da-republica-nacional"
+        ]
+      }
+    },
+    {
+      "id": "consciencia-negra-2023-antes-lei-util",
+      "descricao": "2023: 20/11 (segunda) é dia útil normal antes da Lei 14.759/2023 (vigente_de 2023-12-22)",
+      "comeco": "2023-11-17",
+      "dias": 1,
+      "regime": "uteis",
+      "incluir_nacional": true,
+      "tribunais": [],
+      "esperado": {
+        "comeco_efetivo": "2023-11-17",
+        "inicio_contagem": "2023-11-20",
+        "vencimento": "2023-11-20",
+        "ids_normas_puladas": []
+      }
+    },
+    {
+      "id": "consciencia-negra-2023-comeco-dia-20",
+      "descricao": "2023: publicação em 20/11/2023 não prorroga começo",
+      "comeco": "2023-11-20",
+      "dias": 1,
+      "regime": "uteis",
+      "incluir_nacional": true,
+      "tribunais": [],
+      "esperado": {
+        "comeco_efetivo": "2023-11-20",
+        "inicio_contagem": "2023-11-21",
+        "vencimento": "2023-11-21",
+        "ids_normas_puladas": []
+      }
+    },
+    {
+      "id": "consciencia-negra-2024-feriado",
+      "descricao": "2024: 20/11 (quarta) pulado como feriado nacional pela Lei 14.759/2023",
+      "comeco": "2024-11-19",
+      "dias": 2,
+      "regime": "uteis",
+      "incluir_nacional": true,
+      "tribunais": [],
+      "esperado": {
+        "comeco_efetivo": "2024-11-19",
+        "inicio_contagem": "2024-11-21",
+        "vencimento": "2024-11-22",
+        "ids_normas_puladas": [
+          "consciencia-negra-nacional"
+        ]
+      }
+    },
+    {
+      "id": "consciencia-negra-2025-feriado",
+      "descricao": "2025: 20/11 (quinta) pulado como feriado nacional pela Lei 14.759/2023",
+      "comeco": "2025-11-19",
+      "dias": 2,
+      "regime": "uteis",
+      "incluir_nacional": true,
+      "tribunais": [],
+      "esperado": {
+        "comeco_efetivo": "2025-11-19",
+        "inicio_contagem": "2025-11-21",
+        "vencimento": "2025-11-24",
+        "ids_normas_puladas": [
+          "consciencia-negra-nacional"
+        ]
+      }
+    },
+    {
+      "id": "consciencia-negra-2026-feriado-comeco",
+      "descricao": "2026: publicação em 20/11 (sexta) protraída por feriado + fim de semana para 23/11",
+      "comeco": "2026-11-20",
+      "dias": 1,
+      "regime": "uteis",
+      "incluir_nacional": true,
+      "tribunais": [],
+      "esperado": {
+        "comeco_efetivo": "2026-11-23",
+        "inicio_contagem": "2026-11-24",
+        "vencimento": "2026-11-24",
+        "ids_normas_puladas": [
+          "consciencia-negra-nacional"
+        ]
+      }
+    },
+    {
+      "id": "recesso-2015-2016-nacional-vacatio-cpc",
+      "descricao": "2015/2016 nacional: CPC/2015 ainda em vacatio até 2016-03-18; pula só Natal 25/12",
+      "comeco": "2015-12-18",
+      "dias": 5,
+      "regime": "uteis",
+      "incluir_nacional": true,
+      "tribunais": [],
+      "esperado": {
+        "comeco_efetivo": "2015-12-18",
+        "inicio_contagem": "2015-12-21",
+        "vencimento": "2015-12-28",
+        "ids_normas_puladas": [
+          "natal-nacional"
+        ]
+      }
+    },
+    {
+      "id": "recesso-2015-2016-nacional-ano-novo",
+      "descricao": "2015/2016 nacional: travessia de 01/01 sem suspensão do art. 220 do CPC",
+      "comeco": "2015-12-28",
+      "dias": 5,
+      "regime": "uteis",
+      "incluir_nacional": true,
+      "tribunais": [],
+      "esperado": {
+        "comeco_efetivo": "2015-12-28",
+        "inicio_contagem": "2015-12-29",
+        "vencimento": "2016-01-05",
+        "ids_normas_puladas": [
+          "confraternizacao-universal-nacional"
+        ]
+      }
+    },
+    {
+      "id": "recesso-2015-2016-jf-lei-5010",
+      "descricao": "2015/2016 JF: mesmo em vacatio do CPC, Lei 5.010/1966 art. 62 I suspende 20/12-06/01",
+      "comeco": "2015-12-18",
+      "dias": 5,
+      "regime": "uteis",
+      "incluir_nacional": true,
+      "tribunais": [
+        "JF"
+      ],
+      "esperado": {
+        "comeco_efetivo": "2015-12-18",
+        "inicio_contagem": "2016-01-07",
+        "vencimento": "2016-01-13",
+        "ids_normas_puladas": [
+          "confraternizacao-universal-nacional",
+          "jf-recesso-dezembro-janeiro",
+          "natal-nacional"
+        ]
+      }
+    },
+    {
+      "id": "recesso-2016-2017-antes-cpc",
+      "descricao": "2016/2017 nacional: publicação pré-recesso atravessa suspensão CPC art. 220 (20/12-20/01)",
+      "comeco": "2016-12-19",
+      "dias": 5,
+      "regime": "uteis",
+      "incluir_nacional": true,
+      "tribunais": [],
+      "esperado": {
+        "comeco_efetivo": "2016-12-19",
+        "inicio_contagem": "2017-01-23",
+        "vencimento": "2017-01-27",
+        "ids_normas_puladas": [
+          "confraternizacao-universal-nacional",
+          "cpc-art-220-suspensao-prazos-nacional",
+          "natal-nacional"
+        ]
+      }
+    },
+    {
+      "id": "recesso-2016-2017-durante-protraido",
+      "descricao": "2016/2017 nacional: publicação durante recesso (26/12) protraída pelo art. 224 § 1º até 23/01",
+      "comeco": "2016-12-26",
+      "dias": 5,
+      "regime": "uteis",
+      "incluir_nacional": true,
+      "tribunais": [],
+      "esperado": {
+        "comeco_efetivo": "2017-01-23",
+        "inicio_contagem": "2017-01-24",
+        "vencimento": "2017-01-30",
+        "ids_normas_puladas": [
+          "confraternizacao-universal-nacional",
+          "cpc-art-220-suspensao-prazos-nacional"
+        ]
+      }
+    },
+    {
+      "id": "recesso-2019-2020-antes-cpc",
+      "descricao": "2019/2020 nacional: publicação em 18/12 conta 19/12 e retoma após 20/01",
+      "comeco": "2019-12-18",
+      "dias": 5,
+      "regime": "uteis",
+      "incluir_nacional": true,
+      "tribunais": [],
+      "esperado": {
+        "comeco_efetivo": "2019-12-18",
+        "inicio_contagem": "2019-12-19",
+        "vencimento": "2020-01-24",
+        "ids_normas_puladas": [
+          "confraternizacao-universal-nacional",
+          "cpc-art-220-suspensao-prazos-nacional",
+          "natal-nacional"
+        ]
+      }
+    },
+    {
+      "id": "recesso-2019-2020-durante-protraido",
+      "descricao": "2019/2020 nacional: publicação em 02/01 protraída até 21/01",
+      "comeco": "2020-01-02",
+      "dias": 5,
+      "regime": "uteis",
+      "incluir_nacional": true,
+      "tribunais": [],
+      "esperado": {
+        "comeco_efetivo": "2020-01-21",
+        "inicio_contagem": "2020-01-22",
+        "vencimento": "2020-01-28",
+        "ids_normas_puladas": [
+          "cpc-art-220-suspensao-prazos-nacional"
+        ]
+      }
+    },
+    {
+      "id": "recesso-2023-2024-antes-cpc",
+      "descricao": "2023/2024 nacional: publicação em 18/12 atravessa recesso e retoma em 22/01",
+      "comeco": "2023-12-18",
+      "dias": 5,
+      "regime": "uteis",
+      "incluir_nacional": true,
+      "tribunais": [],
+      "esperado": {
+        "comeco_efetivo": "2023-12-18",
+        "inicio_contagem": "2023-12-19",
+        "vencimento": "2024-01-25",
+        "ids_normas_puladas": [
+          "confraternizacao-universal-nacional",
+          "cpc-art-220-suspensao-prazos-nacional",
+          "natal-nacional"
+        ]
+      }
+    },
+    {
+      "id": "recesso-2023-2024-durante-protraido",
+      "descricao": "2023/2024 nacional: publicação em 05/01 protraída até 22/01 (após fim de semana)",
+      "comeco": "2024-01-05",
+      "dias": 5,
+      "regime": "uteis",
+      "incluir_nacional": true,
+      "tribunais": [],
+      "esperado": {
+        "comeco_efetivo": "2024-01-22",
+        "inicio_contagem": "2024-01-23",
+        "vencimento": "2024-01-29",
+        "ids_normas_puladas": [
+          "cpc-art-220-suspensao-prazos-nacional"
+        ]
+      }
+    },
+    {
+      "id": "recesso-2024-2025-antes-cpc",
+      "descricao": "2024/2025 nacional: publicação em 18/12 atravessa recesso e retoma em 21/01",
+      "comeco": "2024-12-18",
+      "dias": 5,
+      "regime": "uteis",
+      "incluir_nacional": true,
+      "tribunais": [],
+      "esperado": {
+        "comeco_efetivo": "2024-12-18",
+        "inicio_contagem": "2024-12-19",
+        "vencimento": "2025-01-24",
+        "ids_normas_puladas": [
+          "confraternizacao-universal-nacional",
+          "cpc-art-220-suspensao-prazos-nacional",
+          "natal-nacional"
+        ]
+      }
+    },
+    {
+      "id": "recesso-2024-2025-durante-protraido",
+      "descricao": "2024/2025 nacional: publicação em 23/12 protraída até 21/01",
+      "comeco": "2024-12-23",
+      "dias": 5,
+      "regime": "uteis",
+      "incluir_nacional": true,
+      "tribunais": [],
+      "esperado": {
+        "comeco_efetivo": "2025-01-21",
+        "inicio_contagem": "2025-01-22",
+        "vencimento": "2025-01-28",
+        "ids_normas_puladas": [
+          "confraternizacao-universal-nacional",
+          "cpc-art-220-suspensao-prazos-nacional",
+          "natal-nacional"
+        ]
+      }
+    },
+    {
+      "id": "recesso-2025-2026-antes-cpc",
+      "descricao": "2025/2026 nacional: publicação em 19/12 atravessa recesso e retoma em 21/01",
+      "comeco": "2025-12-19",
+      "dias": 3,
+      "regime": "uteis",
+      "incluir_nacional": true,
+      "tribunais": [],
+      "esperado": {
+        "comeco_efetivo": "2025-12-19",
+        "inicio_contagem": "2026-01-21",
+        "vencimento": "2026-01-23",
+        "ids_normas_puladas": [
+          "confraternizacao-universal-nacional",
+          "cpc-art-220-suspensao-prazos-nacional",
+          "natal-nacional"
+        ]
+      }
+    },
+    {
+      "id": "recesso-2025-2026-durante-protraido",
+      "descricao": "2025/2026 nacional: publicação em 22/12 protraída até 21/01",
+      "comeco": "2025-12-22",
+      "dias": 5,
+      "regime": "uteis",
+      "incluir_nacional": true,
+      "tribunais": [],
+      "esperado": {
+        "comeco_efetivo": "2026-01-21",
+        "inicio_contagem": "2026-01-22",
+        "vencimento": "2026-01-28",
+        "ids_normas_puladas": [
+          "confraternizacao-universal-nacional",
+          "cpc-art-220-suspensao-prazos-nacional",
+          "natal-nacional"
+        ]
+      }
+    },
+    {
+      "id": "pascoa-carnaval-2024-nacional-util",
+      "descricao": "2024 nacional: Carnaval (12-13/02) NÃO é feriado nacional e é contado normalmente",
+      "comeco": "2024-02-09",
+      "dias": 3,
+      "regime": "uteis",
+      "incluir_nacional": true,
+      "tribunais": [],
+      "esperado": {
+        "comeco_efetivo": "2024-02-09",
+        "inicio_contagem": "2024-02-12",
+        "vencimento": "2024-02-14",
+        "ids_normas_puladas": []
+      }
+    },
+    {
+      "id": "pascoa-carnaval-2024-jf-pulado",
+      "descricao": "2024 JF (Páscoa em março): Carnaval (-48..-47) pulado pela Lei 5.010/1966 art. 62 III",
+      "comeco": "2024-02-09",
+      "dias": 3,
+      "regime": "uteis",
+      "incluir_nacional": true,
+      "tribunais": [
+        "JF"
+      ],
+      "esperado": {
+        "comeco_efetivo": "2024-02-09",
+        "inicio_contagem": "2024-02-14",
+        "vencimento": "2024-02-16",
+        "ids_normas_puladas": [
+          "jf-carnaval"
+        ]
+      }
+    },
+    {
+      "id": "pascoa-2016-marco-jf-carnaval",
+      "descricao": "2016 JF (Páscoa 27/03): Carnaval 08-09/02 pulado na JF",
+      "comeco": "2016-02-05",
+      "dias": 2,
+      "regime": "uteis",
+      "incluir_nacional": true,
+      "tribunais": [
+        "JF"
+      ],
+      "esperado": {
+        "comeco_efetivo": "2016-02-05",
+        "inicio_contagem": "2016-02-10",
+        "vencimento": "2016-02-11",
+        "ids_normas_puladas": [
+          "jf-carnaval"
+        ]
+      }
+    },
+    {
+      "id": "pascoa-2016-marco-jf-semana-santa",
+      "descricao": "2016 JF (Páscoa 27/03): Semana Santa 23-27/03 pulada pela Lei 5.010/1966 art. 62 II",
+      "comeco": "2016-03-22",
+      "dias": 2,
+      "regime": "uteis",
+      "incluir_nacional": true,
+      "tribunais": [
+        "JF"
+      ],
+      "esperado": {
+        "comeco_efetivo": "2016-03-22",
+        "inicio_contagem": "2016-03-28",
+        "vencimento": "2016-03-29",
+        "ids_normas_puladas": [
+          "jf-semana-santa"
+        ]
+      }
+    },
+    {
+      "id": "pascoa-2024-marco-jf-semana-santa",
+      "descricao": "2024 JF (Páscoa 31/03): Semana Santa 27-31/03 pulada pela Lei 5.010/1966 art. 62 II",
+      "comeco": "2024-03-26",
+      "dias": 2,
+      "regime": "uteis",
+      "incluir_nacional": true,
+      "tribunais": [
+        "JF"
+      ],
+      "esperado": {
+        "comeco_efetivo": "2024-03-26",
+        "inicio_contagem": "2024-04-01",
+        "vencimento": "2024-04-02",
+        "ids_normas_puladas": [
+          "jf-semana-santa"
+        ]
+      }
+    },
+    {
+      "id": "pascoa-2019-abril-jf-semana-santa-tiradentes",
+      "descricao": "2019 JF (Páscoa 21/04 coincide com Tiradentes): Semana Santa 17-21/04 + Tiradentes pulados",
+      "comeco": "2019-04-16",
+      "dias": 2,
+      "regime": "uteis",
+      "incluir_nacional": true,
+      "tribunais": [
+        "JF"
+      ],
+      "esperado": {
+        "comeco_efetivo": "2019-04-16",
+        "inicio_contagem": "2019-04-22",
+        "vencimento": "2019-04-23",
+        "ids_normas_puladas": [
+          "jf-semana-santa",
+          "tiradentes-nacional"
+        ]
+      }
+    },
+    {
+      "id": "pascoa-paixao-2026-nacional-util",
+      "descricao": "2026 nacional: Sexta-feira da Paixão (03/04) NÃO é feriado nacional geral no acervo",
+      "comeco": "2026-04-02",
+      "dias": 1,
+      "regime": "uteis",
+      "incluir_nacional": true,
+      "tribunais": [],
+      "esperado": {
+        "comeco_efetivo": "2026-04-02",
+        "inicio_contagem": "2026-04-03",
+        "vencimento": "2026-04-03",
+        "ids_normas_puladas": []
+      }
+    },
+    {
+      "id": "pascoa-2026-abril-jf-semana-santa",
+      "descricao": "2026 JF (Páscoa 05/04): Semana Santa 01-05/04 pulada na JF",
+      "comeco": "2026-03-31",
+      "dias": 2,
+      "regime": "uteis",
+      "incluir_nacional": true,
+      "tribunais": [
+        "JF"
+      ],
+      "esperado": {
+        "comeco_efetivo": "2026-03-31",
+        "inicio_contagem": "2026-04-06",
+        "vencimento": "2026-04-07",
+        "ids_normas_puladas": [
+          "jf-semana-santa"
+        ]
+      }
+    },
+    {
+      "id": "pascoa-2026-abril-jf-carnaval",
+      "descricao": "2026 JF (Páscoa 05/04): Carnaval 16-17/02 pulado na JF",
+      "comeco": "2026-02-13",
+      "dias": 2,
+      "regime": "uteis",
+      "incluir_nacional": true,
+      "tribunais": [
+        "JF"
+      ],
+      "esperado": {
+        "comeco_efetivo": "2026-02-13",
+        "inicio_contagem": "2026-02-18",
+        "vencimento": "2026-02-19",
+        "ids_normas_puladas": [
+          "jf-carnaval"
+        ]
+      }
+    },
+    {
+      "id": "jf-fixo-11-agosto-2025",
+      "descricao": "2025 JF: 11/08 (criação dos cursos jurídicos) pulado na JF",
+      "comeco": "2025-08-08",
+      "dias": 2,
+      "regime": "uteis",
+      "incluir_nacional": true,
+      "tribunais": [
+        "JF"
+      ],
+      "esperado": {
+        "comeco_efetivo": "2025-08-08",
+        "inicio_contagem": "2025-08-12",
+        "vencimento": "2025-08-13",
+        "ids_normas_puladas": [
+          "jf-dia-11-agosto"
+        ]
+      }
+    },
+    {
+      "id": "jf-fixo-01-novembro-2024",
+      "descricao": "2024 JF: 01/11 (Todos os Santos) + 02/11 (Finados) pulados na JF",
+      "comeco": "2024-10-31",
+      "dias": 2,
+      "regime": "uteis",
+      "incluir_nacional": true,
+      "tribunais": [
+        "JF"
+      ],
+      "esperado": {
+        "comeco_efetivo": "2024-10-31",
+        "inicio_contagem": "2024-11-04",
+        "vencimento": "2024-11-05",
+        "ids_normas_puladas": [
+          "finados-nacional",
+          "jf-dia-1-novembro",
+          "jf-finados"
+        ]
+      }
+    },
+    {
+      "id": "jf-fixo-08-dezembro-2025",
+      "descricao": "2025 JF: 08/12 (Dia da Justiça) pulado na JF",
+      "comeco": "2025-12-05",
+      "dias": 2,
+      "regime": "uteis",
+      "incluir_nacional": true,
+      "tribunais": [
+        "JF"
+      ],
+      "esperado": {
+        "comeco_efetivo": "2025-12-05",
+        "inicio_contagem": "2025-12-09",
+        "vencimento": "2025-12-10",
+        "ids_normas_puladas": [
+          "jf-dia-8-dezembro"
+        ]
+      }
+    },
+    {
+      "id": "sexta-antes-feriado-2025-04-18-nao-prorroga",
+      "descricao": "2025: vencimento em sexta 18/04 (antes de Tiradentes segunda 21/04) NÃO prorroga",
+      "comeco": "2025-04-14",
+      "dias": 4,
+      "regime": "uteis",
+      "incluir_nacional": true,
+      "tribunais": [],
+      "esperado": {
+        "comeco_efetivo": "2025-04-14",
+        "inicio_contagem": "2025-04-15",
+        "vencimento": "2025-04-18",
+        "ids_normas_puladas": []
+      }
+    },
+    {
+      "id": "sexta-antes-feriado-2025-04-18-mais-1-util-prorroga",
+      "descricao": "2025: +1 dia útil após sexta 18/04 pula fds + Tiradentes 21/04 e vence terça 22/04",
+      "comeco": "2025-04-14",
+      "dias": 5,
+      "regime": "uteis",
+      "incluir_nacional": true,
+      "tribunais": [],
+      "esperado": {
+        "comeco_efetivo": "2025-04-14",
+        "inicio_contagem": "2025-04-15",
+        "vencimento": "2025-04-22",
+        "ids_normas_puladas": [
+          "tiradentes-nacional"
+        ]
+      }
+    },
+    {
+      "id": "sexta-antes-feriado-2025-04-21-corridos-prorroga",
+      "descricao": "2025: 7 dias corridos caindo em Tiradentes segunda 21/04 prorroga para terça 22/04",
+      "comeco": "2025-04-14",
+      "dias": 7,
+      "regime": "corridos",
+      "incluir_nacional": true,
+      "tribunais": [],
+      "esperado": {
+        "comeco_efetivo": "2025-04-14",
+        "inicio_contagem": "2025-04-15",
+        "vencimento": "2025-04-22",
+        "ids_normas_puladas": [
+          "tiradentes-nacional"
+        ]
+      }
+    },
+    {
+      "id": "sexta-antes-feriado-2026-09-04-nao-prorroga",
+      "descricao": "2026: vencimento em sexta 04/09 (antes de Independência segunda 07/09) NÃO prorroga",
+      "comeco": "2026-08-31",
+      "dias": 4,
+      "regime": "uteis",
+      "incluir_nacional": true,
+      "tribunais": [],
+      "esperado": {
+        "comeco_efetivo": "2026-08-31",
+        "inicio_contagem": "2026-09-01",
+        "vencimento": "2026-09-04",
+        "ids_normas_puladas": []
+      }
+    },
+    {
+      "id": "sexta-antes-feriado-2026-09-04-mais-1-util-prorroga",
+      "descricao": "2026: +1 dia útil após sexta 04/09 pula fds + Independência 07/09 e vence terça 08/09",
+      "comeco": "2026-08-31",
+      "dias": 5,
+      "regime": "uteis",
+      "incluir_nacional": true,
+      "tribunais": [],
+      "esperado": {
+        "comeco_efetivo": "2026-08-31",
+        "inicio_contagem": "2026-09-01",
+        "vencimento": "2026-09-08",
+        "ids_normas_puladas": [
+          "independencia-do-brasil-nacional"
+        ]
+      }
+    },
+    {
+      "id": "sexta-antes-feriado-2026-09-07-corridos-prorroga",
+      "descricao": "2026: 7 dias corridos caindo em Independência segunda 07/09 prorroga para terça 08/09",
+      "comeco": "2026-08-31",
+      "dias": 7,
+      "regime": "corridos",
+      "incluir_nacional": true,
+      "tribunais": [],
+      "esperado": {
+        "comeco_efetivo": "2026-08-31",
+        "inicio_contagem": "2026-09-01",
+        "vencimento": "2026-09-08",
+        "ids_normas_puladas": [
+          "independencia-do-brasil-nacional"
+        ]
+      }
+    },
+    {
+      "id": "sexta-antes-feriado-2026-10-30-nao-prorroga",
+      "descricao": "2026: vencimento em sexta 30/10 (antes de Finados segunda 02/11) NÃO prorroga",
+      "comeco": "2026-10-26",
+      "dias": 4,
+      "regime": "uteis",
+      "incluir_nacional": true,
+      "tribunais": [],
+      "esperado": {
+        "comeco_efetivo": "2026-10-26",
+        "inicio_contagem": "2026-10-27",
+        "vencimento": "2026-10-30",
+        "ids_normas_puladas": []
+      }
+    },
+    {
+      "id": "sexta-antes-feriado-2026-10-30-mais-1-util-prorroga",
+      "descricao": "2026: +1 dia útil após sexta 30/10 pula fds + Finados 02/11 e vence terça 03/11",
+      "comeco": "2026-10-26",
+      "dias": 5,
+      "regime": "uteis",
+      "incluir_nacional": true,
+      "tribunais": [],
+      "esperado": {
+        "comeco_efetivo": "2026-10-26",
+        "inicio_contagem": "2026-10-27",
+        "vencimento": "2026-11-03",
+        "ids_normas_puladas": [
+          "finados-nacional"
+        ]
+      }
+    },
+    {
+      "id": "sexta-antes-feriado-2026-11-02-corridos-prorroga",
+      "descricao": "2026: 7 dias corridos caindo em Finados segunda 02/11 prorroga para terça 03/11",
+      "comeco": "2026-10-26",
+      "dias": 7,
+      "regime": "corridos",
+      "incluir_nacional": true,
+      "tribunais": [],
+      "esperado": {
+        "comeco_efetivo": "2026-10-26",
+        "inicio_contagem": "2026-10-27",
+        "vencimento": "2026-11-03",
+        "ids_normas_puladas": [
+          "finados-nacional"
+        ]
+      }
+    },
+    {
+      "id": "comparacao-sem-nao-util-4d-uteis-2021",
+      "descricao": "2021: 4 dias úteis sem nenhum dia não útil no intervalo (segunda 03/05 a sexta 07/05)",
+      "comeco": "2021-05-03",
+      "dias": 4,
+      "regime": "uteis",
+      "incluir_nacional": true,
+      "tribunais": [],
+      "esperado": {
+        "comeco_efetivo": "2021-05-03",
+        "inicio_contagem": "2021-05-04",
+        "vencimento": "2021-05-07",
+        "ids_normas_puladas": []
+      }
+    },
+    {
+      "id": "comparacao-sem-nao-util-4d-corridos-2021",
+      "descricao": "2021: 4 dias corridos idêntico a 4 dias úteis no intervalo sem dia não útil",
+      "comeco": "2021-05-03",
+      "dias": 4,
+      "regime": "corridos",
+      "incluir_nacional": true,
+      "tribunais": [],
+      "esperado": {
+        "comeco_efetivo": "2021-05-03",
+        "inicio_contagem": "2021-05-04",
+        "vencimento": "2021-05-07",
+        "ids_normas_puladas": []
+      }
+    },
+    {
+      "id": "comparacao-5d-uteis-2022",
+      "descricao": "2022: prazo de 5 dias úteis a partir de terça 07/06",
+      "comeco": "2022-06-07",
+      "dias": 5,
+      "regime": "uteis",
+      "incluir_nacional": true,
+      "tribunais": [],
+      "esperado": {
+        "comeco_efetivo": "2022-06-07",
+        "inicio_contagem": "2022-06-08",
+        "vencimento": "2022-06-14",
+        "ids_normas_puladas": []
+      }
+    },
+    {
+      "id": "comparacao-5d-corridos-2022",
+      "descricao": "2022: prazo de 5 dias corridos a partir de terça 07/06 (vence domingo 12/06, prorroga para segunda 13/06)",
+      "comeco": "2022-06-07",
+      "dias": 5,
+      "regime": "corridos",
+      "incluir_nacional": true,
+      "tribunais": [],
+      "esperado": {
+        "comeco_efetivo": "2022-06-07",
+        "inicio_contagem": "2022-06-08",
+        "vencimento": "2022-06-13",
+        "ids_normas_puladas": []
+      }
+    },
+    {
+      "id": "comparacao-15d-uteis-2025",
+      "descricao": "2025: prazo de 15 dias úteis (CPC) a partir de 28/04 cruzando 01/05",
+      "comeco": "2025-04-28",
+      "dias": 15,
+      "regime": "uteis",
+      "incluir_nacional": true,
+      "tribunais": [],
+      "esperado": {
+        "comeco_efetivo": "2025-04-28",
+        "inicio_contagem": "2025-04-29",
+        "vencimento": "2025-05-20",
+        "ids_normas_puladas": [
+          "dia-do-trabalho-nacional"
+        ]
+      }
+    },
+    {
+      "id": "comparacao-15d-corridos-2025",
+      "descricao": "2025: prazo de 15 dias corridos a partir de 28/04",
+      "comeco": "2025-04-28",
+      "dias": 15,
+      "regime": "corridos",
+      "incluir_nacional": true,
+      "tribunais": [],
+      "esperado": {
+        "comeco_efetivo": "2025-04-28",
+        "inicio_contagem": "2025-04-29",
+        "vencimento": "2025-05-13",
+        "ids_normas_puladas": []
+      }
+    },
+    {
+      "id": "comparacao-30d-dobra-uteis-2025",
+      "descricao": "2025: prazo em dobro de 30 dias úteis (CPC) a partir de 28/04",
+      "comeco": "2025-04-28",
+      "dias": 30,
+      "regime": "uteis",
+      "incluir_nacional": true,
+      "tribunais": [],
+      "esperado": {
+        "comeco_efetivo": "2025-04-28",
+        "inicio_contagem": "2025-04-29",
+        "vencimento": "2025-06-10",
+        "ids_normas_puladas": [
+          "dia-do-trabalho-nacional"
+        ]
+      }
+    },
+    {
+      "id": "comparacao-30d-dobra-corridos-2025",
+      "descricao": "2025: prazo em dobro de 30 dias corridos a partir de 28/04",
+      "comeco": "2025-04-28",
+      "dias": 30,
+      "regime": "corridos",
+      "incluir_nacional": true,
+      "tribunais": [],
+      "esperado": {
+        "comeco_efetivo": "2025-04-28",
+        "inicio_contagem": "2025-04-29",
+        "vencimento": "2025-05-28",
+        "ids_normas_puladas": []
+      }
+    },
+    {
+      "id": "escopo-sem-nacional-apenas-jf-2025-04-21",
+      "descricao": "2025: com incluir_nacional=false e tribunais=['JF'], Tiradentes (21/04) não é aplicado",
+      "comeco": "2025-04-21",
+      "dias": 1,
+      "regime": "uteis",
+      "incluir_nacional": false,
+      "tribunais": [
+        "JF"
+      ],
+      "esperado": {
+        "comeco_efetivo": "2025-04-21",
+        "inicio_contagem": "2025-04-22",
+        "vencimento": "2025-04-22",
+        "ids_normas_puladas": []
+      }
+    },
+    {
+      "id": "prazo-zero-dias-durante-recesso-2025-12-25",
+      "descricao": "2025/2026: prazo de 0 dias publicado no Natal dentro do recesso protraído para 21/01/2026",
+      "comeco": "2025-12-25",
+      "dias": 0,
+      "regime": "uteis",
+      "incluir_nacional": true,
+      "tribunais": [],
+      "esperado": {
+        "comeco_efetivo": "2026-01-21",
+        "inicio_contagem": "2026-01-22",
+        "vencimento": "2026-01-21",
+        "ids_normas_puladas": [
+          "confraternizacao-universal-nacional",
+          "cpc-art-220-suspensao-prazos-nacional",
+          "natal-nacional"
+        ]
+      }
+    }
+  ]
+}
