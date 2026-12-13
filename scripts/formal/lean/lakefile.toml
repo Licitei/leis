@@ -15,3 +15,7 @@ root = "RegrasPtMain"
 [[lean_exe]]
 name = "contradicoes"
 root = "ContradicoesMain"
+
+[[lean_exe]]
+name = "prazos_vetores"
+root = "PrazosMain"

@@ -12,3 +12,4 @@ import Formal.Esferas
 import Formal.Habitacao
 import Formal.Contradicoes
 import Formal.Prioridade
+import Formal.Prazos
