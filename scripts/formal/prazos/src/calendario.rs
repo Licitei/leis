@@ -131,7 +131,7 @@ pub enum TipoEvento {
     Suspensao,
     /// Recesso forense (ex.: CPC art. 220).
     Recesso,
-    /// Indisponibilidade de sistema eletrônico (CPC art. 224 § 2º).
+    /// Indisponibilidade de sistema eletrônico (CPC art. 224 § 1º).
     Indisponibilidade,
 }
 
