@@ -40,6 +40,7 @@ def checar_fontes_em_modulos() -> int:
         "CenariosReforma.lean",
         "Esferas.lean",
         "Prioridade.lean",
+        "Prazos.lean",
     ):
         texto = (LEAN_DIR / nome).read_text(encoding="utf-8")
         for m in padrao_direto.finditer(texto):
@@ -552,6 +553,40 @@ def checar_prioridade() -> tuple[int, int]:
     return len(ancoras), len(extraidas)
 
 
+def checar_prazos() -> int:
+    texto = (LEAN_DIR / "Prazos.lean").read_text(encoding="utf-8")
+    fontes = {
+        m.group(1): (m.group(2), m.group(3), int(m.group(4)), int(m.group(5)))
+        for m in re.finditer(
+            r'def\s+(fonte\w+)\s*:\s*Fonte\s*:=\s*\n\s*⟨"(federal/[^"]+)",\s*"([^"]+)",\s*(\d+),\s*(\d+)⟩',
+            texto,
+        )
+    }
+    cpc = "federal/br-federal-lei-2015-03-16-13105.md"
+    esperados: dict[str, tuple[str, tuple[str, ...]]] = {
+        "fonteCpcArt219": ("art. 219, caput", ("Art. 219.", "computar-se-ão somente os dias úteis")),
+        "fonteCpcArt220": ("art. 220, caput", ("Art. 220.", "20 de dezembro e 20 de janeiro, inclusive")),
+        "fonteCpcArt224Caput": ("art. 224, caput", ("Art. 224.", "excluindo o dia do começo e incluindo o dia do vencimento")),
+        "fonteCpcArt224Par1": ("art. 224, § 1º", ("§ 1º", "protraídos para o primeiro dia útil seguinte")),
+        "fonteCpcArt224Par3": ("art. 224, § 3º", ("§ 3º", "primeiro dia útil que seguir ao da publicação")),
+    }
+    if set(fontes) != set(esperados):
+        raise SystemExit(
+            f"Prazos.lean: conjunto de fontes ({sorted(fontes)}) difere das âncoras ({sorted(esperados)})"
+        )
+    for nome, (rotulo_esperado, trechos) in esperados.items():
+        rel, rotulo, ini, fim = fontes[nome]
+        if rel != cpc:
+            raise SystemExit(f"Prazos.lean: {nome} aponta para {rel}, esperado {cpc}")
+        if rotulo != rotulo_esperado:
+            raise SystemExit(f"Prazos.lean: {nome} espera rótulo '{rotulo_esperado}', obtido '{rotulo}'")
+        span = trecho_span(rel, ini, fim)
+        for trecho in trechos:
+            if trecho not in span:
+                raise SystemExit(f"Prazos.lean: {nome} ({rotulo}) espera {trecho!r} em {rel}:{ini}-{fim}")
+    return len(esperados)
+
+
 def main() -> None:
     fontes = checar_fontes_em_modulos()
     valores = checar_valores_art182()
@@ -561,11 +596,13 @@ def main() -> None:
     cenarios = checar_cenarios_reforma()
     esferas = checar_esferas()
     prio_fontes, prio_excecoes = checar_prioridade()
+    prazos = checar_prazos()
     print(
         f"ponte texto -> Lean ok: {fontes} fontes, {valores} valores art. 182, {ancoras} âncoras LC 123/LC 238, "
         f"{reforma} âncoras da reforma tributária, {lindb} âncoras LINDB/LC 95, "
-        f"{cenarios} âncoras de cenários da reforma, {esferas} âncoras CF/88 esferas e "
-        f"{prio_fontes} âncoras / {prio_excecoes} ExcecaoDe de prioridade conferidos contra o acervo"
+        f"{cenarios} âncoras de cenários da reforma, {esferas} âncoras CF/88 esferas, "
+        f"{prio_fontes} âncoras / {prio_excecoes} ExcecaoDe de prioridade e "
+        f"{prazos} âncoras CPC/2015 de prazos conferidos contra o acervo"
     )
 
 

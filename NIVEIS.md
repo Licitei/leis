@@ -22,7 +22,7 @@ em `scripts/formal/` em exatamente um dos **7 níveis canônicos de garantia**.
 
 | Nível | É prova? | Itens | O que garante e o que fica fora |
 |---|---|---:|---|
-| `kernel-lean` | Sim | 270 | Dedução checada pelo kernel do Lean 4 sobre modelos escritos à mão em `scripts/formal/lean/Formal/*.lean` (sem `sorry` nem `native_decide`). Não prova que o modelo corresponde ao texto legal. |
+| `kernel-lean` | Sim | 308 | Dedução checada pelo kernel do Lean 4 sobre modelos escritos à mão em `scripts/formal/lean/Formal/*.lean` (sem `sorry` nem `native_decide`). Não prova que o modelo corresponde ao texto legal. |
 | `kernel-lean+aeneas` | Sim | 34 | Dedução no kernel do Lean 4 sobre a tradução Charon/Aeneas de `scripts/formal/nucleo-legal/src/lib.rs` em `Refinamento.lean` (incluindo os teoremas de refinamento e os lemas auxiliares do arquivo): prova que as funções puras traduzidas terminam sem overflow e coincidem com as definições de `Formal.Nucleo` e `Formal.Lindb` nas faixas declaradas. Confia em Charon, Aeneas, rustc e LLVM, e não cobre a fidelidade do modelo ao texto. |
 | `cvc5` | Sim | 5 | Fórmula SMT-LIB 2 (`QF_LIA`) emitida pelo Rust para `condicao-impossivel` (`unsat`) e `faixas-*` (`sat` com testemunha) e revalidada pelo `cvc5`. Certifica a conta emitida, não a extração ou leitura do texto. |
 | `kani` | Sim | 24 | Harnesses `#[kani::proof]` em `scripts/formal/src/nucleo.rs` para aritmética de datas, algarismos romanos, reais e intervalos dentro dos domínios assumidos em cada harness. Não prova regexes, parsers nem leitura de texto. |
@@ -30,7 +30,7 @@ em `scripts/formal/` em exatamente um dos **7 níveis canônicos de garantia**.
 | `teste` | Não | 46 | Não é prova formal: sustentado por testes automatizados, fixtures e checagens determinísticas, ainda sem registros `confirmado` no conjunto dourado. |
 | `revisado-por-ia` | Não (não é prova nem revisão humana ou jurídica) | 0 | Não é prova formal e não é revisão humana nem revisão jurídica: exige validação integral em `scripts/formal/avaliacao/conferir_revisoes.py` (duas leituras independentes `A` e `B` de famílias distintas fora da família autoral com veredito `conforme`, `hash_trecho`, `url_fonte`, `trecho_citado` literal e conferência contra `--textos-oficiais`). Sem esses requisitos completos, nenhum item recebe este nível. |
 
-Total inventariado: **387** itens.
+Total inventariado: **425** itens.
 
 ## Tipos de achado e ferramentas
 
@@ -164,7 +164,7 @@ Total inventariado: **387** itens.
 | `proximo_dia_util_fds_spec` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:602` |
 | `prazo_corrido_fds_spec` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:620` |
 
-## Teoremas Lean em modelos (270)
+## Teoremas Lean em modelos (308)
 
 | Módulo | Teorema | Visibilidade | Nível | Origem |
 |---|---|---|---|---|
@@ -390,6 +390,44 @@ Total inventariado: **387** itens.
 | `Parametros14133` | `metade_art75II_decreto_12807_impar_em_centavos` | public | `kernel-lean` | `scripts/formal/lean/Formal/Parametros14133.lean:325` |
 | `Parametros14133` | `lc238_2026_vigente_sem_efeitos_em_2026` | public | `kernel-lean` | `scripts/formal/lean/Formal/Parametros14133.lean:332` |
 | `Parametros14133` | `descompasso_temporal_lc238_2027_vs_2028` | public | `kernel-lean` | `scripts/formal/lean/Formal/Parametros14133.lean:341` |
+| `Prazos` | `CalendarioVivo.janela_pos` | public | `kernel-lean` | `scripts/formal/lean/Formal/Prazos.lean:92` |
+| `Prazos` | `proximoUtil_ge` | public | `kernel-lean` | `scripts/formal/lean/Formal/Prazos.lean:97` |
+| `Prazos` | `proximoUtil_eq_self_se_util` | public | `kernel-lean` | `scripts/formal/lean/Formal/Prazos.lean:108` |
+| `Prazos` | `proximoUtil_gt_se_nao_util` | public | `kernel-lean` | `scripts/formal/lean/Formal/Prazos.lean:115` |
+| `Prazos` | `proximoUtil_eh_util_de_testemunha` | public | `kernel-lean` | `scripts/formal/lean/Formal/Prazos.lean:125` |
+| `Prazos` | `proximoUtil_nenhum_antes` | public | `kernel-lean` | `scripts/formal/lean/Formal/Prazos.lean:150` |
+| `Prazos` | `proximoUtil_congr` | public | `kernel-lean` | `scripts/formal/lean/Formal/Prazos.lean:170` |
+| `Prazos` | `contarUteisNat_add` | public | `kernel-lean` | `scripts/formal/lean/Formal/Prazos.lean:181` |
+| `Prazos` | `contarUteisNat_eq_zero` | public | `kernel-lean` | `scripts/formal/lean/Formal/Prazos.lean:201` |
+| `Prazos` | `contarUteisEntre_add` | public | `kernel-lean` | `scripts/formal/lean/Formal/Prazos.lean:217` |
+| `Prazos` | `contarUteisEntre_proximoUtil` | public | `kernel-lean` | `scripts/formal/lean/Formal/Prazos.lean:234` |
+| `Prazos` | `avancarUteis_eh_dia_util` | public | `kernel-lean` | `scripts/formal/lean/Formal/Prazos.lean:257` |
+| `Prazos` | `vencimentoUteisCpc_eh_dia_util` | public | `kernel-lean` | `scripts/formal/lean/Formal/Prazos.lean:268` |
+| `Prazos` | `vencimentoCorridosProrrogado_eh_dia_util` | public | `kernel-lean` | `scripts/formal/lean/Formal/Prazos.lean:280` |
+| `Prazos` | `avancarUteis_succ_gt` | public | `kernel-lean` | `scripts/formal/lean/Formal/Prazos.lean:288` |
+| `Prazos` | `avancarUteis_estritamente_crescente_n` | public | `kernel-lean` | `scripts/formal/lean/Formal/Prazos.lean:295` |
+| `Prazos` | `avancarUteis_monotono_n` | public | `kernel-lean` | `scripts/formal/lean/Formal/Prazos.lean:309` |
+| `Prazos` | `vencimentoUteisCpc_monotono_n` | public | `kernel-lean` | `scripts/formal/lean/Formal/Prazos.lean:318` |
+| `Prazos` | `proximoUtil_monotono_data` | public | `kernel-lean` | `scripts/formal/lean/Formal/Prazos.lean:324` |
+| `Prazos` | `avancarUteis_monotono_data` | public | `kernel-lean` | `scripts/formal/lean/Formal/Prazos.lean:338` |
+| `Prazos` | `vencimentoUteisCpc_monotono_data` | public | `kernel-lean` | `scripts/formal/lean/Formal/Prazos.lean:347` |
+| `Prazos` | `vencimentoCorridosProrrogado_monotono_n` | public | `kernel-lean` | `scripts/formal/lean/Formal/Prazos.lean:354` |
+| `Prazos` | `vencimentoCorridosProrrogado_monotono_data` | public | `kernel-lean` | `scripts/formal/lean/Formal/Prazos.lean:362` |
+| `Prazos` | `avancarUteis_exclui_comeco` | public | `kernel-lean` | `scripts/formal/lean/Formal/Prazos.lean:374` |
+| `Prazos` | `avancarUteis_independe_util_comeco` | public | `kernel-lean` | `scripts/formal/lean/Formal/Prazos.lean:379` |
+| `Prazos` | `avancarUteis_contarUteisEntre_exato` | public | `kernel-lean` | `scripts/formal/lean/Formal/Prazos.lean:391` |
+| `Prazos` | `vencimentoUteisCpc_contarUteisEntre_exato` | public | `kernel-lean` | `scripts/formal/lean/Formal/Prazos.lean:411` |
+| `Prazos` | `vencimentoUteisCpc_um_dia_eq_inicioContagem` | public | `kernel-lean` | `scripts/formal/lean/Formal/Prazos.lean:417` |
+| `Prazos` | `avancarUteis_add` | public | `kernel-lean` | `scripts/formal/lean/Formal/Prazos.lean:428` |
+| `Prazos` | `avancarUteis_dobra` | public | `kernel-lean` | `scripts/formal/lean/Formal/Prazos.lean:439` |
+| `Prazos` | `vencimentoUteisCpc_dobra` | public | `kernel-lean` | `scripts/formal/lean/Formal/Prazos.lean:447` |
+| `Prazos` | `avancarUteis_eq_corridos_se_todos_uteis` | public | `kernel-lean` | `scripts/formal/lean/Formal/Prazos.lean:469` |
+| `Prazos` | `avancarUteis_ge_corridos_passo` | private | `kernel-lean` | `scripts/formal/lean/Formal/Prazos.lean:485` |
+| `Prazos` | `avancarUteis_prefix_eq_corridos` | private | `kernel-lean` | `scripts/formal/lean/Formal/Prazos.lean:494` |
+| `Prazos` | `avancarUteis_nao_eq_corridos_se_existe_nao_util` | private | `kernel-lean` | `scripts/formal/lean/Formal/Prazos.lean:514` |
+| `Prazos` | `avancarUteis_ne_corridos_implica_nao_util` | private | `kernel-lean` | `scripts/formal/lean/Formal/Prazos.lean:532` |
+| `Prazos` | `corridos_nominal_ne_uteis_iff_existe_nao_util` | public | `kernel-lean` | `scripts/formal/lean/Formal/Prazos.lean:553` |
+| `Prazos` | `corridos_prorrogado_ne_uteis_implica_existe_nao_util` | public | `kernel-lean` | `scripts/formal/lean/Formal/Prazos.lean:561` |
 | `Prioridade` | `excecoesAciclicas_implica_irreflexivas` | public | `kernel-lean` | `scripts/formal/lean/Formal/Prioridade.lean:85` |
 | `Prioridade` | `alcancavel_rank_gt` | private | `kernel-lean` | `scripts/formal/lean/Formal/Prioridade.lean:90` |
 | `Prioridade` | `excecoesAciclicas_de_rank` | public | `kernel-lean` | `scripts/formal/lean/Formal/Prioridade.lean:101` |

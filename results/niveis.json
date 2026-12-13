@@ -67,7 +67,7 @@
   },
   "resumo": {
     "por_nivel": {
-      "kernel-lean": 270,
+      "kernel-lean": 308,
       "kernel-lean+aeneas": 34,
       "cvc5": 5,
       "kani": 24,
@@ -75,7 +75,7 @@
       "teste": 46,
       "revisado-por-ia": 0
     },
-    "total_itens": 387
+    "total_itens": 425
   },
   "itens": [
     {
@@ -2074,6 +2074,348 @@
       "nivel": "kernel-lean",
       "prova": true,
       "fonte": "scripts/formal/lean/Formal/Parametros14133.lean:341",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Prazos.CalendarioVivo.janela_pos",
+      "nome": "CalendarioVivo.janela_pos",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Prazos.lean:92",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Prazos.proximoUtil_ge",
+      "nome": "proximoUtil_ge",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Prazos.lean:97",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Prazos.proximoUtil_eq_self_se_util",
+      "nome": "proximoUtil_eq_self_se_util",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Prazos.lean:108",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Prazos.proximoUtil_gt_se_nao_util",
+      "nome": "proximoUtil_gt_se_nao_util",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Prazos.lean:115",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Prazos.proximoUtil_eh_util_de_testemunha",
+      "nome": "proximoUtil_eh_util_de_testemunha",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Prazos.lean:125",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Prazos.proximoUtil_nenhum_antes",
+      "nome": "proximoUtil_nenhum_antes",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Prazos.lean:150",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Prazos.proximoUtil_congr",
+      "nome": "proximoUtil_congr",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Prazos.lean:170",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Prazos.contarUteisNat_add",
+      "nome": "contarUteisNat_add",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Prazos.lean:181",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Prazos.contarUteisNat_eq_zero",
+      "nome": "contarUteisNat_eq_zero",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Prazos.lean:201",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Prazos.contarUteisEntre_add",
+      "nome": "contarUteisEntre_add",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Prazos.lean:217",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Prazos.contarUteisEntre_proximoUtil",
+      "nome": "contarUteisEntre_proximoUtil",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Prazos.lean:234",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Prazos.avancarUteis_eh_dia_util",
+      "nome": "avancarUteis_eh_dia_util",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Prazos.lean:257",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Prazos.vencimentoUteisCpc_eh_dia_util",
+      "nome": "vencimentoUteisCpc_eh_dia_util",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Prazos.lean:268",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Prazos.vencimentoCorridosProrrogado_eh_dia_util",
+      "nome": "vencimentoCorridosProrrogado_eh_dia_util",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Prazos.lean:280",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Prazos.avancarUteis_succ_gt",
+      "nome": "avancarUteis_succ_gt",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Prazos.lean:288",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Prazos.avancarUteis_estritamente_crescente_n",
+      "nome": "avancarUteis_estritamente_crescente_n",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Prazos.lean:295",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Prazos.avancarUteis_monotono_n",
+      "nome": "avancarUteis_monotono_n",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Prazos.lean:309",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Prazos.vencimentoUteisCpc_monotono_n",
+      "nome": "vencimentoUteisCpc_monotono_n",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Prazos.lean:318",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Prazos.proximoUtil_monotono_data",
+      "nome": "proximoUtil_monotono_data",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Prazos.lean:324",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Prazos.avancarUteis_monotono_data",
+      "nome": "avancarUteis_monotono_data",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Prazos.lean:338",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Prazos.vencimentoUteisCpc_monotono_data",
+      "nome": "vencimentoUteisCpc_monotono_data",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Prazos.lean:347",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Prazos.vencimentoCorridosProrrogado_monotono_n",
+      "nome": "vencimentoCorridosProrrogado_monotono_n",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Prazos.lean:354",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Prazos.vencimentoCorridosProrrogado_monotono_data",
+      "nome": "vencimentoCorridosProrrogado_monotono_data",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Prazos.lean:362",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Prazos.avancarUteis_exclui_comeco",
+      "nome": "avancarUteis_exclui_comeco",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Prazos.lean:374",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Prazos.avancarUteis_independe_util_comeco",
+      "nome": "avancarUteis_independe_util_comeco",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Prazos.lean:379",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Prazos.avancarUteis_contarUteisEntre_exato",
+      "nome": "avancarUteis_contarUteisEntre_exato",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Prazos.lean:391",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Prazos.vencimentoUteisCpc_contarUteisEntre_exato",
+      "nome": "vencimentoUteisCpc_contarUteisEntre_exato",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Prazos.lean:411",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Prazos.vencimentoUteisCpc_um_dia_eq_inicioContagem",
+      "nome": "vencimentoUteisCpc_um_dia_eq_inicioContagem",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Prazos.lean:417",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Prazos.avancarUteis_add",
+      "nome": "avancarUteis_add",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Prazos.lean:428",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Prazos.avancarUteis_dobra",
+      "nome": "avancarUteis_dobra",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Prazos.lean:439",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Prazos.vencimentoUteisCpc_dobra",
+      "nome": "vencimentoUteisCpc_dobra",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Prazos.lean:447",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Prazos.avancarUteis_eq_corridos_se_todos_uteis",
+      "nome": "avancarUteis_eq_corridos_se_todos_uteis",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Prazos.lean:469",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Prazos.avancarUteis_ge_corridos_passo",
+      "nome": "avancarUteis_ge_corridos_passo",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Prazos.lean:485",
+      "visibilidade": "private"
+    },
+    {
+      "id": "Prazos.avancarUteis_prefix_eq_corridos",
+      "nome": "avancarUteis_prefix_eq_corridos",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Prazos.lean:494",
+      "visibilidade": "private"
+    },
+    {
+      "id": "Prazos.avancarUteis_nao_eq_corridos_se_existe_nao_util",
+      "nome": "avancarUteis_nao_eq_corridos_se_existe_nao_util",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Prazos.lean:514",
+      "visibilidade": "private"
+    },
+    {
+      "id": "Prazos.avancarUteis_ne_corridos_implica_nao_util",
+      "nome": "avancarUteis_ne_corridos_implica_nao_util",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Prazos.lean:532",
+      "visibilidade": "private"
+    },
+    {
+      "id": "Prazos.corridos_nominal_ne_uteis_iff_existe_nao_util",
+      "nome": "corridos_nominal_ne_uteis_iff_existe_nao_util",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Prazos.lean:553",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Prazos.corridos_prorrogado_ne_uteis_implica_existe_nao_util",
+      "nome": "corridos_prorrogado_ne_uteis_implica_existe_nao_util",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Prazos.lean:561",
       "visibilidade": "public"
     },
     {
