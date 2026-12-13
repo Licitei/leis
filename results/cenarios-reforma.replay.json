@@ -140,8 +140,8 @@
       },
       {
         "caminho": "scripts/formal/lean/PrazosMain.lean",
-        "sha256": "ccd8f95ba44eadc739a0badb86475263fd281b9d212b05bfea555e344e19411e",
-        "bytes": 2761
+        "sha256": "3ba662c9e3827bb8368a5c536eecdd307cb575fb5b53f57ef7af3d5b90be7064",
+        "bytes": 2768
       },
       {
         "caminho": "scripts/formal/lean/RegrasPtMain.lean",

@@ -47,7 +47,7 @@ private def processarLinha (linha : String) : Except String (Option String) := d
   let naoUteis ← parseNaoUteis naoUteisStr
   let util : Int → Bool := diaUtilCalendario (fun z => naoUteis.contains z)
   let comecoEfetivo := diaComecoEfetivo util janela comeco
-  let inicioContagem := inicioContagemCpc util janela comeco
+  let inicioContagem := inicioContagemCpc util janela comecoEfetivo
   let vencimento ← match regimeStr with
     | "uteis" => .ok (vencimentoUteisCpc util janela comeco n)
     | "corridos" => .ok (vencimentoCorridosProrrogado util janela comeco n)
