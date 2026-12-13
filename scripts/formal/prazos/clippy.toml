@@ -1,0 +1,10 @@
+# Regras clippy estritas para prazos (alinhadas a scripts/formal/clippy.toml)
+
+# Proíbe parâmetros bool crus; prefira enums de duas variantes.
+max-fn-params-bools = 0
+
+# Permite helpers de teste dentro de #[cfg(test)] mantendo produção estrita.
+allow-unwrap-in-tests = true
+allow-expect-in-tests = true
+allow-print-in-tests = true
+allow-panic-in-tests = true
