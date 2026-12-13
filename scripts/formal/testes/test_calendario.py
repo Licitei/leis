@@ -362,6 +362,7 @@ class TestCalendarioCLI(unittest.TestCase):
         proc = _run_cli("--conferir")
         self.assertEqual(proc.returncode, 0, proc.stderr)
         self.assertIn("ok", proc.stdout.lower())
+        self.assertIn("1 arquivo(s) de dados validado(s)", proc.stdout)
 
     def test_cli_conferir_fixture_valida_e_invalida_sem_fonte(self) -> None:
         with tempfile.TemporaryDirectory(dir=_base_tmp()) as tmp:
@@ -381,6 +382,133 @@ class TestCalendarioCLI(unittest.TestCase):
             proc_fail = _run_cli("--conferir", str(sem_fonte))
             self.assertEqual(proc_fail.returncode, 1)
             self.assertIn("norma", proc_fail.stderr)
+
+
+class TestDadosNacionais(unittest.TestCase):
+    NACIONAIS_PATH = SCRIPTS_FORMAL / "dados/calendario/nacionais.json"
+
+    def setUp(self) -> None:
+        self.doc = json.loads(self.NACIONAIS_PATH.read_text(encoding="utf-8"))
+        self.registros = self.doc["registros"]
+
+    def test_nacionais_json_existe_e_valido(self) -> None:
+        self.assertTrue(self.NACIONAIS_PATH.is_file())
+        self.assertEqual(vc.validar_arquivo(self.NACIONAIS_PATH, repo_root=RAIZ), [])
+        for reg in self.registros:
+            self.assertIn("arquivo_corpus", reg["norma"])
+            self.assertTrue(reg["norma"]["arquivo_corpus"])
+
+    def test_todos_os_9_feriados_nacionais_presentes(self) -> None:
+        feriados_nac = [
+            r
+            for r in self.registros
+            if r["abrangencia"] == {"escopo": "nacional", "codigo": "BR"}
+            and r["tipo"] == "feriado"
+        ]
+        datas = {(r["regra"]["mes"], r["regra"]["dia"]) for r in feriados_nac}
+        esperadas = {
+            (1, 1),
+            (4, 21),
+            (5, 1),
+            (9, 7),
+            (10, 12),
+            (11, 2),
+            (11, 15),
+            (11, 20),
+            (12, 25),
+        }
+        self.assertEqual(datas, esperadas)
+        self.assertEqual(len(feriados_nac), 9)
+
+    def test_suspensao_cpc_art_220_presente_e_vigencia(self) -> None:
+        susp = [
+            r
+            for r in self.registros
+            if r["abrangencia"] == {"escopo": "nacional", "codigo": "BR"}
+            and r["tipo"] == "suspensao"
+        ]
+        self.assertEqual(len(susp), 1)
+        reg = susp[0]
+        self.assertEqual(
+            reg["regra"],
+            {
+                "tipo": "intervalo_anual",
+                "inicio_mes": 12,
+                "inicio_dia": 20,
+                "fim_mes": 1,
+                "fim_dia": 20,
+            },
+        )
+        self.assertEqual(reg["vigente_de"], "2016-03-18")
+        self.assertEqual(reg["norma"]["arquivo_corpus"], "federal/br-federal-lei-2015-03-16-13105.md")
+
+    def test_consciencia_negra_vigente_de_2023_12_22(self) -> None:
+        cn = [
+            r
+            for r in self.registros
+            if r["abrangencia"] == {"escopo": "nacional", "codigo": "BR"}
+            and r["regra"] == {"tipo": "data_fixa", "mes": 11, "dia": 20}
+        ]
+        self.assertEqual(len(cn), 1)
+        self.assertEqual(cn[0]["vigente_de"], "2023-12-22")
+        self.assertEqual(cn[0]["norma"]["arquivo_corpus"], ARQUIVO_CORPUS_14759)
+
+    def test_feriados_justica_federal_lei_5010_incisos_i_a_iv(self) -> None:
+        jf = [
+            r
+            for r in self.registros
+            if r["abrangencia"] == {"escopo": "tribunal", "codigo": "JF"}
+        ]
+        self.assertEqual(len(jf), 7)
+        regras = {r["id"]: (r["tipo"], r["regra"], r["vigente_de"]) for r in jf}
+        self.assertIn(
+            (
+                "recesso",
+                {"tipo": "intervalo_anual", "inicio_mes": 12, "inicio_dia": 20, "fim_mes": 1, "fim_dia": 6},
+                "1966-06-01",
+            ),
+            regras.values(),
+        )
+        self.assertIn(
+            (
+                "feriado",
+                {"tipo": "movel_pascoa_intervalo", "deslocamento_inicio": -4, "deslocamento_fim": 0},
+                "1966-06-01",
+            ),
+            regras.values(),
+        )
+        self.assertIn(
+            (
+                "feriado",
+                {"tipo": "movel_pascoa_intervalo", "deslocamento_inicio": -48, "deslocamento_fim": -47},
+                "1966-06-01",
+            ),
+            regras.values(),
+        )
+        datas_fixas_jf = {
+            (r["regra"]["mes"], r["regra"]["dia"]): r["vigente_de"]
+            for r in jf
+            if r["regra"]["tipo"] == "data_fixa"
+        }
+        self.assertEqual(
+            datas_fixas_jf,
+            {
+                (8, 11): "1966-06-01",
+                (11, 1): "1966-06-01",
+                (11, 2): "1966-06-01",
+                (12, 8): "1979-12-06",
+            },
+        )
+
+    def test_nenhum_registro_nacional_de_carnaval_corpus_christi_ou_paixao(self) -> None:
+        nacionais = [r for r in self.registros if r["abrangencia"]["escopo"] == "nacional"]
+        for r in nacionais:
+            nome_lower = r["nome"].lower()
+            self.assertNotIn("carnaval", nome_lower)
+            self.assertNotIn("corpus christi", nome_lower)
+            self.assertNotIn("paixão", nome_lower)
+            self.assertNotIn("semana santa", nome_lower)
+            self.assertNotIn(r["regra"]["tipo"], ("movel_pascoa", "movel_pascoa_intervalo"))
 
 
 if __name__ == "__main__":

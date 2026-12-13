@@ -1,0 +1,435 @@
+{
+  "versao_schema": 1,
+  "descricao": "Feriados nacionais (Leis 662/1949, 6.802/1980, 10.607/2002 e 14.759/2023), suspensão de prazos processuais do CPC (Lei 13.105/2015, art. 220) e feriados da Justiça Federal e Tribunais Superiores (Lei 5.010/1966, art. 62). Carnaval e Semana Santa não são classificados como feriados nacionais gerais por ausência de lei federal de alcance nacional (Lei 9.093/1995, art. 1º, I).",
+  "registros": [
+    {
+      "id": "confraternizacao-universal-nacional",
+      "nome": "Confraternização Universal",
+      "regra": {
+        "tipo": "data_fixa",
+        "mes": 1,
+        "dia": 1
+      },
+      "abrangencia": {
+        "escopo": "nacional",
+        "codigo": "BR"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:federal:lei:1949-04-06;662",
+        "artigo": "art. 1º",
+        "link_oficial": "https://www.planalto.gov.br/ccivil_03/leis/l0662.htm",
+        "trecho": "Art. 1º São feriados nacionais os dias 1º de janeiro, 21 de abril, 1º de maio, 7 de setembro, 2 de novembro, 15 de novembro e 25 de dezembro.",
+        "sha256_trecho": "1de694e83c49bcb0cb515e2d07b6e6c5c3f4c5bcaf211eb07f13a3cdc3c779b2",
+        "arquivo_corpus": "federal/br-federal-lei-1949-04-06-662.md"
+      },
+      "vigente_de": "1949-04-13",
+      "vigente_ate": null,
+      "observacao": "Feriado nacional desde a redação original da Lei nº 662/1949 (DOU de 13.4.1949), mantido pela Lei nº 10.607/2002."
+    },
+    {
+      "id": "tiradentes-nacional",
+      "nome": "Tiradentes",
+      "regra": {
+        "tipo": "data_fixa",
+        "mes": 4,
+        "dia": 21
+      },
+      "abrangencia": {
+        "escopo": "nacional",
+        "codigo": "BR"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:federal:lei:1949-04-06;662",
+        "artigo": "art. 1º",
+        "link_oficial": "https://www.planalto.gov.br/ccivil_03/leis/l0662.htm",
+        "trecho": "Art. 1º São feriados nacionais os dias 1º de janeiro, 21 de abril, 1º de maio, 7 de setembro, 2 de novembro, 15 de novembro e 25 de dezembro.",
+        "sha256_trecho": "1de694e83c49bcb0cb515e2d07b6e6c5c3f4c5bcaf211eb07f13a3cdc3c779b2",
+        "arquivo_corpus": "federal/br-federal-lei-1949-04-06-662.md"
+      },
+      "vigente_de": "2002-12-20",
+      "vigente_ate": null,
+      "observacao": "Inserido no art. 1º da Lei nº 662/1949 pela Lei nº 10.607/2002 (DOU de 20.12.2002), que revogou a Lei nº 1.266, de 8 de dezembro de 1950."
+    },
+    {
+      "id": "dia-do-trabalho-nacional",
+      "nome": "Dia do Trabalho",
+      "regra": {
+        "tipo": "data_fixa",
+        "mes": 5,
+        "dia": 1
+      },
+      "abrangencia": {
+        "escopo": "nacional",
+        "codigo": "BR"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:federal:lei:1949-04-06;662",
+        "artigo": "art. 1º",
+        "link_oficial": "https://www.planalto.gov.br/ccivil_03/leis/l0662.htm",
+        "trecho": "Art. 1º São feriados nacionais os dias 1º de janeiro, 21 de abril, 1º de maio, 7 de setembro, 2 de novembro, 15 de novembro e 25 de dezembro.",
+        "sha256_trecho": "1de694e83c49bcb0cb515e2d07b6e6c5c3f4c5bcaf211eb07f13a3cdc3c779b2",
+        "arquivo_corpus": "federal/br-federal-lei-1949-04-06-662.md"
+      },
+      "vigente_de": "1949-04-13",
+      "vigente_ate": null,
+      "observacao": "Feriado nacional desde a redação original da Lei nº 662/1949 (DOU de 13.4.1949), mantido pela Lei nº 10.607/2002."
+    },
+    {
+      "id": "independencia-do-brasil-nacional",
+      "nome": "Independência do Brasil",
+      "regra": {
+        "tipo": "data_fixa",
+        "mes": 9,
+        "dia": 7
+      },
+      "abrangencia": {
+        "escopo": "nacional",
+        "codigo": "BR"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:federal:lei:1949-04-06;662",
+        "artigo": "art. 1º",
+        "link_oficial": "https://www.planalto.gov.br/ccivil_03/leis/l0662.htm",
+        "trecho": "Art. 1º São feriados nacionais os dias 1º de janeiro, 21 de abril, 1º de maio, 7 de setembro, 2 de novembro, 15 de novembro e 25 de dezembro.",
+        "sha256_trecho": "1de694e83c49bcb0cb515e2d07b6e6c5c3f4c5bcaf211eb07f13a3cdc3c779b2",
+        "arquivo_corpus": "federal/br-federal-lei-1949-04-06-662.md"
+      },
+      "vigente_de": "1949-04-13",
+      "vigente_ate": null,
+      "observacao": "Feriado nacional desde a redação original da Lei nº 662/1949 (DOU de 13.4.1949), mantido pela Lei nº 10.607/2002."
+    },
+    {
+      "id": "nossa-senhora-aparecida-nacional",
+      "nome": "Nossa Senhora Aparecida",
+      "regra": {
+        "tipo": "data_fixa",
+        "mes": 10,
+        "dia": 12
+      },
+      "abrangencia": {
+        "escopo": "nacional",
+        "codigo": "BR"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:federal:lei:1980-06-30;6802",
+        "artigo": "art. 1º",
+        "link_oficial": "https://www.planalto.gov.br/ccivil_03/leis/l6802.htm",
+        "trecho": "Art. 1º É declarado feriado nacional o dia 12 de outubro, para culto público e oficial a Nossa Senhora Aparecida, Padroeira do Brasil.",
+        "sha256_trecho": "6483920af31e1178e7012fc67fa24bc46524a0b02788efa675b12832e75dcb2c",
+        "arquivo_corpus": "federal/br-federal-lei-1980-06-30-6802.md"
+      },
+      "vigente_de": "1980-07-01",
+      "vigente_ate": null,
+      "observacao": "Vigente desde a data de publicação da Lei nº 6.802/1980 (DOU de 1º.7.1980)."
+    },
+    {
+      "id": "finados-nacional",
+      "nome": "Finados",
+      "regra": {
+        "tipo": "data_fixa",
+        "mes": 11,
+        "dia": 2
+      },
+      "abrangencia": {
+        "escopo": "nacional",
+        "codigo": "BR"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:federal:lei:1949-04-06;662",
+        "artigo": "art. 1º",
+        "link_oficial": "https://www.planalto.gov.br/ccivil_03/leis/l0662.htm",
+        "trecho": "Art. 1º São feriados nacionais os dias 1º de janeiro, 21 de abril, 1º de maio, 7 de setembro, 2 de novembro, 15 de novembro e 25 de dezembro.",
+        "sha256_trecho": "1de694e83c49bcb0cb515e2d07b6e6c5c3f4c5bcaf211eb07f13a3cdc3c779b2",
+        "arquivo_corpus": "federal/br-federal-lei-1949-04-06-662.md"
+      },
+      "vigente_de": "2002-12-20",
+      "vigente_ate": null,
+      "observacao": "Inserido no art. 1º da Lei nº 662/1949 pela Lei nº 10.607/2002 (DOU de 20.12.2002), que revogou a Lei nº 1.266, de 8 de dezembro de 1950."
+    },
+    {
+      "id": "proclamacao-da-republica-nacional",
+      "nome": "Proclamação da República",
+      "regra": {
+        "tipo": "data_fixa",
+        "mes": 11,
+        "dia": 15
+      },
+      "abrangencia": {
+        "escopo": "nacional",
+        "codigo": "BR"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:federal:lei:1949-04-06;662",
+        "artigo": "art. 1º",
+        "link_oficial": "https://www.planalto.gov.br/ccivil_03/leis/l0662.htm",
+        "trecho": "Art. 1º São feriados nacionais os dias 1º de janeiro, 21 de abril, 1º de maio, 7 de setembro, 2 de novembro, 15 de novembro e 25 de dezembro.",
+        "sha256_trecho": "1de694e83c49bcb0cb515e2d07b6e6c5c3f4c5bcaf211eb07f13a3cdc3c779b2",
+        "arquivo_corpus": "federal/br-federal-lei-1949-04-06-662.md"
+      },
+      "vigente_de": "1949-04-13",
+      "vigente_ate": null,
+      "observacao": "Feriado nacional desde a redação original da Lei nº 662/1949 (DOU de 13.4.1949), mantido pela Lei nº 10.607/2002."
+    },
+    {
+      "id": "consciencia-negra-nacional",
+      "nome": "Dia Nacional de Zumbi e da Consciência Negra",
+      "regra": {
+        "tipo": "data_fixa",
+        "mes": 11,
+        "dia": 20
+      },
+      "abrangencia": {
+        "escopo": "nacional",
+        "codigo": "BR"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:federal:lei:2023-12-21;14759",
+        "artigo": "art. 1º",
+        "link_oficial": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14759.htm",
+        "trecho": "Art. 1º Fica declarado feriado nacional o dia 20 de novembro, para a celebração do Dia Nacional de Zumbi e da Consciência Negra.",
+        "sha256_trecho": "501080a6096b2090be1818a9e51bacc5ccb35ca893d3d9ba8744e2b0efc1d55d",
+        "arquivo_corpus": "federal/br-federal-lei-2023-12-21-14759.md"
+      },
+      "vigente_de": "2023-12-22",
+      "vigente_ate": null,
+      "observacao": "Vigente desde a data de publicação da Lei nº 14.759/2023 (DOU de 22.12.2023)."
+    },
+    {
+      "id": "natal-nacional",
+      "nome": "Natal",
+      "regra": {
+        "tipo": "data_fixa",
+        "mes": 12,
+        "dia": 25
+      },
+      "abrangencia": {
+        "escopo": "nacional",
+        "codigo": "BR"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:federal:lei:1949-04-06;662",
+        "artigo": "art. 1º",
+        "link_oficial": "https://www.planalto.gov.br/ccivil_03/leis/l0662.htm",
+        "trecho": "Art. 1º São feriados nacionais os dias 1º de janeiro, 21 de abril, 1º de maio, 7 de setembro, 2 de novembro, 15 de novembro e 25 de dezembro.",
+        "sha256_trecho": "1de694e83c49bcb0cb515e2d07b6e6c5c3f4c5bcaf211eb07f13a3cdc3c779b2",
+        "arquivo_corpus": "federal/br-federal-lei-1949-04-06-662.md"
+      },
+      "vigente_de": "1949-04-13",
+      "vigente_ate": null,
+      "observacao": "Feriado nacional desde a redação original da Lei nº 662/1949 (DOU de 13.4.1949), mantido pela Lei nº 10.607/2002."
+    },
+    {
+      "id": "cpc-art-220-suspensao-prazos-nacional",
+      "nome": "Suspensão dos prazos processuais (recesso forense CPC)",
+      "regra": {
+        "tipo": "intervalo_anual",
+        "inicio_mes": 12,
+        "inicio_dia": 20,
+        "fim_mes": 1,
+        "fim_dia": 20
+      },
+      "abrangencia": {
+        "escopo": "nacional",
+        "codigo": "BR"
+      },
+      "tipo": "suspensao",
+      "norma": {
+        "urn_lexml": "urn:lex:br:federal:lei:2015-03-16;13105",
+        "artigo": "art. 220, caput",
+        "link_oficial": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm",
+        "trecho": "Art. 220. Suspende-se o curso do prazo processual nos dias compreendidos entre 20 de dezembro e 20 de janeiro, inclusive.",
+        "sha256_trecho": "d8c676c3bc79f6335ac988b5a64483711b61f2b8996f62d78c4eb983292e989f",
+        "arquivo_corpus": "federal/br-federal-lei-2015-03-16-13105.md"
+      },
+      "vigente_de": "2016-03-18",
+      "vigente_ate": null,
+      "observacao": "Vacatio legis de 1 ano do CPC/2015 (art. 1.045), em vigor desde 18.03.2016."
+    },
+    {
+      "id": "jf-recesso-dezembro-janeiro",
+      "nome": "Recesso da Justiça Federal e Tribunais Superiores (20/12 a 06/01)",
+      "regra": {
+        "tipo": "intervalo_anual",
+        "inicio_mes": 12,
+        "inicio_dia": 20,
+        "fim_mes": 1,
+        "fim_dia": 6
+      },
+      "abrangencia": {
+        "escopo": "tribunal",
+        "codigo": "JF"
+      },
+      "tipo": "recesso",
+      "norma": {
+        "urn_lexml": "urn:lex:br:federal:lei:1966-05-30;5010",
+        "artigo": "art. 62, inciso I",
+        "link_oficial": "https://www.planalto.gov.br/ccivil_03/leis/l5010.htm",
+        "trecho": "I - os dias compreendidos entre 20 de dezembro e 6 de janeiro, inclusive;",
+        "sha256_trecho": "0c67b476d1701be545b7afcecb114351dbe7cdd73bb845b8eaaa71bf1dd9926e",
+        "arquivo_corpus": "federal/br-federal-lei-1966-05-30-5010.md"
+      },
+      "vigente_de": "1966-06-01",
+      "vigente_ate": null,
+      "observacao": "Publicado no DOU de 1º.6.1966 (Lei nº 5.010/1966, art. 62, I)."
+    },
+    {
+      "id": "jf-semana-santa",
+      "nome": "Semana Santa na Justiça Federal (quarta-feira a Domingo de Páscoa)",
+      "regra": {
+        "tipo": "movel_pascoa_intervalo",
+        "deslocamento_inicio": -4,
+        "deslocamento_fim": 0
+      },
+      "abrangencia": {
+        "escopo": "tribunal",
+        "codigo": "JF"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:federal:lei:1966-05-30;5010",
+        "artigo": "art. 62, inciso II",
+        "link_oficial": "https://www.planalto.gov.br/ccivil_03/leis/l5010.htm",
+        "trecho": "II - os dias da Semana Santa, compreendidos entre a quarta-feira e o Domingo de Páscoa;",
+        "sha256_trecho": "0062f051eea7f9966d768b4ea21b012ce89514d6f89f34618e4bbc0b535d497c",
+        "arquivo_corpus": "federal/br-federal-lei-1966-05-30-5010.md"
+      },
+      "vigente_de": "1966-06-01",
+      "vigente_ate": null,
+      "observacao": "Feriado restrito à Justiça Federal e aos Tribunais Superiores (Lei nº 5.010/1966, art. 62, II); não é feriado nacional geral."
+    },
+    {
+      "id": "jf-carnaval",
+      "nome": "Carnaval na Justiça Federal (segunda e terça-feira)",
+      "regra": {
+        "tipo": "movel_pascoa_intervalo",
+        "deslocamento_inicio": -48,
+        "deslocamento_fim": -47
+      },
+      "abrangencia": {
+        "escopo": "tribunal",
+        "codigo": "JF"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:federal:lei:1966-05-30;5010",
+        "artigo": "art. 62, inciso III",
+        "link_oficial": "https://www.planalto.gov.br/ccivil_03/leis/l5010.htm",
+        "trecho": "III - os dias de segunda e têrça-feira de Carnaval;",
+        "sha256_trecho": "9a52cdd1d222a41c227c1dad46fc826cb7953ff6eccf62e12398955622e5b008",
+        "arquivo_corpus": "federal/br-federal-lei-1966-05-30-5010.md"
+      },
+      "vigente_de": "1966-06-01",
+      "vigente_ate": null,
+      "observacao": "Feriado restrito à Justiça Federal e aos Tribunais Superiores (Lei nº 5.010/1966, art. 62, III); não há lei federal declarando Carnaval feriado nacional."
+    },
+    {
+      "id": "jf-dia-11-agosto",
+      "nome": "Dia da criação dos cursos jurídicos (Justiça Federal)",
+      "regra": {
+        "tipo": "data_fixa",
+        "mes": 8,
+        "dia": 11
+      },
+      "abrangencia": {
+        "escopo": "tribunal",
+        "codigo": "JF"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:federal:lei:1966-05-30;5010",
+        "artigo": "art. 62, inciso IV",
+        "link_oficial": "https://www.planalto.gov.br/ccivil_03/leis/l5010.htm",
+        "trecho": "IV - os dias 11 de agosto, 1º e 2 de novembro e 8 de dezembro.",
+        "sha256_trecho": "ab2ccf5a3eb0674e51fd9a002b9a4d28e9760d05897391212d0d2a67471f06d0",
+        "arquivo_corpus": "federal/br-federal-lei-1966-05-30-5010.md"
+      },
+      "vigente_de": "1966-06-01",
+      "vigente_ate": null,
+      "observacao": "Originalmente previsto no art. 62, IV, da Lei nº 5.010/1966 (DOU de 1º.6.1966) e mantido pela redação da Lei nº 6.741/1979."
+    },
+    {
+      "id": "jf-dia-1-novembro",
+      "nome": "Dia de Todos os Santos (Justiça Federal)",
+      "regra": {
+        "tipo": "data_fixa",
+        "mes": 11,
+        "dia": 1
+      },
+      "abrangencia": {
+        "escopo": "tribunal",
+        "codigo": "JF"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:federal:lei:1966-05-30;5010",
+        "artigo": "art. 62, inciso IV",
+        "link_oficial": "https://www.planalto.gov.br/ccivil_03/leis/l5010.htm",
+        "trecho": "IV - os dias 11 de agosto, 1º e 2 de novembro e 8 de dezembro.",
+        "sha256_trecho": "ab2ccf5a3eb0674e51fd9a002b9a4d28e9760d05897391212d0d2a67471f06d0",
+        "arquivo_corpus": "federal/br-federal-lei-1966-05-30-5010.md"
+      },
+      "vigente_de": "1966-06-01",
+      "vigente_ate": null,
+      "observacao": "Originalmente previsto no art. 62, IV, da Lei nº 5.010/1966 (DOU de 1º.6.1966) e mantido pela redação da Lei nº 6.741/1979."
+    },
+    {
+      "id": "jf-finados",
+      "nome": "Finados (Justiça Federal)",
+      "regra": {
+        "tipo": "data_fixa",
+        "mes": 11,
+        "dia": 2
+      },
+      "abrangencia": {
+        "escopo": "tribunal",
+        "codigo": "JF"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:federal:lei:1966-05-30;5010",
+        "artigo": "art. 62, inciso IV",
+        "link_oficial": "https://www.planalto.gov.br/ccivil_03/leis/l5010.htm",
+        "trecho": "IV - os dias 11 de agosto, 1º e 2 de novembro e 8 de dezembro.",
+        "sha256_trecho": "ab2ccf5a3eb0674e51fd9a002b9a4d28e9760d05897391212d0d2a67471f06d0",
+        "arquivo_corpus": "federal/br-federal-lei-1966-05-30-5010.md"
+      },
+      "vigente_de": "1966-06-01",
+      "vigente_ate": null,
+      "observacao": "Originalmente previsto no art. 62, IV, da Lei nº 5.010/1966 (DOU de 1º.6.1966) e mantido pela redação da Lei nº 6.741/1979."
+    },
+    {
+      "id": "jf-dia-8-dezembro",
+      "nome": "Dia da Justiça / Imaculada Conceição (Justiça Federal)",
+      "regra": {
+        "tipo": "data_fixa",
+        "mes": 12,
+        "dia": 8
+      },
+      "abrangencia": {
+        "escopo": "tribunal",
+        "codigo": "JF"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:federal:lei:1966-05-30;5010",
+        "artigo": "art. 62, inciso IV",
+        "link_oficial": "https://www.planalto.gov.br/ccivil_03/leis/l5010.htm",
+        "trecho": "IV - os dias 11 de agosto, 1º e 2 de novembro e 8 de dezembro.",
+        "sha256_trecho": "ab2ccf5a3eb0674e51fd9a002b9a4d28e9760d05897391212d0d2a67471f06d0",
+        "arquivo_corpus": "federal/br-federal-lei-1966-05-30-5010.md"
+      },
+      "vigente_de": "1979-12-06",
+      "vigente_ate": null,
+      "observacao": "Incluído no inciso IV do art. 62 da Lei nº 5.010/1966 pela Lei nº 6.741/1979 (DOU de 6.12.1979; página do Planalto traz '05 de dezembro' no fecho e '17 de dezembro' no cabeçalho)."
+    }
+  ]
+}
