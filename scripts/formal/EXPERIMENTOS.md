@@ -66,6 +66,12 @@ verificadas, com domínios e propriedades declarados abaixo:
   reconstrução numérica exata (não cobre múltiplos grupos de milhar, a
   posição exata de múltiplos separadores nem extremos de `i64`).
 
+Além dessas 24 harnesses de `src/nucleo.rs`, o piloto de prazos processuais em
+`scripts/formal/prazos/src/*.rs` adiciona **4 harnesses** (`de_dias_ida_e_volta`,
+`dias_de_dias_ida_e_volta`, `pascoa_gregoriana_valida_e_domingo` e
+`intervalo_anual_contem_extremos`), totalizando **28 harnesses `kani`** em
+[`NIVEIS.md`](../../NIVEIS.md) (detalhes em [`prazos/README.md`](prazos/README.md)).
+
 A prova sem restrição de faixa — todo `a: i64` e todo `b > 0` — é a de
 `lean-aeneas/Refinamento.lean` (`div_euclid_spec`/`rem_euclid_spec`); as
 harnesses Kani ligam essa prova à semântica da biblioteca padrão do Rust nos
@@ -277,8 +283,8 @@ Confere, contra os arquivos em `federal/`, que cada `Fonte` declarada nos
 módulos aponta para arquivo e linhas existentes, que os prazos numéricos do
 art. 55 e os valores em centavos das tabelas do art. 182 batem com o texto, e
 que as âncoras literais da LC 123, LC 238, EC 132, LC 214 (incluindo
-`CenariosReforma.lean`), LINDB, LC 95/1998, Lei 13.964/2019, CF/88 (esferas) e
-todas as `ExcecaoDe` de `Prioridade.lean` estão onde o
+`CenariosReforma.lean`), LINDB, LC 95/1998, Lei 13.964/2019, CF/88 (esferas),
+CPC/2015 (`Prazos.lean`) e todas as `ExcecaoDe` de `Prioridade.lean` estão onde o
 modelo diz. `testes/test_ponte_lean_mutacao.py` confere que a trava falha
 quando o prazo de 45 dias ou uma linha de `Fonte` em `Lindb.lean`, uma linha/rótulo de `Fonte` em `Esferas.lean`, ou uma linha/fundamento de `ExcecaoDe` em `Prioridade.lean` é alterado. A contagem de cada grupo sai na linha
 `ponte texto -> Lean ok: …` do próprio script. A trava não prova que a tradução
@@ -300,3 +306,23 @@ facultativos (LC 214, art. 348, II) e regimes diferenciados, prazos em meses ou
 anos na vacatio, efeitos de lei nova da LINDB, art. 1º, § 4º, efeitos de
 declaração de inconstitucionalidade, leis complementares de cooperação
 (CF/88, art. 23, p.ú.), ADI e jurisprudência do STF.
+
+## Piloto de prazos processuais (`prazos/` e `Formal/Prazos.lean`)
+
+Documentação completa, limites de garantia e mapa do corpus para as próximas
+ondas em [`prazos/README.md`](prazos/README.md):
+
+- **Lean 4 (`Formal/Prazos.lean`, nível `kernel-lean`):** 34 teoremas universais
+  públicos (38 declarações no total) sobre contagem de dias úteis, monotonicidade,
+  exclusão do começo (CPC art. 224), dobra e comparação com dias corridos,
+  quantificados sobre `util : Int → Bool` e `CalendarioVivo util janela`, com
+  5 âncoras do CPC conferidas por `verificar_ponte_lean.py`.
+- **Kani (`prazos/src/*.rs`, nível `kani`):** 4 harnesses de aritmética de
+  datas (`de_dias`), Páscoa gregoriana e extremos de intervalo anual.
+- **Ponte Aeneas aberta:** `de_dias`, `pascoa_gregoriana` e `calcular_prazo`
+  ainda não estão ligados a `Formal.Prazos` via Aeneas nesta 1ª onda.
+- **Testes e dados (`teste` / fonte oficial, não são prova):** 17 registros
+  curados em `dados/calendario/nacionais.json` validados por
+  `validar_calendario.py`, 57 vetores reais (2015–2026) conferidos entre Rust
+  (`prazos lote`) e Lean (`prazos_vetores`) por `conferir_prazos_rust_lean.py`,
+  e 720 amostras em calendários sintéticos em Rust.

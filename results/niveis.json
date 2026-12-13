@@ -26,7 +26,7 @@
       "ordem": 4,
       "prova": true,
       "titulo": "Model checker Kani (aritmética e faixas em Rust)",
-      "garantia": "Harnesses `#[kani::proof]` em `scripts/formal/src/nucleo.rs` para aritmética de datas, algarismos romanos, reais e intervalos dentro dos domínios assumidos em cada harness. Não prova regexes, parsers nem leitura de texto."
+      "garantia": "Harnesses `#[kani::proof]` em `scripts/formal/src/nucleo.rs` e `scripts/formal/prazos/src/*.rs` para aritmética de datas, Páscoa gregoriana, algarismos romanos, reais e intervalos dentro dos domínios assumidos em cada harness. Não prova regexes, parsers nem leitura de texto."
     },
     {
       "id": "conferido-na-fonte",
@@ -70,12 +70,12 @@
       "kernel-lean": 308,
       "kernel-lean+aeneas": 34,
       "cvc5": 5,
-      "kani": 24,
+      "kani": 28,
       "conferido-na-fonte": 8,
-      "teste": 46,
+      "teste": 49,
       "revisado-por-ia": 0
     },
-    "total_itens": 425
+    "total_itens": 432
   },
   "itens": [
     {
@@ -3349,6 +3349,38 @@
       "fonte": "scripts/formal/src/nucleo.rs:579"
     },
     {
+      "id": "intervalo_anual_contem_extremos",
+      "nome": "intervalo_anual_contem_extremos",
+      "categoria": "harness-kani",
+      "nivel": "kani",
+      "prova": true,
+      "fonte": "scripts/formal/prazos/src/calendario.rs:762"
+    },
+    {
+      "id": "de_dias_ida_e_volta",
+      "nome": "de_dias_ida_e_volta",
+      "categoria": "harness-kani",
+      "nivel": "kani",
+      "prova": true,
+      "fonte": "scripts/formal/prazos/src/data.rs:183"
+    },
+    {
+      "id": "dias_de_dias_ida_e_volta",
+      "nome": "dias_de_dias_ida_e_volta",
+      "categoria": "harness-kani",
+      "nivel": "kani",
+      "prova": true,
+      "fonte": "scripts/formal/prazos/src/data.rs:196"
+    },
+    {
+      "id": "pascoa_gregoriana_valida_e_domingo",
+      "nome": "pascoa_gregoriana_valida_e_domingo",
+      "categoria": "harness-kani",
+      "nivel": "kani",
+      "prova": true,
+      "fonte": "scripts/formal/prazos/src/pascoa.rs:52"
+    },
+    {
       "id": "citacao-data",
       "nome": "citacao-data",
       "categoria": "tipo-achado",
@@ -3819,6 +3851,30 @@
       "nivel": "teste",
       "prova": false,
       "fonte": "scripts/formal/testes/mutacao_lean.py"
+    },
+    {
+      "id": "prazos",
+      "nome": "prazos",
+      "categoria": "ferramenta",
+      "nivel": "teste",
+      "prova": false,
+      "fonte": "scripts/formal/prazos/src/main.rs"
+    },
+    {
+      "id": "validar_calendario.py",
+      "nome": "validar_calendario.py",
+      "categoria": "ferramenta",
+      "nivel": "teste",
+      "prova": false,
+      "fonte": "scripts/formal/validar_calendario.py"
+    },
+    {
+      "id": "conferir_prazos_rust_lean.py",
+      "nome": "conferir_prazos_rust_lean.py",
+      "categoria": "ferramenta",
+      "nivel": "teste",
+      "prova": false,
+      "fonte": "scripts/formal/conferir_prazos_rust_lean.py"
     }
   ]
 }
