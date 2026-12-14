@@ -1,6 +1,6 @@
-# Motor de prazos processuais (`prazos`) — 1ª onda (CPC arts. 219, 220 e 224)
+# Motor de prazos processuais (`prazos`) — pós-2ª onda (CPC, CLT, JEC, CPP, Lei nº 9.784, PAF e calendários locais)
 
-> **Aviso explícito de garantia:** este módulo **não** "prova que o prazo do caso está certo". Cada componente possui exatamente um nível de garantia conforme o catálogo canônico de [`NIVEIS.md`](../../../NIVEIS.md): há teoremas universais checados no kernel do Lean 4 (`kernel-lean`), refinamento Charon/Aeneas das funções puras sem alocação (`kernel-lean+aeneas`), harnesses aritméticos em Kani (`kani`), testes determinísticos e conferência diferencial (`teste`), dados normativos curados com fonte oficial (**não é prova**) e código de parser JSON/trilha/CLI que é apenas cálculo (**sem prova formal**).
+> **Aviso explícito de garantia:** este módulo **nunca** "prova que o prazo do caso está certo". Cada parte do sistema possui exatamente um nível de garantia no catálogo canônico de [`NIVEIS.md`](../../../NIVEIS.md): há teoremas universais checados no kernel do Lean 4 (`kernel-lean`), refinamento Charon/Aeneas fechado para o núcleo puro de prazos do CPC (`kernel-lean+aeneas`), harnesses aritméticos em Kani (`kani`), testes determinísticos, conferência diferencial e API/MCP/HTTP em nível `teste` (**não é prova**), dados normativos curados com fonte oficial (**não é prova**) e parser/trilha/CLI que são apenas cálculo (**sem prova formal**). A correspondência entre os modelos em Lean/Rust e a interpretação jurídica do caso concreto depende sempre de revisão humana e conferência na fonte oficial.
 
 ---
 
@@ -8,198 +8,221 @@
 
 | Componente | Arquivo(s) | Nível em `NIVEIS.md` | É prova formal? | O que garante / o que não garante |
 |---|---|---|---|---|
-| Modelo abstrato de prazos CPC | [`Formal/Prazos.lean`](../lean/Formal/Prazos.lean) | `kernel-lean` | **Sim** (no modelo) | 34 teoremas universais públicos (+ 4 lemas `private`) sobre `avancarUteis`, `vencimentoUteisCpc`, `vencimentoCorridosProrrogado` e `contarUteisEntre`, para todo `util`, `janela`, `data` e `n`. Não prova fidelidade da leitura do CPC. |
-| Âncoras do CPC no acervo | [`Formal/Prazos.lean`](../lean/Formal/Prazos.lean) + [`verificar_ponte_lean.py`](../verificar_ponte_lean.py) | `teste` | **Não** | Confere que os 5 dispositivos do CPC citados (`arts. 219, 220, 224 caput, § 1º, § 3º`) existem nas linhas indicadas de [`br-federal-lei-2015-03-16-13105.md`](../../../federal/br-federal-lei-2015-03-16-13105.md). Não prova fidelidade jurídica da interpretação. |
-| Núcleo puro compartilhado (`dias`, `de_dias`, `pascoa_*`, `regra_aplica_em`, `*_lista`, `dia_semana`, `data_valida`) | [`nucleo-legal/src/lib.rs`](../nucleo-legal/src/lib.rs) + [`Refinamento.lean`](../lean-aeneas/Refinamento.lean) | `kernel-lean+aeneas` e `kani` | **Sim** (nas faixas declaradas) | Refinamento Rust → Lean (`de_dias_spec`, `pascoa_dias_spec`, `pascoa_dias_domingo`, `avancar_uteis_spec`, `vencimento_uteis_cpc_spec`, `vencimento_corridos_prorrogado_spec`, `regra_aplica_em_spec`, etc.) e ausência de pânico/overflow nas faixas declaradas. Não cobre JSON, filtragem por abrangência nem montagem de `PassoTrilha`. |
-| Harnesses Kani de `prazos` | [`src/data.rs`](src/data.rs), [`src/pascoa.rs`](src/pascoa.rs), [`src/calendario.rs`](src/calendario.rs) | `kani` | **Sim** (nos domínios assumidos) | 4 harnesses `#[kani::proof]` (ida e volta de `de_dias`/`para_dias` em `1900..=2200`, Páscoa gregoriana em `1583..=2200`, extremos de `intervalo_anual_contem`). Não cobre JSON, filtragem nem trilha de `calcular_prazo`. |
-| Validador de schema e fontes | [`validar_calendario.py`](../validar_calendario.py) + [`test_calendario.py`](../testes/test_calendario.py) | `teste` | **Não** | Checa esquema JSON, datas válidas, abrangências, unicidade de `id`, `sha256_trecho` e presença literal do trecho em `arquivo_corpus`. |
-| Vetores reais e propriedades em Rust | [`vetores-2015-2026.json`](../dados/calendario/vetores-2015-2026.json) + [`tests/vetores_e_propriedades.rs`](tests/vetores_e_propriedades.rs) | `teste` | **Não** | Confere 57 vetores reais (2015–2026) e executa 720 amostras sobre 240 calendários sintéticos + varredura sistemática 2015–2030 sobre `nacionais.json`. |
-| Conferência diferencial Rust × Lean | [`conferir_prazos_rust_lean.py`](../conferir_prazos_rust_lean.py) + [`PrazosMain.lean`](../lean/PrazosMain.lean) | `teste` | **Não** | Compara os 57 vetores entre `esperado`, `prazos lote` (Rust), `prazos_vetores` (Lean) e expansão independente do calendário em Python (incluindo 100% da trilha). |
-| Dados de feriados e suspensões | [`schema.json`](../dados/calendario/schema.json) + [`nacionais.json`](../dados/calendario/nacionais.json) | dado com fonte oficial | **Não** | 17 registros normativos com URN LexML, link oficial, trecho literal e `sha256_trecho`. Não garante exaustividade fora do recorte nacional + Justiça Federal. |
-| Parser JSON, trilha e CLI | [`src/calendario.rs`](src/calendario.rs), [`src/motor.rs`](src/motor.rs), [`src/main.rs`](src/main.rs) | apenas cálculo (`teste` nos testes de integração) | **Não** | Desserialização `serde_json`, filtragem por `FiltroAbrangencia`, montagem de `PassoTrilha` e CLI (`calcular`/`lote`). |
+| Modelo abstrato de prazos do CPC | [`Formal/Prazos.lean`](../lean/Formal/Prazos.lean) | `kernel-lean` | **Sim** (no modelo) | **34** teoremas universais públicos (+ 4 lemas `private` = 38 declarações auditadas) sobre `avancarUteis`, `vencimentoUteisCpc`, `vencimentoCorridosProrrogado` e `contarUteisEntre`. Não prova fidelidade ao texto legal. |
+| Modelo abstrato por códigos normativos | [`Formal/PrazosCodigos.lean`](../lean/Formal/PrazosCodigos.lean) | `kernel-lean` | **Sim** (no modelo) | **81** teoremas universais públicos (+ 1 lema `private` = 82 declarações auditadas) sobre dobras do CPC (arts. 180, 183, 186 e 229), DJe (art. 224 § 2º c/c Lei 11.419), termo inicial (art. 231), recursos/embargos (arts. 1.003 § 5º e 1.023), CLT (art. 775), JEC (art. 12-A), CPP (arts. 798 e 798-A), Lei nº 9.784 (art. 66) e PAF (Decreto nº 70.235, art. 5º). **Total `Prazos` + `PrazosCodigos`: 115 teoremas universais públicos (120 declarações auditadas).** |
+| Âncoras do CPC e códigos em `federal/` | [`Formal/Prazos.lean`](../lean/Formal/Prazos.lean), [`Formal/PrazosCodigos.lean`](../lean/Formal/PrazosCodigos.lean) + [`verificar_ponte_lean.py`](../verificar_ponte_lean.py) | `teste` | **Não** | Confere **21 âncoras literais** contra `federal/` (**5** do CPC em `Prazos.lean` + **16** em `PrazosCodigos.lean`). Não prova fidelidade jurídica da formalização. |
+| Núcleo puro compartilhado (`de_dias`, `pascoa_*`, `regra_aplica_em`, `*_lista`, `dia_semana`, `data_valida`) | [`nucleo-legal/src/lib.rs`](../nucleo-legal/src/lib.rs) + [`Refinamento.lean`](../lean-aeneas/Refinamento.lean) | `kernel-lean+aeneas` e `kani` | **Sim** (nas faixas declaradas) | **6/6 teoremas fechados** para prazos em `Refinamento.lean` (`de_dias_spec`, `pascoa_dias_spec` + `pascoa_dias_domingo`, `avancar_uteis_spec`, `vencimento_uteis_cpc_spec`, `vencimento_corridos_prorrogado_spec`, `regra_aplica_em_spec`, mais lemas e helpers), elevando `kernel-lean+aeneas` para **52** em [`NIVEIS.md`](../../../NIVEIS.md). **Em aberto:** `regras.rs` e `regimes_corridos.rs` (`Formal.PrazosCodigos` em Rust ainda não têm refinamento Aeneas). |
+| Harnesses Kani de `prazos` | [`src/data.rs`](src/data.rs), [`src/pascoa.rs`](src/pascoa.rs), [`src/calendario.rs`](src/calendario.rs) | `kani` | **Sim** (nos domínios assumidos) | **4 harnesses `#[kani::proof]`** (ida e volta `de_dias`/`para_dias` em `1900..=2200`, Páscoa em `1583..=2200`, extremos de `intervalo_anual_contem`), somando **28** harnesses `kani` em [`NIVEIS.md`](../../../NIVEIS.md). Não cobre JSON, filtragem, `regras.rs` nem trilha. |
+| Regras por código em Rust | [`src/regras.rs`](src/regras.rs), [`src/regimes_corridos.rs`](src/regimes_corridos.rs), [`tests/regras_codigos.rs`](tests/regras_codigos.rs) | `teste` | **Não** | Implementa as 16 regras de `regras-codigos.json` sobre o motor Rust; validado apenas por testes e 31 vetores (`vetores-codigos.json`), ainda **sem refinamento Aeneas**. |
+| Validadores, coletores e conferência diferencial | [`validar_calendario.py`](../validar_calendario.py), [`coletar_atos_tribunais.py`](../coletar_atos_tribunais.py), [`conferir_prazos_rust_lean.py`](../conferir_prazos_rust_lean.py) | `teste` | **Não** | Schema JSON, `sha256_trecho`, proveniência `*.jus.br` e conferência Rust × Lean (`57` vetores 2015–2026 com **0 divergências**, além de `720` amostras sintéticas + varredura 2015–2030 e `29` testes Rust). |
+| Biblioteca Python, CLI, MCP stdio e HTTP loopback | [`prazos_mcp.py`](../prazos_mcp.py) + [`test_prazos_mcp.py`](../testes/test_prazos_mcp.py) | `teste` | **Não** | Delega o cálculo ao binário Rust `prazos`, anexa bloco explícito `garantias` e **avisos automáticos de pendência** de `pendentes/*.json`; servidor HTTP vinculado apenas a `127.0.0.1` / loopback. |
+| Dados de calendário e catálogo de regras | [`nacionais.json`](../dados/calendario/nacionais.json), [`estaduais.json`](../dados/calendario/estaduais.json), [`municipais-capitais.json`](../dados/calendario/municipais-capitais.json), [`tribunais.json`](../dados/calendario/tribunais.json), [`regras-codigos.json`](../dados/calendario/regras-codigos.json) | dado com fonte oficial | **Não** | **264 registros** nos 4 arquivos de calendário (`17` + `85` + `69` + `93`), **16 regras codificadas** com texto literal e `sha256_trecho` em `federal/` e **5 leis federais correlatas** incorporadas em `federal/`. Cobertura explícita e lacunas registradas em `pendentes/*.json`. |
+| Parser JSON, trilha e CLI Rust | [`src/calendario.rs`](src/calendario.rs), [`src/motor.rs`](src/motor.rs), [`src/main.rs`](src/main.rs) | apenas cálculo (`teste` nos testes) | **Não** | Desserialização `serde_json`, filtragem por `FiltroAbrangencia`, montagem de `PassoTrilha` e CLI (`calcular` / `lote`). |
 
 ---
 
-## 1. O que é teorema universal (`kernel-lean`)
+## 1. Teoremas universais (`kernel-lean`)
 
-O módulo [`Formal.Prazos`](../lean/Formal/Prazos.lean) formaliza a aritmética abstrata de contagem de prazos em dias úteis e dias corridos sobre um predicado arbitrário `util : Int → Bool` (e sua especialização `diaUtilCalendario naoUtil`), parametrizado pela hipótese universal de vivacidade `CalendarioVivo util janela` (`∀ z : Int, ∃ k < janela, util (z + k) = true`, capaz de cobrir inclusive o recesso de 32 dias do art. 220 do CPC para `janela ≥ 35`).
+Os módulos [`Formal.Prazos`](../lean/Formal/Prazos.lean) e [`Formal.PrazosCodigos`](../lean/Formal/PrazosCodigos.lean) somam **115 teoremas universais públicos** (**120 declarações auditadas** em [`NIVEIS.md`](../../../NIVEIS.md), incluindo 5 lemas `private`), todos quantificados universalmente (`∀ util, ∀ janela, ∀ data, ∀ n`), com **zero `sorry`**, **zero `native_decide`**, **zero `decide` em caso fixo** e axiomas restritos a `[propext, Classical.choice, Quot.sound]`, verificados por `lake build` (`#auditar_axiomas`), `lake env leanchecker --fresh Formal`, `lake check` e `lake comparator` (os 70 teoremas congelados de [`comparator.json`](../lean/comparator.json) cobrem os cinco módulos jurídicos anteriores; `Formal.Prazos` e `Formal.PrazosCodigos` compilam e passam na checagem completa do alvo `Formal`).
 
-São **34 teoremas universais públicos** (mais 4 lemas `private` auxiliares em `avancarUteis_*`, totalizando 38 declarações auditadas em [`NIVEIS.md`](../../../NIVEIS.md)), todos quantificados universalmente (`∀ util, ∀ janela, ∀ data, ∀ n`), sem `sorry`, sem `native_decide` e sem `decide` em caso fixo, utilizando exclusivamente os axiomas padrão `[propext, Classical.choice, Quot.sound]` verificados por `lake build` (`#auditar_axiomas`), `lake env leanchecker --fresh Formal`, `lake check` e `lake comparator` (os 70 teoremas congelados de [`comparator.json`](../lean/comparator.json) cobrem os cinco módulos jurídicos anteriores; `Formal.Prazos` compila e passa na checagem completa do alvo `Formal` pelos mesmos verificadores de kernel):
+### 1.1. `Formal.Prazos` (34 públicos + 4 `private` = 38 declarações)
+
+Formaliza a aritmética abstrata de contagem em dias úteis e dias corridos sobre um predicado arbitrário `util : Int → Bool` (e `diaUtilCalendario naoUtil`), sob vivacidade `CalendarioVivo util janela` (`∀ z : Int, ∃ k < janela, util (z + k) = true`, cobrindo o recesso de 32 dias do art. 220 do CPC para `janela ≥ 35`):
 
 | Grupo | Propriedade provada no modelo | Teoremas principais em [`Formal/Prazos.lean`](../lean/Formal/Prazos.lean) |
 |---|---|---|
 | **(a) Vencimento em dia útil** | Sob `CalendarioVivo util janela`, todo vencimento cai em dia útil (`util d = true`). | `avancarUteis_eh_dia_util` (`n ≥ 1`), `vencimentoUteisCpc_eh_dia_util` (`∀ n`), `vencimentoCorridosProrrogado_eh_dia_util` (`∀ n`) |
-| **(b) Monotonicidade** | Aumentar `n` ou atrasar a data inicial nunca antecipa o vencimento; em `avancarUteis`, aumentar `n` desloca estritamente para frente. | `avancarUteis_succ_gt`, `avancarUteis_estritamente_crescente_n`, `avancarUteis_monotono_n`, `vencimentoUteisCpc_monotono_n`, `proximoUtil_monotono_data`, `avancarUteis_monotono_data`, `vencimentoUteisCpc_monotono_data`, `vencimentoCorridosProrrogado_monotono_n`, `vencimentoCorridosProrrogado_monotono_data` |
-| **(c) CPC art. 224 (exclusão do começo e contagem exata)** | Para `n ≥ 1`, `avancarUteis` é estritamente posterior a `comeco`, independe de `util` em `≤ comeco`, o intervalo `(comeco, vencimento]` contém exatamente `n` dias úteis, e com `n = 1` em dia útil coincide com `inicioContagemCpc`. | `avancarUteis_exclui_comeco`, `avancarUteis_independe_util_comeco`, `avancarUteis_contarUteisEntre_exato`, `vencimentoUteisCpc_contarUteisEntre_exato`, `vencimentoUteisCpc_um_dia_eq_inicioContagem` |
-| **(d) Dobra de prazo** | Aplicar a contagem de `n` dias úteis a partir do vencimento de `n` dias úteis equivale exatamente a contar `2n` dias úteis a partir do início. | `avancarUteis_add`, `avancarUteis_dobra`, `vencimentoUteisCpc_dobra` |
-| **(e) Corridos vs. úteis** | A contagem nominal em corridos difere de `avancarUteis` se e somente se existir dia não útil em `(comeco, comeco + n]`; se `vencimentoCorridosProrrogado ≠ vencimentoUteisCpc` (com `util comeco = true`), existe ao menos um dia não útil em `(comeco, comeco + n]`. | `avancarUteis_eq_corridos_se_todos_uteis`, `corridos_nominal_ne_uteis_iff_existe_nao_util`, `corridos_prorrogado_ne_uteis_implica_existe_nao_util` *(apoiados por 4 lemas `private`)* |
+| **(b) Monotonicidade** | Aumentar `n` ou atrasar a data inicial nunca antecipa o vencimento; em `avancarUteis`, aumentar `n` desloca estritamente para frente. | `avancarUteis_succ_gt`, `avancarUteis_estritamente_crescente_n`, `avancarUteis_monotono_n`, `proximoUtil_monotono_data`, `avancarUteis_monotono_data`, `vencimentoUteisCpc_monotono_n`, `vencimentoUteisCpc_monotono_data`, `vencimentoCorridosProrrogado_monotono_n`, `vencimentoCorridosProrrogado_monotono_data` |
+| **(c) CPC art. 224 (exclusão do começo e contagem exata)** | Para `n ≥ 1`, `avancarUteis` é estritamente posterior a `comeco`, independe de `util` em `≤ comeco`, `(comeco, vencimento]` contém exatamente `n` dias úteis, e `n = 1` em dia útil coincide com `inicioContagemCpc`. | `avancarUteis_exclui_comeco`, `avancarUteis_independe_util_comeco`, `avancarUteis_contarUteisEntre_exato`, `vencimentoUteisCpc_contarUteisEntre_exato`, `vencimentoUteisCpc_um_dia_eq_inicioContagem` |
+| **(d) Dobra de prazo** | Contar `n` dias úteis após o vencimento de `n` dias úteis equivale a contar `2n` dias úteis desde o início. | `avancarUteis_add`, `avancarUteis_dobra`, `vencimentoUteisCpc_dobra` |
+| **(e) Corridos vs. úteis** | A contagem nominal em corridos difere de `avancarUteis` se e somente se existe dia não útil em `(comeco, comeco + n]`; se `vencimentoCorridosProrrogado ≠ vencimentoUteisCpc` (com `util comeco = true`), existe ao menos um dia não útil nessa faixa. | `avancarUteis_eq_corridos_se_todos_uteis`, `corridos_nominal_ne_uteis_iff_existe_nao_util`, `corridos_prorrogado_ne_uteis_implica_existe_nao_util` *(apoiados por 4 lemas `private`)* |
 
-**Âncoras no texto legal:** `Formal.Prazos` declara cinco constantes `Fonte` (`fonteCpcArt219`, `fonteCpcArt220`, `fonteCpcArt224Caput`, `fonteCpcArt224Par1` e `fonteCpcArt224Par3`) apontando para [`federal/br-federal-lei-2015-03-16-13105.md`](../../../federal/br-federal-lei-2015-03-16-13105.md), verificadas por [`verificar_ponte_lean.py`](../verificar_ponte_lean.py) (`checar_prazos`). Isso confere apenas que os trechos literais e números de linha existem no arquivo do acervo; **não** prova a fidelidade jurídica da formalização em Lean ao sentido normativo do CPC.
+### 1.2. `Formal.PrazosCodigos` (81 públicos + 1 `private` = 82 declarações)
+
+Estende `Formal.Prazos` com propriedades universais para os regimes normativos da 2ª onda:
+
+| Grupo | Normas no modelo | Teoremas representativos em [`Formal/PrazosCodigos.lean`](../lean/Formal/PrazosCodigos.lean) |
+|---|---|---|
+| **Dobras do CPC e prazos recursais** | CPC arts. 180, 183, 186, 229 (§ 2º afasta dobra em autos eletrônicos), 1.003 § 5º e 1.023 | `prazoDobradoCpc_eq_2n`, `prazoDobradoCpc_eq_composicao`, `vencimentoArt229_autos_fisicos_eq_dobra`, `vencimentoArt229_autos_eletronicos_sem_dobra`, `vencimentoArt180_*`, `vencimentoArt183_*`, `vencimentoArt186_*`, `embargos_lt_recurso_cpc` |
+| **Disponibilização no DJe** | CPC art. 224 §§ 2º–3º c/c Lei nº 11.419/2006 art. 4º §§ 3º–4º | `publicacaoDje_eh_dia_util`, `publicacaoDje_gt_disp`, `vencimentoDjeCpc_eh_dia_util`, `vencimentoDjeCpc_eq_avancar_n_mais_1`, `vencimentoDjeCpc_eq_cpc_n_mais_1_se_disp_util`, `vencimentoDjeCpc_gt_publicacao` |
+| **Termo inicial por modalidade** | CPC art. 231, incisos I a IX (inclui 5º dia útil da citação eletrônica confirmada) | `termoInicialArt231_ge_evento`, `termoInicialArt231_monotono_data`, `vencimentoArt231_eh_dia_util`, `vencimentoArt231_monotono_n`, `vencimentoArt231_monotono_data` |
+| **CLT e JEC (dias úteis)** | CLT art. 775; Lei nº 9.099/1995 art. 12-A | `vencimentoClt775_eq_uteis`, `vencimentoClt775_eh_dia_util`, `vencimentoJec12A_eq_uteis`, `vencimentoJec12A_exclui_comeco` |
+| **CPP e suspensão de recesso** | CPP arts. 798 e 798-A (Lei nº 14.365/2022) | `vencimentoCpp798_eh_dia_util`, `vencimentoCpp798_ge_nominal`, `vencimentoCpp798_le_vencimentoUteisCpc`, `vencimentoCpp798A_eq_cpp798_sem_suspensao`, `vencimentoCpp798_le_vencimentoCpp798A`, `vencimentoCpp798A_le_vencimentoUteisCpc` *(+ 1 lema `private`)* |
+| **PAF e Lei nº 9.784/1999** | Lei nº 9.784/1999 art. 66; Decreto nº 70.235/1972 art. 5º | `vencimentoLei9784Art66_eh_dia_util`, `vencimentoLei9784Art66_le_vencimentoUteisCpc`, `vencimentoPafArt5_eh_dia_util`, `vencimentoCpp798_le_vencimentoPafArt5`, `vencimentoPafArt5_le_vencimentoUteisCpc` |
+
+**21 âncoras literais em `federal/`:** [`verificar_ponte_lean.py`](../verificar_ponte_lean.py) confere **5 âncoras** do CPC em `Prazos.lean` (`arts. 219, 220, 224 caput, § 1º, § 3º`) e **16 âncoras** em `PrazosCodigos.lean` (`CPC arts. 180, 183, 186, 224 § 2º, 229 caput, 229 § 2º, 231, 1.003 § 5º, 1.023`, `Lei 11.419 art. 4º §§ 3º–4º`, `CLT art. 775`, `JEC art. 12-A`, `CPP art. 798`, `Lei 14.365/2022 art. 4º`, `Lei 9.784 art. 66`, `Decreto 70.235 art. 5º`). Isso confere apenas arquivos, linhas e trechos no acervo; **não** prova a adequação jurídica do modelo.
 
 ---
 
-## 2. O que é provado por Kani (`kani`)
+## 2. Refinamento Aeneas (`kernel-lean+aeneas`) e enunciados abertos
 
-O crate `scripts/formal/prazos` contém **4 harnesses `#[kani::proof]`** (inventariados automaticamente em [`NIVEIS.md`](../../../NIVEIS.md), que soma estes 4 harnesses aos 24 de `scripts/formal/src/nucleo.rs`, totalizando **28** harnesses `kani`):
+O subprojeto [`lean-aeneas/Refinamento.lean`](../lean-aeneas/Refinamento.lean) fecha **6/6 teoremas principais de refinamento** para as funções puras de [`nucleo-legal/src/lib.rs`](../nucleo-legal/src/lib.rs) usadas pelo motor de prazos do CPC, elevando a camada `kernel-lean+aeneas` para **52** itens em [`NIVEIS.md`](../../../NIVEIS.md):
+
+1. `de_dias_spec`: `nucleo_legal::de_dias` coincide com `Formal.Prazos.deDias` sem overflow para `|z| ≤ 2^40`;
+2. `pascoa_dias_spec` + `pascoa_dias_domingo` (com `pascoa_gregoriana_spec`): `nucleo_legal::pascoa_dias` coincide com `Formal.Prazos.pascoaDias` e retorna sempre um domingo (`diaSemana = 6`) para `1583..=4099`;
+3. `regra_aplica_em_spec` (com `md_le_spec` e `intervalo_anual_contem_spec`): `regra_aplica_em` (`DataFixa`, `DataUnica`, `MovelPascoa`, `MovelPascoaIntervalo`, `IntervaloAnual`) coincide com `Formal.Prazos.regraAplicaEm`;
+4. `avancar_uteis_spec` (com `contem_dia_spec`, `dia_util_lista_spec` e `proximo_util_lista_spec`): `avancar_uteis_lista` coincide com `Formal.Prazos.avancarUteis` sobre `&[i64]` nas faixas sem overflow;
+5. `vencimento_uteis_cpc_spec`: `vencimento_uteis_cpc_lista` coincide com `Formal.Prazos.vencimentoUteisCpc`;
+6. `vencimento_corridos_prorrogado_spec`: `vencimento_corridos_prorrogado_lista` coincide com `Formal.Prazos.vencimentoCorridosProrrogado`.
+
+**Enunciados abertos em Aeneas (nível `teste`, sem prova de refinamento):**
+
+- [`src/regras.rs`](src/regras.rs) e [`src/regimes_corridos.rs`](src/regimes_corridos.rs) ainda **não** possuem refinamento Aeneas para [`Formal.PrazosCodigos`](../lean/Formal/PrazosCodigos.lean). A lógica específica das 16 regras codificadas em Rust (dobras por código, DJe, modalidades do art. 231, art. 798-A com suspensão de recesso e PAF art. 5º com `proximo_dia_util_apos`) permanece sustentada apenas em nível **`teste`**;
+- Também ficam fora do escopo Aeneas o parser JSON (`src/calendario.rs`), a montagem de `PassoTrilha` (`src/motor.rs`), a CLI (`src/main.rs`) e a camada Python (`prazos_mcp.py`).
+
+---
+
+## 3. Provas Kani (`kani`)
+
+O crate `scripts/formal/prazos` mantém **4 harnesses `#[kani::proof]`** (inventariados automaticamente em [`NIVEIS.md`](../../../NIVEIS.md) junto aos 24 de [`scripts/formal/src/nucleo.rs`](../src/nucleo.rs), totalizando **28** harnesses `kani`):
 
 | Harness | Arquivo | Domínio assumido | Propriedade provada |
 |---|---|---|---|
 | `de_dias_ida_e_volta` | [`src/data.rs`](src/data.rs) | `ano ∈ 1900..=2200`, `mes ∈ 1..=12`, `dia ∈ 1..=31` | Para toda `Data::nova(a, m, d)` válida, `Data::de_dias(data.para_dias()) == data`. |
-| `dias_de_dias_ida_e_volta` | [`src/data.rs`](src/data.rs) | `z ∈ dias(1900-01-01)..=dias(2200-12-31)` | Para todo inteiro `z` na faixa, `Data::de_dias(z).para_dias() == z` e `Data::nova` aceita os componentes reconstruídos. |
-| `pascoa_gregoriana_valida_e_domingo` | [`src/pascoa.rs`](src/pascoa.rs) | `ano ∈ 1583..=2200` | `pascoa_gregoriana(ano)` retorna `Some(d)` com `d.ano == ano`, mês/dia nos limites gregorianos da Páscoa (`22–31/03` ou `01–25/04`) e `d.dia_semana() == 6` (domingo). |
-| `intervalo_anual_contem_extremos` | [`src/calendario.rs`](src/calendario.rs) | `(im, id)` e `(fm, fd)` válidos em `2024` (ano bissexto) | `intervalo_anual_contem(im, id, fm, fd, im, id)` e `intervalo_anual_contem(im, id, fm, fd, fm, fd)` são ambos verdadeiros (inclusive na virada de ano `inicio > fim`). |
-
-Adicionalmente, as funções [`nucleo_legal::dias`](../nucleo-legal/src/lib.rs), `dia_semana` e `data_valida` usadas por `src/data.rs` possuem provas no núcleo compartilhado (`scripts/formal/src/nucleo.rs` em `kani` e [`Refinamento.lean`](../lean-aeneas/Refinamento.lean) em `kernel-lean+aeneas`).
+| `dias_de_dias_ida_e_volta` | [`src/data.rs`](src/data.rs) | `z ∈ dias(1900-01-01)..=dias(2200-12-31)` | Para todo `z` na faixa, `Data::de_dias(z).para_dias() == z` e `Data::nova` aceita os componentes reconstruídos. |
+| `pascoa_gregoriana_valida_e_domingo` | [`src/pascoa.rs`](src/pascoa.rs) | `ano ∈ 1583..=2200` | `pascoa_gregoriana(ano)` retorna `Some(d)` com `d.ano == ano`, mês/dia nos limites gregorianos da Páscoa e `d.dia_semana() == 6`. |
+| `intervalo_anual_contem_extremos` | [`src/calendario.rs`](src/calendario.rs) | `(im, id)` e `(fm, fd)` válidos em `2024` (bissexto) | `intervalo_anual_contem` contém ambos os extremos (inclusive na virada de ano `inicio > fim`). |
 
 ---
 
-## 3. Ponte Aeneas (Rust → Lean)
+## 4. Suíte de testes e ferramentas (`teste` — não é prova formal)
 
-O subprojeto [`lean-aeneas/`](../lean-aeneas/Refinamento.lean) prova, via Charon + Aeneas no kernel do Lean 4 (`kernel-lean+aeneas`), o refinamento de [`nucleo-legal/`](../nucleo-legal/src/lib.rs) — tanto do núcleo anterior (`div_euclid`, `rem_euclid`, `bissexto`, `dias_no_mes`, `data_valida`, `dias`, `somar_meses`, `primeiro_dia_mes_subsequente`, `vacatio_dias`, `em_intervalo_half_open`, `produz_efeitos_em`, intervalos inteiros e `dia_semana`/`proximo_dia_util_fds`/`prazo_corrido_fds`) quanto das funções puras de prazos usadas por `scripts/formal/prazos`:
+Tudo nesta seção pertence ao nível **`teste`** em [`NIVEIS.md`](../../../NIVEIS.md):
 
-- `de_dias_spec`: `de_dias` coincide com `Formal.Prazos.deDias` sem overflow para `|z| ≤ 2^40`;
-- `pascoa_gregoriana_spec`, `pascoa_dias_spec` e `pascoa_dias_domingo`: coincidência de `pascoa_gregoriana`/`pascoa_dias` com `Formal.Prazos.pascoaGregoriana`/`pascoaDias` e garantia universal de `diaSemana = 6` (domingo) para `1583..=4099`;
-- `intervalo_anual_contem_spec` e `regra_aplica_em_spec`: coincidência de `intervalo_anual_contem` e `regra_aplica_em` (`DataFixa`, `DataUnica`, `MovelPascoa`, `MovelPascoaIntervalo`, `IntervaloAnual`) com `Formal.Prazos.intervaloAnualContem` e `regraAplicaEm`;
-- `contem_dia_spec`, `dia_util_lista_spec`, `proximo_util_lista_spec`, `avancar_uteis_spec`, `vencimento_uteis_cpc_spec` e `vencimento_corridos_prorrogado_spec`: equivalência exata entre as funções puras iterativas em Rust sobre `&[i64]` e as funções recursivas de `Formal.Prazos` (`proximoUtil`, `avancarUteis`, `vencimentoUteisCpc`, `vencimentoCorridosProrrogado`) nas faixas sem overflow declaradas.
-
-O parser JSON, a filtragem por `FiltroAbrangencia`, a montagem de `PassoTrilha` em `src/motor.rs` (usando `Vec`/`String`) e a CLI em `src/main.rs` permanecem fora do escopo Aeneas (nível `teste` / apenas cálculo).
-
----
-
-## 4. O que é testado (`teste`)
-
-Tudo abaixo tem nível **`teste`** em [`NIVEIS.md`](../../../NIVEIS.md) e **não é prova formal**:
-
-- **57 vetores reais 2015–2026** ([`vetores-2015-2026.json`](../dados/calendario/vetores-2015-2026.json)): casos nominais e de fronteira contra `nacionais.json` cobrindo todos os anos de 2015 a 2026, todos os 9 feriados nacionais, a entrada em vigor da Lei nº 14.759/2023 (20/11 sem feriado nacional em 2023 vs. com feriado em 2024–2026), o recesso do CPC art. 220 (ausente antes de `2016-03-18`, ativo a partir de `2016-03-18`), os 7 registros da Justiça Federal (Lei nº 5.010/1966, art. 62) e a comparação entre `uteis` e `corridos`.
-- **Testes de propriedade determinísticos em Rust** ([`tests/vetores_e_propriedades.rs`](tests/vetores_e_propriedades.rs)):
-  - `propriedades_deterministicas_calendarios_sinteticos`: gera 240 calendários sintéticos (PRNG `Xorshift64` com semente fixa) e testa 3 pares de entradas por calendário (720 verificações completas das propriedades (a)–(e), além da consistência exata da trilha `ContadoUtil`);
-  - `propriedades_deterministicas_sobre_nacionais_2015_a_2030`: varredura sistemática em datas-chave de 2015 a 2030 e exaustiva para `n ∈ 0..=60` em âncoras representativas com filtro nacional e filtro `JF`.
-- **Testes unitários e de integração em Rust** ([`src/data.rs`](src/data.rs), [`src/pascoa.rs`](src/pascoa.rs), [`src/motor.rs`](src/motor.rs), [`tests/calendario.rs`](tests/calendario.rs), [`tests/cli.rs`](tests/cli.rs)): parsing/formatação ISO, Páscoa 2015–2026, rejeição de campos desconhecidos, vigência, virada de ano, calendário patológico (`JANELA_MAX = 400`) e CLI (`calcular` e `lote`).
-- **Conferência diferencial Rust × Lean** ([`conferir_prazos_rust_lean.py`](../conferir_prazos_rust_lean.py) + [`test_prazos_rust_lean.py`](../testes/test_prazos_rust_lean.py)): executa `prazos lote` em Rust e `lake exe --quiet prazos_vetores` em Lean sobre os 57 vetores, compara `comeco_efetivo`, `inicio_contagem` e `vencimento` contra `esperado`, e confere 100% de `trilha` e `ids_normas_puladas` contra uma expansão independente do calendário em Python (incluindo testes negativos de mutação por 1 dia).
-- **Validador de schema e fontes** ([`validar_calendario.py`](../validar_calendario.py) + [`test_calendario.py`](../testes/test_calendario.py)): valida `schema.json` (Draft 2020-12) e `nacionais.json`, incluindo `sha256_trecho` e busca literal do trecho em `arquivo_corpus`.
+- **57 vetores reais 2015–2026** ([`vetores-2015-2026.json`](../dados/calendario/vetores-2015-2026.json)) conferidos entre `esperado`, `prazos lote` (Rust), `lake exe --quiet prazos_vetores` (Lean, [`PrazosMain.lean`](../lean/PrazosMain.lean)) e expansão independente em Python por [`conferir_prazos_rust_lean.py`](../conferir_prazos_rust_lean.py) com **0 divergências** (cobrindo 100% de `trilha` e `ids_normas_puladas`, além de testes negativos de mutação em [`test_prazos_rust_lean.py`](../testes/test_prazos_rust_lean.py));
+- **31 vetores de regras por código** ([`vetores-codigos.json`](../dados/calendario/vetores-codigos.json)), conferidos em Rust por [`tests/regras_codigos.rs`](tests/regras_codigos.rs) e em Python por [`test_regras_codigos.py`](../testes/test_regras_codigos.py);
+- **720 amostras sintéticas + varredura 2015–2030** ([`tests/vetores_e_propriedades.rs`](tests/vetores_e_propriedades.rs)): 240 calendários sintéticos × 3 pares (720 verificações completas das propriedades (a)–(e) e consistência da trilha) + varredura sistemática 2015–2030 em `nacionais.json` e equivalência `nucleo_legal` × `motor.rs` sobre os 57 vetores;
+- **29 testes Rust** no crate `prazos` (`11` unitários em `src/` + `8` em [`tests/calendario.rs`](tests/calendario.rs) + `2` em [`tests/cli.rs`](tests/cli.rs) + `4` em [`tests/regras_codigos.rs`](tests/regras_codigos.rs) + `4` em [`tests/vetores_e_propriedades.rs`](tests/vetores_e_propriedades.rs)), com **`ohmyrust gate --cwd scripts/formal/prazos` PASS**;
+- **Validadores e coletores determinísticos:**
+  - [`validar_calendario.py`](../validar_calendario.py): valida [`schema.json`](../dados/calendario/schema.json), [`regras-schema.json`](../dados/calendario/regras-schema.json), os 4 arquivos de calendário e `regras-codigos.json`, `sha256_trecho` e texto literal em `arquivo_corpus`;
+  - [`coletar_atos_tribunais.py`](../coletar_atos_tribunais.py): adaptadores dedicados para os 12 tribunais prioritários com exigência estrita de domínio `*.jus.br`, trecho literal e `sha256_trecho`, mais checagem offline `--conferir`;
+- **API Python, CLI, MCP stdio e HTTP loopback ([`prazos_mcp.py`](../prazos_mcp.py)):**
+  - Funções `calcular_prazo`, `servir_mcp_stdio` (JSON-RPC 2.0 sobre NDJSON e `Content-Length`) e `criar_servidor_http` (restrito por validação a loopback `127.0.0.1` / `::1` / `localhost`, com `/health` e `POST /calcular_prazo`);
+  - Inclui automaticamente em toda resposta o bloco `garantias` (referenciando `NIVEIS.md` e declarando `nao_eh_prova_formal_do_caso_concreto: true`) e `avisos_pendencia` consultados em `pendentes/*.json` sempre que a consulta envolve UF, município ou tribunal com cobertura pendente.
 
 ---
 
-## 5. O que é dado com fonte oficial (não é prova)
+## 5. Dados com fonte oficial (não é prova formal)
 
-Os arquivos em [`scripts/formal/dados/calendario/`](../dados/calendario/nacionais.json) são **dados curados com fonte oficial**, **não** uma prova formal:
+### 5.1. Calendários curados (264 registros nos 4 arquivos validados)
 
-- [`schema.json`](../dados/calendario/schema.json): JSON Schema Draft 2020-12 com `additionalProperties: false` em todos os objetos, aceitando 5 tipos de regra (`data_fixa`, `data_unica`, `movel_pascoa`, `movel_pascoa_intervalo`, `intervalo_anual`) e 5 escopos (`nacional`, `uf`, `municipio_ibge`, `tribunal`, `orgao_comarca`).
-- [`nacionais.json`](../dados/calendario/nacionais.json): **17 registros**, todos com `urn_lexml`, `artigo`, `link_oficial` do Planalto, `trecho` literal, `sha256_trecho` e `arquivo_corpus` verificado contra `federal/`:
-  - **9 feriados nacionais** (`escopo: "nacional"`, `codigo: "BR"`, `tipo: "feriado"`): 01/01, 21/04, 01/05, 07/09, 02/11, 15/11 e 25/12 ([Lei nº 662/1949](../../../federal/br-federal-lei-1949-04-06-662.md) c/c [Lei nº 10.607/2002](../../../federal/br-federal-lei-2002-12-19-10607.md)), 12/10 ([Lei nº 6.802/1980](../../../federal/br-federal-lei-1980-06-30-6802.md)) e 20/11 ([Lei nº 14.759/2023](../../../federal/br-federal-lei-2023-12-21-14759.md), `vigente_de: 2023-12-22`);
-  - **1 suspensão processual nacional** (`escopo: "nacional"`, `codigo: "BR"`, `tipo: "suspensao"`): recesso forense de 20/12 a 20/01 ([CPC, art. 220](../../../federal/br-federal-lei-2015-03-16-13105.md), `vigente_de: 2016-03-18`);
-  - **7 registros da Justiça Federal e Tribunais Superiores** (`escopo: "tribunal"`, `codigo: "JF"`): [Lei nº 5.010/1966, art. 62, I a IV](../../../federal/br-federal-lei-1966-05-30-5010.md) — recesso 20/12–06/01, Semana Santa (quarta-feira a Domingo de Páscoa), segunda e terça de Carnaval, 11/08, 01/11, 02/11 e 08/12 (`vigente_de: 1979-12-06` para 08/12).
+Validados integralmente por `python3 scripts/formal/validar_calendario.py --conferir`:
 
-**Por que Carnaval, Corpus Christi e Sexta-Feira da Paixão não entram em `escopo: "nacional"`:**
+| Arquivo | Registros | Cobertura verificada | Observações e fonte |
+|---|---:|---|---|
+| [`nacionais.json`](../dados/calendario/nacionais.json) | **17** | Nacional (`BR`) + Justiça Federal (`JF`) | 9 feriados nacionais, 1 suspensão nacional (CPC art. 220, `vigente_de: 2016-03-18`) e 7 registros da Justiça Federal (Lei nº 5.010/1966, art. 62, I–IV). Todos os 17 com `arquivo_corpus` em `federal/`. |
+| [`estaduais.json`](../dados/calendario/estaduais.json) | **85** | **27/27 UFs** | Todas as 27 unidades federativas cobertas ([`pendentes/estaduais.json`](../dados/calendario/pendentes/estaduais.json) com `pendentes: []`). 11 registros apontam `arquivo_corpus` em `estaduais/`; 74 trazem link oficial e trecho com `arquivo_corpus: null`. |
+| [`municipais-capitais.json`](../dados/calendario/municipais-capitais.json) | **69** | **19/27 localidades** (18 capitais + DF `5300108`) | 10 registros com `arquivo_corpus` em `municipais/`/`estaduais/DF/`; 59 com `arquivo_corpus: null`. **8 capitais pendentes** em [`pendentes/municipais-capitais.json`](../dados/calendario/pendentes/municipais-capitais.json) e **4 capitais parciais** (detalhadas na Seção 6). |
+| [`tribunais.json`](../dados/calendario/tribunais.json) | **93** | **10/12 tribunais prioritários** | 93 atos oficiais em domínios `*.jus.br` (`STF`, `STJ`, `TST`, `TJSP`, `TJMG`, `TRF1`, `TRF2`, `TRF4`, `TRF5`, `TRF6`), conferidos por `coletar_atos_tribunais.py --conferir`, todos com `arquivo_corpus: null`. **2 tribunais pendentes** em [`pendentes/tribunais.json`](../dados/calendario/pendentes/tribunais.json): `TJRJ` (`erro_tls`) e `TRF3` (`timeout`). |
+| **Total** | **264** | 4 arquivos em `dados/calendario/` | Zero registros sem URL oficial, trecho literal ou `sha256_trecho` válido. |
 
-Nos termos do art. 1º, I, da [Lei nº 9.093/1995](../../../federal/br-federal-lei-1995-09-12-9093.md), são feriados civis apenas os declarados em lei federal (além da data magna estadual). Não existe lei federal que declare a terça-feira de Carnaval ou Corpus Christi como feriados nacionais gerais. A Sexta-Feira da Paixão é feriado religioso municipal quando prevista em lei do Município (Lei nº 9.093/1995, art. 2º). No âmbito judiciário federal, Carnaval (segunda e terça-feira) e Semana Santa (quarta-feira a Domingo de Páscoa, incluindo a Sexta-Feira da Paixão) são feriados exclusivamente por força da Lei nº 5.010/1966, art. 62, II e III (`escopo: "tribunal", codigo: "JF"`). Nos Estados, Municípios e demais tribunais, dependem de legislação local ou ato próprio do tribunal — que ficam fora da 1ª onda.
+### 5.2. Catálogo de regras por código e leis federais correlatas
 
----
-
-## 6. O que é apenas cálculo (sem prova formal)
-
-As camadas abaixo executam cálculo e formatação determinística sem prova formal nem refinamento Aeneas:
-
-- **Parser e filtragem de calendário** ([`src/calendario.rs`](src/calendario.rs)): leitura JSON via `serde_json`, validação de campos/formatos e filtragem por `vigente_de`/`vigente_ate` e `FiltroAbrangencia` (`incluir_nacional`, `ufs`, `municipios_ibge`, `tribunais`, `orgaos_comarcas`).
-- **Montagem da trilha auditável** ([`src/motor.rs`](src/motor.rs)): registro dos passos `ProrrogacaoComeco`, `Pulado`, `ContadoUtil`, `ContadoCorrido` e `ProrrogacaoVencimento` com `MotivoNaoUtil` e `Norma`.
-- **Interface de linha de comando** ([`src/main.rs`](src/main.rs)): parsing de flags e subcomandos `prazos calcular` (JSON) e `prazos lote` (JSONL via stdin/stdout).
-
----
-
-## 7. O que fica FORA desta 1ª onda (escopo das próximas ondas)
-
-Esta 1ª onda cobre exclusivamente prazos genéricos em dias úteis e corridos do CPC (arts. 219, 220 e 224 caput, § 1º e § 3º) com calendário nacional + Justiça Federal. Ficam **explicitamente fora**:
-
-- **Calendários locais e judiciários:** feriados estaduais das 27 UFs, feriados municipais (capitais e demais municípios) e atos/portarias/resoluções de tribunais além da Lei nº 5.010/1966 (incluindo indisponibilidades de sistema e suspensões locais);
-- **Dispositivos do CPC ainda não codificados como regras:**
-  - **art. 229** (prazo em dobro para litisconsortes com diferentes procuradores, em autos físicos);
-  - **art. 180** (prazo em dobro para o Ministério Público);
-  - **art. 183** (prazo em dobro para a Fazenda Pública);
-  - **art. 186** (prazo em dobro para a Defensoria Pública);
-  - **art. 231** (termo inicial do prazo conforme o meio de citação ou intimação);
-  - **art. 224, § 2º** c/c **Lei nº 11.419/2006, art. 4º** (data de disponibilização no Diário de Justiça Eletrônico vs. publicação no primeiro dia útil seguinte);
-  - **art. 1.003, § 5º** (prazo recursal uniforme de 15 dias, exceto embargos de declaração);
-  - **art. 1.023** (prazo de 5 dias para embargos de declaração);
-- **Outros regimes processuais e administrativos:**
-  - **CLT** (art. 775);
-  - **Juizados Especiais Cíveis — JEC** (Lei nº 9.099/1995, art. 12-A);
-  - **CPP** (arts. 798 e 798-A);
-  - **Processo Administrativo Federal** (Lei nº 9.784/1999, art. 66);
-  - **PAF — Processo Administrativo Fiscal** (Decreto nº 70.235/1972, art. 5º).
+- **[`regras-codigos.json`](../dados/calendario/regras-codigos.json) (16 regras codificadas):** validadas contra [`regras-schema.json`](../dados/calendario/regras-schema.json), todas com dispositivo literal, intervalo de linhas e `sha256_trecho` conferido em `federal/`:
+  - **CPC (10 regras):** `cpc-geral-dias-uteis` (arts. 219 e 224), `cpc-art-229-dobra-litisconsortes`, `cpc-art-180-dobra-mp`, `cpc-art-183-dobra-fazenda`, `cpc-art-186-dobra-defensoria`, `cpc-art-224-par2-dje`, `lei-11419-art-4-dje`, `cpc-art-231-termo-inicial`, `cpc-art-1003-par5-recursos` (15 dias), `cpc-art-1023-embargos-declaracao` (5 dias);
+  - **Trabalhista e Juizados (2 regras):** `clt-art-775-dias-uteis` (CLT art. 775), `jec-art-12-a-dias-uteis` (Lei nº 9.099/1995 art. 12-A);
+  - **Penal (2 regras):** `cpp-art-798-dias-corridos` (CPP art. 798), `cpp-art-798-a-suspensao-recesso` (CPP art. 798-A / Lei nº 14.365/2022);
+  - **Administrativo e Fiscal (2 regras):** `lei-9784-art-66-dias-corridos` (Lei nº 9.784/1999 art. 66), `paf-dec-70235-art-5-dias-corridos` (Decreto nº 70.235/1972 art. 5º).
+- **5 leis federais correlatas incorporadas em `federal/`:**
+  1. [Lei nº 605/1949](../../../federal/br-federal-lei-1949-01-05-605.md) (repouso semanal remunerado e feriados);
+  2. [Lei nº 1.408/1951](../../../federal/br-federal-lei-1951-08-09-1408.md) (prorrogação de vencimento de prazos judiciais);
+  3. [Lei nº 4.737/1965](../../../federal/br-federal-lei-1965-07-15-4737.md) (Código Eleitoral, art. 380 — feriado nacional em eleições);
+  4. [Lei nº 6.741/1979](../../../federal/br-federal-lei-1979-12-05-6741.md) (nova redação ao art. 62, IV, da Lei nº 5.010/1966);
+  5. [Lei nº 9.335/1996](../../../federal/br-federal-lei-1996-12-10-9335.md) (inclui inciso III no art. 1º da Lei nº 9.093/1995).
 
 ---
 
-## 8. Mapa literal de leis faltantes no corpus para as próximas ondas
+## 6. Mapa exato do que ainda falta (Onda 3+)
 
-Levantamento objetivo do acervo atual para orientar a coleta das próximas ondas:
+Levantamento objetivo das lacunas técnicas e normativas remanescentes após a 2ª onda:
 
-### 8.1. Normas federais correlatas
-
-- **Presentes em `federal/` (24 normas-base):** as principais leis federais de prazos e calendário nacional já estão no acervo — incluindo CPC (Lei nº 13.105/2015), CLT, JEC (Lei nº 9.099/1995), CPP, Lei nº 9.784/1999, Decreto nº 70.235/1972, Lei nº 11.419/2006, Lei nº 14.133/2021, Código Civil, CTN, LINDB, LC nº 95/1998, Lei nº 11.101/2005, Lei nº 5.010/1966, Lei nº 662/1949, Lei nº 6.802/1980, Lei nº 9.093/1995, Lei nº 10.607/2002, Lei nº 14.759/2023, Lei nº 14.939/2024, entre outras.
-- **Faltantes em `federal/` (5 normas correlatas):**
-  1. **Lei nº 6.741/1979** (dá nova redação ao art. 62, IV, da Lei nº 5.010/1966);
-  2. **Lei nº 9.335/1996** (inclui o inciso III no art. 1º da Lei nº 9.093/1995);
-  3. **Lei nº 4.737/1965** (Código Eleitoral, art. 380 — feriado nacional na data de eleições gerais);
-  4. **Lei nº 605/1949** (repouso semanal remunerado e feriados civis e religiosos);
-  5. **Lei nº 1.408/1951** (prorrogação de vencimento de prazos judiciais).
-
-### 8.2. Normas estaduais e distritais (27 UFs)
-
-- **9 UFs com menção inicial a feriado/Data Magna no corpus, pendente de curadoria:** `AP`, `BA`, `CE`, `GO`, `MG`, `RR`, `RS`, `SE`, `SP`.
-- **18 UFs sem lei de feriado estadual ou Data Magna identificada no corpus:** `AC`, `AL`, `AM`, `DF`, `ES`, `MA`, `MS`, `MT`, `PA`, `PB`, `PE`, `PI`, `PR`, `RJ`, `RN`, `RO`, `SC`, `TO`.
-- **5 entes sem `br-*-constituicao-*.md` curada:** `BA`, `DF`, `ES`, `PR`, `SP` (`BA`, `ES`, `PR` e `SP` sem arquivo de Constituição Estadual em `estaduais/`; o `DF` possui [`estaduais/DF/br-df-lei-organica-1993-06-08.md`](../../../estaduais/DF/br-df-lei-organica-1993-06-08.md) com nota de consolidação parcial e sem lei distrital de feriados).
-
-### 8.3. Normas municipais (26 capitais + DF)
-
-- **Com leis de feriado municipal no corpus (1 capital):** apenas São Paulo (`3550308`).
-- **Com pasta em `municipais/`, mas 0 leis de feriado no corpus (15 capitais):** `1100205` (Porto Velho), `1302603` (Manaus), `1400100` (Boa Vista), `2304400` (Fortaleza), `2408102` (Natal), `2507507` (João Pessoa), `2611606` (Recife), `2704302` (Maceió), `2800308` (Aracaju), `2927408` (Salvador), `3106200` (Belo Horizonte), `3205309` (Vitória), `4106902` (Curitiba), `4314902` (Porto Alegre), `5208707` (Goiânia).
-- **Sem pasta em `municipais/` (10 capitais):** `1200401` (Rio Branco), `1501402` (Belém), `1600303` (Macapá), `1721000` (Palmas), `2111300` (São Luís), `2211001` (Teresina), `3304557` (Rio de Janeiro), `4205407` (Florianópolis), `5002704` (Campo Grande), `5103403` (Cuiabá). Brasília (`5300108`) segue normas distritais em `estaduais/DF/`.
-
-### 8.4. Atos de tribunais
-
-- Portarias, provimentos e resoluções de calendário forense, suspensão de expediente e indisponibilidade de sistemas eletrônicos (STF, STJ, CNJ, TRFs 1–6 e TJs) ainda estão **totalmente ausentes** do corpus.
+1. **Refinamento Aeneas e conferência diferencial de `PrazosCodigos`:**
+   - Estender [`nucleo-legal/`](../nucleo-legal/src/lib.rs) e [`Refinamento.lean`](../lean-aeneas/Refinamento.lean) para cobrir [`src/regras.rs`](src/regras.rs) e [`src/regimes_corridos.rs`](src/regimes_corridos.rs) em correspondência com [`Formal/PrazosCodigos.lean`](../lean/Formal/PrazosCodigos.lean);
+   - Adicionar conferência diferencial Rust × Lean sobre os 31 vetores de [`vetores-codigos.json`](../dados/calendario/vetores-codigos.json) (hoje apenas os 57 vetores CPC em `vetores-2015-2026.json` são cruzados entre Rust e Lean).
+2. **Capitais e municípios brasileiros ([`pendentes/municipais-capitais.json`](../dados/calendario/pendentes/municipais-capitais.json)):**
+   - **8 capitais pendentes** (sem leis municipais obtidas em portal `.leg.br`/`.gov.br` na 2ª onda):
+     - `1501402` Belém (PA);
+     - `1600303` Macapá (AP);
+     - `1721000` Palmas (TO);
+     - `2211001` Teresina (PI);
+     - `2927408` Salvador (BA);
+     - `3106200` Belo Horizonte (MG);
+     - `5002704` Campo Grande (MS);
+     - `5103403` Cuiabá (MT);
+   - **4 capitais com cobertura parcial** em [`municipais-capitais.json`](../dados/calendario/municipais-capitais.json) (feriado da Lei Orgânica / DOM coberto, mas leis municipais complementares sem texto integral recuperado): `2111300` São Luís (MA), `2611606` Recife (PE), `2800308` Aracaju (SE) e `5208707` Goiânia (GO);
+   - **Demais municípios brasileiros** além das 26 capitais + DF.
+3. **Tribunais ([`pendentes/tribunais.json`](../dados/calendario/pendentes/tribunais.json)):**
+   - **2 tribunais prioritários pendentes:** `TJRJ` (`erro_tls` — cadeia de certificados incompleta no servidor) e `TRF3` (`timeout` no ambiente de coleta);
+   - Demais TJs (24 UFs além de SP, RJ e MG), TRTs (1ª a 24ª Regiões), TREs e TJMs, além de atos por comarca/órgão (`escopo: "orgao_comarca"`) e indisponibilidades diárias de PJe/eproc.
+4. **Ingestão no acervo `.md`:**
+   - Curadoria em Markdown dos textos integrais das normas hoje referenciadas com `arquivo_corpus: null` (74 registros em `estaduais.json`, 59 em `municipais-capitais.json` e 93 atos em `tribunais.json`);
+   - Constituições Estaduais ainda ausentes em `estaduais/`: `BA`, `ES`, `PR` e `SP` (o `DF` possui [`estaduais/DF/br-df-lei-organica-1993-06-08.md`](../../../estaduais/DF/br-df-lei-organica-1993-06-08.md)).
+5. **Cruzamento empírico com decisões do DJEN / DataJud (Onda 3+):**
+   - Eventual comparação com certidões de tempestividade e decisões em bases públicas (DJEN/DataJud) deve ser reportada exclusivamente como **"divergência aritmética"** entre a contagem mecânica e o registro observado, **nunca** como prova jurídica nem revisão automática de decisão judicial.
 
 ---
 
-## 9. Comandos de reprodução completos
+## 7. Comandos de reprodução completos
 
 Todos os comandos abaixo partem da raiz do repositório:
 
 ```sh
-# 1. Validar schema e fontes oficiais do calendário
+# 1. Validar schemas, 4 arquivos de calendário e regras-codigos.json
 python3 scripts/formal/validar_calendario.py --conferir
 
-# 2. Compilar e rodar testes unitários, de propriedades e CLI do crate prazos
+# 2. Validar offline os atos dos tribunais prioritários (*.jus.br + pendentes/tribunais.json)
+python3 scripts/formal/coletar_atos_tribunais.py --conferir
+
+# 3. Compilar e rodar os 29 testes Rust do crate prazos (unitários, calendário, regras, propriedades e CLI)
 cargo build --release --locked --manifest-path scripts/formal/prazos/Cargo.toml
 cargo test --release --locked --manifest-path scripts/formal/prazos/Cargo.toml
 
-# 3. Exemplo de execução da CLI (unitário e lote)
+# 4. Exemplos da CLI Rust (diretório completo de calendários e regra normativa)
 scripts/formal/prazos/target/release/prazos calcular \
   --comeco 2026-04-18 --dias 3 --regime uteis \
-  --calendario scripts/formal/dados/calendario/nacionais.json
+  --calendario-dir scripts/formal/dados/calendario
+scripts/formal/prazos/target/release/prazos calcular \
+  --comeco 2026-05-04 --codigo cpc-art-183 --dias 15 --uf SP --tribunal TJSP \
+  --calendario-dir scripts/formal/dados/calendario
 
-# 4. Lean 4: compilar Formal.Prazos e prazos_vetores, e rodar checagens do kernel
+# 5. Exemplos de prazos_mcp.py (CLI JSON com garantias, MCP stdio e servidor HTTP loopback)
+python3 scripts/formal/prazos_mcp.py calcular \
+  --data 2026-05-04 --n 15 --codigo cpc-art-183 --uf SP --tribunal TJSP
+python3 scripts/formal/prazos_mcp.py mcp
+python3 scripts/formal/prazos_mcp.py http --host 127.0.0.1 --port 8765
+
+# 6. Lean 4: compilar Formal.Prazos e Formal.PrazosCodigos, e auditar kernel/ponte
 (cd scripts/formal/lean && lake build)
 (cd scripts/formal/lean && lake env leanchecker --fresh Formal)
 (cd scripts/formal/lean && lake check)
 (cd scripts/formal/lean && lake comparator)
 python3 scripts/formal/verificar_ponte_lean.py
 
-# 5. Conferência diferencial Rust × Lean sobre os 57 vetores 2015–2026
+# 7. Refinamento Aeneas (requer binários charon/aeneas na revisão de lean-aeneas/lakefile.toml)
+AENEAS_DIR=/caminho/do/release/aeneas python3 scripts/formal/lean-aeneas/gerar.py --conferir
+(cd scripts/formal/lean-aeneas && lake build)
+
+# 8. Conferência diferencial Rust × Lean sobre os 57 vetores 2015–2026
 python3 scripts/formal/conferir_prazos_rust_lean.py --conferir
 
-# 6. Harnesses Kani (requer kani-verifier 0.68.0 instalado)
+# 9. Harnesses Kani (requer kani-verifier 0.68.0 instalado)
 cargo kani --manifest-path scripts/formal/prazos/Cargo.toml
 
-# 7. Suíte Python (calendário, conferência Rust × Lean, níveis e documentação)
+# 10. Suíte Python completa de prazos, níveis, contagens e documentação
 python3 -m unittest \
+  scripts/formal/testes/test_niveis.py \
   scripts/formal/testes/test_calendario.py \
-  scripts/formal/testes/test_prazos_rust_lean.py \
-  scripts/formal/testes/test_niveis.py -v
+  scripts/formal/testes/test_calendario_estaduais.py \
+  scripts/formal/testes/test_calendario_municipais.py \
+  scripts/formal/testes/test_atos_tribunais.py \
+  scripts/formal/testes/test_regras_codigos.py \
+  scripts/formal/testes/test_prazos_mcp.py \
+  scripts/formal/testes/test_prazos_rust_lean.py -v
 python3 scripts/formal/gerar_niveis.py --conferir
+python3 scripts/formal/exportar_erros.py --conferir
 python3 scripts/formal/testes/conferir_docs.py
 
-# 8. Lints e portão Rust
+# 11. Lints e portão Rust
 ohmyrust gate --cwd scripts/formal/prazos
 ```
 

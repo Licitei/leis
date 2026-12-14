@@ -72,10 +72,10 @@
       "cvc5": 5,
       "kani": 28,
       "conferido-na-fonte": 8,
-      "teste": 49,
+      "teste": 51,
       "revisado-por-ia": 0
     },
-    "total_itens": 532
+    "total_itens": 534
   },
   "itens": [
     {
@@ -4775,6 +4775,22 @@
       "nivel": "teste",
       "prova": false,
       "fonte": "scripts/formal/conferir_prazos_rust_lean.py"
+    },
+    {
+      "id": "coletar_atos_tribunais.py",
+      "nome": "coletar_atos_tribunais.py",
+      "categoria": "ferramenta",
+      "nivel": "teste",
+      "prova": false,
+      "fonte": "scripts/formal/coletar_atos_tribunais.py"
+    },
+    {
+      "id": "prazos_mcp.py",
+      "nome": "prazos_mcp.py",
+      "categoria": "ferramenta",
+      "nivel": "teste",
+      "prova": false,
+      "fonte": "scripts/formal/prazos_mcp.py"
     }
   ]
 }

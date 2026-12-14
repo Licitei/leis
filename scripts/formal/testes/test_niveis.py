@@ -50,6 +50,8 @@ def _copiar_esqueleto(dest: Path) -> None:
         "scripts/formal/testes/mutacao_lean.py",
         "scripts/formal/validar_calendario.py",
         "scripts/formal/conferir_prazos_rust_lean.py",
+        "scripts/formal/coletar_atos_tribunais.py",
+        "scripts/formal/prazos_mcp.py",
         "scripts/formal/lean-aeneas/Refinamento.lean",
         "scripts/formal/avaliacao/verificados.jsonl",
     ):
@@ -138,6 +140,15 @@ class TestInventarioReal(unittest.TestCase):
         self.assertEqual(por_id["prazos"]["nivel"], "teste")
         self.assertEqual(por_id["validar_calendario.py"]["nivel"], "teste")
         self.assertEqual(por_id["conferir_prazos_rust_lean.py"]["nivel"], "teste")
+        self.assertEqual(por_id["coletar_atos_tribunais.py"]["nivel"], "teste")
+        self.assertEqual(por_id["prazos_mcp.py"]["nivel"], "teste")
+        self.assertEqual(por_id["Prazos.avancarUteis_eh_dia_util"]["nivel"], "kernel-lean")
+        self.assertEqual(por_id["PrazosCodigos.prazoDobradoCpc_eq_2n"]["nivel"], "kernel-lean")
+        self.assertEqual(por_id["Refinamento.de_dias_spec"]["nivel"], "kernel-lean+aeneas")
+        self.assertEqual(por_id["Refinamento.vencimento_uteis_cpc_spec"]["nivel"], "kernel-lean+aeneas")
+        self.assertEqual(dados["resumo"]["por_nivel"]["kernel-lean"], 390)
+        self.assertEqual(dados["resumo"]["por_nivel"]["kernel-lean+aeneas"], 52)
+        self.assertEqual(dados["resumo"]["por_nivel"]["teste"], 51)
         # 28 harnesses Kani (24 em nucleo.rs + 4 em prazos/src/*.rs)
         self.assertEqual(por_id["escalar_centimos_constantes_exato"]["nivel"], "kani")
         self.assertEqual(por_id["de_dias_ida_e_volta"]["nivel"], "kani")
