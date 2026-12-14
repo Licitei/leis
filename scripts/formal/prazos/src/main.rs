@@ -10,6 +10,7 @@ use serde::Deserialize;
 use prazos::calendario::{Calendario, FiltroAbrangencia};
 use prazos::data::Data;
 use prazos::motor::{calcular_prazo, Regime};
+use prazos::regras::{calcular_prazo_codigo, CodigoRegra, ModalidadeArt231, OpcoesCodigo};
 
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -49,6 +50,8 @@ fn executar_calcular(args: &mut impl Iterator<Item = String>) -> Result<(), Stri
     let mut comeco: Option<Data> = None;
     let mut dias: Option<u32> = None;
     let mut regime: Option<Regime> = None;
+    let mut codigo_arg: Option<(CodigoRegra, Option<ModalidadeArt231>)> = None;
+    let mut opcoes = OpcoesCodigo::default();
     let mut calendario_path: Option<PathBuf> = None;
     let mut filtro = FiltroAbrangencia::nacional();
 
@@ -77,6 +80,34 @@ fn executar_calcular(args: &mut impl Iterator<Item = String>) -> Result<(), Stri
                     _ => return Err(format!("regime inválido '{valor}': use uteis ou corridos")),
                 });
             }
+            "--codigo" => {
+                let valor = proximo_valor(args, "--codigo")?;
+                let parsed = CodigoRegra::de_id(&valor)
+                    .ok_or_else(|| format!("código de regra desconhecido: '{valor}'"))?;
+                codigo_arg = Some(parsed);
+            }
+            "--modalidade" => {
+                let valor = proximo_valor(args, "--modalidade")?;
+                let mod231 = ModalidadeArt231::de_str(&valor)
+                    .ok_or_else(|| format!("modalidade inválida para --modalidade: '{valor}'"))?;
+                opcoes.modalidade_art231 = Some(mod231);
+            }
+            "--autos-eletronicos" => {
+                opcoes.autos_fisicos = false;
+            }
+            "--dobra" => {
+                opcoes.dobra = true;
+            }
+            "--dje" => {
+                let valor = proximo_valor(args, "--dje")?;
+                opcoes.disponibilizacao_dje = Some(
+                    Data::de_iso(&valor)
+                        .ok_or_else(|| format!("data inválida em --dje: '{valor}'"))?,
+                );
+            }
+            "--excecao-798-a" => {
+                opcoes.excecao_cpp_798_a = true;
+            }
             "--calendario" => {
                 calendario_path = Some(PathBuf::from(proximo_valor(args, "--calendario")?));
             }
@@ -100,9 +131,21 @@ fn executar_calcular(args: &mut impl Iterator<Item = String>) -> Result<(), Stri
     }
 
     let comeco = comeco.ok_or_else(|| "argumento obrigatório ausente: --comeco".to_owned())?;
+    let calendario = ler_calendario(calendario_path.as_ref())?;
+
+    if let Some((regra, mod_embutida)) = codigo_arg {
+        if opcoes.modalidade_art231.is_none() {
+            opcoes.modalidade_art231 = mod_embutida;
+        }
+        let resultado = calcular_prazo_codigo(regra, comeco, dias, opcoes, &calendario, &filtro)
+            .map_err(|e| e.to_string())?;
+        let json = serde_json::to_string_pretty(&resultado).map_err(|e| e.to_string())?;
+        println!("{json}");
+        return Ok(());
+    }
+
     let dias = dias.ok_or_else(|| "argumento obrigatório ausente: --dias".to_owned())?;
     let regime = regime.ok_or_else(|| "argumento obrigatório ausente: --regime".to_owned())?;
-    let calendario = ler_calendario(calendario_path.as_ref())?;
 
     let resultado =
         calcular_prazo(comeco, dias, regime, &calendario, &filtro).map_err(|e| e.to_string())?;
@@ -159,7 +202,7 @@ fn executar_lote(args: &mut impl Iterator<Item = String>) -> Result<(), String> 
 
 const fn uso() -> &'static str {
     "Uso:
-  prazos calcular --comeco YYYY-MM-DD --dias N --regime uteis|corridos [--calendario PATH] [--tribunal COD] [--uf UF] [--municipio IBGE] [--orgao COD] [--sem-nacional]
+  prazos calcular --comeco YYYY-MM-DD [--dias N] [--regime uteis|corridos | --codigo REGRA] [--modalidade MOD] [--autos-eletronicos] [--dobra] [--dje YYYY-MM-DD] [--excecao-798-a] [--calendario PATH] [--tribunal COD] [--uf UF] [--municipio IBGE] [--orgao COD] [--sem-nacional]
   prazos lote [--calendario PATH]"
 }
 

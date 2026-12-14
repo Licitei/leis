@@ -1,0 +1,456 @@
+{
+  "versao_schema": 1,
+  "descricao": "Catálogo regra-dado de contagem de prazos processuais e administrativos (CPC, Lei 11.419/2006, CLT, JEC, CPP, Lei 9.784/1999 e Decreto 70.235/1972) com âncora literal e SHA-256 no corpus federal/.",
+  "regras": [
+    {
+      "id": "cpc-geral-dias-uteis",
+      "codigo": "cpc",
+      "nome": "Regra geral de contagem em dias úteis no CPC (exclusão do começo e inclusão do vencimento)",
+      "regime": "uteis",
+      "multiplicador": 1,
+      "prazo_padrao_dias": null,
+      "regras_especiais": {
+        "exclui_comeco": true,
+        "inclui_vencimento": true,
+        "prorroga_comeco": true,
+        "prorroga_vencimento": true,
+        "suspensao_recesso_20_12_20_01": true
+      },
+      "norma": {
+        "urn_lexml": "urn:lex:br:federal:lei:2015-03-16;13105",
+        "artigo": "art. 219, caput; art. 224, caput e § 1º",
+        "link_oficial": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm",
+        "arquivo_corpus": "federal/br-federal-lei-2015-03-16-13105.md",
+        "linha_inicio": 2387,
+        "linha_fim": 2393,
+        "trecho": "Art. 224. Salvo disposição em contrário, os prazos serão contados excluindo o dia do começo e incluindo o dia do vencimento.\n\n§ 1º Os dias do começo e do vencimento do prazo serão protraídos para o primeiro dia útil seguinte, se coincidirem com dia em que o expediente forense for encerrado antes ou iniciado depois da hora normal ou houver indisponibilidade da comunicação eletrônica.\n\n§ 2º Considera-se como data de publicação o primeiro dia útil seguinte ao da disponibilização da informação no Diário da Justiça eletrônico.\n\n§ 3º A contagem do prazo terá início no primeiro dia útil que seguir ao da publicação.",
+        "sha256_trecho": "f7c6eca597582dbd5424146c7da8fa0128899f5a364b499def455ea48125a4d8"
+      },
+      "vigente_de": "2016-03-18",
+      "observacao": "Combinado com CPC art. 219 (somente dias úteis) e art. 220 (recesso 20/12 a 20/01)."
+    },
+    {
+      "id": "cpc-art-229-dobra-litisconsortes",
+      "codigo": "cpc",
+      "nome": "Prazo em dobro para litisconsortes com procuradores distintos em autos físicos",
+      "regime": "uteis",
+      "multiplicador": 2,
+      "prazo_padrao_dias": null,
+      "regras_especiais": {
+        "exclui_comeco": true,
+        "inclui_vencimento": true,
+        "prorroga_comeco": true,
+        "prorroga_vencimento": true,
+        "suspensao_recesso_20_12_20_01": true,
+        "exige_autos_fisicos": true
+      },
+      "norma": {
+        "urn_lexml": "urn:lex:br:federal:lei:2015-03-16;13105",
+        "artigo": "art. 229, caput e §§ 1º e 2º",
+        "link_oficial": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm",
+        "arquivo_corpus": "federal/br-federal-lei-2015-03-16-13105.md",
+        "linha_inicio": 2427,
+        "linha_fim": 2431,
+        "trecho": "Art. 229. Os litisconsortes que tiverem diferentes procuradores, de escritórios de advocacia distintos, terão prazos contados em dobro para todas as suas manifestações, em qualquer juízo ou tribunal, independentemente de requerimento.\n\n§ 1º Cessa a contagem do prazo em dobro se, havendo apenas 2 (dois) réus, é oferecida defesa por apenas um deles.\n\n§ 2º Não se aplica o disposto no _caput_ aos processos em autos eletrônicos.",
+        "sha256_trecho": "743b80c0d560e33fff790d3501e6aaf149a2e44a56a0048710e60df5c1ab668d"
+      },
+      "vigente_de": "2016-03-18",
+      "observacao": "Não se aplica aos processos em autos eletrônicos (CPC art. 229, § 2º)."
+    },
+    {
+      "id": "cpc-art-180-dobra-mp",
+      "codigo": "cpc",
+      "nome": "Prazo em dobro para o Ministério Público",
+      "regime": "uteis",
+      "multiplicador": 2,
+      "prazo_padrao_dias": null,
+      "regras_especiais": {
+        "exclui_comeco": true,
+        "inclui_vencimento": true,
+        "prorroga_comeco": true,
+        "prorroga_vencimento": true,
+        "suspensao_recesso_20_12_20_01": true,
+        "intimacao_pessoal": true
+      },
+      "norma": {
+        "urn_lexml": "urn:lex:br:federal:lei:2015-03-16;13105",
+        "artigo": "art. 180, caput e § 2º",
+        "link_oficial": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm",
+        "arquivo_corpus": "federal/br-federal-lei-2015-03-16-13105.md",
+        "linha_inicio": 2013,
+        "linha_fim": 2017,
+        "trecho": "Art. 180. O Ministério Público gozará de prazo em dobro para manifestar-se nos autos, que terá início a partir de sua intimação pessoal, nos termos do art. 183, § 1º.\n\n§ 1º Findo o prazo para manifestação do Ministério Público sem o oferecimento de parecer, o juiz requisitará os autos e dará andamento ao processo.\n\n§ 2º Não se aplica o benefício da contagem em dobro quando a lei estabelecer, de forma expressa, prazo próprio para o Ministério Público.",
+        "sha256_trecho": "6b0624e9f2fb339a9ea26b7f668c466224bf7098eaa68ef63e5f461699baa4d1"
+      },
+      "vigente_de": "2016-03-18",
+      "observacao": "Excepciona prazos próprios expressos em lei (art. 180, § 2º); termo inicial na intimação pessoal."
+    },
+    {
+      "id": "cpc-art-183-dobra-fazenda",
+      "codigo": "cpc",
+      "nome": "Prazo em dobro para a Fazenda Pública",
+      "regime": "uteis",
+      "multiplicador": 2,
+      "prazo_padrao_dias": null,
+      "regras_especiais": {
+        "exclui_comeco": true,
+        "inclui_vencimento": true,
+        "prorroga_comeco": true,
+        "prorroga_vencimento": true,
+        "suspensao_recesso_20_12_20_01": true,
+        "intimacao_pessoal": true
+      },
+      "norma": {
+        "urn_lexml": "urn:lex:br:federal:lei:2015-03-16;13105",
+        "artigo": "art. 183, caput, §§ 1º e 2º",
+        "link_oficial": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm",
+        "arquivo_corpus": "federal/br-federal-lei-2015-03-16-13105.md",
+        "linha_inicio": 2035,
+        "linha_fim": 2039,
+        "trecho": "Art. 183. A União, os Estados, o Distrito Federal, os Municípios e suas respectivas autarquias e fundações de direito público gozarão de prazo em dobro para todas as suas manifestações processuais, cuja contagem terá início a partir da intimação pessoal.\n\n§ 1º A intimação pessoal far-se-á por carga, remessa ou meio eletrônico.\n\n§ 2º Não se aplica o benefício da contagem em dobro quando a lei estabelecer, de forma expressa, prazo próprio para o ente público.",
+        "sha256_trecho": "0efcf1a26170c8edf3d816debc6123300186381f94e24b258d4b5197f9a752b4"
+      },
+      "vigente_de": "2016-03-18",
+      "observacao": "Aplica-se à União, Estados, DF, Municípios, autarquias e fundações de direito público, salvo prazo próprio expresso."
+    },
+    {
+      "id": "cpc-art-186-dobra-defensoria",
+      "codigo": "cpc",
+      "nome": "Prazo em dobro para a Defensoria Pública",
+      "regime": "uteis",
+      "multiplicador": 2,
+      "prazo_padrao_dias": null,
+      "regras_especiais": {
+        "exclui_comeco": true,
+        "inclui_vencimento": true,
+        "prorroga_comeco": true,
+        "prorroga_vencimento": true,
+        "suspensao_recesso_20_12_20_01": true,
+        "intimacao_pessoal": true
+      },
+      "norma": {
+        "urn_lexml": "urn:lex:br:federal:lei:2015-03-16;13105",
+        "artigo": "art. 186, caput, §§ 1º e 4º",
+        "link_oficial": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm",
+        "arquivo_corpus": "federal/br-federal-lei-2015-03-16-13105.md",
+        "linha_inicio": 2057,
+        "linha_fim": 2065,
+        "trecho": "Art. 186. A Defensoria Pública gozará de prazo em dobro para todas as suas manifestações processuais.\n\n§ 1º O prazo tem início com a intimação pessoal do defensor público, nos termos do art. 183, § 1º.\n\n§ 2º A requerimento da Defensoria Pública, o juiz determinará a intimação pessoal da parte patrocinada quando o ato processual depender de providência ou informação que somente por ela possa ser realizada ou prestada.\n\n§ 3º O disposto no _caput_ aplica-se aos escritórios de prática jurídica das faculdades de Direito reconhecidas na forma da lei e às entidades que prestam assistência jurídica gratuita em razão de convênios firmados com a Defensoria Pública.\n\n§ 4º Não se aplica o benefício da contagem em dobro quando a lei estabelecer, de forma expressa, prazo próprio para a Defensoria Pública.",
+        "sha256_trecho": "ee7ed8231f233dab0d1455f0db91853e2f6350aa4d61233b850f326fb51e09b7"
+      },
+      "vigente_de": "2016-03-18",
+      "observacao": "Aplica-se também a escritórios de prática jurídica conveniados (§ 3º), salvo prazo próprio expresso (§ 4º)."
+    },
+    {
+      "id": "cpc-art-224-par2-dje",
+      "codigo": "cpc",
+      "nome": "Disponibilização no DJe, publicação no 1º dia útil seguinte e início da contagem no 1º dia útil subsequente (CPC)",
+      "regime": "uteis",
+      "multiplicador": 1,
+      "prazo_padrao_dias": null,
+      "regras_especiais": {
+        "exclui_comeco": true,
+        "inclui_vencimento": true,
+        "prorroga_comeco": true,
+        "prorroga_vencimento": true,
+        "disponibilizacao_dje": true,
+        "suspensao_recesso_20_12_20_01": true
+      },
+      "norma": {
+        "urn_lexml": "urn:lex:br:federal:lei:2015-03-16;13105",
+        "artigo": "art. 224, §§ 2º e 3º",
+        "link_oficial": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm",
+        "arquivo_corpus": "federal/br-federal-lei-2015-03-16-13105.md",
+        "linha_inicio": 2391,
+        "linha_fim": 2393,
+        "trecho": "§ 2º Considera-se como data de publicação o primeiro dia útil seguinte ao da disponibilização da informação no Diário da Justiça eletrônico.\n\n§ 3º A contagem do prazo terá início no primeiro dia útil que seguir ao da publicação.",
+        "sha256_trecho": "56778ddfe3c6bb39eab98bfbf38d627360a95e16a8a8f320919577c620b69490"
+      },
+      "vigente_de": "2016-03-18"
+    },
+    {
+      "id": "lei-11419-art-4-dje",
+      "codigo": "cpc",
+      "nome": "Publicação no Diário da Justiça eletrônico no 1º dia útil após disponibilização (Lei 11.419/2006)",
+      "regime": "uteis",
+      "multiplicador": 1,
+      "prazo_padrao_dias": null,
+      "regras_especiais": {
+        "exclui_comeco": true,
+        "inclui_vencimento": true,
+        "prorroga_comeco": true,
+        "prorroga_vencimento": true,
+        "disponibilizacao_dje": true
+      },
+      "norma": {
+        "urn_lexml": "urn:lex:br:federal:lei:2006-12-19;11419",
+        "artigo": "art. 4º, §§ 3º e 4º",
+        "link_oficial": "https://www.planalto.gov.br/ccivil_03/_Ato2004-2006/2006/Lei/L11419.htm",
+        "arquivo_corpus": "federal/br-federal-lei-2006-12-19-11419.md",
+        "linha_inicio": 105,
+        "linha_fim": 107,
+        "trecho": "§ 3º Considera-se como data da publicação o primeiro dia útil seguinte ao da disponibilização da informação no Diário da Justiça eletrônico.\n\n§ 4º Os prazos processuais terão início no primeiro dia útil que seguir ao considerado como data da publicação.",
+        "sha256_trecho": "752cb86412063ab00ba151bbea7fdb90e4d2de58bc20724c0977dd557aa36ecc"
+      },
+      "vigente_de": "2007-03-20",
+      "observacao": "Em vigor 90 dias após a publicação no DOU de 20.12.2006 (art. 22 da Lei 11.419/2006)."
+    },
+    {
+      "id": "cpc-art-231-termo-inicial",
+      "codigo": "cpc",
+      "nome": "Termo inicial do prazo por modalidade de citação ou intimação (CPC art. 231, incisos I a IX)",
+      "regime": "uteis",
+      "multiplicador": 1,
+      "prazo_padrao_dias": null,
+      "regras_especiais": {
+        "exclui_comeco": true,
+        "inclui_vencimento": true,
+        "prorroga_comeco": true,
+        "prorroga_vencimento": true,
+        "suspensao_recesso_20_12_20_01": true,
+        "modalidade_art231": [
+          "juntada_ar",
+          "juntada_mandado",
+          "ato_escrivao",
+          "edital_dilacao",
+          "consulta_eletronica",
+          "juntada_carta",
+          "publicacao_dje",
+          "carga_autos",
+          "citacao_eletronica_confirmada"
+        ]
+      },
+      "norma": {
+        "urn_lexml": "urn:lex:br:federal:lei:2015-03-16;13105",
+        "artigo": "art. 231, caput e incisos I a IX",
+        "link_oficial": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm",
+        "arquivo_corpus": "federal/br-federal-lei-2015-03-16-13105.md",
+        "linha_inicio": 2439,
+        "linha_fim": 2457,
+        "trecho": "Art. 231. Salvo disposição em sentido diverso, considera-se dia do começo do prazo:\n\nI - a data de juntada aos autos do aviso de recebimento, quando a citação ou a intimação for pelo correio;\n\nII - a data de juntada aos autos do mandado cumprido, quando a citação ou a intimação for por oficial de justiça;\n\nIII - a data de ocorrência da citação ou da intimação, quando ela se der por ato do escrivão ou do chefe de secretaria;\n\nIV - o dia útil seguinte ao fim da dilação assinada pelo juiz, quando a citação ou a intimação for por edital;\n\nV - o dia útil seguinte à consulta ao teor da citação ou da intimação ou ao término do prazo para que a consulta se dê, quando a citação ou a intimação for eletrônica;\n\nVI - a data de juntada do comunicado de que trata o art. 232 ou, não havendo esse, a data de juntada da carta aos autos de origem devidamente cumprida, quando a citação ou a intimação se realizar em cumprimento de carta;\n\nVII - a data de publicação, quando a intimação se der pelo Diário da Justiça impresso ou eletrônico;\n\nVIII - o dia da carga, quando a intimação se der por meio da retirada dos autos, em carga, do cartório ou da secretaria;\n\nIX - o quinto dia útil seguinte à confirmação, na forma prevista na mensagem de citação, do recebimento da citação realizada por meio eletrônico. [_(Inciso acrescido pela Lei nº 14.195, de 26/8/2021)_](https://www2.camara.leg.br/legin/fed/lei/2021/lei-14195-26-agosto-2021-791684-publicacaooriginal-163359-pl.html)",
+        "sha256_trecho": "42d11e8d8ee0e6653431d44e31db3b9e35a6270efbf133923a3fa23296f01e3f"
+      },
+      "vigente_de": "2016-03-18",
+      "observacao": "Inciso IX (5º dia útil seguinte à confirmação da citação eletrônica) foi acrescido pela Lei nº 14.195/2021."
+    },
+    {
+      "id": "cpc-art-1003-par5-recursos",
+      "codigo": "cpc",
+      "nome": "Prazo recursal uniforme de 15 dias úteis no CPC (exceto embargos de declaração)",
+      "regime": "uteis",
+      "multiplicador": 1,
+      "prazo_padrao_dias": 15,
+      "regras_especiais": {
+        "exclui_comeco": true,
+        "inclui_vencimento": true,
+        "prorroga_comeco": true,
+        "prorroga_vencimento": true,
+        "suspensao_recesso_20_12_20_01": true
+      },
+      "norma": {
+        "urn_lexml": "urn:lex:br:federal:lei:2015-03-16;13105",
+        "artigo": "art. 1.003, § 5º",
+        "link_oficial": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm",
+        "arquivo_corpus": "federal/br-federal-lei-2015-03-16-13105.md",
+        "linha_inicio": 10737,
+        "linha_fim": 10737,
+        "trecho": "§ 5º Excetuados os embargos de declaração, o prazo para interpor os recursos e para responder-lhes é de 15 (quinze) dias.",
+        "sha256_trecho": "84c0494814eaac42fc0ba993399e9ce1a663dda36798be0743002a45b0110790"
+      },
+      "vigente_de": "2016-03-18"
+    },
+    {
+      "id": "cpc-art-1023-embargos-declaracao",
+      "codigo": "cpc",
+      "nome": "Prazo de 5 dias úteis para oposição de embargos de declaração no CPC",
+      "regime": "uteis",
+      "multiplicador": 1,
+      "prazo_padrao_dias": 5,
+      "regras_especiais": {
+        "exclui_comeco": true,
+        "inclui_vencimento": true,
+        "prorroga_comeco": true,
+        "prorroga_vencimento": true,
+        "suspensao_recesso_20_12_20_01": true
+      },
+      "norma": {
+        "urn_lexml": "urn:lex:br:federal:lei:2015-03-16;13105",
+        "artigo": "art. 1.023, caput",
+        "link_oficial": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm",
+        "arquivo_corpus": "federal/br-federal-lei-2015-03-16-13105.md",
+        "linha_inicio": 11021,
+        "linha_fim": 11021,
+        "trecho": "Art. 1.023. Os embargos serão opostos, no prazo de 5 (cinco) dias, em petição dirigida ao juiz, com indicação do erro, obscuridade, contradição ou omissão, e não se sujeitam a preparo.",
+        "sha256_trecho": "441beea47bcaa40374b67881b7c6f8f80c776f843c0c32d60f511d701545757e"
+      },
+      "vigente_de": "2016-03-18"
+    },
+    {
+      "id": "clt-art-775-dias-uteis",
+      "codigo": "clt",
+      "nome": "Contagem de prazos processuais trabalhistas em dias úteis (CLT)",
+      "regime": "uteis",
+      "multiplicador": 1,
+      "prazo_padrao_dias": null,
+      "regras_especiais": {
+        "exclui_comeco": true,
+        "inclui_vencimento": true,
+        "prorroga_comeco": true,
+        "prorroga_vencimento": true,
+        "suspensao_recesso_20_12_20_01": true
+      },
+      "norma": {
+        "urn_lexml": "urn:lex:br:federal:decreto.lei:1943-05-01;5452",
+        "artigo": "art. 775, caput",
+        "link_oficial": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm",
+        "arquivo_corpus": "federal/br-federal-decreto-lei-1943-05-01-5452.md",
+        "linha_inicio": 5662,
+        "linha_fim": 5662,
+        "trecho": "Art. 775. Os prazos estabelecidos neste Título serão contados em dias úteis, com exclusão do dia do começo e inclusão do dia do vencimento.",
+        "sha256_trecho": "c7ead61c0a7fd7f13c9a66f873c31268d2bb34f9ee7f5b2843a248c3fdc066d5"
+      },
+      "vigente_de": "2017-11-11",
+      "observacao": "Redação dada pela Lei nº 13.467/2017 (DOU de 14.7.2017, em vigor 120 dias após a publicação); recesso 20/12 a 20/01 incluído no art. 775-A pela Lei nº 13.545/2017."
+    },
+    {
+      "id": "jec-art-12-a-dias-uteis",
+      "codigo": "jec",
+      "nome": "Contagem de prazos em dias úteis nos Juizados Especiais Cíveis (Lei 9.099/1995)",
+      "regime": "uteis",
+      "multiplicador": 1,
+      "prazo_padrao_dias": null,
+      "regras_especiais": {
+        "exclui_comeco": true,
+        "inclui_vencimento": true,
+        "prorroga_comeco": true,
+        "prorroga_vencimento": true,
+        "suspensao_recesso_20_12_20_01": true
+      },
+      "norma": {
+        "urn_lexml": "urn:lex:br:federal:lei:1995-09-26;9099",
+        "artigo": "art. 12-A",
+        "link_oficial": "https://www.planalto.gov.br/ccivil_03/leis/L9099.htm",
+        "arquivo_corpus": "federal/br-federal-lei-1995-09-26-9099.md",
+        "linha_inicio": 163,
+        "linha_fim": 163,
+        "trecho": "Art. 12-A. Na contagem de prazo em dias, estabelecido por lei ou pelo juiz, para a prática de qualquer ato processual, inclusive para a interposição de recursos, computar-se-ão somente os dias úteis.",
+        "sha256_trecho": "c3eb7b07cc68c211dac22a975b777976a0ce3512367a08df1fea80904d459475"
+      },
+      "vigente_de": "2018-11-01",
+      "observacao": "Art. 12-A incluído pela Lei nº 13.728/2018 (DOU de 1º.11.2018)."
+    },
+    {
+      "id": "cpp-art-798-dias-corridos",
+      "codigo": "cpp",
+      "nome": "Contagem contínua e peremptória em dias corridos no CPP (prorrogação do vencimento em domingo ou feriado)",
+      "regime": "corridos",
+      "multiplicador": 1,
+      "prazo_padrao_dias": null,
+      "regras_especiais": {
+        "exclui_comeco": true,
+        "inclui_vencimento": true,
+        "prorroga_comeco": false,
+        "prorroga_vencimento": true,
+        "suspensao_recesso_20_12_20_01": false
+      },
+      "norma": {
+        "urn_lexml": "urn:lex:br:federal:decreto.lei:1941-10-03;3689",
+        "artigo": "art. 798, caput, §§ 1º e 3º",
+        "link_oficial": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del3689.htm",
+        "arquivo_corpus": "federal/br-federal-decreto-lei-1941-10-03-3689.md",
+        "linha_inicio": 4813,
+        "linha_fim": 4819,
+        "trecho": "Art. 798. Todos os prazos correrão em cartório e serão contínuos e peremptórios, não se interrompendo por férias, domingo ou dia feriado.\n\n§ 1º Não se computará no prazo o dia do começo, incluindo-se, porém, o do vencimento.\n\n§ 2º A terminação dos prazos será certificada nos autos pelo escrivão; será, porém, considerado findo o prazo, ainda que omitida aquela formalidade, se feita a prova do dia em que começou a correr.\n\n§ 3º O prazo que terminar em domingo ou dia feriado considerar-se-á prorrogado até o dia útil imediato.",
+        "sha256_trecho": "c6850e8553847cd64e1be0d676eafcb4a99935c41f9f7240f2c275f613a73ce7"
+      },
+      "vigente_de": "1942-01-01",
+      "observacao": "Feriados intermediários não prorrogam o vencimento; apenas o vencimento em dia não útil prorroga-se até o dia útil imediato."
+    },
+    {
+      "id": "cpp-art-798-a-suspensao-recesso",
+      "codigo": "cpp",
+      "nome": "Suspensão do curso do prazo penal entre 20 de dezembro e 20 de janeiro com exceções legais",
+      "regime": "corridos",
+      "multiplicador": 1,
+      "prazo_padrao_dias": null,
+      "regras_especiais": {
+        "exclui_comeco": true,
+        "inclui_vencimento": true,
+        "prorroga_comeco": false,
+        "prorroga_vencimento": true,
+        "suspensao_recesso_20_12_20_01": true,
+        "excecoes_suspensao": [
+          "reus_presos",
+          "lei_maria_da_penha",
+          "medidas_urgentes"
+        ]
+      },
+      "norma": {
+        "urn_lexml": "urn:lex:br:federal:lei:2022-06-02;14365",
+        "artigo": "art. 4º (CPP, art. 798-A, caput, I a III e parágrafo único)",
+        "link_oficial": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2022/lei/l14365.htm",
+        "arquivo_corpus": "federal/br-federal-lei-2022-06-02-14365.md",
+        "linha_inicio": 267,
+        "linha_fim": 275,
+        "trecho": "“Art. 798-A. Suspende-se o curso do prazo processual nos dias compreendidos entre 20 de dezembro e 20 de janeiro, inclusive, salvo nos seguintes casos:\n\nI – que envolvam réus presos, nos processos vinculados a essas prisões;\n\nII – nos procedimentos regidos pela Lei nº 11.340, de 7 de agosto de 2006 (Lei Maria da Penha);\n\nIII – nas medidas consideradas urgentes, mediante despacho fundamentado do juízo competente.\n\nParágrafo único. Durante o período a que se refere o caput deste artigo, fica vedada a realização de audiências e de sessões de julgamento, salvo nas hipóteses dos incisos I, II e III do caput deste artigo.”",
+        "sha256_trecho": "7cdad14bfd13edc4535bbcf85353f3b6d4aa7956a00822f401aa385f77d48852"
+      },
+      "vigente_de": "2022-06-03",
+      "observacao": "Salvo processos envolvendo réus presos (inciso I), Lei Maria da Penha (inciso II) e medidas urgentes mediante despacho fundamentado (inciso III)."
+    },
+    {
+      "id": "lei-9784-art-66-dias-corridos",
+      "codigo": "lei_9784",
+      "nome": "Contagem contínua no Processo Administrativo Federal com prorrogação do vencimento",
+      "regime": "corridos",
+      "multiplicador": 1,
+      "prazo_padrao_dias": null,
+      "regras_especiais": {
+        "exclui_comeco": true,
+        "inclui_vencimento": true,
+        "prorroga_comeco": false,
+        "prorroga_vencimento": true,
+        "suspensao_recesso_20_12_20_01": false
+      },
+      "norma": {
+        "urn_lexml": "urn:lex:br:federal:lei:1999-01-29;9784",
+        "artigo": "art. 66, caput, §§ 1º e 2º",
+        "link_oficial": "https://www.planalto.gov.br/ccivil_03/leis/L9784.htm",
+        "arquivo_corpus": "federal/br-federal-lei-1999-01-29-9784.md",
+        "linha_inicio": 505,
+        "linha_fim": 509,
+        "trecho": "Art. 66. Os prazos começam a correr a partir da data da cientificação oficial, excluindo-se da contagem o dia do começo e incluindo-se o do vencimento.\n\n§ 1º Considera-se prorrogado o prazo até o primeiro dia útil seguinte se o vencimento cair em dia em que não houver expediente ou este for encerrado antes da hora normal.\n\n§ 2º Os prazos expressos em dias contam-se de modo contínuo.",
+        "sha256_trecho": "04d58663946484799429dd5f78621ec0c1561d421f22a4aa6f38623ea30cfa2c"
+      },
+      "vigente_de": "1999-02-01",
+      "observacao": "Sem suspensão de recesso judiciário (art. 67: salvo força maior, os prazos processuais não se suspendem)."
+    },
+    {
+      "id": "paf-dec-70235-art-5-dias-corridos",
+      "codigo": "paf",
+      "nome": "Contagem contínua no PAF Tributário com início e vencimento apenas em dia de expediente normal",
+      "regime": "corridos",
+      "multiplicador": 1,
+      "prazo_padrao_dias": null,
+      "regras_especiais": {
+        "exclui_comeco": true,
+        "inclui_vencimento": true,
+        "prorroga_comeco": true,
+        "prorroga_vencimento": true,
+        "suspensao_recesso_20_12_20_01": false
+      },
+      "norma": {
+        "urn_lexml": "urn:lex:br:federal:decreto:1972-03-06;70235",
+        "artigo": "art. 5º, caput e parágrafo único",
+        "link_oficial": "https://www.planalto.gov.br/ccivil_03/decreto/d70235.htm",
+        "arquivo_corpus": "federal/br-federal-decreto-1972-03-06-70235.md",
+        "linha_inicio": 31,
+        "linha_fim": 33,
+        "trecho": "Art. 5º Os prazos serão contínuos, excluindo-se na sua contagem o dia início e incluindo-se o do vencimento.\n\nParágrafo único. Os prazos só se iniciam ou vencem no dia de expediente normal no órgão em que ocorra o processo ou deva ser praticado o ato.",
+        "sha256_trecho": "04292c6cb82a3645ce4cda28f6484d0dab7aff1500ea2b31d0317fb435cc22c4"
+      },
+      "vigente_de": "1972-03-07",
+      "observacao": "Sem suspensão de recesso judiciário; tanto o início da contagem quanto o vencimento exigem dia de expediente normal."
+    }
+  ]
+}

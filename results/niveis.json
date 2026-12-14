@@ -67,7 +67,7 @@
   },
   "resumo": {
     "por_nivel": {
-      "kernel-lean": 308,
+      "kernel-lean": 390,
       "kernel-lean+aeneas": 34,
       "cvc5": 5,
       "kani": 28,
@@ -75,7 +75,7 @@
       "teste": 49,
       "revisado-por-ia": 0
     },
-    "total_itens": 432
+    "total_itens": 514
   },
   "itens": [
     {
@@ -2416,6 +2416,744 @@
       "nivel": "kernel-lean",
       "prova": true,
       "fonte": "scripts/formal/lean/Formal/Prazos.lean:561",
+      "visibilidade": "public"
+    },
+    {
+      "id": "PrazosCodigos.proximoUtil_le_de_util",
+      "nome": "proximoUtil_le_de_util",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/PrazosCodigos.lean:84",
+      "visibilidade": "public"
+    },
+    {
+      "id": "PrazosCodigos.avancarUteis_ge_corridos",
+      "nome": "avancarUteis_ge_corridos",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/PrazosCodigos.lean:93",
+      "visibilidade": "public"
+    },
+    {
+      "id": "PrazosCodigos.prazoDobradoCpc_eq_2n",
+      "nome": "prazoDobradoCpc_eq_2n",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/PrazosCodigos.lean:130",
+      "visibilidade": "public"
+    },
+    {
+      "id": "PrazosCodigos.prazoDobradoCpc_eq_composicao",
+      "nome": "prazoDobradoCpc_eq_composicao",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/PrazosCodigos.lean:134",
+      "visibilidade": "public"
+    },
+    {
+      "id": "PrazosCodigos.prazoDobradoCpc_eh_dia_util",
+      "nome": "prazoDobradoCpc_eh_dia_util",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/PrazosCodigos.lean:140",
+      "visibilidade": "public"
+    },
+    {
+      "id": "PrazosCodigos.prazoDobradoCpc_monotono_n",
+      "nome": "prazoDobradoCpc_monotono_n",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/PrazosCodigos.lean:145",
+      "visibilidade": "public"
+    },
+    {
+      "id": "PrazosCodigos.prazoDobradoCpc_monotono_data",
+      "nome": "prazoDobradoCpc_monotono_data",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/PrazosCodigos.lean:150",
+      "visibilidade": "public"
+    },
+    {
+      "id": "PrazosCodigos.prazoDobradoCpc_ge_simples",
+      "nome": "prazoDobradoCpc_ge_simples",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/PrazosCodigos.lean:155",
+      "visibilidade": "public"
+    },
+    {
+      "id": "PrazosCodigos.vencimentoArt229_autos_fisicos_eq_dobra",
+      "nome": "vencimentoArt229_autos_fisicos_eq_dobra",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/PrazosCodigos.lean:160",
+      "visibilidade": "public"
+    },
+    {
+      "id": "PrazosCodigos.vencimentoArt229_autos_fisicos_eq_composicao",
+      "nome": "vencimentoArt229_autos_fisicos_eq_composicao",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/PrazosCodigos.lean:166",
+      "visibilidade": "public"
+    },
+    {
+      "id": "PrazosCodigos.vencimentoArt229_autos_eletronicos_sem_dobra",
+      "nome": "vencimentoArt229_autos_eletronicos_sem_dobra",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/PrazosCodigos.lean:174",
+      "visibilidade": "public"
+    },
+    {
+      "id": "PrazosCodigos.vencimentoArt229_eh_dia_util",
+      "nome": "vencimentoArt229_eh_dia_util",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/PrazosCodigos.lean:180",
+      "visibilidade": "public"
+    },
+    {
+      "id": "PrazosCodigos.vencimentoArt229_monotono_n",
+      "nome": "vencimentoArt229_monotono_n",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/PrazosCodigos.lean:186",
+      "visibilidade": "public"
+    },
+    {
+      "id": "PrazosCodigos.vencimentoArt229_monotono_data",
+      "nome": "vencimentoArt229_monotono_data",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/PrazosCodigos.lean:194",
+      "visibilidade": "public"
+    },
+    {
+      "id": "PrazosCodigos.vencimentoArt180_eq_2n",
+      "nome": "vencimentoArt180_eq_2n",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/PrazosCodigos.lean:201",
+      "visibilidade": "public"
+    },
+    {
+      "id": "PrazosCodigos.vencimentoArt180_eq_composicao",
+      "nome": "vencimentoArt180_eq_composicao",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/PrazosCodigos.lean:204",
+      "visibilidade": "public"
+    },
+    {
+      "id": "PrazosCodigos.vencimentoArt180_eh_dia_util",
+      "nome": "vencimentoArt180_eh_dia_util",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/PrazosCodigos.lean:210",
+      "visibilidade": "public"
+    },
+    {
+      "id": "PrazosCodigos.vencimentoArt180_monotono_n",
+      "nome": "vencimentoArt180_monotono_n",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/PrazosCodigos.lean:215",
+      "visibilidade": "public"
+    },
+    {
+      "id": "PrazosCodigos.vencimentoArt180_monotono_data",
+      "nome": "vencimentoArt180_monotono_data",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/PrazosCodigos.lean:220",
+      "visibilidade": "public"
+    },
+    {
+      "id": "PrazosCodigos.vencimentoArt183_eq_2n",
+      "nome": "vencimentoArt183_eq_2n",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/PrazosCodigos.lean:225",
+      "visibilidade": "public"
+    },
+    {
+      "id": "PrazosCodigos.vencimentoArt183_eq_composicao",
+      "nome": "vencimentoArt183_eq_composicao",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/PrazosCodigos.lean:228",
+      "visibilidade": "public"
+    },
+    {
+      "id": "PrazosCodigos.vencimentoArt183_eh_dia_util",
+      "nome": "vencimentoArt183_eh_dia_util",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/PrazosCodigos.lean:234",
+      "visibilidade": "public"
+    },
+    {
+      "id": "PrazosCodigos.vencimentoArt183_monotono_n",
+      "nome": "vencimentoArt183_monotono_n",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/PrazosCodigos.lean:239",
+      "visibilidade": "public"
+    },
+    {
+      "id": "PrazosCodigos.vencimentoArt183_monotono_data",
+      "nome": "vencimentoArt183_monotono_data",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/PrazosCodigos.lean:244",
+      "visibilidade": "public"
+    },
+    {
+      "id": "PrazosCodigos.vencimentoArt186_eq_2n",
+      "nome": "vencimentoArt186_eq_2n",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/PrazosCodigos.lean:249",
+      "visibilidade": "public"
+    },
+    {
+      "id": "PrazosCodigos.vencimentoArt186_eq_composicao",
+      "nome": "vencimentoArt186_eq_composicao",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/PrazosCodigos.lean:252",
+      "visibilidade": "public"
+    },
+    {
+      "id": "PrazosCodigos.vencimentoArt186_eh_dia_util",
+      "nome": "vencimentoArt186_eh_dia_util",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/PrazosCodigos.lean:258",
+      "visibilidade": "public"
+    },
+    {
+      "id": "PrazosCodigos.vencimentoArt186_monotono_n",
+      "nome": "vencimentoArt186_monotono_n",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/PrazosCodigos.lean:263",
+      "visibilidade": "public"
+    },
+    {
+      "id": "PrazosCodigos.vencimentoArt186_monotono_data",
+      "nome": "vencimentoArt186_monotono_data",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/PrazosCodigos.lean:268",
+      "visibilidade": "public"
+    },
+    {
+      "id": "PrazosCodigos.embargos_lt_recurso_cpc",
+      "nome": "embargos_lt_recurso_cpc",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/PrazosCodigos.lean:273",
+      "visibilidade": "public"
+    },
+    {
+      "id": "PrazosCodigos.vencimentoCpp798_eh_dia_util",
+      "nome": "vencimentoCpp798_eh_dia_util",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/PrazosCodigos.lean:286",
+      "visibilidade": "public"
+    },
+    {
+      "id": "PrazosCodigos.vencimentoCpp798_ge_nominal",
+      "nome": "vencimentoCpp798_ge_nominal",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/PrazosCodigos.lean:291",
+      "visibilidade": "public"
+    },
+    {
+      "id": "PrazosCodigos.vencimentoCpp798_exclui_comeco",
+      "nome": "vencimentoCpp798_exclui_comeco",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/PrazosCodigos.lean:295",
+      "visibilidade": "public"
+    },
+    {
+      "id": "PrazosCodigos.vencimentoCpp798_monotono_n",
+      "nome": "vencimentoCpp798_monotono_n",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/PrazosCodigos.lean:301",
+      "visibilidade": "public"
+    },
+    {
+      "id": "PrazosCodigos.vencimentoCpp798_monotono_data",
+      "nome": "vencimentoCpp798_monotono_data",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/PrazosCodigos.lean:308",
+      "visibilidade": "public"
+    },
+    {
+      "id": "PrazosCodigos.vencimentoCpp798_le_vencimentoUteisCpc",
+      "nome": "vencimentoCpp798_le_vencimentoUteisCpc",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/PrazosCodigos.lean:315",
+      "visibilidade": "public"
+    },
+    {
+      "id": "PrazosCodigos.vencimentoCpp798_eq_nominal_se_termo_util",
+      "nome": "vencimentoCpp798_eq_nominal_se_termo_util",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/PrazosCodigos.lean:327",
+      "visibilidade": "public"
+    },
+    {
+      "id": "PrazosCodigos.avancarCpp798A_ge_corridos",
+      "nome": "avancarCpp798A_ge_corridos",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/PrazosCodigos.lean:342",
+      "visibilidade": "public"
+    },
+    {
+      "id": "PrazosCodigos.avancarCpp798A_eq_corridos_sem_suspensao",
+      "nome": "avancarCpp798A_eq_corridos_sem_suspensao",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/PrazosCodigos.lean:352",
+      "visibilidade": "public"
+    },
+    {
+      "id": "PrazosCodigos.vencimentoCpp798A_eq_cpp798_sem_suspensao",
+      "nome": "vencimentoCpp798A_eq_cpp798_sem_suspensao",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/PrazosCodigos.lean:365",
+      "visibilidade": "public"
+    },
+    {
+      "id": "PrazosCodigos.vencimentoCpp798A_eh_dia_util",
+      "nome": "vencimentoCpp798A_eh_dia_util",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/PrazosCodigos.lean:372",
+      "visibilidade": "public"
+    },
+    {
+      "id": "PrazosCodigos.vencimentoCpp798A_exclui_comeco",
+      "nome": "vencimentoCpp798A_exclui_comeco",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/PrazosCodigos.lean:377",
+      "visibilidade": "public"
+    },
+    {
+      "id": "PrazosCodigos.vencimentoCpp798_le_vencimentoCpp798A",
+      "nome": "vencimentoCpp798_le_vencimentoCpp798A",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/PrazosCodigos.lean:385",
+      "visibilidade": "public"
+    },
+    {
+      "id": "PrazosCodigos.avancarCpp798A_le_avancarUteis",
+      "nome": "avancarCpp798A_le_avancarUteis",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/PrazosCodigos.lean:391",
+      "visibilidade": "private"
+    },
+    {
+      "id": "PrazosCodigos.vencimentoCpp798A_le_vencimentoUteisCpc",
+      "nome": "vencimentoCpp798A_le_vencimentoUteisCpc",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/PrazosCodigos.lean:419",
+      "visibilidade": "public"
+    },
+    {
+      "id": "PrazosCodigos.vencimentoCpp798A_monotono_n",
+      "nome": "vencimentoCpp798A_monotono_n",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/PrazosCodigos.lean:441",
+      "visibilidade": "public"
+    },
+    {
+      "id": "PrazosCodigos.vencimentoCpp798A_monotono_data",
+      "nome": "vencimentoCpp798A_monotono_data",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/PrazosCodigos.lean:467",
+      "visibilidade": "public"
+    },
+    {
+      "id": "PrazosCodigos.publicacaoDje_eh_dia_util",
+      "nome": "publicacaoDje_eh_dia_util",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/PrazosCodigos.lean:495",
+      "visibilidade": "public"
+    },
+    {
+      "id": "PrazosCodigos.publicacaoDje_gt_disp",
+      "nome": "publicacaoDje_gt_disp",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/PrazosCodigos.lean:500",
+      "visibilidade": "public"
+    },
+    {
+      "id": "PrazosCodigos.vencimentoDjeCpc_eh_dia_util",
+      "nome": "vencimentoDjeCpc_eh_dia_util",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/PrazosCodigos.lean:506",
+      "visibilidade": "public"
+    },
+    {
+      "id": "PrazosCodigos.vencimentoDjeCpc_eq_avancar_n_mais_1",
+      "nome": "vencimentoDjeCpc_eq_avancar_n_mais_1",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/PrazosCodigos.lean:511",
+      "visibilidade": "public"
+    },
+    {
+      "id": "PrazosCodigos.vencimentoDjeCpc_eq_cpc_n_mais_1_se_disp_util",
+      "nome": "vencimentoDjeCpc_eq_cpc_n_mais_1_se_disp_util",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/PrazosCodigos.lean:529",
+      "visibilidade": "public"
+    },
+    {
+      "id": "PrazosCodigos.vencimentoDjeCpc_monotono_n",
+      "nome": "vencimentoDjeCpc_monotono_n",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/PrazosCodigos.lean:538",
+      "visibilidade": "public"
+    },
+    {
+      "id": "PrazosCodigos.vencimentoDjeCpc_monotono_data",
+      "nome": "vencimentoDjeCpc_monotono_data",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/PrazosCodigos.lean:543",
+      "visibilidade": "public"
+    },
+    {
+      "id": "PrazosCodigos.vencimentoDjeCpc_gt_publicacao",
+      "nome": "vencimentoDjeCpc_gt_publicacao",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/PrazosCodigos.lean:550",
+      "visibilidade": "public"
+    },
+    {
+      "id": "PrazosCodigos.termoInicialArt231_ge_evento",
+      "nome": "termoInicialArt231_ge_evento",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/PrazosCodigos.lean:593",
+      "visibilidade": "public"
+    },
+    {
+      "id": "PrazosCodigos.termoInicialArt231_monotono_data",
+      "nome": "termoInicialArt231_monotono_data",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/PrazosCodigos.lean:607",
+      "visibilidade": "public"
+    },
+    {
+      "id": "PrazosCodigos.vencimentoArt231_eh_dia_util",
+      "nome": "vencimentoArt231_eh_dia_util",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/PrazosCodigos.lean:621",
+      "visibilidade": "public"
+    },
+    {
+      "id": "PrazosCodigos.vencimentoArt231_monotono_n",
+      "nome": "vencimentoArt231_monotono_n",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/PrazosCodigos.lean:626",
+      "visibilidade": "public"
+    },
+    {
+      "id": "PrazosCodigos.vencimentoArt231_monotono_data",
+      "nome": "vencimentoArt231_monotono_data",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/PrazosCodigos.lean:631",
+      "visibilidade": "public"
+    },
+    {
+      "id": "PrazosCodigos.vencimentoClt775_eq_uteis",
+      "nome": "vencimentoClt775_eq_uteis",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/PrazosCodigos.lean:662",
+      "visibilidade": "public"
+    },
+    {
+      "id": "PrazosCodigos.vencimentoClt775_eh_dia_util",
+      "nome": "vencimentoClt775_eh_dia_util",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/PrazosCodigos.lean:665",
+      "visibilidade": "public"
+    },
+    {
+      "id": "PrazosCodigos.vencimentoClt775_monotono_n",
+      "nome": "vencimentoClt775_monotono_n",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/PrazosCodigos.lean:670",
+      "visibilidade": "public"
+    },
+    {
+      "id": "PrazosCodigos.vencimentoClt775_monotono_data",
+      "nome": "vencimentoClt775_monotono_data",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/PrazosCodigos.lean:675",
+      "visibilidade": "public"
+    },
+    {
+      "id": "PrazosCodigos.vencimentoClt775_exclui_comeco",
+      "nome": "vencimentoClt775_exclui_comeco",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/PrazosCodigos.lean:680",
+      "visibilidade": "public"
+    },
+    {
+      "id": "PrazosCodigos.vencimentoJec12A_eq_uteis",
+      "nome": "vencimentoJec12A_eq_uteis",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/PrazosCodigos.lean:689",
+      "visibilidade": "public"
+    },
+    {
+      "id": "PrazosCodigos.vencimentoJec12A_eh_dia_util",
+      "nome": "vencimentoJec12A_eh_dia_util",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/PrazosCodigos.lean:692",
+      "visibilidade": "public"
+    },
+    {
+      "id": "PrazosCodigos.vencimentoJec12A_monotono_n",
+      "nome": "vencimentoJec12A_monotono_n",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/PrazosCodigos.lean:697",
+      "visibilidade": "public"
+    },
+    {
+      "id": "PrazosCodigos.vencimentoJec12A_monotono_data",
+      "nome": "vencimentoJec12A_monotono_data",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/PrazosCodigos.lean:702",
+      "visibilidade": "public"
+    },
+    {
+      "id": "PrazosCodigos.vencimentoJec12A_exclui_comeco",
+      "nome": "vencimentoJec12A_exclui_comeco",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/PrazosCodigos.lean:707",
+      "visibilidade": "public"
+    },
+    {
+      "id": "PrazosCodigos.vencimentoLei9784Art66_eh_dia_util",
+      "nome": "vencimentoLei9784Art66_eh_dia_util",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/PrazosCodigos.lean:712",
+      "visibilidade": "public"
+    },
+    {
+      "id": "PrazosCodigos.vencimentoLei9784Art66_exclui_comeco",
+      "nome": "vencimentoLei9784Art66_exclui_comeco",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/PrazosCodigos.lean:717",
+      "visibilidade": "public"
+    },
+    {
+      "id": "PrazosCodigos.vencimentoLei9784Art66_ge_nominal",
+      "nome": "vencimentoLei9784Art66_ge_nominal",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/PrazosCodigos.lean:722",
+      "visibilidade": "public"
+    },
+    {
+      "id": "PrazosCodigos.vencimentoLei9784Art66_monotono_n",
+      "nome": "vencimentoLei9784Art66_monotono_n",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/PrazosCodigos.lean:727",
+      "visibilidade": "public"
+    },
+    {
+      "id": "PrazosCodigos.vencimentoLei9784Art66_monotono_data",
+      "nome": "vencimentoLei9784Art66_monotono_data",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/PrazosCodigos.lean:732",
+      "visibilidade": "public"
+    },
+    {
+      "id": "PrazosCodigos.vencimentoLei9784Art66_le_vencimentoUteisCpc",
+      "nome": "vencimentoLei9784Art66_le_vencimentoUteisCpc",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/PrazosCodigos.lean:737",
+      "visibilidade": "public"
+    },
+    {
+      "id": "PrazosCodigos.vencimentoPafArt5_eh_dia_util",
+      "nome": "vencimentoPafArt5_eh_dia_util",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/PrazosCodigos.lean:742",
+      "visibilidade": "public"
+    },
+    {
+      "id": "PrazosCodigos.vencimentoPafArt5_exclui_comeco",
+      "nome": "vencimentoPafArt5_exclui_comeco",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/PrazosCodigos.lean:753",
+      "visibilidade": "public"
+    },
+    {
+      "id": "PrazosCodigos.vencimentoPafArt5_monotono_n",
+      "nome": "vencimentoPafArt5_monotono_n",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/PrazosCodigos.lean:765",
+      "visibilidade": "public"
+    },
+    {
+      "id": "PrazosCodigos.vencimentoPafArt5_monotono_data",
+      "nome": "vencimentoPafArt5_monotono_data",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/PrazosCodigos.lean:785",
+      "visibilidade": "public"
+    },
+    {
+      "id": "PrazosCodigos.vencimentoCpp798_le_vencimentoPafArt5",
+      "nome": "vencimentoCpp798_le_vencimentoPafArt5",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/PrazosCodigos.lean:801",
+      "visibilidade": "public"
+    },
+    {
+      "id": "PrazosCodigos.vencimentoPafArt5_le_vencimentoUteisCpc",
+      "nome": "vencimentoPafArt5_le_vencimentoUteisCpc",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/PrazosCodigos.lean:816",
       "visibilidade": "public"
     },
     {

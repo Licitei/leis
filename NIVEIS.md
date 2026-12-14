@@ -22,7 +22,7 @@ em `scripts/formal/` em exatamente um dos **7 níveis canônicos de garantia**.
 
 | Nível | É prova? | Itens | O que garante e o que fica fora |
 |---|---|---:|---|
-| `kernel-lean` | Sim | 308 | Dedução checada pelo kernel do Lean 4 sobre modelos escritos à mão em `scripts/formal/lean/Formal/*.lean` (sem `sorry` nem `native_decide`). Não prova que o modelo corresponde ao texto legal. |
+| `kernel-lean` | Sim | 390 | Dedução checada pelo kernel do Lean 4 sobre modelos escritos à mão em `scripts/formal/lean/Formal/*.lean` (sem `sorry` nem `native_decide`). Não prova que o modelo corresponde ao texto legal. |
 | `kernel-lean+aeneas` | Sim | 34 | Dedução no kernel do Lean 4 sobre a tradução Charon/Aeneas de `scripts/formal/nucleo-legal/src/lib.rs` em `Refinamento.lean` (incluindo os teoremas de refinamento e os lemas auxiliares do arquivo): prova que as funções puras traduzidas terminam sem overflow e coincidem com as definições de `Formal.Nucleo` e `Formal.Lindb` nas faixas declaradas. Confia em Charon, Aeneas, rustc e LLVM, e não cobre a fidelidade do modelo ao texto. |
 | `cvc5` | Sim | 5 | Fórmula SMT-LIB 2 (`QF_LIA`) emitida pelo Rust para `condicao-impossivel` (`unsat`) e `faixas-*` (`sat` com testemunha) e revalidada pelo `cvc5`. Certifica a conta emitida, não a extração ou leitura do texto. |
 | `kani` | Sim | 28 | Harnesses `#[kani::proof]` em `scripts/formal/src/nucleo.rs` e `scripts/formal/prazos/src/*.rs` para aritmética de datas, Páscoa gregoriana, algarismos romanos, reais e intervalos dentro dos domínios assumidos em cada harness. Não prova regexes, parsers nem leitura de texto. |
@@ -30,7 +30,7 @@ em `scripts/formal/` em exatamente um dos **7 níveis canônicos de garantia**.
 | `teste` | Não | 49 | Não é prova formal: sustentado por testes automatizados, fixtures e checagens determinísticas, ainda sem registros `confirmado` no conjunto dourado. |
 | `revisado-por-ia` | Não (não é prova nem revisão humana ou jurídica) | 0 | Não é prova formal e não é revisão humana nem revisão jurídica: exige validação integral em `scripts/formal/avaliacao/conferir_revisoes.py` (duas leituras independentes `A` e `B` de famílias distintas fora da família autoral com veredito `conforme`, `hash_trecho`, `url_fonte`, `trecho_citado` literal e conferência contra `--textos-oficiais`). Sem esses requisitos completos, nenhum item recebe este nível. |
 
-Total inventariado: **432** itens.
+Total inventariado: **514** itens.
 
 ## Tipos de achado e ferramentas
 
@@ -171,7 +171,7 @@ Total inventariado: **432** itens.
 | `proximo_dia_util_fds_spec` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:602` |
 | `prazo_corrido_fds_spec` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:620` |
 
-## Teoremas Lean em modelos (308)
+## Teoremas Lean em modelos (390)
 
 | Módulo | Teorema | Visibilidade | Nível | Origem |
 |---|---|---|---|---|
@@ -435,6 +435,88 @@ Total inventariado: **432** itens.
 | `Prazos` | `avancarUteis_ne_corridos_implica_nao_util` | private | `kernel-lean` | `scripts/formal/lean/Formal/Prazos.lean:532` |
 | `Prazos` | `corridos_nominal_ne_uteis_iff_existe_nao_util` | public | `kernel-lean` | `scripts/formal/lean/Formal/Prazos.lean:553` |
 | `Prazos` | `corridos_prorrogado_ne_uteis_implica_existe_nao_util` | public | `kernel-lean` | `scripts/formal/lean/Formal/Prazos.lean:561` |
+| `PrazosCodigos` | `proximoUtil_le_de_util` | public | `kernel-lean` | `scripts/formal/lean/Formal/PrazosCodigos.lean:84` |
+| `PrazosCodigos` | `avancarUteis_ge_corridos` | public | `kernel-lean` | `scripts/formal/lean/Formal/PrazosCodigos.lean:93` |
+| `PrazosCodigos` | `prazoDobradoCpc_eq_2n` | public | `kernel-lean` | `scripts/formal/lean/Formal/PrazosCodigos.lean:130` |
+| `PrazosCodigos` | `prazoDobradoCpc_eq_composicao` | public | `kernel-lean` | `scripts/formal/lean/Formal/PrazosCodigos.lean:134` |
+| `PrazosCodigos` | `prazoDobradoCpc_eh_dia_util` | public | `kernel-lean` | `scripts/formal/lean/Formal/PrazosCodigos.lean:140` |
+| `PrazosCodigos` | `prazoDobradoCpc_monotono_n` | public | `kernel-lean` | `scripts/formal/lean/Formal/PrazosCodigos.lean:145` |
+| `PrazosCodigos` | `prazoDobradoCpc_monotono_data` | public | `kernel-lean` | `scripts/formal/lean/Formal/PrazosCodigos.lean:150` |
+| `PrazosCodigos` | `prazoDobradoCpc_ge_simples` | public | `kernel-lean` | `scripts/formal/lean/Formal/PrazosCodigos.lean:155` |
+| `PrazosCodigos` | `vencimentoArt229_autos_fisicos_eq_dobra` | public | `kernel-lean` | `scripts/formal/lean/Formal/PrazosCodigos.lean:160` |
+| `PrazosCodigos` | `vencimentoArt229_autos_fisicos_eq_composicao` | public | `kernel-lean` | `scripts/formal/lean/Formal/PrazosCodigos.lean:166` |
+| `PrazosCodigos` | `vencimentoArt229_autos_eletronicos_sem_dobra` | public | `kernel-lean` | `scripts/formal/lean/Formal/PrazosCodigos.lean:174` |
+| `PrazosCodigos` | `vencimentoArt229_eh_dia_util` | public | `kernel-lean` | `scripts/formal/lean/Formal/PrazosCodigos.lean:180` |
+| `PrazosCodigos` | `vencimentoArt229_monotono_n` | public | `kernel-lean` | `scripts/formal/lean/Formal/PrazosCodigos.lean:186` |
+| `PrazosCodigos` | `vencimentoArt229_monotono_data` | public | `kernel-lean` | `scripts/formal/lean/Formal/PrazosCodigos.lean:194` |
+| `PrazosCodigos` | `vencimentoArt180_eq_2n` | public | `kernel-lean` | `scripts/formal/lean/Formal/PrazosCodigos.lean:201` |
+| `PrazosCodigos` | `vencimentoArt180_eq_composicao` | public | `kernel-lean` | `scripts/formal/lean/Formal/PrazosCodigos.lean:204` |
+| `PrazosCodigos` | `vencimentoArt180_eh_dia_util` | public | `kernel-lean` | `scripts/formal/lean/Formal/PrazosCodigos.lean:210` |
+| `PrazosCodigos` | `vencimentoArt180_monotono_n` | public | `kernel-lean` | `scripts/formal/lean/Formal/PrazosCodigos.lean:215` |
+| `PrazosCodigos` | `vencimentoArt180_monotono_data` | public | `kernel-lean` | `scripts/formal/lean/Formal/PrazosCodigos.lean:220` |
+| `PrazosCodigos` | `vencimentoArt183_eq_2n` | public | `kernel-lean` | `scripts/formal/lean/Formal/PrazosCodigos.lean:225` |
+| `PrazosCodigos` | `vencimentoArt183_eq_composicao` | public | `kernel-lean` | `scripts/formal/lean/Formal/PrazosCodigos.lean:228` |
+| `PrazosCodigos` | `vencimentoArt183_eh_dia_util` | public | `kernel-lean` | `scripts/formal/lean/Formal/PrazosCodigos.lean:234` |
+| `PrazosCodigos` | `vencimentoArt183_monotono_n` | public | `kernel-lean` | `scripts/formal/lean/Formal/PrazosCodigos.lean:239` |
+| `PrazosCodigos` | `vencimentoArt183_monotono_data` | public | `kernel-lean` | `scripts/formal/lean/Formal/PrazosCodigos.lean:244` |
+| `PrazosCodigos` | `vencimentoArt186_eq_2n` | public | `kernel-lean` | `scripts/formal/lean/Formal/PrazosCodigos.lean:249` |
+| `PrazosCodigos` | `vencimentoArt186_eq_composicao` | public | `kernel-lean` | `scripts/formal/lean/Formal/PrazosCodigos.lean:252` |
+| `PrazosCodigos` | `vencimentoArt186_eh_dia_util` | public | `kernel-lean` | `scripts/formal/lean/Formal/PrazosCodigos.lean:258` |
+| `PrazosCodigos` | `vencimentoArt186_monotono_n` | public | `kernel-lean` | `scripts/formal/lean/Formal/PrazosCodigos.lean:263` |
+| `PrazosCodigos` | `vencimentoArt186_monotono_data` | public | `kernel-lean` | `scripts/formal/lean/Formal/PrazosCodigos.lean:268` |
+| `PrazosCodigos` | `embargos_lt_recurso_cpc` | public | `kernel-lean` | `scripts/formal/lean/Formal/PrazosCodigos.lean:273` |
+| `PrazosCodigos` | `vencimentoCpp798_eh_dia_util` | public | `kernel-lean` | `scripts/formal/lean/Formal/PrazosCodigos.lean:286` |
+| `PrazosCodigos` | `vencimentoCpp798_ge_nominal` | public | `kernel-lean` | `scripts/formal/lean/Formal/PrazosCodigos.lean:291` |
+| `PrazosCodigos` | `vencimentoCpp798_exclui_comeco` | public | `kernel-lean` | `scripts/formal/lean/Formal/PrazosCodigos.lean:295` |
+| `PrazosCodigos` | `vencimentoCpp798_monotono_n` | public | `kernel-lean` | `scripts/formal/lean/Formal/PrazosCodigos.lean:301` |
+| `PrazosCodigos` | `vencimentoCpp798_monotono_data` | public | `kernel-lean` | `scripts/formal/lean/Formal/PrazosCodigos.lean:308` |
+| `PrazosCodigos` | `vencimentoCpp798_le_vencimentoUteisCpc` | public | `kernel-lean` | `scripts/formal/lean/Formal/PrazosCodigos.lean:315` |
+| `PrazosCodigos` | `vencimentoCpp798_eq_nominal_se_termo_util` | public | `kernel-lean` | `scripts/formal/lean/Formal/PrazosCodigos.lean:327` |
+| `PrazosCodigos` | `avancarCpp798A_ge_corridos` | public | `kernel-lean` | `scripts/formal/lean/Formal/PrazosCodigos.lean:342` |
+| `PrazosCodigos` | `avancarCpp798A_eq_corridos_sem_suspensao` | public | `kernel-lean` | `scripts/formal/lean/Formal/PrazosCodigos.lean:352` |
+| `PrazosCodigos` | `vencimentoCpp798A_eq_cpp798_sem_suspensao` | public | `kernel-lean` | `scripts/formal/lean/Formal/PrazosCodigos.lean:365` |
+| `PrazosCodigos` | `vencimentoCpp798A_eh_dia_util` | public | `kernel-lean` | `scripts/formal/lean/Formal/PrazosCodigos.lean:372` |
+| `PrazosCodigos` | `vencimentoCpp798A_exclui_comeco` | public | `kernel-lean` | `scripts/formal/lean/Formal/PrazosCodigos.lean:377` |
+| `PrazosCodigos` | `vencimentoCpp798_le_vencimentoCpp798A` | public | `kernel-lean` | `scripts/formal/lean/Formal/PrazosCodigos.lean:385` |
+| `PrazosCodigos` | `avancarCpp798A_le_avancarUteis` | private | `kernel-lean` | `scripts/formal/lean/Formal/PrazosCodigos.lean:391` |
+| `PrazosCodigos` | `vencimentoCpp798A_le_vencimentoUteisCpc` | public | `kernel-lean` | `scripts/formal/lean/Formal/PrazosCodigos.lean:419` |
+| `PrazosCodigos` | `vencimentoCpp798A_monotono_n` | public | `kernel-lean` | `scripts/formal/lean/Formal/PrazosCodigos.lean:441` |
+| `PrazosCodigos` | `vencimentoCpp798A_monotono_data` | public | `kernel-lean` | `scripts/formal/lean/Formal/PrazosCodigos.lean:467` |
+| `PrazosCodigos` | `publicacaoDje_eh_dia_util` | public | `kernel-lean` | `scripts/formal/lean/Formal/PrazosCodigos.lean:495` |
+| `PrazosCodigos` | `publicacaoDje_gt_disp` | public | `kernel-lean` | `scripts/formal/lean/Formal/PrazosCodigos.lean:500` |
+| `PrazosCodigos` | `vencimentoDjeCpc_eh_dia_util` | public | `kernel-lean` | `scripts/formal/lean/Formal/PrazosCodigos.lean:506` |
+| `PrazosCodigos` | `vencimentoDjeCpc_eq_avancar_n_mais_1` | public | `kernel-lean` | `scripts/formal/lean/Formal/PrazosCodigos.lean:511` |
+| `PrazosCodigos` | `vencimentoDjeCpc_eq_cpc_n_mais_1_se_disp_util` | public | `kernel-lean` | `scripts/formal/lean/Formal/PrazosCodigos.lean:529` |
+| `PrazosCodigos` | `vencimentoDjeCpc_monotono_n` | public | `kernel-lean` | `scripts/formal/lean/Formal/PrazosCodigos.lean:538` |
+| `PrazosCodigos` | `vencimentoDjeCpc_monotono_data` | public | `kernel-lean` | `scripts/formal/lean/Formal/PrazosCodigos.lean:543` |
+| `PrazosCodigos` | `vencimentoDjeCpc_gt_publicacao` | public | `kernel-lean` | `scripts/formal/lean/Formal/PrazosCodigos.lean:550` |
+| `PrazosCodigos` | `termoInicialArt231_ge_evento` | public | `kernel-lean` | `scripts/formal/lean/Formal/PrazosCodigos.lean:593` |
+| `PrazosCodigos` | `termoInicialArt231_monotono_data` | public | `kernel-lean` | `scripts/formal/lean/Formal/PrazosCodigos.lean:607` |
+| `PrazosCodigos` | `vencimentoArt231_eh_dia_util` | public | `kernel-lean` | `scripts/formal/lean/Formal/PrazosCodigos.lean:621` |
+| `PrazosCodigos` | `vencimentoArt231_monotono_n` | public | `kernel-lean` | `scripts/formal/lean/Formal/PrazosCodigos.lean:626` |
+| `PrazosCodigos` | `vencimentoArt231_monotono_data` | public | `kernel-lean` | `scripts/formal/lean/Formal/PrazosCodigos.lean:631` |
+| `PrazosCodigos` | `vencimentoClt775_eq_uteis` | public | `kernel-lean` | `scripts/formal/lean/Formal/PrazosCodigos.lean:662` |
+| `PrazosCodigos` | `vencimentoClt775_eh_dia_util` | public | `kernel-lean` | `scripts/formal/lean/Formal/PrazosCodigos.lean:665` |
+| `PrazosCodigos` | `vencimentoClt775_monotono_n` | public | `kernel-lean` | `scripts/formal/lean/Formal/PrazosCodigos.lean:670` |
+| `PrazosCodigos` | `vencimentoClt775_monotono_data` | public | `kernel-lean` | `scripts/formal/lean/Formal/PrazosCodigos.lean:675` |
+| `PrazosCodigos` | `vencimentoClt775_exclui_comeco` | public | `kernel-lean` | `scripts/formal/lean/Formal/PrazosCodigos.lean:680` |
+| `PrazosCodigos` | `vencimentoJec12A_eq_uteis` | public | `kernel-lean` | `scripts/formal/lean/Formal/PrazosCodigos.lean:689` |
+| `PrazosCodigos` | `vencimentoJec12A_eh_dia_util` | public | `kernel-lean` | `scripts/formal/lean/Formal/PrazosCodigos.lean:692` |
+| `PrazosCodigos` | `vencimentoJec12A_monotono_n` | public | `kernel-lean` | `scripts/formal/lean/Formal/PrazosCodigos.lean:697` |
+| `PrazosCodigos` | `vencimentoJec12A_monotono_data` | public | `kernel-lean` | `scripts/formal/lean/Formal/PrazosCodigos.lean:702` |
+| `PrazosCodigos` | `vencimentoJec12A_exclui_comeco` | public | `kernel-lean` | `scripts/formal/lean/Formal/PrazosCodigos.lean:707` |
+| `PrazosCodigos` | `vencimentoLei9784Art66_eh_dia_util` | public | `kernel-lean` | `scripts/formal/lean/Formal/PrazosCodigos.lean:712` |
+| `PrazosCodigos` | `vencimentoLei9784Art66_exclui_comeco` | public | `kernel-lean` | `scripts/formal/lean/Formal/PrazosCodigos.lean:717` |
+| `PrazosCodigos` | `vencimentoLei9784Art66_ge_nominal` | public | `kernel-lean` | `scripts/formal/lean/Formal/PrazosCodigos.lean:722` |
+| `PrazosCodigos` | `vencimentoLei9784Art66_monotono_n` | public | `kernel-lean` | `scripts/formal/lean/Formal/PrazosCodigos.lean:727` |
+| `PrazosCodigos` | `vencimentoLei9784Art66_monotono_data` | public | `kernel-lean` | `scripts/formal/lean/Formal/PrazosCodigos.lean:732` |
+| `PrazosCodigos` | `vencimentoLei9784Art66_le_vencimentoUteisCpc` | public | `kernel-lean` | `scripts/formal/lean/Formal/PrazosCodigos.lean:737` |
+| `PrazosCodigos` | `vencimentoPafArt5_eh_dia_util` | public | `kernel-lean` | `scripts/formal/lean/Formal/PrazosCodigos.lean:742` |
+| `PrazosCodigos` | `vencimentoPafArt5_exclui_comeco` | public | `kernel-lean` | `scripts/formal/lean/Formal/PrazosCodigos.lean:753` |
+| `PrazosCodigos` | `vencimentoPafArt5_monotono_n` | public | `kernel-lean` | `scripts/formal/lean/Formal/PrazosCodigos.lean:765` |
+| `PrazosCodigos` | `vencimentoPafArt5_monotono_data` | public | `kernel-lean` | `scripts/formal/lean/Formal/PrazosCodigos.lean:785` |
+| `PrazosCodigos` | `vencimentoCpp798_le_vencimentoPafArt5` | public | `kernel-lean` | `scripts/formal/lean/Formal/PrazosCodigos.lean:801` |
+| `PrazosCodigos` | `vencimentoPafArt5_le_vencimentoUteisCpc` | public | `kernel-lean` | `scripts/formal/lean/Formal/PrazosCodigos.lean:816` |
 | `Prioridade` | `excecoesAciclicas_implica_irreflexivas` | public | `kernel-lean` | `scripts/formal/lean/Formal/Prioridade.lean:85` |
 | `Prioridade` | `alcancavel_rank_gt` | private | `kernel-lean` | `scripts/formal/lean/Formal/Prioridade.lean:90` |
 | `Prioridade` | `excecoesAciclicas_de_rank` | public | `kernel-lean` | `scripts/formal/lean/Formal/Prioridade.lean:101` |
