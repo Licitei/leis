@@ -4,7 +4,7 @@
 
 A program finds errors like this; a person checks each one against the official source. So far: <!-- n:erros_confirmados.registros -->706<!-- /n --> confirmed records (<!-- n:erros_confirmados.unicos -->697<!-- /n --> unique cases), each with source link and excerpt in [ERROS.md](ERROS.md). Errors that existed only in our own copy (bad PDF conversion) are kept out of that list.
 
-The collection holds <!-- n:acervo.normas_total -->232.853<!-- /n --> federal, state and municipal acts copied from official sources ([COBERTURA.md](COBERTURA.md)). Coverage is partial and a file here does not mean the act is complete or in force. Missing your city? [Open an issue](https://github.com/Licitei/leis/issues).
+The collection holds <!-- n:acervo.normas_total -->232.858<!-- /n --> federal, state and municipal acts copied from official sources ([COBERTURA.md](COBERTURA.md)). Coverage is partial and a file here does not mean the act is complete or in force. Missing your city? [Open an issue](https://github.com/Licitei/leis/issues).
 
 ## How it works
 
