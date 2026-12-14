@@ -585,6 +585,77 @@ theorem corridos_prorrogado_ne_uteis_implica_existe_nao_util (util : Int → Boo
           ⟨comeco + ((k + 1 : Nat) : Int), by omega, by omega, hterm⟩
       exact absurd heq hbad
 
+/-! ## Definições puras para ponte Aeneas (`deDias`, `pascoa`, `regraAplicaEm`) -/
+
+def deDias (z : Int) : Int × Int × Int :=
+  let zDeslocado := z + 719468
+  let era := zDeslocado.ediv 146097
+  let doe := zDeslocado - era * 146097
+  let yoe := (doe - doe / 1460 + doe / 36524 - doe / 146096) / 365
+  let doy := doe - (365 * yoe + yoe / 4 - yoe / 100)
+  let mp := (5 * doy + 2) / 153
+  let d := doy - (153 * mp + 2) / 5 + 1
+  let m := if mp < 10 then mp + 3 else mp - 9
+  let ano := if m ≤ 2 then yoe + era * 400 + 1 else yoe + era * 400
+  (ano, m, d)
+
+def pascoaGregoriana (ano : Int) : Option (Int × Int × Int) :=
+  if ano < 1583 || ano > 4099 then none
+  else
+    let cicloMetonico := ano % 19
+    let seculo := ano / 100
+    let anoSeculo := ano % 100
+    let seculoDiv4 := seculo / 4
+    let seculoMod4 := seculo % 4
+    let correcaoF := (seculo + 8) / 25
+    let correcaoG := (seculo - correcaoF + 1) / 3
+    let epacta := (19 * cicloMetonico + seculo - seculoDiv4 - correcaoG + 15) % 30
+    let anoDiv4 := anoSeculo / 4
+    let anoMod4 := anoSeculo % 4
+    let restoSemana := (32 + 2 * seculoMod4 + 2 * anoDiv4 - epacta - anoMod4) % 7
+    let ajusteM := (cicloMetonico + 11 * epacta + 22 * restoSemana) / 451
+    let somaN := epacta + restoSemana - 7 * ajusteM + 114
+    let mes := somaN / 31
+    let dia := (somaN % 31) + 1
+    some (ano, mes, dia)
+
+def pascoaDias (ano : Int) : Option Int :=
+  match pascoaGregoriana ano with
+  | some (a, m, d) => some (Formal.Nucleo.diasNucleo a m d)
+  | none => none
+
+def mdLe (m1 d1 m2 d2 : Int) : Bool :=
+  m1 < m2 || (m1 == m2 && d1 ≤ d2)
+
+def intervaloAnualContem (inicioMes inicioDia fimMes fimDia mes dia : Int) : Bool :=
+  if mdLe inicioMes inicioDia fimMes fimDia then
+    mdLe inicioMes inicioDia mes dia && mdLe mes dia fimMes fimDia
+  else
+    mdLe inicioMes inicioDia mes dia || mdLe mes dia fimMes fimDia
+
+inductive RegraCalendarioPura where
+  | dataFixa (mes dia : Int)
+  | dataUnica (ano mes dia : Int)
+  | movelPascoa (deslocamentoDias : Int)
+  | movelPascoaIntervalo (deslocamentoInicio deslocamentoFim : Int)
+  | intervaloAnual (inicioMes inicioDia fimMes fimDia : Int)
+  deriving DecidableEq
+
+def regraAplicaEm (regra : RegraCalendarioPura) (ano mes dia z : Int) : Bool :=
+  match regra with
+  | .dataFixa m d => mes == m && dia == d
+  | .dataUnica a m d => ano == a && mes == m && dia == d
+  | .movelPascoa desl =>
+    match pascoaDias ano with
+    | some pascoa => z == pascoa + desl
+    | none => false
+  | .movelPascoaIntervalo dIni dFim =>
+    match pascoaDias ano with
+    | some pascoa => pascoa + dIni ≤ z && z ≤ pascoa + dFim
+    | none => false
+  | .intervaloAnual iMes iDia fMes fDia =>
+    intervaloAnualContem iMes iDia fMes fDia mes dia
+
 #auditar_axiomas
 
 end Formal.Prazos

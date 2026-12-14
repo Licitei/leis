@@ -23,14 +23,14 @@ em `scripts/formal/` em exatamente um dos **7 níveis canônicos de garantia**.
 | Nível | É prova? | Itens | O que garante e o que fica fora |
 |---|---|---:|---|
 | `kernel-lean` | Sim | 390 | Dedução checada pelo kernel do Lean 4 sobre modelos escritos à mão em `scripts/formal/lean/Formal/*.lean` (sem `sorry` nem `native_decide`). Não prova que o modelo corresponde ao texto legal. |
-| `kernel-lean+aeneas` | Sim | 34 | Dedução no kernel do Lean 4 sobre a tradução Charon/Aeneas de `scripts/formal/nucleo-legal/src/lib.rs` em `Refinamento.lean` (incluindo os teoremas de refinamento e os lemas auxiliares do arquivo): prova que as funções puras traduzidas terminam sem overflow e coincidem com as definições de `Formal.Nucleo` e `Formal.Lindb` nas faixas declaradas. Confia em Charon, Aeneas, rustc e LLVM, e não cobre a fidelidade do modelo ao texto. |
+| `kernel-lean+aeneas` | Sim | 52 | Dedução no kernel do Lean 4 sobre a tradução Charon/Aeneas de `scripts/formal/nucleo-legal/src/lib.rs` em `Refinamento.lean` (incluindo os teoremas de refinamento e os lemas auxiliares do arquivo): prova que as funções puras traduzidas terminam sem overflow e coincidem com as definições de `Formal.Nucleo` e `Formal.Lindb` nas faixas declaradas. Confia em Charon, Aeneas, rustc e LLVM, e não cobre a fidelidade do modelo ao texto. |
 | `cvc5` | Sim | 5 | Fórmula SMT-LIB 2 (`QF_LIA`) emitida pelo Rust para `condicao-impossivel` (`unsat`) e `faixas-*` (`sat` com testemunha) e revalidada pelo `cvc5`. Certifica a conta emitida, não a extração ou leitura do texto. |
 | `kani` | Sim | 28 | Harnesses `#[kani::proof]` em `scripts/formal/src/nucleo.rs` e `scripts/formal/prazos/src/*.rs` para aritmética de datas, Páscoa gregoriana, algarismos romanos, reais e intervalos dentro dos domínios assumidos em cada harness. Não prova regexes, parsers nem leitura de texto. |
 | `conferido-na-fonte` | Não | 8 | Não é prova formal: detecção por regex/parser com casos confirmados manualmente na fonte oficial em `scripts/formal/avaliacao/verificados.jsonl`. A cobertura fora dos casos conferidos não é garantida. |
 | `teste` | Não | 49 | Não é prova formal: sustentado por testes automatizados, fixtures e checagens determinísticas, ainda sem registros `confirmado` no conjunto dourado. |
 | `revisado-por-ia` | Não (não é prova nem revisão humana ou jurídica) | 0 | Não é prova formal e não é revisão humana nem revisão jurídica: exige validação integral em `scripts/formal/avaliacao/conferir_revisoes.py` (duas leituras independentes `A` e `B` de famílias distintas fora da família autoral com veredito `conforme`, `hash_trecho`, `url_fonte`, `trecho_citado` literal e conferência contra `--textos-oficiais`). Sem esses requisitos completos, nenhum item recebe este nível. |
 
-Total inventariado: **514** itens.
+Total inventariado: **532** itens.
 
 ## Tipos de achado e ferramentas
 
@@ -127,49 +127,67 @@ Total inventariado: **514** itens.
 | `soma_meses_regra_lei_810` | `kani` | `scripts/formal/src/nucleo.rs:555` |
 | `intervalos_half_open_disjuntos_nao_se_sobrepoem` | `kani` | `scripts/formal/src/nucleo.rs:565` |
 | `fim_de_mes_e_consistente` | `kani` | `scripts/formal/src/nucleo.rs:579` |
-| `intervalo_anual_contem_extremos` | `kani` | `scripts/formal/prazos/src/calendario.rs:762` |
-| `de_dias_ida_e_volta` | `kani` | `scripts/formal/prazos/src/data.rs:183` |
-| `dias_de_dias_ida_e_volta` | `kani` | `scripts/formal/prazos/src/data.rs:196` |
-| `pascoa_gregoriana_valida_e_domingo` | `kani` | `scripts/formal/prazos/src/pascoa.rs:52` |
+| `intervalo_anual_contem_extremos` | `kani` | `scripts/formal/prazos/src/calendario.rs:758` |
+| `de_dias_ida_e_volta` | `kani` | `scripts/formal/prazos/src/data.rs:162` |
+| `dias_de_dias_ida_e_volta` | `kani` | `scripts/formal/prazos/src/data.rs:175` |
+| `pascoa_gregoriana_valida_e_domingo` | `kani` | `scripts/formal/prazos/src/pascoa.rs:31` |
 
-## Teoremas de refinamento Aeneas (34)
+## Teoremas de refinamento Aeneas (52)
 
 | Teorema | Nível | Origem |
 |---|---|---|
-| `ediv_de_tdiv` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:34` |
-| `emod_de_tmod` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:46` |
-| `sem_overflow_ao_subtrair_um` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:57` |
-| `div_euclid_spec` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:68` |
-| `rem_euclid_spec` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:84` |
-| `bissexto_spec` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:98` |
-| `u32_lit_val` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:114` |
-| `dias_no_mes_spec` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:121` |
-| `vacatio_dias_spec` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:136` |
-| `vacatio_dias_lc95_art8par1` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:146` |
-| `vacatio_dias_lindb_art1_padrao` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:155` |
-| `em_intervalo_half_open_spec` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:165` |
-| `em_intervalo_half_open_versaoVigenteEm` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:175` |
-| `produz_efeitos_em_spec` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:190` |
-| `produz_efeitos_em_implica_half_open` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:211` |
-| `primeiro_dia_mes_subsequente_spec` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:226` |
-| `primeiro_dia_mes_subsequente_lc214_art544_incI` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:246` |
-| `dias_spec` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:272` |
-| `cast_i64_u32` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:290` |
-| `cast_u32_i64` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:299` |
-| `somar_meses_spec` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:313` |
-| `somar_meses_segue_lei810_nao_art183par3` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:346` |
-| `data_valida_spec` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:366` |
-| `data_valida_impossivel_iff` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:380` |
-| `mais_restritivo_spec` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:408` |
-| `satisfaz_spec` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:427` |
-| `satisfaz_intervalo_spec` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:440` |
-| `intervalo_vazio_spec` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:455` |
-| `intervalo_vazio_sem_solucao` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:473` |
-| `intervalo_buraco_spec` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:484` |
-| `intervalo_intersecao_spec` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:533` |
-| `dia_semana_spec` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:592` |
-| `proximo_dia_util_fds_spec` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:602` |
-| `prazo_corrido_fds_spec` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:620` |
+| `ediv_de_tdiv` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:35` |
+| `emod_de_tmod` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:47` |
+| `sem_overflow_ao_subtrair_um` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:58` |
+| `div_euclid_spec` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:69` |
+| `rem_euclid_spec` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:85` |
+| `bissexto_spec` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:99` |
+| `u32_lit_val` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:115` |
+| `dias_no_mes_spec` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:122` |
+| `vacatio_dias_spec` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:137` |
+| `vacatio_dias_lc95_art8par1` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:147` |
+| `vacatio_dias_lindb_art1_padrao` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:156` |
+| `em_intervalo_half_open_spec` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:166` |
+| `em_intervalo_half_open_versaoVigenteEm` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:176` |
+| `produz_efeitos_em_spec` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:191` |
+| `produz_efeitos_em_implica_half_open` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:212` |
+| `primeiro_dia_mes_subsequente_spec` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:227` |
+| `primeiro_dia_mes_subsequente_lc214_art544_incI` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:247` |
+| `dias_spec` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:273` |
+| `cast_i64_u32` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:291` |
+| `cast_u32_i64` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:300` |
+| `somar_meses_spec` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:314` |
+| `somar_meses_segue_lei810_nao_art183par3` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:347` |
+| `data_valida_spec` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:367` |
+| `data_valida_impossivel_iff` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:381` |
+| `mais_restritivo_spec` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:409` |
+| `satisfaz_spec` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:428` |
+| `satisfaz_intervalo_spec` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:441` |
+| `intervalo_vazio_spec` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:456` |
+| `intervalo_vazio_sem_solucao` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:474` |
+| `intervalo_buraco_spec` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:485` |
+| `intervalo_intersecao_spec` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:534` |
+| `dia_semana_spec` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:593` |
+| `proximo_dia_util_fds_spec` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:603` |
+| `prazo_corrido_fds_spec` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:621` |
+| `hinnant_doy_bounds` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:631` |
+| `de_dias_spec` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:657` |
+| `pascoa_gregoriana_spec` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:772` |
+| `pascoaGregoriana_bounds` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:891` |
+| `pascoa_dias_spec` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:908` |
+| `pascoa_dias_domingo` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:936` |
+| `md_le_spec` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:1043` |
+| `intervalo_anual_contem_spec` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:1051` |
+| `pascoaDias_bounds` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:1083` |
+| `regra_aplica_em_spec` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:1103` |
+| `contains_iff_exists_getElem` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:1152` |
+| `contem_dia_spec` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:1164` |
+| `dia_util_lista_spec` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:1208` |
+| `proximoUtil_le` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:1235` |
+| `proximo_util_lista_spec` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:1249` |
+| `avancar_uteis_spec` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:1300` |
+| `vencimento_uteis_cpc_spec` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:1358` |
+| `vencimento_corridos_prorrogado_spec` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:1384` |
 
 ## Teoremas Lean em modelos (390)
 

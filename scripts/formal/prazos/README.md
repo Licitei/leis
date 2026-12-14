@@ -1,6 +1,6 @@
 # Motor de prazos processuais (`prazos`) — 1ª onda (CPC arts. 219, 220 e 224)
 
-> **Aviso explícito de garantia:** este módulo **não** "prova que o prazo do caso está certo". Cada componente possui exatamente um nível de garantia conforme o catálogo canônico de [`NIVEIS.md`](../../../NIVEIS.md): há teoremas universais checados no kernel do Lean 4 (`kernel-lean`), harnesses aritméticos em Kani (`kani`), testes determinísticos e conferência diferencial (`teste`), dados normativos curados com fonte oficial (**não é prova**) e código de parser/CLI que é apenas cálculo (**sem prova formal**). Além disso, a ponte Aeneas entre o código de `scripts/formal/prazos/` e `Formal.Prazos` ainda está **aberta** para onda futura.
+> **Aviso explícito de garantia:** este módulo **não** "prova que o prazo do caso está certo". Cada componente possui exatamente um nível de garantia conforme o catálogo canônico de [`NIVEIS.md`](../../../NIVEIS.md): há teoremas universais checados no kernel do Lean 4 (`kernel-lean`), refinamento Charon/Aeneas das funções puras sem alocação (`kernel-lean+aeneas`), harnesses aritméticos em Kani (`kani`), testes determinísticos e conferência diferencial (`teste`), dados normativos curados com fonte oficial (**não é prova**) e código de parser JSON/trilha/CLI que é apenas cálculo (**sem prova formal**).
 
 ---
 
@@ -8,11 +8,10 @@
 
 | Componente | Arquivo(s) | Nível em `NIVEIS.md` | É prova formal? | O que garante / o que não garante |
 |---|---|---|---|---|
-| Modelo abstrato de prazos CPC | [`Formal/Prazos.lean`](../lean/Formal/Prazos.lean) | `kernel-lean` | **Sim** (no modelo) | 34 teoremas universais públicos (+ 4 lemas `private`) sobre `avancarUteis`, `vencimentoUteisCpc`, `vencimentoCorridosProrrogado` e `contarUteisEntre`, para todo `util`, `janela`, `data` e `n`. Não prova fidelidade da leitura do CPC nem ligação direta com o binário `prazos`. |
+| Modelo abstrato de prazos CPC | [`Formal/Prazos.lean`](../lean/Formal/Prazos.lean) | `kernel-lean` | **Sim** (no modelo) | 34 teoremas universais públicos (+ 4 lemas `private`) sobre `avancarUteis`, `vencimentoUteisCpc`, `vencimentoCorridosProrrogado` e `contarUteisEntre`, para todo `util`, `janela`, `data` e `n`. Não prova fidelidade da leitura do CPC. |
 | Âncoras do CPC no acervo | [`Formal/Prazos.lean`](../lean/Formal/Prazos.lean) + [`verificar_ponte_lean.py`](../verificar_ponte_lean.py) | `teste` | **Não** | Confere que os 5 dispositivos do CPC citados (`arts. 219, 220, 224 caput, § 1º, § 3º`) existem nas linhas indicadas de [`br-federal-lei-2015-03-16-13105.md`](../../../federal/br-federal-lei-2015-03-16-13105.md). Não prova fidelidade jurídica da interpretação. |
-| Núcleo puro compartilhado (`dias`, `dia_semana`, `data_valida`) | [`nucleo-legal/src/lib.rs`](../nucleo-legal/src/lib.rs) + [`Refinamento.lean`](../lean-aeneas/Refinamento.lean) | `kernel-lean+aeneas` e `kani` | **Sim** (nas faixas declaradas) | Refinamento Rust → Lean e ausência de pânico/overflow para calendário civil, `dia_semana` e `data_valida`. Não cobre `de_dias`, `pascoa_gregoriana` nem `calcular_prazo`. |
-| Harnesses Kani de `prazos` | [`src/data.rs`](src/data.rs), [`src/pascoa.rs`](src/pascoa.rs), [`src/calendario.rs`](src/calendario.rs) | `kani` | **Sim** (nos domínios assumidos) | 4 harnesses `#[kani::proof]` (ida e volta de `de_dias`/`para_dias` em `1900..=2200`, Páscoa gregoriana em `1583..=2200`, extremos de `intervalo_anual_contem`). Não cobre JSON, filtragem nem loop de `calcular_prazo`. |
-| Ponte Aeneas de `prazos` → `Formal.Prazos` | *(aberta para onda futura)* | — | **Não existe ainda** | `de_dias`, `pascoa_gregoriana` e `calcular_prazo` ainda **não** têm prova Aeneas ligando o Rust a `Formal.Prazos`. |
+| Núcleo puro compartilhado (`dias`, `de_dias`, `pascoa_*`, `regra_aplica_em`, `*_lista`, `dia_semana`, `data_valida`) | [`nucleo-legal/src/lib.rs`](../nucleo-legal/src/lib.rs) + [`Refinamento.lean`](../lean-aeneas/Refinamento.lean) | `kernel-lean+aeneas` e `kani` | **Sim** (nas faixas declaradas) | Refinamento Rust → Lean (`de_dias_spec`, `pascoa_dias_spec`, `pascoa_dias_domingo`, `avancar_uteis_spec`, `vencimento_uteis_cpc_spec`, `vencimento_corridos_prorrogado_spec`, `regra_aplica_em_spec`, etc.) e ausência de pânico/overflow nas faixas declaradas. Não cobre JSON, filtragem por abrangência nem montagem de `PassoTrilha`. |
+| Harnesses Kani de `prazos` | [`src/data.rs`](src/data.rs), [`src/pascoa.rs`](src/pascoa.rs), [`src/calendario.rs`](src/calendario.rs) | `kani` | **Sim** (nos domínios assumidos) | 4 harnesses `#[kani::proof]` (ida e volta de `de_dias`/`para_dias` em `1900..=2200`, Páscoa gregoriana em `1583..=2200`, extremos de `intervalo_anual_contem`). Não cobre JSON, filtragem nem trilha de `calcular_prazo`. |
 | Validador de schema e fontes | [`validar_calendario.py`](../validar_calendario.py) + [`test_calendario.py`](../testes/test_calendario.py) | `teste` | **Não** | Checa esquema JSON, datas válidas, abrangências, unicidade de `id`, `sha256_trecho` e presença literal do trecho em `arquivo_corpus`. |
 | Vetores reais e propriedades em Rust | [`vetores-2015-2026.json`](../dados/calendario/vetores-2015-2026.json) + [`tests/vetores_e_propriedades.rs`](tests/vetores_e_propriedades.rs) | `teste` | **Não** | Confere 57 vetores reais (2015–2026) e executa 720 amostras sobre 240 calendários sintéticos + varredura sistemática 2015–2030 sobre `nacionais.json`. |
 | Conferência diferencial Rust × Lean | [`conferir_prazos_rust_lean.py`](../conferir_prazos_rust_lean.py) + [`PrazosMain.lean`](../lean/PrazosMain.lean) | `teste` | **Não** | Compara os 57 vetores entre `esperado`, `prazos lote` (Rust), `prazos_vetores` (Lean) e expansão independente do calendário em Python (incluindo 100% da trilha). |
@@ -54,20 +53,16 @@ Adicionalmente, as funções [`nucleo_legal::dias`](../nucleo-legal/src/lib.rs),
 
 ---
 
-## 3. Enunciado aberto da ponte Aeneas (Rust → Lean)
+## 3. Ponte Aeneas (Rust → Lean)
 
-O subprojeto [`lean-aeneas/`](../lean-aeneas/Refinamento.lean) **já** prova, via Charon + Aeneas no kernel do Lean 4, o refinamento de [`nucleo-legal/`](../nucleo-legal/src/lib.rs) para `div_euclid`, `rem_euclid`, `bissexto`, `dias_no_mes`, `data_valida`, `dias`, `somar_meses`, `primeiro_dia_mes_subsequente`, `vacatio_dias`, `em_intervalo_half_open`, `produz_efeitos_em`, intervalos inteiros e `dia_semana`/`proximo_dia_util_fds`/`prazo_corrido_fds`.
+O subprojeto [`lean-aeneas/`](../lean-aeneas/Refinamento.lean) prova, via Charon + Aeneas no kernel do Lean 4 (`kernel-lean+aeneas`), o refinamento de [`nucleo-legal/`](../nucleo-legal/src/lib.rs) — tanto do núcleo anterior (`div_euclid`, `rem_euclid`, `bissexto`, `dias_no_mes`, `data_valida`, `dias`, `somar_meses`, `primeiro_dia_mes_subsequente`, `vacatio_dias`, `em_intervalo_half_open`, `produz_efeitos_em`, intervalos inteiros e `dia_semana`/`proximo_dia_util_fds`/`prazo_corrido_fds`) quanto das funções puras de prazos usadas por `scripts/formal/prazos`:
 
-Entretanto, nesta **1ª onda**, as funções específicas do crate `scripts/formal/prazos` — em especial `Data::de_dias`, `pascoa_gregoriana`/`pascoa_dias`, `intervalo_anual_contem` e o motor `calcular_prazo` — **ainda não** estão ligadas por Aeneas a `Formal.Prazos` (pois o motor em `src/motor.rs` e `src/calendario.rs` usa `Vec`, `String`, `serde` e loops sobre `Calendario`, fora do subconjunto `no_std` traduzido pelo Charon).
+- `de_dias_spec`: `de_dias` coincide com `Formal.Prazos.deDias` sem overflow para `|z| ≤ 2^40`;
+- `pascoa_gregoriana_spec`, `pascoa_dias_spec` e `pascoa_dias_domingo`: coincidência de `pascoa_gregoriana`/`pascoa_dias` com `Formal.Prazos.pascoaGregoriana`/`pascoaDias` e garantia universal de `diaSemana = 6` (domingo) para `1583..=4099`;
+- `intervalo_anual_contem_spec` e `regra_aplica_em_spec`: coincidência de `intervalo_anual_contem` e `regra_aplica_em` (`DataFixa`, `DataUnica`, `MovelPascoa`, `MovelPascoaIntervalo`, `IntervaloAnual`) com `Formal.Prazos.intervaloAnualContem` e `regraAplicaEm`;
+- `contem_dia_spec`, `dia_util_lista_spec`, `proximo_util_lista_spec`, `avancar_uteis_spec`, `vencimento_uteis_cpc_spec` e `vencimento_corridos_prorrogado_spec`: equivalência exata entre as funções puras iterativas em Rust sobre `&[i64]` e as funções recursivas de `Formal.Prazos` (`proximoUtil`, `avancarUteis`, `vencimentoUteisCpc`, `vencimentoCorridosProrrogado`) nas faixas sem overflow declaradas.
 
-**Enunciados abertos da ponte Aeneas para onda futura:**
-
-1. Mover a aritmética pura sem alocação (`de_dias`, `pascoa_dias`, `intervalo_anual_contem`, passo puro `proximo_util`, `avancar_uteis` e `vencimento_corridos_prorrogado` sobre um oráculo/tabela ordenada de dias não úteis) para `nucleo-legal/src/lib.rs` (sem `std`, apenas inteiros, `Option`, tuplas e slices).
-2. Provar em `Refinamento.lean` (nível `kernel-lean+aeneas`):
-   - `de_dias_spec`: `de_dias (dias a m d) = ok (a, m, d)` e `dias (de_dias z) = ok z` na faixa civil sem overflow;
-   - `pascoa_dias_spec`: coincidência de `pascoa_dias` com função especificada em Lean e garantia de `diaSemana = 6`;
-   - `avancar_uteis_spec`, `vencimento_uteis_cpc_spec` e `vencimento_corridos_prorrogado_spec`: sob `CalendarioVivo util janela`, o algoritmo iterativo puro em Rust termina sem overflow e devolve o mesmo `Int` que `Formal.Prazos.avancarUteis`, `vencimentoUteisCpc` e `vencimentoCorridosProrrogado`;
-   - `regra_aplica_em_spec`: equivalência entre a avaliação em Rust das regras `data_fixa`, `data_unica`, `movel_pascoa`, `movel_pascoa_intervalo` e `intervalo_anual` e o predicado `naoUtil : Int → Bool` passado a `diaUtilCalendario`.
+O parser JSON, a filtragem por `FiltroAbrangencia`, a montagem de `PassoTrilha` em `src/motor.rs` (usando `Vec`/`String`) e a CLI em `src/main.rs` permanecem fora do escopo Aeneas (nível `teste` / apenas cálculo).
 
 ---
 

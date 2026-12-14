@@ -273,8 +273,10 @@ def Extremo.Insts.CoreMarkerStructuralPartialEq :
 /-- Trait implementation: [nucleo_legal::{impl core::cmp::Eq for nucleo_legal::Extremo}]
     Source: 'src/lib.rs', lines 223:40-223:42 -/
 @[reducible]
-def Extremo.Insts.CoreCmpEq : core.cmp.Eq Extremo := {
+impl_def Extremo.Insts.CoreCmpEq : core.cmp.Eq Extremo := {
   partialEqInst := Extremo.Insts.CoreCmpPartialEqExtremo
+  assert_fields_are_eq := core.cmp.Eq.assert_fields_are_eq.default
+    Extremo.Insts.CoreCmpEq
 }
 
 /-- [nucleo_legal::mais_restritivo]:
@@ -506,5 +508,554 @@ def prazo_corrido_fds
   (inicio : Std.I64) (prazo_dias : Std.I64) : Result Std.I64 := do
   let i ← inicio + prazo_dias
   proximo_dia_util_fds i
+
+/-- [nucleo_legal::ANO_PASCOA_MIN]
+    Source: 'src/lib.rs', lines 418:0-418:37
+    Visibility: public -/
+@[global_simps, irreducible] def ANO_PASCOA_MIN : Std.I64 := 1583#i64
+
+/-- [nucleo_legal::ANO_PASCOA_MAX]
+    Source: 'src/lib.rs', lines 420:0-420:37
+    Visibility: public -/
+@[global_simps, irreducible] def ANO_PASCOA_MAX : Std.I64 := 4099#i64
+
+/-- [nucleo_legal::de_dias]:
+    Source: 'src/lib.rs', lines 436:0-451:1
+    Visibility: public -/
+def de_dias (z : Std.I64) : Result (Std.I64 × Std.U32 × Std.U32) := do
+  let z_deslocado ← z + 719468#i64
+  let era ← div_euclid z_deslocado 146097#i64
+  let i ← era * 146097#i64
+  let doe ← z_deslocado - i
+  let i1 ← doe / 1460#i64
+  let i2 ← doe - i1
+  let i3 ← doe / 36524#i64
+  let i4 ← i2 + i3
+  let i5 ← doe / 146096#i64
+  let i6 ← i4 - i5
+  let yoe ← i6 / 365#i64
+  let i7 ← 365#i64 * yoe
+  let i8 ← yoe / 4#i64
+  let i9 ← i7 + i8
+  let i10 ← yoe / 100#i64
+  let i11 ← i9 - i10
+  let doy ← doe - i11
+  let i12 ← 5#i64 * doy
+  let i13 ← i12 + 2#i64
+  let mp ← i13 / 153#i64
+  let i14 ← 153#i64 * mp
+  let i15 ← i14 + 2#i64
+  let i16 ← i15 / 5#i64
+  let i17 ← doy - i16
+  let d ← i17 + 1#i64
+  let m ← if mp < 10#i64
+            then mp + 3#i64
+            else mp - 9#i64
+  let ano ←
+    if m <= 2#i64
+    then do
+         let i18 ← era * 400#i64
+         let i19 ← yoe + i18
+         i19 + 1#i64
+    else do
+         let i18 ← era * 400#i64
+         yoe + i18
+  let i18 ← lift (IScalar.hcast .U32 m)
+  let i19 ← lift (IScalar.hcast .U32 d)
+  ok (ano, i18, i19)
+
+/-- [nucleo_legal::pascoa_gregoriana]:
+    Source: 'src/lib.rs', lines 468:0-488:1
+    Visibility: public -/
+def pascoa_gregoriana
+  (ano : Std.I64) : Result (Option (Std.I64 × Std.U32 × Std.U32)) := do
+  if ano < ANO_PASCOA_MIN
+  then ok none
+  else
+    if ano > ANO_PASCOA_MAX
+    then ok none
+    else
+      let ciclo_metonico ← ano % 19#i64
+      let seculo ← ano / 100#i64
+      let ano_seculo ← ano % 100#i64
+      let seculo_div4 ← seculo / 4#i64
+      let seculo_mod4 ← seculo % 4#i64
+      let i ← seculo + 8#i64
+      let correcao_f ← i / 25#i64
+      let i1 ← seculo - correcao_f
+      let i2 ← i1 + 1#i64
+      let correcao_g ← i2 / 3#i64
+      let i3 ← 19#i64 * ciclo_metonico
+      let i4 ← i3 + seculo
+      let i5 ← i4 - seculo_div4
+      let i6 ← i5 - correcao_g
+      let i7 ← i6 + 15#i64
+      let epacta ← i7 % 30#i64
+      let ano_div4 ← ano_seculo / 4#i64
+      let ano_mod4 ← ano_seculo % 4#i64
+      let i8 ← 2#i64 * seculo_mod4
+      let i9 ← 32#i64 + i8
+      let i10 ← 2#i64 * ano_div4
+      let i11 ← i9 + i10
+      let i12 ← i11 - epacta
+      let i13 ← i12 - ano_mod4
+      let resto_semana ← i13 % 7#i64
+      let i14 ← 11#i64 * epacta
+      let i15 ← ciclo_metonico + i14
+      let i16 ← 22#i64 * resto_semana
+      let i17 ← i15 + i16
+      let ajuste_m ← i17 / 451#i64
+      let i18 ← epacta + resto_semana
+      let i19 ← 7#i64 * ajuste_m
+      let i20 ← i18 - i19
+      let soma_n ← i20 + 114#i64
+      let mes ← soma_n / 31#i64
+      let i21 ← soma_n % 31#i64
+      let dia ← i21 + 1#i64
+      let i22 ← lift (IScalar.hcast .U32 mes)
+      let i23 ← lift (IScalar.hcast .U32 dia)
+      ok (some (ano, i22, i23))
+
+/-- [nucleo_legal::pascoa_dias]:
+    Source: 'src/lib.rs', lines 498:0-503:1
+    Visibility: public -/
+def pascoa_dias (ano : Std.I64) : Result (Option Std.I64) := do
+  let o ← pascoa_gregoriana ano
+  match o with
+  | none => ok none
+  | some t =>
+    let (a, m, d) := t
+    let i ← lift (UScalar.hcast .I64 m)
+    let i1 ← lift (UScalar.hcast .I64 d)
+    let i2 ← dias a i i1
+    ok (some i2)
+
+/-- [nucleo_legal::md_le]:
+    Source: 'src/lib.rs', lines 507:0-509:1 -/
+def md_le
+  (m1 : Std.U32) (d1 : Std.U32) (m2 : Std.U32) (d2 : Std.U32) :
+  Result Bool
+  := do
+  if m1 < m2
+  then ok true
+  else if m1 = m2
+       then ok (d1 <= d2)
+       else ok false
+
+/-- [nucleo_legal::intervalo_anual_contem]:
+    Source: 'src/lib.rs', lines 518:0-531:1
+    Visibility: public -/
+def intervalo_anual_contem
+  (inicio_mes : Std.U32) (inicio_dia : Std.U32) (fim_mes : Std.U32)
+  (fim_dia : Std.U32) (mes : Std.U32) (dia : Std.U32) :
+  Result Bool
+  := do
+  let b ← md_le inicio_mes inicio_dia fim_mes fim_dia
+  if b
+  then
+    let b1 ← md_le inicio_mes inicio_dia mes dia
+    if b1
+    then md_le mes dia fim_mes fim_dia
+    else ok false
+  else
+    let b1 ← md_le inicio_mes inicio_dia mes dia
+    if b1
+    then ok true
+    else md_le mes dia fim_mes fim_dia
+
+/-- [nucleo_legal::RegraCalendarioPura]
+    Source: 'src/lib.rs', lines 535:0-575:1
+    Visibility: public -/
+@[discriminant isize]
+inductive RegraCalendarioPura where
+| DataFixa : Std.U32 → Std.U32 → RegraCalendarioPura
+| DataUnica : Std.I64 → Std.U32 → Std.U32 → RegraCalendarioPura
+| MovelPascoa : Std.I32 → RegraCalendarioPura
+| MovelPascoaIntervalo : Std.I32 → Std.I32 → RegraCalendarioPura
+| IntervaloAnual :
+  Std.U32 →
+  Std.U32 →
+  Std.U32 →
+  Std.U32 →
+  RegraCalendarioPura
+
+/-- [nucleo_legal::{impl core::clone::Clone for nucleo_legal::RegraCalendarioPura}::clone]:
+    Source: 'src/lib.rs', lines 534:9-534:14
+    Visibility: public -/
+def RegraCalendarioPura.Insts.CoreCloneClone.clone
+  (self : RegraCalendarioPura) : Result RegraCalendarioPura := do
+  ok self
+
+/-- Trait implementation: [nucleo_legal::{impl core::clone::Clone for nucleo_legal::RegraCalendarioPura}]
+    Source: 'src/lib.rs', lines 534:9-534:14 -/
+@[reducible]
+def RegraCalendarioPura.Insts.CoreCloneClone : core.clone.Clone
+  RegraCalendarioPura := {
+  clone := RegraCalendarioPura.Insts.CoreCloneClone.clone
+}
+
+/-- Trait implementation: [nucleo_legal::{impl core::marker::Copy for nucleo_legal::RegraCalendarioPura}]
+    Source: 'src/lib.rs', lines 534:16-534:20 -/
+@[reducible]
+def RegraCalendarioPura.Insts.CoreMarkerCopy : core.marker.Copy
+  RegraCalendarioPura := {
+  cloneInst := RegraCalendarioPura.Insts.CoreCloneClone
+}
+
+/-- [nucleo_legal::{impl core::fmt::Debug for nucleo_legal::RegraCalendarioPura}::fmt]:
+    Source: 'src/lib.rs', lines 534:22-534:27
+    Visibility: public -/
+def RegraCalendarioPura.Insts.CoreFmtDebug.fmt
+  (self : RegraCalendarioPura) (f : core.fmt.Formatter) :
+  Result ((core.result.Result Unit core.fmt.Error) × core.fmt.Formatter)
+  := do
+  match self with
+  | RegraCalendarioPura.DataFixa __self_0 __self_1 =>
+    let __self_01 := Dyn.mk _ core.fmt.DebugU32 __self_0
+    let __self_11 := Dyn.mk _ (core.fmt.DebugShared core.fmt.DebugU32) __self_1
+    core.fmt.Formatter.debug_struct_field2_finish f (toStr "DataFixa mes dia")
+      __self_01 __self_11
+  | RegraCalendarioPura.DataUnica __self_0 __self_1 __self_2 =>
+    let __self_01 := Dyn.mk _ core.fmt.DebugI64 __self_0
+    let __self_11 := Dyn.mk _ core.fmt.DebugU32 __self_1
+    let __self_21 := Dyn.mk _ (core.fmt.DebugShared core.fmt.DebugU32) __self_2
+    core.fmt.Formatter.debug_struct_field3_finish f (toStr
+      "DataUnica ano mes dia") __self_01 __self_11 __self_21
+  | RegraCalendarioPura.MovelPascoa __self_0 =>
+    let __self_01 := Dyn.mk _ (core.fmt.DebugShared core.fmt.DebugI32) __self_0
+    core.fmt.Formatter.debug_struct_field1_finish f (toStr
+      "MovelPascoa deslocamento_dias") __self_01
+  | RegraCalendarioPura.MovelPascoaIntervalo __self_0 __self_1 =>
+    let __self_01 := Dyn.mk _ core.fmt.DebugI32 __self_0
+    let __self_11 := Dyn.mk _ (core.fmt.DebugShared core.fmt.DebugI32) __self_1
+    core.fmt.Formatter.debug_struct_field2_finish f (toStr
+      "MovelPascoaIntervalo deslocamento_inicio deslocamento_fim") __self_01
+      __self_11
+  | RegraCalendarioPura.IntervaloAnual __self_0 __self_1 __self_2 __self_3 =>
+    let __self_01 := Dyn.mk _ core.fmt.DebugU32 __self_0
+    let __self_11 := Dyn.mk _ core.fmt.DebugU32 __self_1
+    let __self_21 := Dyn.mk _ core.fmt.DebugU32 __self_2
+    let __self_31 := Dyn.mk _ (core.fmt.DebugShared core.fmt.DebugU32) __self_3
+    core.fmt.Formatter.debug_struct_field4_finish f (toStr
+      "IntervaloAnual inicio_mes inicio_dia fim_mes fim_dia") __self_01
+      __self_11 __self_21 __self_31
+
+/-- Trait implementation: [nucleo_legal::{impl core::fmt::Debug for nucleo_legal::RegraCalendarioPura}]
+    Source: 'src/lib.rs', lines 534:22-534:27 -/
+@[reducible]
+def RegraCalendarioPura.Insts.CoreFmtDebug : core.fmt.Debug RegraCalendarioPura
+  := {
+  fmt := RegraCalendarioPura.Insts.CoreFmtDebug.fmt
+}
+
+/-- [nucleo_legal::{impl core::cmp::PartialEq<nucleo_legal::RegraCalendarioPura> for nucleo_legal::RegraCalendarioPura}::eq]:
+    Source: 'src/lib.rs', lines 534:29-534:38
+    Visibility: public -/
+def RegraCalendarioPura.Insts.CoreCmpPartialEqRegraCalendarioPura.eq
+  (self : RegraCalendarioPura) (other : RegraCalendarioPura) :
+  Result Bool
+  := do
+  let self1 := read_discriminant self
+  let other1 := read_discriminant other
+  if self1 = other1
+  then
+    match self with
+    | RegraCalendarioPura.DataFixa __self_0 __self_1 =>
+      match other with
+      | RegraCalendarioPura.DataFixa __arg1_0 __arg1_1 =>
+        let b ← lift (core.cmp.impls.PartialEqU32.eq __self_0 __arg1_0)
+        if b
+        then lift (core.cmp.impls.PartialEqU32.eq __self_1 __arg1_1)
+        else ok false
+      | RegraCalendarioPura.DataUnica _ _ _ => fail panic
+      | RegraCalendarioPura.MovelPascoa _ => fail panic
+      | RegraCalendarioPura.MovelPascoaIntervalo _ _ => fail panic
+      | RegraCalendarioPura.IntervaloAnual _ _ _ _ => fail panic
+    | RegraCalendarioPura.DataUnica __self_0 __self_1 __self_2 =>
+      match other with
+      | RegraCalendarioPura.DataFixa _ _ => fail panic
+      | RegraCalendarioPura.DataUnica __arg1_0 __arg1_1 __arg1_2 =>
+        let b ← lift (core.cmp.impls.PartialEqI64.eq __self_0 __arg1_0)
+        if b
+        then
+          let b1 ← lift (core.cmp.impls.PartialEqU32.eq __self_1 __arg1_1)
+          if b1
+          then lift (core.cmp.impls.PartialEqU32.eq __self_2 __arg1_2)
+          else ok false
+        else ok false
+      | RegraCalendarioPura.MovelPascoa _ => fail panic
+      | RegraCalendarioPura.MovelPascoaIntervalo _ _ => fail panic
+      | RegraCalendarioPura.IntervaloAnual _ _ _ _ => fail panic
+    | RegraCalendarioPura.MovelPascoa __self_0 =>
+      match other with
+      | RegraCalendarioPura.DataFixa _ _ => fail panic
+      | RegraCalendarioPura.DataUnica _ _ _ => fail panic
+      | RegraCalendarioPura.MovelPascoa __arg1_0 =>
+        lift (core.cmp.impls.PartialEqI32.eq __self_0 __arg1_0)
+      | RegraCalendarioPura.MovelPascoaIntervalo _ _ => fail panic
+      | RegraCalendarioPura.IntervaloAnual _ _ _ _ => fail panic
+    | RegraCalendarioPura.MovelPascoaIntervalo __self_0 __self_1 =>
+      match other with
+      | RegraCalendarioPura.DataFixa _ _ => fail panic
+      | RegraCalendarioPura.DataUnica _ _ _ => fail panic
+      | RegraCalendarioPura.MovelPascoa _ => fail panic
+      | RegraCalendarioPura.MovelPascoaIntervalo __arg1_0 __arg1_1 =>
+        let b ← lift (core.cmp.impls.PartialEqI32.eq __self_0 __arg1_0)
+        if b
+        then lift (core.cmp.impls.PartialEqI32.eq __self_1 __arg1_1)
+        else ok false
+      | RegraCalendarioPura.IntervaloAnual _ _ _ _ => fail panic
+    | RegraCalendarioPura.IntervaloAnual __self_0 __self_1 __self_2 __self_3 =>
+      match other with
+      | RegraCalendarioPura.DataFixa _ _ => fail panic
+      | RegraCalendarioPura.DataUnica _ _ _ => fail panic
+      | RegraCalendarioPura.MovelPascoa _ => fail panic
+      | RegraCalendarioPura.MovelPascoaIntervalo _ _ => fail panic
+      | RegraCalendarioPura.IntervaloAnual __arg1_0 __arg1_1 __arg1_2 __arg1_3
+        =>
+        let b ← lift (core.cmp.impls.PartialEqU32.eq __self_0 __arg1_0)
+        if b
+        then
+          let b1 ← lift (core.cmp.impls.PartialEqU32.eq __self_1 __arg1_1)
+          if b1
+          then
+            let b2 ← lift (core.cmp.impls.PartialEqU32.eq __self_2 __arg1_2)
+            if b2
+            then lift (core.cmp.impls.PartialEqU32.eq __self_3 __arg1_3)
+            else ok false
+          else ok false
+        else ok false
+  else ok false
+
+/-- Trait implementation: [nucleo_legal::{impl core::cmp::PartialEq<nucleo_legal::RegraCalendarioPura> for nucleo_legal::RegraCalendarioPura}]
+    Source: 'src/lib.rs', lines 534:29-534:38 -/
+@[reducible]
+def RegraCalendarioPura.Insts.CoreCmpPartialEqRegraCalendarioPura :
+  core.cmp.PartialEq RegraCalendarioPura RegraCalendarioPura := {
+  eq := RegraCalendarioPura.Insts.CoreCmpPartialEqRegraCalendarioPura.eq
+}
+
+/-- Trait implementation: [nucleo_legal::{impl core::marker::StructuralPartialEq for nucleo_legal::RegraCalendarioPura}]
+    Source: 'src/lib.rs', lines 534:29-534:38 -/
+@[reducible]
+def RegraCalendarioPura.Insts.CoreMarkerStructuralPartialEq :
+  core.marker.StructuralPartialEq RegraCalendarioPura := {
+}
+
+/-- [nucleo_legal::{impl core::cmp::Eq for nucleo_legal::RegraCalendarioPura}::assert_fields_are_eq]:
+    Source: 'src/lib.rs', lines 534:40-534:42
+    Visibility: public -/
+def RegraCalendarioPura.Insts.CoreCmpEq.assert_fields_are_eq
+  (self : RegraCalendarioPura) : Result Unit := do
+  ok ()
+
+/-- Trait implementation: [nucleo_legal::{impl core::cmp::Eq for nucleo_legal::RegraCalendarioPura}]
+    Source: 'src/lib.rs', lines 534:40-534:42 -/
+@[reducible]
+def RegraCalendarioPura.Insts.CoreCmpEq : core.cmp.Eq RegraCalendarioPura := {
+  partialEqInst :=
+    RegraCalendarioPura.Insts.CoreCmpPartialEqRegraCalendarioPura
+  assert_fields_are_eq :=
+    RegraCalendarioPura.Insts.CoreCmpEq.assert_fields_are_eq
+}
+
+/-- [nucleo_legal::regra_aplica_em]:
+    Source: 'src/lib.rs', lines 586:0-624:1
+    Visibility: public -/
+def regra_aplica_em
+  (regra : RegraCalendarioPura) (ano : Std.I64) (mes : Std.U32) (dia : Std.U32)
+  (z : Std.I64) :
+  Result Bool
+  := do
+  match regra with
+  | RegraCalendarioPura.DataFixa m d =>
+    if mes = m
+    then ok (dia = d)
+    else ok false
+  | RegraCalendarioPura.DataUnica a m d =>
+    if ano = a
+    then if mes = m
+         then ok (dia = d)
+         else ok false
+    else ok false
+  | RegraCalendarioPura.MovelPascoa deslocamento_dias =>
+    let o ← pascoa_dias ano
+    match o with
+    | none => ok false
+    | some pascoa =>
+      let i ← lift (IScalar.cast .I64 deslocamento_dias)
+      let i1 ← pascoa + i
+      ok (z = i1)
+  | RegraCalendarioPura.MovelPascoaIntervalo deslocamento_inicio
+    deslocamento_fim =>
+    let o ← pascoa_dias ano
+    match o with
+    | none => ok false
+    | some pascoa =>
+      let i ← lift (IScalar.cast .I64 deslocamento_inicio)
+      let ini ← pascoa + i
+      let i1 ← lift (IScalar.cast .I64 deslocamento_fim)
+      let fim ← pascoa + i1
+      if z >= ini
+      then ok (z <= fim)
+      else ok false
+  | RegraCalendarioPura.IntervaloAnual inicio_mes inicio_dia fim_mes fim_dia =>
+    intervalo_anual_contem inicio_mes inicio_dia fim_mes fim_dia mes dia
+
+/-- [nucleo_legal::contem_dia]: loop body 0:
+    Source: 'src/lib.rs', lines 637:4-644:1
+    Visibility: public -/
+@[rust_loop_body]
+def contem_dia_loop.body
+  (nao_uteis : Slice Std.I64) (z : Std.I64) (i : Std.Usize) :
+  Result (ControlFlow Std.Usize Bool)
+  := do
+  let i1 := Slice.len nao_uteis
+  if i < i1
+  then
+    let i2 ← Slice.index_usize nao_uteis i
+    if i2 = z
+    then ok (done true)
+    else let i3 ← i + 1#usize
+         ok (cont i3)
+  else ok (done false)
+
+/-- [nucleo_legal::contem_dia]: loop 0:
+    Source: 'src/lib.rs', lines 637:4-644:1
+    Visibility: public -/
+@[rust_loop]
+def contem_dia_loop
+  (nao_uteis : Slice Std.I64) (z : Std.I64) (i : Std.Usize) : Result Bool := do
+  loop
+    (fun i1 => contem_dia_loop.body nao_uteis z i1)
+    i
+
+/-- [nucleo_legal::contem_dia]:
+    Source: 'src/lib.rs', lines 635:0-644:1
+    Visibility: public -/
+@[reducible]
+def contem_dia (nao_uteis : Slice Std.I64) (z : Std.I64) : Result Bool := do
+  contem_dia_loop nao_uteis z 0#usize
+
+/-- [nucleo_legal::dia_util_lista]:
+    Source: 'src/lib.rs', lines 650:0-653:1
+    Visibility: public -/
+def dia_util_lista
+  (nao_uteis : Slice Std.I64) (z : Std.I64) : Result Bool := do
+  let w ← dia_semana z
+  if w != 5#i64
+  then
+    if w != 6#i64
+    then let b ← contem_dia nao_uteis z
+         ok (¬ b)
+    else ok false
+  else ok false
+
+/-- [nucleo_legal::proximo_util_lista]: loop body 0:
+    Source: 'src/lib.rs', lines 666:4-674:1
+    Visibility: public -/
+@[rust_loop_body]
+def proximo_util_lista_loop.body
+  (nao_uteis : Slice Std.I64) (cur : Std.I64) (rest : Std.U32) :
+  Result (ControlFlow (Std.I64 × Std.U32) Std.I64)
+  := do
+  if rest > 0#u32
+  then
+    let b ← dia_util_lista nao_uteis cur
+    if b
+    then ok (done cur)
+    else
+      let cur1 ← cur + 1#i64
+      let rest1 ← rest - 1#u32
+      ok (cont (cur1, rest1))
+  else ok (done cur)
+
+/-- [nucleo_legal::proximo_util_lista]: loop 0:
+    Source: 'src/lib.rs', lines 666:4-674:1
+    Visibility: public -/
+@[rust_loop]
+def proximo_util_lista_loop
+  (nao_uteis : Slice Std.I64) (cur : Std.I64) (rest : Std.U32) :
+  Result Std.I64
+  := do
+  loop
+    (fun (cur1, rest1) => proximo_util_lista_loop.body nao_uteis cur1 rest1)
+    (cur, rest)
+
+/-- [nucleo_legal::proximo_util_lista]:
+    Source: 'src/lib.rs', lines 663:0-674:1
+    Visibility: public -/
+@[reducible]
+def proximo_util_lista
+  (nao_uteis : Slice Std.I64) (z : Std.I64) (janela : Std.U32) :
+  Result Std.I64
+  := do
+  proximo_util_lista_loop nao_uteis z janela
+
+/-- [nucleo_legal::avancar_uteis_lista]: loop body 0:
+    Source: 'src/lib.rs', lines 687:4-690:5
+    Visibility: public -/
+@[rust_loop_body]
+def avancar_uteis_lista_loop.body
+  (nao_uteis : Slice Std.I64) (janela : Std.U32) (n : Std.U32) (cur : Std.I64)
+  (i : Std.U32) :
+  Result (ControlFlow (Std.I64 × Std.U32) Std.I64)
+  := do
+  if i < n
+  then
+    let i1 ← cur + 1#i64
+    let cur1 ← proximo_util_lista nao_uteis i1 janela
+    let i2 ← i + 1#u32
+    ok (cont (cur1, i2))
+  else ok (done cur)
+
+/-- [nucleo_legal::avancar_uteis_lista]: loop 0:
+    Source: 'src/lib.rs', lines 687:4-690:5
+    Visibility: public -/
+@[rust_loop]
+def avancar_uteis_lista_loop
+  (nao_uteis : Slice Std.I64) (janela : Std.U32) (n : Std.U32) (cur : Std.I64)
+  (i : Std.U32) :
+  Result Std.I64
+  := do
+  loop
+    (fun (cur1, i1) => avancar_uteis_lista_loop.body nao_uteis janela n cur1
+      i1)
+    (cur, i)
+
+/-- [nucleo_legal::avancar_uteis_lista]:
+    Source: 'src/lib.rs', lines 684:0-692:1
+    Visibility: public -/
+@[reducible]
+def avancar_uteis_lista
+  (nao_uteis : Slice Std.I64) (janela : Std.U32) (comeco : Std.I64)
+  (n : Std.U32) :
+  Result Std.I64
+  := do
+  avancar_uteis_lista_loop nao_uteis janela n comeco 0#u32
+
+/-- [nucleo_legal::vencimento_uteis_cpc_lista]:
+    Source: 'src/lib.rs', lines 698:0-706:1
+    Visibility: public -/
+def vencimento_uteis_cpc_lista
+  (nao_uteis : Slice Std.I64) (janela : Std.U32) (comeco : Std.I64)
+  (n : Std.U32) :
+  Result Std.I64
+  := do
+  let comeco_efetivo ← proximo_util_lista nao_uteis comeco janela
+  avancar_uteis_lista nao_uteis janela comeco_efetivo n
+
+/-- [nucleo_legal::vencimento_corridos_prorrogado_lista]:
+    Source: 'src/lib.rs', lines 717:0-725:1
+    Visibility: public -/
+def vencimento_corridos_prorrogado_lista
+  (nao_uteis : Slice Std.I64) (janela : Std.U32) (comeco : Std.I64)
+  (n : Std.U32) :
+  Result Std.I64
+  := do
+  let comeco_efetivo ← proximo_util_lista nao_uteis comeco janela
+  let i ← lift (UScalar.hcast .I64 n)
+  let i1 ← comeco_efetivo + i
+  proximo_util_lista nao_uteis i1 janela
 
 end nucleo_legal
