@@ -1,0 +1,92 @@
+{
+  "versao_schema": 1,
+  "descricao": "Manifesto explícito das capitais brasileiras cujas leis municipais de feriados não foram encontradas no acervo nem obtidas em texto integral de portal oficial (.leg.br/.gov.br) durante a 2ª onda.",
+  "total_capitais_brasil": 27,
+  "cobertas_em_municipais_capitais": [
+    "1100205",
+    "1200401",
+    "1302603",
+    "1400100",
+    "2111300",
+    "2304400",
+    "2408102",
+    "2507507",
+    "2611606",
+    "2704302",
+    "2800308",
+    "3205309",
+    "3304557",
+    "3550308",
+    "4106902",
+    "4205407",
+    "4314902",
+    "5208707",
+    "5300108"
+  ],
+  "pendentes": [
+    {
+      "ibge": "1501402",
+      "municipio": "Belém",
+      "uf": "PA",
+      "status": "pendente",
+      "motivo": "Texto integral das leis municipais instituidoras (ex.: Lei nº 6.306/1967) não localizado no portal da Câmara Municipal (cmb.pa.gov.br retornou HTTP 404 em leis-municipais e sapl.cmb.pa.gov.br inacessível por DNS); localizado apenas decreto anual do Executivo nº 113.488/2025 em pgm.belem.pa.gov.br.",
+      "portal_oficial": "https://www.cmb.pa.gov.br/"
+    },
+    {
+      "ibge": "1600303",
+      "municipio": "Macapá",
+      "uf": "AP",
+      "status": "pendente",
+      "motivo": "Leis municipais instituidoras (ex.: Leis nº 64/1977 e nº 128/1980) não disponibilizadas em texto integral na seção legislativa de macapa.ap.leg.br/leis e sapl.macapa.ap.leg.br inacessível por DNS.",
+      "portal_oficial": "https://www.macapa.ap.leg.br/leis"
+    },
+    {
+      "ibge": "1721000",
+      "municipio": "Palmas",
+      "uf": "TO",
+      "status": "pendente",
+      "motivo": "Portal legislativo (legislativo.palmas.to.gov.br) apresentou falha de TLS/conexão (curl rc=60/28) durante a coleta, impedindo a verificação direta do texto integral das Leis Municipais nº 577/1996 e nº 108/1991.",
+      "portal_oficial": "https://legislativo.palmas.to.gov.br/"
+    },
+    {
+      "ibge": "2211001",
+      "municipio": "Teresina",
+      "uf": "PI",
+      "status": "pendente",
+      "motivo": "Texto integral das Leis Municipais nº 2.275/1994 e nº 2.847/1999 não localizado diretamente em portal .leg.br/.gov.br (teresina.pi.leg.br sem repositório aberto direto e sapl.teresina.pi.leg.br inacessível por DNS); localizada apenas compilação em portal judiciário (trf1.jus.br).",
+      "portal_oficial": "https://www.teresina.pi.leg.br/"
+    },
+    {
+      "ibge": "2927408",
+      "municipio": "Salvador",
+      "uf": "BA",
+      "status": "pendente",
+      "motivo": "Texto integral da Lei Municipal nº 1.997/1967 não localizado em cms.ba.gov.br; leis.salvador.ba.gov.br inacessível por DNS e dom.salvador.ba.gov.br indisponível por timeout durante a coleta.",
+      "portal_oficial": "https://www.cms.ba.gov.br/"
+    },
+    {
+      "ibge": "3106200",
+      "municipio": "Belo Horizonte",
+      "uf": "MG",
+      "status": "pendente",
+      "motivo": "Texto integral consolidado da Lei Municipal nº 1.327/1967 não disponibilizado diretamente para download estático em cmbh.mg.gov.br (página de pesquisa dinâmica) e prefeitura.pbh.gov.br retornou HTTP 403; localizados apenas PL de alteração e decreto estadual de MG.",
+      "portal_oficial": "https://cmbh.mg.gov.br/atividade-legislativa/pesquisar-legislacao/lei/1327/1967"
+    },
+    {
+      "ibge": "5002704",
+      "municipio": "Campo Grande",
+      "uf": "MS",
+      "status": "pendente",
+      "motivo": "Textos integrais das Leis Municipais nº 1.019/1967 e nº 3.901/2001 não obtidos em legis.camara.ms.gov.br (endpoint Ajax exige sessão/captcha); localizada apenas remissão estadual (Lei MS nº 5.458/2019) e cópia em portal judiciário (trt24.jus.br).",
+      "portal_oficial": "https://legis.camara.ms.gov.br/"
+    },
+    {
+      "ibge": "5103403",
+      "municipio": "Cuiabá",
+      "uf": "MT",
+      "status": "pendente",
+      "motivo": "Textos integrais das Leis Municipais nº 1.077/1968, nº 3.991/2000 e nº 5.576/2012 não obtidos em sapl.camaracba.mt.gov.br (timeout de conexão); localizado apenas decreto anual do Executivo nº 11.585/2025 na Gazeta Municipal para 2026.",
+      "portal_oficial": "https://www.camaracba.mt.gov.br/"
+    }
+  ]
+}
