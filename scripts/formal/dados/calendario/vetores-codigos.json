@@ -1,0 +1,584 @@
+{
+  "versao_schema": 1,
+  "descricao": "Vetores reais de regras processuais e administrativas por código normativo contra nacionais.json (CPC arts. 180/183/186/224§2º/229/231/1.003§5º/1.023, Lei 11.419/2006 art. 4º, CLT art. 775, JEC art. 12-A, CPP arts. 798/798-A, Lei 9.784/1999 art. 66 e PAF Decreto 70.235/1972 art. 5º).",
+  "calendario": "nacionais.json",
+  "vetores": [
+    {
+      "id": "cpc-geral-15d-abril-2026",
+      "descricao": "CPC geral: 15 dias úteis a partir de 06/04/2026 (segunda), pulando Tiradentes (21/04)",
+      "regra": "cpc-geral-dias-uteis",
+      "comeco": "2026-04-06",
+      "dias": 15,
+      "opcoes": {},
+      "esperado": {
+        "codigo": "cpc",
+        "multiplicador": 1,
+        "n_dias_efetivo": 15,
+        "disponibilizacao_dje": null,
+        "data_publicacao": null,
+        "comeco_efetivo": "2026-04-06",
+        "inicio_contagem": "2026-04-07",
+        "vencimento": "2026-04-28"
+      }
+    },
+    {
+      "id": "cpc-art-229-dobra-autos-fisicos-2x15-30",
+      "descricao": "CPC art. 229: dobra 2x15=30 dias úteis para litisconsortes em autos físicos",
+      "regra": "cpc-art-229-dobra-litisconsortes",
+      "comeco": "2026-04-06",
+      "dias": 15,
+      "opcoes": {
+        "autos_fisicos": true
+      },
+      "esperado": {
+        "codigo": "cpc",
+        "multiplicador": 2,
+        "n_dias_efetivo": 30,
+        "disponibilizacao_dje": null,
+        "data_publicacao": null,
+        "comeco_efetivo": "2026-04-06",
+        "inicio_contagem": "2026-04-07",
+        "vencimento": "2026-05-20"
+      }
+    },
+    {
+      "id": "cpc-art-229-par2-autos-eletronicos-sem-dobra",
+      "descricao": "CPC art. 229 § 2º: sem dobra em autos eletrônicos (1x15=15 dias úteis)",
+      "regra": "cpc-art-229-dobra-litisconsortes",
+      "comeco": "2026-04-06",
+      "dias": 15,
+      "opcoes": {
+        "autos_fisicos": false
+      },
+      "esperado": {
+        "codigo": "cpc",
+        "multiplicador": 1,
+        "n_dias_efetivo": 15,
+        "disponibilizacao_dje": null,
+        "data_publicacao": null,
+        "comeco_efetivo": "2026-04-06",
+        "inicio_contagem": "2026-04-07",
+        "vencimento": "2026-04-28"
+      }
+    },
+    {
+      "id": "cpc-art-180-dobra-mp-2x15-30",
+      "descricao": "CPC art. 180: dobra 2x15=30 dias úteis para o Ministério Público",
+      "regra": "cpc-art-180-dobra-mp",
+      "comeco": "2026-04-06",
+      "dias": 15,
+      "opcoes": {},
+      "esperado": {
+        "codigo": "cpc",
+        "multiplicador": 2,
+        "n_dias_efetivo": 30,
+        "disponibilizacao_dje": null,
+        "data_publicacao": null,
+        "comeco_efetivo": "2026-04-06",
+        "inicio_contagem": "2026-04-07",
+        "vencimento": "2026-05-20"
+      }
+    },
+    {
+      "id": "cpc-art-183-dobra-fazenda-2x15-30",
+      "descricao": "CPC art. 183: dobra 2x15=30 dias úteis para a Fazenda Pública",
+      "regra": "cpc-art-183-dobra-fazenda",
+      "comeco": "2026-04-06",
+      "dias": 15,
+      "opcoes": {},
+      "esperado": {
+        "codigo": "cpc",
+        "multiplicador": 2,
+        "n_dias_efetivo": 30,
+        "disponibilizacao_dje": null,
+        "data_publicacao": null,
+        "comeco_efetivo": "2026-04-06",
+        "inicio_contagem": "2026-04-07",
+        "vencimento": "2026-05-20"
+      }
+    },
+    {
+      "id": "cpc-art-186-dobra-defensoria-2x5-10",
+      "descricao": "CPC art. 186: dobra 2x5=10 dias úteis para a Defensoria Pública",
+      "regra": "cpc-art-186-dobra-defensoria",
+      "comeco": "2026-04-13",
+      "dias": 5,
+      "opcoes": {},
+      "esperado": {
+        "codigo": "cpc",
+        "multiplicador": 2,
+        "n_dias_efetivo": 10,
+        "disponibilizacao_dje": null,
+        "data_publicacao": null,
+        "comeco_efetivo": "2026-04-13",
+        "inicio_contagem": "2026-04-14",
+        "vencimento": "2026-04-28"
+      }
+    },
+    {
+      "id": "cpc-dje-sexta-pub-segunda-contagem-terca",
+      "descricao": "CPC art. 224 § 2º + Lei 11.419 art. 4º: disponibilização sexta (10/04) -> publicação segunda (13/04) -> início terça (14/04)",
+      "regra": "cpc-art-224-par2-dje",
+      "comeco": "2026-04-10",
+      "dias": 15,
+      "opcoes": {},
+      "esperado": {
+        "codigo": "cpc",
+        "multiplicador": 1,
+        "n_dias_efetivo": 15,
+        "disponibilizacao_dje": "2026-04-10",
+        "data_publicacao": "2026-04-13",
+        "comeco_efetivo": "2026-04-13",
+        "inicio_contagem": "2026-04-14",
+        "vencimento": "2026-05-06"
+      }
+    },
+    {
+      "id": "cpc-dje-vespera-feriado-pub-apos-tiradentes",
+      "descricao": "CPC art. 224 § 2º: disponibilização 20/04 (véspera de Tiradentes) -> publicação 22/04 -> início 23/04",
+      "regra": "cpc-art-224-par2-dje",
+      "comeco": "2026-04-20",
+      "dias": 5,
+      "opcoes": {},
+      "esperado": {
+        "codigo": "cpc",
+        "multiplicador": 1,
+        "n_dias_efetivo": 5,
+        "disponibilizacao_dje": "2026-04-20",
+        "data_publicacao": "2026-04-22",
+        "comeco_efetivo": "2026-04-22",
+        "inicio_contagem": "2026-04-23",
+        "vencimento": "2026-04-29"
+      }
+    },
+    {
+      "id": "lei-11419-art-4-dje-antes-recesso",
+      "descricao": "Lei 11.419/2006 art. 4º §§ 3º-4º: disponibilização 19/12/2025 atravessa recesso -> publicação 21/01/2026 -> início 22/01",
+      "regra": "lei-11419-art-4-dje",
+      "comeco": "2025-12-19",
+      "dias": 5,
+      "opcoes": {},
+      "esperado": {
+        "codigo": "cpc",
+        "multiplicador": 1,
+        "n_dias_efetivo": 5,
+        "disponibilizacao_dje": "2025-12-19",
+        "data_publicacao": "2026-01-21",
+        "comeco_efetivo": "2026-01-21",
+        "inicio_contagem": "2026-01-22",
+        "vencimento": "2026-01-28"
+      }
+    },
+    {
+      "id": "cpc-art-1003-par5-recurso-padrao-15d",
+      "descricao": "CPC art. 1.003 § 5º: prazo padrão de 15 dias úteis para recursos (exceto ED)",
+      "regra": "cpc-art-1003-par5-recursos",
+      "comeco": "2026-04-06",
+      "dias": null,
+      "opcoes": {},
+      "esperado": {
+        "codigo": "cpc",
+        "multiplicador": 1,
+        "n_dias_efetivo": 15,
+        "disponibilizacao_dje": null,
+        "data_publicacao": null,
+        "comeco_efetivo": "2026-04-06",
+        "inicio_contagem": "2026-04-07",
+        "vencimento": "2026-04-28"
+      }
+    },
+    {
+      "id": "cpc-art-1003-par5-com-dobra-e-dje",
+      "descricao": "CPC art. 1.003 § 5º combinado com DJe (10/04) e dobra (2x15=30)",
+      "regra": "cpc-art-1003-par5-recursos",
+      "comeco": "2026-04-10",
+      "dias": null,
+      "opcoes": {
+        "dobra": true,
+        "disponibilizacao_dje": "2026-04-10"
+      },
+      "esperado": {
+        "codigo": "cpc",
+        "multiplicador": 2,
+        "n_dias_efetivo": 30,
+        "disponibilizacao_dje": "2026-04-10",
+        "data_publicacao": "2026-04-13",
+        "comeco_efetivo": "2026-04-13",
+        "inicio_contagem": "2026-04-14",
+        "vencimento": "2026-05-27"
+      }
+    },
+    {
+      "id": "cpc-art-1023-embargos-padrao-5d",
+      "descricao": "CPC art. 1.023: prazo padrão de 5 dias úteis para embargos de declaração",
+      "regra": "cpc-art-1023-embargos-declaracao",
+      "comeco": "2026-04-16",
+      "dias": null,
+      "opcoes": {},
+      "esperado": {
+        "codigo": "cpc",
+        "multiplicador": 1,
+        "n_dias_efetivo": 5,
+        "disponibilizacao_dje": null,
+        "data_publicacao": null,
+        "comeco_efetivo": "2026-04-16",
+        "inicio_contagem": "2026-04-17",
+        "vencimento": "2026-04-24"
+      }
+    },
+    {
+      "id": "cpc-art-231-i-juntada-ar",
+      "descricao": "CPC art. 231, I: juntada do AR aos autos (sexta 17/04) -> início segunda (20/04)",
+      "regra": "cpc-art-231-termo-inicial",
+      "comeco": "2026-04-17",
+      "dias": 15,
+      "opcoes": {
+        "modalidade_art231": "juntada_ar"
+      },
+      "esperado": {
+        "codigo": "cpc",
+        "multiplicador": 1,
+        "n_dias_efetivo": 15,
+        "disponibilizacao_dje": null,
+        "data_publicacao": null,
+        "comeco_efetivo": "2026-04-17",
+        "inicio_contagem": "2026-04-20",
+        "vencimento": "2026-05-12"
+      }
+    },
+    {
+      "id": "cpc-art-231-ii-juntada-mandado",
+      "descricao": "CPC art. 231, II: juntada de mandado cumprido em 20/04 -> início 22/04 após Tiradentes",
+      "regra": "cpc-art-231-termo-inicial",
+      "comeco": "2026-04-20",
+      "dias": 15,
+      "opcoes": {
+        "modalidade_art231": "juntada_mandado"
+      },
+      "esperado": {
+        "codigo": "cpc",
+        "multiplicador": 1,
+        "n_dias_efetivo": 15,
+        "disponibilizacao_dje": null,
+        "data_publicacao": null,
+        "comeco_efetivo": "2026-04-20",
+        "inicio_contagem": "2026-04-22",
+        "vencimento": "2026-05-13"
+      }
+    },
+    {
+      "id": "cpc-art-231-iv-edital-dilacao",
+      "descricao": "CPC art. 231, IV: fim da dilação do edital sexta (17/04) -> começo segunda (20/04) -> início 22/04",
+      "regra": "cpc-art-231-termo-inicial",
+      "comeco": "2026-04-17",
+      "dias": 15,
+      "opcoes": {
+        "modalidade_art231": "edital_dilacao"
+      },
+      "esperado": {
+        "codigo": "cpc",
+        "multiplicador": 1,
+        "n_dias_efetivo": 15,
+        "disponibilizacao_dje": null,
+        "data_publicacao": null,
+        "comeco_efetivo": "2026-04-20",
+        "inicio_contagem": "2026-04-22",
+        "vencimento": "2026-05-13"
+      }
+    },
+    {
+      "id": "cpc-art-231-v-consulta-eletronica",
+      "descricao": "CPC art. 231, V: consulta eletrônica 20/04 -> começo 22/04 (1º útil seguinte) -> início 23/04",
+      "regra": "cpc-art-231-termo-inicial",
+      "comeco": "2026-04-20",
+      "dias": 5,
+      "opcoes": {
+        "modalidade_art231": "consulta_eletronica"
+      },
+      "esperado": {
+        "codigo": "cpc",
+        "multiplicador": 1,
+        "n_dias_efetivo": 5,
+        "disponibilizacao_dje": null,
+        "data_publicacao": null,
+        "comeco_efetivo": "2026-04-22",
+        "inicio_contagem": "2026-04-23",
+        "vencimento": "2026-04-29"
+      }
+    },
+    {
+      "id": "cpc-art-231-ix-citacao-eletronica-confirmada",
+      "descricao": "CPC art. 231, IX (Lei 14.195/2021): confirmação 13/04 -> 5º útil seguinte 20/04 -> início 22/04",
+      "regra": "cpc-art-231-termo-inicial",
+      "comeco": "2026-04-13",
+      "dias": 15,
+      "opcoes": {
+        "modalidade_art231": "citacao_eletronica_confirmada"
+      },
+      "esperado": {
+        "codigo": "cpc",
+        "multiplicador": 1,
+        "n_dias_efetivo": 15,
+        "disponibilizacao_dje": null,
+        "data_publicacao": null,
+        "comeco_efetivo": "2026-04-20",
+        "inicio_contagem": "2026-04-22",
+        "vencimento": "2026-05-13"
+      }
+    },
+    {
+      "id": "clt-art-775-dias-uteis-8d",
+      "descricao": "CLT art. 775 (Lei 13.467/2017): recurso ordinário trabalhista de 8 dias úteis",
+      "regra": "clt-art-775-dias-uteis",
+      "comeco": "2026-04-15",
+      "dias": 8,
+      "opcoes": {},
+      "esperado": {
+        "codigo": "clt",
+        "multiplicador": 1,
+        "n_dias_efetivo": 8,
+        "disponibilizacao_dje": null,
+        "data_publicacao": null,
+        "comeco_efetivo": "2026-04-15",
+        "inicio_contagem": "2026-04-16",
+        "vencimento": "2026-04-28"
+      }
+    },
+    {
+      "id": "clt-art-775-atravessa-recesso",
+      "descricao": "CLT art. 775 c/c art. 775-A: 8 dias úteis atravessando recesso 20/12 a 20/01",
+      "regra": "clt-art-775-dias-uteis",
+      "comeco": "2025-12-18",
+      "dias": 8,
+      "opcoes": {},
+      "esperado": {
+        "codigo": "clt",
+        "multiplicador": 1,
+        "n_dias_efetivo": 8,
+        "disponibilizacao_dje": null,
+        "data_publicacao": null,
+        "comeco_efetivo": "2025-12-18",
+        "inicio_contagem": "2025-12-19",
+        "vencimento": "2026-01-29"
+      }
+    },
+    {
+      "id": "jec-art-12-a-recurso-inominado-10d",
+      "descricao": "JEC Lei 9.099/1995 art. 12-A (Lei 13.728/2018): recurso inominado de 10 dias úteis",
+      "regra": "jec-art-12-a-dias-uteis",
+      "comeco": "2026-04-14",
+      "dias": 10,
+      "opcoes": {},
+      "esperado": {
+        "codigo": "jec",
+        "multiplicador": 1,
+        "n_dias_efetivo": 10,
+        "disponibilizacao_dje": null,
+        "data_publicacao": null,
+        "comeco_efetivo": "2026-04-14",
+        "inicio_contagem": "2026-04-15",
+        "vencimento": "2026-04-29"
+      }
+    },
+    {
+      "id": "jec-art-12-a-embargos-5d",
+      "descricao": "JEC art. 12-A: embargos de declaração de 5 dias úteis",
+      "regra": "jec-art-12-a-dias-uteis",
+      "comeco": "2026-04-17",
+      "dias": 5,
+      "opcoes": {},
+      "esperado": {
+        "codigo": "jec",
+        "multiplicador": 1,
+        "n_dias_efetivo": 5,
+        "disponibilizacao_dje": null,
+        "data_publicacao": null,
+        "comeco_efetivo": "2026-04-17",
+        "inicio_contagem": "2026-04-20",
+        "vencimento": "2026-04-27"
+      }
+    },
+    {
+      "id": "cpp-art-798-feriado-intermediario-vence-dia-util",
+      "descricao": "CPP art. 798: feriado intermediário (21/04 Tiradentes) NÃO prorroga o vencimento quando o termo final (22/04) é útil",
+      "regra": "cpp-art-798-dias-corridos",
+      "comeco": "2026-04-17",
+      "dias": 5,
+      "opcoes": {},
+      "esperado": {
+        "codigo": "cpp",
+        "multiplicador": 1,
+        "n_dias_efetivo": 5,
+        "disponibilizacao_dje": null,
+        "data_publicacao": null,
+        "comeco_efetivo": "2026-04-17",
+        "inicio_contagem": "2026-04-18",
+        "vencimento": "2026-04-22"
+      }
+    },
+    {
+      "id": "cpp-art-798-vencimento-em-feriado-prorroga",
+      "descricao": "CPP art. 798 § 3º: vencimento caindo em feriado (21/04 Tiradentes) prorroga até o dia útil imediato (22/04)",
+      "regra": "cpp-art-798-dias-corridos",
+      "comeco": "2026-04-16",
+      "dias": 5,
+      "opcoes": {},
+      "esperado": {
+        "codigo": "cpp",
+        "multiplicador": 1,
+        "n_dias_efetivo": 5,
+        "disponibilizacao_dje": null,
+        "data_publicacao": null,
+        "comeco_efetivo": "2026-04-16",
+        "inicio_contagem": "2026-04-17",
+        "vencimento": "2026-04-22"
+      }
+    },
+    {
+      "id": "cpp-art-798-vencimento-em-domingo-prorroga",
+      "descricao": "CPP art. 798 § 3º: vencimento caindo em domingo (19/04) prorroga para segunda (20/04)",
+      "regra": "cpp-art-798-dias-corridos",
+      "comeco": "2026-04-14",
+      "dias": 5,
+      "opcoes": {},
+      "esperado": {
+        "codigo": "cpp",
+        "multiplicador": 1,
+        "n_dias_efetivo": 5,
+        "disponibilizacao_dje": null,
+        "data_publicacao": null,
+        "comeco_efetivo": "2026-04-14",
+        "inicio_contagem": "2026-04-15",
+        "vencimento": "2026-04-20"
+      }
+    },
+    {
+      "id": "cpp-art-798-a-suspensao-recesso-20-12-20-01",
+      "descricao": "CPP art. 798-A (Lei 14.365/2022): suspensão 20/12 a 20/01 com continuação em 21/01 e prorrogação de fds no vencimento",
+      "regra": "cpp-art-798-a-suspensao-recesso",
+      "comeco": "2025-12-18",
+      "dias": 5,
+      "opcoes": {},
+      "esperado": {
+        "codigo": "cpp",
+        "multiplicador": 1,
+        "n_dias_efetivo": 5,
+        "disponibilizacao_dje": null,
+        "data_publicacao": null,
+        "comeco_efetivo": "2025-12-18",
+        "inicio_contagem": "2025-12-19",
+        "vencimento": "2026-01-26"
+      }
+    },
+    {
+      "id": "cpp-art-798-a-excecao-reu-preso-nao-suspende",
+      "descricao": "CPP art. 798-A, I: exceção de réu preso não suspende durante o recesso 20/12 a 20/01",
+      "regra": "cpp-art-798-a-suspensao-recesso",
+      "comeco": "2025-12-18",
+      "dias": 5,
+      "opcoes": {
+        "excecao_cpp_798_a": true
+      },
+      "esperado": {
+        "codigo": "cpp",
+        "multiplicador": 1,
+        "n_dias_efetivo": 5,
+        "disponibilizacao_dje": null,
+        "data_publicacao": null,
+        "comeco_efetivo": "2025-12-18",
+        "inicio_contagem": "2025-12-19",
+        "vencimento": "2025-12-23"
+      }
+    },
+    {
+      "id": "lei-9784-art-66-sem-recesso-natal-prorroga",
+      "descricao": "Lei 9.784/1999 art. 66: dias corridos sem recesso judiciário; vencimento no Natal (25/12) prorroga para 26/12",
+      "regra": "lei-9784-art-66-dias-corridos",
+      "comeco": "2025-12-18",
+      "dias": 7,
+      "opcoes": {},
+      "esperado": {
+        "codigo": "lei_9784",
+        "multiplicador": 1,
+        "n_dias_efetivo": 7,
+        "disponibilizacao_dje": null,
+        "data_publicacao": null,
+        "comeco_efetivo": "2025-12-18",
+        "inicio_contagem": "2025-12-19",
+        "vencimento": "2025-12-26"
+      }
+    },
+    {
+      "id": "lei-9784-art-66-intermediario-util",
+      "descricao": "Lei 9.784/1999 art. 66: recurso administrativo de 10 dias corridos com Tiradentes intermediário",
+      "regra": "lei-9784-art-66-dias-corridos",
+      "comeco": "2026-04-20",
+      "dias": 10,
+      "opcoes": {},
+      "esperado": {
+        "codigo": "lei_9784",
+        "multiplicador": 1,
+        "n_dias_efetivo": 10,
+        "disponibilizacao_dje": null,
+        "data_publicacao": null,
+        "comeco_efetivo": "2026-04-20",
+        "inicio_contagem": "2026-04-21",
+        "vencimento": "2026-04-30"
+      }
+    },
+    {
+      "id": "paf-dec-70235-art-5-sexta-inicia-segunda-30d",
+      "descricao": "PAF Decreto 70.235/1972 art. 5º: ciência sexta (10/04) -> início em expediente normal segunda (13/04) -> 30 dias corridos = 12/05",
+      "regra": "paf-dec-70235-art-5-dias-corridos",
+      "comeco": "2026-04-10",
+      "dias": 30,
+      "opcoes": {},
+      "esperado": {
+        "codigo": "paf",
+        "multiplicador": 1,
+        "n_dias_efetivo": 30,
+        "disponibilizacao_dje": null,
+        "data_publicacao": null,
+        "comeco_efetivo": "2026-04-10",
+        "inicio_contagem": "2026-04-13",
+        "vencimento": "2026-05-12"
+      }
+    },
+    {
+      "id": "paf-dec-70235-art-5-vencimento-feriado-prorroga",
+      "descricao": "PAF Decreto 70.235/1972 art. 5º parágrafo único: vencimento em Tiradentes (21/04) prorroga para 22/04",
+      "regra": "paf-dec-70235-art-5-dias-corridos",
+      "comeco": "2026-04-14",
+      "dias": 7,
+      "opcoes": {},
+      "esperado": {
+        "codigo": "paf",
+        "multiplicador": 1,
+        "n_dias_efetivo": 7,
+        "disponibilizacao_dje": null,
+        "data_publicacao": null,
+        "comeco_efetivo": "2026-04-14",
+        "inicio_contagem": "2026-04-15",
+        "vencimento": "2026-04-22"
+      }
+    },
+    {
+      "id": "paf-dec-70235-art-5-dezembro-sem-recesso-judiciario",
+      "descricao": "PAF Decreto 70.235/1972 art. 5º: ciência 19/12/2025 -> início 22/12 sem recesso judiciário -> 5 dias = 26/12",
+      "regra": "paf-dec-70235-art-5-dias-corridos",
+      "comeco": "2025-12-19",
+      "dias": 5,
+      "opcoes": {},
+      "esperado": {
+        "codigo": "paf",
+        "multiplicador": 1,
+        "n_dias_efetivo": 5,
+        "disponibilizacao_dje": null,
+        "data_publicacao": null,
+        "comeco_efetivo": "2025-12-19",
+        "inicio_contagem": "2025-12-22",
+        "vencimento": "2025-12-26"
+      }
+    }
+  ]
+}

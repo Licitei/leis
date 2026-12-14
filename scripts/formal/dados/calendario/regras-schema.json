@@ -1,0 +1,232 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Licitei/leis/blob/main/scripts/formal/dados/calendario/regras-schema.json",
+  "title": "Catálogo de regras de contagem de prazos por código normativo",
+  "description": "Esquema para regras processuais e administrativas de contagem de prazos (CPC, CLT, JEC, CPP, Lei 9.784/1999 e Decreto 70.235/1972) com âncora literal e SHA-256 no corpus federal/.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "versao_schema",
+    "descricao",
+    "regras"
+  ],
+  "properties": {
+    "versao_schema": {
+      "type": "integer",
+      "const": 1
+    },
+    "descricao": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "regras": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/regra_codigo"
+      }
+    }
+  },
+  "$defs": {
+    "data_iso": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "regra_codigo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "codigo",
+        "nome",
+        "regime",
+        "multiplicador",
+        "prazo_padrao_dias",
+        "regras_especiais",
+        "norma",
+        "vigente_de"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "codigo": {
+          "type": "string",
+          "enum": [
+            "cpc",
+            "clt",
+            "jec",
+            "cpp",
+            "lei_9784",
+            "paf"
+          ]
+        },
+        "nome": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "regime": {
+          "type": "string",
+          "enum": [
+            "uteis",
+            "corridos"
+          ]
+        },
+        "multiplicador": {
+          "type": "integer",
+          "enum": [
+            1,
+            2
+          ]
+        },
+        "prazo_padrao_dias": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "regras_especiais": {
+          "$ref": "#/$defs/regras_especiais"
+        },
+        "norma": {
+          "$ref": "#/$defs/norma_corpus"
+        },
+        "vigente_de": {
+          "$ref": "#/$defs/data_iso"
+        },
+        "vigente_ate": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/data_iso"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "observacao": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "regras_especiais": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "exclui_comeco": {
+          "type": "boolean"
+        },
+        "inclui_vencimento": {
+          "type": "boolean"
+        },
+        "prorroga_comeco": {
+          "type": "boolean"
+        },
+        "prorroga_vencimento": {
+          "type": "boolean"
+        },
+        "disponibilizacao_dje": {
+          "type": "boolean"
+        },
+        "suspensao_recesso_20_12_20_01": {
+          "type": "boolean"
+        },
+        "exige_autos_fisicos": {
+          "type": "boolean"
+        },
+        "intimacao_pessoal": {
+          "type": "boolean"
+        },
+        "modalidade_art231": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "enum": [
+              "juntada_ar",
+              "juntada_mandado",
+              "ato_escrivao",
+              "edital_dilacao",
+              "consulta_eletronica",
+              "juntada_carta",
+              "publicacao_dje",
+              "carga_autos",
+              "citacao_eletronica_confirmada"
+            ]
+          }
+        },
+        "excecoes_suspensao": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          }
+        }
+      }
+    },
+    "norma_corpus": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "urn_lexml",
+        "artigo",
+        "link_oficial",
+        "arquivo_corpus",
+        "linha_inicio",
+        "linha_fim",
+        "trecho",
+        "sha256_trecho"
+      ],
+      "properties": {
+        "urn_lexml": {
+          "type": "string",
+          "pattern": "^urn:lex:br:\\S+$"
+        },
+        "artigo": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "link_oficial": {
+          "type": "string",
+          "pattern": "^https?://\\S+$"
+        },
+        "arquivo_corpus": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^federal/\\S+$"
+        },
+        "linha_inicio": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "linha_fim": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "trecho": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "sha256_trecho": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    }
+  }
+}

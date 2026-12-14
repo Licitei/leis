@@ -41,6 +41,7 @@ def checar_fontes_em_modulos() -> int:
         "Esferas.lean",
         "Prioridade.lean",
         "Prazos.lean",
+        "PrazosCodigos.lean",
     ):
         texto = (LEAN_DIR / nome).read_text(encoding="utf-8")
         for m in padrao_direto.finditer(texto):
@@ -587,6 +588,58 @@ def checar_prazos() -> int:
     return len(esperados)
 
 
+def checar_prazos_codigos() -> int:
+    texto = (LEAN_DIR / "PrazosCodigos.lean").read_text(encoding="utf-8")
+    fontes = {
+        m.group(1): (m.group(2), m.group(3), int(m.group(4)), int(m.group(5)))
+        for m in re.finditer(
+            r'def\s+(fonte\w+)\s*:\s*Fonte\s*:=\s*\n\s*⟨"(federal/[^"]+)",\s*"([^"]+)",\s*(\d+),\s*(\d+)⟩',
+            texto,
+        )
+    }
+    cpc = "federal/br-federal-lei-2015-03-16-13105.md"
+    l11419 = "federal/br-federal-lei-2006-12-19-11419.md"
+    clt = "federal/br-federal-decreto-lei-1943-05-01-5452.md"
+    jec = "federal/br-federal-lei-1995-09-26-9099.md"
+    cpp = "federal/br-federal-decreto-lei-1941-10-03-3689.md"
+    l14365 = "federal/br-federal-lei-2022-06-02-14365.md"
+    l9784 = "federal/br-federal-lei-1999-01-29-9784.md"
+    paf = "federal/br-federal-decreto-1972-03-06-70235.md"
+    esperados: dict[str, tuple[str, str, tuple[str, ...]]] = {
+        "fonteCpcArt180": (cpc, "art. 180, caput", ("Art. 180.", "prazo em dobro")),
+        "fonteCpcArt183": (cpc, "art. 183, caput", ("Art. 183.", "prazo em dobro")),
+        "fonteCpcArt186": (cpc, "art. 186, caput", ("Art. 186.", "prazo em dobro")),
+        "fonteCpcArt224Par2": (cpc, "art. 224, § 2º", ("§ 2º", "Diário da Justiça eletrônico")),
+        "fonteCpcArt229": (cpc, "art. 229, caput", ("Art. 229.", "prazos contados em dobro")),
+        "fonteCpcArt229Par2": (cpc, "art. 229, § 2º", ("§ 2º", "autos eletrônicos")),
+        "fonteCpcArt231": (cpc, "art. 231, caput e I a IX", ("Art. 231.", "dia do começo do prazo", "quinto dia útil seguinte")),
+        "fonteCpcArt1003Par5": (cpc, "art. 1.003, § 5º", ("§ 5º", "15 (quinze) dias")),
+        "fonteCpcArt1023": (cpc, "art. 1.023, caput", ("Art. 1.023.", "5 (cinco) dias")),
+        "fonteLei11419Art4Par3e4": (l11419, "art. 4º, §§ 3º e 4º", ("§ 3º", "Diário da Justiça eletrônico", "§ 4º")),
+        "fonteCltArt775": (clt, "art. 775, caput", ("Art. 775.", "dias úteis")),
+        "fonteJecArt12A": (jec, "art. 12-A", ("Art. 12-A.", "somente os dias úteis")),
+        "fonteCppArt798": (cpp, "art. 798, caput, §§ 1º e 3º", ("Art. 798.", "contínuos e peremptórios", "§ 3º", "domingo ou dia feriado")),
+        "fonteCppArt798A": (l14365, "art. 4º (CPP, art. 798-A)", ("Art. 798-A.", "20 de dezembro e 20 de janeiro, inclusive")),
+        "fonteLei9784Art66": (l9784, "art. 66, caput, §§ 1º e 2º", ("Art. 66.", "§ 1º", "§ 2º", "modo contínuo")),
+        "fontePafDec70235Art5": (paf, "art. 5º, caput e parágrafo único", ("Art. 5º", "contínuos", "Parágrafo único.", "expediente normal")),
+    }
+    if set(fontes) != set(esperados):
+        raise SystemExit(
+            f"PrazosCodigos.lean: conjunto de fontes ({sorted(fontes)}) difere das âncoras ({sorted(esperados)})"
+        )
+    for nome, (rel_esperado, rotulo_esperado, trechos) in esperados.items():
+        rel, rotulo, ini, fim = fontes[nome]
+        if rel != rel_esperado:
+            raise SystemExit(f"PrazosCodigos.lean: {nome} aponta para {rel}, esperado {rel_esperado}")
+        if rotulo != rotulo_esperado:
+            raise SystemExit(f"PrazosCodigos.lean: {nome} espera rótulo '{rotulo_esperado}', obtido '{rotulo}'")
+        span = trecho_span(rel, ini, fim)
+        for trecho in trechos:
+            if trecho not in span:
+                raise SystemExit(f"PrazosCodigos.lean: {nome} ({rotulo}) espera {trecho!r} em {rel}:{ini}-{fim}")
+    return len(esperados)
+
+
 def main() -> None:
     fontes = checar_fontes_em_modulos()
     valores = checar_valores_art182()
@@ -597,12 +650,14 @@ def main() -> None:
     esferas = checar_esferas()
     prio_fontes, prio_excecoes = checar_prioridade()
     prazos = checar_prazos()
+    prazos_codigos = checar_prazos_codigos()
     print(
         f"ponte texto -> Lean ok: {fontes} fontes, {valores} valores art. 182, {ancoras} âncoras LC 123/LC 238, "
         f"{reforma} âncoras da reforma tributária, {lindb} âncoras LINDB/LC 95, "
         f"{cenarios} âncoras de cenários da reforma, {esferas} âncoras CF/88 esferas, "
-        f"{prio_fontes} âncoras / {prio_excecoes} ExcecaoDe de prioridade e "
-        f"{prazos} âncoras CPC/2015 de prazos conferidos contra o acervo"
+        f"{prio_fontes} âncoras / {prio_excecoes} ExcecaoDe de prioridade, "
+        f"{prazos} âncoras CPC/2015 de prazos e "
+        f"{prazos_codigos} âncoras de PrazosCodigos conferidos contra o acervo"
     )
 
 
