@@ -388,3 +388,126 @@ fn carrega_municipais_capitais_reais() -> Result<(), String> {
 
     Ok(())
 }
+
+#[test]
+fn carrega_diretorio_completo_real() -> Result<(), String> {
+    let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../dados/calendario");
+    let cal = Calendario::carregar_diretorio(&dir)
+        .map_err(|e| format!("erro ao carregar diretório completo: {e}"))?;
+
+    let filtro = FiltroAbrangencia::nacional()
+        .com_uf("SP")
+        .com_municipio_ibge("3550308")
+        .com_tribunal("TJSP");
+
+    // Nacional: Tiradentes (21/04)
+    let ev_nac = cal.eventos_em(Data::nova(2026, 4, 21).expect("data"), &filtro);
+    assert!(
+        ev_nac.iter().any(|r| r.id == "tiradentes-nacional"),
+        "esperado feriado nacional tiradentes-nacional"
+    );
+
+    // Estadual SP: Data Magna (09/07)
+    let ev_est = cal.eventos_em(Data::nova(2026, 7, 9).expect("data"), &filtro);
+    assert!(
+        ev_est.iter().any(|r| r.id == "sp-data-magna-9-julho"),
+        "esperado feriado estadual sp-data-magna-9-julho"
+    );
+
+    // Municipal São Paulo (3550308): Aniversário (25/01)
+    let ev_mun = cal.eventos_em(Data::nova(2026, 1, 25).expect("data"), &filtro);
+    assert!(
+        ev_mun.iter().any(|r| r.id == "sp-sao-paulo-aniversario"),
+        "esperado feriado municipal sp-sao-paulo-aniversario"
+    );
+
+    // Tribunal TJSP: Portaria CNJ 551/2026 (12/11/2026)
+    let ev_trib = cal.eventos_em(Data::nova(2026, 11, 12).expect("data"), &filtro);
+    assert!(
+        ev_trib
+            .iter()
+            .any(|r| r.id == "tjsp-portaria-cnj-551-2026-suspensao-2026-11-12-13"),
+        "esperado ato TJSP de 12/11/2026"
+    );
+
+    Ok(())
+}
+
+#[test]
+fn carregar_diretorio_e_multiplos_arquivos_validam_unicidade_global() {
+    let base = std::env::temp_dir().join(format!("prazos-cal-dir-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&base);
+    std::fs::create_dir_all(&base).expect("cria dir");
+
+    let doc_a = doc_com_registros(&format!(
+        r#"{{
+            "id": "evento-a",
+            "nome": "Evento A",
+            "regra": {{"tipo": "data_fixa", "mes": 3, "dia": 10}},
+            "abrangencia": {{"escopo": "nacional", "codigo": "BR"}},
+            "tipo": "feriado",
+            "norma": {norma},
+            "vigente_de": "2000-01-01",
+            "vigente_ate": null
+        }}"#,
+        norma = norma_exemplo()
+    ));
+    let doc_b = doc_com_registros(&format!(
+        r#"{{
+            "id": "evento-b",
+            "nome": "Evento B",
+            "regra": {{"tipo": "data_fixa", "mes": 3, "dia": 11}},
+            "abrangencia": {{"escopo": "uf", "codigo": "SP"}},
+            "tipo": "feriado",
+            "norma": {norma},
+            "vigente_de": "2000-01-01",
+            "vigente_ate": null
+        }}"#,
+        norma = norma_exemplo()
+    ));
+
+    let path_a = base.join("a.json");
+    let path_b = base.join("b.json");
+    std::fs::write(&path_a, &doc_a).expect("escreve a.json");
+    std::fs::write(&path_b, &doc_b).expect("escreve b.json");
+    // schema.json e vetores-*.json devem ser ignorados por carregar_diretorio
+    std::fs::write(base.join("schema.json"), "{}").expect("escreve schema.json");
+    std::fs::write(base.join("vetores-teste.json"), "{}").expect("escreve vetores");
+
+    let cal = Calendario::carregar_diretorio(&base).expect("diretório válido");
+    assert_eq!(cal.registros().len(), 2);
+
+    let cal_arqs = Calendario::carregar_arquivos(&[&path_a, &path_b]).expect("arquivos válidos");
+    assert_eq!(cal_arqs.registros().len(), 2);
+
+    // Colisão de ID entre arquivos distintos deve falhar
+    let doc_dup = doc_com_registros(&format!(
+        r#"{{
+            "id": "evento-a",
+            "nome": "Duplicado",
+            "regra": {{"tipo": "data_fixa", "mes": 3, "dia": 12}},
+            "abrangencia": {{"escopo": "nacional", "codigo": "BR"}},
+            "tipo": "feriado",
+            "norma": {norma},
+            "vigente_de": "2000-01-01",
+            "vigente_ate": null
+        }}"#,
+        norma = norma_exemplo()
+    ));
+    std::fs::write(base.join("c.json"), doc_dup).expect("escreve c.json");
+    assert!(matches!(
+        Calendario::carregar_diretorio(&base),
+        Err(ErroCalendario::IdDuplicado { ref id }) if id == "evento-a"
+    ));
+
+    // Diretório vazio (sem arquivos de dados) deve falhar
+    let vazio = base.join("vazio");
+    std::fs::create_dir_all(&vazio).expect("cria dir vazio");
+    std::fs::write(vazio.join("schema.json"), "{}").expect("escreve schema");
+    assert!(matches!(
+        Calendario::carregar_diretorio(&vazio),
+        Err(ErroCalendario::Io { .. })
+    ));
+
+    let _ = std::fs::remove_dir_all(&base);
+}

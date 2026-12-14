@@ -34,11 +34,18 @@ const fn default_true() -> bool {
     true
 }
 
-fn ler_calendario(caminho: Option<&PathBuf>) -> Result<Calendario, String> {
-    caminho.map_or_else(
-        || Ok(Calendario::vazio()),
-        |p| Calendario::carregar_arquivo(p).map_err(|e| e.to_string()),
-    )
+fn ler_calendarios(dirs: &[PathBuf], paths: &[PathBuf]) -> Result<Calendario, String> {
+    if dirs.is_empty() && paths.is_empty() {
+        return Ok(Calendario::vazio());
+    }
+    let mut carregados = Vec::with_capacity(dirs.len() + paths.len());
+    for dir in dirs {
+        carregados.push(Calendario::carregar_diretorio(dir).map_err(|e| e.to_string())?);
+    }
+    for path in paths {
+        carregados.push(Calendario::carregar_arquivo(path).map_err(|e| e.to_string())?);
+    }
+    Calendario::combinar(carregados).map_err(|e| e.to_string())
 }
 
 fn proximo_valor(args: &mut impl Iterator<Item = String>, flag: &str) -> Result<String, String> {
@@ -46,13 +53,25 @@ fn proximo_valor(args: &mut impl Iterator<Item = String>, flag: &str) -> Result<
         .ok_or_else(|| format!("flag '{flag}' exige um argumento"))
 }
 
-fn executar_calcular(args: &mut impl Iterator<Item = String>) -> Result<(), String> {
+struct ArgsCalcular {
+    comeco: Data,
+    dias: Option<u32>,
+    regime: Option<Regime>,
+    codigo_arg: Option<(CodigoRegra, Option<ModalidadeArt231>)>,
+    opcoes: OpcoesCodigo,
+    calendario_dirs: Vec<PathBuf>,
+    calendario_paths: Vec<PathBuf>,
+    filtro: FiltroAbrangencia,
+}
+
+fn parse_args_calcular(args: &mut impl Iterator<Item = String>) -> Result<ArgsCalcular, String> {
     let mut comeco: Option<Data> = None;
     let mut dias: Option<u32> = None;
     let mut regime: Option<Regime> = None;
     let mut codigo_arg: Option<(CodigoRegra, Option<ModalidadeArt231>)> = None;
     let mut opcoes = OpcoesCodigo::default();
-    let mut calendario_path: Option<PathBuf> = None;
+    let mut calendario_dirs: Vec<PathBuf> = Vec::new();
+    let mut calendario_paths: Vec<PathBuf> = Vec::new();
     let mut filtro = FiltroAbrangencia::nacional();
 
     while let Some(arg) = args.next() {
@@ -92,12 +111,8 @@ fn executar_calcular(args: &mut impl Iterator<Item = String>) -> Result<(), Stri
                     .ok_or_else(|| format!("modalidade inválida para --modalidade: '{valor}'"))?;
                 opcoes.modalidade_art231 = Some(mod231);
             }
-            "--autos-eletronicos" => {
-                opcoes.autos_fisicos = false;
-            }
-            "--dobra" => {
-                opcoes.dobra = true;
-            }
+            "--autos-eletronicos" => opcoes.autos_fisicos = false,
+            "--dobra" => opcoes.dobra = true,
             "--dje" => {
                 let valor = proximo_valor(args, "--dje")?;
                 opcoes.disponibilizacao_dje = Some(
@@ -105,68 +120,90 @@ fn executar_calcular(args: &mut impl Iterator<Item = String>) -> Result<(), Stri
                         .ok_or_else(|| format!("data inválida em --dje: '{valor}'"))?,
                 );
             }
-            "--excecao-798-a" => {
-                opcoes.excecao_cpp_798_a = true;
-            }
+            "--excecao-798-a" => opcoes.excecao_cpp_798_a = true,
             "--calendario" => {
-                calendario_path = Some(PathBuf::from(proximo_valor(args, "--calendario")?));
+                calendario_paths.push(PathBuf::from(proximo_valor(args, "--calendario")?));
             }
-            "--tribunal" => {
-                filtro = filtro.com_tribunal(proximo_valor(args, "--tribunal")?);
+            "--calendario-dir" => {
+                calendario_dirs.push(PathBuf::from(proximo_valor(args, "--calendario-dir")?));
             }
-            "--uf" => {
-                filtro = filtro.com_uf(proximo_valor(args, "--uf")?);
-            }
+            "--tribunal" => filtro = filtro.com_tribunal(proximo_valor(args, "--tribunal")?),
+            "--uf" => filtro = filtro.com_uf(proximo_valor(args, "--uf")?),
             "--municipio" => {
                 filtro = filtro.com_municipio_ibge(proximo_valor(args, "--municipio")?);
             }
-            "--orgao" => {
-                filtro = filtro.com_orgao_comarca(proximo_valor(args, "--orgao")?);
-            }
-            "--sem-nacional" => {
-                filtro = filtro.sem_nacional();
-            }
+            "--orgao" => filtro = filtro.com_orgao_comarca(proximo_valor(args, "--orgao")?),
+            "--sem-nacional" => filtro = filtro.sem_nacional(),
             outro => return Err(format!("argumento desconhecido em calcular: '{outro}'")),
         }
     }
 
     let comeco = comeco.ok_or_else(|| "argumento obrigatório ausente: --comeco".to_owned())?;
-    let calendario = ler_calendario(calendario_path.as_ref())?;
+    Ok(ArgsCalcular {
+        comeco,
+        dias,
+        regime,
+        codigo_arg,
+        opcoes,
+        calendario_dirs,
+        calendario_paths,
+        filtro,
+    })
+}
 
-    if let Some((regra, mod_embutida)) = codigo_arg {
-        if opcoes.modalidade_art231.is_none() {
-            opcoes.modalidade_art231 = mod_embutida;
+fn executar_calcular(args: &mut impl Iterator<Item = String>) -> Result<(), String> {
+    let mut parsed = parse_args_calcular(args)?;
+    let calendario = ler_calendarios(&parsed.calendario_dirs, &parsed.calendario_paths)?;
+
+    if let Some((regra, mod_embutida)) = parsed.codigo_arg {
+        if parsed.opcoes.modalidade_art231.is_none() {
+            parsed.opcoes.modalidade_art231 = mod_embutida;
         }
-        let resultado = calcular_prazo_codigo(regra, comeco, dias, opcoes, &calendario, &filtro)
-            .map_err(|e| e.to_string())?;
+        let resultado = calcular_prazo_codigo(
+            regra,
+            parsed.comeco,
+            parsed.dias,
+            parsed.opcoes,
+            &calendario,
+            &parsed.filtro,
+        )
+        .map_err(|e| e.to_string())?;
         let json = serde_json::to_string_pretty(&resultado).map_err(|e| e.to_string())?;
         println!("{json}");
         return Ok(());
     }
 
-    let dias = dias.ok_or_else(|| "argumento obrigatório ausente: --dias".to_owned())?;
-    let regime = regime.ok_or_else(|| "argumento obrigatório ausente: --regime".to_owned())?;
+    let dias = parsed
+        .dias
+        .ok_or_else(|| "argumento obrigatório ausente: --dias".to_owned())?;
+    let regime = parsed
+        .regime
+        .ok_or_else(|| "argumento obrigatório ausente: --regime".to_owned())?;
 
-    let resultado =
-        calcular_prazo(comeco, dias, regime, &calendario, &filtro).map_err(|e| e.to_string())?;
+    let resultado = calcular_prazo(parsed.comeco, dias, regime, &calendario, &parsed.filtro)
+        .map_err(|e| e.to_string())?;
     let json = serde_json::to_string_pretty(&resultado).map_err(|e| e.to_string())?;
     println!("{json}");
     Ok(())
 }
 
 fn executar_lote(args: &mut impl Iterator<Item = String>) -> Result<(), String> {
-    let mut calendario_path: Option<PathBuf> = None;
+    let mut calendario_dirs: Vec<PathBuf> = Vec::new();
+    let mut calendario_paths: Vec<PathBuf> = Vec::new();
 
     while let Some(arg) = args.next() {
         match arg.as_str() {
             "--calendario" => {
-                calendario_path = Some(PathBuf::from(proximo_valor(args, "--calendario")?));
+                calendario_paths.push(PathBuf::from(proximo_valor(args, "--calendario")?));
+            }
+            "--calendario-dir" => {
+                calendario_dirs.push(PathBuf::from(proximo_valor(args, "--calendario-dir")?));
             }
             outro => return Err(format!("argumento desconhecido em lote: '{outro}'")),
         }
     }
 
-    let calendario = ler_calendario(calendario_path.as_ref())?;
+    let calendario = ler_calendarios(&calendario_dirs, &calendario_paths)?;
     let stdin = io::stdin();
     let stdout = io::stdout();
     let mut out = io::BufWriter::new(stdout.lock());
@@ -202,8 +239,8 @@ fn executar_lote(args: &mut impl Iterator<Item = String>) -> Result<(), String> 
 
 const fn uso() -> &'static str {
     "Uso:
-  prazos calcular --comeco YYYY-MM-DD [--dias N] [--regime uteis|corridos | --codigo REGRA] [--modalidade MOD] [--autos-eletronicos] [--dobra] [--dje YYYY-MM-DD] [--excecao-798-a] [--calendario PATH] [--tribunal COD] [--uf UF] [--municipio IBGE] [--orgao COD] [--sem-nacional]
-  prazos lote [--calendario PATH]"
+  prazos calcular --comeco YYYY-MM-DD [--dias N] [--regime uteis|corridos | --codigo REGRA] [--modalidade MOD] [--autos-eletronicos] [--dobra] [--dje YYYY-MM-DD] [--excecao-798-a] [--calendario PATH]... [--calendario-dir DIR]... [--tribunal COD]... [--uf UF]... [--municipio IBGE]... [--orgao COD]... [--sem-nacional]
+  prazos lote [--calendario PATH]... [--calendario-dir DIR]..."
 }
 
 fn executar() -> Result<(), String> {
