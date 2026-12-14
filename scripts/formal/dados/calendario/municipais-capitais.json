@@ -1,0 +1,1656 @@
+{
+  "versao_schema": 1,
+  "descricao": "Feriados municipais (e distritais para Brasília/DF) das capitais brasileiras com fonte normativa verificável no acervo (municipais/) ou em portais oficiais (.leg.br/.gov.br). Não é prova formal: dados normativos curados e validados deterministicamente.",
+  "registros": [
+    {
+      "id": "ro-porto-velho-sao-francisco-de-sales",
+      "nome": "Instalação do Município de Porto Velho / Dia de São Francisco de Sales",
+      "regra": {
+        "tipo": "data_fixa",
+        "mes": 1,
+        "dia": 24
+      },
+      "abrangencia": {
+        "escopo": "municipio_ibge",
+        "codigo": "1100205"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:municipio.ro.porto.velho:lei:1980-10-14;190",
+        "artigo": "art. 1º",
+        "link_oficial": "https://sapl.portovelho.ro.leg.br/norma/4274",
+        "trecho": "Art. 1º. São feriados religiosos no Município de Porto Velho, os dias 24 de janeiro, consagrado ao Culto a São Francisco de Sales; 24 de maio, consagrado a devoção de Nossa Senhora Auxiliadora, padroeira deste Município; 02 de outubro, consagrado ao triduo a Santa Terezinha do Menino Jesus, padroeira das missões; e a Sexta-feira da Paixão.",
+        "sha256_trecho": "bd6e57fa86fbf097cef54e5fc4839d965f12a8a1c068f98fc718f7a3ca3d8137",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "1980-10-14",
+      "vigente_ate": null,
+      "observacao": "Feriado religioso municipal conforme Lei nº 190/1980 (D.O.M. 1553 de 14.10.1980)."
+    },
+    {
+      "id": "ro-porto-velho-sexta-feira-paixao",
+      "nome": "Sexta-feira da Paixão (Porto Velho)",
+      "regra": {
+        "tipo": "movel_pascoa",
+        "deslocamento_dias": -2
+      },
+      "abrangencia": {
+        "escopo": "municipio_ibge",
+        "codigo": "1100205"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:municipio.ro.porto.velho:lei:1980-10-14;190",
+        "artigo": "art. 1º",
+        "link_oficial": "https://sapl.portovelho.ro.leg.br/norma/4274",
+        "trecho": "Art. 1º. São feriados religiosos no Município de Porto Velho, os dias 24 de janeiro, consagrado ao Culto a São Francisco de Sales; 24 de maio, consagrado a devoção de Nossa Senhora Auxiliadora, padroeira deste Município; 02 de outubro, consagrado ao triduo a Santa Terezinha do Menino Jesus, padroeira das missões; e a Sexta-feira da Paixão.",
+        "sha256_trecho": "bd6e57fa86fbf097cef54e5fc4839d965f12a8a1c068f98fc718f7a3ca3d8137",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "1980-10-14",
+      "vigente_ate": null
+    },
+    {
+      "id": "ro-porto-velho-nossa-senhora-auxiliadora",
+      "nome": "Dia de Nossa Senhora Auxiliadora (Padroeira de Porto Velho)",
+      "regra": {
+        "tipo": "data_fixa",
+        "mes": 5,
+        "dia": 24
+      },
+      "abrangencia": {
+        "escopo": "municipio_ibge",
+        "codigo": "1100205"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:municipio.ro.porto.velho:lei:1980-10-14;190",
+        "artigo": "art. 1º",
+        "link_oficial": "https://sapl.portovelho.ro.leg.br/norma/4274",
+        "trecho": "Art. 1º. São feriados religiosos no Município de Porto Velho, os dias 24 de janeiro, consagrado ao Culto a São Francisco de Sales; 24 de maio, consagrado a devoção de Nossa Senhora Auxiliadora, padroeira deste Município; 02 de outubro, consagrado ao triduo a Santa Terezinha do Menino Jesus, padroeira das missões; e a Sexta-feira da Paixão.",
+        "sha256_trecho": "bd6e57fa86fbf097cef54e5fc4839d965f12a8a1c068f98fc718f7a3ca3d8137",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "1980-10-14",
+      "vigente_ate": null
+    },
+    {
+      "id": "ro-porto-velho-santa-terezinha-criacao",
+      "nome": "Criação do Município de Porto Velho / Santa Terezinha do Menino Jesus",
+      "regra": {
+        "tipo": "data_fixa",
+        "mes": 10,
+        "dia": 2
+      },
+      "abrangencia": {
+        "escopo": "municipio_ibge",
+        "codigo": "1100205"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:municipio.ro.porto.velho:lei:1980-10-14;190",
+        "artigo": "art. 1º",
+        "link_oficial": "https://sapl.portovelho.ro.leg.br/norma/4274",
+        "trecho": "Art. 1º. São feriados religiosos no Município de Porto Velho, os dias 24 de janeiro, consagrado ao Culto a São Francisco de Sales; 24 de maio, consagrado a devoção de Nossa Senhora Auxiliadora, padroeira deste Município; 02 de outubro, consagrado ao triduo a Santa Terezinha do Menino Jesus, padroeira das missões; e a Sexta-feira da Paixão.",
+        "sha256_trecho": "bd6e57fa86fbf097cef54e5fc4839d965f12a8a1c068f98fc718f7a3ca3d8137",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "1980-10-14",
+      "vigente_ate": null
+    },
+    {
+      "id": "ac-rio-branco-aniversario",
+      "nome": "Aniversário da Fundação da Cidade de Rio Branco",
+      "regra": {
+        "tipo": "data_fixa",
+        "mes": 12,
+        "dia": 28
+      },
+      "abrangencia": {
+        "escopo": "municipio_ibge",
+        "codigo": "1200401"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:municipio.ac.rio.branco:lei:2006-10-25;1609",
+        "artigo": "art. 1º (parágrafo único do art. 1º da Lei nº 1.557/2005)",
+        "link_oficial": "https://sapl.riobranco.ac.leg.br/norma/106",
+        "trecho": "Fica acrescido Parágrafo Único ao Art. 1º da Lei n.º 1.557, de 05 de dezembro de 2005, que estabelece como data oficial da Fundação da Cidade de Rio Branco o dia 28 de dezembro de 1882 cºm a seguinte redação: ''Art. 1º - ................................................................. Parágrafo único O dia a que se refere o caput deste artigo será considerado feriado municipal.''",
+        "sha256_trecho": "13320847340a647582ea0c7eb96b6ec147fe011b4b93ce7c6f1bd9cfbe732038",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2006-10-25",
+      "vigente_ate": null,
+      "observacao": "Parágrafo único acrescido ao art. 1º da Lei nº 1.557/2005 pela Lei nº 1.609/2006."
+    },
+    {
+      "id": "am-manaus-terca-carnaval",
+      "nome": "Terça-feira de Carnaval (Manaus)",
+      "regra": {
+        "tipo": "movel_pascoa",
+        "deslocamento_dias": -47
+      },
+      "abrangencia": {
+        "escopo": "municipio_ibge",
+        "codigo": "1302603"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:municipio.am.manaus:lei:1998-11-11;448",
+        "artigo": "art. 1º",
+        "link_oficial": "http://sapl.cmm.am.gov.br/media/sapl/public/normajuridica/1998/3871/lei_n_448_de_11_nov_1998.pdf",
+        "trecho": "Art. 1.º Fica instituído, no Município de Manaus, o feriado de terça-feira de carnaval e quarta-feira de cinzas.",
+        "sha256_trecho": "574b26b160c2460acdaa792411ecf1ad9b33e2d180e8b98c1da9ed6b19b1b39d",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "1998-11-13",
+      "vigente_ate": null,
+      "observacao": "Lei nº 448/1998 (DOE de 13.11.1998) também prevê ponto/feriado na Quarta-feira de Cinzas até 12h00 (parágrafo único), fora de regra de dia inteiro."
+    },
+    {
+      "id": "am-manaus-sexta-feira-paixao",
+      "nome": "Sexta-Feira da Paixão (Manaus)",
+      "regra": {
+        "tipo": "movel_pascoa",
+        "deslocamento_dias": -2
+      },
+      "abrangencia": {
+        "escopo": "municipio_ibge",
+        "codigo": "1302603"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:municipio.am.manaus:lei:2006-07-10;1001",
+        "artigo": "art. 1º",
+        "link_oficial": "http://sapl.cmm.am.gov.br/media/sapl/public/normajuridica/2006/4338/lei_n_1001_de_10_jul_2006.pdf",
+        "trecho": "Art. 1.º Institui como feriado religioso, no município de Manaus, a Sexta-Feira da Paixão, conforme preceitua o artigo 2º da Lei Federal nº. 9.093 de 12 de setembro de 1995.",
+        "sha256_trecho": "949ec48db24ebe9b4f7ff164e9b45090dc197466c0f8858ca9a2aea7d0667a39",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2006-07-12",
+      "vigente_ate": null
+    },
+    {
+      "id": "am-manaus-corpus-christi",
+      "nome": "Corpus Christi (Manaus)",
+      "regra": {
+        "tipo": "movel_pascoa",
+        "deslocamento_dias": 60
+      },
+      "abrangencia": {
+        "escopo": "municipio_ibge",
+        "codigo": "1302603"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:municipio.am.manaus:lei:2006-05-11;970",
+        "artigo": "art. 1º",
+        "link_oficial": "http://sapl.cmm.am.gov.br/media/sapl/public/normajuridica/2006/4308/lei_n_970_de_11_mai_2006.pdf",
+        "trecho": "Art. 1.º Fica instituído, no Município de Manaus, feriado religioso no dia consagrado a Corpus Christi.",
+        "sha256_trecho": "48dade0a68cdbdfe4e95614faea13f3e2b3f1d8df4fdaa237cec14ee47e586f1",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2006-05-12",
+      "vigente_ate": null
+    },
+    {
+      "id": "am-manaus-elevacao-amazonas-05-09",
+      "nome": "Elevação do Amazonas à categoria de Província (Manaus)",
+      "regra": {
+        "tipo": "data_fixa",
+        "mes": 9,
+        "dia": 5
+      },
+      "abrangencia": {
+        "escopo": "municipio_ibge",
+        "codigo": "1302603"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:municipio.am.manaus:lei.organica:1990-04-05;0",
+        "artigo": "art. 437, incisos I e II",
+        "link_oficial": "https://www.cmm.am.gov.br/constitucional/lei-organica-do-municipio-de-manaus/",
+        "trecho": "        Art. 437. São feriados municipais, destinados a comemorações da\ncoletividade:\n        I – 05 de setembro – Elevação do Amazonas à categoria de Província;\n        II – 24 de outubro - Elevação de Manaus à categoria de Cidade.",
+        "sha256_trecho": "5b03727ba43bcd761ed337020f76b1eff0f281fcf7768c946f8039cbf723f179",
+        "arquivo_corpus": "municipais/1302603/br-municipal-1302603-lei-organica.md"
+      },
+      "vigente_de": "1990-04-05",
+      "vigente_ate": null,
+      "observacao": "Previsto no art. 437, I, da Lei Orgânica do Município de Manaus (LOMAN)."
+    },
+    {
+      "id": "am-manaus-elevacao-cidade-24-10",
+      "nome": "Elevação de Manaus à categoria de Cidade",
+      "regra": {
+        "tipo": "data_fixa",
+        "mes": 10,
+        "dia": 24
+      },
+      "abrangencia": {
+        "escopo": "municipio_ibge",
+        "codigo": "1302603"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:municipio.am.manaus:lei.organica:1990-04-05;0",
+        "artigo": "art. 437, incisos I e II",
+        "link_oficial": "https://www.cmm.am.gov.br/constitucional/lei-organica-do-municipio-de-manaus/",
+        "trecho": "        Art. 437. São feriados municipais, destinados a comemorações da\ncoletividade:\n        I – 05 de setembro – Elevação do Amazonas à categoria de Província;\n        II – 24 de outubro - Elevação de Manaus à categoria de Cidade.",
+        "sha256_trecho": "5b03727ba43bcd761ed337020f76b1eff0f281fcf7768c946f8039cbf723f179",
+        "arquivo_corpus": "municipais/1302603/br-municipal-1302603-lei-organica.md"
+      },
+      "vigente_de": "1990-04-05",
+      "vigente_ate": null,
+      "observacao": "Previsto no art. 437, II, da Lei Orgânica do Município de Manaus (LOMAN)."
+    },
+    {
+      "id": "am-manaus-consciencia-negra",
+      "nome": "Dia Nacional da Consciência Negra (Manaus)",
+      "regra": {
+        "tipo": "data_fixa",
+        "mes": 11,
+        "dia": 20
+      },
+      "abrangencia": {
+        "escopo": "municipio_ibge",
+        "codigo": "1302603"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:municipio.am.manaus:lei.promulgada:2007-06-14;188",
+        "artigo": "art. 1º",
+        "link_oficial": "http://sapl.cmm.am.gov.br/media/sapl/public/normajuridica/2007/5440/lei_n_188_de_14_jun_2007.pdf",
+        "trecho": "Art. 1.º Fica o dia 20 de novembro instituído como feriado municipal de Manaus, em homenagem ao Dia Nacional da Consciência Negra.",
+        "sha256_trecho": "381ed3380e9e4cc203f4ebb6b7825156598ae9a735925303f2b3b68e55f3f8c0",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2007-06-20",
+      "vigente_ate": null,
+      "observacao": "Feriado municipal desde 20.06.2007 (DOM 1743), anterior ao feriado nacional da Lei nº 14.759/2023."
+    },
+    {
+      "id": "am-manaus-nossa-senhora-conceicao",
+      "nome": "Dia de Nossa Senhora da Conceição (Padroeira de Manaus)",
+      "regra": {
+        "tipo": "data_fixa",
+        "mes": 12,
+        "dia": 8
+      },
+      "abrangencia": {
+        "escopo": "municipio_ibge",
+        "codigo": "1302603"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:municipio.am.manaus:lei:1999-10-05;496",
+        "artigo": "art. 1º",
+        "link_oficial": "http://sapl.cmm.am.gov.br/media/sapl/public/normajuridica/1999/3932/lei_n_496_de_05_out_1999.pdf",
+        "trecho": "Art. 1.º Pela presente Lei, passa a se constituir em Feriado Religioso no Município de Manaus o dia 8 de dezembro, para comemoração do Dia da Padroeira da Cidade, Nossa Senhora da Conceição.",
+        "sha256_trecho": "4e1e37766c3e93b1c8f85540899cb148f1c02df44af2e06eec766722dec36d2d",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "1999-10-08",
+      "vigente_ate": null
+    },
+    {
+      "id": "rr-boa-vista-sao-sebastiao",
+      "nome": "Dia de São Sebastião (Boa Vista)",
+      "regra": {
+        "tipo": "data_fixa",
+        "mes": 1,
+        "dia": 20
+      },
+      "abrangencia": {
+        "escopo": "municipio_ibge",
+        "codigo": "1400100"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:municipio.rr.boa.vista:lei:1984-09-06;104",
+        "artigo": "art. 1º",
+        "link_oficial": "https://sapl.boavista.rr.leg.br/ta/176/text",
+        "trecho": "Art. 1º. Ficam instituídos feriados religiosos no Município de Boa Vista, as seguintes datas: l Dia 20 de janeiro; l Sexta-feira da Paixão ( móvel ) l Dia 29 de junho; e l 08 de dezembro.",
+        "sha256_trecho": "6afb2680d779a019363888bd30b85a341bc3b2ab0abe230aa8e9393d57444745",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "1984-09-19",
+      "vigente_ate": null
+    },
+    {
+      "id": "rr-boa-vista-sexta-feira-paixao",
+      "nome": "Sexta-feira da Paixão (Boa Vista)",
+      "regra": {
+        "tipo": "movel_pascoa",
+        "deslocamento_dias": -2
+      },
+      "abrangencia": {
+        "escopo": "municipio_ibge",
+        "codigo": "1400100"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:municipio.rr.boa.vista:lei:1984-09-06;104",
+        "artigo": "art. 1º",
+        "link_oficial": "https://sapl.boavista.rr.leg.br/ta/176/text",
+        "trecho": "Art. 1º. Ficam instituídos feriados religiosos no Município de Boa Vista, as seguintes datas: l Dia 20 de janeiro; l Sexta-feira da Paixão ( móvel ) l Dia 29 de junho; e l 08 de dezembro.",
+        "sha256_trecho": "6afb2680d779a019363888bd30b85a341bc3b2ab0abe230aa8e9393d57444745",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "1984-09-19",
+      "vigente_ate": null
+    },
+    {
+      "id": "rr-boa-vista-sao-pedro",
+      "nome": "Dia de São Pedro (Boa Vista)",
+      "regra": {
+        "tipo": "data_fixa",
+        "mes": 6,
+        "dia": 29
+      },
+      "abrangencia": {
+        "escopo": "municipio_ibge",
+        "codigo": "1400100"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:municipio.rr.boa.vista:lei:1984-09-06;104",
+        "artigo": "art. 1º",
+        "link_oficial": "https://sapl.boavista.rr.leg.br/ta/176/text",
+        "trecho": "Art. 1º. Ficam instituídos feriados religiosos no Município de Boa Vista, as seguintes datas: l Dia 20 de janeiro; l Sexta-feira da Paixão ( móvel ) l Dia 29 de junho; e l 08 de dezembro.",
+        "sha256_trecho": "6afb2680d779a019363888bd30b85a341bc3b2ab0abe230aa8e9393d57444745",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "1984-09-19",
+      "vigente_ate": null
+    },
+    {
+      "id": "rr-boa-vista-aniversario",
+      "nome": "Aniversário da Criação do Município de Boa Vista",
+      "regra": {
+        "tipo": "data_fixa",
+        "mes": 7,
+        "dia": 9
+      },
+      "abrangencia": {
+        "escopo": "municipio_ibge",
+        "codigo": "1400100"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:municipio.rr.boa.vista:lei:1990-07-06;227",
+        "artigo": "art. 1º",
+        "link_oficial": "https://sapl.boavista.rr.leg.br/media/sapl/public/normajuridica/1990/1069/lei_no_227_de_06_de_julho_de_1990.pdf",
+        "trecho": "Art. 1º - Fica instituído feriado Municipal, o dia 09 de julho, data comemorativa do aniversário da criação do Município de Boa Vista -RR.",
+        "sha256_trecho": "2b9868296cd44a5061be743b16b97a9e2ccdf3c94af4d5a36c1ea3d8994926ed",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "1990-07-06",
+      "vigente_ate": null
+    },
+    {
+      "id": "rr-boa-vista-consciencia-negra",
+      "nome": "Dia Municipal da Consciência Negra (Boa Vista)",
+      "regra": {
+        "tipo": "data_fixa",
+        "mes": 11,
+        "dia": 20
+      },
+      "abrangencia": {
+        "escopo": "municipio_ibge",
+        "codigo": "1400100"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:municipio.rr.boa.vista:lei:2016-06-14;1705",
+        "artigo": "art. 1º",
+        "link_oficial": "https://sapl.boavista.rr.leg.br/media/sapl/public/normajuridica/2016/318/318_texto_integral.pdf",
+        "trecho": "Art. 1º Fica instituído como feriado municipal o dia 20 de novembro, “Dia Municipal da Consciência Negra”, data do aniversário da morte de Zumbi dos Palmares, um dos principais símbolos da resistência negra à escravidão.",
+        "sha256_trecho": "945719623676c55aa4db752c77f71c1c72c660f0f5aaa6b666b45d6ffee422cb",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2016-06-20",
+      "vigente_ate": null,
+      "observacao": "Feriado municipal desde 20.06.2016 (DOM 4185), anterior ao feriado nacional da Lei nº 14.759/2023."
+    },
+    {
+      "id": "rr-boa-vista-nossa-senhora-conceicao",
+      "nome": "Dia de Nossa Senhora da Conceição (Boa Vista)",
+      "regra": {
+        "tipo": "data_fixa",
+        "mes": 12,
+        "dia": 8
+      },
+      "abrangencia": {
+        "escopo": "municipio_ibge",
+        "codigo": "1400100"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:municipio.rr.boa.vista:lei:1984-09-06;104",
+        "artigo": "art. 1º",
+        "link_oficial": "https://sapl.boavista.rr.leg.br/ta/176/text",
+        "trecho": "Art. 1º. Ficam instituídos feriados religiosos no Município de Boa Vista, as seguintes datas: l Dia 20 de janeiro; l Sexta-feira da Paixão ( móvel ) l Dia 29 de junho; e l 08 de dezembro.",
+        "sha256_trecho": "6afb2680d779a019363888bd30b85a341bc3b2ab0abe230aa8e9393d57444745",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "1984-09-19",
+      "vigente_ate": null
+    },
+    {
+      "id": "ma-sao-luis-fundacao",
+      "nome": "Fundação da Cidade de São Luís",
+      "regra": {
+        "tipo": "data_fixa",
+        "mes": 9,
+        "dia": 8
+      },
+      "abrangencia": {
+        "escopo": "municipio_ibge",
+        "codigo": "2111300"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:municipio.ma.sao.luis:lei.organica:2012-03-19;0",
+        "artigo": "art. 218, parágrafo único",
+        "link_oficial": "https://cmsaoluis.ma.gov.br/docs/legislacao/LOM_006_2024.pdf",
+        "trecho": "Parágrafo Único. O dia 08 de setembro, data da fundação da Cidade de São Luís, é considerado feriado municipal, proibidas nessa data todas as atividades industriais, comerciais e de serviços, ressalvadas disposições da legislação estadual.",
+        "sha256_trecho": "c05ab1693f895723c9bda35337d23ab4201bb29fa3a013b758869bdad79d9312",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2012-03-19",
+      "vigente_ate": null,
+      "observacao": "Art. 218, parágrafo único, da LOM de São Luís (DOM de 19.03.2012). Feriados religiosos municipais adicionais (29/06, 08/12 e Sexta-feira da Paixão) referidos em decretos municipais sob a Lei nº 3.432/1996 não constam com texto integral disponível no portal da CMSL."
+    },
+    {
+      "id": "ce-fortaleza-sao-jose",
+      "nome": "Dia de São José (Fortaleza)",
+      "regra": {
+        "tipo": "data_fixa",
+        "mes": 3,
+        "dia": 19
+      },
+      "abrangencia": {
+        "escopo": "municipio_ibge",
+        "codigo": "2304400"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:municipio.ce.fortaleza:lei:2003-12-09;8796",
+        "artigo": "art. 1º, alíneas a e b",
+        "link_oficial": "https://sapl.fortaleza.ce.leg.br/ta/2208/text",
+        "trecho": "Art. 1º. Ficam considerados feriados religiosos no Município de Fortaleza, para fins do que dispõe a Lei Federal n. 9.093, de 12 de setembro de 1995, as seguintes datas: a) feriados fixos: 19 de março, Dia de São José, e 15 de agosto, dedicado à Nossa Senhora da Assunção, padroeira de Fortaleza; b) feriados móveis: sexta-feira santa e Corpus Christi.",
+        "sha256_trecho": "db82aa57f55a662b2a3d0f7e36e9ac68264e250bcfd98c9f27807676340a0404",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2003-12-16",
+      "vigente_ate": null
+    },
+    {
+      "id": "ce-fortaleza-sexta-feira-santa",
+      "nome": "Sexta-feira Santa (Fortaleza)",
+      "regra": {
+        "tipo": "movel_pascoa",
+        "deslocamento_dias": -2
+      },
+      "abrangencia": {
+        "escopo": "municipio_ibge",
+        "codigo": "2304400"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:municipio.ce.fortaleza:lei:2003-12-09;8796",
+        "artigo": "art. 1º, alíneas a e b",
+        "link_oficial": "https://sapl.fortaleza.ce.leg.br/ta/2208/text",
+        "trecho": "Art. 1º. Ficam considerados feriados religiosos no Município de Fortaleza, para fins do que dispõe a Lei Federal n. 9.093, de 12 de setembro de 1995, as seguintes datas: a) feriados fixos: 19 de março, Dia de São José, e 15 de agosto, dedicado à Nossa Senhora da Assunção, padroeira de Fortaleza; b) feriados móveis: sexta-feira santa e Corpus Christi.",
+        "sha256_trecho": "db82aa57f55a662b2a3d0f7e36e9ac68264e250bcfd98c9f27807676340a0404",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2003-12-16",
+      "vigente_ate": null
+    },
+    {
+      "id": "ce-fortaleza-tricentenario-2026",
+      "nome": "Tricentenário do Aniversário da Cidade de Fortaleza (excepcional em 2026)",
+      "regra": {
+        "tipo": "data_unica",
+        "data": "2026-04-13"
+      },
+      "abrangencia": {
+        "escopo": "municipio_ibge",
+        "codigo": "2304400"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:municipio.ce.fortaleza:lei:2026-04-08;11649",
+        "artigo": "art. 1º",
+        "link_oficial": "https://sapl.fortaleza.ce.leg.br/media/sapl/public/normajuridica/2026/14390/lei_no_11.649_de_08_de_abril_de_2026_-_rfpl_0185-2026.pdf",
+        "trecho": "Art. 1º Fica declarado feriado municipal o dia 13 de abril de 2026, data em que se comemora o aniversário da cidade, em caráter excepcional e exclusivo para o ano corrente, em virtude da celebração do seu tricentenário.",
+        "sha256_trecho": "02fb55097a06889d68a01a33f76cc168bc34398adb85907018680ea4d98c502f",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2026-04-08",
+      "vigente_ate": "2026-04-13",
+      "observacao": "Feriado excepcional e exclusivo para o ano de 2026 (Lei nº 11.649/2026, DOM nº 18.288 de 08.04.2026)."
+    },
+    {
+      "id": "ce-fortaleza-corpus-christi",
+      "nome": "Corpus Christi (Fortaleza)",
+      "regra": {
+        "tipo": "movel_pascoa",
+        "deslocamento_dias": 60
+      },
+      "abrangencia": {
+        "escopo": "municipio_ibge",
+        "codigo": "2304400"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:municipio.ce.fortaleza:lei:2003-12-09;8796",
+        "artigo": "art. 1º, alíneas a e b",
+        "link_oficial": "https://sapl.fortaleza.ce.leg.br/ta/2208/text",
+        "trecho": "Art. 1º. Ficam considerados feriados religiosos no Município de Fortaleza, para fins do que dispõe a Lei Federal n. 9.093, de 12 de setembro de 1995, as seguintes datas: a) feriados fixos: 19 de março, Dia de São José, e 15 de agosto, dedicado à Nossa Senhora da Assunção, padroeira de Fortaleza; b) feriados móveis: sexta-feira santa e Corpus Christi.",
+        "sha256_trecho": "db82aa57f55a662b2a3d0f7e36e9ac68264e250bcfd98c9f27807676340a0404",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2003-12-16",
+      "vigente_ate": null
+    },
+    {
+      "id": "ce-fortaleza-nossa-senhora-assuncao",
+      "nome": "Dia de Nossa Senhora da Assunção (Padroeira de Fortaleza)",
+      "regra": {
+        "tipo": "data_fixa",
+        "mes": 8,
+        "dia": 15
+      },
+      "abrangencia": {
+        "escopo": "municipio_ibge",
+        "codigo": "2304400"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:municipio.ce.fortaleza:lei:2003-12-09;8796",
+        "artigo": "art. 1º, alíneas a e b",
+        "link_oficial": "https://sapl.fortaleza.ce.leg.br/ta/2208/text",
+        "trecho": "Art. 1º. Ficam considerados feriados religiosos no Município de Fortaleza, para fins do que dispõe a Lei Federal n. 9.093, de 12 de setembro de 1995, as seguintes datas: a) feriados fixos: 19 de março, Dia de São José, e 15 de agosto, dedicado à Nossa Senhora da Assunção, padroeira de Fortaleza; b) feriados móveis: sexta-feira santa e Corpus Christi.",
+        "sha256_trecho": "db82aa57f55a662b2a3d0f7e36e9ac68264e250bcfd98c9f27807676340a0404",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2003-12-16",
+      "vigente_ate": null
+    },
+    {
+      "id": "rn-natal-reis-magos",
+      "nome": "Dia de Santos Reis / Reis Magos (Natal)",
+      "regra": {
+        "tipo": "data_fixa",
+        "mes": 1,
+        "dia": 6
+      },
+      "abrangencia": {
+        "escopo": "municipio_ibge",
+        "codigo": "2408102"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:municipio.rn.natal:lei:1967-01-17;1617",
+        "artigo": "art. 1º",
+        "link_oficial": "https://sapl.natal.rn.leg.br/media/sapl/public/normajuridica/1967/3397/lei01617-67.pdf",
+        "trecho": "Art. 1º - São declarados feriados religosos no Município de Natal os seguintes dias: a) 6 de janeiro - Reis Magos; b) Sexta-feira da Paixão; c) Corpo de Deus; d) 21 de Novembro - Padroeira de Natal;",
+        "sha256_trecho": "38f494fe741f587d0da62d366ff61fbeda7730e7be1b1487a5add3ca2df0c396",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "1967-01-19",
+      "vigente_ate": null
+    },
+    {
+      "id": "rn-natal-sexta-feira-paixao",
+      "nome": "Sexta-feira da Paixão (Natal)",
+      "regra": {
+        "tipo": "movel_pascoa",
+        "deslocamento_dias": -2
+      },
+      "abrangencia": {
+        "escopo": "municipio_ibge",
+        "codigo": "2408102"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:municipio.rn.natal:lei:1967-01-17;1617",
+        "artigo": "art. 1º",
+        "link_oficial": "https://sapl.natal.rn.leg.br/media/sapl/public/normajuridica/1967/3397/lei01617-67.pdf",
+        "trecho": "Art. 1º - São declarados feriados religosos no Município de Natal os seguintes dias: a) 6 de janeiro - Reis Magos; b) Sexta-feira da Paixão; c) Corpo de Deus; d) 21 de Novembro - Padroeira de Natal;",
+        "sha256_trecho": "38f494fe741f587d0da62d366ff61fbeda7730e7be1b1487a5add3ca2df0c396",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "1967-01-19",
+      "vigente_ate": null
+    },
+    {
+      "id": "rn-natal-corpus-christi",
+      "nome": "Corpo de Deus / Corpus Christi (Natal)",
+      "regra": {
+        "tipo": "movel_pascoa",
+        "deslocamento_dias": 60
+      },
+      "abrangencia": {
+        "escopo": "municipio_ibge",
+        "codigo": "2408102"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:municipio.rn.natal:lei:1967-01-17;1617",
+        "artigo": "art. 1º",
+        "link_oficial": "https://sapl.natal.rn.leg.br/media/sapl/public/normajuridica/1967/3397/lei01617-67.pdf",
+        "trecho": "Art. 1º - São declarados feriados religosos no Município de Natal os seguintes dias: a) 6 de janeiro - Reis Magos; b) Sexta-feira da Paixão; c) Corpo de Deus; d) 21 de Novembro - Padroeira de Natal;",
+        "sha256_trecho": "38f494fe741f587d0da62d366ff61fbeda7730e7be1b1487a5add3ca2df0c396",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "1967-01-19",
+      "vigente_ate": null
+    },
+    {
+      "id": "rn-natal-padroeira",
+      "nome": "Nossa Senhora da Apresentação (Padroeira de Natal)",
+      "regra": {
+        "tipo": "data_fixa",
+        "mes": 11,
+        "dia": 21
+      },
+      "abrangencia": {
+        "escopo": "municipio_ibge",
+        "codigo": "2408102"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:municipio.rn.natal:lei:1967-01-17;1617",
+        "artigo": "art. 1º",
+        "link_oficial": "https://sapl.natal.rn.leg.br/media/sapl/public/normajuridica/1967/3397/lei01617-67.pdf",
+        "trecho": "Art. 1º - São declarados feriados religosos no Município de Natal os seguintes dias: a) 6 de janeiro - Reis Magos; b) Sexta-feira da Paixão; c) Corpo de Deus; d) 21 de Novembro - Padroeira de Natal;",
+        "sha256_trecho": "38f494fe741f587d0da62d366ff61fbeda7730e7be1b1487a5add3ca2df0c396",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "1967-01-19",
+      "vigente_ate": null,
+      "observacao": "A Lei nº 6.458/2014 (20 de novembro) foi declarada inconstitucional pelo Pleno do TJRN em 2015 e não integra o rol vigente."
+    },
+    {
+      "id": "pb-joao-pessoa-sexta-feira-paixao",
+      "nome": "Sexta-feira da Paixão (João Pessoa)",
+      "regra": {
+        "tipo": "movel_pascoa",
+        "deslocamento_dias": -2
+      },
+      "abrangencia": {
+        "escopo": "municipio_ibge",
+        "codigo": "2507507"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:municipio.pb.joao.pessoa:lei:2019-07-04;13768",
+        "artigo": "art. 5º, incisos I a IV",
+        "link_oficial": "https://sapl.joaopessoa.pb.leg.br/media/sapl/public/normajuridica/2019/18034/lei_no_13.768_-2019.pdf",
+        "trecho": "Art. 5º Ficam consolidados como feriados religiosos municipais, de acordo com o limite estabelecido pela legislação federal, os seguintes: I – Sexta-feira da Paixão; II – Dia de São João, em 24 de junho; III – Dia de Nossa Senhora das Neves, em 05 de agosto; IV – Dia de Nossa Senhora da Conceição, em 08 de dezembro.",
+        "sha256_trecho": "d7f2d4a2ffc87db437bf3ddd2bfad9a98afa0f85e9102e38298c83731bc48fb6",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2019-07-04",
+      "vigente_ate": null
+    },
+    {
+      "id": "pb-joao-pessoa-sao-joao",
+      "nome": "Dia de São João (João Pessoa)",
+      "regra": {
+        "tipo": "data_fixa",
+        "mes": 6,
+        "dia": 24
+      },
+      "abrangencia": {
+        "escopo": "municipio_ibge",
+        "codigo": "2507507"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:municipio.pb.joao.pessoa:lei:2019-07-04;13768",
+        "artigo": "art. 5º, incisos I a IV",
+        "link_oficial": "https://sapl.joaopessoa.pb.leg.br/media/sapl/public/normajuridica/2019/18034/lei_no_13.768_-2019.pdf",
+        "trecho": "Art. 5º Ficam consolidados como feriados religiosos municipais, de acordo com o limite estabelecido pela legislação federal, os seguintes: I – Sexta-feira da Paixão; II – Dia de São João, em 24 de junho; III – Dia de Nossa Senhora das Neves, em 05 de agosto; IV – Dia de Nossa Senhora da Conceição, em 08 de dezembro.",
+        "sha256_trecho": "d7f2d4a2ffc87db437bf3ddd2bfad9a98afa0f85e9102e38298c83731bc48fb6",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2019-07-04",
+      "vigente_ate": null
+    },
+    {
+      "id": "pb-joao-pessoa-nossa-senhora-neves",
+      "nome": "Dia de Nossa Senhora das Neves (Padroeira de João Pessoa)",
+      "regra": {
+        "tipo": "data_fixa",
+        "mes": 8,
+        "dia": 5
+      },
+      "abrangencia": {
+        "escopo": "municipio_ibge",
+        "codigo": "2507507"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:municipio.pb.joao.pessoa:lei:2019-07-04;13768",
+        "artigo": "art. 5º, incisos I a IV",
+        "link_oficial": "https://sapl.joaopessoa.pb.leg.br/media/sapl/public/normajuridica/2019/18034/lei_no_13.768_-2019.pdf",
+        "trecho": "Art. 5º Ficam consolidados como feriados religiosos municipais, de acordo com o limite estabelecido pela legislação federal, os seguintes: I – Sexta-feira da Paixão; II – Dia de São João, em 24 de junho; III – Dia de Nossa Senhora das Neves, em 05 de agosto; IV – Dia de Nossa Senhora da Conceição, em 08 de dezembro.",
+        "sha256_trecho": "d7f2d4a2ffc87db437bf3ddd2bfad9a98afa0f85e9102e38298c83731bc48fb6",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2019-07-04",
+      "vigente_ate": null
+    },
+    {
+      "id": "pb-joao-pessoa-nossa-senhora-conceicao",
+      "nome": "Dia de Nossa Senhora da Conceição (João Pessoa)",
+      "regra": {
+        "tipo": "data_fixa",
+        "mes": 12,
+        "dia": 8
+      },
+      "abrangencia": {
+        "escopo": "municipio_ibge",
+        "codigo": "2507507"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:municipio.pb.joao.pessoa:lei:2019-07-04;13768",
+        "artigo": "art. 5º, incisos I a IV",
+        "link_oficial": "https://sapl.joaopessoa.pb.leg.br/media/sapl/public/normajuridica/2019/18034/lei_no_13.768_-2019.pdf",
+        "trecho": "Art. 5º Ficam consolidados como feriados religiosos municipais, de acordo com o limite estabelecido pela legislação federal, os seguintes: I – Sexta-feira da Paixão; II – Dia de São João, em 24 de junho; III – Dia de Nossa Senhora das Neves, em 05 de agosto; IV – Dia de Nossa Senhora da Conceição, em 08 de dezembro.",
+        "sha256_trecho": "d7f2d4a2ffc87db437bf3ddd2bfad9a98afa0f85e9102e38298c83731bc48fb6",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2019-07-04",
+      "vigente_ate": null
+    },
+    {
+      "id": "pe-recife-revolucao-1817",
+      "nome": "Revolução Republicana Constitucionalista de 1817 (Recife)",
+      "regra": {
+        "tipo": "data_fixa",
+        "mes": 3,
+        "dia": 6
+      },
+      "abrangencia": {
+        "escopo": "municipio_ibge",
+        "codigo": "2611606"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:municipio.pe.recife:lei.organica:1990-04-04;0",
+        "artigo": "art. 175",
+        "link_oficial": "https://www.recife.pe.leg.br/atividade-legislativa/lei-organica-do-municipio/lei-organica_atualizada-em-15-12-2025-docx.pdf",
+        "trecho": "Art. 175 - É feriado municipal a data de 06 de março, em comemoração e\nhomenagem aos heróis e mártires da Revolução Republicana Constitucionalista\nde 1817.",
+        "sha256_trecho": "1dfc7ca9705c4e22f196bddddd28098055666ffad003ce702ee7332337c57175",
+        "arquivo_corpus": "municipais/2611606/br-municipal-2611606-lei-organica-1990-04-04.md"
+      },
+      "vigente_de": "1990-04-04",
+      "vigente_ate": null,
+      "observacao": "Previsto no art. 175 da Lei Orgânica do Recife. Feriados da Lei Municipal nº 9.777/1967 (Sexta-feira da Paixão, 24/06, 16/07 e 08/12) não foram incluídos por indisponibilidade de recuperação do texto integral oficial em .leg.br/.gov.br."
+    },
+    {
+      "id": "al-maceio-sexta-feira-paixao",
+      "nome": "Sexta-feira da Paixão (Maceió)",
+      "regra": {
+        "tipo": "movel_pascoa",
+        "deslocamento_dias": -2
+      },
+      "abrangencia": {
+        "escopo": "municipio_ibge",
+        "codigo": "2704302"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:municipio.al.maceio:lei:1967-05-16;1391",
+        "artigo": "art. 1º",
+        "link_oficial": "https://www.maceio.al.leg.br/documentos/docs/doc.php?filepath=leis&id=1353",
+        "trecho": "Art. 1º - São feriados religiosos municipais as datas seguintes: Sexta-feira da Paixão, Corpus Christi, 27 de agôsto (Nossa Senhora dos Prazeres) e 8 de dezembro (Nossa Senhora da Conceição).",
+        "sha256_trecho": "8127ea6bb86d88cced8b5c1b20f1f7d771caac9fc02bd858fc0045fadf2bb6aa",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "1967-05-20",
+      "vigente_ate": null
+    },
+    {
+      "id": "al-maceio-corpus-christi",
+      "nome": "Corpus Christi (Maceió)",
+      "regra": {
+        "tipo": "movel_pascoa",
+        "deslocamento_dias": 60
+      },
+      "abrangencia": {
+        "escopo": "municipio_ibge",
+        "codigo": "2704302"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:municipio.al.maceio:lei:1967-05-16;1391",
+        "artigo": "art. 1º",
+        "link_oficial": "https://www.maceio.al.leg.br/documentos/docs/doc.php?filepath=leis&id=1353",
+        "trecho": "Art. 1º - São feriados religiosos municipais as datas seguintes: Sexta-feira da Paixão, Corpus Christi, 27 de agôsto (Nossa Senhora dos Prazeres) e 8 de dezembro (Nossa Senhora da Conceição).",
+        "sha256_trecho": "8127ea6bb86d88cced8b5c1b20f1f7d771caac9fc02bd858fc0045fadf2bb6aa",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "1967-05-20",
+      "vigente_ate": null
+    },
+    {
+      "id": "al-maceio-nossa-senhora-prazeres",
+      "nome": "Dia de Nossa Senhora dos Prazeres (Padroeira de Maceió)",
+      "regra": {
+        "tipo": "data_fixa",
+        "mes": 8,
+        "dia": 27
+      },
+      "abrangencia": {
+        "escopo": "municipio_ibge",
+        "codigo": "2704302"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:municipio.al.maceio:lei:1967-05-16;1391",
+        "artigo": "art. 1º",
+        "link_oficial": "https://www.maceio.al.leg.br/documentos/docs/doc.php?filepath=leis&id=1353",
+        "trecho": "Art. 1º - São feriados religiosos municipais as datas seguintes: Sexta-feira da Paixão, Corpus Christi, 27 de agôsto (Nossa Senhora dos Prazeres) e 8 de dezembro (Nossa Senhora da Conceição).",
+        "sha256_trecho": "8127ea6bb86d88cced8b5c1b20f1f7d771caac9fc02bd858fc0045fadf2bb6aa",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "1967-05-20",
+      "vigente_ate": null
+    },
+    {
+      "id": "al-maceio-nossa-senhora-conceicao",
+      "nome": "Dia de Nossa Senhora da Conceição (Maceió)",
+      "regra": {
+        "tipo": "data_fixa",
+        "mes": 12,
+        "dia": 8
+      },
+      "abrangencia": {
+        "escopo": "municipio_ibge",
+        "codigo": "2704302"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:municipio.al.maceio:lei:1967-05-16;1391",
+        "artigo": "art. 1º",
+        "link_oficial": "https://www.maceio.al.leg.br/documentos/docs/doc.php?filepath=leis&id=1353",
+        "trecho": "Art. 1º - São feriados religiosos municipais as datas seguintes: Sexta-feira da Paixão, Corpus Christi, 27 de agôsto (Nossa Senhora dos Prazeres) e 8 de dezembro (Nossa Senhora da Conceição).",
+        "sha256_trecho": "8127ea6bb86d88cced8b5c1b20f1f7d771caac9fc02bd858fc0045fadf2bb6aa",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "1967-05-20",
+      "vigente_ate": null
+    },
+    {
+      "id": "se-aracaju-nossa-senhora-conceicao",
+      "nome": "Dia de Nossa Senhora da Conceição (Padroeira de Aracaju)",
+      "regra": {
+        "tipo": "data_fixa",
+        "mes": 12,
+        "dia": 8
+      },
+      "abrangencia": {
+        "escopo": "municipio_ibge",
+        "codigo": "2800308"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:municipio.se.aracaju:lei.organica:1990-04-05;0",
+        "artigo": "art. 337",
+        "link_oficial": "https://www.aracaju.se.leg.br/institucional/legislacao/LeiOrgnicaAtualizadaataEmenda72.pdf",
+        "trecho": "Art. 337. O feriado municipal comemorativo a Nossa Senhora da Conceição,\npadroeira de Aracaju, será comemorado no dia 8 de dezembro sem qualquer\nantecipação ou adiamento.",
+        "sha256_trecho": "f5bdd75d7638cf833ca797b691beaba37cec737277078a0daf23fb3ca748114e",
+        "arquivo_corpus": "municipais/2800308/br-municipal-2800308-lei-organica-1990.md"
+      },
+      "vigente_de": "1990-04-05",
+      "vigente_ate": null,
+      "observacao": "Previsto no art. 337 da Lei Orgânica de Aracaju. A Lei nº 3.805/2009 (São João, 24/06) não teve texto integral localizado em portal .leg.br/.gov.br."
+    },
+    {
+      "id": "es-vitoria-sexta-feira-paixao",
+      "nome": "Sexta-Feira da Paixão (Vitória)",
+      "regra": {
+        "tipo": "movel_pascoa",
+        "deslocamento_dias": -2
+      },
+      "abrangencia": {
+        "escopo": "municipio_ibge",
+        "codigo": "3205309"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:municipio.es.vitoria:lei:1967-03-31;1732",
+        "artigo": "art. 1º",
+        "link_oficial": "https://camarasempapel.cmv.es.gov.br/Arquivo/Documents/legislacao/html/L17321967.html",
+        "trecho": "Artigo 1º São considerados feriados religiosos, no Município de Vitória, na forma do que estabelece o Decreto-Lei Federal nº. 86, de 27 de dezembro de 1966, a seguintes datas: Sexta-Feira da Paixão Corpus Christi Nossa Senhora da Penha Nossa Senhora da Vitória - dia 8 de setembro.",
+        "sha256_trecho": "942fffab04b2e55bfdd597430915fa1f165f6efbfc4666fa71a75c293c1dbef5",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "1967-03-31",
+      "vigente_ate": null
+    },
+    {
+      "id": "es-vitoria-nossa-senhora-penha",
+      "nome": "Dia de Nossa Senhora da Penha (Vitória)",
+      "regra": {
+        "tipo": "movel_pascoa",
+        "deslocamento_dias": 8
+      },
+      "abrangencia": {
+        "escopo": "municipio_ibge",
+        "codigo": "3205309"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:municipio.es.vitoria:lei:1967-03-31;1732",
+        "artigo": "art. 1º",
+        "link_oficial": "https://camarasempapel.cmv.es.gov.br/Arquivo/Documents/legislacao/html/L17321967.html",
+        "trecho": "Artigo 1º São considerados feriados religiosos, no Município de Vitória, na forma do que estabelece o Decreto-Lei Federal nº. 86, de 27 de dezembro de 1966, a seguintes datas: Sexta-Feira da Paixão Corpus Christi Nossa Senhora da Penha Nossa Senhora da Vitória - dia 8 de setembro.",
+        "sha256_trecho": "942fffab04b2e55bfdd597430915fa1f165f6efbfc4666fa71a75c293c1dbef5",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "1967-03-31",
+      "vigente_ate": null,
+      "observacao": "Celebrado na segunda-feira seguinte ao oitavo dia após a Páscoa (+8 dias), confirmado pelo calendário oficial da Prefeitura de Vitória."
+    },
+    {
+      "id": "es-vitoria-corpus-christi",
+      "nome": "Corpus Christi (Vitória)",
+      "regra": {
+        "tipo": "movel_pascoa",
+        "deslocamento_dias": 60
+      },
+      "abrangencia": {
+        "escopo": "municipio_ibge",
+        "codigo": "3205309"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:municipio.es.vitoria:lei:1967-03-31;1732",
+        "artigo": "art. 1º",
+        "link_oficial": "https://camarasempapel.cmv.es.gov.br/Arquivo/Documents/legislacao/html/L17321967.html",
+        "trecho": "Artigo 1º São considerados feriados religiosos, no Município de Vitória, na forma do que estabelece o Decreto-Lei Federal nº. 86, de 27 de dezembro de 1966, a seguintes datas: Sexta-Feira da Paixão Corpus Christi Nossa Senhora da Penha Nossa Senhora da Vitória - dia 8 de setembro.",
+        "sha256_trecho": "942fffab04b2e55bfdd597430915fa1f165f6efbfc4666fa71a75c293c1dbef5",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "1967-03-31",
+      "vigente_ate": null
+    },
+    {
+      "id": "es-vitoria-nossa-senhora-vitoria",
+      "nome": "Dia de Nossa Senhora da Vitória",
+      "regra": {
+        "tipo": "data_fixa",
+        "mes": 9,
+        "dia": 8
+      },
+      "abrangencia": {
+        "escopo": "municipio_ibge",
+        "codigo": "3205309"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:municipio.es.vitoria:lei:1967-03-31;1732",
+        "artigo": "art. 1º",
+        "link_oficial": "https://camarasempapel.cmv.es.gov.br/Arquivo/Documents/legislacao/html/L17321967.html",
+        "trecho": "Artigo 1º São considerados feriados religiosos, no Município de Vitória, na forma do que estabelece o Decreto-Lei Federal nº. 86, de 27 de dezembro de 1966, a seguintes datas: Sexta-Feira da Paixão Corpus Christi Nossa Senhora da Penha Nossa Senhora da Vitória - dia 8 de setembro.",
+        "sha256_trecho": "942fffab04b2e55bfdd597430915fa1f165f6efbfc4666fa71a75c293c1dbef5",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "1967-03-31",
+      "vigente_ate": null
+    },
+    {
+      "id": "rj-rio-de-janeiro-sao-sebastiao",
+      "nome": "Dia de São Sebastião (Padroeiro do Rio de Janeiro)",
+      "regra": {
+        "tipo": "data_fixa",
+        "mes": 1,
+        "dia": 20
+      },
+      "abrangencia": {
+        "escopo": "municipio_ibge",
+        "codigo": "3304557"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:municipio.rj.rio.de.janeiro:lei:2010-01-07;5146",
+        "artigo": "art. 8º, incisos I, II e IV",
+        "link_oficial": "https://e.camara.rj.gov.br/Arquivo/Documents/legislacao/html/L51462010.html",
+        "trecho": "Art. 8º Constituem feriados do Município do Rio de Janeiro: I - 20 de janeiro, o dia de São Sebastião, padroeiro da Cidade do Rio de Janeiro, quando o Poder Executivo dará todo apoio às festividades religiosas em louvor do Padroeiro da Cidade, das quais participarão obrigatoriamente o Prefeito e o Presidente da Câmara. Será insuscetível de transferência de data qualquer que seja o dia da semana em que ocorra; II - 23 de abril, o dia de São Jorge; III - VETADO IV - 20 de novembro, o aniversário de morte de Zumbi dos Palmares.",
+        "sha256_trecho": "c61ddf137b9d354ac155d9bdadd258f65b15f28f8b6a34ec0a26187eed9d0984",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2010-01-11",
+      "vigente_ate": null
+    },
+    {
+      "id": "rj-rio-de-janeiro-sao-jorge",
+      "nome": "Dia de São Jorge (Rio de Janeiro)",
+      "regra": {
+        "tipo": "data_fixa",
+        "mes": 4,
+        "dia": 23
+      },
+      "abrangencia": {
+        "escopo": "municipio_ibge",
+        "codigo": "3304557"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:municipio.rj.rio.de.janeiro:lei:2010-01-07;5146",
+        "artigo": "art. 8º, incisos I, II e IV",
+        "link_oficial": "https://e.camara.rj.gov.br/Arquivo/Documents/legislacao/html/L51462010.html",
+        "trecho": "Art. 8º Constituem feriados do Município do Rio de Janeiro: I - 20 de janeiro, o dia de São Sebastião, padroeiro da Cidade do Rio de Janeiro, quando o Poder Executivo dará todo apoio às festividades religiosas em louvor do Padroeiro da Cidade, das quais participarão obrigatoriamente o Prefeito e o Presidente da Câmara. Será insuscetível de transferência de data qualquer que seja o dia da semana em que ocorra; II - 23 de abril, o dia de São Jorge; III - VETADO IV - 20 de novembro, o aniversário de morte de Zumbi dos Palmares.",
+        "sha256_trecho": "c61ddf137b9d354ac155d9bdadd258f65b15f28f8b6a34ec0a26187eed9d0984",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2010-01-11",
+      "vigente_ate": null
+    },
+    {
+      "id": "rj-rio-de-janeiro-consciencia-negra",
+      "nome": "Aniversário de morte de Zumbi dos Palmares (Rio de Janeiro)",
+      "regra": {
+        "tipo": "data_fixa",
+        "mes": 11,
+        "dia": 20
+      },
+      "abrangencia": {
+        "escopo": "municipio_ibge",
+        "codigo": "3304557"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:municipio.rj.rio.de.janeiro:lei:2010-01-07;5146",
+        "artigo": "art. 8º, incisos I, II e IV",
+        "link_oficial": "https://e.camara.rj.gov.br/Arquivo/Documents/legislacao/html/L51462010.html",
+        "trecho": "Art. 8º Constituem feriados do Município do Rio de Janeiro: I - 20 de janeiro, o dia de São Sebastião, padroeiro da Cidade do Rio de Janeiro, quando o Poder Executivo dará todo apoio às festividades religiosas em louvor do Padroeiro da Cidade, das quais participarão obrigatoriamente o Prefeito e o Presidente da Câmara. Será insuscetível de transferência de data qualquer que seja o dia da semana em que ocorra; II - 23 de abril, o dia de São Jorge; III - VETADO IV - 20 de novembro, o aniversário de morte de Zumbi dos Palmares.",
+        "sha256_trecho": "c61ddf137b9d354ac155d9bdadd258f65b15f28f8b6a34ec0a26187eed9d0984",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2010-01-11",
+      "vigente_ate": null,
+      "observacao": "Feriado municipal consolidado pela Lei nº 5.146/2010, anterior à Lei Federal nº 14.759/2023."
+    },
+    {
+      "id": "sp-sao-paulo-aniversario",
+      "nome": "Aniversário da Fundação da Cidade de São Paulo",
+      "regra": {
+        "tipo": "data_fixa",
+        "mes": 1,
+        "dia": 25
+      },
+      "abrangencia": {
+        "escopo": "municipio_ibge",
+        "codigo": "3550308"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:municipio.sp.sao.paulo:lei:2007-07-19;14485",
+        "artigo": "art. 10",
+        "link_oficial": "https://www.saopaulo.sp.leg.br/iah/fulltext/leis/L14485.pdf",
+        "trecho": "Art. 10. São considerados feriados no Município da Capital, para efeito do que determina o art. 2° da [Lei Federal n° 9.093, de 12 de setembro de 1995](http://www.planalto.gov.br/ccivil_03/leis/L9093.htm), os dias 25 de janeiro, 02 de novembro, 20 de novembro, sexta-feira da Semana Santa e Corpus Christi.",
+        "sha256_trecho": "bb1220ae4d482d4c2e755a5bde5b014b480c0c09999e088264196c314a66cc40",
+        "arquivo_corpus": "municipais/3550308/br-municipal-3550308-lei-2007-07-19-14485.md"
+      },
+      "vigente_de": "2007-08-03",
+      "vigente_ate": null,
+      "observacao": "Consolidado pelo art. 10 da Lei nº 14.485/2007 (DOC de 03.08.2007), sucedendo a Lei nº 7.008/1967."
+    },
+    {
+      "id": "sp-sao-paulo-sexta-feira-santa",
+      "nome": "Sexta-feira da Semana Santa (São Paulo)",
+      "regra": {
+        "tipo": "movel_pascoa",
+        "deslocamento_dias": -2
+      },
+      "abrangencia": {
+        "escopo": "municipio_ibge",
+        "codigo": "3550308"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:municipio.sp.sao.paulo:lei:2007-07-19;14485",
+        "artigo": "art. 10",
+        "link_oficial": "https://www.saopaulo.sp.leg.br/iah/fulltext/leis/L14485.pdf",
+        "trecho": "Art. 10. São considerados feriados no Município da Capital, para efeito do que determina o art. 2° da [Lei Federal n° 9.093, de 12 de setembro de 1995](http://www.planalto.gov.br/ccivil_03/leis/L9093.htm), os dias 25 de janeiro, 02 de novembro, 20 de novembro, sexta-feira da Semana Santa e Corpus Christi.",
+        "sha256_trecho": "bb1220ae4d482d4c2e755a5bde5b014b480c0c09999e088264196c314a66cc40",
+        "arquivo_corpus": "municipais/3550308/br-municipal-3550308-lei-2007-07-19-14485.md"
+      },
+      "vigente_de": "2007-08-03",
+      "vigente_ate": null
+    },
+    {
+      "id": "sp-sao-paulo-corpus-christi",
+      "nome": "Corpus Christi (São Paulo)",
+      "regra": {
+        "tipo": "movel_pascoa",
+        "deslocamento_dias": 60
+      },
+      "abrangencia": {
+        "escopo": "municipio_ibge",
+        "codigo": "3550308"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:municipio.sp.sao.paulo:lei:2007-07-19;14485",
+        "artigo": "art. 10",
+        "link_oficial": "https://www.saopaulo.sp.leg.br/iah/fulltext/leis/L14485.pdf",
+        "trecho": "Art. 10. São considerados feriados no Município da Capital, para efeito do que determina o art. 2° da [Lei Federal n° 9.093, de 12 de setembro de 1995](http://www.planalto.gov.br/ccivil_03/leis/L9093.htm), os dias 25 de janeiro, 02 de novembro, 20 de novembro, sexta-feira da Semana Santa e Corpus Christi.",
+        "sha256_trecho": "bb1220ae4d482d4c2e755a5bde5b014b480c0c09999e088264196c314a66cc40",
+        "arquivo_corpus": "municipais/3550308/br-municipal-3550308-lei-2007-07-19-14485.md"
+      },
+      "vigente_de": "2007-08-03",
+      "vigente_ate": null
+    },
+    {
+      "id": "sp-sao-paulo-finados",
+      "nome": "Finados (São Paulo)",
+      "regra": {
+        "tipo": "data_fixa",
+        "mes": 11,
+        "dia": 2
+      },
+      "abrangencia": {
+        "escopo": "municipio_ibge",
+        "codigo": "3550308"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:municipio.sp.sao.paulo:lei:2007-07-19;14485",
+        "artigo": "art. 10",
+        "link_oficial": "https://www.saopaulo.sp.leg.br/iah/fulltext/leis/L14485.pdf",
+        "trecho": "Art. 10. São considerados feriados no Município da Capital, para efeito do que determina o art. 2° da [Lei Federal n° 9.093, de 12 de setembro de 1995](http://www.planalto.gov.br/ccivil_03/leis/L9093.htm), os dias 25 de janeiro, 02 de novembro, 20 de novembro, sexta-feira da Semana Santa e Corpus Christi.",
+        "sha256_trecho": "bb1220ae4d482d4c2e755a5bde5b014b480c0c09999e088264196c314a66cc40",
+        "arquivo_corpus": "municipais/3550308/br-municipal-3550308-lei-2007-07-19-14485.md"
+      },
+      "vigente_de": "2007-08-03",
+      "vigente_ate": null
+    },
+    {
+      "id": "sp-sao-paulo-consciencia-negra-2004",
+      "nome": "Dia da Consciência Negra em São Paulo (Lei nº 13.707/2004)",
+      "regra": {
+        "tipo": "data_fixa",
+        "mes": 11,
+        "dia": 20
+      },
+      "abrangencia": {
+        "escopo": "municipio_ibge",
+        "codigo": "3550308"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:municipio.sp.sao.paulo:lei:2004-01-07;13707",
+        "artigo": "art. 1º",
+        "link_oficial": "https://www.saopaulo.sp.leg.br/iah/fulltext/leis/L13707.pdf",
+        "trecho": "Art. 1º - Fica instituído o feriado municipal do Dia da Consciência Negra, a ser comemorado todos os dias 20 de novembro, passando o artigo 1º da [Lei nº 7.008, de 6 de abril de 1967](https://legislacao.prefeitura.sp.gov.br/leis/lei-7008-de-6-de-abril-de-1967) a vigorar com a seguinte redação:",
+        "sha256_trecho": "de8babd966521c1eea5b182fedf8d76e4f4430efb252899800013f73ce12a762",
+        "arquivo_corpus": "municipais/3550308/br-municipal-3550308-lei-2004-01-07-13707.md"
+      },
+      "vigente_de": "2004-01-07",
+      "vigente_ate": "2007-08-02",
+      "observacao": "Instituído em 07.01.2004 pela Lei nº 13.707/2004 até a consolidação pela Lei nº 14.485/2007 (DOC de 03.08.2007)."
+    },
+    {
+      "id": "sp-sao-paulo-consciencia-negra",
+      "nome": "Dia da Consciência Negra (São Paulo)",
+      "regra": {
+        "tipo": "data_fixa",
+        "mes": 11,
+        "dia": 20
+      },
+      "abrangencia": {
+        "escopo": "municipio_ibge",
+        "codigo": "3550308"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:municipio.sp.sao.paulo:lei:2007-07-19;14485",
+        "artigo": "art. 9º",
+        "link_oficial": "https://www.saopaulo.sp.leg.br/iah/fulltext/leis/L14485.pdf",
+        "trecho": "Art. 9º Fica instituído o feriado municipal do Dia da Consciência Negra, a ser comemorado todos os dias 20 de novembro.",
+        "sha256_trecho": "6a8cb90ac24016664ce12d4f56805d03395b695f1b812fb1e12ae1b88631224b",
+        "arquivo_corpus": "municipais/3550308/br-municipal-3550308-lei-2007-07-19-14485.md"
+      },
+      "vigente_de": "2007-08-03",
+      "vigente_ate": null,
+      "observacao": "Consolidado nos arts. 9º e 10 da Lei nº 14.485/2007 (DOC de 03.08.2007), anterior à Lei Federal nº 14.759/2023."
+    },
+    {
+      "id": "pr-curitiba-sexta-feira-paixao",
+      "nome": "Sexta-Feira da Paixão (Curitiba)",
+      "regra": {
+        "tipo": "movel_pascoa",
+        "deslocamento_dias": -2
+      },
+      "abrangencia": {
+        "escopo": "municipio_ibge",
+        "codigo": "4106902"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:municipio.pr.curitiba:lei:1967-08-24;3015",
+        "artigo": "art. 1º, incisos I a IV",
+        "link_oficial": "https://legisladocexterno.curitiba.pr.gov.br/VisualizarHTML.aspx?id=20655",
+        "trecho": "Art. 1º - São feriados religiosos: I - Sexta-Feira da Paixão; II - Corpus Cristi; III - Nossa Senhora da Luz (8 de setembro); IV - FINADOS (2 de novembro).",
+        "sha256_trecho": "746188dcec42f172ecaa9945b55a3deda090983ab47ae47153213cdb8e7209cd",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "1967-09-02",
+      "vigente_ate": null
+    },
+    {
+      "id": "pr-curitiba-corpus-christi",
+      "nome": "Corpus Christi (Curitiba)",
+      "regra": {
+        "tipo": "movel_pascoa",
+        "deslocamento_dias": 60
+      },
+      "abrangencia": {
+        "escopo": "municipio_ibge",
+        "codigo": "4106902"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:municipio.pr.curitiba:lei:1967-08-24;3015",
+        "artigo": "art. 1º, incisos I a IV",
+        "link_oficial": "https://legisladocexterno.curitiba.pr.gov.br/VisualizarHTML.aspx?id=20655",
+        "trecho": "Art. 1º - São feriados religiosos: I - Sexta-Feira da Paixão; II - Corpus Cristi; III - Nossa Senhora da Luz (8 de setembro); IV - FINADOS (2 de novembro).",
+        "sha256_trecho": "746188dcec42f172ecaa9945b55a3deda090983ab47ae47153213cdb8e7209cd",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "1967-09-02",
+      "vigente_ate": null
+    },
+    {
+      "id": "pr-curitiba-nossa-senhora-luz",
+      "nome": "Dia de Nossa Senhora da Luz (Padroeira de Curitiba)",
+      "regra": {
+        "tipo": "data_fixa",
+        "mes": 9,
+        "dia": 8
+      },
+      "abrangencia": {
+        "escopo": "municipio_ibge",
+        "codigo": "4106902"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:municipio.pr.curitiba:lei:1967-08-24;3015",
+        "artigo": "art. 1º, incisos I a IV",
+        "link_oficial": "https://legisladocexterno.curitiba.pr.gov.br/VisualizarHTML.aspx?id=20655",
+        "trecho": "Art. 1º - São feriados religiosos: I - Sexta-Feira da Paixão; II - Corpus Cristi; III - Nossa Senhora da Luz (8 de setembro); IV - FINADOS (2 de novembro).",
+        "sha256_trecho": "746188dcec42f172ecaa9945b55a3deda090983ab47ae47153213cdb8e7209cd",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "1967-09-02",
+      "vigente_ate": null
+    },
+    {
+      "id": "pr-curitiba-finados",
+      "nome": "Finados (Curitiba)",
+      "regra": {
+        "tipo": "data_fixa",
+        "mes": 11,
+        "dia": 2
+      },
+      "abrangencia": {
+        "escopo": "municipio_ibge",
+        "codigo": "4106902"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:municipio.pr.curitiba:lei:1967-08-24;3015",
+        "artigo": "art. 1º, incisos I a IV",
+        "link_oficial": "https://legisladocexterno.curitiba.pr.gov.br/VisualizarHTML.aspx?id=20655",
+        "trecho": "Art. 1º - São feriados religiosos: I - Sexta-Feira da Paixão; II - Corpus Cristi; III - Nossa Senhora da Luz (8 de setembro); IV - FINADOS (2 de novembro).",
+        "sha256_trecho": "746188dcec42f172ecaa9945b55a3deda090983ab47ae47153213cdb8e7209cd",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "1967-09-02",
+      "vigente_ate": null
+    },
+    {
+      "id": "sc-florianopolis-emancipacao",
+      "nome": "Aniversário de Emancipação Política de Florianópolis",
+      "regra": {
+        "tipo": "data_fixa",
+        "mes": 3,
+        "dia": 23
+      },
+      "abrangencia": {
+        "escopo": "municipio_ibge",
+        "codigo": "4205407"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:municipio.sc.florianopolis:lei:1967-06-27;832",
+        "artigo": "art. 2º (redação dada pela Lei nº 3.247/1989)",
+        "link_oficial": "https://www.cmf.sc.gov.br/softcam/documento_print_doc.php?documento_tipo=proposicao&documento=80283",
+        "trecho": "Art. 2º - São os seguintes os feriados municipais a que alude o artigo anterior: a) - Sexta-Feira da Paixão; b) - O dia 23 de Março, data em que se comemora o aniversário de Emancipação Política do Município; c) - Corpus Christi, que coincide sempre, com a segunda quinta-feira - depois de Pentecostes; d) - finados, no dia 02 de Novembro.",
+        "sha256_trecho": "deb6ff5a127d20b8ff89132cf34fcbda278201395522807a7e679cceb58dffe2",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "1990-01-01",
+      "vigente_ate": null,
+      "observacao": "Redação da Lei nº 3.247, de 18.09.1989, com efeitos a partir de 01.01.1990. A Lei nº 8.046/2009 (20/11) foi suspensa por ADIn nº 2010.073591-5."
+    },
+    {
+      "id": "sc-florianopolis-sexta-feira-paixao",
+      "nome": "Sexta-Feira da Paixão (Florianópolis)",
+      "regra": {
+        "tipo": "movel_pascoa",
+        "deslocamento_dias": -2
+      },
+      "abrangencia": {
+        "escopo": "municipio_ibge",
+        "codigo": "4205407"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:municipio.sc.florianopolis:lei:1967-06-27;832",
+        "artigo": "art. 2º (redação dada pela Lei nº 3.247/1989)",
+        "link_oficial": "https://www.cmf.sc.gov.br/softcam/documento_print_doc.php?documento_tipo=proposicao&documento=80283",
+        "trecho": "Art. 2º - São os seguintes os feriados municipais a que alude o artigo anterior: a) - Sexta-Feira da Paixão; b) - O dia 23 de Março, data em que se comemora o aniversário de Emancipação Política do Município; c) - Corpus Christi, que coincide sempre, com a segunda quinta-feira - depois de Pentecostes; d) - finados, no dia 02 de Novembro.",
+        "sha256_trecho": "deb6ff5a127d20b8ff89132cf34fcbda278201395522807a7e679cceb58dffe2",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "1990-01-01",
+      "vigente_ate": null
+    },
+    {
+      "id": "sc-florianopolis-corpus-christi",
+      "nome": "Corpus Christi (Florianópolis)",
+      "regra": {
+        "tipo": "movel_pascoa",
+        "deslocamento_dias": 60
+      },
+      "abrangencia": {
+        "escopo": "municipio_ibge",
+        "codigo": "4205407"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:municipio.sc.florianopolis:lei:1967-06-27;832",
+        "artigo": "art. 2º (redação dada pela Lei nº 3.247/1989)",
+        "link_oficial": "https://www.cmf.sc.gov.br/softcam/documento_print_doc.php?documento_tipo=proposicao&documento=80283",
+        "trecho": "Art. 2º - São os seguintes os feriados municipais a que alude o artigo anterior: a) - Sexta-Feira da Paixão; b) - O dia 23 de Março, data em que se comemora o aniversário de Emancipação Política do Município; c) - Corpus Christi, que coincide sempre, com a segunda quinta-feira - depois de Pentecostes; d) - finados, no dia 02 de Novembro.",
+        "sha256_trecho": "deb6ff5a127d20b8ff89132cf34fcbda278201395522807a7e679cceb58dffe2",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "1990-01-01",
+      "vigente_ate": null
+    },
+    {
+      "id": "sc-florianopolis-finados",
+      "nome": "Finados (Florianópolis)",
+      "regra": {
+        "tipo": "data_fixa",
+        "mes": 11,
+        "dia": 2
+      },
+      "abrangencia": {
+        "escopo": "municipio_ibge",
+        "codigo": "4205407"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:municipio.sc.florianopolis:lei:1967-06-27;832",
+        "artigo": "art. 2º (redação dada pela Lei nº 3.247/1989)",
+        "link_oficial": "https://www.cmf.sc.gov.br/softcam/documento_print_doc.php?documento_tipo=proposicao&documento=80283",
+        "trecho": "Art. 2º - São os seguintes os feriados municipais a que alude o artigo anterior: a) - Sexta-Feira da Paixão; b) - O dia 23 de Março, data em que se comemora o aniversário de Emancipação Política do Município; c) - Corpus Christi, que coincide sempre, com a segunda quinta-feira - depois de Pentecostes; d) - finados, no dia 02 de Novembro.",
+        "sha256_trecho": "deb6ff5a127d20b8ff89132cf34fcbda278201395522807a7e679cceb58dffe2",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "1990-01-01",
+      "vigente_ate": null
+    },
+    {
+      "id": "rs-porto-alegre-navegantes",
+      "nome": "Dia de Nossa Senhora dos Navegantes (Porto Alegre)",
+      "regra": {
+        "tipo": "data_fixa",
+        "mes": 2,
+        "dia": 2
+      },
+      "abrangencia": {
+        "escopo": "municipio_ibge",
+        "codigo": "4314902"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:municipio.rs.porto.alegre:lei:1978-09-18;4453",
+        "artigo": "art. 1º (nova redação ao art. 1º da Lei nº 3.033/1967)",
+        "link_oficial": "https://legislacao.portoalegre.rs.gov.br/media/sapl/public/normajuridica/sirel/Norma_4453_19780918_1.html",
+        "trecho": "\"Art. 1º - Ficam sendo os seguintes feriados religiosos no Município de PortoAlegre: a) fixo: 2 de fevereiro, consagrado a Nossa Senhora dos Navegantes; 2 de novembro,consagrado aos mortos; b) móveis: Sexta-feira da Paixão; Corpus Christi.\"",
+        "sha256_trecho": "ca6d48768fe44f317c82650620d6e9dd8d4f6205dac26d41fdd07c82da7dcb82",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "1979-01-01",
+      "vigente_ate": null,
+      "observacao": "Vigente desde 01.01.1979 (art. 2º da Lei nº 4.453/1978); consagração também a Iemanjá pela Lei nº 13.591/2023. Leis municipais sobre 20/11 (9.252/2003 e 11.971/2015) foram objeto de ADIn procedente no TJRS."
+    },
+    {
+      "id": "rs-porto-alegre-sexta-feira-paixao",
+      "nome": "Sexta-feira da Paixão (Porto Alegre)",
+      "regra": {
+        "tipo": "movel_pascoa",
+        "deslocamento_dias": -2
+      },
+      "abrangencia": {
+        "escopo": "municipio_ibge",
+        "codigo": "4314902"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:municipio.rs.porto.alegre:lei:1978-09-18;4453",
+        "artigo": "art. 1º (nova redação ao art. 1º da Lei nº 3.033/1967)",
+        "link_oficial": "https://legislacao.portoalegre.rs.gov.br/media/sapl/public/normajuridica/sirel/Norma_4453_19780918_1.html",
+        "trecho": "\"Art. 1º - Ficam sendo os seguintes feriados religiosos no Município de PortoAlegre: a) fixo: 2 de fevereiro, consagrado a Nossa Senhora dos Navegantes; 2 de novembro,consagrado aos mortos; b) móveis: Sexta-feira da Paixão; Corpus Christi.\"",
+        "sha256_trecho": "ca6d48768fe44f317c82650620d6e9dd8d4f6205dac26d41fdd07c82da7dcb82",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "1979-01-01",
+      "vigente_ate": null
+    },
+    {
+      "id": "rs-porto-alegre-corpus-christi",
+      "nome": "Corpus Christi (Porto Alegre)",
+      "regra": {
+        "tipo": "movel_pascoa",
+        "deslocamento_dias": 60
+      },
+      "abrangencia": {
+        "escopo": "municipio_ibge",
+        "codigo": "4314902"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:municipio.rs.porto.alegre:lei:1978-09-18;4453",
+        "artigo": "art. 1º (nova redação ao art. 1º da Lei nº 3.033/1967)",
+        "link_oficial": "https://legislacao.portoalegre.rs.gov.br/media/sapl/public/normajuridica/sirel/Norma_4453_19780918_1.html",
+        "trecho": "\"Art. 1º - Ficam sendo os seguintes feriados religiosos no Município de PortoAlegre: a) fixo: 2 de fevereiro, consagrado a Nossa Senhora dos Navegantes; 2 de novembro,consagrado aos mortos; b) móveis: Sexta-feira da Paixão; Corpus Christi.\"",
+        "sha256_trecho": "ca6d48768fe44f317c82650620d6e9dd8d4f6205dac26d41fdd07c82da7dcb82",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "1979-01-01",
+      "vigente_ate": null
+    },
+    {
+      "id": "rs-porto-alegre-finados",
+      "nome": "Finados (Porto Alegre)",
+      "regra": {
+        "tipo": "data_fixa",
+        "mes": 11,
+        "dia": 2
+      },
+      "abrangencia": {
+        "escopo": "municipio_ibge",
+        "codigo": "4314902"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:municipio.rs.porto.alegre:lei:1978-09-18;4453",
+        "artigo": "art. 1º (nova redação ao art. 1º da Lei nº 3.033/1967)",
+        "link_oficial": "https://legislacao.portoalegre.rs.gov.br/media/sapl/public/normajuridica/sirel/Norma_4453_19780918_1.html",
+        "trecho": "\"Art. 1º - Ficam sendo os seguintes feriados religiosos no Município de PortoAlegre: a) fixo: 2 de fevereiro, consagrado a Nossa Senhora dos Navegantes; 2 de novembro,consagrado aos mortos; b) móveis: Sexta-feira da Paixão; Corpus Christi.\"",
+        "sha256_trecho": "ca6d48768fe44f317c82650620d6e9dd8d4f6205dac26d41fdd07c82da7dcb82",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "1979-01-01",
+      "vigente_ate": null
+    },
+    {
+      "id": "go-goiania-pedra-fundamental",
+      "nome": "Lançamento da Pedra Fundamental / Aniversário de Goiânia",
+      "regra": {
+        "tipo": "data_fixa",
+        "mes": 10,
+        "dia": 24
+      },
+      "abrangencia": {
+        "escopo": "municipio_ibge",
+        "codigo": "5208707"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:municipio.go.goiania:lei:1991-06-19;6968",
+        "artigo": "art. 1º",
+        "link_oficial": "https://www.goiania.go.gov.br/html/gabinete_civil/sileg/dados/legis/1991/lo_19910619_000006968.html",
+        "trecho": "Art. 1º Fica declarado feriado municipal o dia 24 de outubro, data consagrada ao lançamento da pedra fundamental de Goiânia, Capital do Estado de Goiás.",
+        "sha256_trecho": "08377e4ab87890880e55ae4d15bf82fcd1d5113c86af9fd4d585a97d275e9007",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "1991-07-10",
+      "vigente_ate": null,
+      "observacao": "DOM 962 de 10.07.1991. Os feriados de 24/05 (Lei nº 701/1956) e Corpus Christi (Lei nº 100/1951), citados em decretos do SILEG, não tiveram os textos originais localizados em HTML/PDF pesquisável."
+    },
+    {
+      "id": "df-brasilia-fundacao",
+      "nome": "Fundação de Brasília",
+      "regra": {
+        "tipo": "data_fixa",
+        "mes": 4,
+        "dia": 21
+      },
+      "abrangencia": {
+        "escopo": "municipio_ibge",
+        "codigo": "5300108"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:distrito.federal:lei:1989-12-27;72",
+        "artigo": "art. 1º, incisos I, II e parágrafo único",
+        "link_oficial": "https://dflegis.df.gov.br/ato.php?p=lei-72-de-27-de-dezembro-de-1989",
+        "trecho": "Art. 1º - São feriados no Distrito Federal: I - o dia 21 de abril, data da fundação de Brasília; II - o dia 12 de outubro, data consagrada a Nossa Senhora Aparecida, Padroeira de Brasília. Parágrafo único - São, igualmente feriados, a Sexta-feira da Paixão de Corpus Christi, datas móveis.",
+        "sha256_trecho": "fd0b0e9174e6908c787f5e231caeed8aef38bce37e9aa4faa05edd49b84a9309",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "1989-12-28",
+      "vigente_ate": null
+    },
+    {
+      "id": "df-brasilia-sexta-feira-paixao",
+      "nome": "Sexta-feira da Paixão (Distrito Federal)",
+      "regra": {
+        "tipo": "movel_pascoa",
+        "deslocamento_dias": -2
+      },
+      "abrangencia": {
+        "escopo": "municipio_ibge",
+        "codigo": "5300108"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:distrito.federal:lei:1989-12-27;72",
+        "artigo": "art. 1º, incisos I, II e parágrafo único",
+        "link_oficial": "https://dflegis.df.gov.br/ato.php?p=lei-72-de-27-de-dezembro-de-1989",
+        "trecho": "Art. 1º - São feriados no Distrito Federal: I - o dia 21 de abril, data da fundação de Brasília; II - o dia 12 de outubro, data consagrada a Nossa Senhora Aparecida, Padroeira de Brasília. Parágrafo único - São, igualmente feriados, a Sexta-feira da Paixão de Corpus Christi, datas móveis.",
+        "sha256_trecho": "fd0b0e9174e6908c787f5e231caeed8aef38bce37e9aa4faa05edd49b84a9309",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "1989-12-28",
+      "vigente_ate": null
+    },
+    {
+      "id": "df-brasilia-corpus-christi",
+      "nome": "Corpus Christi (Distrito Federal)",
+      "regra": {
+        "tipo": "movel_pascoa",
+        "deslocamento_dias": 60
+      },
+      "abrangencia": {
+        "escopo": "municipio_ibge",
+        "codigo": "5300108"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:distrito.federal:lei:1989-12-27;72",
+        "artigo": "art. 1º, incisos I, II e parágrafo único",
+        "link_oficial": "https://dflegis.df.gov.br/ato.php?p=lei-72-de-27-de-dezembro-de-1989",
+        "trecho": "Art. 1º - São feriados no Distrito Federal: I - o dia 21 de abril, data da fundação de Brasília; II - o dia 12 de outubro, data consagrada a Nossa Senhora Aparecida, Padroeira de Brasília. Parágrafo único - São, igualmente feriados, a Sexta-feira da Paixão de Corpus Christi, datas móveis.",
+        "sha256_trecho": "fd0b0e9174e6908c787f5e231caeed8aef38bce37e9aa4faa05edd49b84a9309",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "1989-12-28",
+      "vigente_ate": null
+    },
+    {
+      "id": "df-brasilia-nossa-senhora-aparecida",
+      "nome": "Nossa Senhora Aparecida (Padroeira de Brasília)",
+      "regra": {
+        "tipo": "data_fixa",
+        "mes": 10,
+        "dia": 12
+      },
+      "abrangencia": {
+        "escopo": "municipio_ibge",
+        "codigo": "5300108"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:distrito.federal:lei:1989-12-27;72",
+        "artigo": "art. 1º, incisos I, II e parágrafo único",
+        "link_oficial": "https://dflegis.df.gov.br/ato.php?p=lei-72-de-27-de-dezembro-de-1989",
+        "trecho": "Art. 1º - São feriados no Distrito Federal: I - o dia 21 de abril, data da fundação de Brasília; II - o dia 12 de outubro, data consagrada a Nossa Senhora Aparecida, Padroeira de Brasília. Parágrafo único - São, igualmente feriados, a Sexta-feira da Paixão de Corpus Christi, datas móveis.",
+        "sha256_trecho": "fd0b0e9174e6908c787f5e231caeed8aef38bce37e9aa4faa05edd49b84a9309",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "1989-12-28",
+      "vigente_ate": null
+    },
+    {
+      "id": "df-brasilia-dia-evangelico",
+      "nome": "Dia do Evangélico (Distrito Federal)",
+      "regra": {
+        "tipo": "data_fixa",
+        "mes": 11,
+        "dia": 30
+      },
+      "abrangencia": {
+        "escopo": "municipio_ibge",
+        "codigo": "5300108"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:distrito.federal:lei:1995-12-04;963",
+        "artigo": "art. 1º",
+        "link_oficial": "https://dflegis.df.gov.br/ato.php?p=lei-963-de-04-de-dezembro-de-1995",
+        "trecho": "Art. 1º Fica instituído, no âmbito do Distrito Federal, feriado no dia 30 de novembro, data comemorativa do Dia do Evangélico, conforme Lei nº 893, de 27 de julho de 1995",
+        "sha256_trecho": "6209e1247475b43076d11bd0229b87279dac5c5b73d158be24d31ce50808aa2e",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "1995-12-18",
+      "vigente_ate": null
+    }
+  ]
+}

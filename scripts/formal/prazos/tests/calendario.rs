@@ -325,3 +325,66 @@ fn bissexto_e_virada_de_ano() {
         .eventos_em(Data::nova(2025, 2, 28).expect("data"), &filtro)
         .is_empty());
 }
+
+#[test]
+fn carrega_municipais_capitais_reais() -> Result<(), String> {
+    let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("../dados/calendario/municipais-capitais.json");
+    let cal = Calendario::carregar_arquivo(&path)
+        .map_err(|e| format!("erro ao carregar municipais-capitais.json: {e}"))?;
+    assert!(
+        cal.registros().len() >= 50,
+        "esperados ao menos 50 registros municipais de capitais"
+    );
+
+    let filtro_sp = FiltroAbrangencia::nacional()
+        .sem_nacional()
+        .com_municipio_ibge("3550308");
+    assert_eq!(
+        cal.eventos_em(Data::nova(2026, 1, 25).expect("data"), &filtro_sp)
+            .len(),
+        1
+    );
+    assert_eq!(
+        cal.eventos_em(Data::nova(2020, 11, 20).expect("data"), &filtro_sp)
+            .len(),
+        1
+    );
+
+    let filtro_rj = FiltroAbrangencia::nacional()
+        .sem_nacional()
+        .com_municipio_ibge("3304557");
+    assert_eq!(
+        cal.eventos_em(Data::nova(2026, 1, 20).expect("data"), &filtro_rj)
+            .len(),
+        1
+    );
+    assert_eq!(
+        cal.eventos_em(Data::nova(2026, 4, 23).expect("data"), &filtro_rj)
+            .len(),
+        1
+    );
+
+    let filtro_df = FiltroAbrangencia::nacional()
+        .sem_nacional()
+        .com_municipio_ibge("5300108");
+    assert_eq!(
+        cal.eventos_em(Data::nova(2026, 11, 30).expect("data"), &filtro_df)
+            .len(),
+        1
+    );
+
+    let filtro_for = FiltroAbrangencia::nacional()
+        .sem_nacional()
+        .com_municipio_ibge("2304400");
+    assert_eq!(
+        cal.eventos_em(Data::nova(2026, 4, 13).expect("data"), &filtro_for)
+            .len(),
+        1
+    );
+    assert!(cal
+        .eventos_em(Data::nova(2027, 4, 13).expect("data"), &filtro_for)
+        .is_empty());
+
+    Ok(())
+}
