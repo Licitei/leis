@@ -68,14 +68,14 @@
   "resumo": {
     "por_nivel": {
       "kernel-lean": 390,
-      "kernel-lean+aeneas": 34,
+      "kernel-lean+aeneas": 52,
       "cvc5": 5,
       "kani": 28,
       "conferido-na-fonte": 8,
       "teste": 49,
       "revisado-por-ia": 0
     },
-    "total_itens": 514
+    "total_itens": 532
   },
   "itens": [
     {
@@ -3594,7 +3594,7 @@
       "categoria": "teorema-refinamento",
       "nivel": "kernel-lean+aeneas",
       "prova": true,
-      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:34",
+      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:35",
       "visibilidade": "public"
     },
     {
@@ -3603,7 +3603,7 @@
       "categoria": "teorema-refinamento",
       "nivel": "kernel-lean+aeneas",
       "prova": true,
-      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:46",
+      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:47",
       "visibilidade": "public"
     },
     {
@@ -3612,7 +3612,7 @@
       "categoria": "teorema-refinamento",
       "nivel": "kernel-lean+aeneas",
       "prova": true,
-      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:57",
+      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:58",
       "visibilidade": "public"
     },
     {
@@ -3621,7 +3621,7 @@
       "categoria": "teorema-refinamento",
       "nivel": "kernel-lean+aeneas",
       "prova": true,
-      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:68",
+      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:69",
       "visibilidade": "public"
     },
     {
@@ -3630,7 +3630,7 @@
       "categoria": "teorema-refinamento",
       "nivel": "kernel-lean+aeneas",
       "prova": true,
-      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:84",
+      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:85",
       "visibilidade": "public"
     },
     {
@@ -3639,7 +3639,7 @@
       "categoria": "teorema-refinamento",
       "nivel": "kernel-lean+aeneas",
       "prova": true,
-      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:98",
+      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:99",
       "visibilidade": "public"
     },
     {
@@ -3648,7 +3648,7 @@
       "categoria": "teorema-refinamento",
       "nivel": "kernel-lean+aeneas",
       "prova": true,
-      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:114",
+      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:115",
       "visibilidade": "public"
     },
     {
@@ -3657,7 +3657,7 @@
       "categoria": "teorema-refinamento",
       "nivel": "kernel-lean+aeneas",
       "prova": true,
-      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:121",
+      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:122",
       "visibilidade": "public"
     },
     {
@@ -3666,7 +3666,7 @@
       "categoria": "teorema-refinamento",
       "nivel": "kernel-lean+aeneas",
       "prova": true,
-      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:136",
+      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:137",
       "visibilidade": "public"
     },
     {
@@ -3675,7 +3675,7 @@
       "categoria": "teorema-refinamento",
       "nivel": "kernel-lean+aeneas",
       "prova": true,
-      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:146",
+      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:147",
       "visibilidade": "public"
     },
     {
@@ -3684,7 +3684,7 @@
       "categoria": "teorema-refinamento",
       "nivel": "kernel-lean+aeneas",
       "prova": true,
-      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:155",
+      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:156",
       "visibilidade": "public"
     },
     {
@@ -3693,7 +3693,7 @@
       "categoria": "teorema-refinamento",
       "nivel": "kernel-lean+aeneas",
       "prova": true,
-      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:165",
+      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:166",
       "visibilidade": "public"
     },
     {
@@ -3702,7 +3702,7 @@
       "categoria": "teorema-refinamento",
       "nivel": "kernel-lean+aeneas",
       "prova": true,
-      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:175",
+      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:176",
       "visibilidade": "public"
     },
     {
@@ -3711,7 +3711,7 @@
       "categoria": "teorema-refinamento",
       "nivel": "kernel-lean+aeneas",
       "prova": true,
-      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:190",
+      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:191",
       "visibilidade": "public"
     },
     {
@@ -3720,7 +3720,7 @@
       "categoria": "teorema-refinamento",
       "nivel": "kernel-lean+aeneas",
       "prova": true,
-      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:211",
+      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:212",
       "visibilidade": "public"
     },
     {
@@ -3729,7 +3729,7 @@
       "categoria": "teorema-refinamento",
       "nivel": "kernel-lean+aeneas",
       "prova": true,
-      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:226",
+      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:227",
       "visibilidade": "public"
     },
     {
@@ -3738,7 +3738,7 @@
       "categoria": "teorema-refinamento",
       "nivel": "kernel-lean+aeneas",
       "prova": true,
-      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:246",
+      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:247",
       "visibilidade": "public"
     },
     {
@@ -3747,7 +3747,7 @@
       "categoria": "teorema-refinamento",
       "nivel": "kernel-lean+aeneas",
       "prova": true,
-      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:272",
+      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:273",
       "visibilidade": "public"
     },
     {
@@ -3756,7 +3756,7 @@
       "categoria": "teorema-refinamento",
       "nivel": "kernel-lean+aeneas",
       "prova": true,
-      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:290",
+      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:291",
       "visibilidade": "public"
     },
     {
@@ -3765,7 +3765,7 @@
       "categoria": "teorema-refinamento",
       "nivel": "kernel-lean+aeneas",
       "prova": true,
-      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:299",
+      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:300",
       "visibilidade": "public"
     },
     {
@@ -3774,7 +3774,7 @@
       "categoria": "teorema-refinamento",
       "nivel": "kernel-lean+aeneas",
       "prova": true,
-      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:313",
+      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:314",
       "visibilidade": "public"
     },
     {
@@ -3783,7 +3783,7 @@
       "categoria": "teorema-refinamento",
       "nivel": "kernel-lean+aeneas",
       "prova": true,
-      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:346",
+      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:347",
       "visibilidade": "public"
     },
     {
@@ -3792,7 +3792,7 @@
       "categoria": "teorema-refinamento",
       "nivel": "kernel-lean+aeneas",
       "prova": true,
-      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:366",
+      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:367",
       "visibilidade": "public"
     },
     {
@@ -3801,7 +3801,7 @@
       "categoria": "teorema-refinamento",
       "nivel": "kernel-lean+aeneas",
       "prova": true,
-      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:380",
+      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:381",
       "visibilidade": "public"
     },
     {
@@ -3810,7 +3810,7 @@
       "categoria": "teorema-refinamento",
       "nivel": "kernel-lean+aeneas",
       "prova": true,
-      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:408",
+      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:409",
       "visibilidade": "public"
     },
     {
@@ -3819,7 +3819,7 @@
       "categoria": "teorema-refinamento",
       "nivel": "kernel-lean+aeneas",
       "prova": true,
-      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:427",
+      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:428",
       "visibilidade": "public"
     },
     {
@@ -3828,7 +3828,7 @@
       "categoria": "teorema-refinamento",
       "nivel": "kernel-lean+aeneas",
       "prova": true,
-      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:440",
+      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:441",
       "visibilidade": "public"
     },
     {
@@ -3837,7 +3837,7 @@
       "categoria": "teorema-refinamento",
       "nivel": "kernel-lean+aeneas",
       "prova": true,
-      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:455",
+      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:456",
       "visibilidade": "public"
     },
     {
@@ -3846,7 +3846,7 @@
       "categoria": "teorema-refinamento",
       "nivel": "kernel-lean+aeneas",
       "prova": true,
-      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:473",
+      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:474",
       "visibilidade": "public"
     },
     {
@@ -3855,7 +3855,7 @@
       "categoria": "teorema-refinamento",
       "nivel": "kernel-lean+aeneas",
       "prova": true,
-      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:484",
+      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:485",
       "visibilidade": "public"
     },
     {
@@ -3864,7 +3864,7 @@
       "categoria": "teorema-refinamento",
       "nivel": "kernel-lean+aeneas",
       "prova": true,
-      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:533",
+      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:534",
       "visibilidade": "public"
     },
     {
@@ -3873,7 +3873,7 @@
       "categoria": "teorema-refinamento",
       "nivel": "kernel-lean+aeneas",
       "prova": true,
-      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:592",
+      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:593",
       "visibilidade": "public"
     },
     {
@@ -3882,7 +3882,7 @@
       "categoria": "teorema-refinamento",
       "nivel": "kernel-lean+aeneas",
       "prova": true,
-      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:602",
+      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:603",
       "visibilidade": "public"
     },
     {
@@ -3891,7 +3891,169 @@
       "categoria": "teorema-refinamento",
       "nivel": "kernel-lean+aeneas",
       "prova": true,
-      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:620",
+      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:621",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Refinamento.hinnant_doy_bounds",
+      "nome": "hinnant_doy_bounds",
+      "categoria": "teorema-refinamento",
+      "nivel": "kernel-lean+aeneas",
+      "prova": true,
+      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:631",
+      "visibilidade": "private"
+    },
+    {
+      "id": "Refinamento.de_dias_spec",
+      "nome": "de_dias_spec",
+      "categoria": "teorema-refinamento",
+      "nivel": "kernel-lean+aeneas",
+      "prova": true,
+      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:657",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Refinamento.pascoa_gregoriana_spec",
+      "nome": "pascoa_gregoriana_spec",
+      "categoria": "teorema-refinamento",
+      "nivel": "kernel-lean+aeneas",
+      "prova": true,
+      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:772",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Refinamento.pascoaGregoriana_bounds",
+      "nome": "pascoaGregoriana_bounds",
+      "categoria": "teorema-refinamento",
+      "nivel": "kernel-lean+aeneas",
+      "prova": true,
+      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:891",
+      "visibilidade": "private"
+    },
+    {
+      "id": "Refinamento.pascoa_dias_spec",
+      "nome": "pascoa_dias_spec",
+      "categoria": "teorema-refinamento",
+      "nivel": "kernel-lean+aeneas",
+      "prova": true,
+      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:908",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Refinamento.pascoa_dias_domingo",
+      "nome": "pascoa_dias_domingo",
+      "categoria": "teorema-refinamento",
+      "nivel": "kernel-lean+aeneas",
+      "prova": true,
+      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:936",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Refinamento.md_le_spec",
+      "nome": "md_le_spec",
+      "categoria": "teorema-refinamento",
+      "nivel": "kernel-lean+aeneas",
+      "prova": true,
+      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:1043",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Refinamento.intervalo_anual_contem_spec",
+      "nome": "intervalo_anual_contem_spec",
+      "categoria": "teorema-refinamento",
+      "nivel": "kernel-lean+aeneas",
+      "prova": true,
+      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:1051",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Refinamento.pascoaDias_bounds",
+      "nome": "pascoaDias_bounds",
+      "categoria": "teorema-refinamento",
+      "nivel": "kernel-lean+aeneas",
+      "prova": true,
+      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:1083",
+      "visibilidade": "private"
+    },
+    {
+      "id": "Refinamento.regra_aplica_em_spec",
+      "nome": "regra_aplica_em_spec",
+      "categoria": "teorema-refinamento",
+      "nivel": "kernel-lean+aeneas",
+      "prova": true,
+      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:1103",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Refinamento.contains_iff_exists_getElem",
+      "nome": "contains_iff_exists_getElem",
+      "categoria": "teorema-refinamento",
+      "nivel": "kernel-lean+aeneas",
+      "prova": true,
+      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:1152",
+      "visibilidade": "private"
+    },
+    {
+      "id": "Refinamento.contem_dia_spec",
+      "nome": "contem_dia_spec",
+      "categoria": "teorema-refinamento",
+      "nivel": "kernel-lean+aeneas",
+      "prova": true,
+      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:1164",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Refinamento.dia_util_lista_spec",
+      "nome": "dia_util_lista_spec",
+      "categoria": "teorema-refinamento",
+      "nivel": "kernel-lean+aeneas",
+      "prova": true,
+      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:1208",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Refinamento.proximoUtil_le",
+      "nome": "proximoUtil_le",
+      "categoria": "teorema-refinamento",
+      "nivel": "kernel-lean+aeneas",
+      "prova": true,
+      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:1235",
+      "visibilidade": "private"
+    },
+    {
+      "id": "Refinamento.proximo_util_lista_spec",
+      "nome": "proximo_util_lista_spec",
+      "categoria": "teorema-refinamento",
+      "nivel": "kernel-lean+aeneas",
+      "prova": true,
+      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:1249",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Refinamento.avancar_uteis_spec",
+      "nome": "avancar_uteis_spec",
+      "categoria": "teorema-refinamento",
+      "nivel": "kernel-lean+aeneas",
+      "prova": true,
+      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:1300",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Refinamento.vencimento_uteis_cpc_spec",
+      "nome": "vencimento_uteis_cpc_spec",
+      "categoria": "teorema-refinamento",
+      "nivel": "kernel-lean+aeneas",
+      "prova": true,
+      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:1358",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Refinamento.vencimento_corridos_prorrogado_spec",
+      "nome": "vencimento_corridos_prorrogado_spec",
+      "categoria": "teorema-refinamento",
+      "nivel": "kernel-lean+aeneas",
+      "prova": true,
+      "fonte": "scripts/formal/lean-aeneas/Refinamento.lean:1384",
       "visibilidade": "public"
     },
     {
@@ -4092,7 +4254,7 @@
       "categoria": "harness-kani",
       "nivel": "kani",
       "prova": true,
-      "fonte": "scripts/formal/prazos/src/calendario.rs:762"
+      "fonte": "scripts/formal/prazos/src/calendario.rs:758"
     },
     {
       "id": "de_dias_ida_e_volta",
@@ -4100,7 +4262,7 @@
       "categoria": "harness-kani",
       "nivel": "kani",
       "prova": true,
-      "fonte": "scripts/formal/prazos/src/data.rs:183"
+      "fonte": "scripts/formal/prazos/src/data.rs:162"
     },
     {
       "id": "dias_de_dias_ida_e_volta",
@@ -4108,7 +4270,7 @@
       "categoria": "harness-kani",
       "nivel": "kani",
       "prova": true,
-      "fonte": "scripts/formal/prazos/src/data.rs:196"
+      "fonte": "scripts/formal/prazos/src/data.rs:175"
     },
     {
       "id": "pascoa_gregoriana_valida_e_domingo",
@@ -4116,7 +4278,7 @@
       "categoria": "harness-kani",
       "nivel": "kani",
       "prova": true,
-      "fonte": "scripts/formal/prazos/src/pascoa.rs:52"
+      "fonte": "scripts/formal/prazos/src/pascoa.rs:31"
     },
     {
       "id": "citacao-data",

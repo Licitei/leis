@@ -8,7 +8,6 @@ use std::path::Path;
 use serde::{Deserialize, Serialize};
 
 use crate::data::Data;
-use crate::pascoa::pascoa_dias;
 
 const VERSAO_SCHEMA_ESPERADA: u32 = 1;
 const DESLOCAMENTO_PASCOA_MIN: i32 = -60;
@@ -406,11 +405,8 @@ impl Default for Calendario {
     }
 }
 
-const fn md_le(m1: u32, d1: u32, m2: u32, d2: u32) -> bool {
-    m1 < m2 || (m1 == m2 && d1 <= d2)
-}
-
-/// Verifica se `(mes, dia)` pertence ao intervalo anual `[inicio, fim]`.
+/// Verifica se `(mes, dia)` pertence ao intervalo anual `[inicio, fim]`
+/// (via [`nucleo_legal::intervalo_anual_contem`]).
 ///
 /// Trata intervalos no mesmo ano civil e intervalos com virada de ano
 /// (quando `inicio > fim`, ex.: recesso forense `20/12` a `20/01`).
@@ -423,51 +419,51 @@ pub const fn intervalo_anual_contem(
     mes: u32,
     dia: u32,
 ) -> bool {
-    if md_le(inicio_mes, inicio_dia, fim_mes, fim_dia) {
-        md_le(inicio_mes, inicio_dia, mes, dia) && md_le(mes, dia, fim_mes, fim_dia)
-    } else {
-        md_le(inicio_mes, inicio_dia, mes, dia) || md_le(mes, dia, fim_mes, fim_dia)
-    }
+    nucleo_legal::intervalo_anual_contem(inicio_mes, inicio_dia, fim_mes, fim_dia, mes, dia)
 }
 
-const fn regra_aplica_em(regra: RegraData, dia: Data) -> bool {
+const fn para_regra_pura(regra: RegraData) -> nucleo_legal::RegraCalendarioPura {
     match regra {
-        RegraData::DataFixa { mes, dia: d } => dia.mes == mes && dia.dia == d,
-        RegraData::DataUnica { data } => {
-            dia.ano == data.ano && dia.mes == data.mes && dia.dia == data.dia
+        RegraData::DataFixa { mes, dia } => {
+            nucleo_legal::RegraCalendarioPura::DataFixa { mes, dia }
         }
+        RegraData::DataUnica { data } => nucleo_legal::RegraCalendarioPura::DataUnica {
+            ano: data.ano,
+            mes: data.mes,
+            dia: data.dia,
+        },
         RegraData::MovelPascoa { deslocamento_dias } => {
-            let Some(pascoa) = pascoa_dias(dia.ano) else {
-                return false;
-            };
-            let Some(alvo) = pascoa.checked_add(deslocamento_dias as i64) else {
-                return false;
-            };
-            dia.para_dias() == alvo
+            nucleo_legal::RegraCalendarioPura::MovelPascoa { deslocamento_dias }
         }
         RegraData::MovelPascoaIntervalo {
             deslocamento_inicio,
             deslocamento_fim,
-        } => {
-            let Some(pascoa) = pascoa_dias(dia.ano) else {
-                return false;
-            };
-            let (Some(ini), Some(fim)) = (
-                pascoa.checked_add(deslocamento_inicio as i64),
-                pascoa.checked_add(deslocamento_fim as i64),
-            ) else {
-                return false;
-            };
-            let z = dia.para_dias();
-            z >= ini && z <= fim
-        }
+        } => nucleo_legal::RegraCalendarioPura::MovelPascoaIntervalo {
+            deslocamento_inicio,
+            deslocamento_fim,
+        },
         RegraData::IntervaloAnual {
             inicio_mes,
             inicio_dia,
             fim_mes,
             fim_dia,
-        } => intervalo_anual_contem(inicio_mes, inicio_dia, fim_mes, fim_dia, dia.mes, dia.dia),
+        } => nucleo_legal::RegraCalendarioPura::IntervaloAnual {
+            inicio_mes,
+            inicio_dia,
+            fim_mes,
+            fim_dia,
+        },
     }
+}
+
+const fn regra_aplica_em(regra: RegraData, dia: Data) -> bool {
+    nucleo_legal::regra_aplica_em(
+        para_regra_pura(regra),
+        dia.ano,
+        dia.mes,
+        dia.dia,
+        dia.para_dias(),
+    )
 }
 
 fn abrangencia_casa(abrangencia: &Abrangencia, filtro: &FiltroAbrangencia) -> bool {

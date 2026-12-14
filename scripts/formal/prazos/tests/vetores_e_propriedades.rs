@@ -673,3 +673,53 @@ fn propriedades_deterministicas_sobre_nacionais_2015_a_2030() -> Result<(), Stri
 
     Ok(())
 }
+
+#[test]
+fn nucleo_legal_lista_equivale_ao_motor_sobre_vetores() -> Result<(), String> {
+    let cal = carregar_nacionais()?;
+    let vetores_path = dir_calendario().join("vetores-2015-2026.json");
+    let conteudo = fs::read_to_string(&vetores_path)
+        .map_err(|e| format!("falha ao ler {}: {e}", vetores_path.display()))?;
+    let arquivo: ArquivoVetores = serde_json::from_str(&conteudo)
+        .map_err(|e| format!("JSON inválido em vetores-2015-2026.json: {e}"))?;
+
+    for v in &arquivo.vetores {
+        let filtro = filtro_de_vetor(v);
+        let res = calcular_prazo(v.comeco, v.dias, v.regime, &cal, &filtro)
+            .map_err(|e| format!("{}: erro em calcular_prazo: {e}", v.id))?;
+        let inicio_z = v.comeco.para_dias();
+        let fim_z = res.vencimento.para_dias() + 64;
+        let mut nao_uteis = Vec::new();
+        for z in inicio_z..=fim_z {
+            let d = Data::de_dias(z);
+            if !cal.eventos_em(d, &filtro).is_empty() {
+                nao_uteis.push(z);
+            }
+        }
+        let janela = prazos::JANELA_MAX;
+        let venc_z = match v.regime {
+            Regime::Uteis => {
+                let ce = res.comeco_efetivo.para_dias();
+                let adv = nucleo_legal::avancar_uteis_lista(&nao_uteis, janela, ce, v.dias);
+                assert_eq!(
+                    adv,
+                    res.vencimento.para_dias(),
+                    "{}: avancar_uteis_lista",
+                    v.id
+                );
+                nucleo_legal::vencimento_uteis_cpc_lista(&nao_uteis, janela, inicio_z, v.dias)
+            }
+            Regime::Corridos => nucleo_legal::vencimento_corridos_prorrogado_lista(
+                &nao_uteis, janela, inicio_z, v.dias,
+            ),
+        };
+        assert_eq!(
+            venc_z,
+            res.vencimento.para_dias(),
+            "{}: divergência entre motor e nucleo_legal",
+            v.id
+        );
+    }
+
+    Ok(())
+}

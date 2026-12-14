@@ -2,6 +2,7 @@ import Aeneas
 import NucleoLegal
 import Formal.Nucleo
 import Formal.Lindb
+import Formal.Prazos
 
 /-!
 # Refinamento: o Rust de `nucleo-legal` calcula o que os modelos Lean dizem
@@ -624,6 +625,781 @@ theorem prazo_corrido_fds_spec (inicio prazo_dias : Std.I64)
       r.val = Formal.Nucleo.prazoCorridoFds inicio.val prazo_dias.val ⦄ := by
   unfold prazo_corrido_fds Formal.Nucleo.prazoCorridoFds
   step*
+
+/-! ## Prazos do CPC (`de_dias`, `pascoa`, regras de calendário e contagem em lista) -/
+
+private theorem hinnant_doy_bounds (doe : Int) (h0 : 0 ≤ doe) (h1 : doe < 146097) :
+    let yoe := (doe - doe / 1460 + doe / 36524 - doe / 146096) / 365
+    let doy := doe - (365 * yoe + yoe / 4 - yoe / 100)
+    0 ≤ doy ∧ doy ≤ 366 := by
+  have hi3_le_i1 : doe / 36524 ≤ doe / 1460 := by omega
+  have hi6_le_doe : doe - doe / 1460 + doe / 36524 - doe / 146096 ≤ doe := by omega
+  have hi8_le_i1 : (doe - doe / 1460 + doe / 36524 - doe / 146096) / 365 / 4 ≤ doe / 1460 := by
+    omega
+  have hi10_le_i3 : (doe - doe / 1460 + doe / 36524 - doe / 146096) / 365 / 100 ≤ doe / 36524 := by
+    by_cases h4 : doe = 146096
+    · subst h4; decide
+    · have hc : doe / 36524 = 0 ∨ doe / 36524 = 1 ∨ doe / 36524 = 2 ∨ doe / 36524 = 3 := by omega
+      rcases hc with h | h | h | h <;> omega
+  have hi3_le_i10 : doe / 36524 - doe / 146096 ≤
+      (doe - doe / 1460 + doe / 36524 - doe / 146096) / 365 / 100 := by
+    by_cases h4 : doe = 146096
+    · subst h4; decide
+    · have hc : doe / 36524 = 0 ∨ doe / 36524 = 1 ∨ doe / 36524 = 2 ∨ doe / 36524 = 3 := by omega
+      rcases hc with h | h | h | h <;> omega
+  have hi1_le_hi8 : doe / 1460 ≤ (doe - doe / 1460 + doe / 36524 - doe / 146096) / 365 / 4 + 1 := by
+    omega
+  omega
+
+/-- `nucleo_legal::de_dias` coincide com `Formal.Prazos.deDias` e não sofre overflow
+nem truncamento de cast para `|z| ≤ 2^40`. -/
+@[step]
+theorem de_dias_spec (z : Std.I64)
+    (hz : -2 ^ 40 ≤ z.val ∧ z.val ≤ 2 ^ 40) :
+    de_dias z ⦃ r =>
+      (r.1.val, (r.2.1.val : Int), (r.2.2.val : Int)) = Formal.Prazos.deDias z.val ⦄ := by
+  unfold de_dias
+  step as ⟨z_desl, hz_desl⟩
+  step with div_euclid_spec as ⟨era, hera⟩
+  have hera_bnd : -2 ^ 30 ≤ era.val ∧ era.val ≤ 2 ^ 30 := by
+    rw [hera, hz_desl]; omega
+  step as ⟨i, hi⟩
+  step as ⟨doe, hdoe⟩
+  have hdoe_bnd : 0 ≤ doe.val ∧ doe.val < 146097 := by
+    rw [hdoe, hi, hera, hz_desl]; omega
+  have hdoe_eq : doe.val = (z.val + 719468) - (z.val + 719468).ediv 146097 * 146097 := by
+    rw [hdoe, hi, hera, hz_desl]; rfl
+  have hera_eq : (z.val + 719468).ediv 146097 = era.val := by
+    rw [hera, hz_desl]; rfl
+  clear hi hdoe hera hz_desl hz
+  step as ⟨i1, hi1⟩
+  rw [Int.tdiv_eq_ediv_of_nonneg (by clear * - hdoe_bnd; omega)] at hi1
+  have hi1_bnd : 0 ≤ i1.val ∧ i1.val ≤ 100 := by clear * - hdoe_bnd hi1; omega
+  step as ⟨i2, hi2⟩
+  step as ⟨i3, hi3⟩
+  rw [Int.tdiv_eq_ediv_of_nonneg (by clear * - hdoe_bnd; omega)] at hi3
+  have hi3_bnd : 0 ≤ i3.val ∧ i3.val ≤ 4 := by clear * - hdoe_bnd hi3; omega
+  step as ⟨i4, hi4⟩
+  step as ⟨i5, hi5⟩
+  rw [Int.tdiv_eq_ediv_of_nonneg (by clear * - hdoe_bnd; omega)] at hi5
+  have hi5_bnd : 0 ≤ i5.val ∧ i5.val ≤ 1 := by clear * - hdoe_bnd hi5; omega
+  step as ⟨i6, hi6⟩
+  have hi6_bnd : 0 ≤ i6.val ∧ i6.val ≤ 145999 := by
+    clear * - hdoe_bnd hi1 hi2 hi3 hi4 hi5 hi6; omega
+  step as ⟨yoe, hyoe⟩
+  rw [Int.tdiv_eq_ediv_of_nonneg (by clear * - hi6_bnd; omega)] at hyoe
+  have hyoe_bnd : 0 ≤ yoe.val ∧ yoe.val ≤ 399 := by clear * - hi6_bnd hyoe; omega
+  step as ⟨i7, hi7⟩
+  step as ⟨i8, hi8⟩
+  rw [Int.tdiv_eq_ediv_of_nonneg (by clear * - hyoe_bnd; omega)] at hi8
+  have hi8_bnd : 0 ≤ i8.val ∧ i8.val ≤ 99 := by clear * - hyoe_bnd hi8; omega
+  step as ⟨i9, hi9⟩
+  step as ⟨i10, hi10⟩
+  rw [Int.tdiv_eq_ediv_of_nonneg (by clear * - hyoe_bnd; omega)] at hi10
+  have hi10_bnd : 0 ≤ i10.val ∧ i10.val ≤ 3 := by clear * - hyoe_bnd hi10; omega
+  step as ⟨i11, hi11⟩
+  step as ⟨doy, hdoy⟩
+  have hdoy_bnd : 0 ≤ doy.val ∧ doy.val ≤ 366 := by
+    have hb := hinnant_doy_bounds doe.val hdoe_bnd.1 hdoe_bnd.2
+    dsimp only at hb
+    rw [hdoy, hi11, hi10, hi9, hi8, hi7, hyoe, hi6, hi5, hi4, hi3, hi2, hi1]
+    exact hb
+  step as ⟨i12, hi12⟩
+  step as ⟨i13, hi13⟩
+  have hi13_bnd : 2 ≤ i13.val ∧ i13.val ≤ 1832 := by
+    clear * - hdoy_bnd hi12 hi13; omega
+  step as ⟨mp, hmp⟩
+  rw [Int.tdiv_eq_ediv_of_nonneg (by clear * - hi13_bnd; omega)] at hmp
+  have hmp_bnd : 0 ≤ mp.val ∧ mp.val ≤ 11 := by clear * - hi13_bnd hmp; omega
+  step as ⟨i14, hi14⟩
+  step as ⟨i15, hi15⟩
+  have hi15_bnd : 2 ≤ i15.val ∧ i15.val ≤ 1685 := by
+    clear * - hmp_bnd hi14 hi15; omega
+  step as ⟨i16, hi16⟩
+  rw [Int.tdiv_eq_ediv_of_nonneg (by clear * - hi15_bnd; omega)] at hi16
+  have hi16_bnd : 0 ≤ i16.val ∧ i16.val ≤ 337 := by clear * - hi15_bnd hi16; omega
+  step as ⟨i17, hi17⟩
+  step as ⟨d, hd⟩
+  have hd_bnd : 1 ≤ d.val ∧ d.val ≤ 31 := by
+    clear * - hdoy_bnd hmp_bnd hi12 hi13 hmp hi14 hi15 hi16 hi17 hd; omega
+  have hm_spec : (if mp < 10#i64 then mp + 3#i64 else mp - 9#i64)
+      ⦃ m => m.val = if mp.val < 10 then mp.val + 3 else mp.val - 9 ⦄ := by
+    split
+    · step as ⟨m, hm⟩
+      have hlt : mp.val < 10 := by scalar_tac
+      simp [hm, hlt]
+    · step as ⟨m, hm⟩
+      have hge : ¬ mp.val < 10 := by scalar_tac
+      simp [hm, hge]
+  step with hm_spec as ⟨m, hm⟩
+  have hm_bnd : 1 ≤ m.val ∧ m.val ≤ 12 := by
+    clear * - hmp_bnd hm; rw [hm]; split <;> omega
+  have hano_spec : (if m ≤ 2#i64 then do
+        let i18 ← era * 400#i64; let i19 ← yoe + i18; i19 + 1#i64
+      else do
+        let i18 ← era * 400#i64; yoe + i18)
+      ⦃ ano => ano.val = if m.val ≤ 2 then yoe.val + era.val * 400 + 1 else yoe.val + era.val * 400 ⦄ := by
+    split
+    · step as ⟨i18, hi18⟩
+      step as ⟨i19, hi19⟩
+      step as ⟨ano, hano⟩
+      have hle : m.val ≤ 2 := by scalar_tac
+      simp [hano, hi19, hi18, hle]
+    · step as ⟨i18, hi18⟩
+      step as ⟨ano, hano⟩
+      have hgt : ¬ m.val ≤ 2 := by scalar_tac
+      simp [hano, hi18, hgt]
+  step with hano_spec as ⟨ano, hano⟩
+  have hm_cast := cast_i64_u32 m (by omega) (by omega)
+  have hd_cast := cast_i64_u32 d (by omega) (by omega)
+  step*
+  unfold Formal.Prazos.deDias
+  dsimp only
+  rw [i18_post, i19_post, hm_cast, hd_cast]
+  have hdoy_eq : doy.val = doe.val - (365 * yoe.val + yoe.val / 4 - yoe.val / 100) := by
+    rw [hdoy, hi11, hi10, hi9, hi8, hi7]
+  have hyoe_eq : yoe.val = (doe.val - doe.val / 1460 + doe.val / 36524 - doe.val / 146096) / 365 := by
+    rw [hyoe, hi6, hi5, hi4, hi3, hi2, hi1]
+  have hmp_eq : mp.val = (5 * doy.val + 2) / 153 := by
+    rw [hmp, hi13, hi12]
+  have hd_eq : d.val = doy.val - (153 * mp.val + 2) / 5 + 1 := by
+    rw [hd, hi17, hi16, hi15, hi14]
+  rw [hano, hm, hd_eq, hmp_eq, hdoy_eq, hyoe_eq, ← hera_eq, ← hdoe_eq]
+
+/-- `nucleo_legal::pascoa_gregoriana` coincide com `Formal.Prazos.pascoaGregoriana`
+para todo `ano : i64`. -/
+@[step]
+theorem pascoa_gregoriana_spec (ano : Std.I64) :
+    pascoa_gregoriana ano ⦃ o =>
+      (o.map fun t => (t.1.val, (t.2.1.val : Int), (t.2.2.val : Int))) =
+        Formal.Prazos.pascoaGregoriana ano.val ⦄ := by
+  unfold pascoa_gregoriana Formal.Prazos.pascoaGregoriana
+  simp only [ANO_PASCOA_MIN, ANO_PASCOA_MAX]
+  by_cases hlo : ano.val < 1583
+  · have hlo' : ano < 1583#i64 := by scalar_tac
+    simp only [hlo', ite_true, Std.WP.spec_ok, Option.map_none]
+    have hcond : (ano.val < 1583 || ano.val > 4099) = true := by simp [hlo]
+    simp [hcond]
+  · have hlo' : ¬ ano < 1583#i64 := by scalar_tac
+    simp only [hlo', ite_false]
+    by_cases hhi : ano.val > 4099
+    · have hhi' : ano > 4099#i64 := by scalar_tac
+      simp only [hhi', ite_true, Std.WP.spec_ok, Option.map_none]
+      have hcond : (ano.val < 1583 || ano.val > 4099) = true := by simp [hhi]
+      simp [hcond]
+    · have hhi' : ¬ ano > 4099#i64 := by scalar_tac
+      simp only [hhi', ite_false]
+      have hcond : (ano.val < 1583 || ano.val > 4099) = false := by simp [hlo, hhi]
+      simp only [hcond, Bool.false_eq_true, ↓reduceIte]
+      have ha_bnd : 1583 ≤ ano.val ∧ ano.val ≤ 4099 := by omega
+      step as ⟨cm, hcm⟩
+      rw [Int.tmod_eq_emod_of_nonneg (by clear * - ha_bnd; omega)] at hcm
+      have hcm_bnd : 0 ≤ cm.val ∧ cm.val < 19 := by clear * - ha_bnd hcm; omega
+      step as ⟨sec, hsec⟩
+      rw [Int.tdiv_eq_ediv_of_nonneg (by clear * - ha_bnd; omega)] at hsec
+      have hsec_bnd : 15 ≤ sec.val ∧ sec.val ≤ 40 := by clear * - ha_bnd hsec; omega
+      step as ⟨asec, hasec⟩
+      rw [Int.tmod_eq_emod_of_nonneg (by clear * - ha_bnd; omega)] at hasec
+      have hasec_bnd : 0 ≤ asec.val ∧ asec.val < 100 := by clear * - ha_bnd hasec; omega
+      step as ⟨sec4, hsec4⟩
+      rw [Int.tdiv_eq_ediv_of_nonneg (by clear * - hsec_bnd; omega)] at hsec4
+      have hsec4_bnd : 3 ≤ sec4.val ∧ sec4.val ≤ 10 := by clear * - hsec_bnd hsec4; omega
+      step as ⟨secm4, hsecm4⟩
+      rw [Int.tmod_eq_emod_of_nonneg (by clear * - hsec_bnd; omega)] at hsecm4
+      have hsecm4_bnd : 0 ≤ secm4.val ∧ secm4.val < 4 := by clear * - hsec_bnd hsecm4; omega
+      step as ⟨i, hi⟩
+      have hi_bnd : 23 ≤ i.val ∧ i.val ≤ 48 := by clear * - hsec_bnd hi; omega
+      step as ⟨cf, hcf⟩
+      rw [Int.tdiv_eq_ediv_of_nonneg (by clear * - hi_bnd; omega)] at hcf
+      have hcf_bnd : 0 ≤ cf.val ∧ cf.val ≤ 1 := by clear * - hi_bnd hcf; omega
+      step as ⟨i1, hi1⟩
+      step as ⟨i2, hi2⟩
+      have hi2_bnd : 15 ≤ i2.val ∧ i2.val ≤ 41 := by clear * - hsec_bnd hcf_bnd hi1 hi2; omega
+      step as ⟨cg, hcg⟩
+      rw [Int.tdiv_eq_ediv_of_nonneg (by clear * - hi2_bnd; omega)] at hcg
+      have hcg_bnd : 5 ≤ cg.val ∧ cg.val ≤ 13 := by clear * - hi2_bnd hcg; omega
+      step as ⟨i3, hi3⟩
+      step as ⟨i4, hi4⟩
+      step as ⟨i5, hi5⟩
+      step as ⟨i6, hi6⟩
+      step as ⟨i7, hi7⟩
+      have hi7_bnd : 0 ≤ i7.val ∧ i7.val ≤ 500 := by
+        clear * - hcm_bnd hsec_bnd hsec4_bnd hcg_bnd hi3 hi4 hi5 hi6 hi7; omega
+      step as ⟨ep, hep⟩
+      rw [Int.tmod_eq_emod_of_nonneg (by clear * - hi7_bnd; omega)] at hep
+      have hep_bnd : 0 ≤ ep.val ∧ ep.val < 30 := by clear * - hi7_bnd hep; omega
+      step as ⟨ad4, had4⟩
+      rw [Int.tdiv_eq_ediv_of_nonneg (by clear * - hasec_bnd; omega)] at had4
+      have had4_bnd : 0 ≤ ad4.val ∧ ad4.val ≤ 24 := by clear * - hasec_bnd had4; omega
+      step as ⟨am4, ham4⟩
+      rw [Int.tmod_eq_emod_of_nonneg (by clear * - hasec_bnd; omega)] at ham4
+      have ham4_bnd : 0 ≤ am4.val ∧ am4.val < 4 := by clear * - hasec_bnd ham4; omega
+      step as ⟨i8, hi8⟩
+      step as ⟨i9, hi9⟩
+      step as ⟨i10, hi10⟩
+      step as ⟨i11, hi11⟩
+      step as ⟨i12, hi12⟩
+      step as ⟨i13, hi13⟩
+      have hi13_bnd : 0 ≤ i13.val ∧ i13.val ≤ 100 := by
+        clear * - hsecm4_bnd had4_bnd hep_bnd ham4_bnd hi8 hi9 hi10 hi11 hi12 hi13; omega
+      step as ⟨rs, hrs⟩
+      rw [Int.tmod_eq_emod_of_nonneg (by clear * - hi13_bnd; omega)] at hrs
+      have hrs_bnd : 0 ≤ rs.val ∧ rs.val < 7 := by clear * - hi13_bnd hrs; omega
+      step as ⟨i14, hi14⟩
+      step as ⟨i15, hi15⟩
+      step as ⟨i16, hi16⟩
+      step as ⟨i17, hi17⟩
+      have hi17_bnd : 0 ≤ i17.val ∧ i17.val ≤ 500 := by
+        clear * - hcm_bnd hep_bnd hrs_bnd hi14 hi15 hi16 hi17; omega
+      step as ⟨am, ham⟩
+      rw [Int.tdiv_eq_ediv_of_nonneg (by clear * - hi17_bnd; omega)] at ham
+      have ham_bnd : 0 ≤ am.val ∧ am.val ≤ 1 := by clear * - hi17_bnd ham; omega
+      step as ⟨i18, hi18⟩
+      step as ⟨i19, hi19⟩
+      step as ⟨i20, hi20⟩
+      step as ⟨sn, hsn⟩
+      have hsn_bnd : 107 ≤ sn.val ∧ sn.val ≤ 149 := by
+        clear * - hep_bnd hrs_bnd ham_bnd hi18 hi19 hi20 hsn; omega
+      step as ⟨mes, hmes⟩
+      rw [Int.tdiv_eq_ediv_of_nonneg (by clear * - hsn_bnd; omega)] at hmes
+      have hmes_bnd : 3 ≤ mes.val ∧ mes.val ≤ 4 := by clear * - hsn_bnd hmes; omega
+      step as ⟨i21, hi21⟩
+      rw [Int.tmod_eq_emod_of_nonneg (by clear * - hsn_bnd; omega)] at hi21
+      have hi21_bnd : 0 ≤ i21.val ∧ i21.val < 31 := by clear * - hsn_bnd hi21; omega
+      step as ⟨dia, hdia⟩
+      have hdia_bnd : 1 ≤ dia.val ∧ dia.val ≤ 31 := by clear * - hi21_bnd hdia; omega
+      have hm_cast := cast_i64_u32 mes (by omega) (by omega)
+      have hd_cast := cast_i64_u32 dia (by omega) (by omega)
+      step*
+      simp only [Option.map_some, Option.some.injEq, Prod.mk.injEq]
+      rw [i22_post, i23_post, hm_cast, hd_cast]
+      have hdia_eq : dia.val = sn.val % 31 + 1 := by rw [hdia, hi21]
+      have hsn_eq : sn.val = ep.val + rs.val - 7 * am.val + 114 := by
+        rw [hsn, hi20, hi19, hi18]
+      have ham_eq : am.val = (cm.val + 11 * ep.val + 22 * rs.val) / 451 := by
+        rw [ham, hi17, hi16, hi15, hi14]
+      have hrs_eq : rs.val = (32 + 2 * secm4.val + 2 * ad4.val - ep.val - am4.val) % 7 := by
+        rw [hrs, hi13, hi12, hi11, hi10, hi9, hi8]
+      have hep_eq : ep.val = (19 * cm.val + sec.val - sec4.val - cg.val + 15) % 30 := by
+        rw [hep, hi7, hi6, hi5, hi4, hi3]
+      have hcg_eq : cg.val = (sec.val - cf.val + 1) / 3 := by rw [hcg, hi2, hi1]
+      have hcf_eq : cf.val = (sec.val + 8) / 25 := by rw [hcf, hi]
+      rw [hmes, hdia_eq, hsn_eq, ham_eq, hrs_eq, hep_eq, hcg_eq, hcf_eq, had4, ham4, hsec4, hsecm4, hcm, hsec, hasec]
+      simp
+
+/-- Limites de componentes retornados por `Formal.Prazos.pascoaGregoriana`. -/
+private theorem pascoaGregoriana_bounds {ano a m d : Int}
+    (h : Formal.Prazos.pascoaGregoriana ano = some (a, m, d)) :
+    1583 ≤ a ∧ a ≤ 4099 ∧ a = ano ∧ (m = 3 ∨ m = 4) ∧ 1 ≤ d ∧ d ≤ 31 := by
+  unfold Formal.Prazos.pascoaGregoriana at h
+  split at h
+  · cases h
+  · rename_i hcond
+    have ha : 1583 ≤ ano ∧ ano ≤ 4099 := by
+      simp only [Bool.or_eq_true, decide_eq_true_eq, not_or, not_lt] at hcond
+      omega
+    simp only [Option.some.injEq, Prod.mk.injEq] at h
+    rcases h with ⟨ha', hm', hd'⟩
+    subst ha' hm' hd'
+    refine ⟨ha.1, ha.2, rfl, ?_, ?_, ?_⟩ <;> omega
+
+/-- `nucleo_legal::pascoa_dias` coincide com `Formal.Prazos.pascoaDias` para todo `ano : i64`. -/
+@[step]
+theorem pascoa_dias_spec (ano : Std.I64) :
+    pascoa_dias ano ⦃ o =>
+      (o.map (·.val)) = Formal.Prazos.pascoaDias ano.val ⦄ := by
+  unfold pascoa_dias Formal.Prazos.pascoaDias
+  step with pascoa_gregoriana_spec as ⟨ opt, hopt ⟩
+  cases opt with
+  | none =>
+    have hnone : Formal.Prazos.pascoaGregoriana ano.val = none := hopt.symm
+    rw [hnone]
+    simp
+  | some t =>
+    rcases t with ⟨a, m, d⟩
+    have hsome : Formal.Prazos.pascoaGregoriana ano.val = some (a.val, (m.val : Int), (d.val : Int)) :=
+      hopt.symm
+    rw [hsome]
+    have hb := pascoaGregoriana_bounds hsome
+    have hm64 := cast_u32_i64 m
+    have hd64 := cast_u32_i64 d
+    step as ⟨im, him⟩
+    step as ⟨id, hid⟩
+    have hm_bnd : 1 ≤ im.val ∧ im.val ≤ 12 := by rw [him, hm64]; omega
+    have hd_bnd : 1 ≤ id.val ∧ id.val ≤ 31 := by rw [hid, hd64]; omega
+    have ha_bnd : -2 ^ 40 ≤ a.val ∧ a.val ≤ 2 ^ 40 := by omega
+    step with dias_spec as ⟨i2, hi2⟩
+    simp only [Option.map_some, Option.some.injEq]
+    rw [hi2, him, hid, hm64, hd64]
+
+/-- Para qualquer ano gregoriano em `1583..=4099`, `pascoa_dias` devolve um domingo (`diaSemana = 6`). -/
+theorem pascoa_dias_domingo (ano : Std.I64) (hlo : 1583 ≤ ano.val) (hhi : ano.val ≤ 4099) :
+    pascoa_dias ano ⦃ o => ∃ p, o = some p ∧ Formal.Nucleo.diaSemana p.val = 6 ⦄ := by
+  apply Std.WP.spec_mono (pascoa_dias_spec ano)
+  intro o ho
+  have hcond : (ano.val < 1583 || ano.val > 4099) = false := by
+    simp [show ¬ ano.val < 1583 by omega, show ¬ ano.val > 4099 by omega]
+  unfold Formal.Prazos.pascoaDias Formal.Prazos.pascoaGregoriana at ho
+  simp only [hcond, Bool.false_eq_true, ↓reduceIte] at ho
+  cases o with
+  | none => simp at ho
+  | some p =>
+    refine ⟨p, rfl, ?_⟩
+    simp only [Option.map_some, Option.some.injEq] at ho
+    rw [ho]
+    clear ho
+    let cm := ano.val % 19
+    let sec := ano.val / 100
+    let asec := ano.val % 100
+    let s4 := sec / 4
+    let c := sec % 4
+    let cf := (sec + 8) / 25
+    let cg := (sec - cf + 1) / 3
+    let ep := (19 * cm + sec - s4 - cg + 15) % 30
+    let q := asec / 4
+    let r := asec % 4
+    let rs := (32 + 2 * c + 2 * q - ep - r) % 7
+    let am := (cm + 11 * ep + 22 * rs) / 451
+    let sn := ep + rs - 7 * am + 114
+    let mes := sn / 31
+    let dia := (sn % 31) + 1
+    change Formal.Nucleo.diaSemana (Formal.Nucleo.diasNucleo ano.val mes dia) = 6
+    have hc_bnd : 0 ≤ c ∧ c < 4 := by clear * -; omega
+    have hq_bnd : 0 ≤ q ∧ q < 25 := by clear * - hlo hhi; omega
+    have hr_bnd : 0 ≤ r ∧ r < 4 := by clear * -; omega
+    have hep_bnd : 0 ≤ ep ∧ ep < 30 := by
+      have hcm : 0 ≤ cm ∧ cm < 19 := by clear * -; omega
+      have hsec : 15 ≤ sec ∧ sec ≤ 40 := by clear * - hlo hhi; omega
+      have hs4 : 3 ≤ s4 ∧ s4 ≤ 10 := by clear * - hsec; omega
+      have hcf : 0 ≤ cf ∧ cf ≤ 1 := by clear * - hsec; omega
+      have hcg : 5 ≤ cg ∧ cg ≤ 13 := by clear * - hsec hcf; omega
+      clear * - hcm hsec hs4 hcg
+      omega
+    have hrs_bnd : 0 ≤ rs ∧ rs < 7 := by clear * - hc_bnd hq_bnd hr_bnd hep_bnd; omega
+    have ham_bnd : 0 ≤ am ∧ am ≤ 1 := by
+      have hcm : 0 ≤ cm ∧ cm < 19 := by clear * -; omega
+      clear * - hcm hep_bnd hrs_bnd; omega
+    have hsn_bnd : 107 ≤ sn ∧ sn ≤ 149 := by clear * - hep_bnd hrs_bnd ham_bnd; omega
+    have hmes : mes = 3 ∨ mes = 4 := by clear * - hsn_bnd; omega
+    have hdias_eq : Formal.Nucleo.diasNucleo ano.val mes dia =
+        Formal.Nucleo.diasNucleo ano.val 3 1 + (sn - 93) := by
+      unfold Formal.Nucleo.diasNucleo
+      have hm2 : ¬ mes ≤ 2 := by clear * - hmes; omega
+      have h32 : ¬ (3 : Int) ≤ 2 := by omega
+      simp only [hm2, h32, ↓reduceIte]
+      rcases hmes with hm3 | hm4
+      · have : dia = sn - 92 := by clear * - hsn_bnd hm3; omega
+        simp [hm3, this]; omega
+      · have : dia = sn - 123 := by clear * - hsn_bnd hm4; omega
+        simp [hm4, this]; omega
+    have hano_eq : ano.val = 400 * s4 + (100 * c + asec) := by clear * - hlo hhi; omega
+    have hasec_bnd : 0 ≤ asec ∧ asec < 100 := by clear * -; omega
+    have hdias31 : Formal.Nucleo.diasNucleo ano.val 3 1 =
+        s4 * 146097 + (100 * c + asec) * 365 +
+        (100 * c + asec) / 4 - (100 * c + asec) / 100 - 719468 := by
+      unfold Formal.Nucleo.diasNucleo
+      have h32 : ¬ (3 : Int) ≤ 2 := by omega
+      simp only [h32, ↓reduceIte]
+      have hera : ano.val.ediv 400 = s4 := by
+        show ano.val / 400 = s4; clear * - hano_eq hc_bnd hasec_bnd; omega
+      have hyoe : ano.val - s4 * 400 = 100 * c + asec := by
+        clear * - hano_eq; omega
+      rw [hera, hyoe]
+      have hmp : ((3 : Int) + 9) % 12 = 0 := by decide
+      rw [hmp]
+      omega
+    have hdiv4 : (100 * c + asec) / 4 = 25 * c + q := by clear * - hasec_bnd; omega
+    have hdiv100 : (100 * c + asec) / 100 = c := by clear * - hasec_bnd; omega
+    have hasec_eq : asec = 4 * q + r := by clear * -; omega
+    have hmod7 : (ep + rs) % 7 = (32 + 2 * c + 2 * q - r) % 7 := by
+      have hnn : 0 ≤ 32 + 2 * c + 2 * q - ep - r := by
+        clear * - hc_bnd hq_bnd hr_bnd hep_bnd; omega
+      have h1 : rs = (32 + 2 * c + 2 * q - ep - r) % 7 := rfl
+      clear * - hnn h1
+      omega
+    have hsoma : sn - 93 = ep + rs - 7 * am + 21 := by clear * -; omega
+    have hdiv_ep : ep + rs = 7 * ((ep + rs) / 7) +
+        ((32 + 2 * c + 2 * q - r) - 7 * ((32 + 2 * c + 2 * q - r) / 7)) := by
+      have h1 : (ep + rs) = 7 * ((ep + rs) / 7) + (ep + rs) % 7 := by clear * -; omega
+      have h2 : (32 + 2 * c + 2 * q - r) % 7 =
+          (32 + 2 * c + 2 * q - r) - 7 * ((32 + 2 * c + 2 * q - r) / 7) := by clear * -; omega
+      conv_lhs => rw [h1]
+      rw [hmod7, h2]
+    unfold Formal.Nucleo.diaSemana
+    rw [hdias_eq, hdias31, hdiv4, hdiv100, hasec_eq, hsoma, hdiv_ep]
+    have hmul7 :
+        s4 * 146097 + (100 * c + (4 * q + r)) * 365 + (25 * c + q) - c - 719468 +
+          (7 * ((ep + rs) / 7) + (32 + 2 * c + 2 * q - r - 7 * ((32 + 2 * c + 2 * q - r) / 7)) - 7 * am + 21) + 3 =
+        7 * (s4 * 20871 + 5218 * c + 209 * q + 52 * r + (ep + rs) / 7 -
+              (32 + 2 * c + 2 * q - r) / 7 - am - 102774) + 6 := by
+      ring
+    rw [hmul7]
+    rw [show ∀ x : Int, x.emod 7 = x % 7 from fun _ => rfl]
+    rw [Int.mul_add_emod_self_left]
+    decide
+
+/-- `nucleo_legal::md_le` coincide com `Formal.Prazos.mdLe`. -/
+@[step]
+theorem md_le_spec (m1 d1 m2 d2 : Std.U32) :
+    md_le m1 d1 m2 d2 ⦃ b =>
+      b = Formal.Prazos.mdLe (m1.val : Int) (d1.val : Int) (m2.val : Int) (d2.val : Int) ⦄ := by
+  unfold md_le Formal.Prazos.mdLe
+  step*
+
+/-- `nucleo_legal::intervalo_anual_contem` coincide com `Formal.Prazos.intervaloAnualContem`. -/
+@[step]
+theorem intervalo_anual_contem_spec (im id fm fd m d : Std.U32) :
+    intervalo_anual_contem im id fm fd m d ⦃ b =>
+      b = Formal.Prazos.intervaloAnualContem
+        (im.val : Int) (id.val : Int) (fm.val : Int) (fd.val : Int) (m.val : Int) (d.val : Int) ⦄ := by
+  unfold intervalo_anual_contem Formal.Prazos.intervaloAnualContem
+  step with md_le_spec as ⟨ b, hb ⟩
+  subst hb
+  cases h : Formal.Prazos.mdLe (im.val : Int) (id.val : Int) (fm.val : Int) (fd.val : Int)
+  · simp only [↓reduceIte, Bool.false_eq_true]
+    step with md_le_spec as ⟨ b1, hb1 ⟩
+    subst hb1
+    cases h1 : Formal.Prazos.mdLe (im.val : Int) (id.val : Int) (m.val : Int) (d.val : Int)
+    · simp only [↓reduceIte, Bool.false_eq_true, Bool.false_or]
+      step with md_le_spec as ⟨ b2, hb2 ⟩
+      exact hb2
+    · simp
+  · simp only [↓reduceIte]
+    step with md_le_spec as ⟨ b1, hb1 ⟩
+    subst hb1
+    cases h1 : Formal.Prazos.mdLe (im.val : Int) (id.val : Int) (m.val : Int) (d.val : Int)
+    · simp
+    · simp only [↓reduceIte, Bool.true_and]
+      step with md_le_spec as ⟨ b2, hb2 ⟩
+      exact hb2
+
+def regraVal : RegraCalendarioPura → Formal.Prazos.RegraCalendarioPura
+  | .DataFixa m d => .dataFixa (m.val : Int) (d.val : Int)
+  | .DataUnica a m d => .dataUnica a.val (m.val : Int) (d.val : Int)
+  | .MovelPascoa desl => .movelPascoa desl.val
+  | .MovelPascoaIntervalo dIni dFim => .movelPascoaIntervalo dIni.val dFim.val
+  | .IntervaloAnual im id fm fd => .intervaloAnual (im.val : Int) (id.val : Int) (fm.val : Int) (fd.val : Int)
+
+private theorem pascoaDias_bounds {ano p : Int} (h : Formal.Prazos.pascoaDias ano = some p) :
+    -2 ^ 20 ≤ p ∧ p ≤ 2 ^ 20 := by
+  unfold Formal.Prazos.pascoaDias at h
+  cases hp : Formal.Prazos.pascoaGregoriana ano with
+  | none => rw [hp] at h; cases h
+  | some t =>
+    rcases t with ⟨a, m, d⟩
+    rw [hp] at h
+    simp only [Option.some.injEq] at h
+    subst h
+    have hb := pascoaGregoriana_bounds hp
+    unfold Formal.Nucleo.diasNucleo
+    have hera : a.ediv 400 = a / 400 := rfl
+    have hm2 : ¬ m ≤ 2 := by omega
+    simp only [hm2, ↓reduceIte, hera]
+    omega
+
+/-- `nucleo_legal::regra_aplica_em` coincide com `Formal.Prazos.regraAplicaEm` para
+toda regra e qualquer data `(ano, mes, dia, z)`. -/
+@[step]
+theorem regra_aplica_em_spec (regra : RegraCalendarioPura) (ano : Std.I64)
+    (mes dia : Std.U32) (z : Std.I64) :
+    regra_aplica_em regra ano mes dia z ⦃ b =>
+      b = Formal.Prazos.regraAplicaEm (regraVal regra) ano.val (mes.val : Int) (dia.val : Int) z.val ⦄ := by
+  unfold regra_aplica_em
+  cases regra with
+  | DataFixa m d =>
+    simp only [regraVal, Formal.Prazos.regraAplicaEm]
+    step*
+  | DataUnica a m d =>
+    simp only [regraVal, Formal.Prazos.regraAplicaEm]
+    step*
+  | MovelPascoa desl =>
+    simp only [regraVal, Formal.Prazos.regraAplicaEm]
+    step with pascoa_dias_spec as ⟨ opt, hopt ⟩
+    cases opt with
+    | none =>
+      have hnone : Formal.Prazos.pascoaDias ano.val = none := hopt.symm
+      rw [hnone]; simp
+    | some pascoa =>
+      have hsome : Formal.Prazos.pascoaDias ano.val = some pascoa.val := hopt.symm
+      rw [hsome]
+      have hb := pascoaDias_bounds hsome
+      have hi : (Std.IScalar.cast .I64 desl).val = desl.val := by scalar_tac
+      step*
+  | MovelPascoaIntervalo dIni dFim =>
+    simp only [regraVal, Formal.Prazos.regraAplicaEm]
+    step with pascoa_dias_spec as ⟨ opt, hopt ⟩
+    cases opt with
+    | none =>
+      have hnone : Formal.Prazos.pascoaDias ano.val = none := hopt.symm
+      rw [hnone]; simp
+    | some pascoa =>
+      have hsome : Formal.Prazos.pascoaDias ano.val = some pascoa.val := hopt.symm
+      rw [hsome]
+      have hb := pascoaDias_bounds hsome
+      have hi1 : (Std.IScalar.cast .I64 dIni).val = dIni.val := by scalar_tac
+      have hi2 : (Std.IScalar.cast .I64 dFim).val = dFim.val := by scalar_tac
+      step*
+      · rw [Bool.eq_iff_iff]; simp only [Bool.and_eq_true, decide_eq_true_eq]; scalar_tac
+  | IntervaloAnual im id fm fd =>
+    simp only [regraVal, Formal.Prazos.regraAplicaEm]
+    step with intervalo_anual_contem_spec as ⟨ b, hb ⟩
+    exact hb
+
+/-- Predicado de pertinência em `nao_uteis : Slice Std.I64`. -/
+def naoUtilLista (nao_uteis : Slice Std.I64) (z : Int) : Bool :=
+  (nao_uteis.val.map (·.val)).contains z
+
+private theorem contains_iff_exists_getElem (l : List Std.I64) (z : Int) :
+    (l.map (·.val)).contains z = decide (∃ j : Nat, ∃ hj : j < l.length, (l[j]'hj).val = z) := by
+  rw [Bool.eq_iff_iff, decide_eq_true_eq, List.contains_iff_mem, List.mem_map]
+  constructor
+  · rintro ⟨x, hx, hxz⟩
+    rcases List.mem_iff_getElem.mp hx with ⟨j, hj, hxj⟩
+    exact ⟨j, hj, by rw [hxj]; exact hxz⟩
+  · rintro ⟨j, hj, hjz⟩
+    exact ⟨l[j]'hj, List.getElem_mem hj, hjz⟩
+
+/-- `nucleo_legal::contem_dia` decide `naoUtilLista nao_uteis z.val` para todo slice e `z : i64`. -/
+@[step]
+theorem contem_dia_spec (nao_uteis : Slice Std.I64) (z : Std.I64) :
+    contem_dia nao_uteis z ⦃ b => b = naoUtilLista nao_uteis z.val ⦄ := by
+  unfold contem_dia contem_dia_loop naoUtilLista
+  rw [contains_iff_exists_getElem]
+  let inv : Std.Usize → Prop := fun i =>
+    i.val ≤ nao_uteis.length ∧
+    ∀ j (hj : j < nao_uteis.length), j < i.val → (nao_uteis.val[j]'hj).val ≠ z.val
+  let post : Bool → Prop := fun b =>
+    b = decide (∃ j : Nat, ∃ hj : j < nao_uteis.length, (nao_uteis.val[j]'hj).val = z.val)
+  apply loop.spec_decr_nat (fun i => nao_uteis.length - i.val) inv post
+  · intro i ⟨hi, hprev⟩
+    unfold contem_dia_loop.body
+    by_cases hlt : i.val < nao_uteis.length
+    · have hlt' : i < Slice.len nao_uteis := by scalar_tac
+      simp only [hlt', ite_true]
+      have hlen_bound := nao_uteis.property
+      step with Slice.index_usize_spec as ⟨ elem, helem ⟩
+      by_cases heq : elem.val = z.val
+      · have heq' : elem = z := by scalar_tac
+        simp only [heq', ite_true, Std.WP.spec_ok]
+        dsimp only [post]
+        refine Eq.symm (decide_eq_true ⟨i.val, hlt, ?_⟩)
+        rw [← helem]
+        exact heq
+      · have heq' : ¬ elem = z := by scalar_tac
+        simp only [heq', ite_false]
+        step*
+        refine ⟨⟨by omega, fun j hj hjl => ?_⟩, by omega⟩
+        by_cases hji : j = i.val
+        · subst hji; rw [← helem]; exact heq
+        · exact hprev j hj (by omega)
+    · have hge' : ¬ i < Slice.len nao_uteis := by scalar_tac
+      simp only [hge', ite_false, Std.WP.spec_ok]
+      dsimp only [post]
+      have heq_len : i.val = nao_uteis.length := by omega
+      apply Eq.symm
+      rw [decide_eq_false_iff_not]
+      rintro ⟨j, hj, hjz⟩
+      exact hprev j hj (by omega) hjz
+  · exact ⟨by scalar_tac, fun j _ hj => by scalar_tac⟩
+
+/-- `nucleo_legal::dia_util_lista` coincide com `Formal.Prazos.diaUtilCalendario (naoUtilLista nao_uteis)`
+para `z ≤ i64::MAX - 3`. -/
+@[step]
+theorem dia_util_lista_spec (nao_uteis : Slice Std.I64) (z : Std.I64)
+    (hz : z.val + 3 ≤ Std.I64.max) :
+    dia_util_lista nao_uteis z ⦃ b =>
+      b = Formal.Prazos.diaUtilCalendario (naoUtilLista nao_uteis) z.val ⦄ := by
+  unfold dia_util_lista Formal.Prazos.diaUtilCalendario
+  step with dia_semana_spec as ⟨ w, hw ⟩
+  by_cases h5 : w.val = 5
+  · have h5' : ¬ w != 5#i64 := by scalar_tac
+    simp only [h5']
+    have hds5 : Formal.Nucleo.diaSemana z.val = 5 := by omega
+    simp [hds5]
+  · have h5' : w != 5#i64 := by scalar_tac
+    simp only [h5', ite_true]
+    have hds5 : (Formal.Nucleo.diaSemana z.val == 5) = false := by
+      rw [beq_eq_false_iff_ne]; omega
+    by_cases h6 : w.val = 6
+    · have h6' : ¬ w != 6#i64 := by scalar_tac
+      simp only [h6']
+      have hds6 : Formal.Nucleo.diaSemana z.val = 6 := by omega
+      simp [hds6]
+    · have h6' : w != 6#i64 := by scalar_tac
+      simp only [h6', ite_true]
+      have hds6 : (Formal.Nucleo.diaSemana z.val == 6) = false := by
+        rw [beq_eq_false_iff_ne]; omega
+      step with contem_dia_spec as ⟨ c, hc ⟩
+      simp [hds5, hds6, hc]
+
+private theorem proximoUtil_le (util : Int → Bool) (z : Int) (fuel : Nat) :
+    Formal.Prazos.proximoUtil util z fuel ≤ z + fuel := by
+  induction fuel generalizing z with
+  | zero => simp [Formal.Prazos.proximoUtil]
+  | succ f ih =>
+    simp only [Formal.Prazos.proximoUtil]
+    split
+    · omega
+    · have h := ih (z + 1)
+      omega
+
+/-- `nucleo_legal::proximo_util_lista` coincide com `Formal.Prazos.proximoUtil (naoUtilLista nao_uteis)`
+sem overflow quando `z` cabe em `i64` com folga de `janela + 3` dias. -/
+@[step]
+theorem proximo_util_lista_spec (nao_uteis : Slice Std.I64) (z : Std.I64) (janela : Std.U32)
+    (hlo : Std.I64.min ≤ z.val)
+    (hhi : z.val + (janela.val : Int) + 3 ≤ Std.I64.max) :
+    proximo_util_lista nao_uteis z janela ⦃ r =>
+      r.val = Formal.Prazos.proximoUtil
+        (Formal.Prazos.diaUtilCalendario (naoUtilLista nao_uteis)) z.val janela.val ⦄ := by
+  unfold proximo_util_lista proximo_util_lista_loop
+  let util := naoUtilLista nao_uteis
+  let inv : Std.I64 × Std.U32 → Prop := fun (cur, rest) =>
+    Std.I64.min ≤ cur.val ∧
+    cur.val + (rest.val : Int) + 3 ≤ Std.I64.max ∧
+    Formal.Prazos.proximoUtil (Formal.Prazos.diaUtilCalendario util) cur.val rest.val =
+      Formal.Prazos.proximoUtil (Formal.Prazos.diaUtilCalendario util) z.val janela.val
+  let post : Std.I64 → Prop := fun r =>
+    r.val = Formal.Prazos.proximoUtil (Formal.Prazos.diaUtilCalendario util) z.val janela.val
+  apply loop.spec_decr_nat (fun p => p.2.val) inv post
+  · intro ⟨cur, rest⟩ ⟨hcur_lo, hcur_hi, hcur_eq⟩
+    unfold proximo_util_lista_loop.body
+    by_cases hpos : rest.val > 0
+    · have hpos' : rest > 0#u32 := by scalar_tac
+      simp only [hpos', ite_true]
+      step with dia_util_lista_spec as ⟨ du, hdu ⟩
+      cases hdu_val : Formal.Prazos.diaUtilCalendario util cur.val
+      · have hdu' : du = false := by rw [hdu, hdu_val]
+        simp only [hdu', Bool.false_eq_true, ite_false]
+        step*
+        refine ⟨⟨by omega, by omega, ?_⟩, by omega⟩
+        have hrest_eq : rest.val = rest1.val + 1 := by omega
+        have heq_step : Formal.Prazos.proximoUtil (Formal.Prazos.diaUtilCalendario util) cur.val rest.val =
+            Formal.Prazos.proximoUtil (Formal.Prazos.diaUtilCalendario util) (cur.val + 1) rest1.val := by
+          rw [hrest_eq]
+          simp [Formal.Prazos.proximoUtil, hdu_val]
+        rw [← hcur_eq, heq_step, cur1_post]
+      · have hdu' : du = true := by rw [hdu, hdu_val]
+        simp only [hdu', ite_true, Std.WP.spec_ok]
+        dsimp only [post]
+        have hk : ∃ k, rest.val = k + 1 := ⟨rest.val - 1, by omega⟩
+        rcases hk with ⟨k, hk⟩
+        rw [← hcur_eq, hk]
+        simp [Formal.Prazos.proximoUtil, hdu_val]
+    · have hpos' : ¬ rest > 0#u32 := by scalar_tac
+      simp only [hpos', ite_false, Std.WP.spec_ok]
+      dsimp only [post]
+      have hr0 : rest.val = 0 := by omega
+      rw [← hcur_eq, hr0]
+      simp [Formal.Prazos.proximoUtil]
+  · exact ⟨hlo, hhi, rfl⟩
+
+/-- `nucleo_legal::avancar_uteis_lista` coincide com `Formal.Prazos.avancarUteis`
+sem overflow quando `comeco + n * (janela + 1) + 3` cabe em `i64`. -/
+@[step]
+theorem avancar_uteis_spec (nao_uteis : Slice Std.I64) (janela : Std.U32)
+    (comeco : Std.I64) (n : Std.U32)
+    (hlo : Std.I64.min ≤ comeco.val)
+    (hhi : comeco.val + (n.val : Int) * ((janela.val : Int) + 1) + 3 ≤ Std.I64.max) :
+    avancar_uteis_lista nao_uteis janela comeco n ⦃ r =>
+      r.val = Formal.Prazos.avancarUteis
+        (Formal.Prazos.diaUtilCalendario (naoUtilLista nao_uteis)) janela.val comeco.val n.val ⦄ := by
+  unfold avancar_uteis_lista avancar_uteis_lista_loop
+  let util := Formal.Prazos.diaUtilCalendario (naoUtilLista nao_uteis)
+  let inv : Std.I64 × Std.U32 → Prop := fun (cur, i) =>
+    i.val ≤ n.val ∧
+    Std.I64.min ≤ cur.val ∧
+    cur.val + ((n.val : Int) - (i.val : Int)) * ((janela.val : Int) + 1) + 3 ≤ Std.I64.max ∧
+    Formal.Prazos.avancarUteis util janela.val cur.val (n.val - i.val) =
+      Formal.Prazos.avancarUteis util janela.val comeco.val n.val
+  let post : Std.I64 → Prop := fun r =>
+    r.val = Formal.Prazos.avancarUteis util janela.val comeco.val n.val
+  apply loop.spec_decr_nat (fun p => n.val - p.2.val) inv post
+  · intro ⟨cur, i⟩ ⟨hi_le, hcur_lo, hcur_hi, hcur_eq⟩
+    unfold avancar_uteis_lista_loop.body
+    by_cases hlt : i.val < n.val
+    · have hlt' : i < n := by scalar_tac
+      simp only [hlt', ite_true]
+      have hrem_pos : 1 ≤ (n.val : Int) - (i.val : Int) := by omega
+      have hmul_ge : ((janela.val : Int) + 1) ≤
+          ((n.val : Int) - (i.val : Int)) * ((janela.val : Int) + 1) := by
+        nlinarith
+      have hmul_rem : ((n.val : Int) - (i.val : Int)) * ((janela.val : Int) + 1) =
+          ((janela.val : Int) + 1) +
+            ((n.val : Int) - ((i.val : Int) + 1)) * ((janela.val : Int) + 1) := by
+        ring
+      step as ⟨i1, hi1⟩
+      step with proximo_util_lista_spec as ⟨cur1, hcur1⟩
+      have hcur1' : cur1.val = Formal.Prazos.proximoUtil util (cur.val + 1) janela.val := by
+        rw [hi1] at hcur1; exact hcur1
+      have hge := Formal.Prazos.proximoUtil_ge util (cur.val + 1) janela.val
+      have hle := proximoUtil_le util (cur.val + 1) janela.val
+      step as ⟨i2, hi2⟩
+      have hl : ((n.val : Int) - (i2.val : Int)) * ((janela.val : Int) + 1) =
+          ((n.val : Int) - ((i.val : Int) + 1)) * ((janela.val : Int) + 1) := by
+        rw [hi2]; simp
+      refine ⟨⟨by omega, by omega, by rw [hl, hcur1']; omega, ?_⟩, by omega⟩
+      have hstep1 : Formal.Prazos.avancarUteis util janela.val cur.val 1 = cur1.val := by
+        simp [Formal.Prazos.avancarUteis, hcur1']
+      have hadd := Formal.Prazos.avancarUteis_add util janela.val cur.val 1 (n.val - (i.val + 1))
+      have hexp : 1 + (n.val - (i.val + 1)) = n.val - i.val := by omega
+      rw [hi2, ← hcur_eq, ← hexp, ← hadd, hstep1]
+    · have hlt' : ¬ i < n := by scalar_tac
+      simp only [hlt', ite_false, Std.WP.spec_ok]
+      dsimp only [post]
+      have heq : i.val = n.val := by omega
+      rw [← hcur_eq, heq, Nat.sub_self]
+      rfl
+  · exact ⟨by scalar_tac, hlo, by simpa using hhi, by simp⟩
+
+/-- `nucleo_legal::vencimento_uteis_cpc_lista` coincide com `Formal.Prazos.vencimentoUteisCpc`
+sem overflow quando `comeco + (n + 1) * (janela + 1) + 3` cabe em `i64`. -/
+@[step]
+theorem vencimento_uteis_cpc_spec (nao_uteis : Slice Std.I64) (janela : Std.U32)
+    (comeco : Std.I64) (n : Std.U32)
+    (hlo : Std.I64.min ≤ comeco.val)
+    (hhi : comeco.val + ((n.val : Int) + 1) * ((janela.val : Int) + 1) + 3 ≤ Std.I64.max) :
+    vencimento_uteis_cpc_lista nao_uteis janela comeco n ⦃ r =>
+      r.val = Formal.Prazos.vencimentoUteisCpc
+        (Formal.Prazos.diaUtilCalendario (naoUtilLista nao_uteis)) janela.val comeco.val n.val ⦄ := by
+  unfold vencimento_uteis_cpc_lista Formal.Prazos.vencimentoUteisCpc Formal.Prazos.diaComecoEfetivo
+  have hmul_ge : (janela.val : Int) + 1 ≤
+      ((n.val : Int) + 1) * ((janela.val : Int) + 1) := by
+    nlinarith
+  step with proximo_util_lista_spec as ⟨ ce, hce ⟩
+  have hge := Formal.Prazos.proximoUtil_ge
+    (Formal.Prazos.diaUtilCalendario (naoUtilLista nao_uteis)) comeco.val janela.val
+  have hle := proximoUtil_le
+    (Formal.Prazos.diaUtilCalendario (naoUtilLista nao_uteis)) comeco.val janela.val
+  have hexp : ((n.val : Int) + 1) * ((janela.val : Int) + 1) =
+      ((janela.val : Int) + 1) + (n.val : Int) * ((janela.val : Int) + 1) := by
+    ring
+  step with avancar_uteis_spec as ⟨ venc, hvenc ⟩
+  rw [hvenc, hce]
+
+/-- `nucleo_legal::vencimento_corridos_prorrogado_lista` coincide com
+`Formal.Prazos.vencimentoCorridosProrrogado` sem overflow quando `comeco + 2 * janela + n + 3`
+cabe em `i64`. -/
+@[step]
+theorem vencimento_corridos_prorrogado_spec (nao_uteis : Slice Std.I64) (janela : Std.U32)
+    (comeco : Std.I64) (n : Std.U32)
+    (hlo : Std.I64.min ≤ comeco.val)
+    (hhi : comeco.val + 2 * (janela.val : Int) + (n.val : Int) + 3 ≤ Std.I64.max) :
+    vencimento_corridos_prorrogado_lista nao_uteis janela comeco n ⦃ r =>
+      r.val = Formal.Prazos.vencimentoCorridosProrrogado
+        (Formal.Prazos.diaUtilCalendario (naoUtilLista nao_uteis)) janela.val comeco.val n.val ⦄ := by
+  unfold vencimento_corridos_prorrogado_lista Formal.Prazos.vencimentoCorridosProrrogado
+    Formal.Prazos.diaComecoEfetivo
+  step with proximo_util_lista_spec as ⟨ ce, hce ⟩
+  have hn64 := cast_u32_i64 n
+  have hge := Formal.Prazos.proximoUtil_ge
+    (Formal.Prazos.diaUtilCalendario (naoUtilLista nao_uteis)) comeco.val janela.val
+  have hle := proximoUtil_le
+    (Formal.Prazos.diaUtilCalendario (naoUtilLista nao_uteis)) comeco.val janela.val
+  step as ⟨i, hi⟩
+  step as ⟨i1, hi1⟩
+  step with proximo_util_lista_spec as ⟨r, hr⟩
+  rw [hr, hi1, hi, hce, hn64]
 
 /-! ## Auditoria de axiomas
 
