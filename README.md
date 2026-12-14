@@ -8,7 +8,7 @@ Um programa acha erros assim; uma pessoa confere cada um na fonte oficial. Hoje 
 
 ## O que tem aqui
 
-Leis, decretos e outros atos copiados de fontes oficiais, em edições originais, históricas ou atualizadas (inclusive [federal/edicoes/](federal/edicoes/)): <!-- n:acervo.normas_total -->232.853<!-- /n --> normas, sendo <!-- n:acervo.normas_por_esfera.federal -->100.040<!-- /n --> [federais](federal/), <!-- n:acervo.normas_por_esfera.estaduais -->119.964<!-- /n --> [estaduais e distritais](estaduais/) e <!-- n:acervo.normas_por_esfera.municipais -->12.849<!-- /n --> [municipais](municipais/), de <!-- n:acervo.municipios_com_normas -->27<!-- /n --> municípios ([COBERTURA.md](COBERTURA.md)). A cobertura é parcial e ter o arquivo aqui não garante que o texto esteja completo nem em vigor: confira a fonte oficial. Seu município não está? [Abra uma issue](https://github.com/Licitei/leis/issues).
+Leis, decretos e outros atos copiados de fontes oficiais, em edições originais, históricas ou atualizadas (inclusive [federal/edicoes/](federal/edicoes/)): <!-- n:acervo.normas_total -->232.858<!-- /n --> normas, sendo <!-- n:acervo.normas_por_esfera.federal -->100.045<!-- /n --> [federais](federal/), <!-- n:acervo.normas_por_esfera.estaduais -->119.964<!-- /n --> [estaduais e distritais](estaduais/) e <!-- n:acervo.normas_por_esfera.municipais -->12.849<!-- /n --> [municipais](municipais/), de <!-- n:acervo.municipios_com_normas -->27<!-- /n --> municípios ([COBERTURA.md](COBERTURA.md)). A cobertura é parcial e ter o arquivo aqui não garante que o texto esteja completo nem em vigor: confira a fonte oficial. Seu município não está? [Abra uma issue](https://github.com/Licitei/leis/issues).
 
 ## O que o verificador procura
 
