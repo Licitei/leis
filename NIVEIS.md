@@ -27,10 +27,10 @@ em `scripts/formal/` em exatamente um dos **7 níveis canônicos de garantia**.
 | `cvc5` | Sim | 5 | Fórmula SMT-LIB 2 (`QF_LIA`) emitida pelo Rust para `condicao-impossivel` (`unsat`) e `faixas-*` (`sat` com testemunha) e revalidada pelo `cvc5`. Certifica a conta emitida, não a extração ou leitura do texto. |
 | `kani` | Sim | 28 | Harnesses `#[kani::proof]` em `scripts/formal/src/nucleo.rs` e `scripts/formal/prazos/src/*.rs` para aritmética de datas, Páscoa gregoriana, algarismos romanos, reais e intervalos dentro dos domínios assumidos em cada harness. Não prova regexes, parsers nem leitura de texto. |
 | `conferido-na-fonte` | Não | 8 | Não é prova formal: detecção por regex/parser com casos confirmados manualmente na fonte oficial em `scripts/formal/avaliacao/verificados.jsonl`. A cobertura fora dos casos conferidos não é garantida. |
-| `teste` | Não | 49 | Não é prova formal: sustentado por testes automatizados, fixtures e checagens determinísticas, ainda sem registros `confirmado` no conjunto dourado. |
+| `teste` | Não | 51 | Não é prova formal: sustentado por testes automatizados, fixtures e checagens determinísticas, ainda sem registros `confirmado` no conjunto dourado. |
 | `revisado-por-ia` | Não (não é prova nem revisão humana ou jurídica) | 0 | Não é prova formal e não é revisão humana nem revisão jurídica: exige validação integral em `scripts/formal/avaliacao/conferir_revisoes.py` (duas leituras independentes `A` e `B` de famílias distintas fora da família autoral com veredito `conforme`, `hash_trecho`, `url_fonte`, `trecho_citado` literal e conferência contra `--textos-oficiais`). Sem esses requisitos completos, nenhum item recebe este nível. |
 
-Total inventariado: **532** itens.
+Total inventariado: **534** itens.
 
 ## Tipos de achado e ferramentas
 
@@ -38,6 +38,7 @@ Total inventariado: **532** itens.
 |---|---|---|---|
 | `avaliar` | ferramenta | `teste` | `scripts/formal/src/bin/avaliar.rs` |
 | `checar_contradicoes.py` | ferramenta | `teste` | `scripts/formal/checar_contradicoes.py` |
+| `coletar_atos_tribunais.py` | ferramenta | `teste` | `scripts/formal/coletar_atos_tribunais.py` |
 | `conferir_docs.py` | ferramenta | `teste` | `scripts/formal/testes/conferir_docs.py` |
 | `conferir_prazos_rust_lean.py` | ferramenta | `teste` | `scripts/formal/conferir_prazos_rust_lean.py` |
 | `conferir_revisoes.py` | ferramenta | `teste` | `scripts/formal/avaliacao/conferir_revisoes.py` |
@@ -53,6 +54,7 @@ Total inventariado: **532** itens.
 | `mutacao_lean.py` | ferramenta | `teste` | `scripts/formal/testes/mutacao_lean.py` |
 | `pl/conferir.py` | ferramenta | `teste` | `scripts/formal/testes/pl/conferir.py` |
 | `prazos` | ferramenta | `teste` | `scripts/formal/prazos/src/main.rs` |
+| `prazos_mcp.py` | ferramenta | `teste` | `scripts/formal/prazos_mcp.py` |
 | `preencher_proveniencia.py` | ferramenta | `teste` | `scripts/formal/avaliacao/preencher_proveniencia.py` |
 | `replay_cenarios.py` | ferramenta | `teste` | `scripts/formal/replay_cenarios.py` |
 | `revalidar_smt2.py` | ferramenta | `teste` | `scripts/formal/revalidar_smt2.py` |

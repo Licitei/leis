@@ -200,9 +200,19 @@ Nenhum deles alimenta os achados em JSONL ou o conjunto dourado:
   da varredura termina sem overflow e devolve o valor dos modelos de calendário
   e vigência de `lean/`; os teoremas jurídicos sobre esses modelos passam a
   valer para o código executado;
-- o piloto de cálculo de prazos processuais do CPC (1ª onda —
-  [`prazos/README.md`](prazos/README.md)): módulo [`Formal/Prazos.lean`](lean/Formal/Prazos.lean),
-  4 harnesses Kani em `prazos/src/*.rs`, calendário nacional e da Justiça Federal
-  com fonte oficial ([`dados/calendario/nacionais.json`](dados/calendario/nacionais.json))
-  e conferência diferencial Rust × Lean (`conferir_prazos_rust_lean.py`).
-  A ponte Aeneas para `prazos/` permanece aberta para onda futura.
+- o piloto de cálculo de prazos processuais pós-2ª onda
+  ([`prazos/README.md`](prazos/README.md) — **nunca** afirma provar que o prazo
+  do caso está certo): [`Formal/Prazos.lean`](lean/Formal/Prazos.lean) e
+  [`Formal/PrazosCodigos.lean`](lean/Formal/PrazosCodigos.lean) (**115** teoremas
+  universais públicos / 120 declarações auditadas em `kernel-lean` + **21**
+  âncoras literais conferidas por `verificar_ponte_lean.py`), refinamento Aeneas
+  fechado para o núcleo de prazos do CPC (**6/6 teoremas** em `Refinamento.lean`,
+  elevando `kernel-lean+aeneas` para **52**; `regras.rs` e `regimes_corridos.rs`
+  permanecem em nível `teste` sem refinamento Aeneas), 4 harnesses Kani em
+  `prazos/src/*.rs` (total **28** em `NIVEIS.md`), **264 registros** com fonte
+  oficial nos 4 arquivos de calendário (`nacionais.json`, `estaduais.json`,
+  `municipais-capitais.json`, `tribunais.json` — com pendências explícitas em
+  `pendentes/*.json`), **16 regras** em `regras-codigos.json`, 57 vetores
+  2015–2026 conferidos Rust × Lean (`conferir_prazos_rust_lean.py`), 31 vetores
+  de códigos, `coletar_atos_tribunais.py` e `prazos_mcp.py` (nível `teste` /
+  dados com fonte oficial, não são prova formal).

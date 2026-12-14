@@ -398,6 +398,8 @@ def extrair_ferramentas(raiz: Path) -> list[dict[str, object]]:
         ("prazos", raiz / "scripts/formal/prazos/src/main.rs"),
         ("validar_calendario.py", raiz / "scripts/formal/validar_calendario.py"),
         ("conferir_prazos_rust_lean.py", raiz / "scripts/formal/conferir_prazos_rust_lean.py"),
+        ("coletar_atos_tribunais.py", raiz / "scripts/formal/coletar_atos_tribunais.py"),
+        ("prazos_mcp.py", raiz / "scripts/formal/prazos_mcp.py"),
     ]
     out: list[dict[str, object]] = []
     for nome, arq in candidatos:

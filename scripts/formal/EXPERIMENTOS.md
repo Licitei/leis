@@ -92,7 +92,13 @@ monad `Result`, em que overflow, divisão por zero e cast fora de faixa são fal
 as entradas que satisfazem as hipóteses, que cada função Rust termina sem
 pânico e devolve exatamente o valor da definição escrita à mão em `lean/`.
 Os modelos Lean usam essas definições como calendário; com o refinamento, o
-que eles provam passa a valer para o código que a varredura roda.
+que eles provam passa a valer para o código que a varredura e o núcleo de prazos do CPC executam.
+Ao todo, `Refinamento.lean` concentra **52** teoremas e lemas auxiliares em nível
+`kernel-lean+aeneas` em [`NIVEIS.md`](../../NIVEIS.md), cobrindo o núcleo de
+vigência/intervalos (`Formal.Nucleo`/`Formal.Lindb`) e **6/6 teoremas fechados**
+para o núcleo de prazos do CPC (`de_dias_spec`, `pascoa_dias_spec` +
+`pascoa_dias_domingo`, `avancar_uteis_spec`, `vencimento_uteis_cpc_spec`,
+`vencimento_corridos_prorrogado_spec`, `regra_aplica_em_spec`, além de auxiliares).
 
 | Teorema | Rust | Igual a | Hipóteses |
 |---|---|---|---|
@@ -102,6 +108,7 @@ que eles provam passa a valer para o código que a varredura roda.
 | `somar_meses_spec` | `somar_meses` | `Formal.Nucleo.somarMesesLei810` | mês em 1..12, ano em 0..2³⁰, \|meses\| ≤ 2³⁰, ano de chegada ≥ 0 |
 | `vacatio_dias_spec` | `vacatio_dias` | `Formal.Lindb.inicioVigenciaVacatio` | soma cabe em `i64` |
 | `em_intervalo_half_open_versaoVigenteEm` | `em_intervalo_half_open` | `Formal.Nucleo.versaoVigenteEm` | versão já publicada na data da consulta |
+| `de_dias_spec`, `pascoa_dias_spec`, `pascoa_dias_domingo`, `regra_aplica_em_spec`, `avancar_uteis_spec`, `vencimento_uteis_cpc_spec`, `vencimento_corridos_prorrogado_spec` | `de_dias`, `pascoa_dias`, `regra_aplica_em`, `avancar_uteis_lista`, `vencimento_uteis_cpc_lista`, `vencimento_corridos_prorrogado_lista` | `Formal.Prazos.*` (`deDias`, `pascoaDias`, `regraAplicaEm`, `avancarUteis`, `vencimentoUteisCpc`, `vencimentoCorridosProrrogado`) | faixas sem overflow declaradas em `Refinamento.lean` (Páscoa em `1583..=4099`) |
 
 Teoremas jurídicos transportados para o Rust:
 
@@ -121,7 +128,9 @@ fora desse caso, que o lint `cast_sign_loss` registra em `nucleo-legal/`.
 O que não fica provado: a fidelidade dos modelos de `lean/` ao texto da lei;
 o Charon, o Aeneas, o `rustc` e o LLVM; `civil`, `iso`, romanos, reais e os
 intervalos de condições (`mais_restritivo`, `intervalo_*`), que continuam em
-`src/nucleo.rs` sob as provas Kani. Os intervalos de condições já têm prova
+`src/nucleo.rs` sob as provas Kani, nem as regras específicas de códigos em
+`prazos/src/regras.rs` e `prazos/src/regimes_corridos.rs` (`Formal.PrazosCodigos`),
+que permanecem abertas em Aeneas (nível `teste`). Os intervalos de condições já têm prova
 Kani para todo `i64`, e não foram refeitos em Lean.
 `#auditar_axiomas_refinamento` falha o `lake build` se algum teorema do
 arquivo depender de axioma além de `propext`, `Quot.sound` e `Classical.choice`.
@@ -307,22 +316,42 @@ anos na vacatio, efeitos de lei nova da LINDB, art. 1º, § 4º, efeitos de
 declaração de inconstitucionalidade, leis complementares de cooperação
 (CF/88, art. 23, p.ú.), ADI e jurisprudência do STF.
 
-## Piloto de prazos processuais (`prazos/` e `Formal/Prazos.lean`)
+## Piloto de prazos processuais (`prazos/`, `Formal/Prazos.lean` e `Formal/PrazosCodigos.lean`)
 
-Documentação completa, limites de garantia e mapa do corpus para as próximas
-ondas em [`prazos/README.md`](prazos/README.md):
+Documentação completa, limites de garantia e mapa do que ainda falta para a
+Onda 3+ em [`prazos/README.md`](prazos/README.md). Este módulo **nunca** afirma
+provar que o prazo do caso concreto está certo:
 
-- **Lean 4 (`Formal/Prazos.lean`, nível `kernel-lean`):** 34 teoremas universais
-  públicos (38 declarações no total) sobre contagem de dias úteis, monotonicidade,
-  exclusão do começo (CPC art. 224), dobra e comparação com dias corridos,
-  quantificados sobre `util : Int → Bool` e `CalendarioVivo util janela`, com
-  5 âncoras do CPC conferidas por `verificar_ponte_lean.py`.
+- **Lean 4 (`Formal/Prazos.lean` + `Formal/PrazosCodigos.lean`, nível `kernel-lean`):**
+  34 teoremas universais públicos (+ 4 lemas `private` = 38) em `Formal.Prazos` e
+  81 teoremas universais públicos (+ 1 lema `private` = 82) em
+  `Formal.PrazosCodigos`, totalizando **115 teoremas universais públicos**
+  (120 declarações auditadas em [`NIVEIS.md`](../../NIVEIS.md)), sem `sorry`, sem
+  `native_decide` e sem `decide` em caso fixo, sob axiomas `[propext, Classical.choice, Quot.sound]`,
+  com **21 âncoras literais** conferidas contra `federal/` por `verificar_ponte_lean.py`
+  (5 CPC prazos + 16 `PrazosCodigos`).
+- **Refinamento Aeneas (`lean-aeneas/Refinamento.lean`, nível `kernel-lean+aeneas`):**
+  **6/6 teoremas fechados** para o núcleo de prazos do CPC (`de_dias_spec`,
+  `pascoa_dias_spec` + `pascoa_dias_domingo`, `avancar_uteis_spec`,
+  `vencimento_uteis_cpc_spec`, `vencimento_corridos_prorrogado_spec`,
+  `regra_aplica_em_spec`), elevando `kernel-lean+aeneas` para **52**.
+  **Enunciados abertos em Aeneas:** `prazos/src/regras.rs` e
+  `prazos/src/regimes_corridos.rs` (`Formal.PrazosCodigos` em Rust permanecem
+  em nível `teste`).
 - **Kani (`prazos/src/*.rs`, nível `kani`):** 4 harnesses de aritmética de
-  datas (`de_dias`), Páscoa gregoriana e extremos de intervalo anual.
-- **Ponte Aeneas aberta:** `de_dias`, `pascoa_gregoriana` e `calcular_prazo`
-  ainda não estão ligados a `Formal.Prazos` via Aeneas nesta 1ª onda.
-- **Testes e dados (`teste` / fonte oficial, não são prova):** 17 registros
-  curados em `dados/calendario/nacionais.json` validados por
-  `validar_calendario.py`, 57 vetores reais (2015–2026) conferidos entre Rust
-  (`prazos lote`) e Lean (`prazos_vetores`) por `conferir_prazos_rust_lean.py`,
-  e 720 amostras em calendários sintéticos em Rust.
+  datas (`de_dias_ida_e_volta`, `dias_de_dias_ida_e_volta`), Páscoa gregoriana e
+  extremos de intervalo anual (total **28** harnesses `kani` em `NIVEIS.md`).
+- **Testes e dados com fonte oficial (`teste` / dado com fonte, não são prova formal):**
+  **264 registros** nos 4 arquivos de calendário validados por
+  `validar_calendario.py --conferir` (`nacionais.json` 17; `estaduais.json` 85 —
+  27/27 UFs; `municipais-capitais.json` 69 — 19/27 localidades, com 8 capitais
+  pendentes e 4 parciais; `tribunais.json` 93 atos `*.jus.br` — 10/12 tribunais
+  prioritários, com `TJRJ` e `TRF3` pendentes em `pendentes/tribunais.json`),
+  **16 regras codificadas** em `dados/calendario/regras-codigos.json`, todas as
+  **5 leis federais correlatas** incorporadas em `federal/`, 57 vetores reais
+  2015–2026 conferidos Rust × Lean com 0 divergências
+  (`conferir_prazos_rust_lean.py`), 31 vetores de códigos (`vetores-codigos.json`),
+  720 amostras sintéticas + varredura 2015–2030, 29 testes Rust
+  (`ohmyrust gate` PASS), `coletar_atos_tribunais.py` e `prazos_mcp.py`
+  (biblioteca + CLI + MCP stdio + HTTP loopback `127.0.0.1`, com avisos
+  automáticos de pendência).
