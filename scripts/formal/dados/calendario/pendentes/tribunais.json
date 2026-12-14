@@ -1,0 +1,31 @@
+{
+  "versao_schema": 1,
+  "gerado_em": "2026-12-14",
+  "descricao": "Tribunais prioritários onde o portal oficial bloqueou acesso automatizado, falhou na verificação TLS, excedeu timeout ou não expôs ato estruturado em HTML na coleta.",
+  "pendentes": [
+    {
+      "codigo": "TJRJ",
+      "nome": "Tribunal de Justiça do Estado do Rio de Janeiro",
+      "portal": "https://www.tjrj.jus.br/",
+      "urls_consultadas": [
+        "https://www.tjrj.jus.br/web/portal-conhecimento/feriados-locais-e-suspensao-de-prazos",
+        "https://www.tjrj.jus.br/documents/d/portal-conhecimento/suspensao-prazos-1a-e-2a-instancia_2026_seesc"
+      ],
+      "status": "erro_tls",
+      "motivo": "Portal TJRJ falhou na verificação TLS padrão (cadeia de certificados incompleta no servidor).",
+      "detalhe_tecnico": "Falha de verificação TLS em https://www.tjrj.jus.br/web/portal-conhecimento/feriados-locais-e-suspensao-de-prazos: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1085); Falha de verificação TLS em https://www.tjrj.jus.br/documents/d/portal-conhecimento/suspensao-prazos-1a-e-2a-instancia_2026_seesc: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1085)"
+    },
+    {
+      "codigo": "TRF3",
+      "nome": "Tribunal Regional Federal da 3ª Região",
+      "portal": "https://www.trf3.jus.br/",
+      "urls_consultadas": [
+        "https://www.trf3.jus.br/seju/calendario-dos-feriados",
+        "https://www.trf3.jus.br/pje/suspensao-de-prazos-por-indisponibilidade-do-sistema-pje"
+      ],
+      "status": "timeout",
+      "motivo": "Portal TRF3 indisponível por timeout de rede/conexão neste ambiente.",
+      "detalhe_tecnico": "Timeout de leitura em https://www.trf3.jus.br/seju/calendario-dos-feriados: The read operation timed out; Timeout de leitura em https://www.trf3.jus.br/pje/suspensao-de-prazos-por-indisponibilidade-do-sistema-pje: The read operation timed out"
+    }
+  ]
+}

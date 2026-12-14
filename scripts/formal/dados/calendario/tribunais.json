@@ -1,0 +1,2325 @@
+{
+  "versao_schema": 1,
+  "descricao": "Atos oficiais de suspensão de prazos, recesso, feriados forenses, pontos facultativos e indisponibilidades dos tribunais prioritários coletados diretamente de portais *.jus.br com trecho literal e sha256_trecho verificável. Não é prova formal.",
+  "registros": [
+    {
+      "id": "stf-portaria-316-2022-gdg-recesso-2022-12-20",
+      "nome": "Suspensão de prazo processual no recesso forense no STF (Portaria 316/2022/GDG)",
+      "regra": {
+        "tipo": "intervalo_anual",
+        "inicio_mes": 12,
+        "inicio_dia": 20,
+        "fim_mes": 1,
+        "fim_dia": 31
+      },
+      "abrangencia": {
+        "escopo": "tribunal",
+        "codigo": "STF"
+      },
+      "tipo": "recesso",
+      "norma": {
+        "urn_lexml": "urn:lex:br:supremo.tribunal.federal:portaria:2022;316",
+        "artigo": "ementa",
+        "link_oficial": "https://portal.stf.jus.br/textos/verTexto.asp?servico=processoCalendarioStf&pagina=calendarioStf",
+        "trecho": "Portaria 316/2022/GDG - Informa expediente, horário de funcionamento e período de suspensão de prazo processual no período de 20/12/2022 a 31/01/2023.",
+        "sha256_trecho": "b7519ce49caad06f0b6b61a7ff813fddf71eb9c1f74cf36ebf4ad8ece1de1989",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2022-12-20",
+      "vigente_ate": "2023-01-31",
+      "observacao": "Publicado na página Calendários do STF (Portaria 316/2022/GDG)."
+    },
+    {
+      "id": "stf-portaria-124-2024-gdg-suspensao-2024-07-02",
+      "nome": "Suspensão de prazos processuais no STF (Portaria 124/2024/GDG)",
+      "regra": {
+        "tipo": "intervalo_anual",
+        "inicio_mes": 7,
+        "inicio_dia": 2,
+        "fim_mes": 7,
+        "fim_dia": 31
+      },
+      "abrangencia": {
+        "escopo": "tribunal",
+        "codigo": "STF"
+      },
+      "tipo": "suspensao",
+      "norma": {
+        "urn_lexml": "urn:lex:br:supremo.tribunal.federal:portaria:2024;124",
+        "artigo": "ementa",
+        "link_oficial": "https://portal.stf.jus.br/textos/verTexto.asp?servico=processoCalendarioStf&pagina=calendarioStf",
+        "trecho": "Portaria 124/2024/GDG - Suspende os prazos processuais no período de 2 a 31 de julho de 2024.",
+        "sha256_trecho": "3701bdb20e3f82218455356a5aa6459f8630cb28f5f3325dcc605eb572f12909",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2024-07-02",
+      "vigente_ate": "2024-07-31",
+      "observacao": "Publicado na página Calendários do STF (Portaria 124/2024/GDG)."
+    },
+    {
+      "id": "stf-portaria-82-2025-gdg-suspensao-2025-07-02",
+      "nome": "Suspensão de prazos processuais no STF (Portaria 82/2025/GDG)",
+      "regra": {
+        "tipo": "intervalo_anual",
+        "inicio_mes": 7,
+        "inicio_dia": 2,
+        "fim_mes": 7,
+        "fim_dia": 31
+      },
+      "abrangencia": {
+        "escopo": "tribunal",
+        "codigo": "STF"
+      },
+      "tipo": "suspensao",
+      "norma": {
+        "urn_lexml": "urn:lex:br:supremo.tribunal.federal:portaria:2025;82",
+        "artigo": "ementa",
+        "link_oficial": "https://portal.stf.jus.br/textos/verTexto.asp?servico=processoCalendarioStf&pagina=calendarioStf",
+        "trecho": "Portaria 82/2025/GDG - Suspende os prazos processuais no período de 2 a 31 de julho de 2025.",
+        "sha256_trecho": "49afa94db16e4ec1ca9f9b3164608dce0722ff38513b83e1cc346e364aec8736",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2025-07-02",
+      "vigente_ate": "2025-07-31",
+      "observacao": "Publicado na página Calendários do STF (Portaria 82/2025/GDG)."
+    },
+    {
+      "id": "stf-portaria-250-2025-gdg-recesso-2025-12-20",
+      "nome": "Suspensão de prazo processual no recesso forense no STF (Portaria 250/2025/GDG)",
+      "regra": {
+        "tipo": "intervalo_anual",
+        "inicio_mes": 12,
+        "inicio_dia": 20,
+        "fim_mes": 1,
+        "fim_dia": 6
+      },
+      "abrangencia": {
+        "escopo": "tribunal",
+        "codigo": "STF"
+      },
+      "tipo": "recesso",
+      "norma": {
+        "urn_lexml": "urn:lex:br:supremo.tribunal.federal:portaria:2025;250",
+        "artigo": "ementa",
+        "link_oficial": "https://portal.stf.jus.br/textos/verTexto.asp?servico=processoCalendarioStf&pagina=calendarioStf",
+        "trecho": "Portaria 250/2025/GDG - Informa expediente, horário de funcionamento e período de suspensão de prazo processual no período de 20/12/2025 a 6/1/2026.",
+        "sha256_trecho": "78410491fe08a9ce8738994709c8991f247e5694328703b1f6f0625b4cb0b604",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2025-12-20",
+      "vigente_ate": "2026-01-06",
+      "observacao": "Publicado na página Calendários do STF (Portaria 250/2025/GDG)."
+    },
+    {
+      "id": "stf-portaria-146-2026-gdg-pf-2026-06-29",
+      "nome": "Ponto facultativo no STF (Portaria 146/2026/GDG)",
+      "regra": {
+        "tipo": "data_unica",
+        "data": "2026-06-29"
+      },
+      "abrangencia": {
+        "escopo": "tribunal",
+        "codigo": "STF"
+      },
+      "tipo": "ponto_facultativo",
+      "norma": {
+        "urn_lexml": "urn:lex:br:supremo.tribunal.federal:portaria:2026;146",
+        "artigo": "ementa",
+        "link_oficial": "https://portal.stf.jus.br/textos/verTexto.asp?servico=processoCalendarioStf&pagina=calendarioStf",
+        "trecho": "Portaria 146/2026/GDG - Decreta ponto facultativo para a Secretaria do Tribunal, considerando o jogo da Seleção Brasileira de Futebol na Copa do Mundo de 2026, marcado para o dia 29 de junho de 2026, às 14h00.",
+        "sha256_trecho": "cd4134a7b7015e101138d3b99337b9d9914fa58d7322f8028d06ef5cc06e23fc",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2026-06-29",
+      "vigente_ate": "2026-06-29",
+      "observacao": "Publicado na página Calendários do STF (Portaria 146/2026/GDG)."
+    },
+    {
+      "id": "stf-portaria-124-2026-gdg-suspensao-2026-07-02",
+      "nome": "Suspensão de prazos processuais no STF (Portaria 124/2026/GDG)",
+      "regra": {
+        "tipo": "intervalo_anual",
+        "inicio_mes": 7,
+        "inicio_dia": 2,
+        "fim_mes": 7,
+        "fim_dia": 31
+      },
+      "abrangencia": {
+        "escopo": "tribunal",
+        "codigo": "STF"
+      },
+      "tipo": "suspensao",
+      "norma": {
+        "urn_lexml": "urn:lex:br:supremo.tribunal.federal:portaria:2026;124",
+        "artigo": "ementa",
+        "link_oficial": "https://portal.stf.jus.br/textos/verTexto.asp?servico=processoCalendarioStf&pagina=calendarioStf",
+        "trecho": "Portaria 124/2026/GDG - Suspende os prazos processuais no período de 2 a 31 de julho de 2026.",
+        "sha256_trecho": "cb1cf7a9e308fb7c9523bb8079b50c325016f83e29ee1a8938560ec0bacc3e28",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2026-07-02",
+      "vigente_ate": "2026-07-31",
+      "observacao": "Publicado na página Calendários do STF (Portaria 124/2026/GDG)."
+    },
+    {
+      "id": "stf-resolucao-923-2026-gpr-suspensao-2026-11-12",
+      "nome": "Suspensão da contagem dos prazos processuais no STF (Resolução 923/2026/GPR)",
+      "regra": {
+        "tipo": "intervalo_anual",
+        "inicio_mes": 11,
+        "inicio_dia": 12,
+        "fim_mes": 11,
+        "fim_dia": 13
+      },
+      "abrangencia": {
+        "escopo": "tribunal",
+        "codigo": "STF"
+      },
+      "tipo": "suspensao",
+      "norma": {
+        "urn_lexml": "urn:lex:br:supremo.tribunal.federal:resolucao:2026;923",
+        "artigo": "caput",
+        "link_oficial": "https://portal.stf.jus.br/textos/verTexto.asp?servico=processoCalendarioStf&pagina=calendarioStf",
+        "trecho": "Resolução 923/2026/GPR - Fica suspensa, nos dias 12 e 13 de novembro de 2026, a contagem dos prazos processuais dos feitos em tramitação no Supremo Tribunal Federal, nos termos do art. 105, § 2º, do Regimento Interno.",
+        "sha256_trecho": "95354e0a8aeeef175955275632ec204d1a8b70c1b827b9b366f2bd2c88323a4e",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2026-11-12",
+      "vigente_ate": "2026-11-13",
+      "observacao": "Publicado na página Calendários do STF (Resolução 923/2026/GPR)."
+    },
+    {
+      "id": "stf-portaria-189-2025-gdg-pf-2026-12-07",
+      "nome": "Ponto facultativo pré-Dia da Justiça no STF (Portaria 189/2025/GDG)",
+      "regra": {
+        "tipo": "data_unica",
+        "data": "2026-12-07"
+      },
+      "abrangencia": {
+        "escopo": "tribunal",
+        "codigo": "STF"
+      },
+      "tipo": "ponto_facultativo",
+      "norma": {
+        "urn_lexml": "urn:lex:br:supremo.tribunal.federal:portaria:2025;189",
+        "artigo": "calendário 2026",
+        "link_oficial": "https://noticias.stf.jus.br/postsnoticias/stf-nao-tera-expediente-nos-dias-7-e-8-de-dezembro/",
+        "trecho": "O Supremo Tribunal Federal (STF) não terá expediente na segunda-feira (7) e na terça-feira (8), em razão de ponto facultativo e do feriado do Dia da Justiça (Lei 5.010/1966), respectivamente. O calendário de feriados e pontos facultativos do STF para 2026 foi estabelecido pela Portaria 189/2025 da Diretoria-Geral do Tribunal.",
+        "sha256_trecho": "90f113be47cdb5480774a1cd3d74c636dd8a4e873368a36a32dde3b78a9f9832",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2026-12-07",
+      "vigente_ate": "2026-12-07",
+      "observacao": "Comunicado oficial STF Notícias referente à Portaria 189/2025/GDG."
+    },
+    {
+      "id": "stf-portaria-189-2025-gdg-dia-justica-2026-12-08",
+      "nome": "Dia da Justiça no STF (Portaria 189/2025/GDG; Lei 5.010/1966)",
+      "regra": {
+        "tipo": "data_unica",
+        "data": "2026-12-08"
+      },
+      "abrangencia": {
+        "escopo": "tribunal",
+        "codigo": "STF"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:supremo.tribunal.federal:portaria:2025;189",
+        "artigo": "calendário 2026",
+        "link_oficial": "https://noticias.stf.jus.br/postsnoticias/stf-nao-tera-expediente-nos-dias-7-e-8-de-dezembro/",
+        "trecho": "O Supremo Tribunal Federal (STF) não terá expediente na segunda-feira (7) e na terça-feira (8), em razão de ponto facultativo e do feriado do Dia da Justiça (Lei 5.010/1966), respectivamente. O calendário de feriados e pontos facultativos do STF para 2026 foi estabelecido pela Portaria 189/2025 da Diretoria-Geral do Tribunal.",
+        "sha256_trecho": "90f113be47cdb5480774a1cd3d74c636dd8a4e873368a36a32dde3b78a9f9832",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2026-12-08",
+      "vigente_ate": "2026-12-08",
+      "observacao": "Comunicado oficial STF Notícias referente à Portaria 189/2025/GDG."
+    },
+    {
+      "id": "stj-portaria-gp-941-2025-suspensao-recesso-2025-2026",
+      "nome": "Suspensão de prazos processuais (recesso e férias coletivas) no STJ (Portaria STJ/GP 941/2025)",
+      "regra": {
+        "tipo": "intervalo_anual",
+        "inicio_mes": 12,
+        "inicio_dia": 20,
+        "fim_mes": 1,
+        "fim_dia": 31
+      },
+      "abrangencia": {
+        "escopo": "tribunal",
+        "codigo": "STJ"
+      },
+      "tipo": "suspensao",
+      "norma": {
+        "urn_lexml": "urn:lex:br:superior.tribunal.justica:portaria:2025;941",
+        "artigo": "caput",
+        "link_oficial": "https://www.stj.jus.br/sites/portalp/Paginas/Comunicacao/Noticias/2025/17122025-Prazos-processuais-no-tribunal-ficam-suspensos-a-partir-de-sabado--20-.aspx",
+        "trecho": "Os prazos processuais no Superior Tribunal de Justiça ficarão suspensos a partir deste sábado (20) até o dia 31 de janeiro de 2026, conforme dispõe a Portaria STJ/GP 941/2025.",
+        "sha256_trecho": "0f62498291001e168e80c712a3d7b5e3d39cbeb017b1f90d512f5de78a5ad1d8",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2025-12-20",
+      "vigente_ate": "2026-01-31",
+      "observacao": "Comunicado oficial do STJ referente à Portaria STJ/GP 941/2025."
+    },
+    {
+      "id": "stj-portaria-gdg-1010-2025-pf-2026-04-20",
+      "nome": "Ponto facultativo pré-Tiradentes no STJ (Portaria STJ/GDG 1.010/2025)",
+      "regra": {
+        "tipo": "data_unica",
+        "data": "2026-04-20"
+      },
+      "abrangencia": {
+        "escopo": "tribunal",
+        "codigo": "STJ"
+      },
+      "tipo": "ponto_facultativo",
+      "norma": {
+        "urn_lexml": "urn:lex:br:superior.tribunal.justica:portaria:2025;1010",
+        "artigo": "calendário 2026",
+        "link_oficial": "https://www.stj.jus.br/sites/portalp/Paginas/Comunicacao/Noticias/2026/16042026-Tribunal-nao-tera-expediente-nos-dias-20-e-21-de-abril.aspx",
+        "trecho": "Conforme consta na Portaria STJ/GDG 1.010/2025, o Superior Tribunal de Justiça (STJ) não terá expediente na segunda e na terça-feira da próxima semana (dias 20 e 21), em razão de ponto facultativo e do feriado previsto no artigo 1º da Lei 662/1949 (Tiradentes).",
+        "sha256_trecho": "de8acae9aaad926c0a67278819ba47e05add587b3e52406ca7448c8f8b0804f7",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2026-04-20",
+      "vigente_ate": "2026-04-20",
+      "observacao": "Comunicado oficial do STJ referente à Portaria STJ/GDG 1.010/2025."
+    },
+    {
+      "id": "stj-portaria-gdg-1010-2025-corpus-christi-2026-06",
+      "nome": "Ponto facultativo de Corpus Christi no STJ (Portaria STJ/GDG 1.010/2025)",
+      "regra": {
+        "tipo": "intervalo_anual",
+        "inicio_mes": 6,
+        "inicio_dia": 4,
+        "fim_mes": 6,
+        "fim_dia": 5
+      },
+      "abrangencia": {
+        "escopo": "tribunal",
+        "codigo": "STJ"
+      },
+      "tipo": "ponto_facultativo",
+      "norma": {
+        "urn_lexml": "urn:lex:br:superior.tribunal.justica:portaria:2025;1010",
+        "artigo": "calendário 2026",
+        "link_oficial": "https://www.stj.jus.br/sites/portalp/Paginas/Comunicacao/Noticias/2026/28052026-Tribunal-nao-tera-expediente-nos-dias-4-e-5-de-junho.aspx",
+        "trecho": "o Superior Tribunal de Justiça (STJ) não terá expediente na quinta e na sexta-feira da próxima semana (dias 4 e 5 de junho), em razão de ponto facultativo (Corpus Christi).",
+        "sha256_trecho": "10a2efb90742547af8efc19cf591c0cd3b9494bc4923215f78bef3ba1f153751",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2026-06-04",
+      "vigente_ate": "2026-06-05",
+      "observacao": "Portaria STJ/GDG 1.010/2025: sem expediente nos dias 4 e 5 de junho de 2026."
+    },
+    {
+      "id": "stj-portaria-gp-461-2026-pf-2026-06-29",
+      "nome": "Ponto facultativo no STJ em 29/06/2026 (Portaria STJ/GP 461/2026)",
+      "regra": {
+        "tipo": "data_unica",
+        "data": "2026-06-29"
+      },
+      "abrangencia": {
+        "escopo": "tribunal",
+        "codigo": "STJ"
+      },
+      "tipo": "ponto_facultativo",
+      "norma": {
+        "urn_lexml": "urn:lex:br:superior.tribunal.justica:portaria:2026;461",
+        "artigo": "caput",
+        "link_oficial": "https://www.stj.jus.br/sites/portalp/Paginas/Comunicacao/Noticias/2026/25062026-Copa-do-Mundo-STJ-tera-ponto-facultativo-na-segunda-feira--29-.aspx",
+        "trecho": "O Superior Tribunal de Justiça (STJ) publicou a Portaria STJ/GP 461/2026, que estabelece ponto facultativo na próxima segunda-feira (29), em razão do jogo da Seleção Brasileira na abertura da segunda fase da Copa do Mundo. Os prazos processuais ficam automaticamente prorrogados para o dia 30 de junho, nos termos do artigo 224, parágrafo 1º, do Código de Processo Civil.",
+        "sha256_trecho": "fd114d5c74246490a90eeeaa18eb1b98d877b22444b69059ec19c1f68a3dcfdb",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2026-06-29",
+      "vigente_ate": "2026-06-29",
+      "observacao": "Comunicado oficial do STJ de 25/06/2026 referente à Portaria STJ/GP 461/2026."
+    },
+    {
+      "id": "stj-portaria-gp-455-2026-suspensao-julho-2026",
+      "nome": "Suspensão de prazos processuais (férias forenses de julho/2026) no STJ (Portaria STJ/GP 455/2026)",
+      "regra": {
+        "tipo": "intervalo_anual",
+        "inicio_mes": 7,
+        "inicio_dia": 2,
+        "fim_mes": 7,
+        "fim_dia": 31
+      },
+      "abrangencia": {
+        "escopo": "tribunal",
+        "codigo": "STJ"
+      },
+      "tipo": "suspensao",
+      "norma": {
+        "urn_lexml": "urn:lex:br:superior.tribunal.justica:portaria:2026;455",
+        "artigo": "caput",
+        "link_oficial": "https://www.stj.jus.br/sites/portalp/paginas/comunicacao/noticias/2026/29062026-prazos-processuais-ficam-suspensos-entre-os-dias-2-e-31-de-julho.aspx",
+        "trecho": "O Superior Tribunal de Justiça (STJ) informa que, devido às férias forenses, os prazos processuais ficarão suspensos de 2 a 31 de julho, conforme consta da Portaria STJ/GP 455/2026.",
+        "sha256_trecho": "83dfbd6d14cb02938ac716e9a32015d9763b4d9c0749c493cfe39d70b1be0694",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2026-07-02",
+      "vigente_ate": "2026-07-31",
+      "observacao": "Comunicado oficial do STJ referente à Portaria STJ/GP 455/2026."
+    },
+    {
+      "id": "stj-portaria-gdg-1010-2025-servidor-2026-10-30",
+      "nome": "Transferência do Dia do Servidor Público no STJ (Portaria STJ/GDG 1.010/2025)",
+      "regra": {
+        "tipo": "data_unica",
+        "data": "2026-10-30"
+      },
+      "abrangencia": {
+        "escopo": "tribunal",
+        "codigo": "STJ"
+      },
+      "tipo": "ponto_facultativo",
+      "norma": {
+        "urn_lexml": "urn:lex:br:superior.tribunal.justica:portaria:2025;1010",
+        "artigo": "calendário 2026",
+        "link_oficial": "https://www.stj.jus.br/sites/portalp/Paginas/Comunicacao/Noticias/2026/26102026-Tribunal-nao-tera-expediente-na-sexta--30--e-na-segunda--2-.aspx",
+        "trecho": "Conforme consta na Portaria STJ/GDG 1.010/2025, o Superior Tribunal de Justiça (STJ) não terá expediente na próxima sexta-feira (30), em razão da transferência do ponto facultativo do Dia do Servidor Público, comemorado em 28 de outubro e instituído pelo artigo 236 da Lei 8.112/1990.",
+        "sha256_trecho": "e7f14b1c6bc30ba0b5a52b8fd010ef66951b4ff19f71b4dda2103d9bca0ad81e",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2026-10-30",
+      "vigente_ate": "2026-10-30",
+      "observacao": "Comunicado oficial do STJ de 26/10/2026 referente à Portaria STJ/GDG 1.010/2025."
+    },
+    {
+      "id": "stj-portaria-gdg-1010-2025-pf-2026-12-07",
+      "nome": "Ponto facultativo pré-Dia da Justiça no STJ (Portaria STJ/GDG 1.010/2025)",
+      "regra": {
+        "tipo": "data_unica",
+        "data": "2026-12-07"
+      },
+      "abrangencia": {
+        "escopo": "tribunal",
+        "codigo": "STJ"
+      },
+      "tipo": "ponto_facultativo",
+      "norma": {
+        "urn_lexml": "urn:lex:br:superior.tribunal.justica:portaria:2025;1010",
+        "artigo": "calendário 2026",
+        "link_oficial": "https://www.stj.jus.br/sites/portalp/Paginas/Comunicacao/Noticias/2026/2122026-Tribunal-nao-tera-expediente-nos-dias-7-e-8-de-dezembro.aspx",
+        "trecho": "Conforme previsto na Portaria STJ/GDG 1.010/2025, o Superior Tribunal de Justiça (STJ) não terá expediente nos dias 7 e 8 de dezembro, em virtude de ponto facultativo e do feriado do Dia da Justiça (Lei 5.010/1966), respectivamente.",
+        "sha256_trecho": "cda5cf59495295a6fae41477e7eabfc148e318e7928d7fad8c43b76538459e28",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2026-12-07",
+      "vigente_ate": "2026-12-07",
+      "observacao": "Comunicado oficial do STJ de 02/12/2026 referente à Portaria STJ/GDG 1.010/2025."
+    },
+    {
+      "id": "stj-portaria-gdg-1010-2025-dia-justica-2026-12-08",
+      "nome": "Dia da Justiça no STJ (Portaria STJ/GDG 1.010/2025; Lei 5.010/1966)",
+      "regra": {
+        "tipo": "data_unica",
+        "data": "2026-12-08"
+      },
+      "abrangencia": {
+        "escopo": "tribunal",
+        "codigo": "STJ"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:superior.tribunal.justica:portaria:2025;1010",
+        "artigo": "calendário 2026",
+        "link_oficial": "https://www.stj.jus.br/sites/portalp/Paginas/Comunicacao/Noticias/2026/2122026-Tribunal-nao-tera-expediente-nos-dias-7-e-8-de-dezembro.aspx",
+        "trecho": "Conforme previsto na Portaria STJ/GDG 1.010/2025, o Superior Tribunal de Justiça (STJ) não terá expediente nos dias 7 e 8 de dezembro, em virtude de ponto facultativo e do feriado do Dia da Justiça (Lei 5.010/1966), respectivamente.",
+        "sha256_trecho": "cda5cf59495295a6fae41477e7eabfc148e318e7928d7fad8c43b76538459e28",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2026-12-08",
+      "vigente_ate": "2026-12-08",
+      "observacao": "Comunicado oficial do STJ de 02/12/2026 referente à Portaria STJ/GDG 1.010/2025."
+    },
+    {
+      "id": "stj-portaria-gp-1038-2026-suspensao-recesso-2026-2027",
+      "nome": "Suspensão de prazos processuais (recesso e férias coletivas) no STJ (Portaria STJ/GP 1.038/2026)",
+      "regra": {
+        "tipo": "intervalo_anual",
+        "inicio_mes": 12,
+        "inicio_dia": 20,
+        "fim_mes": 1,
+        "fim_dia": 31
+      },
+      "abrangencia": {
+        "escopo": "tribunal",
+        "codigo": "STJ"
+      },
+      "tipo": "suspensao",
+      "norma": {
+        "urn_lexml": "urn:lex:br:superior.tribunal.justica:portaria:2026;1038",
+        "artigo": "caput",
+        "link_oficial": "https://www.stj.jus.br/sites/portalp/Paginas/Comunicacao/Noticias/2026/11122026-STJ-suspende-prazos-processuais-a-partir-de-20-de-dezembro.aspx",
+        "trecho": "Os prazos processuais no Superior Tribunal de Justiça (STJ) ficarão suspensos de 20 de dezembro de 2026 a 31 de janeiro de 2027, conforme dispõe a Portaria STJ/GP 1.038/2026.",
+        "sha256_trecho": "85eea4bdfbe890133a88e920aff6572b7d69742f5af89e27bfe7c860eeca975a",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2026-12-20",
+      "vigente_ate": "2027-01-31",
+      "observacao": "Comunicado oficial do STJ referente à Portaria STJ/GP 1.038/2026."
+    },
+    {
+      "id": "tst-ato-conjunto-68-2026-suspensao-2026-11-12-13",
+      "nome": "Suspensão da contagem dos prazos processuais no TST/JT (Ato Conjunto n. 68/TST.CSJT.GP)",
+      "regra": {
+        "tipo": "intervalo_anual",
+        "inicio_mes": 11,
+        "inicio_dia": 12,
+        "fim_mes": 11,
+        "fim_dia": 13
+      },
+      "abrangencia": {
+        "escopo": "tribunal",
+        "codigo": "TST"
+      },
+      "tipo": "suspensao",
+      "norma": {
+        "urn_lexml": "urn:lex:br:tribunal.superior.trabalho:ato.conjunto:2026-11-13;68",
+        "artigo": "ementa",
+        "link_oficial": "https://juslaboris.tst.jus.br/handle/20.500.12178/273381",
+        "trecho": "Dispõe sobre a suspensão da contagem dos prazos processuais, no âmbito da Justiça do Trabalho, nos dias 12 e 13 de novembro de 2026, em razão da instabilidade dos serviços da Microsoft.",
+        "sha256_trecho": "5c589ea3d209906b8d819e7430c91ec9336c3bc7c4200f93fd7ce66846f80f13",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2026-11-12",
+      "vigente_ate": "2026-11-13",
+      "observacao": "Metadado oficial na biblioteca digital JusLaboris do TST (Ato Conjunto n. 68/TST.CSJT.GP, de 13/11/2026)."
+    },
+    {
+      "id": "tjsp-indisponibilidade-comunicado-80432-2026-10-21",
+      "nome": "Indisponibilidade de sistema eproc no TJSP (21/10/2026)",
+      "regra": {
+        "tipo": "data_unica",
+        "data": "2026-10-21"
+      },
+      "abrangencia": {
+        "escopo": "tribunal",
+        "codigo": "TJSP"
+      },
+      "tipo": "indisponibilidade",
+      "norma": {
+        "urn_lexml": "urn:lex:br:sao.paulo:tribunal.justica:comunicado:2026-10-21;80432",
+        "artigo": "comunicado STI",
+        "link_oficial": "https://www.tjsp.jus.br/Indisponibilidade/Comunicado?codigoComunicado=80432&pagina=1",
+        "trecho": "Para os fins do artigo 8º da Resolução TJSP nº 551/2011, artigo 3º do Provimento nº 87/2013 da Presidência do TJSP, artigo 3º do Provimento CG Nº 26/2013 e artigo 2º do Provimento CSM Nº 2537/2019, a Secretaria de Tecnologia da Informação (STI) comunica que, em razão da necessidade de aplicação de correção de segurança, os sistemas Eproc de 1º Grau, bases Cível, Execução Fiscal e Criminal, e Eproc de 2º Grau apresentaram indisponibilidade de todos os seus serviços por período superior a 60 minutos, a partir das 12h00 do dia 21/10/2026, sendo restabelecido o serviço às 16h do mesmo dia.",
+        "sha256_trecho": "cbb4da9d6aae39f8ddf30755aea5d973b8b728c44f0df3e3512920421cebfb7b",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2026-10-21",
+      "vigente_ate": "2026-10-21",
+      "observacao": "Aviso oficial de indisponibilidade STI/TJSP (Comunicado 80432; art. 8º da Resolução TJSP 551/2011)."
+    },
+    {
+      "id": "tjsp-indisponibilidade-comunicado-83216-2026-11-12",
+      "nome": "Instabilidade e-SAJ/autenticação no TJSP (12/11/2026 a 13/11/2026)",
+      "regra": {
+        "tipo": "intervalo_anual",
+        "inicio_mes": 11,
+        "inicio_dia": 12,
+        "fim_mes": 11,
+        "fim_dia": 13
+      },
+      "abrangencia": {
+        "escopo": "tribunal",
+        "codigo": "TJSP"
+      },
+      "tipo": "indisponibilidade",
+      "norma": {
+        "urn_lexml": "urn:lex:br:sao.paulo:tribunal.justica:comunicado:2026-11-13;83216",
+        "artigo": "comunicado STI",
+        "link_oficial": "https://www.tjsp.jus.br/Indisponibilidade/Comunicado?codigoComunicado=83216&pagina=1",
+        "trecho": "Para os fins do artigo 8º da Resolução TJSP nº 551/2011, artigo 3º do Provimento nº 87/2013 da Presidência do TJSP, artigo 3º do Provimento CG Nº 26/2013, a Secretaria de Tecnologia da Informação (STI) comunica que, devido a problemas de instabilidade a nível mundial nos serviços da Microsoft, sem relação com o TJSP, o portal e-SAJ, apesar de estar funcionando normalmente, foi afetado em seu serviço de autenticação por envio de e-mail a usuários com contas em provedores Microsoft. O início do problema ocorreu por volta de 14h30 do dia 12/11/2026, com a normalização dos serviços de forma gradual a partir de 10h30 do dia 13/11/2026.",
+        "sha256_trecho": "67f81889ac8f516bb830a0f1ded99d6a2653edb16e236c470176fd5448ae4508",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2026-11-12",
+      "vigente_ate": "2026-11-13",
+      "observacao": "Aviso oficial de indisponibilidade STI/TJSP (Comunicado 83216)."
+    },
+    {
+      "id": "tjsp-portaria-cnj-551-2026-suspensao-2026-11-12-13",
+      "nome": "Suspensão dos prazos processuais no TJSP (Portaria Presidência CNJ nº 551/2026)",
+      "regra": {
+        "tipo": "intervalo_anual",
+        "inicio_mes": 11,
+        "inicio_dia": 12,
+        "fim_mes": 11,
+        "fim_dia": 13
+      },
+      "abrangencia": {
+        "escopo": "tribunal",
+        "codigo": "TJSP"
+      },
+      "tipo": "suspensao",
+      "norma": {
+        "urn_lexml": "urn:lex:br:conselho.nacional.justica:portaria:2026-11-13;551",
+        "artigo": "ementa",
+        "link_oficial": "https://www.tjsp.jus.br/CanaisComunicacao/Feriados/Comunicado?codigoComunicado=83777&pagina=1",
+        "trecho": "Portaria Presidência Nº 551 DE 13 DE novembro DE 2026. Dispõe sobre a suspensão dos prazos processuais nos dias 12 e 13 de novembro de 2026, em razão da instabilidade dos serviços da Microsoft.",
+        "sha256_trecho": "43f9b6473a96bed307ae8532f31bde8dd30525bc33fcf64d4d4ef84638e31d46",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2026-11-12",
+      "vigente_ate": "2026-11-13",
+      "observacao": "Publicado no portal oficial de Suspensões de Prazo do TJSP (Comunicado 83777)."
+    },
+    {
+      "id": "tjsp-indisponibilidade-comunicado-84328-2026-11-27",
+      "nome": "Indisponibilidade de sistema eletrônico no TJSP (27/11/2026)",
+      "regra": {
+        "tipo": "data_unica",
+        "data": "2026-11-27"
+      },
+      "abrangencia": {
+        "escopo": "tribunal",
+        "codigo": "TJSP"
+      },
+      "tipo": "indisponibilidade",
+      "norma": {
+        "urn_lexml": "urn:lex:br:sao.paulo:tribunal.justica:comunicado:2026-11-27;84328",
+        "artigo": "comunicado STI",
+        "link_oficial": "https://www.tjsp.jus.br/Indisponibilidade/Comunicado?codigoComunicado=84328&pagina=1",
+        "trecho": "Para os fins do artigo 8º da Resolução TJSP nº 551/2011, artigo 3º do Provimento nº 87/2013 da Presidência do TJSP, artigo 3º do Provimento CG Nº 26/2013, a Secretaria de Tecnologia da Informação (STI) comunica que, devido a problemas de ordem técnica, o sistema EPROC apresentou Indisponibilidade, por tempo superior a 60 minutos, das 8h00 às 10h40 do dia 27/11/2026.",
+        "sha256_trecho": "66f6b28aef6d87e7156ef61dd393ef2e1a93c3a2c25d84feac558e17dd5e6f50",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2026-11-27",
+      "vigente_ate": "2026-11-27",
+      "observacao": "Aviso oficial de indisponibilidade STI/TJSP (Comunicado 84328; art. 8º da Resolução TJSP 551/2011)."
+    },
+    {
+      "id": "tjmg-pc-1629-2025-suspensao-2025-05-02",
+      "nome": "Suspensão de expediente forense em 02/05/2025 no TJMG (Portaria Conjunta nº 1.629/PR/2025)",
+      "regra": {
+        "tipo": "data_unica",
+        "data": "2025-05-02"
+      },
+      "abrangencia": {
+        "escopo": "tribunal",
+        "codigo": "TJMG"
+      },
+      "tipo": "suspensao",
+      "norma": {
+        "urn_lexml": "urn:lex:br:minas.gerais:tribunal.justica:portaria.conjunta:2025;1629",
+        "artigo": "art. 1º",
+        "link_oficial": "https://www.tjmg.jus.br/portal-tjmg/informes/calendario-de-feriados-em-2025-suspensoes-de-expediente-8ACC80ED963CE54A019667F86772692C-00.htm",
+        "trecho": "Fica suspenso o expediente forense, nos seguintes dias: 2 de maio de 2025",
+        "sha256_trecho": "7517f4d515b235f855d5116eafd4ed2a46e8c1a98f971a29ec2b478b843bddd2",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2025-05-02",
+      "vigente_ate": "2025-05-02",
+      "observacao": "Informe oficial TJMG (Portarias Conjuntas nº 1.629/PR/2025 e nº 1.658/PR/2025)."
+    },
+    {
+      "id": "tjmg-pc-1629-2025-suspensao-2025-11-21",
+      "nome": "Suspensão de expediente forense em 21/11/2025 no TJMG (Portaria Conjunta nº 1.629/PR/2025)",
+      "regra": {
+        "tipo": "data_unica",
+        "data": "2025-11-21"
+      },
+      "abrangencia": {
+        "escopo": "tribunal",
+        "codigo": "TJMG"
+      },
+      "tipo": "suspensao",
+      "norma": {
+        "urn_lexml": "urn:lex:br:minas.gerais:tribunal.justica:portaria.conjunta:2025;1629",
+        "artigo": "art. 1º",
+        "link_oficial": "https://www.tjmg.jus.br/portal-tjmg/informes/calendario-de-feriados-em-2025-suspensoes-de-expediente-8ACC80ED963CE54A019667F86772692C-00.htm",
+        "trecho": "Fica suspenso o expediente forense, nos seguintes dias: 2 de maio de 2025 20 de junho de 2025, na Comarca de Belo Horizonte e nas comarcas do interior do estado de Minas Gerais onde o \"Dia de Corpus Christi\" for feriado municipal no respectivo município-sede, conforme estabelecido em lei por ele editada 21 de novembro de 2025",
+        "sha256_trecho": "3796007c2039524cb2fcc074a58f0c2100614f37784dd9a232d3848d96fb11d5",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2025-11-21",
+      "vigente_ate": "2025-11-21",
+      "observacao": "Informe oficial TJMG (Portarias Conjuntas nº 1.629/PR/2025 e nº 1.658/PR/2025)."
+    },
+    {
+      "id": "tjmg-pc-1798-2026-feriado-forense-jan",
+      "nome": "Feriado Forense de janeiro no TJMG (Portaria Conjunta 1.798/PR/2026)",
+      "regra": {
+        "tipo": "intervalo_anual",
+        "inicio_mes": 1,
+        "inicio_dia": 1,
+        "fim_mes": 1,
+        "fim_dia": 6
+      },
+      "abrangencia": {
+        "escopo": "tribunal",
+        "codigo": "TJMG"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:minas.gerais:tribunal.justica:portaria.conjunta:2026;1798",
+        "artigo": "art. 1º",
+        "link_oficial": "https://www.tjmg.jus.br/portal-tjmg/informes/calendario-de-feriados-em-2026-suspensoes-de-expediente-8ACC82199D7078B3019D8C7151B001C9-00.htm",
+        "trecho": "1º a 6 de janeiro: Feriado Forense",
+        "sha256_trecho": "a55d66920b6dbd917ebdeee80202245a426eac15d394fa592be2b138b6d1f407",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2026-01-01",
+      "vigente_ate": "2026-01-06",
+      "observacao": "Informe oficial TJMG referente à Portaria Conjunta 1.798/PR/2026."
+    },
+    {
+      "id": "tjmg-pc-1798-2026-carnaval",
+      "nome": "Carnaval e Quarta-feira de Cinzas no TJMG (Portaria Conjunta 1.798/PR/2026)",
+      "regra": {
+        "tipo": "intervalo_anual",
+        "inicio_mes": 2,
+        "inicio_dia": 16,
+        "fim_mes": 2,
+        "fim_dia": 18
+      },
+      "abrangencia": {
+        "escopo": "tribunal",
+        "codigo": "TJMG"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:minas.gerais:tribunal.justica:portaria.conjunta:2026;1798",
+        "artigo": "art. 1º",
+        "link_oficial": "https://www.tjmg.jus.br/portal-tjmg/informes/calendario-de-feriados-em-2026-suspensoes-de-expediente-8ACC82199D7078B3019D8C7151B001C9-00.htm",
+        "trecho": "16, 17 e 18 de fevereiro: Segunda e Terça-feira de Carnaval e Quarta-feira de Cinzas",
+        "sha256_trecho": "e01b587562858c1a9427a69439f646d46d3500d6411b51051a867a6d5487b3c8",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2026-02-16",
+      "vigente_ate": "2026-02-18",
+      "observacao": "Informe oficial TJMG referente à Portaria Conjunta 1.798/PR/2026."
+    },
+    {
+      "id": "tjmg-pc-1798-2026-semana-santa",
+      "nome": "Semana Santa no TJMG (Portaria Conjunta 1.798/PR/2026)",
+      "regra": {
+        "tipo": "intervalo_anual",
+        "inicio_mes": 4,
+        "inicio_dia": 1,
+        "fim_mes": 4,
+        "fim_dia": 3
+      },
+      "abrangencia": {
+        "escopo": "tribunal",
+        "codigo": "TJMG"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:minas.gerais:tribunal.justica:portaria.conjunta:2026;1798",
+        "artigo": "art. 1º",
+        "link_oficial": "https://www.tjmg.jus.br/portal-tjmg/informes/calendario-de-feriados-em-2026-suspensoes-de-expediente-8ACC82199D7078B3019D8C7151B001C9-00.htm",
+        "trecho": "1º, 2 e 3 de abril: Semana Santa",
+        "sha256_trecho": "506b5736b521743f9bd5f839f1ea85ad6b5d7610a54e1ef696ece85e70d441a3",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2026-04-01",
+      "vigente_ate": "2026-04-03",
+      "observacao": "Informe oficial TJMG referente à Portaria Conjunta 1.798/PR/2026."
+    },
+    {
+      "id": "tjmg-pc-1798-2026-suspensao-2026-04-20",
+      "nome": "Suspensão de expediente forense pré-Tiradentes no TJMG (Portaria Conjunta 1.798/PR/2026)",
+      "regra": {
+        "tipo": "data_unica",
+        "data": "2026-04-20"
+      },
+      "abrangencia": {
+        "escopo": "tribunal",
+        "codigo": "TJMG"
+      },
+      "tipo": "suspensao",
+      "norma": {
+        "urn_lexml": "urn:lex:br:minas.gerais:tribunal.justica:portaria.conjunta:2026;1798",
+        "artigo": "art. 1º",
+        "link_oficial": "https://www.tjmg.jus.br/portal-tjmg/informes/calendario-de-feriados-em-2026-suspensoes-de-expediente-8ACC82199D7078B3019D8C7151B001C9-00.htm",
+        "trecho": "Suspensões de expediente Fica suspenso o expediente forense, nos seguintes dias: 7 e 20 de janeiro de 2026 20 de abril de 2026",
+        "sha256_trecho": "4c1e41b981b7487be4fc3656bef016e8dabc97285a3b3f42b4be4a88ae9bdd9a",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2026-04-20",
+      "vigente_ate": "2026-04-20",
+      "observacao": "Informe oficial TJMG referente à Portaria Conjunta 1.798/PR/2026."
+    },
+    {
+      "id": "tjmg-pc-1798-2026-servidor-publico",
+      "nome": "Dia do Funcionário Público em Minas Gerais no TJMG (Portaria Conjunta 1.798/PR/2026)",
+      "regra": {
+        "tipo": "data_unica",
+        "data": "2026-10-30"
+      },
+      "abrangencia": {
+        "escopo": "tribunal",
+        "codigo": "TJMG"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:minas.gerais:tribunal.justica:portaria.conjunta:2026;1798",
+        "artigo": "art. 1º",
+        "link_oficial": "https://www.tjmg.jus.br/portal-tjmg/informes/calendario-de-feriados-em-2026-suspensoes-de-expediente-8ACC82199D7078B3019D8C7151B001C9-00.htm",
+        "trecho": "30 de outubro: dia em que se comemora, no estado de Minas Gerais, o Dia do Funcionário Público",
+        "sha256_trecho": "c343f55cfc5bd7e822caabd0591232b7c47a3054d1bf25ca9c44782a673a68bb",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2026-10-30",
+      "vigente_ate": "2026-10-30",
+      "observacao": "Informe oficial TJMG referente à Portaria Conjunta 1.798/PR/2026."
+    },
+    {
+      "id": "tjmg-pc-1798-2026-suspensao-2026-12-07",
+      "nome": "Suspensão de expediente forense pré-Dia da Justiça no TJMG (Portaria Conjunta 1.798/PR/2026)",
+      "regra": {
+        "tipo": "data_unica",
+        "data": "2026-12-07"
+      },
+      "abrangencia": {
+        "escopo": "tribunal",
+        "codigo": "TJMG"
+      },
+      "tipo": "suspensao",
+      "norma": {
+        "urn_lexml": "urn:lex:br:minas.gerais:tribunal.justica:portaria.conjunta:2026;1798",
+        "artigo": "art. 1º",
+        "link_oficial": "https://www.tjmg.jus.br/portal-tjmg/informes/calendario-de-feriados-em-2026-suspensoes-de-expediente-8ACC82199D7078B3019D8C7151B001C9-00.htm",
+        "trecho": "Suspensões de expediente Fica suspenso o expediente forense, nos seguintes dias: 7 e 20 de janeiro de 2026 20 de abril de 2026 5 de junho de 2026 nas comarcas onde o dia de \"Corpus Christi\" for feriado municipal no respectivo município-sede 7 de dezembro de 2026",
+        "sha256_trecho": "7aec8f8807aad9baaa5aa9b70d33e015fdcd3796c357d2f14edd8c11f4993902",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2026-12-07",
+      "vigente_ate": "2026-12-07",
+      "observacao": "Informe oficial TJMG referente à Portaria Conjunta 1.798/PR/2026."
+    },
+    {
+      "id": "tjmg-pc-1798-2026-dia-da-justica",
+      "nome": "Dia da Justiça no TJMG (Portaria Conjunta 1.798/PR/2026)",
+      "regra": {
+        "tipo": "data_unica",
+        "data": "2026-12-08"
+      },
+      "abrangencia": {
+        "escopo": "tribunal",
+        "codigo": "TJMG"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:minas.gerais:tribunal.justica:portaria.conjunta:2026;1798",
+        "artigo": "art. 1º",
+        "link_oficial": "https://www.tjmg.jus.br/portal-tjmg/informes/calendario-de-feriados-em-2026-suspensoes-de-expediente-8ACC82199D7078B3019D8C7151B001C9-00.htm",
+        "trecho": "8 de dezembro: Dia da Justiça",
+        "sha256_trecho": "6f96058acfea3c3767ff9b97f8d40130cbbca665777274cd8238ac5910f8fe17",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2026-12-08",
+      "vigente_ate": "2026-12-08",
+      "observacao": "Informe oficial TJMG referente à Portaria Conjunta 1.798/PR/2026."
+    },
+    {
+      "id": "tjmg-pc-1798-2026-feriado-forense-dez",
+      "nome": "Feriado Forense de dezembro no TJMG (Portaria Conjunta 1.798/PR/2026)",
+      "regra": {
+        "tipo": "intervalo_anual",
+        "inicio_mes": 12,
+        "inicio_dia": 20,
+        "fim_mes": 12,
+        "fim_dia": 31
+      },
+      "abrangencia": {
+        "escopo": "tribunal",
+        "codigo": "TJMG"
+      },
+      "tipo": "recesso",
+      "norma": {
+        "urn_lexml": "urn:lex:br:minas.gerais:tribunal.justica:portaria.conjunta:2026;1798",
+        "artigo": "art. 1º",
+        "link_oficial": "https://www.tjmg.jus.br/portal-tjmg/informes/calendario-de-feriados-em-2026-suspensoes-de-expediente-8ACC82199D7078B3019D8C7151B001C9-00.htm",
+        "trecho": "20 a 31 de dezembro: Feriado Forense",
+        "sha256_trecho": "a782b89b5c12694b3b3fafc298ba931f977398de92dcb3511dddefaaf7876ce3",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2026-12-20",
+      "vigente_ate": "2026-12-31",
+      "observacao": "Informe oficial TJMG referente à Portaria Conjunta 1.798/PR/2026."
+    },
+    {
+      "id": "trf1-portaria-presi-5-2026-carnaval",
+      "nome": "TRF1 — Portaria PRESI 5/2026 (art. 1º, II)",
+      "regra": {
+        "tipo": "intervalo_anual",
+        "inicio_mes": 2,
+        "inicio_dia": 16,
+        "fim_mes": 2,
+        "fim_dia": 17
+      },
+      "abrangencia": {
+        "escopo": "tribunal",
+        "codigo": "TRF1"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:tribunal.regional.federal.1.regiao:portaria:2026;5",
+        "artigo": "art. 1º, II",
+        "link_oficial": "https://www.trf1.jus.br/trf1/avisos/divulgados-os-feriados-nacionais-e-os-pontos-facultativos-no-ambito-da-1-regiao-em-2026",
+        "trecho": "II – 16 e 17 de fevereiro, Carnaval, feriado (art. 62, inc. III, daLei 5.010, de 30 de maio de 1966);",
+        "sha256_trecho": "84d752cd03a51073e296c793f4962fa984be68eafc67ee098e5e72518d6ccf18",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2026-02-16",
+      "vigente_ate": "2026-02-17",
+      "observacao": "Íntegra da Portaria PRESI 5/2026 publicada no portal oficial do TRF1."
+    },
+    {
+      "id": "trf1-portaria-presi-5-2026-semana-santa",
+      "nome": "TRF1 — Portaria PRESI 5/2026 (art. 1º, IV)",
+      "regra": {
+        "tipo": "intervalo_anual",
+        "inicio_mes": 4,
+        "inicio_dia": 1,
+        "fim_mes": 4,
+        "fim_dia": 3
+      },
+      "abrangencia": {
+        "escopo": "tribunal",
+        "codigo": "TRF1"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:tribunal.regional.federal.1.regiao:portaria:2026;5",
+        "artigo": "art. 1º, IV",
+        "link_oficial": "https://www.trf1.jus.br/trf1/avisos/divulgados-os-feriados-nacionais-e-os-pontos-facultativos-no-ambito-da-1-regiao-em-2026",
+        "trecho": "IV – 1º a 3 de abril, Semana Santa, feriado (art. 62, inc. II, daLei 5.010, de 30 de maio de 1966);",
+        "sha256_trecho": "fb4d0c0e32b7fedd6415bde65ba87a73e998dc7f47d2944f5b4ae8a907bcde63",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2026-04-01",
+      "vigente_ate": "2026-04-03",
+      "observacao": "Íntegra da Portaria PRESI 5/2026 publicada no portal oficial do TRF1."
+    },
+    {
+      "id": "trf1-portaria-presi-5-2026-pf-2026-04-20",
+      "nome": "TRF1 — Portaria PRESI 5/2026 (art. 1º, V)",
+      "regra": {
+        "tipo": "data_unica",
+        "data": "2026-04-20"
+      },
+      "abrangencia": {
+        "escopo": "tribunal",
+        "codigo": "TRF1"
+      },
+      "tipo": "ponto_facultativo",
+      "norma": {
+        "urn_lexml": "urn:lex:br:tribunal.regional.federal.1.regiao:portaria:2026;5",
+        "artigo": "art. 1º, V",
+        "link_oficial": "https://www.trf1.jus.br/trf1/avisos/divulgados-os-feriados-nacionais-e-os-pontos-facultativos-no-ambito-da-1-regiao-em-2026",
+        "trecho": "V – 20 de abril, ponto facultativo;",
+        "sha256_trecho": "8792b2c6a8cabc49f539fb3428e9046efd0512253f4b9f6e261c5e8ee9b6d92e",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2026-04-20",
+      "vigente_ate": "2026-04-20",
+      "observacao": "Íntegra da Portaria PRESI 5/2026 publicada no portal oficial do TRF1."
+    },
+    {
+      "id": "trf1-portaria-presi-5-2026-corpus-christi-2026-06-04",
+      "nome": "TRF1 — Portaria PRESI 5/2026 (art. 1º, VIII)",
+      "regra": {
+        "tipo": "data_unica",
+        "data": "2026-06-04"
+      },
+      "abrangencia": {
+        "escopo": "tribunal",
+        "codigo": "TRF1"
+      },
+      "tipo": "ponto_facultativo",
+      "norma": {
+        "urn_lexml": "urn:lex:br:tribunal.regional.federal.1.regiao:portaria:2026;5",
+        "artigo": "art. 1º, VIII",
+        "link_oficial": "https://www.trf1.jus.br/trf1/avisos/divulgados-os-feriados-nacionais-e-os-pontos-facultativos-no-ambito-da-1-regiao-em-2026",
+        "trecho": "VIII – 4 de junho, Corpus Christi, ponto facultativo;",
+        "sha256_trecho": "e6c5e4c2f71575e6834fd7e1f68950bc74d4397a2897ac961d0cf9b2ad194383",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2026-06-04",
+      "vigente_ate": "2026-06-04",
+      "observacao": "Íntegra da Portaria PRESI 5/2026 publicada no portal oficial do TRF1."
+    },
+    {
+      "id": "trf1-portaria-presi-5-2026-pf-2026-06-05",
+      "nome": "TRF1 — Portaria PRESI 5/2026 (art. 1º, IX)",
+      "regra": {
+        "tipo": "data_unica",
+        "data": "2026-06-05"
+      },
+      "abrangencia": {
+        "escopo": "tribunal",
+        "codigo": "TRF1"
+      },
+      "tipo": "ponto_facultativo",
+      "norma": {
+        "urn_lexml": "urn:lex:br:tribunal.regional.federal.1.regiao:portaria:2026;5",
+        "artigo": "art. 1º, IX",
+        "link_oficial": "https://www.trf1.jus.br/trf1/avisos/divulgados-os-feriados-nacionais-e-os-pontos-facultativos-no-ambito-da-1-regiao-em-2026",
+        "trecho": "IX – 5 de junho, ponto facultativo;",
+        "sha256_trecho": "ab97017250ba48d466ccbc42e20c7a9efdd8686cfa93ae3785dd1977242d35fa",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2026-06-05",
+      "vigente_ate": "2026-06-05",
+      "observacao": "Íntegra da Portaria PRESI 5/2026 publicada no portal oficial do TRF1."
+    },
+    {
+      "id": "trf1-portaria-presi-5-2026-pf-2026-08-10",
+      "nome": "TRF1 — Portaria PRESI 5/2026 (art. 1º, X)",
+      "regra": {
+        "tipo": "data_unica",
+        "data": "2026-08-10"
+      },
+      "abrangencia": {
+        "escopo": "tribunal",
+        "codigo": "TRF1"
+      },
+      "tipo": "ponto_facultativo",
+      "norma": {
+        "urn_lexml": "urn:lex:br:tribunal.regional.federal.1.regiao:portaria:2026;5",
+        "artigo": "art. 1º, X",
+        "link_oficial": "https://www.trf1.jus.br/trf1/avisos/divulgados-os-feriados-nacionais-e-os-pontos-facultativos-no-ambito-da-1-regiao-em-2026",
+        "trecho": "X – 10 de agosto, ponto facultativo;",
+        "sha256_trecho": "061d70a7cde965c6a360836665cb4b7c88928143cd3b00df8fea047fd06efc76",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2026-08-10",
+      "vigente_ate": "2026-08-10",
+      "observacao": "Íntegra da Portaria PRESI 5/2026 publicada no portal oficial do TRF1."
+    },
+    {
+      "id": "trf1-portaria-presi-5-2026-dia-direito-2026-08-11",
+      "nome": "TRF1 — Portaria PRESI 5/2026 (art. 1º, XI)",
+      "regra": {
+        "tipo": "data_unica",
+        "data": "2026-08-11"
+      },
+      "abrangencia": {
+        "escopo": "tribunal",
+        "codigo": "TRF1"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:tribunal.regional.federal.1.regiao:portaria:2026;5",
+        "artigo": "art. 1º, XI",
+        "link_oficial": "https://www.trf1.jus.br/trf1/avisos/divulgados-os-feriados-nacionais-e-os-pontos-facultativos-no-ambito-da-1-regiao-em-2026",
+        "trecho": "XI – 11 de agosto, Dia do Direito, feriado (art. 62, inc. IV, daLei 5.010, de 30 de maio de 1966))",
+        "sha256_trecho": "bd812946951c1617d5564d66c02ef5818476e90faff032e87417117a5dcf8998",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2026-08-11",
+      "vigente_ate": "2026-08-11",
+      "observacao": "Íntegra da Portaria PRESI 5/2026 publicada no portal oficial do TRF1."
+    },
+    {
+      "id": "trf1-portaria-presi-5-2026-servidor-2026-10-30",
+      "nome": "TRF1 — Portaria PRESI 5/2026 (art. 1º, XIV)",
+      "regra": {
+        "tipo": "data_unica",
+        "data": "2026-10-30"
+      },
+      "abrangencia": {
+        "escopo": "tribunal",
+        "codigo": "TRF1"
+      },
+      "tipo": "ponto_facultativo",
+      "norma": {
+        "urn_lexml": "urn:lex:br:tribunal.regional.federal.1.regiao:portaria:2026;5",
+        "artigo": "art. 1º, XIV",
+        "link_oficial": "https://www.trf1.jus.br/trf1/avisos/divulgados-os-feriados-nacionais-e-os-pontos-facultativos-no-ambito-da-1-regiao-em-2026",
+        "trecho": "XIV – 30 de outubro, em razão da transferência do ponto facultativo do dia 28 de outubro - Dia do Servidor Público (art. 236 da Lei 8.112, de 11 de dezembro de 1990);",
+        "sha256_trecho": "c95fc3efdd8a74af27a9e4748479b498d553eca16e0ba109cd81e7f1597c2055",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2026-10-30",
+      "vigente_ate": "2026-10-30",
+      "observacao": "Íntegra da Portaria PRESI 5/2026 publicada no portal oficial do TRF1."
+    },
+    {
+      "id": "trf1-portaria-presi-5-2026-pf-2026-12-07",
+      "nome": "TRF1 — Portaria PRESI 5/2026 (art. 1º, XIX)",
+      "regra": {
+        "tipo": "data_unica",
+        "data": "2026-12-07"
+      },
+      "abrangencia": {
+        "escopo": "tribunal",
+        "codigo": "TRF1"
+      },
+      "tipo": "ponto_facultativo",
+      "norma": {
+        "urn_lexml": "urn:lex:br:tribunal.regional.federal.1.regiao:portaria:2026;5",
+        "artigo": "art. 1º, XIX",
+        "link_oficial": "https://www.trf1.jus.br/trf1/avisos/divulgados-os-feriados-nacionais-e-os-pontos-facultativos-no-ambito-da-1-regiao-em-2026",
+        "trecho": "XIX – 7 de dezembro, ponto facultativo;",
+        "sha256_trecho": "ad9a29c280c7539de80a4a4f1cb3d3d408e0a849c50b7199c5978ac5d3b4a59c",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2026-12-07",
+      "vigente_ate": "2026-12-07",
+      "observacao": "Íntegra da Portaria PRESI 5/2026 publicada no portal oficial do TRF1."
+    },
+    {
+      "id": "trf1-portaria-presi-5-2026-dia-justica-2026-12-08",
+      "nome": "TRF1 — Portaria PRESI 5/2026 (art. 1º, XX)",
+      "regra": {
+        "tipo": "data_unica",
+        "data": "2026-12-08"
+      },
+      "abrangencia": {
+        "escopo": "tribunal",
+        "codigo": "TRF1"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:tribunal.regional.federal.1.regiao:portaria:2026;5",
+        "artigo": "art. 1º, XX",
+        "link_oficial": "https://www.trf1.jus.br/trf1/avisos/divulgados-os-feriados-nacionais-e-os-pontos-facultativos-no-ambito-da-1-regiao-em-2026",
+        "trecho": "XX – 8 de dezembro, Dia da Justiça, feriado (art. 62, inc. IV, da Lei 5.010, de 30 de maio de 1966);",
+        "sha256_trecho": "121095bf7eb7ddcfab10e456bc6486c405172629bfb3a875fda458217672b661",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2026-12-08",
+      "vigente_ate": "2026-12-08",
+      "observacao": "Íntegra da Portaria PRESI 5/2026 publicada no portal oficial do TRF1."
+    },
+    {
+      "id": "trf1-portaria-presi-5-2026-recesso-2026-2027",
+      "nome": "TRF1 — Portaria PRESI 5/2026 (art. 1º, XXI)",
+      "regra": {
+        "tipo": "intervalo_anual",
+        "inicio_mes": 12,
+        "inicio_dia": 20,
+        "fim_mes": 1,
+        "fim_dia": 6
+      },
+      "abrangencia": {
+        "escopo": "tribunal",
+        "codigo": "TRF1"
+      },
+      "tipo": "recesso",
+      "norma": {
+        "urn_lexml": "urn:lex:br:tribunal.regional.federal.1.regiao:portaria:2026;5",
+        "artigo": "art. 1º, XXI",
+        "link_oficial": "https://www.trf1.jus.br/trf1/avisos/divulgados-os-feriados-nacionais-e-os-pontos-facultativos-no-ambito-da-1-regiao-em-2026",
+        "trecho": "XXI – 20 de dezembro de 2026 a 6 de janeiro de 2027 , recesso forense (art. 62, inc. I, da Lei 5.010, de 30 de maio de 1966);",
+        "sha256_trecho": "955b47920147e17d8445fcabfdf5d398bff159b1b2fd1d53aa99ce873042b231",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2026-12-20",
+      "vigente_ate": "2027-01-06",
+      "observacao": "Íntegra da Portaria PRESI 5/2026 publicada no portal oficial do TRF1."
+    },
+    {
+      "id": "trf2-2025-12-20-recesso-judiciario-2025-2026-20",
+      "nome": "TRF2 — Recesso judiciário 2025 / 2026 - 20/12/2025 a 06/01/2026",
+      "regra": {
+        "tipo": "intervalo_anual",
+        "inicio_mes": 12,
+        "inicio_dia": 20,
+        "fim_mes": 1,
+        "fim_dia": 6
+      },
+      "abrangencia": {
+        "escopo": "tribunal",
+        "codigo": "TRF2"
+      },
+      "tipo": "recesso",
+      "norma": {
+        "urn_lexml": "urn:lex:br:federal:lei:1966-05-30;5010",
+        "artigo": "tabela de prazos suspensos",
+        "link_oficial": "https://www.trf2.jus.br/trf2/atendimento/prazos-suspensos-feriados",
+        "trecho": "Sáb, 20/Dez a Ter, 06/Jan | Recesso judiciário 2025 / 2026 - 20/12/2025 a 06/01/2026 | Nacional | Recesso – Art. 62, I, da Lei nº 5.010/1966",
+        "sha256_trecho": "6949acd2660fac189b1703e9a7d9e2f9c513ed5748c22e992a28e0e7010c3e4d",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2025-12-20",
+      "vigente_ate": "2026-01-06",
+      "observacao": "Extraído da tabela oficial do TRF2 (Recesso – Art. 62, I, da Lei nº 5.010/1966)."
+    },
+    {
+      "id": "trf2-2026-02-16-carnaval-feriado-na-justica-fede",
+      "nome": "TRF2 — Carnaval - Feriado na Justiça Federal",
+      "regra": {
+        "tipo": "intervalo_anual",
+        "inicio_mes": 2,
+        "inicio_dia": 16,
+        "fim_mes": 2,
+        "fim_dia": 17
+      },
+      "abrangencia": {
+        "escopo": "tribunal",
+        "codigo": "TRF2"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:tribunal.regional.federal.2.regiao:portaria:2025-12-02;843",
+        "artigo": "tabela de prazos suspensos",
+        "link_oficial": "https://www.trf2.jus.br/trf2/atendimento/prazos-suspensos-feriados",
+        "trecho": "Seg, 16/Fev a Ter, 17/Fev | Carnaval - Feriado na Justiça Federal | Nacional | PORTARIA PRES/TRF2 Nº 843, DE 02 DE DEZEMBRO DE 2025 , PORTARIA PRES/TRF2 Nº 844, DE 02 DE DEZEMBRO DE 2025",
+        "sha256_trecho": "b0a806b6f8e0b3856afac33964f61da2ae8574bc8e53aa2291469b863fb5a8f0",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2026-02-16",
+      "vigente_ate": "2026-02-17",
+      "observacao": "Extraído da tabela oficial do TRF2 (PORTARIA PRES/TRF2 Nº 843, DE 02 DE DEZEMBRO DE 2025 , PORTARIA PRES/TRF2 Nº 844, DE 02 DE DEZEMBRO DE 2025)."
+    },
+    {
+      "id": "trf2-2026-04-01-semana-santa-feriado-na-justica",
+      "nome": "TRF2 — Semana Santa - Feriado na Justiça Federal",
+      "regra": {
+        "tipo": "intervalo_anual",
+        "inicio_mes": 4,
+        "inicio_dia": 1,
+        "fim_mes": 4,
+        "fim_dia": 3
+      },
+      "abrangencia": {
+        "escopo": "tribunal",
+        "codigo": "TRF2"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:tribunal.regional.federal.2.regiao:portaria:2025-12-02;843",
+        "artigo": "tabela de prazos suspensos",
+        "link_oficial": "https://www.trf2.jus.br/trf2/atendimento/prazos-suspensos-feriados",
+        "trecho": "Qua, 01/Abr a Sex, 03/Abr | Semana Santa - Feriado na Justiça Federal | Nacional | PORTARIA PRES/TRF2 Nº 843, DE 02 DE DEZEMBRO DE 2025 , PORTARIA PRES/TRF2 Nº 844, de 02 de dezembro de 2025",
+        "sha256_trecho": "4d8355c0c05873c6bf56f010ff33737f653192627dddde8fb8d5e3ee857d0128",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2026-04-01",
+      "vigente_ate": "2026-04-03",
+      "observacao": "Extraído da tabela oficial do TRF2 (PORTARIA PRES/TRF2 Nº 843, DE 02 DE DEZEMBRO DE 2025 , PORTARIA PRES/TRF2 Nº 844, de 02 de dezembro de 2025)."
+    },
+    {
+      "id": "trf2-2026-04-20-ponto-facultativo",
+      "nome": "TRF2 — Ponto Facultativo",
+      "regra": {
+        "tipo": "data_unica",
+        "data": "2026-04-20"
+      },
+      "abrangencia": {
+        "escopo": "tribunal",
+        "codigo": "TRF2"
+      },
+      "tipo": "ponto_facultativo",
+      "norma": {
+        "urn_lexml": "urn:lex:br:tribunal.regional.federal.2.regiao:portaria:2026-01-21;30",
+        "artigo": "tabela de prazos suspensos",
+        "link_oficial": "https://www.trf2.jus.br/trf2/atendimento/prazos-suspensos-feriados",
+        "trecho": "Seg, 20/Abr | Ponto Facultativo | Estadual | PORTARIA PRES/TRF2 Nº 30, de 21 de janeiro de 2026 , PORTARIA PRES/TRF2 Nº 31, de 21 de janeiro de 2026",
+        "sha256_trecho": "a867ca9b824704fcb4d2a34f937489b0311cfad50ec089254441c18291a9fa5b",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2026-04-20",
+      "vigente_ate": "2026-04-20",
+      "observacao": "Extraído da tabela oficial do TRF2 (PORTARIA PRES/TRF2 Nº 30, de 21 de janeiro de 2026 , PORTARIA PRES/TRF2 Nº 31, de 21 de janeiro de 2026)."
+    },
+    {
+      "id": "trf2-2026-04-21-tiradentes",
+      "nome": "TRF2 — Tiradentes",
+      "regra": {
+        "tipo": "data_unica",
+        "data": "2026-04-21"
+      },
+      "abrangencia": {
+        "escopo": "tribunal",
+        "codigo": "TRF2"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:tribunal.regional.federal.2.regiao:portaria:2025-12-02;843",
+        "artigo": "tabela de prazos suspensos",
+        "link_oficial": "https://www.trf2.jus.br/trf2/atendimento/prazos-suspensos-feriados",
+        "trecho": "Ter, 21/Abr | Tiradentes | Nacional | PORTARIA PRES/TRF2 Nº 843, de 02 de dezembro de 2025 , PORTARIA PRES/TRF2 Nº 844, de 02 de dezembro de 2025",
+        "sha256_trecho": "17dcd12b21b7c8a830c206a180fc4b7795b085196ab78dd8fe3bccbc32ce04c5",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2026-04-21",
+      "vigente_ate": "2026-04-21",
+      "observacao": "Extraído da tabela oficial do TRF2 (PORTARIA PRES/TRF2 Nº 843, de 02 de dezembro de 2025 , PORTARIA PRES/TRF2 Nº 844, de 02 de dezembro de 2025)."
+    },
+    {
+      "id": "trf2-2026-05-01-dia-mundial-do-trabalho",
+      "nome": "TRF2 — Dia Mundial do Trabalho",
+      "regra": {
+        "tipo": "data_unica",
+        "data": "2026-05-01"
+      },
+      "abrangencia": {
+        "escopo": "tribunal",
+        "codigo": "TRF2"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:tribunal.regional.federal.2.regiao:portaria:2025-12-02;843",
+        "artigo": "tabela de prazos suspensos",
+        "link_oficial": "https://www.trf2.jus.br/trf2/atendimento/prazos-suspensos-feriados",
+        "trecho": "Sex, 01/Mai | Dia Mundial do Trabalho | Nacional | PORTARIA PRES/TRF2 Nº 843, de 02 de dezembro de 2025 , PORTARIA PRES/TRF2 Nº 844, de 02 de dezembro de 2025",
+        "sha256_trecho": "25b913a4cd77143e79e47c8f4a6803d6ef8944bc8fbc71e2161c875345be97fd",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2026-05-01",
+      "vigente_ate": "2026-05-01",
+      "observacao": "Extraído da tabela oficial do TRF2 (PORTARIA PRES/TRF2 Nº 843, de 02 de dezembro de 2025 , PORTARIA PRES/TRF2 Nº 844, de 02 de dezembro de 2025)."
+    },
+    {
+      "id": "trf2-2026-06-04-corpus-christi-ponto-facultativo",
+      "nome": "TRF2 — Corpus Christi - Ponto Facultativo",
+      "regra": {
+        "tipo": "data_unica",
+        "data": "2026-06-04"
+      },
+      "abrangencia": {
+        "escopo": "tribunal",
+        "codigo": "TRF2"
+      },
+      "tipo": "ponto_facultativo",
+      "norma": {
+        "urn_lexml": "urn:lex:br:tribunal.regional.federal.2.regiao:portaria:2025-12-02;843",
+        "artigo": "tabela de prazos suspensos",
+        "link_oficial": "https://www.trf2.jus.br/trf2/atendimento/prazos-suspensos-feriados",
+        "trecho": "Qui, 04/Jun | Corpus Christi - Ponto Facultativo | Nacional | PORTARIA PRES/TRF2 Nº 843, DE 02 DE DEZEMBRO DE 2025 , PORTARIA PRES/TRF2 Nº 844, de 02 de dezembro de 2025",
+        "sha256_trecho": "17d8b271f259de5c3a8145ddd8c29c9b0ee642ca83021c2bf5bfdcdb8c17d243",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2026-06-04",
+      "vigente_ate": "2026-06-04",
+      "observacao": "Extraído da tabela oficial do TRF2 (PORTARIA PRES/TRF2 Nº 843, DE 02 DE DEZEMBRO DE 2025 , PORTARIA PRES/TRF2 Nº 844, de 02 de dezembro de 2025)."
+    },
+    {
+      "id": "trf2-2026-06-05-ponto-facultativo",
+      "nome": "TRF2 — Ponto Facultativo",
+      "regra": {
+        "tipo": "data_unica",
+        "data": "2026-06-05"
+      },
+      "abrangencia": {
+        "escopo": "tribunal",
+        "codigo": "TRF2"
+      },
+      "tipo": "ponto_facultativo",
+      "norma": {
+        "urn_lexml": "urn:lex:br:tribunal.regional.federal.2.regiao:portaria:2026-01-21;30",
+        "artigo": "tabela de prazos suspensos",
+        "link_oficial": "https://www.trf2.jus.br/trf2/atendimento/prazos-suspensos-feriados",
+        "trecho": "Sex, 05/Jun | Ponto Facultativo | Estadual | PORTARIA PRES/TRF2 Nº 30, de 21 de janeiro de 2026PORTARIA PRES/TRF2 Nº 31, de 21 de janeiro de 2026 SEI_1551200_Portaria_PRES_31_0.pdf",
+        "sha256_trecho": "90cb968db03852da61247767bfd4ead8498eff1a410cb353381f2616d4e3709c",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2026-06-05",
+      "vigente_ate": "2026-06-05",
+      "observacao": "Extraído da tabela oficial do TRF2 (PORTARIA PRES/TRF2 Nº 30, de 21 de janeiro de 2026PORTARIA PRES/TRF2 Nº 31, de 21 de janeiro de 2026 SEI_1551200_Portaria_PRES_31_0.pdf)."
+    },
+    {
+      "id": "trf2-2026-06-29-suspensao-do-expediente",
+      "nome": "TRF2 — Suspensão do expediente",
+      "regra": {
+        "tipo": "data_unica",
+        "data": "2026-06-29"
+      },
+      "abrangencia": {
+        "escopo": "tribunal",
+        "codigo": "TRF2"
+      },
+      "tipo": "suspensao",
+      "norma": {
+        "urn_lexml": "urn:lex:br:tribunal.regional.federal.2.regiao:portaria:2026-06-24;338",
+        "artigo": "tabela de prazos suspensos",
+        "link_oficial": "https://www.trf2.jus.br/trf2/atendimento/prazos-suspensos-feriados",
+        "trecho": "Seg, 29/Jun | Suspensão do expediente | Estadual | Portaria PRES/TRF2 Nº 338, de 24 de junho de 2026",
+        "sha256_trecho": "d96344736a25b0f1aefa7327157637efdf715d2762cab064d8ae02cd689ee355",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2026-06-29",
+      "vigente_ate": "2026-06-29",
+      "observacao": "Extraído da tabela oficial do TRF2 (Portaria PRES/TRF2 Nº 338, de 24 de junho de 2026)."
+    },
+    {
+      "id": "trf2-2026-08-10-ponto-facultativo",
+      "nome": "TRF2 — Ponto Facultativo",
+      "regra": {
+        "tipo": "data_unica",
+        "data": "2026-08-10"
+      },
+      "abrangencia": {
+        "escopo": "tribunal",
+        "codigo": "TRF2"
+      },
+      "tipo": "ponto_facultativo",
+      "norma": {
+        "urn_lexml": "urn:lex:br:tribunal.regional.federal.2.regiao:portaria:2026-01-21;30",
+        "artigo": "tabela de prazos suspensos",
+        "link_oficial": "https://www.trf2.jus.br/trf2/atendimento/prazos-suspensos-feriados",
+        "trecho": "Seg, 10/Ago | Ponto Facultativo | Estadual | PORTARIA PRES/TRF2 Nº 30, de 21 de janeiro de 2026PORTARIA PRES/TRF2 Nº 31, de 21 de janeiro de 2026 SEI_1551200_Portaria_PRES_31_1.pdf",
+        "sha256_trecho": "4adb395dd3fa0ae4b9629fea4515c4178f929d32ed5ff26cf667912ffae14cda",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2026-08-10",
+      "vigente_ate": "2026-08-10",
+      "observacao": "Extraído da tabela oficial do TRF2 (PORTARIA PRES/TRF2 Nº 30, de 21 de janeiro de 2026PORTARIA PRES/TRF2 Nº 31, de 21 de janeiro de 2026 SEI_1551200_Portaria_PRES_31_1.pdf)."
+    },
+    {
+      "id": "trf2-2026-08-11-dia-do-advogado",
+      "nome": "TRF2 — Dia do advogado",
+      "regra": {
+        "tipo": "data_unica",
+        "data": "2026-08-11"
+      },
+      "abrangencia": {
+        "escopo": "tribunal",
+        "codigo": "TRF2"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:tribunal.regional.federal.2.regiao:portaria:2026;0",
+        "artigo": "tabela de prazos suspensos",
+        "link_oficial": "https://www.trf2.jus.br/trf2/atendimento/prazos-suspensos-feriados",
+        "trecho": "Ter, 11/Ago | Dia do advogado | Nacional | PORTARIA PRES/TRF2 Nº 844, de 02 de dezembro de 2025",
+        "sha256_trecho": "295ee82fc356e49f0f822958f774f1cf5ab432a2ffaa82cebde96687ca2cd286",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2026-08-11",
+      "vigente_ate": "2026-08-11",
+      "observacao": "Extraído da tabela oficial do TRF2 (PORTARIA PRES/TRF2 Nº 844, de 02 de dezembro de 2025)."
+    },
+    {
+      "id": "trf2-2026-09-07-dia-da-independencia-do-brasil",
+      "nome": "TRF2 — Dia da Independência do Brasil",
+      "regra": {
+        "tipo": "data_unica",
+        "data": "2026-09-07"
+      },
+      "abrangencia": {
+        "escopo": "tribunal",
+        "codigo": "TRF2"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:tribunal.regional.federal.2.regiao:portaria:2025-12-02;843",
+        "artigo": "tabela de prazos suspensos",
+        "link_oficial": "https://www.trf2.jus.br/trf2/atendimento/prazos-suspensos-feriados",
+        "trecho": "Seg, 07/Set | Dia da Independência do Brasil | Nacional | PORTARIA PRES/TRF2 Nº 843, de 02 de dezembro de 2025 , PORTARIA PRES/TRF2 Nº 844, de 02 de dezembro de 2025",
+        "sha256_trecho": "b484ef2799ea244f86c236ba3b06ce85778d15926e72870b6abff1db69d39b6b",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2026-09-07",
+      "vigente_ate": "2026-09-07",
+      "observacao": "Extraído da tabela oficial do TRF2 (PORTARIA PRES/TRF2 Nº 843, de 02 de dezembro de 2025 , PORTARIA PRES/TRF2 Nº 844, de 02 de dezembro de 2025)."
+    },
+    {
+      "id": "trf2-2026-10-12-dia-de-nossa-senhora-aparecida",
+      "nome": "TRF2 — Dia de Nossa Senhora Aparecida",
+      "regra": {
+        "tipo": "data_unica",
+        "data": "2026-10-12"
+      },
+      "abrangencia": {
+        "escopo": "tribunal",
+        "codigo": "TRF2"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:tribunal.regional.federal.2.regiao:portaria:2025-12-02;843",
+        "artigo": "tabela de prazos suspensos",
+        "link_oficial": "https://www.trf2.jus.br/trf2/atendimento/prazos-suspensos-feriados",
+        "trecho": "Seg, 12/Out | Dia de Nossa Senhora Aparecida | Nacional | PORTARIA PRES/TRF2 Nº 843, de 02 de dezembro de 2025 , PORTARIA PRES/TRF2 Nº 844, de 02 de dezembro de 2025",
+        "sha256_trecho": "3c46f8779673efef0f7e24f638c883471d7905214aee3689d6e27aebb116039b",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2026-10-12",
+      "vigente_ate": "2026-10-12",
+      "observacao": "Extraído da tabela oficial do TRF2 (PORTARIA PRES/TRF2 Nº 843, de 02 de dezembro de 2025 , PORTARIA PRES/TRF2 Nº 844, de 02 de dezembro de 2025)."
+    },
+    {
+      "id": "trf2-2026-10-30-dia-do-servidor-publico-ponto-fa",
+      "nome": "TRF2 — Dia do Servidor Público - Ponto Facultativo",
+      "regra": {
+        "tipo": "data_unica",
+        "data": "2026-10-30"
+      },
+      "abrangencia": {
+        "escopo": "tribunal",
+        "codigo": "TRF2"
+      },
+      "tipo": "ponto_facultativo",
+      "norma": {
+        "urn_lexml": "urn:lex:br:tribunal.regional.federal.2.regiao:portaria:2026-01-21;30",
+        "artigo": "tabela de prazos suspensos",
+        "link_oficial": "https://www.trf2.jus.br/trf2/atendimento/prazos-suspensos-feriados",
+        "trecho": "Sex, 30/Out | Dia do Servidor Público - Ponto Facultativo | Nacional | PORTARIA PRES/TRF2 Nº 30, de 21 de janeiro de 2026PORTARIA PRES/TRF2 Nº 31, de 21 de janeiro de 2026 PORTARIA PRES/TRF2 Nº 844, de 02 de dezembro de 2025",
+        "sha256_trecho": "04bebd64a340f1e438d96cbf086f69991f5a27123bced5a9e028f0f2c35f3790",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2026-10-30",
+      "vigente_ate": "2026-10-30",
+      "observacao": "Extraído da tabela oficial do TRF2 (PORTARIA PRES/TRF2 Nº 30, de 21 de janeiro de 2026PORTARIA PRES/TRF2 Nº 31, de 21 de janeiro de 2026 PORTARIA PRES/TRF2 Nº 844, de 02 de dezembro de 2025)."
+    },
+    {
+      "id": "trf2-2026-11-02-finados",
+      "nome": "TRF2 — Finados",
+      "regra": {
+        "tipo": "data_unica",
+        "data": "2026-11-02"
+      },
+      "abrangencia": {
+        "escopo": "tribunal",
+        "codigo": "TRF2"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:tribunal.regional.federal.2.regiao:portaria:2025-12-02;843",
+        "artigo": "tabela de prazos suspensos",
+        "link_oficial": "https://www.trf2.jus.br/trf2/atendimento/prazos-suspensos-feriados",
+        "trecho": "Seg, 02/Nov | Finados | Nacional | PORTARIA PRES/TRF2 Nº 843, de 02 de dezembro de 2025 , PORTARIA PRES/TRF2 Nº 844, de 02 de dezembro de 2025",
+        "sha256_trecho": "dd22ea62c5011365e5270e618c72979c21a965aee803626b76e1341e9a0f7f30",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2026-11-02",
+      "vigente_ate": "2026-11-02",
+      "observacao": "Extraído da tabela oficial do TRF2 (PORTARIA PRES/TRF2 Nº 843, de 02 de dezembro de 2025 , PORTARIA PRES/TRF2 Nº 844, de 02 de dezembro de 2025)."
+    },
+    {
+      "id": "trf2-2026-11-12-suspensao-dos-prazos-processuais",
+      "nome": "TRF2 — Suspensão dos prazos processuais em razão da instabilidade dos serviços da Microsoft.",
+      "regra": {
+        "tipo": "intervalo_anual",
+        "inicio_mes": 11,
+        "inicio_dia": 12,
+        "fim_mes": 11,
+        "fim_dia": 13
+      },
+      "abrangencia": {
+        "escopo": "tribunal",
+        "codigo": "TRF2"
+      },
+      "tipo": "suspensao",
+      "norma": {
+        "urn_lexml": "urn:lex:br:conselho.nacional.justica:portaria:2026-11-13;551",
+        "artigo": "tabela de prazos suspensos",
+        "link_oficial": "https://www.trf2.jus.br/trf2/atendimento/prazos-suspensos-feriados",
+        "trecho": "Qui, 12/Nov a Sex, 13/Nov | Suspensão dos prazos processuais em razão da instabilidade dos serviços da Microsoft. | Nacional | PORTARIA PRESIDÊNCIA Nº 551 DE 13 DE NOVEMBRO DE 2026 (CNJ)",
+        "sha256_trecho": "2d73db3d2dd371417a094e06c71f242c47d264b9cb85cf36d3410727b4586791",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2026-11-12",
+      "vigente_ate": "2026-11-13",
+      "observacao": "Extraído da tabela oficial do TRF2 (PORTARIA PRESIDÊNCIA Nº 551 DE 13 DE NOVEMBRO DE 2026 (CNJ))."
+    },
+    {
+      "id": "trf2-2026-11-20-dia-nacional-de-zumbi-e-da-consc",
+      "nome": "TRF2 — Dia Nacional de Zumbi e da Consciência Negra",
+      "regra": {
+        "tipo": "data_unica",
+        "data": "2026-11-20"
+      },
+      "abrangencia": {
+        "escopo": "tribunal",
+        "codigo": "TRF2"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:tribunal.regional.federal.2.regiao:portaria:2025-12-02;843",
+        "artigo": "tabela de prazos suspensos",
+        "link_oficial": "https://www.trf2.jus.br/trf2/atendimento/prazos-suspensos-feriados",
+        "trecho": "Sex, 20/Nov | Dia Nacional de Zumbi e da Consciência Negra | Nacional | PORTARIA PRES/TRF2 Nº 843, de 02 de dezembro de 2025 , PORTARIA PRES/TRF2 Nº 844, de 02 de dezembro de 2025",
+        "sha256_trecho": "b4228cf4178c3a61417df1e47b84fc59c394b9e4e8fe2b957496716f34549575",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2026-11-20",
+      "vigente_ate": "2026-11-20",
+      "observacao": "Extraído da tabela oficial do TRF2 (PORTARIA PRES/TRF2 Nº 843, de 02 de dezembro de 2025 , PORTARIA PRES/TRF2 Nº 844, de 02 de dezembro de 2025)."
+    },
+    {
+      "id": "trf2-2026-12-07-ponto-facultativo",
+      "nome": "TRF2 — Ponto Facultativo",
+      "regra": {
+        "tipo": "data_unica",
+        "data": "2026-12-07"
+      },
+      "abrangencia": {
+        "escopo": "tribunal",
+        "codigo": "TRF2"
+      },
+      "tipo": "ponto_facultativo",
+      "norma": {
+        "urn_lexml": "urn:lex:br:tribunal.regional.federal.2.regiao:portaria:2026-01-21;30",
+        "artigo": "tabela de prazos suspensos",
+        "link_oficial": "https://www.trf2.jus.br/trf2/atendimento/prazos-suspensos-feriados",
+        "trecho": "Seg, 07/Dez | Ponto Facultativo | Estadual | PORTARIA PRES/TRF2 Nº 30, de 21 de janeiro de 2026PORTARIA PRES/TRF2 Nº 31, de 21 de janeiro de 2026",
+        "sha256_trecho": "96044467d61cbc65cb136860e8fe983659f4eeb6649235a8e44daf5f8be51945",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2026-12-07",
+      "vigente_ate": "2026-12-07",
+      "observacao": "Extraído da tabela oficial do TRF2 (PORTARIA PRES/TRF2 Nº 30, de 21 de janeiro de 2026PORTARIA PRES/TRF2 Nº 31, de 21 de janeiro de 2026)."
+    },
+    {
+      "id": "trf2-2026-12-08-dia-da-justica-feriado-forense",
+      "nome": "TRF2 — Dia da Justiça Feriado Forense",
+      "regra": {
+        "tipo": "data_unica",
+        "data": "2026-12-08"
+      },
+      "abrangencia": {
+        "escopo": "tribunal",
+        "codigo": "TRF2"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:tribunal.regional.federal.2.regiao:portaria:2025-12-02;843",
+        "artigo": "tabela de prazos suspensos",
+        "link_oficial": "https://www.trf2.jus.br/trf2/atendimento/prazos-suspensos-feriados",
+        "trecho": "Ter, 08/Dez | Dia da Justiça Feriado Forense | Nacional | PORTARIA PRES/TRF2 Nº 843, de 02 de dezembro de 2025 , PORTARIA PRES/TRF2 Nº 844, de 02 de dezembro de 2025",
+        "sha256_trecho": "673082041e330d54f40fdb8343700337d5953c2f7e6cc3fb073a3a0ef05e3c6a",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2026-12-08",
+      "vigente_ate": "2026-12-08",
+      "observacao": "Extraído da tabela oficial do TRF2 (PORTARIA PRES/TRF2 Nº 843, de 02 de dezembro de 2025 , PORTARIA PRES/TRF2 Nº 844, de 02 de dezembro de 2025)."
+    },
+    {
+      "id": "trf2-2026-12-25-natal",
+      "nome": "TRF2 — Natal",
+      "regra": {
+        "tipo": "data_unica",
+        "data": "2026-12-25"
+      },
+      "abrangencia": {
+        "escopo": "tribunal",
+        "codigo": "TRF2"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:tribunal.regional.federal.2.regiao:portaria:2025-12-02;843",
+        "artigo": "tabela de prazos suspensos",
+        "link_oficial": "https://www.trf2.jus.br/trf2/atendimento/prazos-suspensos-feriados",
+        "trecho": "Sex, 25/Dez | Natal | Nacional | PORTARIA PRES/TRF2 Nº 843, de 02 de dezembro de 2025 , PORTARIA PRES/TRF2 Nº 844, de 02 de dezembro de 2025",
+        "sha256_trecho": "442992f4b7836a64b1ba2e1ed503dfd8af2e6adc93219dbb138d4ace4085384a",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2026-12-25",
+      "vigente_ate": "2026-12-25",
+      "observacao": "Extraído da tabela oficial do TRF2 (PORTARIA PRES/TRF2 Nº 843, de 02 de dezembro de 2025 , PORTARIA PRES/TRF2 Nº 844, de 02 de dezembro de 2025)."
+    },
+    {
+      "id": "trf4-portaria-623-2025-servidor-2025-10-31",
+      "nome": "Dia do Servidor Público transferido para 31/10/2025 no TRF4 (Portaria TRF4 nº 623/2025)",
+      "regra": {
+        "tipo": "data_unica",
+        "data": "2025-10-31"
+      },
+      "abrangencia": {
+        "escopo": "tribunal",
+        "codigo": "TRF4"
+      },
+      "tipo": "ponto_facultativo",
+      "norma": {
+        "urn_lexml": "urn:lex:br:tribunal.regional.federal.4.regiao:portaria:2025;623",
+        "artigo": "aviso 4266",
+        "link_oficial": "https://www.trf4.jus.br/trf4/controlador.php?acao=aviso_visualizar&id_aviso=4266",
+        "trecho": "Nesta sexta-feira (31/10), não haverá expediente na Justiça Federal de 1º e 2º Graus da 4ª Região, devido ao feriado alusivo ao Dia do Servidor Público, transferido pela Portaria TRF4 nº 623/25",
+        "sha256_trecho": "d9ff45b417c305c462cff03db4a39ca9b775a12edcc21f9b982c819adc983b74",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2025-10-31",
+      "vigente_ate": "2025-10-31",
+      "observacao": "Aviso oficial TRF4 (id_aviso=4266) referente à Portaria TRF4 nº 623/2025."
+    },
+    {
+      "id": "trf4-portaria-492-2026-indisponibilidade-2026-06-17",
+      "nome": "Suspensão de prazos por instabilidade no eproc no TRF4 2º Grau (Portaria n. 492/2026)",
+      "regra": {
+        "tipo": "data_unica",
+        "data": "2026-06-17"
+      },
+      "abrangencia": {
+        "escopo": "tribunal",
+        "codigo": "TRF4"
+      },
+      "tipo": "indisponibilidade",
+      "norma": {
+        "urn_lexml": "urn:lex:br:tribunal.regional.federal.4.regiao:portaria:2026-06-18;492",
+        "artigo": "aviso 4455",
+        "link_oficial": "https://www.trf4.jus.br/trf4/controlador.php?acao=aviso_visualizar&id_aviso=4455",
+        "trecho": "Considerando ocorrência de instabilidade no sistema eproc do Tribunal Regional Federal da 4ª Região na quarta-feira (17/06), prejudicando o acesso ao sistema eletrônico do TRF4, informamos a suspensão dos prazos processuais no âmbito da Justiça Federal de Segundo Grau da 4ª Região, conforme Portaria n. 492/2026.",
+        "sha256_trecho": "e75c6504cce108d7baa77f164a15db4ce8e1af46c8337fe0ba49f0bb88339e43",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2026-06-17",
+      "vigente_ate": "2026-06-17",
+      "observacao": "Aviso oficial TRF4 (id_aviso=4455) referente à Portaria n. 492/2026."
+    },
+    {
+      "id": "trf4-calendario-2026-data-magna-rs-2026-09-20",
+      "nome": "Data Magna do Estado do Rio Grande do Sul na sede do TRF4",
+      "regra": {
+        "tipo": "data_unica",
+        "data": "2026-09-20"
+      },
+      "abrangencia": {
+        "escopo": "tribunal",
+        "codigo": "TRF4"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:rio.grande.sul:estadual:decreto:1995;36180",
+        "artigo": "calendário TRF4",
+        "link_oficial": "https://www.trf4.jus.br/trf4/controlador.php?acao=calendario_feriados_listar&selOrgao=1",
+        "trecho": "Setembro | 20 | Data Magna do Estado | Decreto Estadual Nº 36.180/1995 | Estadual",
+        "sha256_trecho": "70e541c4d6815d7ab5da5c176d13bc676e35c74abfc49f2f07607ad1ec95bf44",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2026-09-20",
+      "vigente_ate": "2026-09-20",
+      "observacao": "Consta na tabela oficial de feriados da sede do TRF4 (Decreto Estadual Nº 36.180/1995)."
+    },
+    {
+      "id": "trf4-portaria-917-2026-indisponibilidade-2026-10-21",
+      "nome": "Suspensão de prazos por interrupção de acesso externo no TRF4 (Portaria TRF4 n. 917/2026)",
+      "regra": {
+        "tipo": "data_unica",
+        "data": "2026-10-21"
+      },
+      "abrangencia": {
+        "escopo": "tribunal",
+        "codigo": "TRF4"
+      },
+      "tipo": "indisponibilidade",
+      "norma": {
+        "urn_lexml": "urn:lex:br:tribunal.regional.federal.4.regiao:portaria:2026-10-21;917",
+        "artigo": "aviso 4553",
+        "link_oficial": "https://www.trf4.jus.br/trf4/controlador.php?acao=aviso_visualizar&id_aviso=4553",
+        "trecho": "Em decorrência da interrupção do acesso externo aos sistemas da 4ª região, interrompido na quarta-feira (21/10) por medida de segurança, os prazos processuais no eproc foram suspensos neste dia (21/10/2026). Portaria TRF4 n. 917/2026",
+        "sha256_trecho": "47c92edce90e6ebebfbb50a6d9a1b17221214378aa0c57ed540ff2556b551454",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2026-10-21",
+      "vigente_ate": "2026-10-21",
+      "observacao": "Aviso oficial TRF4 (id_aviso=4553) referente à Portaria TRF4 n. 917/2026."
+    },
+    {
+      "id": "trf4-portaria-233-2026-servidor-2026-10-30",
+      "nome": "Dia do Servidor Público transferido para 30/10/2026 no TRF4 (Portaria nº 233/2026)",
+      "regra": {
+        "tipo": "data_unica",
+        "data": "2026-10-30"
+      },
+      "abrangencia": {
+        "escopo": "tribunal",
+        "codigo": "TRF4"
+      },
+      "tipo": "ponto_facultativo",
+      "norma": {
+        "urn_lexml": "urn:lex:br:tribunal.regional.federal.4.regiao:portaria:2026;233",
+        "artigo": "aviso 4379",
+        "link_oficial": "https://www.trf4.jus.br/trf4/controlador.php?acao=aviso_visualizar&id_aviso=4379",
+        "trecho": "A Presidência do TRF4 publicou a Portaria nº 233/26, que adia o feriado do Dia do Servidor Público para 30/10, dessa forma, haverá expediente normal no dia 28/10.",
+        "sha256_trecho": "190610cb548338043c62fd9aa980f11fc6afe1ca51dba94a432bdf2ad0590904",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2026-10-30",
+      "vigente_ate": "2026-10-30",
+      "observacao": "Aviso oficial TRF4 (id_aviso=4379) referente à Portaria TRF4 nº 233/2026."
+    },
+    {
+      "id": "trf4-aviso-4582-portaria-cnj-551-2026-suspensao-2026-11-12-13",
+      "nome": "Suspensão da contagem dos prazos processuais no TRF4 (Portaria CNJ 551/2026)",
+      "regra": {
+        "tipo": "intervalo_anual",
+        "inicio_mes": 11,
+        "inicio_dia": 12,
+        "fim_mes": 11,
+        "fim_dia": 13
+      },
+      "abrangencia": {
+        "escopo": "tribunal",
+        "codigo": "TRF4"
+      },
+      "tipo": "suspensao",
+      "norma": {
+        "urn_lexml": "urn:lex:br:conselho.nacional.justica:portaria:2026-11-13;551",
+        "artigo": "aviso 4582",
+        "link_oficial": "https://www.trf4.jus.br/trf4/controlador.php?acao=aviso_visualizar&id_aviso=4582",
+        "trecho": "O CNJ acolheu pedido do Conselho Federal da OAB e determinou, nesta sexta-feira (13/11), a suspensão da contagem dos prazos processuais em todo o território nacional nos dias 12 e 13 de novembro. A decisão ocorre após a instabilidade global nos serviços da Microsoft, iniciada nessa quinta-feira (12/11), que afetou ferramentas de comunicação utilizadas pela advocacia e pelo Poder Judiciário. Para saber mais, clique no link para ler a Portaria 551/2026.",
+        "sha256_trecho": "1d1f4d1c3148b42d3dfa9c1f74f5579a95d9abbbaab69ff32e2b9f1ddfd48049",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2026-11-12",
+      "vigente_ate": "2026-11-13",
+      "observacao": "Aviso oficial TRF4 (id_aviso=4582) referente à Portaria CNJ 551/2026."
+    },
+    {
+      "id": "trf5-ato-626-2025-2026-01-01-recesso-judiciario-lei-feder",
+      "nome": "TRF5 — Recesso judiciário",
+      "regra": {
+        "tipo": "intervalo_anual",
+        "inicio_mes": 1,
+        "inicio_dia": 1,
+        "fim_mes": 1,
+        "fim_dia": 6
+      },
+      "abrangencia": {
+        "escopo": "tribunal",
+        "codigo": "TRF5"
+      },
+      "tipo": "recesso",
+      "norma": {
+        "urn_lexml": "urn:lex:br:tribunal.regional.federal.5.regiao:ato:2025;626",
+        "artigo": "calendário 2026 (Ato nº 626/2025)",
+        "link_oficial": "https://www.trf5.jus.br/index.php/feriados",
+        "trecho": "01 a 06.01.2026 (quinta-feira a terça-feira) — Recesso judiciário (Lei Federal nº 5.010/66)",
+        "sha256_trecho": "bb58b7493fbe458ddb6d5dbca684e9ab384402bcdfe1ad94c4abff15b8bd80d4",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2026-01-01",
+      "vigente_ate": "2026-01-06",
+      "observacao": "Tabela oficial de feriados e pontos facultativos 2026 do TRF5 (Ato nº 626/2025)."
+    },
+    {
+      "id": "trf5-ato-626-2025-2026-02-16-carnaval",
+      "nome": "TRF5 — Carnaval",
+      "regra": {
+        "tipo": "data_unica",
+        "data": "2026-02-16"
+      },
+      "abrangencia": {
+        "escopo": "tribunal",
+        "codigo": "TRF5"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:tribunal.regional.federal.5.regiao:ato:2025;626",
+        "artigo": "calendário 2026 (Ato nº 626/2025)",
+        "link_oficial": "https://www.trf5.jus.br/index.php/feriados",
+        "trecho": "16.02.2026 (segunda-feira) — Carnaval",
+        "sha256_trecho": "ea9e236c097ee75e4a296fa6f894d8edc4d49ed3766c00ff41f2077ef0051444",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2026-02-16",
+      "vigente_ate": "2026-02-16",
+      "observacao": "Tabela oficial de feriados e pontos facultativos 2026 do TRF5 (Ato nº 626/2025)."
+    },
+    {
+      "id": "trf5-ato-626-2025-2026-02-17-carnaval-lei-federal-n-5-010",
+      "nome": "TRF5 — Carnaval",
+      "regra": {
+        "tipo": "data_unica",
+        "data": "2026-02-17"
+      },
+      "abrangencia": {
+        "escopo": "tribunal",
+        "codigo": "TRF5"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:tribunal.regional.federal.5.regiao:ato:2025;626",
+        "artigo": "calendário 2026 (Ato nº 626/2025)",
+        "link_oficial": "https://www.trf5.jus.br/index.php/feriados",
+        "trecho": "17.02.2026 (terça-feira) — Carnaval (Lei Federal nº 5.010/66)",
+        "sha256_trecho": "5fecefe40f29aa1d81be177d2af33840a651bd9b5bb2a92d4501a2dc5dc0063f",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2026-02-17",
+      "vigente_ate": "2026-02-17",
+      "observacao": "Tabela oficial de feriados e pontos facultativos 2026 do TRF5 (Ato nº 626/2025)."
+    },
+    {
+      "id": "trf5-ato-626-2025-2026-02-18-quarta-feira-de-cinzas",
+      "nome": "TRF5 — Quarta-feira de Cinzas",
+      "regra": {
+        "tipo": "data_unica",
+        "data": "2026-02-18"
+      },
+      "abrangencia": {
+        "escopo": "tribunal",
+        "codigo": "TRF5"
+      },
+      "tipo": "ponto_facultativo",
+      "norma": {
+        "urn_lexml": "urn:lex:br:tribunal.regional.federal.5.regiao:ato:2025;626",
+        "artigo": "calendário 2026 (Ato nº 626/2025)",
+        "link_oficial": "https://www.trf5.jus.br/index.php/feriados",
+        "trecho": "18.02.2026 (quarta-feira) — Quarta-feira de Cinzas",
+        "sha256_trecho": "40d1c767b123fbde1476df2fe5050e294227638648d8c0b29fcb5f3b55caf5f8",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2026-02-18",
+      "vigente_ate": "2026-02-18",
+      "observacao": "Tabela oficial de feriados e pontos facultativos 2026 do TRF5 (Ato nº 626/2025)."
+    },
+    {
+      "id": "trf5-ato-626-2025-2026-03-06-data-magna-do-estado-de-pern",
+      "nome": "TRF5 — Data Magna do Estado de Pernambuco",
+      "regra": {
+        "tipo": "data_unica",
+        "data": "2026-03-06"
+      },
+      "abrangencia": {
+        "escopo": "tribunal",
+        "codigo": "TRF5"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:tribunal.regional.federal.5.regiao:ato:2025;626",
+        "artigo": "calendário 2026 (Ato nº 626/2025)",
+        "link_oficial": "https://www.trf5.jus.br/index.php/feriados",
+        "trecho": "06.03.2026 (sexta-feira) — Data Magna do Estado de Pernambuco (Lei Estadual nº 13.835/2009)",
+        "sha256_trecho": "568df00b275954c696321f530c7a90703954b2710fd903161ced96b5ced6a396",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2026-03-06",
+      "vigente_ate": "2026-03-06",
+      "observacao": "Tabela oficial de feriados e pontos facultativos 2026 do TRF5 (Ato nº 626/2025)."
+    },
+    {
+      "id": "trf5-ato-626-2025-2026-04-01-semana-santa-lei-federal-n-5",
+      "nome": "TRF5 — Semana Santa",
+      "regra": {
+        "tipo": "intervalo_anual",
+        "inicio_mes": 4,
+        "inicio_dia": 1,
+        "fim_mes": 4,
+        "fim_dia": 5
+      },
+      "abrangencia": {
+        "escopo": "tribunal",
+        "codigo": "TRF5"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:tribunal.regional.federal.5.regiao:ato:2025;626",
+        "artigo": "calendário 2026 (Ato nº 626/2025)",
+        "link_oficial": "https://www.trf5.jus.br/index.php/feriados",
+        "trecho": "01 a 05.04.2026 (quarta-feira a domingo) — Semana Santa (Lei Federal nº 5.010/66)",
+        "sha256_trecho": "ec3fa3994ac3e6b1ab83742b01d5ebd260ab5dfe1f39f7a67aded8ba6784148e",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2026-04-01",
+      "vigente_ate": "2026-04-05",
+      "observacao": "Tabela oficial de feriados e pontos facultativos 2026 do TRF5 (Ato nº 626/2025)."
+    },
+    {
+      "id": "trf5-ato-626-2025-2026-06-04-corpus-christi",
+      "nome": "TRF5 — Corpus Christi",
+      "regra": {
+        "tipo": "data_unica",
+        "data": "2026-06-04"
+      },
+      "abrangencia": {
+        "escopo": "tribunal",
+        "codigo": "TRF5"
+      },
+      "tipo": "ponto_facultativo",
+      "norma": {
+        "urn_lexml": "urn:lex:br:tribunal.regional.federal.5.regiao:ato:2025;626",
+        "artigo": "calendário 2026 (Ato nº 626/2025)",
+        "link_oficial": "https://www.trf5.jus.br/index.php/feriados",
+        "trecho": "04.06.2026 (quinta-feira) — Corpus Christi",
+        "sha256_trecho": "670792c356f01324226de08d57a9b0f93cfc7fb0ac3fa7b39c067e579de8bdf4",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2026-06-04",
+      "vigente_ate": "2026-06-04",
+      "observacao": "Tabela oficial de feriados e pontos facultativos 2026 do TRF5 (Ato nº 626/2025)."
+    },
+    {
+      "id": "trf5-ato-626-2025-2026-06-23-vespera-de-sao-joao",
+      "nome": "TRF5 — Véspera de São João",
+      "regra": {
+        "tipo": "data_unica",
+        "data": "2026-06-23"
+      },
+      "abrangencia": {
+        "escopo": "tribunal",
+        "codigo": "TRF5"
+      },
+      "tipo": "ponto_facultativo",
+      "norma": {
+        "urn_lexml": "urn:lex:br:tribunal.regional.federal.5.regiao:ato:2025;626",
+        "artigo": "calendário 2026 (Ato nº 626/2025)",
+        "link_oficial": "https://www.trf5.jus.br/index.php/feriados",
+        "trecho": "23.06.2026 (terça-feira) — Véspera de São João",
+        "sha256_trecho": "5e0ab678d22b16679d5e0674fa6957ae7d5f3c3bda1a3953e69ac8da744b5d53",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2026-06-23",
+      "vigente_ate": "2026-06-23",
+      "observacao": "Tabela oficial de feriados e pontos facultativos 2026 do TRF5 (Ato nº 626/2025)."
+    },
+    {
+      "id": "trf5-ato-626-2025-2026-06-24-sao-joao-lei-municipal-n-9-7",
+      "nome": "TRF5 — São João",
+      "regra": {
+        "tipo": "data_unica",
+        "data": "2026-06-24"
+      },
+      "abrangencia": {
+        "escopo": "tribunal",
+        "codigo": "TRF5"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:tribunal.regional.federal.5.regiao:ato:2025;626",
+        "artigo": "calendário 2026 (Ato nº 626/2025)",
+        "link_oficial": "https://www.trf5.jus.br/index.php/feriados",
+        "trecho": "24.06.2026 (quarta-feira) — São João (Lei Municipal nº 9.777/67)",
+        "sha256_trecho": "6dc30da4c27c43704495c0ed1822aa5678cd279e085a10a363cb8f5dd6c6025a",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2026-06-24",
+      "vigente_ate": "2026-06-24",
+      "observacao": "Tabela oficial de feriados e pontos facultativos 2026 do TRF5 (Ato nº 626/2025)."
+    },
+    {
+      "id": "trf5-ato-626-2025-2026-07-16-nossa-senhora-do-carmo-lei-m",
+      "nome": "TRF5 — Nossa Senhora do Carmo",
+      "regra": {
+        "tipo": "data_unica",
+        "data": "2026-07-16"
+      },
+      "abrangencia": {
+        "escopo": "tribunal",
+        "codigo": "TRF5"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:tribunal.regional.federal.5.regiao:ato:2025;626",
+        "artigo": "calendário 2026 (Ato nº 626/2025)",
+        "link_oficial": "https://www.trf5.jus.br/index.php/feriados",
+        "trecho": "16.07.2026 (quinta-feira) — Nossa Senhora do Carmo (Lei Municipal nº 9.777/67)",
+        "sha256_trecho": "64d2ac98dc49c3cc2d411ab04bfd976a5f43f8486532a66b00748cf700923a51",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2026-07-16",
+      "vigente_ate": "2026-07-16",
+      "observacao": "Tabela oficial de feriados e pontos facultativos 2026 do TRF5 (Ato nº 626/2025)."
+    },
+    {
+      "id": "trf5-ato-626-2025-2026-08-11-criacao-dos-cursos-juridicos",
+      "nome": "TRF5 — Criação dos Cursos Jurídicos",
+      "regra": {
+        "tipo": "data_unica",
+        "data": "2026-08-11"
+      },
+      "abrangencia": {
+        "escopo": "tribunal",
+        "codigo": "TRF5"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:tribunal.regional.federal.5.regiao:ato:2025;626",
+        "artigo": "calendário 2026 (Ato nº 626/2025)",
+        "link_oficial": "https://www.trf5.jus.br/index.php/feriados",
+        "trecho": "11.08.2026 (terça-feira) — Criação dos Cursos Jurídicos (Lei Federal nº 5.010/66)",
+        "sha256_trecho": "3e003d99ffaf95798147b15d297574ed728086bc187b8eb22a8d54746f1f1968",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2026-08-11",
+      "vigente_ate": "2026-08-11",
+      "observacao": "Tabela oficial de feriados e pontos facultativos 2026 do TRF5 (Ato nº 626/2025)."
+    },
+    {
+      "id": "trf5-ato-626-2025-2026-10-28-dia-do-servidor-publico-art",
+      "nome": "TRF5 — Dia do Servidor Público",
+      "regra": {
+        "tipo": "data_unica",
+        "data": "2026-10-28"
+      },
+      "abrangencia": {
+        "escopo": "tribunal",
+        "codigo": "TRF5"
+      },
+      "tipo": "ponto_facultativo",
+      "norma": {
+        "urn_lexml": "urn:lex:br:tribunal.regional.federal.5.regiao:ato:2025;626",
+        "artigo": "calendário 2026 (Ato nº 626/2025)",
+        "link_oficial": "https://www.trf5.jus.br/index.php/feriados",
+        "trecho": "28.10.2026 (quarta-feira) — Dia do Servidor Público (art. 236 da Lei nº 8.112/90)",
+        "sha256_trecho": "376e9f5436ef58c42163ccca679c5f0410d0b6e963e13af6fa4550bda11f50c3",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2026-10-28",
+      "vigente_ate": "2026-10-28",
+      "observacao": "Tabela oficial de feriados e pontos facultativos 2026 do TRF5 (Ato nº 626/2025)."
+    },
+    {
+      "id": "trf5-ato-626-2025-2026-11-01-dia-de-todos-os-santos-lei-f",
+      "nome": "TRF5 — Dia de Todos os Santos",
+      "regra": {
+        "tipo": "data_unica",
+        "data": "2026-11-01"
+      },
+      "abrangencia": {
+        "escopo": "tribunal",
+        "codigo": "TRF5"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:tribunal.regional.federal.5.regiao:ato:2025;626",
+        "artigo": "calendário 2026 (Ato nº 626/2025)",
+        "link_oficial": "https://www.trf5.jus.br/index.php/feriados",
+        "trecho": "01.11.2026 (domingo) — Dia de Todos os Santos (Lei Federal nº 5.010/66)",
+        "sha256_trecho": "643c5f05d8034370c67b77cd9725b6b99b943ebf2dc5256249d56401784b0f37",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2026-11-01",
+      "vigente_ate": "2026-11-01",
+      "observacao": "Tabela oficial de feriados e pontos facultativos 2026 do TRF5 (Ato nº 626/2025)."
+    },
+    {
+      "id": "trf5-ato-626-2025-2026-11-02-finados-lei-federal-n-5-010",
+      "nome": "TRF5 — Finados",
+      "regra": {
+        "tipo": "data_unica",
+        "data": "2026-11-02"
+      },
+      "abrangencia": {
+        "escopo": "tribunal",
+        "codigo": "TRF5"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:tribunal.regional.federal.5.regiao:ato:2025;626",
+        "artigo": "calendário 2026 (Ato nº 626/2025)",
+        "link_oficial": "https://www.trf5.jus.br/index.php/feriados",
+        "trecho": "02.11.2026 (segunda-feira) — Finados (Lei Federal nº 5.010/66)",
+        "sha256_trecho": "c60fa6df4f9c8f701b52d48c96fa84af7db73dca93c3a288568821760137e72f",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2026-11-02",
+      "vigente_ate": "2026-11-02",
+      "observacao": "Tabela oficial de feriados e pontos facultativos 2026 do TRF5 (Ato nº 626/2025)."
+    },
+    {
+      "id": "trf5-ato-626-2025-2026-12-08-dia-da-justica-lei-federal-n",
+      "nome": "TRF5 — Dia da Justiça",
+      "regra": {
+        "tipo": "data_unica",
+        "data": "2026-12-08"
+      },
+      "abrangencia": {
+        "escopo": "tribunal",
+        "codigo": "TRF5"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:tribunal.regional.federal.5.regiao:ato:2025;626",
+        "artigo": "calendário 2026 (Ato nº 626/2025)",
+        "link_oficial": "https://www.trf5.jus.br/index.php/feriados",
+        "trecho": "08.12.2026 (terça-feira) — Dia da Justiça (Lei Federal nº 6.741/79)",
+        "sha256_trecho": "df2aafe5c7d613edfbd905b7035e8a98603d07c74a4040cdbfa4c4b467f2f65b",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2026-12-08",
+      "vigente_ate": "2026-12-08",
+      "observacao": "Tabela oficial de feriados e pontos facultativos 2026 do TRF5 (Ato nº 626/2025)."
+    },
+    {
+      "id": "trf5-ato-626-2025-2026-12-20-recesso-forense-lei-federal",
+      "nome": "TRF5 — Recesso forense",
+      "regra": {
+        "tipo": "intervalo_anual",
+        "inicio_mes": 12,
+        "inicio_dia": 20,
+        "fim_mes": 12,
+        "fim_dia": 31
+      },
+      "abrangencia": {
+        "escopo": "tribunal",
+        "codigo": "TRF5"
+      },
+      "tipo": "recesso",
+      "norma": {
+        "urn_lexml": "urn:lex:br:tribunal.regional.federal.5.regiao:ato:2025;626",
+        "artigo": "calendário 2026 (Ato nº 626/2025)",
+        "link_oficial": "https://www.trf5.jus.br/index.php/feriados",
+        "trecho": "20.12.2026 a 31.12.2026 (domingo a quinta-feira) — Recesso forense (Lei Federal nº 5.010/66)",
+        "sha256_trecho": "b121e9f88c3796ffe8bfd0117fbe3de8a851365833e803f39162daf4583711ed",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2026-12-20",
+      "vigente_ate": "2026-12-31",
+      "observacao": "Tabela oficial de feriados e pontos facultativos 2026 do TRF5 (Ato nº 626/2025)."
+    },
+    {
+      "id": "trf6-portaria-presi-1-2026-pf-2026-08-10",
+      "nome": "Ponto facultativo em 10/08/2026 no TRF6 (Portaria Presi 1/2026)",
+      "regra": {
+        "tipo": "data_unica",
+        "data": "2026-08-10"
+      },
+      "abrangencia": {
+        "escopo": "tribunal",
+        "codigo": "TRF6"
+      },
+      "tipo": "ponto_facultativo",
+      "norma": {
+        "urn_lexml": "urn:lex:br:tribunal.regional.federal.6.regiao:portaria:2026;1",
+        "artigo": "art. 1º",
+        "link_oficial": "https://portal.trf6.jus.br/justica-federal-da-6a-regiao-nao-tera-expediente-nos-dias-10-e-11-de-agosto/",
+        "trecho": "A Justiça Federal da 6ª Região não terá expediente nos dias 10 e 11 de agosto. A suspensão está prevista na Portaria Presi 1/2026. O dia 10 de agosto será ponto facultativo, conforme previsto na Portaria CJF nº 813/2025. Já o dia 11 de agosto é feriado forense, estabelecido pela Lei nº 5.010/1966.",
+        "sha256_trecho": "5262bbd0ceca9db912b7d4e87fc646e6849d5637fec4f9c3a2f53b1f582180fd",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2026-08-10",
+      "vigente_ate": "2026-08-10",
+      "observacao": "Comunicado oficial do TRF6 referente à Portaria Presi 1/2026."
+    },
+    {
+      "id": "trf6-portaria-presi-1-2026-dia-direito-2026-08-11",
+      "nome": "Feriado forense de 11/08/2026 no TRF6 (Portaria Presi 1/2026; Lei 5.010/1966)",
+      "regra": {
+        "tipo": "data_unica",
+        "data": "2026-08-11"
+      },
+      "abrangencia": {
+        "escopo": "tribunal",
+        "codigo": "TRF6"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:tribunal.regional.federal.6.regiao:portaria:2026;1",
+        "artigo": "art. 1º",
+        "link_oficial": "https://portal.trf6.jus.br/justica-federal-da-6a-regiao-nao-tera-expediente-nos-dias-10-e-11-de-agosto/",
+        "trecho": "A Justiça Federal da 6ª Região não terá expediente nos dias 10 e 11 de agosto. A suspensão está prevista na Portaria Presi 1/2026. O dia 10 de agosto será ponto facultativo, conforme previsto na Portaria CJF nº 813/2025. Já o dia 11 de agosto é feriado forense, estabelecido pela Lei nº 5.010/1966.",
+        "sha256_trecho": "5262bbd0ceca9db912b7d4e87fc646e6849d5637fec4f9c3a2f53b1f582180fd",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2026-08-11",
+      "vigente_ate": "2026-08-11",
+      "observacao": "Comunicado oficial do TRF6 referente à Portaria Presi 1/2026."
+    },
+    {
+      "id": "trf6-decisao-presi-309-2026-indisponibilidade-2026-10-21",
+      "nome": "Suspensão de expediente e prazos por indisponibilidade no TRF6 (Decisão PRESI 309/2026)",
+      "regra": {
+        "tipo": "data_unica",
+        "data": "2026-10-21"
+      },
+      "abrangencia": {
+        "escopo": "tribunal",
+        "codigo": "TRF6"
+      },
+      "tipo": "indisponibilidade",
+      "norma": {
+        "urn_lexml": "urn:lex:br:tribunal.regional.federal.6.regiao:decisao:2026-10-21;309",
+        "artigo": "decisão PRESI 309/2026",
+        "link_oficial": "https://portal.trf6.jus.br/urgente-trf6-suspende-expediente-e-prazos-processuais-devido-a-indisponibilidade-de-sistemas/",
+        "trecho": "O Tribunal Regional Federal da 6ª Região (TRF6) suspendeu o expediente em toda a instituição e em suas subseções judiciárias nesta quarta-feira (21/10), em razão da indisponibilidade temporária do sistema \"eproc\" e de outros sistemas institucionais. A medida consta da Decisão PRESI 309/2026, assinada pelo presidente do TRF6, desembargador federal Ricardo Machado Rabelo. A medida foi adotada após informações prestadas pela Secretaria de Tecnologia da Informação (SECTI) sobre a necessidade de providências emergenciais de segurança para o restabelecimento dos serviços. Além da suspensão do expediente, a decisão determina a suspensão dos prazos processuais durante o período de indisponibilidade dos sistemas.",
+        "sha256_trecho": "93ee26da130dff0c1c0a7c24e46d710230384d39afb3aabe2dd22b0837daa789",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2026-10-21",
+      "vigente_ate": "2026-10-21",
+      "observacao": "Comunicado oficial do TRF6 de 21/10/2026 sobre a Decisão PRESI 309/2026."
+    },
+    {
+      "id": "trf6-portaria-presi-1-2026-servidor-2026-10-30",
+      "nome": "Transferência do Dia do Servidor Público no TRF6 (Portaria Presi nº 1/2026)",
+      "regra": {
+        "tipo": "data_unica",
+        "data": "2026-10-30"
+      },
+      "abrangencia": {
+        "escopo": "tribunal",
+        "codigo": "TRF6"
+      },
+      "tipo": "ponto_facultativo",
+      "norma": {
+        "urn_lexml": "urn:lex:br:tribunal.regional.federal.6.regiao:portaria:2026;1",
+        "artigo": "art. 1º",
+        "link_oficial": "https://portal.trf6.jus.br/dia-do-servidor-publico-e-feriado-de-finados-alteram-o-funcionamento-do-expediente-na-6a-regiao/",
+        "trecho": "O expediente da Justiça Federal da 6ª Região será suspenso na sexta-feira, dia 30 de outubro, em razão da transferência do ponto facultativo referente ao Dia do Servidor Público, celebrado em 28 de outubro. Na segunda-feira, 2 de novembro, também não haverá expediente, em razão do feriado nacional de Finados, conforme estabelecido na Portaria Presi nº 1/2026. Ficam prorrogados para o próximo dia útil os prazos processuais que, porventura, devam iniciar-se ou completar-se nesses dias.",
+        "sha256_trecho": "5426121d8db515c6e63f55f8ce6004b44eaf68cc916a39ab4dcb973c699bb01e",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2026-10-30",
+      "vigente_ate": "2026-10-30",
+      "observacao": "Comunicado oficial do TRF6 de 29/10/2026 referente à Portaria Presi nº 1/2026."
+    },
+    {
+      "id": "trf6-portaria-cnj-551-2026-suspensao-2026-11-12-13",
+      "nome": "Suspensão dos prazos processuais no TRF6 (Portaria Presidência CNJ nº 551/2026)",
+      "regra": {
+        "tipo": "intervalo_anual",
+        "inicio_mes": 11,
+        "inicio_dia": 12,
+        "fim_mes": 11,
+        "fim_dia": 13
+      },
+      "abrangencia": {
+        "escopo": "tribunal",
+        "codigo": "TRF6"
+      },
+      "tipo": "suspensao",
+      "norma": {
+        "urn_lexml": "urn:lex:br:conselho.nacional.justica:portaria:2026-11-13;551",
+        "artigo": "comunicado TRF6",
+        "link_oficial": "https://portal.trf6.jus.br/atencao-trf6-informa-suspensao-dos-prazos-processuais-nos-dias-12-e-13-de-novembro/",
+        "trecho": "O Tribunal Regional Federal da 6ª Região (TRF6) informa que os prazos processuais estão suspensos nos dias 12 e 13 de novembro de 2026 em razão da instabilidade nos serviços da Microsoft, iniciada nesta quinta-feira (12/11). O problema comprometeu ferramentas de comunicação e de trabalho utilizadas pelos órgãos do Poder Judiciário, com impactos no funcionamento dos serviços e no exercício da advocacia. A suspensão foi determinada pelo Conselho Nacional de Justiça (CNJ), por meio da Portaria da Presidência nº 551, de 13 de novembro de 2026",
+        "sha256_trecho": "c12b30c4168b06f62d0b87c847e17fd0b565a9ab9eab6d7324922f33431a37b5",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2026-11-12",
+      "vigente_ate": "2026-11-13",
+      "observacao": "Comunicado oficial do TRF6 de 13/11/2026 sobre cumprimento da Portaria CNJ 551/2026."
+    },
+    {
+      "id": "trf6-portaria-presi-1-2026-pf-2026-12-07",
+      "nome": "Ponto facultativo pré-Dia da Justiça no TRF6 (Portaria Presi nº 1/2026)",
+      "regra": {
+        "tipo": "data_unica",
+        "data": "2026-12-07"
+      },
+      "abrangencia": {
+        "escopo": "tribunal",
+        "codigo": "TRF6"
+      },
+      "tipo": "ponto_facultativo",
+      "norma": {
+        "urn_lexml": "urn:lex:br:tribunal.regional.federal.6.regiao:portaria:2026;1",
+        "artigo": "art. 1º",
+        "link_oficial": "https://portal.trf6.jus.br/justica-federal-da-6a-regiao-nao-tera-expediente-nos-dias-7-e-8-de-dezembro/",
+        "trecho": "Atenção! A Justiça Federal da 6ª Região não terá expediente nos dias 7 e 8 de dezembro. Na segunda-feira (7), será observado ponto facultativo. Já na terça-feira (8), não haverá expediente em razão do Dia da Justiça, feriado forense. E os prazos processuais? Os prazos processuais com início ou vencimento previsto para essas datas ficam prorrogados para o primeiro dia útil seguinte, conforme as regras processuais aplicáveis. A suspensão do expediente está prevista no calendário oficial de feriados da Justiça Federal da 6ª Região, estabelecido pela Portaria Presi nº 1/2026.",
+        "sha256_trecho": "09cbaf369a073e137dc9c0420f3000879e1e5704502396186e765fb44681cb41",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2026-12-07",
+      "vigente_ate": "2026-12-07",
+      "observacao": "Comunicado oficial do TRF6 de 04/12/2026 referente à Portaria Presi nº 1/2026."
+    },
+    {
+      "id": "trf6-portaria-presi-1-2026-dia-justica-2026-12-08",
+      "nome": "Dia da Justiça no TRF6 (Portaria Presi nº 1/2026; Lei 5.010/1966)",
+      "regra": {
+        "tipo": "data_unica",
+        "data": "2026-12-08"
+      },
+      "abrangencia": {
+        "escopo": "tribunal",
+        "codigo": "TRF6"
+      },
+      "tipo": "feriado",
+      "norma": {
+        "urn_lexml": "urn:lex:br:tribunal.regional.federal.6.regiao:portaria:2026;1",
+        "artigo": "art. 1º",
+        "link_oficial": "https://portal.trf6.jus.br/justica-federal-da-6a-regiao-nao-tera-expediente-nos-dias-7-e-8-de-dezembro/",
+        "trecho": "Atenção! A Justiça Federal da 6ª Região não terá expediente nos dias 7 e 8 de dezembro. Na segunda-feira (7), será observado ponto facultativo. Já na terça-feira (8), não haverá expediente em razão do Dia da Justiça, feriado forense. E os prazos processuais? Os prazos processuais com início ou vencimento previsto para essas datas ficam prorrogados para o primeiro dia útil seguinte, conforme as regras processuais aplicáveis. A suspensão do expediente está prevista no calendário oficial de feriados da Justiça Federal da 6ª Região, estabelecido pela Portaria Presi nº 1/2026.",
+        "sha256_trecho": "09cbaf369a073e137dc9c0420f3000879e1e5704502396186e765fb44681cb41",
+        "arquivo_corpus": null
+      },
+      "vigente_de": "2026-12-08",
+      "vigente_ate": "2026-12-08",
+      "observacao": "Comunicado oficial do TRF6 de 04/12/2026 referente à Portaria Presi nº 1/2026."
+    }
+  ]
+}
