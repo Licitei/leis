@@ -101,3 +101,114 @@ fn cli_calcular_e_lote() {
 
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+#[test]
+fn cli_calendario_dir_e_multiplos_calendarios() {
+    let cal_dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../dados/calendario");
+    let nacionais = cal_dir.join("nacionais.json");
+    let estaduais = cal_dir.join("estaduais.json");
+
+    // --calendario-dir com UF SP (09/07/2026 = Data Magna SP, quinta-feira)
+    let out_dir = Command::new(bin_path())
+        .args([
+            "calcular",
+            "--comeco",
+            "2026-07-08",
+            "--dias",
+            "2",
+            "--regime",
+            "uteis",
+            "--uf",
+            "SP",
+            "--municipio",
+            "3550308",
+            "--tribunal",
+            "TJSP",
+            "--calendario-dir",
+        ])
+        .arg(&cal_dir)
+        .output()
+        .expect("executa calcular com --calendario-dir");
+    assert!(
+        out_dir.status.success(),
+        "stderr: {}",
+        String::from_utf8_lossy(&out_dir.stderr)
+    );
+    let res_dir: ResultadoPrazo =
+        serde_json::from_slice(&out_dir.stdout).expect("JSON válido de ResultadoPrazo");
+    assert_eq!(res_dir.inicio_contagem.para_iso(), "2026-07-10");
+    assert_eq!(res_dir.vencimento.para_iso(), "2026-07-13");
+
+    // Múltiplos --calendario (nacionais + estaduais)
+    let out_multi = Command::new(bin_path())
+        .args([
+            "calcular",
+            "--comeco",
+            "2026-07-08",
+            "--dias",
+            "2",
+            "--regime",
+            "uteis",
+            "--uf",
+            "SP",
+            "--calendario",
+        ])
+        .arg(&nacionais)
+        .arg("--calendario")
+        .arg(&estaduais)
+        .output()
+        .expect("executa calcular com múltiplos --calendario");
+    assert!(
+        out_multi.status.success(),
+        "stderr: {}",
+        String::from_utf8_lossy(&out_multi.stderr)
+    );
+    let res_multi: ResultadoPrazo = serde_json::from_slice(&out_multi.stdout).expect("JSON válido");
+    assert_eq!(res_multi.vencimento.para_iso(), "2026-07-13");
+
+    // Lote com --calendario-dir
+    let mut child = Command::new(bin_path())
+        .args(["lote", "--calendario-dir"])
+        .arg(&cal_dir)
+        .stdin(Stdio::piped())
+        .stdout(Stdio::piped())
+        .stderr(Stdio::piped())
+        .spawn()
+        .expect("inicia prazos lote com --calendario-dir");
+    {
+        let stdin = child.stdin.as_mut().expect("stdin");
+        writeln!(
+            stdin,
+            r#"{{"comeco":"2026-07-08","dias":2,"regime":"uteis","ufs":["SP"]}}"#
+        )
+        .expect("escreve lote");
+    }
+    let out_lote = child.wait_with_output().expect("aguarda lote");
+    assert!(
+        out_lote.status.success(),
+        "stderr: {}",
+        String::from_utf8_lossy(&out_lote.stderr)
+    );
+    let linha = String::from_utf8(out_lote.stdout).expect("UTF-8");
+    let res_lote: ResultadoPrazo = serde_json::from_str(linha.trim()).expect("JSONL válido");
+    assert_eq!(res_lote.vencimento.para_iso(), "2026-07-13");
+
+    // Rejeita múltiplos --calendario com id duplicado
+    let out_dup = Command::new(bin_path())
+        .args([
+            "calcular",
+            "--comeco",
+            "2026-07-08",
+            "--dias",
+            "1",
+            "--regime",
+            "uteis",
+            "--calendario",
+        ])
+        .arg(&nacionais)
+        .arg("--calendario")
+        .arg(&nacionais)
+        .output()
+        .expect("executa calcular com id duplicado");
+    assert!(!out_dup.status.success());
+}

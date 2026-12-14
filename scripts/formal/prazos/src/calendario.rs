@@ -768,3 +768,107 @@ mod provas {
         assert!(intervalo_anual_contem(im, id, fm, fd, fm, fd));
     }
 }
+
+impl Calendario {
+    /// Combina múltiplos calendários validados garantindo unicidade global de `id`.
+    ///
+    /// # Errors
+    /// Retorna [`ErroCalendario::IdDuplicado`] se dois registros compartilharem o mesmo `id`.
+    pub fn combinar(calendarios: Vec<Self>) -> Result<Self, ErroCalendario> {
+        let mut iter = calendarios.into_iter();
+        let Some(primeiro) = iter.next() else {
+            return Ok(Self::vazio());
+        };
+        let restantes: Vec<Self> = iter.collect();
+        if restantes.is_empty() {
+            return Ok(primeiro);
+        }
+
+        let total_arquivos = 1 + restantes.len();
+        let total_registros: usize = primeiro.documento.registros.len()
+            + restantes
+                .iter()
+                .map(|c| c.documento.registros.len())
+                .sum::<usize>();
+        let mut ids_vistos = HashSet::with_capacity(total_registros);
+        let mut registros = Vec::with_capacity(total_registros);
+
+        for cal in std::iter::once(primeiro).chain(restantes) {
+            for reg in cal.documento.registros {
+                if !ids_vistos.insert(reg.id.clone()) {
+                    return Err(ErroCalendario::IdDuplicado { id: reg.id });
+                }
+                registros.push(reg);
+            }
+        }
+
+        Ok(Self {
+            documento: DocumentoCalendario {
+                versao_schema: VERSAO_SCHEMA_ESPERADA,
+                descricao: format!("Calendário combinado ({total_arquivos} fonte(s))"),
+                registros,
+            },
+        })
+    }
+
+    /// Carrega e valida múltiplos arquivos JSON de calendário garantindo unicidade global de `id`.
+    ///
+    /// # Errors
+    /// Retorna [`ErroCalendario`] em falha de leitura, JSON, validação ou `id` duplicado.
+    pub fn carregar_arquivos<P: AsRef<Path>>(caminhos: &[P]) -> Result<Self, ErroCalendario> {
+        let mut carregados = Vec::with_capacity(caminhos.len());
+        for caminho in caminhos {
+            carregados.push(Self::carregar_arquivo(caminho.as_ref())?);
+        }
+        Self::combinar(carregados)
+    }
+
+    /// Carrega e valida todos os arquivos de dados JSON de um diretório de calendário
+    /// (ex.: `nacionais.json`, `estaduais.json`, `municipais-capitais.json`, `tribunais.json`),
+    /// ignorando esquemas (`schema.json`, `regras-schema.json`, `regras-codigos.json`) e vetores
+    /// (`vetores-*.json`), com unicidade global de `id`.
+    ///
+    /// # Errors
+    /// Retorna [`ErroCalendario`] se o diretório não existir, não contiver arquivos de
+    /// calendário ou se algum arquivo falhar na validação / tiver `id` duplicado.
+    pub fn carregar_diretorio(diretorio: &Path) -> Result<Self, ErroCalendario> {
+        let entradas = fs::read_dir(diretorio).map_err(|erro| ErroCalendario::Io {
+            caminho: diretorio.display().to_string(),
+            detalhe: erro.to_string(),
+        })?;
+
+        let mut caminhos = Vec::new();
+        for entrada_res in entradas {
+            let entrada = entrada_res.map_err(|erro| ErroCalendario::Io {
+                caminho: diretorio.display().to_string(),
+                detalhe: erro.to_string(),
+            })?;
+            let path = entrada.path();
+            if !path.is_file() {
+                continue;
+            }
+            if path.extension().and_then(|s| s.to_str()) != Some("json") {
+                continue;
+            }
+            let nome = path.file_name().and_then(|s| s.to_str()).unwrap_or("");
+            if matches!(
+                nome,
+                "schema.json" | "regras-schema.json" | "regras-codigos.json"
+            ) || nome.starts_with("vetores-")
+            {
+                continue;
+            }
+            caminhos.push(path);
+        }
+
+        caminhos.sort();
+        if caminhos.is_empty() {
+            return Err(ErroCalendario::Io {
+                caminho: diretorio.display().to_string(),
+                detalhe: "nenhum arquivo JSON de calendário encontrado no diretório".to_owned(),
+            });
+        }
+
+        Self::carregar_arquivos(&caminhos)
+    }
+}
