@@ -362,7 +362,16 @@ class TestCalendarioCLI(unittest.TestCase):
         proc = _run_cli("--conferir")
         self.assertEqual(proc.returncode, 0, proc.stderr)
         self.assertIn("ok", proc.stdout.lower())
-        self.assertIn("1 arquivo(s) de dados validado(s)", proc.stdout)
+        esperados = len(
+            [
+                p
+                for p in (SCRIPTS_FORMAL / "dados/calendario").glob("*.json")
+                if p.name not in ("schema.json", "regras-schema.json", "regras-codigos.json")
+                and not p.name.startswith("vetores-")
+            ]
+        )
+        self.assertGreaterEqual(esperados, 2)
+        self.assertIn(f"{esperados} arquivo(s) de dados validado(s)", proc.stdout)
 
     def test_cli_conferir_fixture_valida_e_invalida_sem_fonte(self) -> None:
         with tempfile.TemporaryDirectory(dir=_base_tmp()) as tmp:
