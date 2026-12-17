@@ -17,7 +17,7 @@ fonte_orgao: "Câmara dos Deputados — Legislação Informatizada (conferida co
 fonte_url: "https://www2.camara.leg.br/legin/fed/ressen/2026/resolucao-61-10-dezembro-2026-800467-publicacaooriginal-182479-pl.html"
 fonte_formato: "html"
 fonte_conferencia: ["https://legis.senado.leg.br/norma/44612226"]
-capturado_em: "2026-12-17T15:02:43Z"
+capturado_em: "2026-12-17T15:14:00Z"
 sha256_fonte: "857d79b3f1f015c03cdde8542953303396d3da683cb9bf87b1edd189eb9cf938"
 situacao: "nao-informada"
 situacao_fundamento: "desconhecido"
@@ -27,13 +27,13 @@ anexos_no_corpo: 0
 tabelas: 0
 imagens_omitidas: 0
 efeitos_diferidos: "preservados-nas-notas-do-texto"
-sha256_markdown: "133f8a2689cde77abb6593eadabd01a47b03a43c471a70776feb1bdab546489d"
+sha256_markdown: "e0eefcc635a89176632f836adc769d2fb4a86e8428f6c00fe8344f55ffd45fca"
 contrato_versao: 1
 ---
 
 <!-- nota-edicao:inicio -->
 
-> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://www2.camara.leg.br/legin/fed/ressen/2026/resolucao-61-10-dezembro-2026-800467-publicacaooriginal-182479-pl.html (capturada em 2026-12-17T15:02:43Z, SHA-256 da fonte `857d79b3f1f015c03cdde8542953303396d3da683cb9bf87b1edd189eb9cf938`). Registro Senado: https://legis.senado.leg.br/norma/44612226 (DOU Seção 1 de 11/12/2026, pág. 4). O acervo não certifica vigência.
+> **Edição oficial — Resolução do Senado Federal.** Órgão emissor: Senado Federal. Fonte: https://www2.camara.leg.br/legin/fed/ressen/2026/resolucao-61-10-dezembro-2026-800467-publicacaooriginal-182479-pl.html (capturada em 2026-12-17T15:14:00Z, SHA-256 da fonte `857d79b3f1f015c03cdde8542953303396d3da683cb9bf87b1edd189eb9cf938`). Registro Senado: https://legis.senado.leg.br/norma/44612226 (DOU Seção 1 de 11/12/2026, pág. 4). O acervo não certifica vigência.
 >
 > Ementa do catálogo do Senado: Fixa a alíquota de referência da Contribuição Social sobre Bens e Serviços (CBS) e o redutor a ser aplicado sobre as alíquotas da CBS nas operações contratadas pela administração pública direta, por autarquias e por fundações públicas, inclusive suas importações, para o exercício de 2027.
 
