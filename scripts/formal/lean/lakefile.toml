@@ -19,3 +19,7 @@ root = "ContradicoesMain"
 [[lean_exe]]
 name = "prazos_vetores"
 root = "PrazosMain"
+
+[[lean_exe]]
+name = "irpf_vetores"
+root = "IrpfMain"

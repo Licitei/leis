@@ -42,6 +42,7 @@ def checar_fontes_em_modulos() -> int:
         "Prioridade.lean",
         "Prazos.lean",
         "PrazosCodigos.lean",
+        "Irpf.lean",
     ):
         texto = (LEAN_DIR / nome).read_text(encoding="utf-8")
         for m in padrao_direto.finditer(texto):
@@ -640,6 +641,69 @@ def checar_prazos_codigos() -> int:
     return len(esperados)
 
 
+def checar_irpf() -> int:
+    texto = (LEAN_DIR / "Irpf.lean").read_text(encoding="utf-8")
+    fontes = {
+        m.group(1): (m.group(2), m.group(3), int(m.group(4)), int(m.group(5)))
+        for m in re.finditer(
+            r'def\s+(fonte\w+)\s*:\s*Fonte\s*:=\s*\n\s*⟨"(federal/[^"]+)",\s*"([^"]+)",\s*(\d+),\s*(\d+)⟩',
+            texto,
+        )
+    }
+    l7713 = "federal/br-federal-lei-1988-12-22-7713.md"
+    l9250 = "federal/br-federal-lei-1995-12-26-9250.md"
+    l9532 = "federal/br-federal-lei-1997-12-10-9532.md"
+    l11482 = "federal/br-federal-lei-2007-05-31-11482.md"
+    esperados: dict[str, tuple[str, tuple[str, ...]]] = {
+        "fonteLei7713Art3": (l7713, ("Art. 3º", "rendimento bruto")),
+        "fonteLei7713Art6": (l7713, ("Art. 6º", "isentos do imposto de renda")),
+        "fonteLei7713Art8": (l7713, ("Art. 8º", "outra pessoa física")),
+        "fonteLei7713Art12A": (l7713, ("Art. 12-A.", "rendimentos recebidos acumuladamente")),
+        "fonteLei9250Art3A": (
+            l9250,
+            ("Art. 3º-A.", "5.000,00", "312,89", "7.350,00", "978,62", "0,133145", "§ 1º", "§ 2º"),
+        ),
+        "fonteLei9250Art4Par2": (l9250, ("§ 2º", "desconto simplificado mensal", "25%")),
+        "fonteLei9250Art8Caput": (l9250, ("Art. 8º", "base de cálculo", "rendimentos percebidos")),
+        "fonteLei9250Art8IIa": (l9250, ("médicos, dentistas, psicólogos",)),
+        "fonteLei9250Art8Par2IV": (l9250, ("IV -", "despesas ressarcidas")),
+        "fonteLei9250Art8IIb10": (l9250, ("despesas com instrução", "R$ 3.561,50")),
+        "fonteLei9250Art8IIc9": (l9250, ("por dependente", "R$ 2.275,08")),
+        "fonteLei9250Art8IId": (l9250, ("Previdência Social",)),
+        "fonteLei9250Art8IIe": (l9250, ("entidades de previdência privada",)),
+        "fonteLei9250Art8IIf": (l9250, ("pensão alimentícia", "decisão judicial", "escritura pública")),
+        "fonteLei9250Art8IIg": (l9250, ("Livro Caixa",)),
+        "fonteLei9250Art10": (l9250, ("Art. 10.", "20%", "R$ 16.754,34", "R$ 17.640,00")),
+        "fonteLei9250Art11A": (
+            l9250,
+            ("Art. 11-A.", "60.000,00", "2.694,15", "88.200,00", "8.429,73", "0,095575", "§ 1º", "§ 2º"),
+        ),
+        "fonteLei9532Art11": (l9532, ("Art. 11.", "12% (doze por cento)")),
+        "fonteLei11482Art1XI": (
+            l11482,
+            ("XI –", "2.259,20", "169,44", "381,44", "662,77", "896,00"),
+        ),
+        "fonteLei11482Art1XII": (
+            l11482,
+            ("XII –", "2.428,80", "182,16", "394,16", "675,49", "908,73"),
+        ),
+        "fonteLei11482Art1PU": (l11482, ("Parágrafo único.", "soma das tabelas progressivas mensais")),
+    }
+    if set(fontes) != set(esperados):
+        raise SystemExit(
+            f"Irpf.lean: conjunto de fontes ({sorted(fontes)}) difere das âncoras ({sorted(esperados)})"
+        )
+    for nome, (rel_esperado, trechos) in esperados.items():
+        rel, rotulo, ini, fim = fontes[nome]
+        if rel != rel_esperado:
+            raise SystemExit(f"Irpf.lean: {nome} aponta para {rel}, esperado {rel_esperado}")
+        span = trecho_span(rel, ini, fim)
+        for trecho in trechos:
+            if trecho not in span:
+                raise SystemExit(f"Irpf.lean: {nome} ({rotulo}) espera {trecho!r} em {rel}:{ini}-{fim}")
+    return len(esperados)
+
+
 def main() -> None:
     fontes = checar_fontes_em_modulos()
     valores = checar_valores_art182()
@@ -651,13 +715,15 @@ def main() -> None:
     prio_fontes, prio_excecoes = checar_prioridade()
     prazos = checar_prazos()
     prazos_codigos = checar_prazos_codigos()
+    irpf = checar_irpf()
     print(
         f"ponte texto -> Lean ok: {fontes} fontes, {valores} valores art. 182, {ancoras} âncoras LC 123/LC 238, "
         f"{reforma} âncoras da reforma tributária, {lindb} âncoras LINDB/LC 95, "
         f"{cenarios} âncoras de cenários da reforma, {esferas} âncoras CF/88 esferas, "
         f"{prio_fontes} âncoras / {prio_excecoes} ExcecaoDe de prioridade, "
-        f"{prazos} âncoras CPC/2015 de prazos e "
-        f"{prazos_codigos} âncoras de PrazosCodigos conferidos contra o acervo"
+        f"{prazos} âncoras CPC/2015 de prazos, "
+        f"{prazos_codigos} âncoras de PrazosCodigos e "
+        f"{irpf} âncoras de Irpf conferidos contra o acervo"
     )
 
 
