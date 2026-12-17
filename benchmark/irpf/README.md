@@ -25,7 +25,7 @@ Comparação local, headless e reprodutível entre o núcleo formal em Lean 4 ([
 
 Este benchmark cobre **exclusivamente** a Declaração de Ajuste Anual do **exercício 2026 / ano-calendário 2025** nos temas abaixo:
 
-- **Salários e rendimentos tributáveis de PJ:** 1 a 4 fontes pagadoras para o titular (`c01`..`c06`, `c40`, `c85`, `c86`, etc.) e rendimentos PJ de dependentes (`c43`..`c52`).
+- **Salários e rendimentos tributáveis de PJ:** 1 a 4 fontes pagadoras para o titular (`c01`..`c06`, `c40`, `c85`, `c86`, etc.) e rendimentos PJ de dependentes (`c43`..`c52`, `c57`, `c104`).
 - **Dependentes:** cônjuge/companheiro(a), filhos/enteados até 21 anos, filhos universitários/escola técnica até 24 anos e pais/avós/bisavós (`c07`..`c11`, `c100`).
 - **Deduções legais:**
   - **Saúde:** médicos, dentistas, psicólogos, fisioterapeutas, fonoaudiólogos, terapeutas ocupacionais, hospitais/clínicas no Brasil e no exterior, planos de saúde (em folha e individuais) e reembolsos parciais/totais (`c12`..`c16`, `c87`, `c88`);
@@ -33,9 +33,9 @@ Este benchmark cobre **exclusivamente** a Declaração de Ajuste Anual do **exer
   - **PGBL (previdência complementar):** aportes abaixo, no limite exato e acima do teto de 12%, em folha e em seguradoras, inclusive sobre soma titular + dependente (`c22`..`c25`, `c47`, `c96`, `c97`);
   - **Pensão alimentícia:** decisão judicial e escritura pública, no Brasil e no exterior, em folha e direta (`c26`..`c28`, `c91`, `c92`);
   - **Previdência oficial:** INSS retido em folha (PJ e RRA) e contribuinte individual (GPS 1007 no carnê-leão).
-- **Carnê-leão (titular e dependentes):** aluguel de pessoa física, trabalho autônomo de PF com livro-caixa, rendimentos do exterior (`outros`), INSS e DARF código 0190, mensal e sazonal (`c29`..`c33`, `c53`..`c57`, `c94`..`c96`).
+- **Carnê-leão (titular e dependentes):** aluguel de pessoa física, trabalho autônomo de PF com livro-caixa, rendimentos do exterior (`outros`, em `c95`), INSS e DARF código 0190, mensal e sazonal (`c29`..`c33`, `c53`..`c57`, `c94`..`c96`, `c99`, `c104`).
 - **RRA (Lei nº 7.713/1988, art. 12-A):** tributação exclusiva na fonte (6, 12, 20, 24, 30, 36 e 60 meses, com previdência e pensão) e opção irretratável pelo ajuste anual (`c58`..`c67`, `c104`).
-- **Fronteiras numéricas e distratores:** viradas exatas das 4 faixas da tabela anual AC 2025 (±1 centavo), sensibilidade `truncar` vs. `HALF_EVEN`, teto exato do desconto simplificado e viradas de 1 centavo entre completa e simplificada (`c68`..`c84`, `c101`..`c103`), além de distratores isentos/exclusivos (poupança, dividendos, FGTS, 13º, PLR e CDB).
+- **Fronteiras numéricas e distratores:** viradas das 4 faixas da tabela anual AC 2025 (teto exato e +1 centavo em `c68`..`c75`), sensibilidade `truncar` vs. `HALF_EVEN` (`c76`..`c79`), teto exato do desconto simplificado e viradas de ±1 centavo entre completa e simplificada (`c80`..`c84`, `c101`..`c103`), além de distratores isentos/exclusivos (poupança, dividendos, FGTS, 13º, PLR e CDB).
 
 ### O que está explicitamente FORA deste benchmark
 
@@ -71,9 +71,9 @@ Não são modelados nem testados aqui:
 | Declaração completa (104 casos × 10 campos = 1.040 linhas) — Rust (`trunc`) vs. PGD oficial | [`resumo-diferencial.json`](resumo-diferencial.json) | **104/104 strict**, **104/104 lenient**, **1.040/1.040 linhas** |
 | RRA exclusivo na fonte (`imposto_rra_exclusivo`, 7 casos tributáveis) — Rust vs. PGD oficial | [`resumo-diferencial.json`](resumo-diferencial.json) | **7/7 exatos ao centavo** |
 | Sensibilidade `HALF_EVEN` (ABNT NBR 5891) vs. PGD oficial (`trunc`) | [`resumo-diferencial.json`](resumo-diferencial.json) | **77/104 casos** diferem em 1 centavo (`27/104` strict, `104/104` lenient) |
-| Geração determinística dos pacotes sintéticos (texto + PDF multipágina A4) | [`documentos-manifesto.json`](documentos-manifesto.json) | **104 casos**, **442 arquivos**, **122 PDFs multipágina** (0 erros `pdfinfo`, 0 vazamentos) |
-| Prova empírica de suficiência — extrator de referência (sem LLM) sobre `texto/` → Rust vs. PGD | [`extrair_referencia.py`](extrair_referencia.py) / [`test_irpf_documentos.py`](../../scripts/formal/testes/test_irpf_documentos.py) | **104/104 strict**, **1.040/1.040 linhas**, **7/7 RRA exclusivo** |
-| Prova empírica de suficiência — extrator de referência (sem LLM) sobre `pdf_texto/` (`pdftotext`) → Rust vs. PGD | [`extrair_referencia.py`](extrair_referencia.py) / [`test_irpf_documentos.py`](../../scripts/formal/testes/test_irpf_documentos.py) | **104/104 strict**, **1.040/1.040 linhas**, **7/7 RRA exclusivo** |
+| Geração determinística dos pacotes sintéticos (texto + PDF multipágina A4 + `pdftotext`) | [`documentos-manifesto.json`](documentos-manifesto.json) / [`test_irpf_documentos.py`](../../scripts/formal/testes/test_irpf_documentos.py) | **104 casos**, **442 arquivos**, **122 PDFs multipágina** (0 falhas `pdftotext`, 0 vazamentos) |
+| Checagem empírica de suficiência (nível `teste`) — extrator de referência (sem LLM) sobre `texto/` → Rust vs. PGD | [`extrair_referencia.py`](extrair_referencia.py) / [`test_irpf_documentos.py`](../../scripts/formal/testes/test_irpf_documentos.py) | **104/104 strict**, **1.040/1.040 linhas**, **7/7 RRA exclusivo** |
+| Checagem empírica de suficiência (nível `teste`) — extrator de referência (sem LLM) sobre `pdf_texto/` (`pdftotext`) → Rust vs. PGD | [`extrair_referencia.py`](extrair_referencia.py) / [`test_irpf_documentos.py`](../../scripts/formal/testes/test_irpf_documentos.py) | **104/104 strict**, **1.040/1.040 linhas**, **7/7 RRA exclusivo** |
 
 As divergências legais/aritméticas encontradas no gabarito e nas tabelas estão documentadas separadamente do placar em [`celulas-discutiveis.md`](celulas-discutiveis.md).
 
@@ -87,8 +87,8 @@ Nenhuma resposta de LLM está pré-preenchida ou inventada neste repositório. O
 |---|---|---|---|
 | `sem_ferramenta` | JSON estruturado sanitizado (sem `descricao`/`temas`, com `id` opaco) | Aritmética fiscal e aplicação das regras do IRPF AC 2025 diretamente pelo modelo | Leitura de documentos, classificação de recibos ou uso de ferramenta |
 | `com_calculadora` | JSON estruturado sanitizado + ferramenta `calcular_irpf_2025` (`TOOL_SCHEMA` completo) | Chamada correta da calculadora Rust sobre dados já estruturados | Extração documental nem cálculo aritmético puro do modelo |
-| `so_informe` (com ou sem `--com-ferramenta`) | Pacote de documentos sintéticos em texto (`pacotes/<id_opaco>/texto/`, IN RFB nº 2.060/2021 + recibos + declarações + distratores bancários) | Extração de múltiplos documentos sintéticos sem códigos PGD/slugs, cruzamento de reembolsos/folha/dependentes e descarte de distratores — somado ao cálculo manual (sem `--com-ferramenta`) ou à montagem do argumento `caso` para o motor Rust (com `--com-ferramenta`) | Informes reais de pessoas físicas, OCR sobre documentos escaneados ou visão computacional sobre páginas renderizadas |
-| `so_pdf` (com ou sem `--com-ferramenta`) | Texto extraído deterministicamente dos PDFs multipágina (`pacotes/<id_opaco>/pdf_texto/` via `pdftotext -layout -enc UTF-8`) | O mesmo que `so_informe`, incluindo tolerância a quebras de página e layout espacial produzidos por `pdftotext` em PDFs multipágina | Visão multimodal direta sobre imagens de PDF nem ruído de OCR em documentos digitalizados |
+| `so_informe` (com ou sem `--com-ferramenta`) | Pacote de documentos sintéticos em texto (`pacotes/<id_opaco>/texto/`, IN RFB nº 2.060/2021 + recibos + declarações + distratores bancários) | Extração de múltiplos documentos sintéticos sem códigos PGD/slugs, cruzamento de reembolsos/folha/dependentes e descarte de distratores — somado ao cálculo manual (sem `--com-ferramenta`) ou à montagem do argumento `caso` para o motor Rust (com `--com-ferramenta`) | Informes reais de pessoas físicas, OCR sobre documentos escaneados, visão computacional sobre páginas renderizadas; e, com `--com-ferramenta`, não mede cálculo aritmético puro pelo modelo (delegado ao motor Rust) |
+| `so_pdf` (com ou sem `--com-ferramenta`) | Texto extraído deterministicamente dos PDFs multipágina (`pacotes/<id_opaco>/pdf_texto/` via `pdftotext -layout -enc UTF-8`) | O mesmo que `so_informe`, incluindo tolerância a quebras de página e layout espacial produzidos por `pdftotext` em PDFs multipágina | Visão multimodal direta sobre imagens de PDF, ruído de OCR em documentos digitalizados; e, com `--com-ferramenta`, não mede cálculo aritmético puro pelo modelo (delegado ao motor Rust) |
 | `dossie_estruturado` *(legado — só comparação)* | Renderização tabular 1:1 legada (já com códigos PGD `[01]`..`[36]`, `Código dependência` e `"Parcela não dedutível"` separados) | Comparação histórica contra o formato anterior do harness (conversão de formato tabular já classificado) | Leitura realista de informes de rendimentos ou classificação fiscal de recibos |
 
 ---
@@ -111,7 +111,7 @@ python3 benchmark/irpf/gerar_documentos.py \
   --saida ~/.cache/ci-tmp/irpf-documentos \
   --conferir-manifesto-repo
 
-# 4. Rodar a prova empírica de suficiência (extrator de referência sem LLM: 104/104 em texto e pdf_texto)
+# 4. Rodar a checagem empírica de suficiência (nível teste, extrator sem LLM: 104/104 em texto e pdf_texto)
 python3 benchmark/irpf/extrair_referencia.py \
   --dir-documentos ~/.cache/ci-tmp/irpf-documentos \
   --fonte ambos --verificar
