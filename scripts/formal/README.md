@@ -215,4 +215,17 @@ Nenhum deles alimenta os achados em JSONL ou o conjunto dourado:
   `pendentes/*.json`), **16 regras** em `regras-codigos.json`, 57 vetores
   2015–2026 conferidos Rust × Lean (`conferir_prazos_rust_lean.py`), 31 vetores
   de códigos, `coletar_atos_tribunais.py` e `prazos_mcp.py` (nível `teste` /
-  dados com fonte oficial, não são prova formal).
+  dados com fonte oficial, não são prova formal);
+- o piloto tributário de IRPF e extensão IBS/CBS pós-2028
+  ([`benchmark/irpf/README.md`](../../benchmark/irpf/README.md) e
+  [`benchmark/README.md`](../../benchmark/README.md) — **nunca** afirma provar
+  conformidade jurídica de uma declaração concreta):
+  [`Formal/Irpf.lean`](lean/Formal/Irpf.lean) (**58 teoremas públicos** / 59
+  declarações em `kernel-lean` + **21 âncoras literais** em `federal/`),
+  [`Formal/ReformaTributariaDefinitiva.lean`](lean/Formal/ReformaTributariaDefinitiva.lean)
+  (**17 teoremas públicos** em `kernel-lean` + **16 âncoras literais** cobrindo
+  RSF 61/2026, transição 2029–2033, regime definitivo e `truncar` vs.
+  `HALF_EVEN`), contraparte executável em Rust [`irpf/`](irpf/Cargo.toml) e
+  benchmark diferencial contra o PGD IRPF 2026 v1.5 (**104/104 casos strict**,
+  **20.602 bases** com 0 divergências Rust × Lean × PGD; nível `teste`, não é
+  prova formal).

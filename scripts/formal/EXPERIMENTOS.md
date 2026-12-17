@@ -355,3 +355,38 @@ provar que o prazo do caso concreto está certo:
   (`ohmyrust gate` PASS), `coletar_atos_tribunais.py` e `prazos_mcp.py`
   (biblioteca + CLI + MCP stdio + HTTP loopback `127.0.0.1`, com avisos
   automáticos de pendência).
+
+## Piloto IRPF e extensão tributária (`Formal/Irpf.lean`, `irpf/`, `Formal/ReformaTributariaDefinitiva.lean`)
+
+Documentação completa do benchmark diferencial IRPF em
+[`benchmark/irpf/README.md`](../../benchmark/irpf/README.md) e células
+discutíveis em [`benchmark/irpf/celulas-discutiveis.md`](../../benchmark/irpf/celulas-discutiveis.md).
+Separação estrita entre o que é provado no kernel e o que é apenas testado:
+
+- **Lean 4 — `Formal/Irpf.lean` (nível `kernel-lean`):** **58 teoremas
+  públicos** (+ 1 lema `private` = 59 declarações auditadas em `NIVEIS.md`,
+  axiomas `[propext, Classical.choice, Quot.sound]`, sem `sorry` nem
+  `native_decide`) sobre tabelas anuais AC 2025 e AC 2026, tabela mensal 2026,
+  deduções legais, desconto simplificado, RRA (`rra_mono_base`), reduções da
+  Lei 15.270/2025 (`zero_ate_5mil_mensal`, `zero_ate_60mil_anual`,
+  `salto_na_virada_dos_60mil`, `finalAnual2026Escolhido_mono`), truncamento vs.
+  `HALF_EVEN` e conservação de saldo, com **21 âncoras literais** contra
+  `federal/` (Leis 7.713/1988, 9.250/1995, 9.532/1997 e 11.482/2007) conferidas
+  por `verificar_ponte_lean.py`. Não prova cobertura integral da legislação do
+  IRPF nem fidelidade interpretativa do modelo.
+- **Lean 4 — `Formal/ReformaTributariaDefinitiva.lean` (nível `kernel-lean`):**
+  **17 teoremas públicos** (axiomas `[propext, Classical.choice, Quot.sound]`,
+  sem `sorry`, sem tocar nos 70 enunciados protegidos de `Formal/Enunciados/`)
+  formalizando a Resolução SF nº 61/2026 (CBS 2027 = 10,5% → efetiva 10,4%,
+  redutor compras públicas = 39,7%), a transição 2029–2033 e o regime
+  definitivo ≥ 2033 (EC 132 ADCT arts. 128–131, LC 214/2025 arts. 14–18, 366–367,
+  472–473 e LC 227/2026 arts. 51, 109, 110, 174/233) e a comparação formal
+  `truncar` vs. `HALF_EVEN` (`calcularImpostoBps`), com **16 âncoras literais**
+  conferidas por `verificar_ponte_lean.py`.
+- **Contraparte executável em Rust e benchmark diferencial (`irpf/`, `conferir_irpf_rust_lean.py`, `benchmark/irpf/`, nível `teste` — NÃO é prova formal):**
+  crate `scripts/formal/irpf/` (`ohmyrust audit` 100/100, `ohmyrust gate` PASS),
+  conferido contra `irpf_vetores` (**83.828 comparações**, 0 divergências) e
+  contra o PGD IRPF 2026 v1.5 oficial headless (**104/104 casos strict**,
+  **1.040/1.040 linhas**, **7/7 RRA exclusivos**, **20.602 bases** com 0
+  divergências Rust × Lean × PGD), mais harness local de LLMs em três variantes
+  (`sem_ferramenta`, `com_calculadora`, `so_informe`).

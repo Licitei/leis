@@ -43,6 +43,7 @@ def checar_fontes_em_modulos() -> int:
         "Prazos.lean",
         "PrazosCodigos.lean",
         "Irpf.lean",
+        "ReformaTributariaDefinitiva.lean",
     ):
         texto = (LEAN_DIR / nome).read_text(encoding="utf-8")
         for m in padrao_direto.finditer(texto):
@@ -704,6 +705,51 @@ def checar_irpf() -> int:
     return len(esperados)
 
 
+def checar_reforma_definitiva() -> int:
+    texto = (LEAN_DIR / "ReformaTributariaDefinitiva.lean").read_text(encoding="utf-8")
+    fontes = {
+        m.group(1): (m.group(2), m.group(3), int(m.group(4)), int(m.group(5)))
+        for m in re.finditer(
+            r'def\s+(fonte\w+)\s*:\s*Fonte\s*:=\s*\n\s*⟨"(federal/[^"]+)",\s*"([^"]+)",\s*(\d+),\s*(\d+)⟩',
+            texto,
+        )
+    }
+    rsf61 = "federal/br-federal-resolucao-senado-federal-2026-12-10-61.md"
+    esperados: dict[str, tuple[str, tuple[str, ...]]] = {
+        "fonteRSF61Art1": (rsf61, ("Art. 1º", "10,5%", "2027")),
+        "fonteRSF61Art2": (rsf61, ("Art. 2º", "39,7%", "2027", "art. 472")),
+        "fonteRSF61Art3": (rsf61, ("Art. 3º", "entra em vigor na data de sua publicação")),
+        "fonteEC132ADCT130Par3V": (EC132, ("Receita-Base Total", "em 2029", "em 2033")),
+        "fonteEC132ADCT131Par1": (EC132, ("80%", "90%", "1/45")),
+        "fonteLC214Art14": (LC214, ("Art. 14", "alíquotas da CBS e do IBS", "§ 3º", "alíquota de referência")),
+        "fonteLC214Art15": (LC214, ("Art. 15", "Estado de destino", "Município de destino")),
+        "fonteLC214Art18": (LC214, ("Art. 18", "resolução do Senado Federal", "2027 a 2035", "2029 a 2035", "após 2035")),
+        "fonteLC214Art366": (LC214, ("Art. 366", "2034 e 2035", "2033")),
+        "fonteLC214Art367IncV": (LC214, ("Receita-Base Total", "2029", "2033")),
+        "fonteLC214Art472": (LC214, ("Art. 472", "administração pública direta", "redutor")),
+        "fonteLC214Art473": (LC214, ("Art. 473", "ente federativo contratante", "redução a zero")),
+        "fonteLC227Art51IncII": (LC227, ("2%", "1%", "0,67%", "0,5%")),
+        "fonteLC227Art109": (LC227, ("Art. 109", "80%", "90%", "1/45")),
+        "fonteLC227Art110": (LC227, ("Art. 110", "5%")),
+        "fonteLC227Art174Art233": (LC227, ("Art. 233", "11,00%", "11,15%", "11,30%", "11,50%", "12,50%")),
+    }
+    if set(fontes) != set(esperados):
+        raise SystemExit(
+            f"ReformaTributariaDefinitiva.lean: conjunto de fontes ({sorted(fontes)}) difere das âncoras ({sorted(esperados)})"
+        )
+    for nome, (rel_esperado, trechos) in esperados.items():
+        rel, rotulo, ini, fim = fontes[nome]
+        if rel != rel_esperado:
+            raise SystemExit(f"ReformaTributariaDefinitiva.lean: {nome} aponta para {rel}, esperado {rel_esperado}")
+        span = trecho_span(rel, ini, fim)
+        for trecho in trechos:
+            if trecho not in span:
+                raise SystemExit(
+                    f"ReformaTributariaDefinitiva.lean: {nome} ({rotulo}) espera {trecho!r} em {rel}:{ini}-{fim}"
+                )
+    return len(esperados)
+
+
 def main() -> None:
     fontes = checar_fontes_em_modulos()
     valores = checar_valores_art182()
@@ -716,14 +762,16 @@ def main() -> None:
     prazos = checar_prazos()
     prazos_codigos = checar_prazos_codigos()
     irpf = checar_irpf()
+    reforma_def = checar_reforma_definitiva()
     print(
         f"ponte texto -> Lean ok: {fontes} fontes, {valores} valores art. 182, {ancoras} âncoras LC 123/LC 238, "
         f"{reforma} âncoras da reforma tributária, {lindb} âncoras LINDB/LC 95, "
         f"{cenarios} âncoras de cenários da reforma, {esferas} âncoras CF/88 esferas, "
         f"{prio_fontes} âncoras / {prio_excecoes} ExcecaoDe de prioridade, "
         f"{prazos} âncoras CPC/2015 de prazos, "
-        f"{prazos_codigos} âncoras de PrazosCodigos e "
-        f"{irpf} âncoras de Irpf conferidos contra o acervo"
+        f"{prazos_codigos} âncoras de PrazosCodigos, "
+        f"{irpf} âncoras de Irpf e "
+        f"{reforma_def} âncoras de ReformaTributariaDefinitiva conferidos contra o acervo"
     )
 
 
