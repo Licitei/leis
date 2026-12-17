@@ -1,0 +1,38 @@
+{
+  "pgd_versao": "IRPF2026-1.5",
+  "pgd_url": "https://downloadirpf.receita.fazenda.gov.br/irpf/2026/irpf/arquivos/IRPF2026-1.5.zip",
+  "pgd_sha256": "ae1512c278fbdcb6d9acd3d53e30ff4a441849c9ec8b6fa8dd3696abd40057f1",
+  "casos_total": 104,
+  "diferencial_tabela_anual_2025": {
+    "bases_testadas": 20602,
+    "divergencias_rust_vs_pgd": 0,
+    "divergencias_lean_vs_pgd": 0
+  },
+  "avaliacao_rust": {
+    "rust_trunc": {
+      "casos": 104,
+      "respondidos": 104,
+      "strict": 104,
+      "lenient": 104,
+      "linhas": 1040,
+      "linhas_ok": 1040,
+      "linhas_ok_len": 1040
+    },
+    "rust_half_even": {
+      "casos": 104,
+      "respondidos": 104,
+      "strict": 27,
+      "lenient": 104,
+      "linhas": 1040,
+      "linhas_ok": 901,
+      "linhas_ok_len": 1040
+    },
+    "casos_que_mudam_com_half_even": 77,
+    "casos_divergentes_trunc": [],
+    "rra_exclusivo": {
+      "casos_com_rra_exclusivo": 7,
+      "exatos_vs_pgd": 7
+    }
+  },
+  "aviso_garantia": "Comparação diferencial executável (nível `teste` em NIVEIS.md): concordância entre dois programas não substitui revisão humana/jurídica e não é prova formal de conformidade legal."
+}

@@ -246,6 +246,7 @@ struct AcumuladoRendimentos {
     livro: u64,
     pensao_jud: u64,
     imposto_rra_exclusivo: u64,
+    irrf_rra_exclusivo: u64,
 }
 
 fn acumular_rendimentos(caso: &CasoDeclaracao) -> AcumuladoRendimentos {
@@ -256,6 +257,7 @@ fn acumular_rendimentos(caso: &CasoDeclaracao) -> AcumuladoRendimentos {
         livro: 0,
         pensao_jud: 0,
         imposto_rra_exclusivo: 0,
+        irrf_rra_exclusivo: 0,
     };
 
     for r in caso
@@ -301,6 +303,7 @@ fn acumular_rendimentos(caso: &CasoDeclaracao) -> AcumuladoRendimentos {
             let base_rra = r_rend.saturating_sub(r_prev).saturating_sub(r_pensao);
             let imp_rra = imposto_rra_2025_mai_dez(base_rra, rra.num_meses);
             acc.imposto_rra_exclusivo = acc.imposto_rra_exclusivo.saturating_add(imp_rra);
+            acc.irrf_rra_exclusivo = acc.irrf_rra_exclusivo.saturating_add(r_irrf);
         }
     }
 
@@ -392,8 +395,10 @@ pub fn calcular_ajuste_2025_centavos(
     } else {
         (OpcaoDeclaracao::Completa, imp_c)
     };
-    let saldo_pagar = devido.saturating_sub(acc.pago);
-    let saldo_restituir = acc.pago.saturating_sub(devido);
+    let devido_total = devido.saturating_add(acc.imposto_rra_exclusivo);
+    let pago_total = acc.pago.saturating_add(acc.irrf_rra_exclusivo);
+    let saldo_pagar = devido_total.saturating_sub(pago_total);
+    let saldo_restituir = pago_total.saturating_sub(devido_total);
     let saldo = i64::try_from(saldo_pagar).unwrap_or(i64::MAX)
         - i64::try_from(saldo_restituir).unwrap_or(i64::MAX);
 

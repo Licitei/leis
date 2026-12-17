@@ -687,15 +687,16 @@ theorem escolhido_antitono_em_deducoes (rend d1 d2 : Nat) (h : d1 ≤ d2) :
 
 /-! ## RRA — Rendimentos Recebidos Acumuladamente (Lei 7.713/1988, art. 12-A) -/
 
-/-- Imposto exclusivo na fonte sobre RRA (tabela mensal vigente multiplicada por `nm` meses, truncado).
-    Para `nm = 0`, usa-se 1 mês (proteção de domínio). -/
+/-- Imposto exclusivo na fonte sobre RRA (Lei 7.713/1988, art. 12-A; limites mensais da
+    tabela XII multiplicados por `nm` meses e parcelas por continuidade exata em milésimos de
+    centavo, conforme o PGD IRPF 2026). Para `nm = 0`, usa-se 1 mês (proteção de domínio). -/
 def impostoRRA2025MaiDez (base nm : Nat) : Nat :=
   let m := if nm == 0 then 1 else nm
   if base ≤ 242880 * m then 0
-  else if base ≤ 282665 * m then (base * 75 - 18216 * m * 1000) / 1000
-  else if base ≤ 375105 * m then (base * 150 - 39416 * m * 1000) / 1000
-  else if base ≤ 466468 * m then (base * 225 - 67549 * m * 1000) / 1000
-  else (base * 275 - 90873 * m * 1000) / 1000
+  else if base ≤ 282665 * m then (base * 75 - 18216000 * m) / 1000
+  else if base ≤ 375105 * m then (base * 150 - 39415875 * m) / 1000
+  else if base ≤ 466468 * m then (base * 225 - 67548750 * m) / 1000
+  else (base * 275 - 90872150 * m) / 1000
 
 /-- RRA com base até `nm * R$ 2.428,80` é isento. -/
 theorem rra_isento_ate_limite (base nm : Nat) (hnm : nm ≥ 1) (h : base ≤ 242880 * nm) :
@@ -707,11 +708,9 @@ theorem rra_isento_ate_limite (base nm : Nat) (hnm : nm ≥ 1) (h : base ≤ 242
     | succ _ => rfl
   simp [hne, h]
 
-/-- Imposto RRA: na transição entre faixas, o erro de arredondamento da parcela mensal
-    (≤ 0,6 centavo/mês na Lei 11.482 art. 1º XII) escala linearmente com `nm`, limitando
-    qualquer queda na virada a no máximo `max 1 nm` centavos. -/
-theorem rra_quase_mono_base (a b nm : Nat) (h : a ≤ b) :
-    impostoRRA2025MaiDez a nm ≤ impostoRRA2025MaiDez b nm + (if nm == 0 then 1 else nm) := by
+/-- Imposto RRA com parcelas por continuidade exata é globalmente monótono na base para qualquer `nm`. -/
+theorem rra_mono_base (a b nm : Nat) (h : a ≤ b) :
+    impostoRRA2025MaiDez a nm ≤ impostoRRA2025MaiDez b nm := by
   unfold impostoRRA2025MaiDez
   dsimp only
   generalize hm : (if nm == 0 then 1 else nm) = m
