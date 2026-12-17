@@ -67,7 +67,7 @@
   },
   "resumo": {
     "por_nivel": {
-      "kernel-lean": 390,
+      "kernel-lean": 444,
       "kernel-lean+aeneas": 52,
       "cvc5": 5,
       "kani": 28,
@@ -75,7 +75,7 @@
       "teste": 51,
       "revisado-por-ia": 0
     },
-    "total_itens": 534
+    "total_itens": 588
   },
   "itens": [
     {
@@ -1318,6 +1318,492 @@
       "nivel": "kernel-lean",
       "prova": true,
       "fonte": "scripts/formal/lean/Formal/IdaEVolta.lean:858",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Irpf.dividirMil_truncar_le_halfEven_e_diff_le_1",
+      "nome": "dividirMil_truncar_le_halfEven_e_diff_le_1",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Irpf.lean:124",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Irpf.dividirMil_exato_coincide",
+      "nome": "dividirMil_exato_coincide",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Irpf.lean:132",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Irpf.dividirMil_mono",
+      "nome": "dividirMil_mono",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Irpf.lean:138",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Irpf.disparar_irpf2025_unico",
+      "nome": "disparar_irpf2025_unico",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Irpf.lean:226",
+      "visibilidade": "private"
+    },
+    {
+      "id": "Irpf.regrasFaixaAnual2025_particao_exata",
+      "nome": "regrasFaixaAnual2025_particao_exata",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Irpf.lean:283",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Irpf.regrasFaixaAnual2026_particao_exata",
+      "nome": "regrasFaixaAnual2026_particao_exata",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Irpf.lean:289",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Irpf.impostoAnual2025Pol_truncar_eq",
+      "nome": "impostoAnual2025Pol_truncar_eq",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Irpf.lean:362",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Irpf.impostoAnual2025_truncar_vs_halfEven",
+      "nome": "impostoAnual2025_truncar_vs_halfEven",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Irpf.lean:368",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Irpf.isento_ate_limite",
+      "nome": "isento_ate_limite",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Irpf.lean:384",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Irpf.impostoAnual2025_mono",
+      "nome": "impostoAnual2025_mono",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Irpf.lean:388",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Irpf.impostoAnual2025_lipschitz",
+      "nome": "impostoAnual2025_lipschitz",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Irpf.lean:393",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Irpf.impostoAnual2025_marginal",
+      "nome": "impostoAnual2025_marginal",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Irpf.lean:398",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Irpf.limites_sao_soma_das_mensais",
+      "nome": "limites_sao_soma_das_mensais",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Irpf.lean:406",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Irpf.parcelas_nao_sao_soma_literal",
+      "nome": "parcelas_nao_sao_soma_literal",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Irpf.lean:412",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Irpf.parcelas_por_continuidade",
+      "nome": "parcelas_por_continuidade",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Irpf.lean:418",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Irpf.desconto_respeita_teto",
+      "nome": "desconto_respeita_teto",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Irpf.lean:429",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Irpf.desconto_ate_20pct",
+      "nome": "desconto_ate_20pct",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Irpf.lean:432",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Irpf.deducaoDependentes_mono",
+      "nome": "deducaoDependentes_mono",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Irpf.lean:438",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Irpf.foldl_add_le",
+      "nome": "foldl_add_le",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Irpf.lean:447",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Irpf.instrucao_respeita_teto",
+      "nome": "instrucao_respeita_teto",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Irpf.lean:457",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Irpf.deducaoMedicaLiquida_le_pago",
+      "nome": "deducaoMedicaLiquida_le_pago",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Irpf.lean:468",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Irpf.pgbl_respeita_12pct",
+      "nome": "pgbl_respeita_12pct",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Irpf.lean:475",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Irpf.pgbl_nao_excede_contribuicao",
+      "nome": "pgbl_nao_excede_contribuicao",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Irpf.lean:478",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Irpf.saldo_conservacao",
+      "nome": "saldo_conservacao",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Irpf.lean:568",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Irpf.escolhido_nao_pior",
+      "nome": "escolhido_nao_pior",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Irpf.lean:575",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Irpf.simplificada_ganha_se_deducoes_pequenas",
+      "nome": "simplificada_ganha_se_deducoes_pequenas",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Irpf.lean:581",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Irpf.completa_antitona_em_deducoes",
+      "nome": "completa_antitona_em_deducoes",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Irpf.lean:588",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Irpf.escolhido_antitono_em_deducoes",
+      "nome": "escolhido_antitono_em_deducoes",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Irpf.lean:593",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Irpf.rra_isento_ate_limite",
+      "nome": "rra_isento_ate_limite",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Irpf.lean:612",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Irpf.rra_quase_mono_base",
+      "nome": "rra_quase_mono_base",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Irpf.lean:624",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Irpf.impostoMensal2026_queda_1_centavo_virada_466468",
+      "nome": "impostoMensal2026_queda_1_centavo_virada_466468",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Irpf.lean:649",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Irpf.impostoMensal2026_quase_mono",
+      "nome": "impostoMensal2026_quase_mono",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Irpf.lean:655",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Irpf.desconto_simplificado_mensal_25pct",
+      "nome": "desconto_simplificado_mensal_25pct",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Irpf.lean:661",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Irpf.exemplo1_receita_15270_divergencia",
+      "nome": "exemplo1_receita_15270_divergencia",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Irpf.lean:666",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Irpf.reducaoMensal2026_limita_ao_imposto",
+      "nome": "reducaoMensal2026_limita_ao_imposto",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Irpf.lean:677",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Irpf.reducaoMensal2026_zero_acima_7350",
+      "nome": "reducaoMensal2026_zero_acima_7350",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Irpf.lean:682",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Irpf.zero_ate_5mil_mensal",
+      "nome": "zero_ate_5mil_mensal",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Irpf.lean:699",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Irpf.irrfMensal2026Simplificado_quase_mono",
+      "nome": "irrfMensal2026Simplificado_quase_mono",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Irpf.lean:706",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Irpf.impostoAnual2026_mono",
+      "nome": "impostoAnual2026_mono",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Irpf.lean:736",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Irpf.impostoAnual2026_lipschitz",
+      "nome": "impostoAnual2026_lipschitz",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Irpf.lean:740",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Irpf.impostoAnual2026_marginal",
+      "nome": "impostoAnual2026_marginal",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Irpf.lean:744",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Irpf.reducaoAnual2026_limita_ao_imposto",
+      "nome": "reducaoAnual2026_limita_ao_imposto",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Irpf.lean:755",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Irpf.reducaoAnual2026_zero_acima_88200",
+      "nome": "reducaoAnual2026_zero_acima_88200",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Irpf.lean:760",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Irpf.descontoSimplificado2026_respeita_teto",
+      "nome": "descontoSimplificado2026_respeita_teto",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Irpf.lean:770",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Irpf.descontoSimplificado2026_ate_20pct",
+      "nome": "descontoSimplificado2026_ate_20pct",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Irpf.lean:773",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Irpf.zero_ate_60mil_anual",
+      "nome": "zero_ate_60mil_anual",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Irpf.lean:788",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Irpf.completa_60mil_sem_deducao",
+      "nome": "completa_60mil_sem_deducao",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Irpf.lean:795",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Irpf.salto_na_virada_dos_60mil",
+      "nome": "salto_na_virada_dos_60mil",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Irpf.lean:799",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Irpf.finalAnual2026Simplificada_mono",
+      "nome": "finalAnual2026Simplificada_mono",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Irpf.lean:804",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Irpf.finalAnual2026Completa_mono_acima_60mil",
+      "nome": "finalAnual2026Completa_mono_acima_60mil",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Irpf.lean:819",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Irpf.finalAnual2026Escolhido_mono",
+      "nome": "finalAnual2026Escolhido_mono",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Irpf.lean:833",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Irpf.finalAnual2026Escolhido_nao_pior",
+      "nome": "finalAnual2026Escolhido_nao_pior",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Irpf.lean:846",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Irpf.finalAnual2026Completa_antitona_em_deducoes",
+      "nome": "finalAnual2026Completa_antitona_em_deducoes",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Irpf.lean:851",
+      "visibilidade": "public"
+    },
+    {
+      "id": "Irpf.finalAnual2026Escolhido_antitona_em_deducoes",
+      "nome": "finalAnual2026Escolhido_antitona_em_deducoes",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/Irpf.lean:859",
       "visibilidade": "public"
     },
     {

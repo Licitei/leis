@@ -22,7 +22,7 @@ em `scripts/formal/` em exatamente um dos **7 níveis canônicos de garantia**.
 
 | Nível | É prova? | Itens | O que garante e o que fica fora |
 |---|---|---:|---|
-| `kernel-lean` | Sim | 390 | Dedução checada pelo kernel do Lean 4 sobre modelos escritos à mão em `scripts/formal/lean/Formal/*.lean` (sem `sorry` nem `native_decide`). Não prova que o modelo corresponde ao texto legal. |
+| `kernel-lean` | Sim | 444 | Dedução checada pelo kernel do Lean 4 sobre modelos escritos à mão em `scripts/formal/lean/Formal/*.lean` (sem `sorry` nem `native_decide`). Não prova que o modelo corresponde ao texto legal. |
 | `kernel-lean+aeneas` | Sim | 52 | Dedução no kernel do Lean 4 sobre a tradução Charon/Aeneas de `scripts/formal/nucleo-legal/src/lib.rs` em `Refinamento.lean` (incluindo os teoremas de refinamento e os lemas auxiliares do arquivo): prova que as funções puras traduzidas terminam sem overflow e coincidem com as definições de `Formal.Nucleo` e `Formal.Lindb` nas faixas declaradas. Confia em Charon, Aeneas, rustc e LLVM, e não cobre a fidelidade do modelo ao texto. |
 | `cvc5` | Sim | 5 | Fórmula SMT-LIB 2 (`QF_LIA`) emitida pelo Rust para `condicao-impossivel` (`unsat`) e `faixas-*` (`sat` com testemunha) e revalidada pelo `cvc5`. Certifica a conta emitida, não a extração ou leitura do texto. |
 | `kani` | Sim | 28 | Harnesses `#[kani::proof]` em `scripts/formal/src/nucleo.rs` e `scripts/formal/prazos/src/*.rs` para aritmética de datas, Páscoa gregoriana, algarismos romanos, reais e intervalos dentro dos domínios assumidos em cada harness. Não prova regexes, parsers nem leitura de texto. |
@@ -30,7 +30,7 @@ em `scripts/formal/` em exatamente um dos **7 níveis canônicos de garantia**.
 | `teste` | Não | 51 | Não é prova formal: sustentado por testes automatizados, fixtures e checagens determinísticas, ainda sem registros `confirmado` no conjunto dourado. |
 | `revisado-por-ia` | Não (não é prova nem revisão humana ou jurídica) | 0 | Não é prova formal e não é revisão humana nem revisão jurídica: exige validação integral em `scripts/formal/avaliacao/conferir_revisoes.py` (duas leituras independentes `A` e `B` de famílias distintas fora da família autoral com veredito `conforme`, `hash_trecho`, `url_fonte`, `trecho_citado` literal e conferência contra `--textos-oficiais`). Sem esses requisitos completos, nenhum item recebe este nível. |
 
-Total inventariado: **534** itens.
+Total inventariado: **588** itens.
 
 ## Tipos de achado e ferramentas
 
@@ -191,7 +191,7 @@ Total inventariado: **534** itens.
 | `vencimento_uteis_cpc_spec` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:1358` |
 | `vencimento_corridos_prorrogado_spec` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:1384` |
 
-## Teoremas Lean em modelos (390)
+## Teoremas Lean em modelos (444)
 
 | Módulo | Teorema | Visibilidade | Nível | Origem |
 |---|---|---|---|---|
@@ -333,6 +333,60 @@ Total inventariado: **534** itens.
 | `IdaEVolta` | `regrasEquiv_de_indice` | private | `kernel-lean` | `scripts/formal/lean/Formal/IdaEVolta.lean:830` |
 | `IdaEVolta` | `regrasTransicao_equiv_reconstruidas` | public | `kernel-lean` | `scripts/formal/lean/Formal/IdaEVolta.lean:852` |
 | `IdaEVolta` | `regrasTransicao_aplicar_eq_reconstruidas` | public | `kernel-lean` | `scripts/formal/lean/Formal/IdaEVolta.lean:858` |
+| `Irpf` | `dividirMil_truncar_le_halfEven_e_diff_le_1` | public | `kernel-lean` | `scripts/formal/lean/Formal/Irpf.lean:124` |
+| `Irpf` | `dividirMil_exato_coincide` | public | `kernel-lean` | `scripts/formal/lean/Formal/Irpf.lean:132` |
+| `Irpf` | `dividirMil_mono` | public | `kernel-lean` | `scripts/formal/lean/Formal/Irpf.lean:138` |
+| `Irpf` | `disparar_irpf2025_unico` | private | `kernel-lean` | `scripts/formal/lean/Formal/Irpf.lean:226` |
+| `Irpf` | `regrasFaixaAnual2025_particao_exata` | public | `kernel-lean` | `scripts/formal/lean/Formal/Irpf.lean:283` |
+| `Irpf` | `regrasFaixaAnual2026_particao_exata` | public | `kernel-lean` | `scripts/formal/lean/Formal/Irpf.lean:289` |
+| `Irpf` | `impostoAnual2025Pol_truncar_eq` | public | `kernel-lean` | `scripts/formal/lean/Formal/Irpf.lean:362` |
+| `Irpf` | `impostoAnual2025_truncar_vs_halfEven` | public | `kernel-lean` | `scripts/formal/lean/Formal/Irpf.lean:368` |
+| `Irpf` | `isento_ate_limite` | public | `kernel-lean` | `scripts/formal/lean/Formal/Irpf.lean:384` |
+| `Irpf` | `impostoAnual2025_mono` | public | `kernel-lean` | `scripts/formal/lean/Formal/Irpf.lean:388` |
+| `Irpf` | `impostoAnual2025_lipschitz` | public | `kernel-lean` | `scripts/formal/lean/Formal/Irpf.lean:393` |
+| `Irpf` | `impostoAnual2025_marginal` | public | `kernel-lean` | `scripts/formal/lean/Formal/Irpf.lean:398` |
+| `Irpf` | `limites_sao_soma_das_mensais` | public | `kernel-lean` | `scripts/formal/lean/Formal/Irpf.lean:406` |
+| `Irpf` | `parcelas_nao_sao_soma_literal` | public | `kernel-lean` | `scripts/formal/lean/Formal/Irpf.lean:412` |
+| `Irpf` | `parcelas_por_continuidade` | public | `kernel-lean` | `scripts/formal/lean/Formal/Irpf.lean:418` |
+| `Irpf` | `desconto_respeita_teto` | public | `kernel-lean` | `scripts/formal/lean/Formal/Irpf.lean:429` |
+| `Irpf` | `desconto_ate_20pct` | public | `kernel-lean` | `scripts/formal/lean/Formal/Irpf.lean:432` |
+| `Irpf` | `deducaoDependentes_mono` | public | `kernel-lean` | `scripts/formal/lean/Formal/Irpf.lean:438` |
+| `Irpf` | `foldl_add_le` | public | `kernel-lean` | `scripts/formal/lean/Formal/Irpf.lean:447` |
+| `Irpf` | `instrucao_respeita_teto` | public | `kernel-lean` | `scripts/formal/lean/Formal/Irpf.lean:457` |
+| `Irpf` | `deducaoMedicaLiquida_le_pago` | public | `kernel-lean` | `scripts/formal/lean/Formal/Irpf.lean:468` |
+| `Irpf` | `pgbl_respeita_12pct` | public | `kernel-lean` | `scripts/formal/lean/Formal/Irpf.lean:475` |
+| `Irpf` | `pgbl_nao_excede_contribuicao` | public | `kernel-lean` | `scripts/formal/lean/Formal/Irpf.lean:478` |
+| `Irpf` | `saldo_conservacao` | public | `kernel-lean` | `scripts/formal/lean/Formal/Irpf.lean:568` |
+| `Irpf` | `escolhido_nao_pior` | public | `kernel-lean` | `scripts/formal/lean/Formal/Irpf.lean:575` |
+| `Irpf` | `simplificada_ganha_se_deducoes_pequenas` | public | `kernel-lean` | `scripts/formal/lean/Formal/Irpf.lean:581` |
+| `Irpf` | `completa_antitona_em_deducoes` | public | `kernel-lean` | `scripts/formal/lean/Formal/Irpf.lean:588` |
+| `Irpf` | `escolhido_antitono_em_deducoes` | public | `kernel-lean` | `scripts/formal/lean/Formal/Irpf.lean:593` |
+| `Irpf` | `rra_isento_ate_limite` | public | `kernel-lean` | `scripts/formal/lean/Formal/Irpf.lean:612` |
+| `Irpf` | `rra_quase_mono_base` | public | `kernel-lean` | `scripts/formal/lean/Formal/Irpf.lean:624` |
+| `Irpf` | `impostoMensal2026_queda_1_centavo_virada_466468` | public | `kernel-lean` | `scripts/formal/lean/Formal/Irpf.lean:649` |
+| `Irpf` | `impostoMensal2026_quase_mono` | public | `kernel-lean` | `scripts/formal/lean/Formal/Irpf.lean:655` |
+| `Irpf` | `desconto_simplificado_mensal_25pct` | public | `kernel-lean` | `scripts/formal/lean/Formal/Irpf.lean:661` |
+| `Irpf` | `exemplo1_receita_15270_divergencia` | public | `kernel-lean` | `scripts/formal/lean/Formal/Irpf.lean:666` |
+| `Irpf` | `reducaoMensal2026_limita_ao_imposto` | public | `kernel-lean` | `scripts/formal/lean/Formal/Irpf.lean:677` |
+| `Irpf` | `reducaoMensal2026_zero_acima_7350` | public | `kernel-lean` | `scripts/formal/lean/Formal/Irpf.lean:682` |
+| `Irpf` | `zero_ate_5mil_mensal` | public | `kernel-lean` | `scripts/formal/lean/Formal/Irpf.lean:699` |
+| `Irpf` | `irrfMensal2026Simplificado_quase_mono` | public | `kernel-lean` | `scripts/formal/lean/Formal/Irpf.lean:706` |
+| `Irpf` | `impostoAnual2026_mono` | public | `kernel-lean` | `scripts/formal/lean/Formal/Irpf.lean:736` |
+| `Irpf` | `impostoAnual2026_lipschitz` | public | `kernel-lean` | `scripts/formal/lean/Formal/Irpf.lean:740` |
+| `Irpf` | `impostoAnual2026_marginal` | public | `kernel-lean` | `scripts/formal/lean/Formal/Irpf.lean:744` |
+| `Irpf` | `reducaoAnual2026_limita_ao_imposto` | public | `kernel-lean` | `scripts/formal/lean/Formal/Irpf.lean:755` |
+| `Irpf` | `reducaoAnual2026_zero_acima_88200` | public | `kernel-lean` | `scripts/formal/lean/Formal/Irpf.lean:760` |
+| `Irpf` | `descontoSimplificado2026_respeita_teto` | public | `kernel-lean` | `scripts/formal/lean/Formal/Irpf.lean:770` |
+| `Irpf` | `descontoSimplificado2026_ate_20pct` | public | `kernel-lean` | `scripts/formal/lean/Formal/Irpf.lean:773` |
+| `Irpf` | `zero_ate_60mil_anual` | public | `kernel-lean` | `scripts/formal/lean/Formal/Irpf.lean:788` |
+| `Irpf` | `completa_60mil_sem_deducao` | public | `kernel-lean` | `scripts/formal/lean/Formal/Irpf.lean:795` |
+| `Irpf` | `salto_na_virada_dos_60mil` | public | `kernel-lean` | `scripts/formal/lean/Formal/Irpf.lean:799` |
+| `Irpf` | `finalAnual2026Simplificada_mono` | public | `kernel-lean` | `scripts/formal/lean/Formal/Irpf.lean:804` |
+| `Irpf` | `finalAnual2026Completa_mono_acima_60mil` | public | `kernel-lean` | `scripts/formal/lean/Formal/Irpf.lean:819` |
+| `Irpf` | `finalAnual2026Escolhido_mono` | public | `kernel-lean` | `scripts/formal/lean/Formal/Irpf.lean:833` |
+| `Irpf` | `finalAnual2026Escolhido_nao_pior` | public | `kernel-lean` | `scripts/formal/lean/Formal/Irpf.lean:846` |
+| `Irpf` | `finalAnual2026Completa_antitona_em_deducoes` | public | `kernel-lean` | `scripts/formal/lean/Formal/Irpf.lean:851` |
+| `Irpf` | `finalAnual2026Escolhido_antitona_em_deducoes` | public | `kernel-lean` | `scripts/formal/lean/Formal/Irpf.lean:859` |
 | `Licitacoes` | `mem_todasLicitacoes` | private | `kernel-lean` | `scripts/formal/lean/Formal/Licitacoes.lean:89` |
 | `Licitacoes` | `forall_licitacao_of_all` | private | `kernel-lean` | `scripts/formal/lean/Formal/Licitacoes.lean:98` |
 | `Licitacoes` | `art55_cobertura_total_sem_lacuna` | public | `kernel-lean` | `scripts/formal/lean/Formal/Licitacoes.lean:219` |
