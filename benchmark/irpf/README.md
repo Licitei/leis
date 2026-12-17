@@ -33,9 +33,9 @@ Este benchmark cobre **exclusivamente** a Declaração de Ajuste Anual do **exer
   - **PGBL (previdência complementar):** aportes abaixo, no limite exato e acima do teto de 12%, em folha e em seguradoras, inclusive sobre soma titular + dependente (`c22`..`c25`, `c47`, `c96`, `c97`);
   - **Pensão alimentícia:** decisão judicial e escritura pública, no Brasil e no exterior, em folha e direta (`c26`..`c28`, `c91`, `c92`);
   - **Previdência oficial:** INSS retido em folha (PJ e RRA) e contribuinte individual (GPS 1007 no carnê-leão).
-- **Carnê-leão (titular e dependentes):** aluguel de pessoa física, trabalho autônomo de PF com livro-caixa, rendimentos do exterior (`outros`, em `c95`), INSS e DARF código 0190, mensal e sazonal (`c29`..`c33`, `c53`..`c57`, `c94`..`c96`, `c99`, `c104`).
+- **Carnê-leão (titular e dependentes):** aluguel de pessoa física, trabalho autônomo de PF com livro-caixa, rendimentos do exterior (`outros`, em `c95`), INSS e DARF código 0190, mensal e sazonal (`c29`..`c33`, `c41`, `c53`..`c57`, `c94`..`c96`, `c99`, `c104`).
 - **RRA (Lei nº 7.713/1988, art. 12-A):** tributação exclusiva na fonte (6, 12, 20, 24, 30, 36 e 60 meses, com previdência e pensão) e opção irretratável pelo ajuste anual (`c58`..`c67`, `c104`).
-- **Fronteiras numéricas e distratores:** viradas das 4 faixas da tabela anual AC 2025 (teto exato e +1 centavo em `c68`..`c75`), sensibilidade `truncar` vs. `HALF_EVEN` (`c76`..`c79`), teto exato do desconto simplificado e viradas de ±1 centavo entre completa e simplificada (`c80`..`c84`, `c101`..`c103`), além de distratores isentos/exclusivos (poupança, dividendos, FGTS, 13º, PLR e CDB).
+- **Fronteiras numéricas e distratores:** viradas das 4 faixas da tabela anual AC 2025 (teto exato e +1 centavo em `c68`..`c75`), sensibilidade `truncar` vs. `HALF_EVEN` (`c76`..`c79`), teto exato do desconto simplificado (`c80`..`c81`) e fronteira de ±1 centavo nas deduções em torno do teto simplificado (`c82`..`c84`, com empate do imposto truncado no PGD), além de centavos quebrados (`c101`), alta renda (`c102`), piso zero (`c103`) e distratores isentos/exclusivos (poupança, dividendos, FGTS, 13º, PLR e CDB).
 
 ### O que está explicitamente FORA deste benchmark
 
@@ -45,7 +45,7 @@ Não são modelados nem testados aqui:
 - **Renda variável** (ações, FIIs, ETFs, derivativos, criptoativos);
 - **Atividade rural**;
 - **Bens e direitos** (evolução patrimonial) e **dívidas e ônus reais**;
-- **Exterior além de carnê-leão (`outros`)** (ex.: aplicações financeiras no exterior, offshores e trusts sob a Lei nº 14.754/2023, compensação de imposto pago no exterior);
+- **Rendimentos e aplicações no exterior além de carnê-leão (`outros`)** (ex.: aplicações financeiras no exterior, offshores e trusts sob a Lei nº 14.754/2023, compensação de imposto pago no exterior);
 - **Espólio** e declaração de saída definitiva;
 - **Lei nº 15.270/2025 — ajuste anual do exercício 2027 (ano-calendário 2026)**: ainda não há PGD IRPF 2027 oficial da Receita Federal publicado para servir de oráculo diferencial (as fórmulas legais da Lei nº 15.270/2025 estão formalizadas em `Formal/Irpf.lean` e executáveis em `scripts/formal/irpf`, mas não integram este benchmark diferencial contra o PGD 2026).
 
@@ -88,7 +88,7 @@ Nenhuma resposta de LLM está pré-preenchida ou inventada neste repositório. O
 | `sem_ferramenta` | JSON estruturado sanitizado (sem `descricao`/`temas`, com `id` opaco) | Aritmética fiscal e aplicação das regras do IRPF AC 2025 diretamente pelo modelo | Leitura de documentos, classificação de recibos ou uso de ferramenta |
 | `com_calculadora` | JSON estruturado sanitizado + ferramenta `calcular_irpf_2025` (`TOOL_SCHEMA` completo) | Chamada correta da calculadora Rust sobre dados já estruturados | Extração documental nem cálculo aritmético puro do modelo |
 | `so_informe` (com ou sem `--com-ferramenta`) | Pacote de documentos sintéticos em texto (`pacotes/<id_opaco>/texto/`, IN RFB nº 2.060/2021 + recibos + declarações + distratores bancários) | Extração de múltiplos documentos sintéticos sem códigos PGD/slugs, cruzamento de reembolsos/folha/dependentes e descarte de distratores — somado ao cálculo manual (sem `--com-ferramenta`) ou à montagem do argumento `caso` para o motor Rust (com `--com-ferramenta`) | Informes reais de pessoas físicas, OCR sobre documentos escaneados, visão computacional sobre páginas renderizadas; e, com `--com-ferramenta`, não mede cálculo aritmético puro pelo modelo (delegado ao motor Rust) |
-| `so_pdf` (com ou sem `--com-ferramenta`) | Texto extraído deterministicamente dos PDFs multipágina (`pacotes/<id_opaco>/pdf_texto/` via `pdftotext -layout -enc UTF-8`) | O mesmo que `so_informe`, incluindo tolerância a quebras de página e layout espacial produzidos por `pdftotext` em PDFs multipágina | Visão multimodal direta sobre imagens de PDF, ruído de OCR em documentos digitalizados; e, com `--com-ferramenta`, não mede cálculo aritmético puro pelo modelo (delegado ao motor Rust) |
+| `so_pdf` (com ou sem `--com-ferramenta`) | Texto extraído deterministicamente dos PDFs multipágina (`pacotes/<id_opaco>/pdf_texto/` via `pdftotext -layout -enc UTF-8`) | O mesmo que `so_informe`, incluindo tolerância a quebras de página e layout espacial produzidos por `pdftotext` em PDFs multipágina | PDFs reais de pessoas físicas, visão multimodal direta sobre imagens de PDF, ruído de OCR em documentos digitalizados; e, com `--com-ferramenta`, não mede cálculo aritmético puro pelo modelo (delegado ao motor Rust) |
 | `dossie_estruturado` *(legado — só comparação)* | Renderização tabular 1:1 legada (já com códigos PGD `[01]`..`[36]`, `Código dependência` e `"Parcela não dedutível"` separados) | Comparação histórica contra o formato anterior do harness (conversão de formato tabular já classificado) | Leitura realista de informes de rendimentos ou classificação fiscal de recibos |
 
 ---
