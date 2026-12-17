@@ -1,0 +1,4266 @@
+[
+ {
+  "id": "c01-salario-2300",
+  "descricao": "Um emprego CLT com salário mensal de R$ 2,300.00, sem dependentes nem despesas dedutíveis.",
+  "temas": [
+   "tabela",
+   "simplificado"
+  ],
+  "nascimento": "15/03/1990",
+  "rendimentos_pj": [
+   {
+    "cnpj": "11222333000181",
+    "rendimento": 27600.0,
+    "prev_oficial": 3036.0,
+    "irrf": 0.0,
+    "decimo_terceiro": 2300.0,
+    "irrf_13": 0.0
+   }
+  ]
+ },
+ {
+  "id": "c02-salario-3000",
+  "descricao": "Um emprego CLT com salário mensal de R$ 3,000.00, sem dependentes nem despesas dedutíveis.",
+  "temas": [
+   "tabela",
+   "simplificado"
+  ],
+  "nascimento": "15/03/1990",
+  "rendimentos_pj": [
+   {
+    "cnpj": "11222333000181",
+    "rendimento": 36000.0,
+    "prev_oficial": 3960.0,
+    "irrf": 267.96,
+    "decimo_terceiro": 3000.0,
+    "irrf_13": 18.09
+   }
+  ]
+ },
+ {
+  "id": "c03-salario-4200",
+  "descricao": "Um emprego CLT com salário mensal de R$ 4,200.00, sem dependentes nem despesas dedutíveis.",
+  "temas": [
+   "tabela",
+   "simplificado"
+  ],
+  "nascimento": "15/03/1990",
+  "rendimentos_pj": [
+   {
+    "cnpj": "11222333000181",
+    "rendimento": 50400.0,
+    "prev_oficial": 5544.0,
+    "irrf": 2049.36,
+    "decimo_terceiro": 4200.0,
+    "irrf_13": 166.54
+   }
+  ]
+ },
+ {
+  "id": "c04-salario-6000",
+  "descricao": "Um emprego CLT com salário mensal de R$ 6,000.00, sem dependentes nem despesas dedutíveis.",
+  "temas": [
+   "tabela",
+   "simplificado"
+  ],
+  "nascimento": "15/03/1990",
+  "rendimentos_pj": [
+   {
+    "cnpj": "11222333000181",
+    "rendimento": 72000.0,
+    "prev_oficial": 7920.0,
+    "irrf": 6768.16,
+    "decimo_terceiro": 6000.0,
+    "irrf_13": 559.77
+   }
+  ]
+ },
+ {
+  "id": "c05-salario-9500",
+  "descricao": "Um emprego CLT com salário mensal de R$ 9,500.00, sem dependentes nem despesas dedutíveis.",
+  "temas": [
+   "tabela",
+   "simplificado"
+  ],
+  "nascimento": "15/03/1990",
+  "rendimentos_pj": [
+   {
+    "cnpj": "11222333000181",
+    "rendimento": 114000.0,
+    "prev_oficial": 10767.84,
+    "irrf": 17535.0,
+    "decimo_terceiro": 9500.0,
+    "irrf_13": 1457.01
+   }
+  ]
+ },
+ {
+  "id": "c06-salario-18000",
+  "descricao": "Um emprego CLT com salário mensal de R$ 18,000.00, sem dependentes nem despesas dedutíveis.",
+  "temas": [
+   "tabela",
+   "simplificado"
+  ],
+  "nascimento": "15/03/1990",
+  "rendimentos_pj": [
+   {
+    "cnpj": "11222333000181",
+    "rendimento": 216000.0,
+    "prev_oficial": 10767.84,
+    "irrf": 45585.0,
+    "decimo_terceiro": 18000.0,
+    "irrf_13": 3794.51
+   }
+  ]
+ },
+ {
+  "id": "c07-dep-1filho",
+  "descricao": "Salário R$ 7.000/mês, um filho de 8 anos.",
+  "temas": [
+   "dependentes"
+  ],
+  "nascimento": "15/03/1990",
+  "rendimentos_pj": [
+   {
+    "cnpj": "11222333000181",
+    "rendimento": 84000.0,
+    "prev_oficial": 9240.0,
+    "irrf": 9079.51,
+    "decimo_terceiro": 7000.0,
+    "irrf_13": 804.52
+   }
+  ],
+  "dependentes": [
+   {
+    "nome": "ANA",
+    "nascimento": "10/05/2017",
+    "codigo": "21"
+   }
+  ]
+ },
+ {
+  "id": "c08-dep-3filhos",
+  "descricao": "Salário R$ 7.000/mês, três filhos menores.",
+  "temas": [
+   "dependentes"
+  ],
+  "nascimento": "15/03/1990",
+  "rendimentos_pj": [
+   {
+    "cnpj": "11222333000181",
+    "rendimento": 84000.0,
+    "prev_oficial": 9240.0,
+    "irrf": 7828.22,
+    "decimo_terceiro": 7000.0,
+    "irrf_13": 804.52
+   }
+  ],
+  "dependentes": [
+   {
+    "nome": "ANA",
+    "nascimento": "10/05/2017",
+    "codigo": "21"
+   },
+   {
+    "nome": "BIA",
+    "nascimento": "02/02/2014",
+    "codigo": "21"
+   },
+   {
+    "nome": "CAIO",
+    "nascimento": "20/09/2020",
+    "codigo": "21"
+   }
+  ]
+ },
+ {
+  "id": "c09-dep-conjuge-pai",
+  "descricao": "Salário R$ 12.000/mês, cônjuge sem renda e pai com renda abaixo do limite como dependentes.",
+  "temas": [
+   "dependentes"
+  ],
+  "nascimento": "15/03/1990",
+  "rendimentos_pj": [
+   {
+    "cnpj": "11222333000181",
+    "rendimento": 144000.0,
+    "prev_oficial": 10767.84,
+    "irrf": 24533.71,
+    "decimo_terceiro": 12000.0,
+    "irrf_13": 2144.51
+   }
+  ],
+  "dependentes": [
+   {
+    "nome": "MARIA",
+    "nascimento": "01/01/1991",
+    "codigo": "11"
+   },
+   {
+    "nome": "JOSE",
+    "nascimento": "01/01/1955",
+    "codigo": "31"
+   }
+  ]
+ },
+ {
+  "id": "c10-dep-universitario",
+  "descricao": "Salário R$ 5.500/mês, filha de 22 anos na faculdade como dependente.",
+  "temas": [
+   "dependentes"
+  ],
+  "nascimento": "15/03/1990",
+  "rendimentos_pj": [
+   {
+    "cnpj": "11222333000181",
+    "rendimento": 66000.0,
+    "prev_oficial": 7260.0,
+    "irrf": 4674.01,
+    "decimo_terceiro": 5500.0,
+    "irrf_13": 437.4
+   }
+  ],
+  "dependentes": [
+   {
+    "nome": "LUISA",
+    "nascimento": "11/11/2003",
+    "codigo": "22"
+   }
+  ]
+ },
+ {
+  "id": "c11-dep-baixo-renda",
+  "descricao": "Salário R$ 3.200/mês, dois filhos.",
+  "temas": [
+   "dependentes",
+   "simplificado"
+  ],
+  "nascimento": "15/03/1990",
+  "rendimentos_pj": [
+   {
+    "cnpj": "11222333000181",
+    "rendimento": 38400.0,
+    "prev_oficial": 4224.0,
+    "irrf": 86.9,
+    "decimo_terceiro": 3200.0,
+    "irrf_13": 33.04
+   }
+  ],
+  "dependentes": [
+   {
+    "nome": "ANA",
+    "nascimento": "10/05/2017",
+    "codigo": "21"
+   },
+   {
+    "nome": "BIA",
+    "nascimento": "02/02/2014",
+    "codigo": "21"
+   }
+  ]
+ },
+ {
+  "id": "c12-saude-plano",
+  "descricao": "Salário R$ 8.000/mês e plano de saúde de R$ 9.600 no ano.",
+  "temas": [
+   "saude"
+  ],
+  "nascimento": "15/03/1990",
+  "rendimentos_pj": [
+   {
+    "cnpj": "11222333000181",
+    "rendimento": 96000.0,
+    "prev_oficial": 10560.0,
+    "irrf": 12642.16,
+    "decimo_terceiro": 8000.0,
+    "irrf_13": 1049.27
+   }
+  ],
+  "pagamentos": [
+   {
+    "codigo": "26",
+    "tipo": "T",
+    "valor": 9600
+   }
+  ]
+ },
+ {
+  "id": "c13-saude-cirurgia",
+  "descricao": "Salário R$ 8.000/mês e cirurgia paga em hospital: R$ 30.000 (sem reembolso).",
+  "temas": [
+   "saude",
+   "completa"
+  ],
+  "nascimento": "15/03/1990",
+  "rendimentos_pj": [
+   {
+    "cnpj": "11222333000181",
+    "rendimento": 96000.0,
+    "prev_oficial": 10560.0,
+    "irrf": 12642.16,
+    "decimo_terceiro": 8000.0,
+    "irrf_13": 1049.27
+   }
+  ],
+  "pagamentos": [
+   {
+    "codigo": "21",
+    "tipo": "T",
+    "valor": 30000
+   }
+  ]
+ },
+ {
+  "id": "c14-saude-reembolso",
+  "descricao": "Salário R$ 10.000/mês; médico R$ 12.000, dos quais o plano reembolsou R$ 7.000.",
+  "temas": [
+   "saude",
+   "reembolso"
+  ],
+  "nascimento": "15/03/1990",
+  "rendimentos_pj": [
+   {
+    "cnpj": "11222333000181",
+    "rendimento": 120000.0,
+    "prev_oficial": 10767.84,
+    "irrf": 19185.0,
+    "decimo_terceiro": 10000.0,
+    "irrf_13": 1594.51
+   }
+  ],
+  "pagamentos": [
+   {
+    "codigo": "10",
+    "tipo": "T",
+    "valor": 12000,
+    "nao_dedutivel": 7000
+   }
+  ]
+ },
+ {
+  "id": "c15-saude-dentista-psico",
+  "descricao": "Salário R$ 6.500/mês; dentista R$ 4.000 e psicólogo R$ 6.000.",
+  "temas": [
+   "saude"
+  ],
+  "nascimento": "15/03/1990",
+  "rendimentos_pj": [
+   {
+    "cnpj": "11222333000181",
+    "rendimento": 78000.0,
+    "prev_oficial": 8580.0,
+    "irrf": 8236.66,
+    "decimo_terceiro": 6500.0,
+    "irrf_13": 682.15
+   }
+  ],
+  "pagamentos": [
+   {
+    "codigo": "11",
+    "tipo": "T",
+    "valor": 4000
+   },
+   {
+    "codigo": "12",
+    "tipo": "T",
+    "valor": 6000
+   }
+  ]
+ },
+ {
+  "id": "c16-saude-dependente",
+  "descricao": "Salário R$ 9.000/mês, um filho; plano de saúde do filho R$ 6.000 e pediatra R$ 2.500.",
+  "temas": [
+   "saude",
+   "dependentes"
+  ],
+  "nascimento": "15/03/1990",
+  "rendimentos_pj": [
+   {
+    "cnpj": "11222333000181",
+    "rendimento": 108000.0,
+    "prev_oficial": 10767.84,
+    "irrf": 15259.36,
+    "decimo_terceiro": 9000.0,
+    "irrf_13": 1319.51
+   }
+  ],
+  "dependentes": [
+   {
+    "nome": "ANA",
+    "nascimento": "10/05/2017",
+    "codigo": "21"
+   }
+  ],
+  "pagamentos": [
+   {
+    "codigo": "26",
+    "tipo": "D",
+    "beneficiario": "ANA",
+    "valor": 6000
+   },
+   {
+    "codigo": "10",
+    "tipo": "D",
+    "beneficiario": "ANA",
+    "valor": 2500
+   }
+  ]
+ },
+ {
+  "id": "c17-edu-titular-acima",
+  "descricao": "Salário R$ 9.000/mês; pós-graduação própria de R$ 15.000 no ano.",
+  "temas": [
+   "educacao",
+   "teto"
+  ],
+  "nascimento": "15/03/1990",
+  "rendimentos_pj": [
+   {
+    "cnpj": "11222333000181",
+    "rendimento": 108000.0,
+    "prev_oficial": 10767.84,
+    "irrf": 15885.0,
+    "decimo_terceiro": 9000.0,
+    "irrf_13": 1319.51
+   }
+  ],
+  "pagamentos": [
+   {
+    "codigo": "01",
+    "tipo": "T",
+    "valor": 15000
+   }
+  ]
+ },
+ {
+  "id": "c18-edu-titular-abaixo",
+  "descricao": "Salário R$ 9.000/mês; curso técnico próprio de R$ 2.400 no ano.",
+  "temas": [
+   "educacao"
+  ],
+  "nascimento": "15/03/1990",
+  "rendimentos_pj": [
+   {
+    "cnpj": "11222333000181",
+    "rendimento": 108000.0,
+    "prev_oficial": 10767.84,
+    "irrf": 15885.0,
+    "decimo_terceiro": 9000.0,
+    "irrf_13": 1319.51
+   }
+  ],
+  "pagamentos": [
+   {
+    "codigo": "01",
+    "tipo": "T",
+    "valor": 2400
+   }
+  ]
+ },
+ {
+  "id": "c19-edu-2filhos",
+  "descricao": "Salário R$ 11.000/mês; dois filhos: escola de R$ 24.000 para um e R$ 3.000 para o outro.",
+  "temas": [
+   "educacao",
+   "teto",
+   "dependentes"
+  ],
+  "nascimento": "15/03/1990",
+  "rendimentos_pj": [
+   {
+    "cnpj": "11222333000181",
+    "rendimento": 132000.0,
+    "prev_oficial": 10767.84,
+    "irrf": 21233.71,
+    "decimo_terceiro": 11000.0,
+    "irrf_13": 1869.51
+   }
+  ],
+  "dependentes": [
+   {
+    "nome": "ANA",
+    "nascimento": "10/05/2017",
+    "codigo": "21"
+   },
+   {
+    "nome": "BIA",
+    "nascimento": "02/02/2014",
+    "codigo": "21"
+   }
+  ],
+  "pagamentos": [
+   {
+    "codigo": "01",
+    "tipo": "D",
+    "beneficiario": "ANA",
+    "valor": 24000
+   },
+   {
+    "codigo": "01",
+    "tipo": "D",
+    "beneficiario": "BIA",
+    "valor": 3000
+   }
+  ]
+ },
+ {
+  "id": "c20-edu-titular-e-filho",
+  "descricao": "Salário R$ 13.000/mês; MBA próprio R$ 20.000 e escola do filho R$ 18.000.",
+  "temas": [
+   "educacao",
+   "teto",
+   "dependentes"
+  ],
+  "nascimento": "15/03/1990",
+  "rendimentos_pj": [
+   {
+    "cnpj": "11222333000181",
+    "rendimento": 156000.0,
+    "prev_oficial": 10767.84,
+    "irrf": 28459.36,
+    "decimo_terceiro": 13000.0,
+    "irrf_13": 2419.51
+   }
+  ],
+  "dependentes": [
+   {
+    "nome": "ANA",
+    "nascimento": "10/05/2017",
+    "codigo": "21"
+   }
+  ],
+  "pagamentos": [
+   {
+    "codigo": "01",
+    "tipo": "T",
+    "valor": 20000
+   },
+   {
+    "codigo": "01",
+    "tipo": "D",
+    "beneficiario": "ANA",
+    "valor": 18000
+   }
+  ]
+ },
+ {
+  "id": "c21-edu-escola-2pagtos",
+  "descricao": "Salário R$ 8.500/mês; um filho com mensalidade (R$ 2.000) e matrícula (R$ 1.900) em dois lançamentos.",
+  "temas": [
+   "educacao",
+   "teto"
+  ],
+  "nascimento": "15/03/1990",
+  "rendimentos_pj": [
+   {
+    "cnpj": "11222333000181",
+    "rendimento": 102000.0,
+    "prev_oficial": 10767.84,
+    "irrf": 13609.36,
+    "decimo_terceiro": 8500.0,
+    "irrf_13": 1182.01
+   }
+  ],
+  "dependentes": [
+   {
+    "nome": "ANA",
+    "nascimento": "10/05/2017",
+    "codigo": "21"
+   }
+  ],
+  "pagamentos": [
+   {
+    "codigo": "01",
+    "tipo": "D",
+    "beneficiario": "ANA",
+    "valor": 2000
+   },
+   {
+    "codigo": "01",
+    "tipo": "D",
+    "beneficiario": "ANA",
+    "valor": 1900
+   }
+  ]
+ },
+ {
+  "id": "c22-pgbl-abaixo",
+  "descricao": "Salário R$ 12.000/mês; PGBL de R$ 10.000 no ano.",
+  "temas": [
+   "pgbl"
+  ],
+  "nascimento": "15/03/1990",
+  "rendimentos_pj": [
+   {
+    "cnpj": "11222333000181",
+    "rendimento": 144000.0,
+    "prev_oficial": 10767.84,
+    "irrf": 25785.0,
+    "decimo_terceiro": 12000.0,
+    "irrf_13": 2144.51
+   }
+  ],
+  "pagamentos": [
+   {
+    "codigo": "36",
+    "tipo": "T",
+    "valor": 10000
+   }
+  ]
+ },
+ {
+  "id": "c23-pgbl-acima",
+  "descricao": "Salário R$ 12.000/mês; PGBL de R$ 25.000 no ano.",
+  "temas": [
+   "pgbl",
+   "teto"
+  ],
+  "nascimento": "15/03/1990",
+  "rendimentos_pj": [
+   {
+    "cnpj": "11222333000181",
+    "rendimento": 144000.0,
+    "prev_oficial": 10767.84,
+    "irrf": 25785.0,
+    "decimo_terceiro": 12000.0,
+    "irrf_13": 2144.51
+   }
+  ],
+  "pagamentos": [
+   {
+    "codigo": "36",
+    "tipo": "T",
+    "valor": 25000
+   }
+  ]
+ },
+ {
+  "id": "c24-pgbl-exato",
+  "descricao": "Salário R$ 10.000/mês; PGBL de exatamente 12% da renda tributável (R$ 14.400).",
+  "temas": [
+   "pgbl",
+   "teto"
+  ],
+  "nascimento": "15/03/1990",
+  "rendimentos_pj": [
+   {
+    "cnpj": "11222333000181",
+    "rendimento": 120000.0,
+    "prev_oficial": 10767.84,
+    "irrf": 19185.0,
+    "decimo_terceiro": 10000.0,
+    "irrf_13": 1594.51
+   }
+  ],
+  "pagamentos": [
+   {
+    "codigo": "36",
+    "tipo": "T",
+    "valor": 14400
+   }
+  ]
+ },
+ {
+  "id": "c25-pgbl-2empregos",
+  "descricao": "Dois empregos (R$ 7.000 e R$ 4.000/mês); PGBL de R$ 18.000.",
+  "temas": [
+   "pgbl",
+   "teto",
+   "multiplas-fontes"
+  ],
+  "nascimento": "15/03/1990",
+  "rendimentos_pj": [
+   {
+    "cnpj": "11222333000181",
+    "rendimento": 84000.0,
+    "prev_oficial": 9240.0,
+    "irrf": 9705.16,
+    "decimo_terceiro": 7000.0,
+    "irrf_13": 804.52
+   },
+   {
+    "cnpj": "33000167000101",
+    "rendimento": 48000.0,
+    "prev_oficial": 5280.0,
+    "irrf": 1728.96,
+    "decimo_terceiro": 4000.0,
+    "irrf_13": 139.84
+   }
+  ],
+  "pagamentos": [
+   {
+    "codigo": "36",
+    "tipo": "T",
+    "valor": 18000
+   }
+  ]
+ },
+ {
+  "id": "c26-pensao-judicial",
+  "descricao": "Salário R$ 10.000/mês; pensão alimentícia judicial de R$ 24.000 no ano.",
+  "temas": [
+   "pensao"
+  ],
+  "nascimento": "15/03/1990",
+  "rendimentos_pj": [
+   {
+    "cnpj": "11222333000181",
+    "rendimento": 120000.0,
+    "prev_oficial": 10767.84,
+    "irrf": 19185.0,
+    "decimo_terceiro": 10000.0,
+    "irrf_13": 1594.51
+   }
+  ],
+  "pagamentos": [
+   {
+    "codigo": "30",
+    "tipo": "A",
+    "beneficiario": "PEDRO",
+    "valor": 24000
+   }
+  ]
+ },
+ {
+  "id": "c27-pensao-escritura",
+  "descricao": "Salário R$ 7.500/mês; pensão por escritura pública R$ 12.000.",
+  "temas": [
+   "pensao"
+  ],
+  "nascimento": "15/03/1990",
+  "rendimentos_pj": [
+   {
+    "cnpj": "11222333000181",
+    "rendimento": 90000.0,
+    "prev_oficial": 9900.0,
+    "irrf": 11173.66,
+    "decimo_terceiro": 7500.0,
+    "irrf_13": 926.9
+   }
+  ],
+  "pagamentos": [
+   {
+    "codigo": "33",
+    "tipo": "A",
+    "beneficiario": "PEDRO",
+    "valor": 12000
+   }
+  ]
+ },
+ {
+  "id": "c28-pensao-mais-saude",
+  "descricao": "Salário R$ 15.000/mês; pensão judicial R$ 36.000 e plano de saúde R$ 8.000.",
+  "temas": [
+   "pensao",
+   "saude",
+   "completa"
+  ],
+  "nascimento": "15/03/1990",
+  "rendimentos_pj": [
+   {
+    "cnpj": "11222333000181",
+    "rendimento": 180000.0,
+    "prev_oficial": 10767.84,
+    "irrf": 35685.0,
+    "decimo_terceiro": 15000.0,
+    "irrf_13": 2969.51
+   }
+  ],
+  "pagamentos": [
+   {
+    "codigo": "30",
+    "tipo": "A",
+    "beneficiario": "PEDRO",
+    "valor": 36000
+   },
+   {
+    "codigo": "26",
+    "tipo": "T",
+    "valor": 8000
+   }
+  ]
+ },
+ {
+  "id": "c29-cl-aluguel",
+  "descricao": "Sem emprego; aluguel recebido de pessoa física R$ 3.000/mês o ano todo, sem DARF pago.",
+  "temas": [
+   "carne-leao"
+  ],
+  "nascimento": "15/03/1990",
+  "carne_leao": [
+   {
+    "mes": 1,
+    "alugueis": 3000
+   },
+   {
+    "mes": 2,
+    "alugueis": 3000
+   },
+   {
+    "mes": 3,
+    "alugueis": 3000
+   },
+   {
+    "mes": 4,
+    "alugueis": 3000
+   },
+   {
+    "mes": 5,
+    "alugueis": 3000
+   },
+   {
+    "mes": 6,
+    "alugueis": 3000
+   },
+   {
+    "mes": 7,
+    "alugueis": 3000
+   },
+   {
+    "mes": 8,
+    "alugueis": 3000
+   },
+   {
+    "mes": 9,
+    "alugueis": 3000
+   },
+   {
+    "mes": 10,
+    "alugueis": 3000
+   },
+   {
+    "mes": 11,
+    "alugueis": 3000
+   },
+   {
+    "mes": 12,
+    "alugueis": 3000
+   }
+  ]
+ },
+ {
+  "id": "c30-cl-aluguel-darf",
+  "descricao": "Salário R$ 6.000/mês e aluguel de PF R$ 2.500/mês, com carnê-leão de R$ 300/mês pago.",
+  "temas": [
+   "carne-leao",
+   "multiplas-fontes"
+  ],
+  "nascimento": "15/03/1990",
+  "rendimentos_pj": [
+   {
+    "cnpj": "11222333000181",
+    "rendimento": 72000.0,
+    "prev_oficial": 7920.0,
+    "irrf": 6768.16,
+    "decimo_terceiro": 6000.0,
+    "irrf_13": 559.77
+   }
+  ],
+  "carne_leao": [
+   {
+    "mes": 1,
+    "alugueis": 2500,
+    "darf_pago": 300
+   },
+   {
+    "mes": 2,
+    "alugueis": 2500,
+    "darf_pago": 300
+   },
+   {
+    "mes": 3,
+    "alugueis": 2500,
+    "darf_pago": 300
+   },
+   {
+    "mes": 4,
+    "alugueis": 2500,
+    "darf_pago": 300
+   },
+   {
+    "mes": 5,
+    "alugueis": 2500,
+    "darf_pago": 300
+   },
+   {
+    "mes": 6,
+    "alugueis": 2500,
+    "darf_pago": 300
+   },
+   {
+    "mes": 7,
+    "alugueis": 2500,
+    "darf_pago": 300
+   },
+   {
+    "mes": 8,
+    "alugueis": 2500,
+    "darf_pago": 300
+   },
+   {
+    "mes": 9,
+    "alugueis": 2500,
+    "darf_pago": 300
+   },
+   {
+    "mes": 10,
+    "alugueis": 2500,
+    "darf_pago": 300
+   },
+   {
+    "mes": 11,
+    "alugueis": 2500,
+    "darf_pago": 300
+   },
+   {
+    "mes": 12,
+    "alugueis": 2500,
+    "darf_pago": 300
+   }
+  ]
+ },
+ {
+  "id": "c31-cl-autonomo-livro",
+  "descricao": "Psicólogo autônomo: recebe R$ 9.000/mês de pacientes PF; livro-caixa R$ 2.000/mês; INSS R$ 800/mês; DARF R$ 1.000/mês.",
+  "temas": [
+   "carne-leao",
+   "livro-caixa"
+  ],
+  "nascimento": "15/03/1990",
+  "carne_leao": [
+   {
+    "mes": 1,
+    "pessoa_fisica": 9000,
+    "livro_caixa": 2000,
+    "previdencia": 800,
+    "darf_pago": 1000
+   },
+   {
+    "mes": 2,
+    "pessoa_fisica": 9000,
+    "livro_caixa": 2000,
+    "previdencia": 800,
+    "darf_pago": 1000
+   },
+   {
+    "mes": 3,
+    "pessoa_fisica": 9000,
+    "livro_caixa": 2000,
+    "previdencia": 800,
+    "darf_pago": 1000
+   },
+   {
+    "mes": 4,
+    "pessoa_fisica": 9000,
+    "livro_caixa": 2000,
+    "previdencia": 800,
+    "darf_pago": 1000
+   },
+   {
+    "mes": 5,
+    "pessoa_fisica": 9000,
+    "livro_caixa": 2000,
+    "previdencia": 800,
+    "darf_pago": 1000
+   },
+   {
+    "mes": 6,
+    "pessoa_fisica": 9000,
+    "livro_caixa": 2000,
+    "previdencia": 800,
+    "darf_pago": 1000
+   },
+   {
+    "mes": 7,
+    "pessoa_fisica": 9000,
+    "livro_caixa": 2000,
+    "previdencia": 800,
+    "darf_pago": 1000
+   },
+   {
+    "mes": 8,
+    "pessoa_fisica": 9000,
+    "livro_caixa": 2000,
+    "previdencia": 800,
+    "darf_pago": 1000
+   },
+   {
+    "mes": 9,
+    "pessoa_fisica": 9000,
+    "livro_caixa": 2000,
+    "previdencia": 800,
+    "darf_pago": 1000
+   },
+   {
+    "mes": 10,
+    "pessoa_fisica": 9000,
+    "livro_caixa": 2000,
+    "previdencia": 800,
+    "darf_pago": 1000
+   },
+   {
+    "mes": 11,
+    "pessoa_fisica": 9000,
+    "livro_caixa": 2000,
+    "previdencia": 800,
+    "darf_pago": 1000
+   },
+   {
+    "mes": 12,
+    "pessoa_fisica": 9000,
+    "livro_caixa": 2000,
+    "previdencia": 800,
+    "darf_pago": 1000
+   }
+  ]
+ },
+ {
+  "id": "c32-cl-exterior-zero",
+  "descricao": "Sem emprego; recebe de PF R$ 1.500/mês (abaixo da faixa) sem DARF.",
+  "temas": [
+   "carne-leao",
+   "isento-faixa"
+  ],
+  "nascimento": "15/03/1990",
+  "carne_leao": [
+   {
+    "mes": 1,
+    "pessoa_fisica": 1500
+   },
+   {
+    "mes": 2,
+    "pessoa_fisica": 1500
+   },
+   {
+    "mes": 3,
+    "pessoa_fisica": 1500
+   },
+   {
+    "mes": 4,
+    "pessoa_fisica": 1500
+   },
+   {
+    "mes": 5,
+    "pessoa_fisica": 1500
+   },
+   {
+    "mes": 6,
+    "pessoa_fisica": 1500
+   },
+   {
+    "mes": 7,
+    "pessoa_fisica": 1500
+   },
+   {
+    "mes": 8,
+    "pessoa_fisica": 1500
+   },
+   {
+    "mes": 9,
+    "pessoa_fisica": 1500
+   },
+   {
+    "mes": 10,
+    "pessoa_fisica": 1500
+   },
+   {
+    "mes": 11,
+    "pessoa_fisica": 1500
+   },
+   {
+    "mes": 12,
+    "pessoa_fisica": 1500
+   }
+  ]
+ },
+ {
+  "id": "c33-cl-misto-saude",
+  "descricao": "Médica: salário R$ 8.000/mês + consultório PF R$ 12.000/mês, livro-caixa R$ 4.000/mês, DARF R$ 2.000/mês; plano R$ 7.200.",
+  "temas": [
+   "carne-leao",
+   "livro-caixa",
+   "saude"
+  ],
+  "nascimento": "15/03/1990",
+  "rendimentos_pj": [
+   {
+    "cnpj": "11222333000181",
+    "rendimento": 96000.0,
+    "prev_oficial": 10560.0,
+    "irrf": 12642.16,
+    "decimo_terceiro": 8000.0,
+    "irrf_13": 1049.27
+   }
+  ],
+  "carne_leao": [
+   {
+    "mes": 1,
+    "pessoa_fisica": 12000,
+    "livro_caixa": 4000,
+    "darf_pago": 2000
+   },
+   {
+    "mes": 2,
+    "pessoa_fisica": 12000,
+    "livro_caixa": 4000,
+    "darf_pago": 2000
+   },
+   {
+    "mes": 3,
+    "pessoa_fisica": 12000,
+    "livro_caixa": 4000,
+    "darf_pago": 2000
+   },
+   {
+    "mes": 4,
+    "pessoa_fisica": 12000,
+    "livro_caixa": 4000,
+    "darf_pago": 2000
+   },
+   {
+    "mes": 5,
+    "pessoa_fisica": 12000,
+    "livro_caixa": 4000,
+    "darf_pago": 2000
+   },
+   {
+    "mes": 6,
+    "pessoa_fisica": 12000,
+    "livro_caixa": 4000,
+    "darf_pago": 2000
+   },
+   {
+    "mes": 7,
+    "pessoa_fisica": 12000,
+    "livro_caixa": 4000,
+    "darf_pago": 2000
+   },
+   {
+    "mes": 8,
+    "pessoa_fisica": 12000,
+    "livro_caixa": 4000,
+    "darf_pago": 2000
+   },
+   {
+    "mes": 9,
+    "pessoa_fisica": 12000,
+    "livro_caixa": 4000,
+    "darf_pago": 2000
+   },
+   {
+    "mes": 10,
+    "pessoa_fisica": 12000,
+    "livro_caixa": 4000,
+    "darf_pago": 2000
+   },
+   {
+    "mes": 11,
+    "pessoa_fisica": 12000,
+    "livro_caixa": 4000,
+    "darf_pago": 2000
+   },
+   {
+    "mes": 12,
+    "pessoa_fisica": 12000,
+    "livro_caixa": 4000,
+    "darf_pago": 2000
+   }
+  ],
+  "pagamentos": [
+   {
+    "codigo": "26",
+    "tipo": "T",
+    "valor": 7200
+   }
+  ]
+ },
+ {
+  "id": "c34-isentos-dividendos",
+  "descricao": "Salário R$ 9.000/mês; também recebeu R$ 80.000 de dividendos e R$ 3.000 de poupança (isentos).",
+  "temas": [
+   "isentos",
+   "distrator"
+  ],
+  "nascimento": "15/03/1990",
+  "rendimentos_pj": [
+   {
+    "cnpj": "11222333000181",
+    "rendimento": 108000.0,
+    "prev_oficial": 10767.84,
+    "irrf": 15885.0,
+    "decimo_terceiro": 9000.0,
+    "irrf_13": 1319.51
+   }
+  ],
+  "isentos_informativos": [
+   {
+    "tipo": "lucros_dividendos",
+    "valor": 80000
+   },
+   {
+    "tipo": "poupanca",
+    "valor": 3000
+   }
+  ]
+ },
+ {
+  "id": "c35-exclusiva-plr",
+  "descricao": "Salário R$ 7.000/mês; PLR de R$ 15.000 (tributação exclusiva) e 13º.",
+  "temas": [
+   "exclusiva",
+   "distrator"
+  ],
+  "nascimento": "15/03/1990",
+  "rendimentos_pj": [
+   {
+    "cnpj": "11222333000181",
+    "rendimento": 84000.0,
+    "prev_oficial": 9240.0,
+    "irrf": 9705.16,
+    "decimo_terceiro": 7000.0,
+    "irrf_13": 804.52
+   }
+  ],
+  "exclusivos_informativos": [
+   {
+    "tipo": "plr",
+    "valor": 15000,
+    "irrf": 1250.0
+   }
+  ]
+ },
+ {
+  "id": "c36-isento-fgts",
+  "descricao": "Salário R$ 4.800/mês; sacou R$ 20.000 de FGTS na demissão (isento).",
+  "temas": [
+   "isentos",
+   "distrator"
+  ],
+  "nascimento": "15/03/1990",
+  "rendimentos_pj": [
+   {
+    "cnpj": "11222333000181",
+    "rendimento": 57600.0,
+    "prev_oficial": 6336.0,
+    "irrf": 3479.4,
+    "decimo_terceiro": 4800.0,
+    "irrf_13": 285.71
+   }
+  ],
+  "isentos_informativos": [
+   {
+    "tipo": "fgts",
+    "valor": 20000
+   }
+  ]
+ },
+ {
+  "id": "c37-fronteira-1",
+  "descricao": "Salário R$ 7.000/mês; um filho; plano de saúde R$ 4.500; escola R$ 3.000.",
+  "temas": [
+   "fronteira",
+   "dependentes",
+   "saude",
+   "educacao"
+  ],
+  "nascimento": "15/03/1990",
+  "rendimentos_pj": [
+   {
+    "cnpj": "11222333000181",
+    "rendimento": 84000.0,
+    "prev_oficial": 9240.0,
+    "irrf": 9079.51,
+    "decimo_terceiro": 7000.0,
+    "irrf_13": 804.52
+   }
+  ],
+  "dependentes": [
+   {
+    "nome": "ANA",
+    "nascimento": "10/05/2017",
+    "codigo": "21"
+   }
+  ],
+  "pagamentos": [
+   {
+    "codigo": "26",
+    "tipo": "T",
+    "valor": 4500
+   },
+   {
+    "codigo": "01",
+    "tipo": "D",
+    "beneficiario": "ANA",
+    "valor": 3000
+   }
+  ]
+ },
+ {
+  "id": "c38-fronteira-2",
+  "descricao": "Salário R$ 7.000/mês; um filho; plano de saúde R$ 6.500; escola R$ 3.561,50.",
+  "temas": [
+   "fronteira",
+   "dependentes",
+   "saude",
+   "educacao"
+  ],
+  "nascimento": "15/03/1990",
+  "rendimentos_pj": [
+   {
+    "cnpj": "11222333000181",
+    "rendimento": 84000.0,
+    "prev_oficial": 9240.0,
+    "irrf": 9079.51,
+    "decimo_terceiro": 7000.0,
+    "irrf_13": 804.52
+   }
+  ],
+  "dependentes": [
+   {
+    "nome": "ANA",
+    "nascimento": "10/05/2017",
+    "codigo": "21"
+   }
+  ],
+  "pagamentos": [
+   {
+    "codigo": "26",
+    "tipo": "T",
+    "valor": 6500
+   },
+   {
+    "codigo": "01",
+    "tipo": "D",
+    "beneficiario": "ANA",
+    "valor": 3561.5
+   }
+  ]
+ },
+ {
+  "id": "c39-familia-completa",
+  "descricao": "Salário R$ 20.000/mês; cônjuge e dois filhos dependentes; plano R$ 18.000; escolas R$ 30.000 cada; PGBL R$ 30.000.",
+  "temas": [
+   "fronteira",
+   "dependentes",
+   "saude",
+   "educacao",
+   "pgbl",
+   "teto"
+  ],
+  "nascimento": "15/03/1990",
+  "rendimentos_pj": [
+   {
+    "cnpj": "11222333000181",
+    "rendimento": 240000.0,
+    "prev_oficial": 10767.84,
+    "irrf": 50308.06,
+    "decimo_terceiro": 20000.0,
+    "irrf_13": 4344.51
+   }
+  ],
+  "dependentes": [
+   {
+    "nome": "MARIA",
+    "nascimento": "01/01/1991",
+    "codigo": "11"
+   },
+   {
+    "nome": "ANA",
+    "nascimento": "10/05/2017",
+    "codigo": "21"
+   },
+   {
+    "nome": "BIA",
+    "nascimento": "02/02/2014",
+    "codigo": "21"
+   }
+  ],
+  "pagamentos": [
+   {
+    "codigo": "26",
+    "tipo": "T",
+    "valor": 18000
+   },
+   {
+    "codigo": "01",
+    "tipo": "D",
+    "beneficiario": "ANA",
+    "valor": 30000
+   },
+   {
+    "codigo": "01",
+    "tipo": "D",
+    "beneficiario": "BIA",
+    "valor": 30000
+   },
+   {
+    "codigo": "36",
+    "tipo": "T",
+    "valor": 30000
+   }
+  ]
+ },
+ {
+  "id": "c40-dois-empregos-baixo",
+  "descricao": "Dois empregos de R$ 2.200/mês cada (nenhum retém IR sozinho).",
+  "temas": [
+   "multiplas-fontes",
+   "tabela"
+  ],
+  "nascimento": "15/03/1990",
+  "rendimentos_pj": [
+   {
+    "cnpj": "11222333000181",
+    "rendimento": 26400.0,
+    "prev_oficial": 2904.0,
+    "irrf": 0.0,
+    "decimo_terceiro": 2200.0,
+    "irrf_13": 0.0
+   },
+   {
+    "cnpj": "33000167000101",
+    "rendimento": 26400.0,
+    "prev_oficial": 2904.0,
+    "irrf": 0.0,
+    "decimo_terceiro": 2200.0,
+    "irrf_13": 0.0
+   }
+  ]
+ },
+ {
+  "id": "c41-alta-renda-tudo",
+  "descricao": "Salário R$ 35.000/mês; aluguel PF R$ 6.000/mês com DARF R$ 1.200/mês; PGBL R$ 60.000; médico R$ 15.000.",
+  "temas": [
+   "carne-leao",
+   "pgbl",
+   "teto",
+   "saude"
+  ],
+  "nascimento": "15/03/1990",
+  "rendimentos_pj": [
+   {
+    "cnpj": "11222333000181",
+    "rendimento": 420000.0,
+    "prev_oficial": 10767.84,
+    "irrf": 101685.0,
+    "decimo_terceiro": 35000.0,
+    "irrf_13": 8469.51
+   }
+  ],
+  "carne_leao": [
+   {
+    "mes": 1,
+    "alugueis": 6000,
+    "darf_pago": 1200
+   },
+   {
+    "mes": 2,
+    "alugueis": 6000,
+    "darf_pago": 1200
+   },
+   {
+    "mes": 3,
+    "alugueis": 6000,
+    "darf_pago": 1200
+   },
+   {
+    "mes": 4,
+    "alugueis": 6000,
+    "darf_pago": 1200
+   },
+   {
+    "mes": 5,
+    "alugueis": 6000,
+    "darf_pago": 1200
+   },
+   {
+    "mes": 6,
+    "alugueis": 6000,
+    "darf_pago": 1200
+   },
+   {
+    "mes": 7,
+    "alugueis": 6000,
+    "darf_pago": 1200
+   },
+   {
+    "mes": 8,
+    "alugueis": 6000,
+    "darf_pago": 1200
+   },
+   {
+    "mes": 9,
+    "alugueis": 6000,
+    "darf_pago": 1200
+   },
+   {
+    "mes": 10,
+    "alugueis": 6000,
+    "darf_pago": 1200
+   },
+   {
+    "mes": 11,
+    "alugueis": 6000,
+    "darf_pago": 1200
+   },
+   {
+    "mes": 12,
+    "alugueis": 6000,
+    "darf_pago": 1200
+   }
+  ],
+  "pagamentos": [
+   {
+    "codigo": "36",
+    "tipo": "T",
+    "valor": 60000
+   },
+   {
+    "codigo": "10",
+    "tipo": "T",
+    "valor": 15000
+   }
+  ]
+ },
+ {
+  "id": "c42-limite-isencao",
+  "descricao": "Salário de R$ 2.428,80/mês o ano todo, sem INSS informado (estagiário).",
+  "temas": [
+   "tabela",
+   "isento-faixa"
+  ],
+  "nascimento": "15/03/1990",
+  "rendimentos_pj": [
+   {
+    "cnpj": "11222333000181",
+    "rendimento": 29145.6,
+    "prev_oficial": 0,
+    "irrf": 0
+   }
+  ]
+ },
+ {
+  "id": "c43-dep-renda-estagio",
+  "descricao": "Titular R$ 8.000/mês; filha universitária (22 anos) com estágio de R$ 1.500/mês (sem INSS nem IRRF).",
+  "temas": [
+   "dependente-com-renda",
+   "dependentes"
+  ],
+  "nascimento": "15/03/1990",
+  "rendimentos_pj": [
+   {
+    "cnpj": "11222333000181",
+    "rendimento": 96000.0,
+    "prev_oficial": 10560.0,
+    "irrf": 12016.51,
+    "decimo_terceiro": 8000.0,
+    "irrf_13": 1049.27
+   }
+  ],
+  "dependentes": [
+   {
+    "nome": "LUISA",
+    "nascimento": "11/11/2003",
+    "codigo": "22"
+   }
+  ],
+  "rendimentos_pj_dependentes": [
+   {
+    "dependente": "LUISA",
+    "cnpj": "33000167000101",
+    "rendimento": 18000.0,
+    "prev_oficial": 0,
+    "irrf": 0
+   }
+  ]
+ },
+ {
+  "id": "c44-dep-renda-conjuge-clt",
+  "descricao": "Titular R$ 10.000/mês; cônjuge dependente com emprego CLT de R$ 3.500/mês.",
+  "temas": [
+   "dependente-com-renda",
+   "dependentes"
+  ],
+  "nascimento": "15/03/1990",
+  "rendimentos_pj": [
+   {
+    "cnpj": "11222333000181",
+    "rendimento": 120000.0,
+    "prev_oficial": 10767.84,
+    "irrf": 18559.36,
+    "decimo_terceiro": 10000.0,
+    "irrf_13": 1594.51
+   }
+  ],
+  "dependentes": [
+   {
+    "nome": "MARIA",
+    "nascimento": "01/01/1991",
+    "codigo": "11"
+   }
+  ],
+  "rendimentos_pj_dependentes": [
+   {
+    "dependente": "MARIA",
+    "cnpj": "33000167000101",
+    "rendimento": 42000.0,
+    "prev_oficial": 4620.0,
+    "irrf": 927.96,
+    "decimo_terceiro": 3500.0,
+    "irrf_13": 73.09
+   }
+  ]
+ },
+ {
+  "id": "c45-dep-renda-conjuge-saude",
+  "descricao": "Titular R$ 12.000/mês; cônjuge dependente com salário R$ 2.800/mês e despesa hospitalar R$ 18.000.",
+  "temas": [
+   "dependente-com-renda",
+   "saude",
+   "completa"
+  ],
+  "nascimento": "15/03/1990",
+  "rendimentos_pj": [
+   {
+    "cnpj": "11222333000181",
+    "rendimento": 144000.0,
+    "prev_oficial": 10767.84,
+    "irrf": 25159.36,
+    "decimo_terceiro": 12000.0,
+    "irrf_13": 2144.51
+   }
+  ],
+  "dependentes": [
+   {
+    "nome": "MARIA",
+    "nascimento": "01/01/1991",
+    "codigo": "11"
+   }
+  ],
+  "rendimentos_pj_dependentes": [
+   {
+    "dependente": "MARIA",
+    "cnpj": "33000167000101",
+    "rendimento": 33600.0,
+    "prev_oficial": 3696.0,
+    "irrf": 107.76,
+    "decimo_terceiro": 2800.0,
+    "irrf_13": 4.74
+   }
+  ],
+  "pagamentos": [
+   {
+    "codigo": "21",
+    "tipo": "D",
+    "beneficiario": "MARIA",
+    "valor": 18000
+   }
+  ]
+ },
+ {
+  "id": "c46-dep-renda-2deps",
+  "descricao": "Titular R$ 9.000/mês; cônjuge (R$ 2.500/mês) e filha universitária (R$ 1.800/mês) ambos com renda PJ.",
+  "temas": [
+   "dependente-com-renda",
+   "multiplas-fontes"
+  ],
+  "nascimento": "15/03/1990",
+  "rendimentos_pj": [
+   {
+    "cnpj": "11222333000181",
+    "rendimento": 108000.0,
+    "prev_oficial": 10767.84,
+    "irrf": 14633.71,
+    "decimo_terceiro": 9000.0,
+    "irrf_13": 1319.51
+   }
+  ],
+  "dependentes": [
+   {
+    "nome": "MARIA",
+    "nascimento": "01/01/1991",
+    "codigo": "11"
+   },
+   {
+    "nome": "LUISA",
+    "nascimento": "11/11/2003",
+    "codigo": "22"
+   }
+  ],
+  "rendimentos_pj_dependentes": [
+   {
+    "dependente": "MARIA",
+    "cnpj": "33000167000101",
+    "rendimento": 30000.0,
+    "prev_oficial": 3300.0,
+    "irrf": 0.0,
+    "decimo_terceiro": 2500.0,
+    "irrf_13": 0.0
+   },
+   {
+    "dependente": "LUISA",
+    "cnpj": "44000167000102",
+    "rendimento": 21600.0,
+    "prev_oficial": 1800.0,
+    "irrf": 0
+   }
+  ]
+ },
+ {
+  "id": "c47-dep-renda-pgbl-teto",
+  "descricao": "Titular R$ 10.000/mês + cônjuge dependente R$ 5.000/mês; PGBL R$ 25.000 (teto 12% incide sobre soma titular+dependente).",
+  "temas": [
+   "dependente-com-renda",
+   "pgbl",
+   "teto"
+  ],
+  "nascimento": "15/03/1990",
+  "rendimentos_pj": [
+   {
+    "cnpj": "11222333000181",
+    "rendimento": 120000.0,
+    "prev_oficial": 10767.84,
+    "irrf": 18559.36,
+    "decimo_terceiro": 10000.0,
+    "irrf_13": 1594.51
+   }
+  ],
+  "dependentes": [
+   {
+    "nome": "MARIA",
+    "nascimento": "01/01/1991",
+    "codigo": "11"
+   }
+  ],
+  "rendimentos_pj_dependentes": [
+   {
+    "dependente": "MARIA",
+    "cnpj": "33000167000101",
+    "rendimento": 60000.0,
+    "prev_oficial": 6600.0,
+    "irrf": 3960.0,
+    "decimo_terceiro": 5000.0,
+    "irrf_13": 325.76
+   }
+  ],
+  "pagamentos": [
+   {
+    "codigo": "36",
+    "tipo": "T",
+    "valor": 25000
+   }
+  ]
+ },
+ {
+  "id": "c48-dep-renda-com-irrf",
+  "descricao": "Titular R$ 6.000/mês; cônjuge dependente R$ 6.000/mês com IRRF retido na fonte.",
+  "temas": [
+   "dependente-com-renda",
+   "multiplas-fontes"
+  ],
+  "nascimento": "15/03/1990",
+  "rendimentos_pj": [
+   {
+    "cnpj": "11222333000181",
+    "rendimento": 72000.0,
+    "prev_oficial": 7920.0,
+    "irrf": 6142.51,
+    "decimo_terceiro": 6000.0,
+    "irrf_13": 559.77
+   }
+  ],
+  "dependentes": [
+   {
+    "nome": "MARIA",
+    "nascimento": "01/01/1991",
+    "codigo": "11"
+   }
+  ],
+  "rendimentos_pj_dependentes": [
+   {
+    "dependente": "MARIA",
+    "cnpj": "33000167000101",
+    "rendimento": 72000.0,
+    "prev_oficial": 7920.0,
+    "irrf": 6768.16,
+    "decimo_terceiro": 6000.0,
+    "irrf_13": 559.77
+   }
+  ]
+ },
+ {
+  "id": "c49-dep-renda-faculdade",
+  "descricao": "Titular R$ 7.500/mês; filho universitário R$ 2.000/mês + faculdade dele R$ 14.000/ano.",
+  "temas": [
+   "dependente-com-renda",
+   "educacao",
+   "teto"
+  ],
+  "nascimento": "15/03/1990",
+  "rendimentos_pj": [
+   {
+    "cnpj": "11222333000181",
+    "rendimento": 90000.0,
+    "prev_oficial": 9900.0,
+    "irrf": 10548.01,
+    "decimo_terceiro": 7500.0,
+    "irrf_13": 926.9
+   }
+  ],
+  "dependentes": [
+   {
+    "nome": "LUCAS",
+    "nascimento": "05/03/2003",
+    "codigo": "22"
+   }
+  ],
+  "rendimentos_pj_dependentes": [
+   {
+    "dependente": "LUCAS",
+    "cnpj": "33000167000101",
+    "rendimento": 24000.0,
+    "prev_oficial": 2640.0,
+    "irrf": 0.0,
+    "decimo_terceiro": 2000.0,
+    "irrf_13": 0.0
+   }
+  ],
+  "pagamentos": [
+   {
+    "codigo": "01",
+    "tipo": "D",
+    "beneficiario": "LUCAS",
+    "valor": 14000
+   }
+  ]
+ },
+ {
+  "id": "c50-dep-renda-baixa-titular",
+  "descricao": "Titular R$ 2.500/mês; cônjuge dependente R$ 2.500/mês (juntos superam teto de isenção).",
+  "temas": [
+   "dependente-com-renda",
+   "tabela"
+  ],
+  "nascimento": "15/03/1990",
+  "rendimentos_pj": [
+   {
+    "cnpj": "11222333000181",
+    "rendimento": 30000.0,
+    "prev_oficial": 3300.0,
+    "irrf": 0.0,
+    "decimo_terceiro": 2500.0,
+    "irrf_13": 0.0
+   }
+  ],
+  "dependentes": [
+   {
+    "nome": "MARIA",
+    "nascimento": "01/01/1991",
+    "codigo": "11"
+   }
+  ],
+  "rendimentos_pj_dependentes": [
+   {
+    "dependente": "MARIA",
+    "cnpj": "33000167000101",
+    "rendimento": 30000.0,
+    "prev_oficial": 3300.0,
+    "irrf": 0.0,
+    "decimo_terceiro": 2500.0,
+    "irrf_13": 0.0
+   }
+  ]
+ },
+ {
+  "id": "c51-dep-renda-2fontes-dep",
+  "descricao": "Titular R$ 11.000/mês; cônjuge dependente com dois empregos de meio período (R$ 1.800 e R$ 1.600/mês).",
+  "temas": [
+   "dependente-com-renda",
+   "multiplas-fontes"
+  ],
+  "nascimento": "15/03/1990",
+  "rendimentos_pj": [
+   {
+    "cnpj": "11222333000181",
+    "rendimento": 132000.0,
+    "prev_oficial": 10767.84,
+    "irrf": 21859.36,
+    "decimo_terceiro": 11000.0,
+    "irrf_13": 1869.51
+   }
+  ],
+  "dependentes": [
+   {
+    "nome": "MARIA",
+    "nascimento": "01/01/1991",
+    "codigo": "11"
+   }
+  ],
+  "rendimentos_pj_dependentes": [
+   {
+    "dependente": "MARIA",
+    "cnpj": "33000167000101",
+    "rendimento": 21600.0,
+    "prev_oficial": 2376.0,
+    "irrf": 0.0,
+    "decimo_terceiro": 1800.0,
+    "irrf_13": 0.0
+   },
+   {
+    "dependente": "MARIA",
+    "cnpj": "44000167000102",
+    "rendimento": 19200.0,
+    "prev_oficial": 2112.0,
+    "irrf": 0.0,
+    "decimo_terceiro": 1600.0,
+    "irrf_13": 0.0
+   }
+  ]
+ },
+ {
+  "id": "c52-dep-renda-pai-pensao",
+  "descricao": "Titular R$ 16.000/mês; pai dependente com rendimento tributável de R$ 20.000/ano + despesas médicas do pai R$ 22.000.",
+  "temas": [
+   "dependente-com-renda",
+   "saude",
+   "completa"
+  ],
+  "nascimento": "15/03/1990",
+  "rendimentos_pj": [
+   {
+    "cnpj": "11222333000181",
+    "rendimento": 192000.0,
+    "prev_oficial": 10767.84,
+    "irrf": 38359.36,
+    "decimo_terceiro": 16000.0,
+    "irrf_13": 3244.51
+   }
+  ],
+  "dependentes": [
+   {
+    "nome": "JOSE",
+    "nascimento": "01/01/1955",
+    "codigo": "31"
+   }
+  ],
+  "rendimentos_pj_dependentes": [
+   {
+    "dependente": "JOSE",
+    "cnpj": "33000167000101",
+    "rendimento": 20000.0,
+    "prev_oficial": 0,
+    "irrf": 0
+   }
+  ],
+  "pagamentos": [
+   {
+    "codigo": "10",
+    "tipo": "D",
+    "beneficiario": "JOSE",
+    "valor": 22000
+   }
+  ]
+ },
+ {
+  "id": "c53-dep-cl-aluguel",
+  "descricao": "Titular R$ 9.000/mês; cônjuge dependente recebe aluguel PF R$ 2.000/mês.",
+  "temas": [
+   "dependente-com-renda",
+   "carne-leao"
+  ],
+  "nascimento": "15/03/1990",
+  "rendimentos_pj": [
+   {
+    "cnpj": "11222333000181",
+    "rendimento": 108000.0,
+    "prev_oficial": 10767.84,
+    "irrf": 15259.36,
+    "decimo_terceiro": 9000.0,
+    "irrf_13": 1319.51
+   }
+  ],
+  "dependentes": [
+   {
+    "nome": "MARIA",
+    "nascimento": "01/01/1991",
+    "codigo": "11"
+   }
+  ],
+  "carne_leao_dependentes": [
+   {
+    "dependente": "MARIA",
+    "mes": 1,
+    "alugueis": 2000
+   },
+   {
+    "dependente": "MARIA",
+    "mes": 2,
+    "alugueis": 2000
+   },
+   {
+    "dependente": "MARIA",
+    "mes": 3,
+    "alugueis": 2000
+   },
+   {
+    "dependente": "MARIA",
+    "mes": 4,
+    "alugueis": 2000
+   },
+   {
+    "dependente": "MARIA",
+    "mes": 5,
+    "alugueis": 2000
+   },
+   {
+    "dependente": "MARIA",
+    "mes": 6,
+    "alugueis": 2000
+   },
+   {
+    "dependente": "MARIA",
+    "mes": 7,
+    "alugueis": 2000
+   },
+   {
+    "dependente": "MARIA",
+    "mes": 8,
+    "alugueis": 2000
+   },
+   {
+    "dependente": "MARIA",
+    "mes": 9,
+    "alugueis": 2000
+   },
+   {
+    "dependente": "MARIA",
+    "mes": 10,
+    "alugueis": 2000
+   },
+   {
+    "dependente": "MARIA",
+    "mes": 11,
+    "alugueis": 2000
+   },
+   {
+    "dependente": "MARIA",
+    "mes": 12,
+    "alugueis": 2000
+   }
+  ]
+ },
+ {
+  "id": "c54-dep-cl-autonomo-livro",
+  "descricao": "Titular R$ 14.000/mês; cônjuge dentista autônoma dependente: PF R$ 5.000/mês, livro-caixa R$ 1.500/mês, INSS R$ 500/mês, DARF R$ 200/mês.",
+  "temas": [
+   "dependente-com-renda",
+   "carne-leao",
+   "livro-caixa"
+  ],
+  "nascimento": "15/03/1990",
+  "rendimentos_pj": [
+   {
+    "cnpj": "11222333000181",
+    "rendimento": 168000.0,
+    "prev_oficial": 10767.84,
+    "irrf": 31759.36,
+    "decimo_terceiro": 14000.0,
+    "irrf_13": 2694.51
+   }
+  ],
+  "dependentes": [
+   {
+    "nome": "MARIA",
+    "nascimento": "01/01/1991",
+    "codigo": "11"
+   }
+  ],
+  "carne_leao_dependentes": [
+   {
+    "dependente": "MARIA",
+    "mes": 1,
+    "pessoa_fisica": 5000,
+    "livro_caixa": 1500,
+    "previdencia": 500,
+    "darf_pago": 200
+   },
+   {
+    "dependente": "MARIA",
+    "mes": 2,
+    "pessoa_fisica": 5000,
+    "livro_caixa": 1500,
+    "previdencia": 500,
+    "darf_pago": 200
+   },
+   {
+    "dependente": "MARIA",
+    "mes": 3,
+    "pessoa_fisica": 5000,
+    "livro_caixa": 1500,
+    "previdencia": 500,
+    "darf_pago": 200
+   },
+   {
+    "dependente": "MARIA",
+    "mes": 4,
+    "pessoa_fisica": 5000,
+    "livro_caixa": 1500,
+    "previdencia": 500,
+    "darf_pago": 200
+   },
+   {
+    "dependente": "MARIA",
+    "mes": 5,
+    "pessoa_fisica": 5000,
+    "livro_caixa": 1500,
+    "previdencia": 500,
+    "darf_pago": 200
+   },
+   {
+    "dependente": "MARIA",
+    "mes": 6,
+    "pessoa_fisica": 5000,
+    "livro_caixa": 1500,
+    "previdencia": 500,
+    "darf_pago": 200
+   },
+   {
+    "dependente": "MARIA",
+    "mes": 7,
+    "pessoa_fisica": 5000,
+    "livro_caixa": 1500,
+    "previdencia": 500,
+    "darf_pago": 200
+   },
+   {
+    "dependente": "MARIA",
+    "mes": 8,
+    "pessoa_fisica": 5000,
+    "livro_caixa": 1500,
+    "previdencia": 500,
+    "darf_pago": 200
+   },
+   {
+    "dependente": "MARIA",
+    "mes": 9,
+    "pessoa_fisica": 5000,
+    "livro_caixa": 1500,
+    "previdencia": 500,
+    "darf_pago": 200
+   },
+   {
+    "dependente": "MARIA",
+    "mes": 10,
+    "pessoa_fisica": 5000,
+    "livro_caixa": 1500,
+    "previdencia": 500,
+    "darf_pago": 200
+   },
+   {
+    "dependente": "MARIA",
+    "mes": 11,
+    "pessoa_fisica": 5000,
+    "livro_caixa": 1500,
+    "previdencia": 500,
+    "darf_pago": 200
+   },
+   {
+    "dependente": "MARIA",
+    "mes": 12,
+    "pessoa_fisica": 5000,
+    "livro_caixa": 1500,
+    "previdencia": 500,
+    "darf_pago": 200
+   }
+  ]
+ },
+ {
+  "id": "c55-dep-cl-parcial-6meses",
+  "descricao": "Titular R$ 8.000/mês; filho universitário dependente dá aulas particulares PF R$ 1.200/mês por 6 meses.",
+  "temas": [
+   "dependente-com-renda",
+   "carne-leao"
+  ],
+  "nascimento": "15/03/1990",
+  "rendimentos_pj": [
+   {
+    "cnpj": "11222333000181",
+    "rendimento": 96000.0,
+    "prev_oficial": 10560.0,
+    "irrf": 12016.51,
+    "decimo_terceiro": 8000.0,
+    "irrf_13": 1049.27
+   }
+  ],
+  "dependentes": [
+   {
+    "nome": "LUCAS",
+    "nascimento": "05/03/2003",
+    "codigo": "22"
+   }
+  ],
+  "carne_leao_dependentes": [
+   {
+    "dependente": "LUCAS",
+    "mes": 7,
+    "pessoa_fisica": 1200
+   },
+   {
+    "dependente": "LUCAS",
+    "mes": 8,
+    "pessoa_fisica": 1200
+   },
+   {
+    "dependente": "LUCAS",
+    "mes": 9,
+    "pessoa_fisica": 1200
+   },
+   {
+    "dependente": "LUCAS",
+    "mes": 10,
+    "pessoa_fisica": 1200
+   },
+   {
+    "dependente": "LUCAS",
+    "mes": 11,
+    "pessoa_fisica": 1200
+   },
+   {
+    "dependente": "LUCAS",
+    "mes": 12,
+    "pessoa_fisica": 1200
+   }
+  ]
+ },
+ {
+  "id": "c56-dep-cl-e-titular-cl",
+  "descricao": "Titular e cônjuge dependente recebem aluguéis PF (R$ 4.000/mês titular e R$ 2.500/mês cônjuge) com DARFs pagos.",
+  "temas": [
+   "dependente-com-renda",
+   "carne-leao"
+  ],
+  "nascimento": "15/03/1990",
+  "dependentes": [
+   {
+    "nome": "MARIA",
+    "nascimento": "01/01/1991",
+    "codigo": "11"
+   }
+  ],
+  "carne_leao": [
+   {
+    "mes": 1,
+    "alugueis": 4000,
+    "darf_pago": 250
+   },
+   {
+    "mes": 2,
+    "alugueis": 4000,
+    "darf_pago": 250
+   },
+   {
+    "mes": 3,
+    "alugueis": 4000,
+    "darf_pago": 250
+   },
+   {
+    "mes": 4,
+    "alugueis": 4000,
+    "darf_pago": 250
+   },
+   {
+    "mes": 5,
+    "alugueis": 4000,
+    "darf_pago": 250
+   },
+   {
+    "mes": 6,
+    "alugueis": 4000,
+    "darf_pago": 250
+   },
+   {
+    "mes": 7,
+    "alugueis": 4000,
+    "darf_pago": 250
+   },
+   {
+    "mes": 8,
+    "alugueis": 4000,
+    "darf_pago": 250
+   },
+   {
+    "mes": 9,
+    "alugueis": 4000,
+    "darf_pago": 250
+   },
+   {
+    "mes": 10,
+    "alugueis": 4000,
+    "darf_pago": 250
+   },
+   {
+    "mes": 11,
+    "alugueis": 4000,
+    "darf_pago": 250
+   },
+   {
+    "mes": 12,
+    "alugueis": 4000,
+    "darf_pago": 250
+   }
+  ],
+  "carne_leao_dependentes": [
+   {
+    "dependente": "MARIA",
+    "mes": 1,
+    "alugueis": 2500,
+    "darf_pago": 50
+   },
+   {
+    "dependente": "MARIA",
+    "mes": 2,
+    "alugueis": 2500,
+    "darf_pago": 50
+   },
+   {
+    "dependente": "MARIA",
+    "mes": 3,
+    "alugueis": 2500,
+    "darf_pago": 50
+   },
+   {
+    "dependente": "MARIA",
+    "mes": 4,
+    "alugueis": 2500,
+    "darf_pago": 50
+   },
+   {
+    "dependente": "MARIA",
+    "mes": 5,
+    "alugueis": 2500,
+    "darf_pago": 50
+   },
+   {
+    "dependente": "MARIA",
+    "mes": 6,
+    "alugueis": 2500,
+    "darf_pago": 50
+   },
+   {
+    "dependente": "MARIA",
+    "mes": 7,
+    "alugueis": 2500,
+    "darf_pago": 50
+   },
+   {
+    "dependente": "MARIA",
+    "mes": 8,
+    "alugueis": 2500,
+    "darf_pago": 50
+   },
+   {
+    "dependente": "MARIA",
+    "mes": 9,
+    "alugueis": 2500,
+    "darf_pago": 50
+   },
+   {
+    "dependente": "MARIA",
+    "mes": 10,
+    "alugueis": 2500,
+    "darf_pago": 50
+   },
+   {
+    "dependente": "MARIA",
+    "mes": 11,
+    "alugueis": 2500,
+    "darf_pago": 50
+   },
+   {
+    "dependente": "MARIA",
+    "mes": 12,
+    "alugueis": 2500,
+    "darf_pago": 50
+   }
+  ]
+ },
+ {
+  "id": "c57-dep-cl-pj-misto",
+  "descricao": "Titular R$ 10.000/mês; cônjuge dependente com PJ R$ 2.000/mês + aluguel PF R$ 1.500/mês; plano R$ 10.000.",
+  "temas": [
+   "dependente-com-renda",
+   "carne-leao",
+   "saude"
+  ],
+  "nascimento": "15/03/1990",
+  "rendimentos_pj": [
+   {
+    "cnpj": "11222333000181",
+    "rendimento": 120000.0,
+    "prev_oficial": 10767.84,
+    "irrf": 18559.36,
+    "decimo_terceiro": 10000.0,
+    "irrf_13": 1594.51
+   }
+  ],
+  "dependentes": [
+   {
+    "nome": "MARIA",
+    "nascimento": "01/01/1991",
+    "codigo": "11"
+   }
+  ],
+  "rendimentos_pj_dependentes": [
+   {
+    "dependente": "MARIA",
+    "cnpj": "33000167000101",
+    "rendimento": 24000.0,
+    "prev_oficial": 2640.0,
+    "irrf": 0.0,
+    "decimo_terceiro": 2000.0,
+    "irrf_13": 0.0
+   }
+  ],
+  "carne_leao_dependentes": [
+   {
+    "dependente": "MARIA",
+    "mes": 1,
+    "alugueis": 1500
+   },
+   {
+    "dependente": "MARIA",
+    "mes": 2,
+    "alugueis": 1500
+   },
+   {
+    "dependente": "MARIA",
+    "mes": 3,
+    "alugueis": 1500
+   },
+   {
+    "dependente": "MARIA",
+    "mes": 4,
+    "alugueis": 1500
+   },
+   {
+    "dependente": "MARIA",
+    "mes": 5,
+    "alugueis": 1500
+   },
+   {
+    "dependente": "MARIA",
+    "mes": 6,
+    "alugueis": 1500
+   },
+   {
+    "dependente": "MARIA",
+    "mes": 7,
+    "alugueis": 1500
+   },
+   {
+    "dependente": "MARIA",
+    "mes": 8,
+    "alugueis": 1500
+   },
+   {
+    "dependente": "MARIA",
+    "mes": 9,
+    "alugueis": 1500
+   },
+   {
+    "dependente": "MARIA",
+    "mes": 10,
+    "alugueis": 1500
+   },
+   {
+    "dependente": "MARIA",
+    "mes": 11,
+    "alugueis": 1500
+   },
+   {
+    "dependente": "MARIA",
+    "mes": 12,
+    "alugueis": 1500
+   }
+  ],
+  "pagamentos": [
+   {
+    "codigo": "26",
+    "tipo": "T",
+    "valor": 10000
+   }
+  ]
+ },
+ {
+  "id": "c58-rra-exclusiva-24m",
+  "descricao": "Salário R$ 8.000/mês + RRA de R$ 100.000 referente a 24 meses (tributação exclusiva na fonte, recebido em jun/2025).",
+  "temas": [
+   "rra",
+   "exclusiva"
+  ],
+  "nascimento": "15/03/1990",
+  "rendimentos_pj": [
+   {
+    "cnpj": "11222333000181",
+    "rendimento": 96000.0,
+    "prev_oficial": 10560.0,
+    "irrf": 12642.16,
+    "decimo_terceiro": 8000.0,
+    "irrf_13": 1049.27
+   }
+  ],
+  "rra": [
+   {
+    "opcao": "exclusiva",
+    "rendimento": 100000.0,
+    "prev_oficial": 0,
+    "pensao": 0,
+    "irrf": 6288.24,
+    "mes_recebimento": 6,
+    "num_meses": 24
+   }
+  ]
+ },
+ {
+  "id": "c59-rra-exclusiva-isento",
+  "descricao": "Salário R$ 5.000/mês + RRA de R$ 40.000 referente a 20 meses (R$ 2.000/mês — faixa isenta da tabela RRA).",
+  "temas": [
+   "rra",
+   "isento-faixa"
+  ],
+  "nascimento": "15/03/1990",
+  "rendimentos_pj": [
+   {
+    "cnpj": "11222333000181",
+    "rendimento": 60000.0,
+    "prev_oficial": 6600.0,
+    "irrf": 3960.0,
+    "decimo_terceiro": 5000.0,
+    "irrf_13": 325.76
+   }
+  ],
+  "rra": [
+   {
+    "opcao": "exclusiva",
+    "rendimento": 40000.0,
+    "prev_oficial": 0,
+    "pensao": 0,
+    "irrf": 0,
+    "mes_recebimento": 8,
+    "num_meses": 20
+   }
+  ]
+ },
+ {
+  "id": "c60-rra-exclusiva-prev-pensao",
+  "descricao": "Salário R$ 10.000/mês + RRA R$ 180.000 (36 meses) com previdência R$ 12.000 e pensão R$ 18.000 (tributação exclusiva).",
+  "temas": [
+   "rra",
+   "exclusiva"
+  ],
+  "nascimento": "15/03/1990",
+  "rendimentos_pj": [
+   {
+    "cnpj": "11222333000181",
+    "rendimento": 120000.0,
+    "prev_oficial": 10767.84,
+    "irrf": 19185.0,
+    "decimo_terceiro": 10000.0,
+    "irrf_13": 1594.51
+   }
+  ],
+  "rra": [
+   {
+    "opcao": "exclusiva",
+    "rendimento": 180000.0,
+    "prev_oficial": 12000.0,
+    "pensao": 18000.0,
+    "irrf": 10000.0,
+    "mes_recebimento": 10,
+    "num_meses": 36
+   }
+  ]
+ },
+ {
+  "id": "c61-rra-exclusiva-60m",
+  "descricao": "Salário R$ 15.000/mês + RRA de R$ 320.000 referente a 60 meses (exclusiva).",
+  "temas": [
+   "rra",
+   "exclusiva"
+  ],
+  "nascimento": "15/03/1990",
+  "rendimentos_pj": [
+   {
+    "cnpj": "11222333000181",
+    "rendimento": 180000.0,
+    "prev_oficial": 10767.84,
+    "irrf": 35685.0,
+    "decimo_terceiro": 15000.0,
+    "irrf_13": 2969.51
+   }
+  ],
+  "rra": [
+   {
+    "opcao": "exclusiva",
+    "rendimento": 320000.0,
+    "prev_oficial": 15000.0,
+    "pensao": 0,
+    "irrf": 30000.0,
+    "mes_recebimento": 11,
+    "num_meses": 60
+   }
+  ]
+ },
+ {
+  "id": "c62-rra-exclusiva-6m",
+  "descricao": "Salário R$ 6.000/mês + RRA de R$ 30.000 referente a 6 meses (exclusiva, recebido em jul/2025).",
+  "temas": [
+   "rra",
+   "exclusiva"
+  ],
+  "nascimento": "15/03/1990",
+  "rendimentos_pj": [
+   {
+    "cnpj": "11222333000181",
+    "rendimento": 72000.0,
+    "prev_oficial": 7920.0,
+    "irrf": 6768.16,
+    "decimo_terceiro": 6000.0,
+    "irrf_13": 559.77
+   }
+  ],
+  "rra": [
+   {
+    "opcao": "exclusiva",
+    "rendimento": 30000.0,
+    "prev_oficial": 2400.0,
+    "pensao": 0,
+    "irrf": 2000.0,
+    "mes_recebimento": 7,
+    "num_meses": 6
+   }
+  ]
+ },
+ {
+  "id": "c63-rra-ajuste-anual",
+  "descricao": "Sem emprego; RRA de R$ 60.000 (12 meses) com opção pelo Ajuste Anual e IRRF R$ 5.000 + despesa médica R$ 25.000.",
+  "temas": [
+   "rra",
+   "completa",
+   "saude"
+  ],
+  "nascimento": "15/03/1990",
+  "rra": [
+   {
+    "opcao": "ajuste",
+    "rendimento": 60000.0,
+    "prev_oficial": 4000.0,
+    "pensao": 0,
+    "irrf": 5000.0,
+    "mes_recebimento": 9,
+    "num_meses": 12
+   }
+  ],
+  "pagamentos": [
+   {
+    "codigo": "21",
+    "tipo": "T",
+    "valor": 25000
+   }
+  ]
+ },
+ {
+  "id": "c64-rra-ajuste-com-salario",
+  "descricao": "Salário R$ 4.000/mês + RRA R$ 36.000 (12 meses) na opção Ajuste Anual com previdência R$ 3.000 e IRRF R$ 2.500.",
+  "temas": [
+   "rra",
+   "multiplas-fontes"
+  ],
+  "nascimento": "15/03/1990",
+  "rendimentos_pj": [
+   {
+    "cnpj": "11222333000181",
+    "rendimento": 48000.0,
+    "prev_oficial": 5280.0,
+    "irrf": 1728.96,
+    "decimo_terceiro": 4000.0,
+    "irrf_13": 139.84
+   }
+  ],
+  "rra": [
+   {
+    "opcao": "ajuste",
+    "rendimento": 36000.0,
+    "prev_oficial": 3000.0,
+    "pensao": 0,
+    "irrf": 2500.0,
+    "mes_recebimento": 6,
+    "num_meses": 12
+   }
+  ]
+ },
+ {
+  "id": "c65-rra-ajuste-com-pensao",
+  "descricao": "Salário R$ 7.000/mês + RRA R$ 48.000 (12 meses) na opção Ajuste Anual com pensão alimentícia R$ 12.000 e IRRF R$ 4.000.",
+  "temas": [
+   "rra",
+   "pensao"
+  ],
+  "nascimento": "15/03/1990",
+  "rendimentos_pj": [
+   {
+    "cnpj": "11222333000181",
+    "rendimento": 84000.0,
+    "prev_oficial": 9240.0,
+    "irrf": 9705.16,
+    "decimo_terceiro": 7000.0,
+    "irrf_13": 804.52
+   }
+  ],
+  "rra": [
+   {
+    "opcao": "ajuste",
+    "rendimento": 48000.0,
+    "prev_oficial": 0,
+    "pensao": 12000.0,
+    "irrf": 4000.0,
+    "mes_recebimento": 8,
+    "num_meses": 12
+   }
+  ]
+ },
+ {
+  "id": "c66-rra-dois-exclusivos",
+  "descricao": "Salário R$ 9.000/mês + dois RRAs exclusivos (R$ 50.000/12m e R$ 80.000/24m).",
+  "temas": [
+   "rra",
+   "exclusiva"
+  ],
+  "nascimento": "15/03/1990",
+  "rendimentos_pj": [
+   {
+    "cnpj": "11222333000181",
+    "rendimento": 108000.0,
+    "prev_oficial": 10767.84,
+    "irrf": 15885.0,
+    "decimo_terceiro": 9000.0,
+    "irrf_13": 1319.51
+   }
+  ],
+  "rra": [
+   {
+    "cnpj": "11222333000181",
+    "opcao": "exclusiva",
+    "rendimento": 50000.0,
+    "prev_oficial": 3000.0,
+    "pensao": 0,
+    "irrf": 3000.0,
+    "mes_recebimento": 6,
+    "num_meses": 12
+   },
+   {
+    "cnpj": "33000167000101",
+    "opcao": "exclusiva",
+    "rendimento": 80000.0,
+    "prev_oficial": 0,
+    "pensao": 0,
+    "irrf": 2000.0,
+    "mes_recebimento": 10,
+    "num_meses": 24
+   }
+  ]
+ },
+ {
+  "id": "c67-rra-misto-excl-e-ajuste",
+  "descricao": "Salário R$ 6.000/mês + um RRA exclusivo (R$ 90.000/30m) e outro RRA no ajuste anual (R$ 24.000/6m, IRRF R$ 1.800).",
+  "temas": [
+   "rra",
+   "exclusiva",
+   "multiplas-fontes"
+  ],
+  "nascimento": "15/03/1990",
+  "rendimentos_pj": [
+   {
+    "cnpj": "11222333000181",
+    "rendimento": 72000.0,
+    "prev_oficial": 7920.0,
+    "irrf": 6768.16,
+    "decimo_terceiro": 6000.0,
+    "irrf_13": 559.77
+   }
+  ],
+  "rra": [
+   {
+    "cnpj": "11222333000181",
+    "opcao": "exclusiva",
+    "rendimento": 90000.0,
+    "prev_oficial": 0,
+    "pensao": 0,
+    "irrf": 1500.0,
+    "mes_recebimento": 7,
+    "num_meses": 30
+   },
+   {
+    "cnpj": "33000167000101",
+    "opcao": "ajuste",
+    "rendimento": 24000.0,
+    "prev_oficial": 2000.0,
+    "pensao": 0,
+    "irrf": 1800.0,
+    "mes_recebimento": 9,
+    "num_meses": 6
+   }
+  ]
+ },
+ {
+  "id": "c68-virada-f1-exato",
+  "descricao": "Exatamente no teto da 1ª faixa isenta (R$ 28.467,20).",
+  "temas": [
+   "tabela",
+   "fronteira-faixa",
+   "arredondamento"
+  ],
+  "nascimento": "15/03/1990",
+  "rendimentos_pj": [
+   {
+    "cnpj": "11222333000181",
+    "rendimento": 28467.2,
+    "prev_oficial": 0,
+    "irrf": 0
+   }
+  ]
+ },
+ {
+  "id": "c69-virada-f1-mais-1c",
+  "descricao": "1 centavo acima do teto da 1ª faixa (R$ 28.467,21).",
+  "temas": [
+   "tabela",
+   "fronteira-faixa",
+   "arredondamento"
+  ],
+  "nascimento": "15/03/1990",
+  "rendimentos_pj": [
+   {
+    "cnpj": "11222333000181",
+    "rendimento": 28467.21,
+    "prev_oficial": 0,
+    "irrf": 0
+   }
+  ]
+ },
+ {
+  "id": "c70-virada-f2-exato",
+  "descricao": "Exatamente no teto da 2ª faixa (R$ 33.919,80).",
+  "temas": [
+   "tabela",
+   "fronteira-faixa",
+   "arredondamento"
+  ],
+  "nascimento": "15/03/1990",
+  "rendimentos_pj": [
+   {
+    "cnpj": "11222333000181",
+    "rendimento": 33919.8,
+    "prev_oficial": 0,
+    "irrf": 0
+   }
+  ]
+ },
+ {
+  "id": "c71-virada-f2-mais-1c",
+  "descricao": "1 centavo acima do teto da 2ª faixa (R$ 33.919,81).",
+  "temas": [
+   "tabela",
+   "fronteira-faixa",
+   "arredondamento"
+  ],
+  "nascimento": "15/03/1990",
+  "rendimentos_pj": [
+   {
+    "cnpj": "11222333000181",
+    "rendimento": 33919.81,
+    "prev_oficial": 0,
+    "irrf": 0
+   }
+  ]
+ },
+ {
+  "id": "c72-virada-f3-exato",
+  "descricao": "Exatamente no teto da 3ª faixa (R$ 45.012,60).",
+  "temas": [
+   "tabela",
+   "fronteira-faixa",
+   "arredondamento"
+  ],
+  "nascimento": "15/03/1990",
+  "rendimentos_pj": [
+   {
+    "cnpj": "11222333000181",
+    "rendimento": 45012.6,
+    "prev_oficial": 0,
+    "irrf": 0
+   }
+  ]
+ },
+ {
+  "id": "c73-virada-f3-mais-1c",
+  "descricao": "1 centavo acima do teto da 3ª faixa (R$ 45.012,61).",
+  "temas": [
+   "tabela",
+   "fronteira-faixa",
+   "arredondamento"
+  ],
+  "nascimento": "15/03/1990",
+  "rendimentos_pj": [
+   {
+    "cnpj": "11222333000181",
+    "rendimento": 45012.61,
+    "prev_oficial": 0,
+    "irrf": 0
+   }
+  ]
+ },
+ {
+  "id": "c74-virada-f4-exato",
+  "descricao": "Exatamente no teto da 4ª faixa (R$ 55.976,16).",
+  "temas": [
+   "tabela",
+   "fronteira-faixa",
+   "arredondamento"
+  ],
+  "nascimento": "15/03/1990",
+  "rendimentos_pj": [
+   {
+    "cnpj": "11222333000181",
+    "rendimento": 55976.16,
+    "prev_oficial": 0,
+    "irrf": 0
+   }
+  ]
+ },
+ {
+  "id": "c75-virada-f4-mais-1c",
+  "descricao": "1 centavo acima do teto da 4ª faixa (R$ 55.976,17).",
+  "temas": [
+   "tabela",
+   "fronteira-faixa",
+   "arredondamento"
+  ],
+  "nascimento": "15/03/1990",
+  "rendimentos_pj": [
+   {
+    "cnpj": "11222333000181",
+    "rendimento": 55976.17,
+    "prev_oficial": 0,
+    "irrf": 0
+   }
+  ]
+ },
+ {
+  "id": "c76-arred-centavo-f2",
+  "descricao": "Base com resto 0,775 centavo na 2ª faixa (diverge entre truncamento e HALF_EVEN).",
+  "temas": [
+   "tabela",
+   "fronteira-faixa",
+   "arredondamento"
+  ],
+  "nascimento": "15/03/1990",
+  "rendimentos_pj": [
+   {
+    "cnpj": "11222333000181",
+    "rendimento": 31234.57,
+    "prev_oficial": 0,
+    "irrf": 0
+   }
+  ]
+ },
+ {
+  "id": "c77-arred-centavo-f3",
+  "descricao": "Base com resto 0,550 centavo na 3ª faixa (diverge entre truncamento e HALF_EVEN).",
+  "temas": [
+   "tabela",
+   "fronteira-faixa",
+   "arredondamento"
+  ],
+  "nascimento": "15/03/1990",
+  "rendimentos_pj": [
+   {
+    "cnpj": "11222333000181",
+    "rendimento": 41111.17,
+    "prev_oficial": 0,
+    "irrf": 0
+   }
+  ]
+ },
+ {
+  "id": "c78-arred-centavo-f4",
+  "descricao": "Base com resto 0,275 centavo na 4ª faixa.",
+  "temas": [
+   "tabela",
+   "fronteira-faixa",
+   "arredondamento"
+  ],
+  "nascimento": "15/03/1990",
+  "rendimentos_pj": [
+   {
+    "cnpj": "11222333000181",
+    "rendimento": 51234.59,
+    "prev_oficial": 0,
+    "irrf": 0
+   }
+  ]
+ },
+ {
+  "id": "c79-arred-centavo-f5",
+  "descricao": "Base com resto 0,925 centavo na 5ª faixa (diverge entre truncamento e HALF_EVEN).",
+  "temas": [
+   "tabela",
+   "fronteira-faixa",
+   "arredondamento"
+  ],
+  "nascimento": "15/03/1990",
+  "rendimentos_pj": [
+   {
+    "cnpj": "11222333000181",
+    "rendimento": 72345.67,
+    "prev_oficial": 0,
+    "irrf": 0
+   }
+  ]
+ },
+ {
+  "id": "c80-simplificado-teto-exato",
+  "descricao": "Rendimento de exatamente R$ 83.771,70 (20% = R$ 16.754,34, teto exato do desconto simplificado AC 2025).",
+  "temas": [
+   "simplificado",
+   "teto",
+   "fronteira"
+  ],
+  "nascimento": "15/03/1990",
+  "rendimentos_pj": [
+   {
+    "cnpj": "11222333000181",
+    "rendimento": 83771.7,
+    "prev_oficial": 5000.0,
+    "irrf": 9000.0
+   }
+  ]
+ },
+ {
+  "id": "c81-simplificado-teto-mais-10",
+  "descricao": "Rendimento de R$ 83.781,70 (logo acima do ponto de saturação do desconto simplificado).",
+  "temas": [
+   "simplificado",
+   "teto"
+  ],
+  "nascimento": "15/03/1990",
+  "rendimentos_pj": [
+   {
+    "cnpj": "11222333000181",
+    "rendimento": 83781.7,
+    "prev_oficial": 5000.0,
+    "irrf": 9000.0
+   }
+  ]
+ },
+ {
+  "id": "c82-empate-simplificada-completa",
+  "descricao": "Deduções legais exatamente iguais ao desconto simplificado (R$ 16.754,34) sobre R$ 100.000.",
+  "temas": [
+   "fronteira",
+   "simplificado",
+   "completa"
+  ],
+  "nascimento": "15/03/1990",
+  "rendimentos_pj": [
+   {
+    "cnpj": "11222333000181",
+    "rendimento": 100000.0,
+    "prev_oficial": 6754.34,
+    "irrf": 14000.0
+   }
+  ],
+  "pagamentos": [
+   {
+    "codigo": "10",
+    "tipo": "T",
+    "valor": 10000.0
+   }
+  ]
+ },
+ {
+  "id": "c83-completa-ganha-por-1-centavo",
+  "descricao": "Deduções legais de R$ 16.754,35 (1 centavo acima do teto simplificado) sobre R$ 100.000.",
+  "temas": [
+   "fronteira",
+   "completa"
+  ],
+  "nascimento": "15/03/1990",
+  "rendimentos_pj": [
+   {
+    "cnpj": "11222333000181",
+    "rendimento": 100000.0,
+    "prev_oficial": 6754.35,
+    "irrf": 14000.0
+   }
+  ],
+  "pagamentos": [
+   {
+    "codigo": "10",
+    "tipo": "T",
+    "valor": 10000.0
+   }
+  ]
+ },
+ {
+  "id": "c84-simplificada-ganha-por-1-centavo",
+  "descricao": "Deduções legais de R$ 16.754,33 (1 centavo abaixo do teto simplificado) sobre R$ 100.000.",
+  "temas": [
+   "fronteira",
+   "simplificado"
+  ],
+  "nascimento": "15/03/1990",
+  "rendimentos_pj": [
+   {
+    "cnpj": "11222333000181",
+    "rendimento": 100000.0,
+    "prev_oficial": 6754.33,
+    "irrf": 14000.0
+   }
+  ],
+  "pagamentos": [
+   {
+    "codigo": "10",
+    "tipo": "T",
+    "valor": 10000.0
+   }
+  ]
+ },
+ {
+  "id": "c85-tres-empregos-clt",
+  "descricao": "Professor com três vínculos PJ (R$ 4.500, R$ 3.800 e R$ 2.900/mês).",
+  "temas": [
+   "multiplas-fontes",
+   "tabela"
+  ],
+  "nascimento": "15/03/1990",
+  "rendimentos_pj": [
+   {
+    "cnpj": "11222333000181",
+    "rendimento": 54000.0,
+    "prev_oficial": 5940.0,
+    "irrf": 2758.5,
+    "decimo_terceiro": 4500.0,
+    "irrf_13": 225.64
+   },
+   {
+    "cnpj": "33000167000101",
+    "rendimento": 45600.0,
+    "prev_oficial": 5016.0,
+    "irrf": 1408.56,
+    "decimo_terceiro": 3800.0,
+    "irrf_13": 113.14
+   },
+   {
+    "cnpj": "44000167000102",
+    "rendimento": 34800.0,
+    "prev_oficial": 3828.0,
+    "irrf": 187.86,
+    "decimo_terceiro": 2900.0,
+    "irrf_13": 11.41
+   }
+  ]
+ },
+ {
+  "id": "c86-quatro-fontes-mais-pgbl",
+  "descricao": "Quatro fontes pagadoras PJ + PGBL R$ 30.000 + plano de saúde R$ 12.000.",
+  "temas": [
+   "multiplas-fontes",
+   "pgbl",
+   "teto",
+   "saude"
+  ],
+  "nascimento": "15/03/1990",
+  "rendimentos_pj": [
+   {
+    "cnpj": "11222333000181",
+    "rendimento": 60000.0,
+    "prev_oficial": 6600.0,
+    "irrf": 3960.0,
+    "decimo_terceiro": 5000.0,
+    "irrf_13": 325.76
+   },
+   {
+    "cnpj": "33000167000101",
+    "rendimento": 48000.0,
+    "prev_oficial": 5280.0,
+    "irrf": 1728.96,
+    "decimo_terceiro": 4000.0,
+    "irrf_13": 139.84
+   },
+   {
+    "cnpj": "44000167000102",
+    "rendimento": 36000.0,
+    "prev_oficial": 3960.0,
+    "irrf": 267.96,
+    "decimo_terceiro": 3000.0,
+    "irrf_13": 18.09
+   },
+   {
+    "cnpj": "55000167000103",
+    "rendimento": 24000.0,
+    "prev_oficial": 2640.0,
+    "irrf": 0.0,
+    "decimo_terceiro": 2000.0,
+    "irrf_13": 0.0
+   }
+  ],
+  "pagamentos": [
+   {
+    "codigo": "36",
+    "tipo": "T",
+    "valor": 30000
+   },
+   {
+    "codigo": "26",
+    "tipo": "T",
+    "valor": 12000
+   }
+  ]
+ },
+ {
+  "id": "c87-saude-varios-reembolsos",
+  "descricao": "Salário R$ 14.000/mês; 4 recibos médicos com reembolsos parciais e um reembolso integral.",
+  "temas": [
+   "saude",
+   "reembolso"
+  ],
+  "nascimento": "15/03/1990",
+  "rendimentos_pj": [
+   {
+    "cnpj": "11222333000181",
+    "rendimento": 168000.0,
+    "prev_oficial": 10767.84,
+    "irrf": 32385.0,
+    "decimo_terceiro": 14000.0,
+    "irrf_13": 2694.51
+   }
+  ],
+  "pagamentos": [
+   {
+    "codigo": "10",
+    "tipo": "T",
+    "valor": 5000,
+    "nao_dedutivel": 5000
+   },
+   {
+    "codigo": "11",
+    "tipo": "T",
+    "valor": 8500,
+    "nao_dedutivel": 2300.5
+   },
+   {
+    "codigo": "12",
+    "tipo": "T",
+    "valor": 7200,
+    "nao_dedutivel": 1200.25
+   },
+   {
+    "codigo": "13",
+    "tipo": "T",
+    "valor": 3600,
+    "nao_dedutivel": 600.0
+   },
+   {
+    "codigo": "21",
+    "tipo": "T",
+    "valor": 15000,
+    "nao_dedutivel": 9000.0
+   }
+  ]
+ },
+ {
+  "id": "c88-saude-exterior-hospital",
+  "descricao": "Salário R$ 18.000/mês; despesas médicas (cod 09 fonoaudiólogo, 14 terapeuta ocupacional, 22 clínica).",
+  "temas": [
+   "saude",
+   "completa"
+  ],
+  "nascimento": "15/03/1990",
+  "rendimentos_pj": [
+   {
+    "cnpj": "11222333000181",
+    "rendimento": 216000.0,
+    "prev_oficial": 10767.84,
+    "irrf": 45585.0,
+    "decimo_terceiro": 18000.0,
+    "irrf_13": 3794.51
+   }
+  ],
+  "pagamentos": [
+   {
+    "codigo": "09",
+    "tipo": "T",
+    "valor": 4800
+   },
+   {
+    "codigo": "14",
+    "tipo": "T",
+    "valor": 3600
+   },
+   {
+    "codigo": "22",
+    "tipo": "T",
+    "valor": 11500
+   }
+  ]
+ },
+ {
+  "id": "c89-instrucao-titular-3filhos-alimentando",
+  "descricao": "Salário R$ 22.000/mês; 3 filhos e 1 alimentando, todos com gastos de educação (alguns acima, outros abaixo do teto).",
+  "temas": [
+   "educacao",
+   "teto",
+   "dependentes",
+   "pensao"
+  ],
+  "nascimento": "15/03/1990",
+  "rendimentos_pj": [
+   {
+    "cnpj": "11222333000181",
+    "rendimento": 264000.0,
+    "prev_oficial": 10767.84,
+    "irrf": 56908.06,
+    "decimo_terceiro": 22000.0,
+    "irrf_13": 4894.51
+   }
+  ],
+  "dependentes": [
+   {
+    "nome": "ANA",
+    "nascimento": "10/05/2017",
+    "codigo": "21"
+   },
+   {
+    "nome": "BIA",
+    "nascimento": "02/02/2014",
+    "codigo": "21"
+   },
+   {
+    "nome": "CAIO",
+    "nascimento": "20/09/2020",
+    "codigo": "21"
+   }
+  ],
+  "pagamentos": [
+   {
+    "codigo": "01",
+    "tipo": "T",
+    "valor": 8000
+   },
+   {
+    "codigo": "01",
+    "tipo": "D",
+    "beneficiario": "ANA",
+    "valor": 18000
+   },
+   {
+    "codigo": "01",
+    "tipo": "D",
+    "beneficiario": "BIA",
+    "valor": 2900
+   },
+   {
+    "codigo": "01",
+    "tipo": "D",
+    "beneficiario": "CAIO",
+    "valor": 3561.5
+   },
+   {
+    "codigo": "01",
+    "tipo": "A",
+    "beneficiario": "PEDRO",
+    "valor": 9000
+   },
+   {
+    "codigo": "30",
+    "tipo": "A",
+    "beneficiario": "PEDRO",
+    "valor": 18000
+   }
+  ]
+ },
+ {
+  "id": "c90-instrucao-exterior-cod02",
+  "descricao": "Salário R$ 16.000/mês; mestrado no exterior (código 02) de R$ 45.000 no ano (limitado ao teto individual).",
+  "temas": [
+   "educacao",
+   "teto"
+  ],
+  "nascimento": "15/03/1990",
+  "rendimentos_pj": [
+   {
+    "cnpj": "11222333000181",
+    "rendimento": 192000.0,
+    "prev_oficial": 10767.84,
+    "irrf": 38985.0,
+    "decimo_terceiro": 16000.0,
+    "irrf_13": 3244.51
+   }
+  ],
+  "pagamentos": [
+   {
+    "codigo": "02",
+    "tipo": "T",
+    "valor": 45000
+   }
+  ]
+ },
+ {
+  "id": "c91-pensao-judicial-e-escritura",
+  "descricao": "Salário R$ 18.000/mês; pensão judicial R$ 24.000 (filho 1) e pensão por escritura pública R$ 15.000 (ex-cônjuge).",
+  "temas": [
+   "pensao",
+   "completa"
+  ],
+  "nascimento": "15/03/1990",
+  "rendimentos_pj": [
+   {
+    "cnpj": "11222333000181",
+    "rendimento": 216000.0,
+    "prev_oficial": 10767.84,
+    "irrf": 45585.0,
+    "decimo_terceiro": 18000.0,
+    "irrf_13": 3794.51
+   }
+  ],
+  "pagamentos": [
+   {
+    "codigo": "30",
+    "tipo": "A",
+    "beneficiario": "PEDRO",
+    "valor": 24000
+   },
+   {
+    "codigo": "33",
+    "tipo": "A",
+    "beneficiario": "CARLA",
+    "valor": 15000
+   }
+  ]
+ },
+ {
+  "id": "c92-pensao-exterior-cod31-34",
+  "descricao": "Salário R$ 25.000/mês; pensão judicial no exterior (cod 31) R$ 30.000 e por escritura no exterior (cod 34) R$ 12.000.",
+  "temas": [
+   "pensao",
+   "completa"
+  ],
+  "nascimento": "15/03/1990",
+  "rendimentos_pj": [
+   {
+    "cnpj": "11222333000181",
+    "rendimento": 300000.0,
+    "prev_oficial": 10767.84,
+    "irrf": 68685.0,
+    "decimo_terceiro": 25000.0,
+    "irrf_13": 5719.51
+   }
+  ],
+  "pagamentos": [
+   {
+    "codigo": "31",
+    "tipo": "A",
+    "beneficiario": "PEDRO",
+    "valor": 30000
+   },
+   {
+    "codigo": "34",
+    "tipo": "A",
+    "beneficiario": "CARLA",
+    "valor": 12000
+   }
+  ]
+ },
+ {
+  "id": "c93-deducoes-maiores-que-renda",
+  "descricao": "Salário R$ 4.000/mês e cirurgia particular de R$ 60.000 (deduções excedem rendimentos; base completa = 0).",
+  "temas": [
+   "saude",
+   "completa",
+   "base-zero"
+  ],
+  "nascimento": "15/03/1990",
+  "rendimentos_pj": [
+   {
+    "cnpj": "11222333000181",
+    "rendimento": 48000.0,
+    "prev_oficial": 5280.0,
+    "irrf": 1728.96,
+    "decimo_terceiro": 4000.0,
+    "irrf_13": 139.84
+   }
+  ],
+  "pagamentos": [
+   {
+    "codigo": "21",
+    "tipo": "T",
+    "valor": 60000
+   }
+  ]
+ },
+ {
+  "id": "c94-carne-leao-sazonal-trimestral",
+  "descricao": "Consultor autônomo com recebimentos apenas em 4 meses do ano, livro-caixa e DARF pagos.",
+  "temas": [
+   "carne-leao",
+   "livro-caixa"
+  ],
+  "nascimento": "15/03/1990",
+  "carne_leao": [
+   {
+    "mes": 3,
+    "pessoa_fisica": 18000,
+    "livro_caixa": 3000,
+    "previdencia": 900,
+    "darf_pago": 2500
+   },
+   {
+    "mes": 6,
+    "pessoa_fisica": 22000,
+    "livro_caixa": 4500,
+    "previdencia": 900,
+    "darf_pago": 3200
+   },
+   {
+    "mes": 9,
+    "pessoa_fisica": 15000,
+    "livro_caixa": 2000,
+    "previdencia": 900,
+    "darf_pago": 1800
+   },
+   {
+    "mes": 12,
+    "pessoa_fisica": 25000,
+    "livro_caixa": 5000,
+    "previdencia": 900,
+    "darf_pago": 4000
+   }
+  ]
+ },
+ {
+  "id": "c95-carne-leao-outros-exterior",
+  "descricao": "Desenvolvedor freelancer recebendo do exterior (`outros` R$ 15.000/mês) com DARF mensal R$ 3.100 e INSS próprio R$ 900/mês.",
+  "temas": [
+   "carne-leao"
+  ],
+  "nascimento": "15/03/1990",
+  "carne_leao": [
+   {
+    "mes": 1,
+    "outros": 15000,
+    "previdencia": 900,
+    "darf_pago": 3100
+   },
+   {
+    "mes": 2,
+    "outros": 15000,
+    "previdencia": 900,
+    "darf_pago": 3100
+   },
+   {
+    "mes": 3,
+    "outros": 15000,
+    "previdencia": 900,
+    "darf_pago": 3100
+   },
+   {
+    "mes": 4,
+    "outros": 15000,
+    "previdencia": 900,
+    "darf_pago": 3100
+   },
+   {
+    "mes": 5,
+    "outros": 15000,
+    "previdencia": 900,
+    "darf_pago": 3100
+   },
+   {
+    "mes": 6,
+    "outros": 15000,
+    "previdencia": 900,
+    "darf_pago": 3100
+   },
+   {
+    "mes": 7,
+    "outros": 15000,
+    "previdencia": 900,
+    "darf_pago": 3100
+   },
+   {
+    "mes": 8,
+    "outros": 15000,
+    "previdencia": 900,
+    "darf_pago": 3100
+   },
+   {
+    "mes": 9,
+    "outros": 15000,
+    "previdencia": 900,
+    "darf_pago": 3100
+   },
+   {
+    "mes": 10,
+    "outros": 15000,
+    "previdencia": 900,
+    "darf_pago": 3100
+   },
+   {
+    "mes": 11,
+    "outros": 15000,
+    "previdencia": 900,
+    "darf_pago": 3100
+   },
+   {
+    "mes": 12,
+    "outros": 15000,
+    "previdencia": 900,
+    "darf_pago": 3100
+   }
+  ]
+ },
+ {
+  "id": "c96-carne-leao-mais-pgbl",
+  "descricao": "Dentista autônoma PF R$ 14.000/mês, livro-caixa R$ 3.500/mês, INSS R$ 900/mês, DARF R$ 1.800/mês + PGBL R$ 25.000.",
+  "temas": [
+   "carne-leao",
+   "livro-caixa",
+   "pgbl",
+   "teto"
+  ],
+  "nascimento": "15/03/1990",
+  "carne_leao": [
+   {
+    "mes": 1,
+    "pessoa_fisica": 14000,
+    "livro_caixa": 3500,
+    "previdencia": 900,
+    "darf_pago": 1800
+   },
+   {
+    "mes": 2,
+    "pessoa_fisica": 14000,
+    "livro_caixa": 3500,
+    "previdencia": 900,
+    "darf_pago": 1800
+   },
+   {
+    "mes": 3,
+    "pessoa_fisica": 14000,
+    "livro_caixa": 3500,
+    "previdencia": 900,
+    "darf_pago": 1800
+   },
+   {
+    "mes": 4,
+    "pessoa_fisica": 14000,
+    "livro_caixa": 3500,
+    "previdencia": 900,
+    "darf_pago": 1800
+   },
+   {
+    "mes": 5,
+    "pessoa_fisica": 14000,
+    "livro_caixa": 3500,
+    "previdencia": 900,
+    "darf_pago": 1800
+   },
+   {
+    "mes": 6,
+    "pessoa_fisica": 14000,
+    "livro_caixa": 3500,
+    "previdencia": 900,
+    "darf_pago": 1800
+   },
+   {
+    "mes": 7,
+    "pessoa_fisica": 14000,
+    "livro_caixa": 3500,
+    "previdencia": 900,
+    "darf_pago": 1800
+   },
+   {
+    "mes": 8,
+    "pessoa_fisica": 14000,
+    "livro_caixa": 3500,
+    "previdencia": 900,
+    "darf_pago": 1800
+   },
+   {
+    "mes": 9,
+    "pessoa_fisica": 14000,
+    "livro_caixa": 3500,
+    "previdencia": 900,
+    "darf_pago": 1800
+   },
+   {
+    "mes": 10,
+    "pessoa_fisica": 14000,
+    "livro_caixa": 3500,
+    "previdencia": 900,
+    "darf_pago": 1800
+   },
+   {
+    "mes": 11,
+    "pessoa_fisica": 14000,
+    "livro_caixa": 3500,
+    "previdencia": 900,
+    "darf_pago": 1800
+   },
+   {
+    "mes": 12,
+    "pessoa_fisica": 14000,
+    "livro_caixa": 3500,
+    "previdencia": 900,
+    "darf_pago": 1800
+   }
+  ],
+  "pagamentos": [
+   {
+    "codigo": "36",
+    "tipo": "T",
+    "valor": 25000
+   }
+  ]
+ },
+ {
+  "id": "c97-pgbl-multiplos-aportes",
+  "descricao": "Salário R$ 15.000/mês; dois planos PGBL diferentes (R$ 12.000 e R$ 15.000 — soma excede 12% de R$ 180.000).",
+  "temas": [
+   "pgbl",
+   "teto"
+  ],
+  "nascimento": "15/03/1990",
+  "rendimentos_pj": [
+   {
+    "cnpj": "11222333000181",
+    "rendimento": 180000.0,
+    "prev_oficial": 10767.84,
+    "irrf": 35685.0,
+    "decimo_terceiro": 15000.0,
+    "irrf_13": 2969.51
+   }
+  ],
+  "pagamentos": [
+   {
+    "codigo": "36",
+    "tipo": "T",
+    "valor": 12000
+   },
+   {
+    "codigo": "36",
+    "tipo": "T",
+    "valor": 15000
+   }
+  ]
+ },
+ {
+  "id": "c98-restituicao-total-irrf",
+  "descricao": "Salário R$ 5.000/mês com IRRF retido alto (R$ 4.000) e despesas médicas R$ 35.000 (restituição total do IRRF).",
+  "temas": [
+   "saude",
+   "completa",
+   "restituicao"
+  ],
+  "nascimento": "15/03/1990",
+  "rendimentos_pj": [
+   {
+    "cnpj": "11222333000181",
+    "rendimento": 60000.0,
+    "prev_oficial": 6000.0,
+    "irrf": 4000.0
+   }
+  ],
+  "pagamentos": [
+   {
+    "codigo": "21",
+    "tipo": "T",
+    "valor": 35000
+   }
+  ]
+ },
+ {
+  "id": "c99-imposto-pagar-sem-retencao",
+  "descricao": "Dois empregos sem retenção de IRRF e aluguel PF sem DARF (alto saldo a pagar).",
+  "temas": [
+   "multiplas-fontes",
+   "carne-leao",
+   "saldo-pagar"
+  ],
+  "nascimento": "15/03/1990",
+  "rendimentos_pj": [
+   {
+    "cnpj": "11222333000181",
+    "rendimento": 30000.0,
+    "prev_oficial": 2400.0,
+    "irrf": 0
+   },
+   {
+    "cnpj": "33000167000101",
+    "rendimento": 28000.0,
+    "prev_oficial": 2200.0,
+    "irrf": 0
+   }
+  ],
+  "carne_leao": [
+   {
+    "mes": 1,
+    "alugueis": 2000
+   },
+   {
+    "mes": 2,
+    "alugueis": 2000
+   },
+   {
+    "mes": 3,
+    "alugueis": 2000
+   },
+   {
+    "mes": 4,
+    "alugueis": 2000
+   },
+   {
+    "mes": 5,
+    "alugueis": 2000
+   },
+   {
+    "mes": 6,
+    "alugueis": 2000
+   },
+   {
+    "mes": 7,
+    "alugueis": 2000
+   },
+   {
+    "mes": 8,
+    "alugueis": 2000
+   },
+   {
+    "mes": 9,
+    "alugueis": 2000
+   },
+   {
+    "mes": 10,
+    "alugueis": 2000
+   },
+   {
+    "mes": 11,
+    "alugueis": 2000
+   },
+   {
+    "mes": 12,
+    "alugueis": 2000
+   }
+  ]
+ },
+ {
+  "id": "c100-familia-numerosa-5deps",
+  "descricao": "Salário R$ 13.500/mês; cônjuge e 4 filhos dependentes, plano de saúde R$ 14.000, escolas R$ 6.000 para cada filho.",
+  "temas": [
+   "dependentes",
+   "saude",
+   "educacao",
+   "teto",
+   "completa"
+  ],
+  "nascimento": "15/03/1990",
+  "rendimentos_pj": [
+   {
+    "cnpj": "11222333000181",
+    "rendimento": 162000.0,
+    "prev_oficial": 10767.84,
+    "irrf": 27606.77,
+    "decimo_terceiro": 13500.0,
+    "irrf_13": 2557.01
+   }
+  ],
+  "dependentes": [
+   {
+    "nome": "MARIA",
+    "nascimento": "01/01/1991",
+    "codigo": "11"
+   },
+   {
+    "nome": "ANA",
+    "nascimento": "10/05/2017",
+    "codigo": "21"
+   },
+   {
+    "nome": "BIA",
+    "nascimento": "02/02/2014",
+    "codigo": "21"
+   },
+   {
+    "nome": "CAIO",
+    "nascimento": "20/09/2020",
+    "codigo": "21"
+   },
+   {
+    "nome": "DAVI",
+    "nascimento": "14/06/2022",
+    "codigo": "21"
+   }
+  ],
+  "pagamentos": [
+   {
+    "codigo": "26",
+    "tipo": "T",
+    "valor": 14000
+   },
+   {
+    "codigo": "01",
+    "tipo": "D",
+    "beneficiario": "ANA",
+    "valor": 6000
+   },
+   {
+    "codigo": "01",
+    "tipo": "D",
+    "beneficiario": "BIA",
+    "valor": 6000
+   },
+   {
+    "codigo": "01",
+    "tipo": "D",
+    "beneficiario": "CAIO",
+    "valor": 6000
+   },
+   {
+    "codigo": "01",
+    "tipo": "D",
+    "beneficiario": "DAVI",
+    "valor": 6000
+   }
+  ]
+ },
+ {
+  "id": "c101-centavos-quebrados-tudo",
+  "descricao": "Valores com centavos não inteiros em todos os campos (rendimento, INSS, IRRF, saúde, reembolso, instrução, PGBL).",
+  "temas": [
+   "arredondamento",
+   "saude",
+   "educacao",
+   "pgbl",
+   "reembolso"
+  ],
+  "nascimento": "15/03/1990",
+  "rendimentos_pj": [
+   {
+    "cnpj": "11222333000181",
+    "rendimento": 117389.47,
+    "prev_oficial": 9876.53,
+    "irrf": 15432.19
+   }
+  ],
+  "dependentes": [
+   {
+    "nome": "ANA",
+    "nascimento": "10/05/2017",
+    "codigo": "21"
+   }
+  ],
+  "pagamentos": [
+   {
+    "codigo": "10",
+    "tipo": "T",
+    "valor": 7891.23,
+    "nao_dedutivel": 1234.56
+   },
+   {
+    "codigo": "01",
+    "tipo": "D",
+    "beneficiario": "ANA",
+    "valor": 3561.49
+   },
+   {
+    "codigo": "36",
+    "tipo": "T",
+    "valor": 15000.77
+   }
+  ]
+ },
+ {
+  "id": "c102-renda-muito-alta-1M",
+  "descricao": "Executivo com renda tributável de R$ 1.200.000/ano, 2 dependentes, PGBL R$ 150.000 (teto R$ 144.000), saúde R$ 48.000, pensão R$ 120.000.",
+  "temas": [
+   "alta-renda",
+   "pgbl",
+   "teto",
+   "saude",
+   "pensao",
+   "dependentes"
+  ],
+  "nascimento": "15/03/1990",
+  "rendimentos_pj": [
+   {
+    "cnpj": "11222333000181",
+    "rendimento": 1200000.0,
+    "prev_oficial": 10767.72,
+    "irrf": 280000.0
+   }
+  ],
+  "dependentes": [
+   {
+    "nome": "ANA",
+    "nascimento": "10/05/2017",
+    "codigo": "21"
+   },
+   {
+    "nome": "BIA",
+    "nascimento": "02/02/2014",
+    "codigo": "21"
+   }
+  ],
+  "pagamentos": [
+   {
+    "codigo": "36",
+    "tipo": "T",
+    "valor": 150000
+   },
+   {
+    "codigo": "26",
+    "tipo": "T",
+    "valor": 48000
+   },
+   {
+    "codigo": "30",
+    "tipo": "A",
+    "beneficiario": "PEDRO",
+    "valor": 120000
+   },
+   {
+    "codigo": "01",
+    "tipo": "D",
+    "beneficiario": "ANA",
+    "valor": 40000
+   },
+   {
+    "codigo": "01",
+    "tipo": "D",
+    "beneficiario": "BIA",
+    "valor": 40000
+   }
+  ]
+ },
+ {
+  "id": "c103-zero-rendimento",
+  "descricao": "Declaração sem rendimentos tributáveis (apenas isentos informativos), testando piso zero em todos os campos.",
+  "temas": [
+   "base-zero",
+   "isentos",
+   "distrator"
+  ],
+  "nascimento": "15/03/1990",
+  "isentos_informativos": [
+   {
+    "tipo": "poupanca",
+    "valor": 12000
+   }
+  ]
+ },
+ {
+  "id": "c104-tudo-combinado",
+  "descricao": "Caso completo: 2 empregos titular + emprego dependente + carnê-leão titular e dependente + RRA exclusivo + saúde com reembolso + instrução + PGBL + pensão.",
+  "temas": [
+   "dependente-com-renda",
+   "carne-leao",
+   "rra",
+   "saude",
+   "reembolso",
+   "educacao",
+   "pgbl",
+   "pensao",
+   "teto"
+  ],
+  "nascimento": "15/03/1990",
+  "rendimentos_pj": [
+   {
+    "cnpj": "11222333000181",
+    "rendimento": 144000.0,
+    "prev_oficial": 10767.84,
+    "irrf": 24533.71,
+    "decimo_terceiro": 12000.0,
+    "irrf_13": 2144.51
+   },
+   {
+    "cnpj": "33000167000101",
+    "rendimento": 48000.0,
+    "prev_oficial": 5280.0,
+    "irrf": 1728.96,
+    "decimo_terceiro": 4000.0,
+    "irrf_13": 139.84
+   }
+  ],
+  "dependentes": [
+   {
+    "nome": "MARIA",
+    "nascimento": "01/01/1991",
+    "codigo": "11"
+   },
+   {
+    "nome": "ANA",
+    "nascimento": "10/05/2017",
+    "codigo": "21"
+   }
+  ],
+  "rendimentos_pj_dependentes": [
+   {
+    "dependente": "MARIA",
+    "cnpj": "44000167000102",
+    "rendimento": 36000.0,
+    "prev_oficial": 3960.0,
+    "irrf": 267.96,
+    "decimo_terceiro": 3000.0,
+    "irrf_13": 18.09
+   }
+  ],
+  "carne_leao": [
+   {
+    "mes": 1,
+    "alugueis": 2000,
+    "darf_pago": 150
+   },
+   {
+    "mes": 2,
+    "alugueis": 2000,
+    "darf_pago": 150
+   },
+   {
+    "mes": 3,
+    "alugueis": 2000,
+    "darf_pago": 150
+   },
+   {
+    "mes": 4,
+    "alugueis": 2000,
+    "darf_pago": 150
+   },
+   {
+    "mes": 5,
+    "alugueis": 2000,
+    "darf_pago": 150
+   },
+   {
+    "mes": 6,
+    "alugueis": 2000,
+    "darf_pago": 150
+   },
+   {
+    "mes": 7,
+    "alugueis": 2000,
+    "darf_pago": 150
+   },
+   {
+    "mes": 8,
+    "alugueis": 2000,
+    "darf_pago": 150
+   },
+   {
+    "mes": 9,
+    "alugueis": 2000,
+    "darf_pago": 150
+   },
+   {
+    "mes": 10,
+    "alugueis": 2000,
+    "darf_pago": 150
+   },
+   {
+    "mes": 11,
+    "alugueis": 2000,
+    "darf_pago": 150
+   },
+   {
+    "mes": 12,
+    "alugueis": 2000,
+    "darf_pago": 150
+   }
+  ],
+  "carne_leao_dependentes": [
+   {
+    "dependente": "MARIA",
+    "mes": 1,
+    "pessoa_fisica": 1000
+   },
+   {
+    "dependente": "MARIA",
+    "mes": 2,
+    "pessoa_fisica": 1000
+   },
+   {
+    "dependente": "MARIA",
+    "mes": 3,
+    "pessoa_fisica": 1000
+   },
+   {
+    "dependente": "MARIA",
+    "mes": 4,
+    "pessoa_fisica": 1000
+   },
+   {
+    "dependente": "MARIA",
+    "mes": 5,
+    "pessoa_fisica": 1000
+   },
+   {
+    "dependente": "MARIA",
+    "mes": 6,
+    "pessoa_fisica": 1000
+   }
+  ],
+  "rra": [
+   {
+    "opcao": "exclusiva",
+    "rendimento": 72000.0,
+    "prev_oficial": 4000.0,
+    "pensao": 0,
+    "irrf": 2500.0,
+    "mes_recebimento": 8,
+    "num_meses": 24
+   }
+  ],
+  "pagamentos": [
+   {
+    "codigo": "26",
+    "tipo": "T",
+    "valor": 14400
+   },
+   {
+    "codigo": "10",
+    "tipo": "D",
+    "beneficiario": "ANA",
+    "valor": 4500,
+    "nao_dedutivel": 1500
+   },
+   {
+    "codigo": "01",
+    "tipo": "D",
+    "beneficiario": "ANA",
+    "valor": 18000
+   },
+   {
+    "codigo": "36",
+    "tipo": "T",
+    "valor": 35000
+   },
+   {
+    "codigo": "30",
+    "tipo": "A",
+    "beneficiario": "PEDRO",
+    "valor": 18000
+   }
+  ]
+ }
+]

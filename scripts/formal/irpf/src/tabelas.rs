@@ -191,7 +191,8 @@ pub const fn imposto_mensal_2026(base_centavos: u64) -> u64 {
     }
 }
 
-/// Imposto exclusivo na fonte sobre RRA (Lei 7.713/1988, art. 12-A; tabela XII multiplicada por `nm`).
+/// Imposto exclusivo na fonte sobre RRA (Lei 7.713/1988, art. 12-A; tabela XII multiplicada por `nm`
+/// com parcelas por continuidade exata conforme o PGD IRPF 2026).
 ///
 /// Para `nm = 0`, aplica proteção de domínio com `m = 1` (espelhando `Formal.Irpf.impostoRRA2025MaiDez`).
 #[must_use]
@@ -203,22 +204,22 @@ pub const fn imposto_rra_2025_mai_dez(base_centavos: u64, num_meses: u64) -> u64
     } else if b <= 282_665 * m {
         dividir_mil(
             PoliticaArredondamento::Truncar,
-            (b * 75).saturating_sub(18_216 * m * 1000),
+            (b * 75).saturating_sub(18_216_000 * m),
         )
     } else if b <= 375_105 * m {
         dividir_mil(
             PoliticaArredondamento::Truncar,
-            (b * 150).saturating_sub(39_416 * m * 1000),
+            (b * 150).saturating_sub(39_415_875 * m),
         )
     } else if b <= 466_468 * m {
         dividir_mil(
             PoliticaArredondamento::Truncar,
-            (b * 225).saturating_sub(67_549 * m * 1000),
+            (b * 225).saturating_sub(67_548_750 * m),
         )
     } else {
         dividir_mil(
             PoliticaArredondamento::Truncar,
-            (b * 275).saturating_sub(90_873 * m * 1000),
+            (b * 275).saturating_sub(90_872_150 * m),
         )
     }
 }
