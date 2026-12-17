@@ -351,6 +351,10 @@ def impostoAnual2025Pol (pol : PoliticaArredondamento) (b : Nat) : Nat :=
   else if b ≤ 5597616 then dividirMil pol (b * 225 - 805497 * 1000)
   else dividirMil pol (b * 275 - 1085378 * 1000)
 
+/-- Aplica os parâmetros de faixa retornados por `aplicar` sobre a base `b` (truncado). -/
+def impostoDeParametro (b : Nat) (p : ParametroFaixa) : Nat :=
+  (b * p.aliquotaMilesimos - p.parcelaCentavos * 1000) / 1000
+
 /-- Imposto pela tabela anual AC 2025 sobre a base `b` (centavos), truncado (regra do PGD IRPF 2026). -/
 def impostoAnual2025 (b : Nat) : Nat :=
   if b ≤ 2846720 then 0
@@ -358,6 +362,64 @@ def impostoAnual2025 (b : Nat) : Nat :=
   else if b ≤ 4501260 then (b * 150 - 467903 * 1000) / 1000
   else if b ≤ 5597616 then (b * 225 - 805497 * 1000) / 1000
   else (b * 275 - 1085378 * 1000) / 1000
+
+/-- Equivalência exata entre as regras declarativas `regrasFaixaAnual2025` e `impostoAnual2025`. -/
+theorem regrasFaixaAnual2025_equiv_impostoAnual2025 (b : Nat) :
+    match aplicar regrasFaixaAnual2025 ⟨b⟩ with
+    | .unico p _ _ => impostoDeParametro b p = impostoAnual2025 b
+    | _ => False := by
+  by_cases h1 : b ≤ 2846720
+  · simp [regrasFaixaAnual2025, regrasFaixaAnual2025Cond, regraFaixa, RegraCond.paraRegra,
+      aplicar, dispararRegras, classificarDisparos, condFaixa, denota, denotaExpr, cmpValor,
+      campoBase, impostoDeParametro, impostoAnual2025, h1]
+    have h2 : ¬ (2846721 : Int) ≤ b := by omega
+    have h3 : ¬ (3391981 : Int) ≤ b := by omega
+    have h4 : ¬ (4501261 : Int) ≤ b := by omega
+    have h5 : ¬ (5597617 : Int) ≤ b := by omega
+    have h1i : (b : Int) ≤ 2846720 := by omega
+    simp [h1i, h2, h3, h4, h5]
+  · by_cases h2 : b ≤ 3391980
+    · simp [regrasFaixaAnual2025, regrasFaixaAnual2025Cond, regraFaixa, RegraCond.paraRegra,
+        aplicar, dispararRegras, classificarDisparos, condFaixa, denota, denotaExpr, cmpValor,
+        campoBase, impostoDeParametro, impostoAnual2025, h1, h2]
+      have h1i : ¬ (b : Int) ≤ 2846720 := by omega
+      have h2a : (2846721 : Int) ≤ b := by omega
+      have h2b : (b : Int) ≤ 3391980 := by omega
+      have h3 : ¬ (3391981 : Int) ≤ b := by omega
+      have h4 : ¬ (4501261 : Int) ≤ b := by omega
+      have h5 : ¬ (5597617 : Int) ≤ b := by omega
+      simp [h1i, h2a, h2b, h3, h4, h5]
+    · by_cases h3 : b ≤ 4501260
+      · simp [regrasFaixaAnual2025, regrasFaixaAnual2025Cond, regraFaixa, RegraCond.paraRegra,
+          aplicar, dispararRegras, classificarDisparos, condFaixa, denota, denotaExpr, cmpValor,
+          campoBase, impostoDeParametro, impostoAnual2025, h1, h2, h3]
+        have h1i : ¬ (b : Int) ≤ 2846720 := by omega
+        have h2b : ¬ (b : Int) ≤ 3391980 := by omega
+        have h3a : (3391981 : Int) ≤ b := by omega
+        have h3b : (b : Int) ≤ 4501260 := by omega
+        have h4 : ¬ (4501261 : Int) ≤ b := by omega
+        have h5 : ¬ (5597617 : Int) ≤ b := by omega
+        simp [h1i, h2b, h3a, h3b, h4, h5]
+      · by_cases h4 : b ≤ 5597616
+        · simp [regrasFaixaAnual2025, regrasFaixaAnual2025Cond, regraFaixa, RegraCond.paraRegra,
+            aplicar, dispararRegras, classificarDisparos, condFaixa, denota, denotaExpr, cmpValor,
+            campoBase, impostoDeParametro, impostoAnual2025, h1, h2, h3, h4]
+          have h1i : ¬ (b : Int) ≤ 2846720 := by omega
+          have h2b : ¬ (b : Int) ≤ 3391980 := by omega
+          have h3b : ¬ (b : Int) ≤ 4501260 := by omega
+          have h4a : (4501261 : Int) ≤ b := by omega
+          have h4b : (b : Int) ≤ 5597616 := by omega
+          have h5 : ¬ (5597617 : Int) ≤ b := by omega
+          simp [h1i, h2b, h3b, h4a, h4b, h5]
+        · simp [regrasFaixaAnual2025, regrasFaixaAnual2025Cond, regraFaixa, RegraCond.paraRegra,
+            aplicar, dispararRegras, classificarDisparos, condFaixa, denota, denotaExpr, cmpValor,
+            campoBase, impostoDeParametro, impostoAnual2025, h1, h2, h3, h4]
+          have h1i : ¬ (b : Int) ≤ 2846720 := by omega
+          have h2b : ¬ (b : Int) ≤ 3391980 := by omega
+          have h3b : ¬ (b : Int) ≤ 4501260 := by omega
+          have h4b : ¬ (b : Int) ≤ 5597616 := by omega
+          have h5a : (5597617 : Int) ≤ b := by omega
+          simp [h1i, h2b, h3b, h4b, h5a]
 
 theorem impostoAnual2025Pol_truncar_eq (b : Nat) :
     impostoAnual2025Pol .truncar b = impostoAnual2025 b := by
@@ -472,13 +534,40 @@ theorem deducaoMedicaLiquida_le_pago (valorPago naoDedutivel : Nat) :
 /-- Previdência complementar (PGBL/FAPI): limitada a 12% dos rendimentos tributáveis (Lei 9.532/1997 art. 11). -/
 def deducaoPGBL (contrib rend : Nat) : Nat := min contrib (rend * pgblMilesimos / 1000)
 
+/-- Previdência complementar com a condição de elegibilidade do art. 11, caput e § 5º, da Lei 9.532/1997:
+    exige recolhimento para RGPS/RPPS (`prevOficial > 0`), dispensado para aposentados/pensionistas. -/
+def deducaoPGBLCondicionada (contrib rend prevOficial : Nat) (aposentadoOuPensionista : Bool) : Nat :=
+  if prevOficial > 0 || aposentadoOuPensionista then deducaoPGBL contrib rend else 0
+
 theorem pgbl_respeita_12pct (c r : Nat) : deducaoPGBL c r * 1000 ≤ r * 120 := by
   unfold deducaoPGBL pgblMilesimos; omega
 
 theorem pgbl_nao_excede_contribuicao (c r : Nat) : deducaoPGBL c r ≤ c := by
   unfold deducaoPGBL; omega
 
-/-! ## Declaração de Ajuste Anual AC 2025 (completa, simplificada, carnê-leão e saldo) -/
+theorem pgbl_condicionada_zero_sem_previdencia_e_nao_aposentado (c r : Nat) :
+    deducaoPGBLCondicionada c r 0 false = 0 := by
+  rfl
+
+theorem pgbl_condicionada_respeita_12pct (c r po : Nat) (ap : Bool) :
+    deducaoPGBLCondicionada c r po ap * 1000 ≤ r * 120 := by
+  unfold deducaoPGBLCondicionada
+  split
+  · exact pgbl_respeita_12pct c r
+  · omega
+
+/-! ## Declaração de Ajuste Anual AC 2025 (completa, simplificada, carnê-leão e saldo)
+
+**Escopo e hipóteses pré-validadas da entrada (`DeclaracaoAnual2025`):**
+- Os valores informados pressupõem elegibilidade legal pré-validada:
+  - PGBL (`pgblContribuicao`) pressupõe recolhimento a RGPS/RPPS ou dispensa do art. 11, § 5º, da
+    Lei 9.532/1997 (para modelagem explícita dessa condição, ver `deducaoPGBLCondicionada`); o PGD
+    IRPF 2026 calcula a ficha de ajuste aplicando diretamente o teto de 12% sobre a ficha de Pagamentos.
+  - `livroCaixa` pressupõe respeito ao limite mensal das receitas do trabalho não assalariado
+    (art. 8º, II, `g`, da Lei 9.250/1995 c/c art. 6º da Lei 8.134/1990).
+  - Fora do escopo deste registro: parcela isenta 65+ (art. 4º, VI / art. 8º, § 1º), incentivos do
+    art. 12 da Lei 9.250/1995 e atividade rural (art. 9º).
+-/
 
 structure DeclaracaoAnual2025 where
   rendimentosTributaveis : Nat
@@ -668,11 +757,16 @@ theorem exemplo1_receita_15270_divergencia :
     303600 - descontoSimplificadoMensal2026Centavos ≠ 242800 := by decide
 
 /-- Redução mensal (art. 3º-A), limitada ao imposto (§ 1º) e zerada acima de R$ 7.350,00 (§ 2º).
-    Fração de centavo truncada (regra não fixada em lei). -/
+    Fração de centavo da redução truncada (floor: `(97862*10^6 - rend*133145) / 10^6`; regra não fixada em lei). -/
 def reducaoMensal2026 (rend imp : Nat) : Nat :=
   if rend ≤ 500000 then min 31289 imp
-  else if rend ≤ 735000 then min (97862 - rend * 133145 / 1000000) imp
+  else if rend ≤ 735000 then min ((97862 * 1000000 - rend * 133145) / 1000000) imp
   else 0
+
+theorem reducaoMensal2026_zero_em_7350 (imp : Nat) :
+    reducaoMensal2026 735000 imp = 0 := by
+  unfold reducaoMensal2026
+  simp
 
 theorem reducaoMensal2026_limita_ao_imposto (rend imp : Nat) :
     reducaoMensal2026 rend imp ≤ imp := by
@@ -733,6 +827,64 @@ def impostoAnual2026 (b : Nat) : Nat :=
   else if b ≤ 5597616 then (b * 225 - 810585 * 1000) / 1000
   else (b * 275 - 1090466 * 1000) / 1000
 
+/-- Equivalência exata entre as regras declarativas `regrasFaixaAnual2026` e `impostoAnual2026`. -/
+theorem regrasFaixaAnual2026_equiv_impostoAnual2026 (b : Nat) :
+    match aplicar regrasFaixaAnual2026 ⟨b⟩ with
+    | .unico p _ _ => impostoDeParametro b p = impostoAnual2026 b
+    | _ => False := by
+  by_cases h1 : b ≤ 2914560
+  · simp [regrasFaixaAnual2026, regrasFaixaAnual2026Cond, regraFaixa, RegraCond.paraRegra,
+      aplicar, dispararRegras, classificarDisparos, condFaixa, denota, denotaExpr, cmpValor,
+      campoBase, impostoDeParametro, impostoAnual2026, h1]
+    have h2 : ¬ (2914561 : Int) ≤ b := by omega
+    have h3 : ¬ (3391981 : Int) ≤ b := by omega
+    have h4 : ¬ (4501261 : Int) ≤ b := by omega
+    have h5 : ¬ (5597617 : Int) ≤ b := by omega
+    have h1i : (b : Int) ≤ 2914560 := by omega
+    simp [h1i, h2, h3, h4, h5]
+  · by_cases h2 : b ≤ 3391980
+    · simp [regrasFaixaAnual2026, regrasFaixaAnual2026Cond, regraFaixa, RegraCond.paraRegra,
+        aplicar, dispararRegras, classificarDisparos, condFaixa, denota, denotaExpr, cmpValor,
+        campoBase, impostoDeParametro, impostoAnual2026, h1, h2]
+      have h1i : ¬ (b : Int) ≤ 2914560 := by omega
+      have h2a : (2914561 : Int) ≤ b := by omega
+      have h2b : (b : Int) ≤ 3391980 := by omega
+      have h3 : ¬ (3391981 : Int) ≤ b := by omega
+      have h4 : ¬ (4501261 : Int) ≤ b := by omega
+      have h5 : ¬ (5597617 : Int) ≤ b := by omega
+      simp [h1i, h2a, h2b, h3, h4, h5]
+    · by_cases h3 : b ≤ 4501260
+      · simp [regrasFaixaAnual2026, regrasFaixaAnual2026Cond, regraFaixa, RegraCond.paraRegra,
+          aplicar, dispararRegras, classificarDisparos, condFaixa, denota, denotaExpr, cmpValor,
+          campoBase, impostoDeParametro, impostoAnual2026, h1, h2, h3]
+        have h1i : ¬ (b : Int) ≤ 2914560 := by omega
+        have h2b : ¬ (b : Int) ≤ 3391980 := by omega
+        have h3a : (3391981 : Int) ≤ b := by omega
+        have h3b : (b : Int) ≤ 4501260 := by omega
+        have h4 : ¬ (4501261 : Int) ≤ b := by omega
+        have h5 : ¬ (5597617 : Int) ≤ b := by omega
+        simp [h1i, h2b, h3a, h3b, h4, h5]
+      · by_cases h4 : b ≤ 5597616
+        · simp [regrasFaixaAnual2026, regrasFaixaAnual2026Cond, regraFaixa, RegraCond.paraRegra,
+            aplicar, dispararRegras, classificarDisparos, condFaixa, denota, denotaExpr, cmpValor,
+            campoBase, impostoDeParametro, impostoAnual2026, h1, h2, h3, h4]
+          have h1i : ¬ (b : Int) ≤ 2914560 := by omega
+          have h2b : ¬ (b : Int) ≤ 3391980 := by omega
+          have h3b : ¬ (b : Int) ≤ 4501260 := by omega
+          have h4a : (4501261 : Int) ≤ b := by omega
+          have h4b : (b : Int) ≤ 5597616 := by omega
+          have h5 : ¬ (5597617 : Int) ≤ b := by omega
+          simp [h1i, h2b, h3b, h4a, h4b, h5]
+        · simp [regrasFaixaAnual2026, regrasFaixaAnual2026Cond, regraFaixa, RegraCond.paraRegra,
+            aplicar, dispararRegras, classificarDisparos, condFaixa, denota, denotaExpr, cmpValor,
+            campoBase, impostoDeParametro, impostoAnual2026, h1, h2, h3, h4]
+          have h1i : ¬ (b : Int) ≤ 2914560 := by omega
+          have h2b : ¬ (b : Int) ≤ 3391980 := by omega
+          have h3b : ¬ (b : Int) ≤ 4501260 := by omega
+          have h4b : ¬ (b : Int) ≤ 5597616 := by omega
+          have h5a : (5597617 : Int) ≤ b := by omega
+          simp [h1i, h2b, h3b, h4b, h5a]
+
 theorem impostoAnual2026_mono (a b : Nat) (h : a ≤ b) : impostoAnual2026 a ≤ impostoAnual2026 b := by
   unfold impostoAnual2026
   split <;> split <;> (try split) <;> (try split) <;> (try split) <;> (try split) <;> (try split) <;> (try split) <;> omega
@@ -746,10 +898,11 @@ theorem impostoAnual2026_marginal (b d : Nat) :
   unfold impostoAnual2026
   split <;> split <;> (try split) <;> (try split) <;> (try split) <;> (try split) <;> (try split) <;> (try split) <;> omega
 
-/-- Redução anual (art. 11-A), limitada ao imposto (§ 1º) e zero acima de R$ 88.200,00 (§ 2º). -/
+/-- Redução anual (art. 11-A), limitada ao imposto (§ 1º) e zero acima de R$ 88.200,00 (§ 2º).
+    Fração de centavo da redução truncada (floor: `(842973*10^6 - rend*95575) / 10^6`). -/
 def reducaoAnual2026 (rend imp : Nat) : Nat :=
   if rend ≤ 6000000 then min 269415 imp
-  else if rend ≤ 8820000 then min (842973 - rend * 95575 / 1000000) imp
+  else if rend ≤ 8820000 then min ((842973 * 1000000 - rend * 95575) / 1000000) imp
   else 0
 
 theorem reducaoAnual2026_limita_ao_imposto (rend imp : Nat) :
@@ -795,9 +948,9 @@ theorem zero_ate_60mil_anual (r : Nat) (h : r ≤ 6000000) : finalAnual2026Simpl
 theorem completa_60mil_sem_deducao : finalAnual2026Completa 6000000 0 = 290119 := by decide
 
 /-- Na completa isolada com dedução zero, a fórmula da 2ª faixa dá redução maior que o teto da 1ª
-    logo acima de R$ 60.000,00 (R$ 2.695,23 > R$ 2.694,15): ganhar 1 centavo a mais reduz o imposto. -/
+    logo acima de R$ 60.000,00 (R$ 2.695,22 > R$ 2.694,15 com truncamento): ganhar 1 centavo a mais reduz o imposto. -/
 theorem salto_na_virada_dos_60mil :
-    842973 - 6000001 * 95575 / 1000000 > 269415 ∧
+    (842973 * 1000000 - 6000001 * 95575) / 1000000 > 269415 ∧
     finalAnual2026Completa 6000001 0 < finalAnual2026Completa 6000000 0 := by decide
 
 /-- Em 2026, a declaração simplificada é monótona no rendimento em todo `Nat`. -/
