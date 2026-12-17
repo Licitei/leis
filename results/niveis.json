@@ -67,7 +67,7 @@
   },
   "resumo": {
     "por_nivel": {
-      "kernel-lean": 449,
+      "kernel-lean": 466,
       "kernel-lean+aeneas": 52,
       "cvc5": 5,
       "kani": 28,
@@ -75,7 +75,7 @@
       "teste": 53,
       "revisado-por-ia": 0
     },
-    "total_itens": 595
+    "total_itens": 612
   },
   "itens": [
     {
@@ -4117,6 +4117,159 @@
       "nivel": "kernel-lean",
       "prova": true,
       "fonte": "scripts/formal/lean/Formal/ReformaTributaria.lean:687",
+      "visibilidade": "public"
+    },
+    {
+      "id": "ReformaTributariaDefinitiva.rsf61_cbs_2027_efetiva_e_neutralidade",
+      "nome": "rsf61_cbs_2027_efetiva_e_neutralidade",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/ReformaTributariaDefinitiva.lean:99",
+      "visibilidade": "public"
+    },
+    {
+      "id": "ReformaTributariaDefinitiva.rsf61_compras_publicas_2027",
+      "nome": "rsf61_compras_publicas_2027",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/ReformaTributariaDefinitiva.lean:112",
+      "visibilidade": "public"
+    },
+    {
+      "id": "ReformaTributariaDefinitiva.art473_conserva_carga_total",
+      "nome": "art473_conserva_carga_total",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/ReformaTributariaDefinitiva.lean:137",
+      "visibilidade": "public"
+    },
+    {
+      "id": "ReformaTributariaDefinitiva.regrasFaseReforma_particao_exata",
+      "nome": "regrasFaseReforma_particao_exata",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/ReformaTributariaDefinitiva.lean:188",
+      "visibilidade": "public"
+    },
+    {
+      "id": "ReformaTributariaDefinitiva.conservacao_substituicao_icms_iss_ibs",
+      "nome": "conservacao_substituicao_icms_iss_ibs",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/ReformaTributariaDefinitiva.lean:233",
+      "visibilidade": "public"
+    },
+    {
+      "id": "ReformaTributariaDefinitiva.receita_base_fator_inverso_migracao",
+      "nome": "receita_base_fator_inverso_migracao",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/ReformaTributariaDefinitiva.lean:251",
+      "visibilidade": "public"
+    },
+    {
+      "id": "ReformaTributariaDefinitiva.aliquotaEfetivaEnte_fallback_referencia",
+      "nome": "aliquotaEfetivaEnte_fallback_referencia",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/ReformaTributariaDefinitiva.lean:267",
+      "visibilidade": "public"
+    },
+    {
+      "id": "ReformaTributariaDefinitiva.regime_diferenciado_distributividade_exata",
+      "nome": "regime_diferenciado_distributividade_exata",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/ReformaTributariaDefinitiva.lean:278",
+      "visibilidade": "public"
+    },
+    {
+      "id": "ReformaTributariaDefinitiva.aliquota_referencia_estavel_a_partir_2033",
+      "nome": "aliquota_referencia_estavel_a_partir_2033",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/ReformaTributariaDefinitiva.lean:293",
+      "visibilidade": "public"
+    },
+    {
+      "id": "ReformaTributariaDefinitiva.retencao_ibs_2033_2078_decresce_2pp_e_zera_2078",
+      "nome": "retencao_ibs_2033_2078_decresce_2pp_e_zera_2078",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/ReformaTributariaDefinitiva.lean:313",
+      "visibilidade": "public"
+    },
+    {
+      "id": "ReformaTributariaDefinitiva.teto_cgibs_2029_2032_estritamente_decrescente",
+      "nome": "teto_cgibs_2029_2032_estritamente_decrescente",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/ReformaTributariaDefinitiva.lean:355",
+      "visibilidade": "public"
+    },
+    {
+      "id": "ReformaTributariaDefinitiva.servicos_financeiros_2029_2033_crescente",
+      "nome": "servicos_financeiros_2029_2033_crescente",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/ReformaTributariaDefinitiva.lean:373",
+      "visibilidade": "public"
+    },
+    {
+      "id": "ReformaTributariaDefinitiva.calcularImpostoBps_truncar_eq_cenarios",
+      "nome": "calcularImpostoBps_truncar_eq_cenarios",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/ReformaTributariaDefinitiva.lean:404",
+      "visibilidade": "public"
+    },
+    {
+      "id": "ReformaTributariaDefinitiva.calcularImpostoBps_truncar_le_halfEven_e_diff_le_1",
+      "nome": "calcularImpostoBps_truncar_le_halfEven_e_diff_le_1",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/ReformaTributariaDefinitiva.lean:408",
+      "visibilidade": "public"
+    },
+    {
+      "id": "ReformaTributariaDefinitiva.calcularImpostoBps_coincide_se_exato",
+      "nome": "calcularImpostoBps_coincide_se_exato",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/ReformaTributariaDefinitiva.lean:417",
+      "visibilidade": "public"
+    },
+    {
+      "id": "ReformaTributariaDefinitiva.cenarios_1M_truncar_eq_halfEven",
+      "nome": "cenarios_1M_truncar_eq_halfEven",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/ReformaTributariaDefinitiva.lean:424",
+      "visibilidade": "public"
+    },
+    {
+      "id": "ReformaTributariaDefinitiva.testemunha_divergencia_arredondamento_cbs2027",
+      "nome": "testemunha_divergencia_arredondamento_cbs2027",
+      "categoria": "teorema-lean",
+      "nivel": "kernel-lean",
+      "prova": true,
+      "fonte": "scripts/formal/lean/Formal/ReformaTributariaDefinitiva.lean:432",
       "visibilidade": "public"
     },
     {

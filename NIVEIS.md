@@ -22,7 +22,7 @@ em `scripts/formal/` em exatamente um dos **7 níveis canônicos de garantia**.
 
 | Nível | É prova? | Itens | O que garante e o que fica fora |
 |---|---|---:|---|
-| `kernel-lean` | Sim | 449 | Dedução checada pelo kernel do Lean 4 sobre modelos escritos à mão em `scripts/formal/lean/Formal/*.lean` (sem `sorry` nem `native_decide`). Não prova que o modelo corresponde ao texto legal. |
+| `kernel-lean` | Sim | 466 | Dedução checada pelo kernel do Lean 4 sobre modelos escritos à mão em `scripts/formal/lean/Formal/*.lean` (sem `sorry` nem `native_decide`). Não prova que o modelo corresponde ao texto legal. |
 | `kernel-lean+aeneas` | Sim | 52 | Dedução no kernel do Lean 4 sobre a tradução Charon/Aeneas de `scripts/formal/nucleo-legal/src/lib.rs` em `Refinamento.lean` (incluindo os teoremas de refinamento e os lemas auxiliares do arquivo): prova que as funções puras traduzidas terminam sem overflow e coincidem com as definições de `Formal.Nucleo` e `Formal.Lindb` nas faixas declaradas. Confia em Charon, Aeneas, rustc e LLVM, e não cobre a fidelidade do modelo ao texto. |
 | `cvc5` | Sim | 5 | Fórmula SMT-LIB 2 (`QF_LIA`) emitida pelo Rust para `condicao-impossivel` (`unsat`) e `faixas-*` (`sat` com testemunha) e revalidada pelo `cvc5`. Certifica a conta emitida, não a extração ou leitura do texto. |
 | `kani` | Sim | 28 | Harnesses `#[kani::proof]` em `scripts/formal/src/nucleo.rs` e `scripts/formal/prazos/src/*.rs` para aritmética de datas, Páscoa gregoriana, algarismos romanos, reais e intervalos dentro dos domínios assumidos em cada harness. Não prova regexes, parsers nem leitura de texto. |
@@ -30,7 +30,7 @@ em `scripts/formal/` em exatamente um dos **7 níveis canônicos de garantia**.
 | `teste` | Não | 53 | Não é prova formal: sustentado por testes automatizados, fixtures e checagens determinísticas, ainda sem registros `confirmado` no conjunto dourado. |
 | `revisado-por-ia` | Não (não é prova nem revisão humana ou jurídica) | 0 | Não é prova formal e não é revisão humana nem revisão jurídica: exige validação integral em `scripts/formal/avaliacao/conferir_revisoes.py` (duas leituras independentes `A` e `B` de famílias distintas fora da família autoral com veredito `conforme`, `hash_trecho`, `url_fonte`, `trecho_citado` literal e conferência contra `--textos-oficiais`). Sem esses requisitos completos, nenhum item recebe este nível. |
 
-Total inventariado: **595** itens.
+Total inventariado: **612** itens.
 
 ## Tipos de achado e ferramentas
 
@@ -193,7 +193,7 @@ Total inventariado: **595** itens.
 | `vencimento_uteis_cpc_spec` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:1358` |
 | `vencimento_corridos_prorrogado_spec` | `kernel-lean+aeneas` | `scripts/formal/lean-aeneas/Refinamento.lean:1384` |
 
-## Teoremas Lean em modelos (449)
+## Teoremas Lean em modelos (466)
 
 | Módulo | Teorema | Visibilidade | Nível | Origem |
 |---|---|---|---|---|
@@ -646,6 +646,23 @@ Total inventariado: **595** itens.
 | `ReformaTributaria` | `lc214_art544_vigencia_vs_efeitos` | public | `kernel-lean` | `scripts/formal/lean/Formal/ReformaTributaria.lean:612` |
 | `ReformaTributaria` | `lc227_posterga_efeitos_lc214_art544_incIII` | public | `kernel-lean` | `scripts/formal/lean/Formal/ReformaTributaria.lean:653` |
 | `ReformaTributaria` | `lc227_revogacao_art181_e_efeitos_art182` | public | `kernel-lean` | `scripts/formal/lean/Formal/ReformaTributaria.lean:687` |
+| `ReformaTributariaDefinitiva` | `rsf61_cbs_2027_efetiva_e_neutralidade` | public | `kernel-lean` | `scripts/formal/lean/Formal/ReformaTributariaDefinitiva.lean:99` |
+| `ReformaTributariaDefinitiva` | `rsf61_compras_publicas_2027` | public | `kernel-lean` | `scripts/formal/lean/Formal/ReformaTributariaDefinitiva.lean:112` |
+| `ReformaTributariaDefinitiva` | `art473_conserva_carga_total` | public | `kernel-lean` | `scripts/formal/lean/Formal/ReformaTributariaDefinitiva.lean:137` |
+| `ReformaTributariaDefinitiva` | `regrasFaseReforma_particao_exata` | public | `kernel-lean` | `scripts/formal/lean/Formal/ReformaTributariaDefinitiva.lean:188` |
+| `ReformaTributariaDefinitiva` | `conservacao_substituicao_icms_iss_ibs` | public | `kernel-lean` | `scripts/formal/lean/Formal/ReformaTributariaDefinitiva.lean:233` |
+| `ReformaTributariaDefinitiva` | `receita_base_fator_inverso_migracao` | public | `kernel-lean` | `scripts/formal/lean/Formal/ReformaTributariaDefinitiva.lean:251` |
+| `ReformaTributariaDefinitiva` | `aliquotaEfetivaEnte_fallback_referencia` | public | `kernel-lean` | `scripts/formal/lean/Formal/ReformaTributariaDefinitiva.lean:267` |
+| `ReformaTributariaDefinitiva` | `regime_diferenciado_distributividade_exata` | public | `kernel-lean` | `scripts/formal/lean/Formal/ReformaTributariaDefinitiva.lean:278` |
+| `ReformaTributariaDefinitiva` | `aliquota_referencia_estavel_a_partir_2033` | public | `kernel-lean` | `scripts/formal/lean/Formal/ReformaTributariaDefinitiva.lean:293` |
+| `ReformaTributariaDefinitiva` | `retencao_ibs_2033_2078_decresce_2pp_e_zera_2078` | public | `kernel-lean` | `scripts/formal/lean/Formal/ReformaTributariaDefinitiva.lean:313` |
+| `ReformaTributariaDefinitiva` | `teto_cgibs_2029_2032_estritamente_decrescente` | public | `kernel-lean` | `scripts/formal/lean/Formal/ReformaTributariaDefinitiva.lean:355` |
+| `ReformaTributariaDefinitiva` | `servicos_financeiros_2029_2033_crescente` | public | `kernel-lean` | `scripts/formal/lean/Formal/ReformaTributariaDefinitiva.lean:373` |
+| `ReformaTributariaDefinitiva` | `calcularImpostoBps_truncar_eq_cenarios` | public | `kernel-lean` | `scripts/formal/lean/Formal/ReformaTributariaDefinitiva.lean:404` |
+| `ReformaTributariaDefinitiva` | `calcularImpostoBps_truncar_le_halfEven_e_diff_le_1` | public | `kernel-lean` | `scripts/formal/lean/Formal/ReformaTributariaDefinitiva.lean:408` |
+| `ReformaTributariaDefinitiva` | `calcularImpostoBps_coincide_se_exato` | public | `kernel-lean` | `scripts/formal/lean/Formal/ReformaTributariaDefinitiva.lean:417` |
+| `ReformaTributariaDefinitiva` | `cenarios_1M_truncar_eq_halfEven` | public | `kernel-lean` | `scripts/formal/lean/Formal/ReformaTributariaDefinitiva.lean:424` |
+| `ReformaTributariaDefinitiva` | `testemunha_divergencia_arredondamento_cbs2027` | public | `kernel-lean` | `scripts/formal/lean/Formal/ReformaTributariaDefinitiva.lean:432` |
 
 ## Itens com nível `revisado-por-ia` (0)
 
