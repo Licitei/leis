@@ -341,6 +341,124 @@ class TestIrpfHarness(unittest.TestCase):
         self.assertEqual(regs[subconjunto[1]["id"]]["raw_response"], "não consegui calcular este caso")
         self.assertEqual(regs[subconjunto[2]["id"]]["status"], "sem_resposta")
 
+    def test_envelopes_malformados_sem_crash_e_sem_falso_positivo_em_caso_zero(self) -> None:
+        # Inclui c103-zero-rendimento para provar que objeto fora do schema nunca acerta por acidente
+        caso_zero = next(c for c in self.casos if c["id"] == "c103-zero-rendimento")
+        subconjunto = [caso_zero, self.casos[0], self.casos[1], self.casos[2]]
+        dir_exp = Path(self._tmpdir.name) / "transporte_malformados"
+        indice = RL.exportar_prompts_arquivos(
+            subconjunto,
+            dir_exp,
+            modo="so_informe",
+            usar_tool=True,
+            docs_dir=self.docs_dir,
+            tamanho_lote=1,
+        )
+        m0, m1, m2, m3 = indice["mapeamento"]
+        # m0 (c103-zero-rendimento): objeto de erro fora do schema -> NÃO pode acertar 10/10!
+        (dir_exp / "respostas" / f"{m0['prompt_id']}.json").write_text(
+            json.dumps({"id": m0["prompt_id"], "erro": "falha do modelo"}, ensure_ascii=False),
+            encoding="utf-8",
+        )
+        # m1: envelope com "caso" não-dict ("caso": "erro")
+        (dir_exp / "respostas" / f"{m1['prompt_id']}.json").write_text(
+            json.dumps({"id": m1["prompt_id"], "caso": "erro"}, ensure_ascii=False),
+            encoding="utf-8",
+        )
+        # m2: envelope com "caso": null
+        (dir_exp / "respostas" / f"{m2['prompt_id']}.json").write_text(
+            json.dumps({"id": m2["prompt_id"], "caso": None}, ensure_ascii=False),
+            encoding="utf-8",
+        )
+        # m3: tipo interno inválido que dispara erro real de desserialização no binário Rust
+        (dir_exp / "respostas" / f"{m3['prompt_id']}.json").write_text(
+            json.dumps({"id": m3["prompt_id"], "rendimentos_pj": [{"rendimento": "invalido"}]}, ensure_ascii=False),
+            encoding="utf-8",
+        )
+
+        log_jsonl = Path(self._tmpdir.name) / "log_malformados.jsonl"
+        rel = RL.importar_e_pontuar_respostas(
+            dir_exp, gabarito_path=GABARITO, rust_bin=RUST_BIN, saida_jsonl=log_jsonl
+        )
+        self.assertEqual(rel["placar"]["strict"], 0)
+        self.assertEqual(rel["placar"]["respondidos"], 0)
+        self.assertEqual(len(rel["erros_rust"]), 1)
+
+        regs = {r["id"]: r for r in (json.loads(l) for l in log_jsonl.read_text(encoding="utf-8").splitlines())}
+        self.assertEqual(regs[caso_zero["id"]]["status"], "schema_caso_invalido")
+        self.assertEqual(regs[self.casos[0]["id"]]["status"], "caso_invalido")
+        self.assertEqual(regs[self.casos[1]["id"]]["status"], "caso_invalido")
+        self.assertEqual(regs[self.casos[2]["id"]]["status"], "erro_rust")
+
+    def test_lote_com_caso_nao_dict_jsonl_e_prosa_com_colchetes(self) -> None:
+        # Regressão do crash AttributeError em `[{"caso": "erro"}]` e do extrator com `[Nota]` + array JSON
+        extraido = RL.extrair_json_resposta('[Nota] Segue o resultado:\n[{"id": "doc-1", "rendimentos_pj": []}]')
+        self.assertIsInstance(extraido, list)
+        self.assertEqual(extraido[0]["id"], "doc-1")
+
+        subconjunto = self.casos[:3]
+        dir_exp = Path(self._tmpdir.name) / "transporte_lote_caso_str"
+        RL.exportar_prompts_arquivos(
+            subconjunto,
+            dir_exp,
+            modo="so_informe",
+            usar_tool=True,
+            docs_dir=self.docs_dir,
+            tamanho_lote=3,
+        )
+        (dir_exp / "respostas" / "lote_001.json").write_text(
+            json.dumps([{"caso": "erro"}, {"caso": []}], ensure_ascii=False),
+            encoding="utf-8",
+        )
+        log_jsonl = Path(self._tmpdir.name) / "log_lote_caso_str.jsonl"
+        rel = RL.importar_e_pontuar_respostas(
+            dir_exp, gabarito_path=GABARITO, rust_bin=RUST_BIN, saida_jsonl=log_jsonl
+        )
+        self.assertEqual(rel["placar"]["strict"], 0)
+        regs = [json.loads(l) for l in log_jsonl.read_text(encoding="utf-8").splitlines()]
+        self.assertTrue(all(r["status"] == "item_ausente_ou_sem_id_no_lote" for r in regs))
+        self.assertTrue(all('"caso": "erro"' in r["raw_response"] for r in regs))
+
+    def test_transporte_lote_sem_ferramenta_e_dict_indexado_e_jsonl(self) -> None:
+        subconjunto = self.casos[:4]
+        dir_exp = Path(self._tmpdir.name) / "transporte_lote_sem_tool"
+        indice = RL.exportar_prompts_arquivos(
+            subconjunto,
+            dir_exp,
+            modo="so_informe",
+            usar_tool=False,
+            docs_dir=self.docs_dir,
+            tamanho_lote=2,
+        )
+        # Lote 1 como dict indexado `{prompt_id: resposta}`
+        lote1_map = {}
+        for m, c in zip(indice["mapeamento"][:2], subconjunto[:2]):
+            ok, out, _ = RL.chamar_ferramenta_rust(c, rust_bin=RUST_BIN)
+            self.assertTrue(ok)
+            obj = json.loads(out)
+            obj["id"] = m["prompt_id"]
+            lote1_map[m["prompt_id"]] = obj
+        (dir_exp / "respostas" / "lote_001.json").write_text(
+            json.dumps(lote1_map, ensure_ascii=False), encoding="utf-8"
+        )
+        # Lote 2 via arquivo `.jsonl`
+        linhas_jsonl = []
+        for m, c in zip(indice["mapeamento"][2:], subconjunto[2:]):
+            ok, out, _ = RL.chamar_ferramenta_rust(c, rust_bin=RUST_BIN)
+            self.assertTrue(ok)
+            obj = json.loads(out)
+            obj["id"] = m["prompt_id"]
+            linhas_jsonl.append(json.dumps(obj, ensure_ascii=False))
+        (dir_exp / "respostas" / "respostas.jsonl").write_text(
+            "\n".join(linhas_jsonl) + "\n", encoding="utf-8"
+        )
+
+        rel = RL.importar_e_pontuar_respostas(
+            dir_exp, gabarito_path=GABARITO, rust_bin=RUST_BIN
+        )
+        self.assertEqual(rel["placar"]["strict"], 4)
+        self.assertEqual(rel["divergentes"], [])
+
 
 if __name__ == "__main__":
     unittest.main()

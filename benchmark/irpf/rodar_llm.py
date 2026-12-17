@@ -663,15 +663,73 @@ def extrair_json_resposta(texto: str) -> Any:
             return json.loads(bloco.strip())
         except Exception:
             continue
-    for inicio, fim in (("{", "}"), ("[", "]")):
-        i = bruto.find(inicio)
-        j = bruto.rfind(fim)
-        if i != -1 and j > i:
-            try:
-                return json.loads(bruto[i : j + 1])
-            except Exception:
-                continue
+    decoder = json.JSONDecoder()
+    for idx, ch in enumerate(bruto):
+        if ch not in "{[":
+            continue
+        try:
+            obj, _ = decoder.raw_decode(bruto, idx)
+            if isinstance(obj, (dict, list)):
+                return obj
+        except Exception:
+            continue
     return None
+
+
+def _extrair_pid_de_objeto(obj: Any) -> str | None:
+    """Extrai `prompt_id` ou `id` de um objeto ou envelope `{\"caso\": {\"id\": ...}}` com segurança."""
+    if not isinstance(obj, dict):
+        return None
+    for chave in ("prompt_id", "id"):
+        val = obj.get(chave)
+        if isinstance(val, str) and val.strip():
+            return val.strip()
+    caso_val = obj.get("caso")
+    if isinstance(caso_val, dict):
+        val = caso_val.get("id")
+        if isinstance(val, str) and val.strip():
+            return val.strip()
+    return None
+
+
+_CHAVES_LISTA_CASO = frozenset(
+    {
+        "dependentes",
+        "rendimentos_pj",
+        "rendimentos_pj_dependentes",
+        "carne_leao",
+        "carne_leao_dependentes",
+        "pagamentos",
+        "rra",
+        "isentos_informativos",
+        "exclusivos_informativos",
+    }
+)
+_CHAVES_PERMITIDAS_CASO = frozenset(CASO_JSON_SCHEMA["properties"].keys())
+
+
+def _extrair_e_validar_caso_arg(parsed: dict[str, Any]) -> tuple[dict[str, Any] | None, str | None]:
+    """Extrai e valida estruturalmente o argumento `caso` antes de invocar o motor Rust."""
+    if "caso" in parsed:
+        caso_val = parsed["caso"]
+        if not isinstance(caso_val, dict):
+            return None, "caso_invalido"
+        extras_env = set(parsed.keys()) - {"caso", "id", "prompt_id"}
+        if extras_env:
+            return None, "envelope_caso_invalido"
+        caso_arg = caso_val
+    else:
+        caso_arg = parsed
+
+    extras = set(caso_arg.keys()) - _CHAVES_PERMITIDAS_CASO
+    if extras:
+        return None, "schema_caso_invalido"
+    for k in _CHAVES_LISTA_CASO:
+        if k in caso_arg:
+            v = caso_arg[k]
+            if not isinstance(v, list) or not all(isinstance(it, dict) for it in v):
+                return None, "schema_caso_invalido"
+    return caso_arg, None
 
 
 def post_chat(endpoint: str, api_key: str | None, payload: dict[str, Any]) -> dict[str, Any]:
@@ -782,9 +840,11 @@ def exportar_prompts_arquivos(
                 obj_prompt["tool_schema"] = TOOL_SCHEMA
                 obj_prompt["caso_schema"] = CASO_JSON_SCHEMA
 
-            (destino / arq_json).write_text(
-                json.dumps(obj_prompt, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-            )
+            json_txt = json.dumps(obj_prompt, ensure_ascii=False, indent=2) + "\n"
+            erros_json = verificar_prompt_limpo(json_txt, c["id"], modo)
+            if erros_json:
+                raise AssertionError(f"Prompt JSON contaminado em {c['id']}: {erros_json}")
+            (destino / arq_json).write_text(json_txt, encoding="utf-8")
 
             partes_md = [f"# Prompt `{prompt_id}`\n", "## Instruções\n", system_msg, ""]
             if schema_texto:
@@ -837,9 +897,12 @@ def exportar_prompts_arquivos(
                 obj_lote["tool_schema"] = TOOL_SCHEMA
                 obj_lote["caso_schema"] = CASO_JSON_SCHEMA
 
-            (destino / arq_json).write_text(
-                json.dumps(obj_lote, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-            )
+            json_lote_txt = json.dumps(obj_lote, ensure_ascii=False, indent=2) + "\n"
+            for c, _, _ in bloco:
+                erros_jl = verificar_prompt_limpo(json_lote_txt, c["id"], modo)
+                if erros_jl:
+                    raise AssertionError(f"Prompt JSON de lote contaminado em {c['id']}: {erros_jl}")
+            (destino / arq_json).write_text(json_lote_txt, encoding="utf-8")
 
             partes_md = [f"# Lote `{nome_lote}`\n", "## Instruções\n", system_msg, ""]
             if schema_texto:
@@ -911,15 +974,19 @@ def _carregar_respostas_brutas(
     for arq in arquivos:
         raw = arq.read_text(encoding="utf-8")
         if arq.suffix.lower() == ".jsonl":
+            stem_j = arq.stem
+            algum_registrado = False
             for linha in raw.splitlines():
                 l = linha.strip()
                 if not l:
                     continue
                 obj = extrair_json_resposta(l)
-                if isinstance(obj, dict):
-                    pid = obj.get("prompt_id") or obj.get("id") or (obj.get("caso") or {}).get("id")
-                    if isinstance(pid, str):
-                        registrar_item(pid, l, obj)
+                pid = _extrair_pid_de_objeto(obj)
+                if pid is not None and pid in pids_conhecidos:
+                    registrar_item(pid, l, obj)
+                    algum_registrado = True
+            if not algum_registrado and stem_j in pids_conhecidos and raw.strip():
+                registrar_item(stem_j, raw, None, "json_invalido")
             continue
 
         parsed = extrair_json_resposta(raw)
@@ -930,21 +997,21 @@ def _carregar_respostas_brutas(
             continue
 
         lote_pids = pids_por_lote.get(stem)
+        pids_aceitos = set(lote_pids) if lote_pids is not None else pids_conhecidos
         achados_no_arquivo: set[str] = set()
 
         if isinstance(parsed, list):
             for item in parsed:
-                if isinstance(item, dict):
-                    pid = item.get("prompt_id") or item.get("id") or (item.get("caso") or {}).get("id")
-                    if isinstance(pid, str) and pid in pids_conhecidos:
-                        registrar_item(pid, raw, item)
-                        achados_no_arquivo.add(pid)
+                pid = _extrair_pid_de_objeto(item)
+                if pid is not None and pid in pids_aceitos:
+                    registrar_item(pid, raw, item)
+                    achados_no_arquivo.add(pid)
             if lote_pids:
                 for pid in lote_pids:
                     if pid not in achados_no_arquivo and pid not in encontrados:
                         registrar_item(pid, raw, None, "item_ausente_ou_sem_id_no_lote")
         elif isinstance(parsed, dict):
-            chaves_match = [k for k in parsed if k in pids_conhecidos]
+            chaves_match = [k for k in parsed if k in pids_aceitos]
             if chaves_match:
                 for k in chaves_match:
                     val = parsed[k]
@@ -956,8 +1023,8 @@ def _carregar_respostas_brutas(
                         if pid not in achados_no_arquivo and pid not in encontrados:
                             registrar_item(pid, raw, None, "item_ausente_ou_sem_id_no_lote")
             else:
-                pid = parsed.get("prompt_id") or parsed.get("id") or (parsed.get("caso") or {}).get("id")
-                if isinstance(pid, str) and pid in pids_conhecidos:
+                pid = _extrair_pid_de_objeto(parsed)
+                if pid is not None and pid in pids_aceitos:
                     registrar_item(pid, raw, parsed)
                     achados_no_arquivo.add(pid)
                 if lote_pids:
@@ -1031,7 +1098,12 @@ def importar_e_pontuar_respostas(
             continue
 
         if usar_tool:
-            caso_arg = parsed.get("caso") if isinstance(parsed.get("caso"), dict) else parsed
+            caso_arg, err_schema = _extrair_e_validar_caso_arg(parsed)
+            if err_schema is not None or caso_arg is None:
+                reg["rust_ok"] = False
+                reg["status"] = err_schema or "caso_invalido"
+                registros_log.append(reg)
+                continue
             ok, stdout, stderr = chamar_ferramenta_rust(caso_arg, rust_bin=rust_bin)
             reg["rust_ok"] = ok
             reg["rust_stdout"] = stdout
@@ -1127,6 +1199,14 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--saida", type=Path, help="Arquivo JSONL de saída fora do repo (registra resposta crua)")
     args = ap.parse_args(argv)
 
+    if args.tamanho_lote < 1:
+        ap.error("--tamanho-lote deve ser >= 1")
+    if args.modo == "sem_ferramenta" and args.com_ferramenta:
+        ap.error(
+            "--com-ferramenta não é compatível com --modo sem_ferramenta; "
+            "use --modo com_calculadora ou --modo so_informe --com-ferramenta"
+        )
+
     if args.importar_respostas is not None:
         rel = importar_e_pontuar_respostas(
             args.importar_respostas,
@@ -1158,6 +1238,8 @@ def main(argv: list[str] | None = None) -> int:
                 f"gerados {man['total_casos']} pacotes ({man['total_arquivos']} arquivos, "
                 f"{man['total_pdfs_multipagina']} PDFs multipágina) em {args.gerar_pdfs}"
             )
+        if not (args.validar or args.exportar_prompts or args.dry_run or args.saida):
+            return 0
 
     if args.validar:
         golds = carregar_gold(str(GABARITO))
