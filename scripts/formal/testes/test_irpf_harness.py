@@ -65,6 +65,45 @@ class TestIrpfHarness(unittest.TestCase):
     def tearDownClass(cls) -> None:
         cls._tmpdir.cleanup()
 
+    def _validar_valor_contra_schema(self, valor: object, schema: dict, caminho: str) -> None:
+        tipo = schema.get("type")
+        if tipo == "object":
+            self.assertIsInstance(valor, dict, caminho)
+            assert isinstance(valor, dict)
+            props = schema.get("properties", {})
+            for req in schema.get("required", []):
+                self.assertIn(req, valor, f"{caminho}: campo obrigatório ausente '{req}'")
+            if schema.get("additionalProperties") is False:
+                extras = set(valor.keys()) - set(props.keys())
+                self.assertEqual(extras, set(), f"{caminho}: campos extras não declarados {extras}")
+            for k, v in valor.items():
+                if k in props:
+                    self._validar_valor_contra_schema(v, props[k], f"{caminho}.{k}")
+        elif tipo == "array":
+            self.assertIsInstance(valor, list, caminho)
+            assert isinstance(valor, list)
+            item_schema = schema["items"]
+            for idx, item in enumerate(valor):
+                self._validar_valor_contra_schema(item, item_schema, f"{caminho}[{idx}]")
+        elif tipo == "string":
+            self.assertIsInstance(valor, str, caminho)
+            if "enum" in schema:
+                self.assertIn(valor, schema["enum"], f"{caminho}: valor fora do enum")
+        elif tipo == "integer":
+            self.assertIsInstance(valor, int, caminho)
+            self.assertNotIsInstance(valor, bool, caminho)
+            assert isinstance(valor, int)
+            if "minimum" in schema:
+                self.assertGreaterEqual(valor, schema["minimum"], caminho)
+            if "maximum" in schema:
+                self.assertLessEqual(valor, schema["maximum"], caminho)
+        elif tipo == "number":
+            self.assertIsInstance(valor, (int, float), caminho)
+            self.assertNotIsInstance(valor, bool, caminho)
+            assert isinstance(valor, (int, float))
+            if "minimum" in schema:
+                self.assertGreaterEqual(valor, schema["minimum"], caminho)
+
     def test_tool_schema_completo_e_aderente_aos_104_casos(self) -> None:
         fn = RL.TOOL_SCHEMA[0]["function"]
         self.assertEqual(fn["name"], "calcular_irpf_2025")
@@ -81,41 +120,20 @@ class TestIrpfHarness(unittest.TestCase):
             "carne_leao_dependentes",
             "pagamentos",
             "rra",
+            "isentos_informativos",
+            "exclusivos_informativos",
         ):
             self.assertIn(chave, props, f"campo ausente no CASO_JSON_SCHEMA: {chave}")
 
-        # Verifica que todos os campos e valores de `entradas.json` se encaixam no schema
-        pag_cods = set(props["pagamentos"]["items"]["properties"]["codigo"]["enum"])
-        pag_tipos = set(props["pagamentos"]["items"]["properties"]["tipo"]["enum"])
-        dep_cods = set(props["dependentes"]["items"]["properties"]["codigo"]["enum"])
-        rra_opcoes = set(props["rra"]["items"]["properties"]["opcao"]["enum"])
+        # Confirma simetria com structs Rust (`RendimentoPj.dependente`, `MesCarneLeao.dependente`, `RendimentoRra.num_meses` default)
+        self.assertIn("dependente", props["rendimentos_pj"]["items"]["properties"])
+        self.assertIn("dependente", props["carne_leao"]["items"]["properties"])
+        self.assertNotIn("num_meses", props["rra"]["items"]["required"])
 
+        # Valida recursivamente TODOS os 104 casos sanitizados contra `CASO_JSON_SCHEMA`
         for c in self.casos:
-            for lista_k in (
-                "dependentes",
-                "rendimentos_pj",
-                "rendimentos_pj_dependentes",
-                "carne_leao",
-                "carne_leao_dependentes",
-                "pagamentos",
-                "rra",
-            ):
-                campos_item = set(props[lista_k]["items"]["properties"].keys())
-                for item in c.get(lista_k, []):
-                    desconhecidos = set(item.keys()) - campos_item
-                    self.assertEqual(
-                        desconhecidos,
-                        set(),
-                        f"campos fora do schema em {c['id']}.{lista_k}: {desconhecidos}",
-                    )
-            for p in c.get("pagamentos", []):
-                self.assertIn(p["codigo"], pag_cods)
-                self.assertIn(p.get("tipo", "T"), pag_tipos)
-            for d in c.get("dependentes", []):
-                if "codigo" in d:
-                    self.assertIn(d["codigo"], dep_cods)
-            for r in c.get("rra", []):
-                self.assertIn(r.get("opcao", "exclusiva"), rra_opcoes)
+            sanit = RL._sanitizar_caso_estruturado(c, RL.id_opaco_caso(c["id"]))
+            self._validar_valor_contra_schema(sanit, caso_schema, c["id"])
 
     def test_variantes_e_limpeza_anti_vazamento(self) -> None:
         amostra = [self.casos[0], self.casos[13], self.casos[66], self.casos[103]]
@@ -223,6 +241,56 @@ class TestIrpfHarness(unittest.TestCase):
         )
         self.assertEqual(rel["placar"]["strict"], 12)
         self.assertEqual(rel["divergentes"], [])
+
+    def test_transporte_lotes_invalidos_e_sem_id_preservam_raw_response(self) -> None:
+        subconjunto = self.casos[:6]
+        dir_exp = Path(self._tmpdir.name) / "transporte_lotes_falhas"
+        indice = RL.exportar_prompts_arquivos(
+            subconjunto,
+            dir_exp,
+            modo="so_informe",
+            usar_tool=True,
+            docs_dir=self.docs_dir,
+            tamanho_lote=3,
+        )
+        # Verifica coerência do prompt de lote (pede array JSON, sem pedir objeto único)
+        p_lote1 = json.loads((dir_exp / "prompts" / "lote_001.json").read_text(encoding="utf-8"))
+        self.assertIn("array JSON", p_lote1["system"])
+        self.assertNotIn("Responda SOMENTE com o JSON do argumento `caso`", p_lote1["user"])
+
+        # Lote 1: resposta textual inválida (sem JSON) -> todos os 3 casos preservam raw_response e status json_lote_invalido
+        raw_invalido = "erro interno do modelo ao ler lote_001"
+        (dir_exp / "respostas" / "lote_001.txt").write_text(raw_invalido, encoding="utf-8")
+
+        # Lote 2: array JSON com 1 item válido e 2 itens sem id / ausentes -> 1 ok, 2 preservam raw_response
+        lote2_itens = [m for m in indice["mapeamento"] if m["lote_id"] == "lote_002"]
+        pid_ok = lote2_itens[0]["prompt_id"]
+        caso_ok = ER.extrair_caso_de_documentos(
+            ER.carregar_pacote_pasta(self.docs_dir / "pacotes" / pid_ok / "texto"),
+            id_caso=pid_ok,
+        )
+        raw_lote2 = json.dumps([caso_ok, {"rendimentos_pj": []}], ensure_ascii=False)
+        (dir_exp / "respostas" / "lote_002.json").write_text(raw_lote2, encoding="utf-8")
+
+        log_jsonl = Path(self._tmpdir.name) / "log_lotes_falhas.jsonl"
+        rel = RL.importar_e_pontuar_respostas(
+            dir_exp, gabarito_path=GABARITO, rust_bin=RUST_BIN, saida_jsonl=log_jsonl
+        )
+        self.assertEqual(rel["placar"]["casos"], 6)
+        self.assertEqual(rel["placar"]["strict"], 1)
+
+        regs = {r["prompt_id"]: r for r in (json.loads(l) for l in log_jsonl.read_text(encoding="utf-8").splitlines())}
+        for m in indice["mapeamento"]:
+            r = regs[m["prompt_id"]]
+            if m["lote_id"] == "lote_001":
+                self.assertEqual(r["status"], "json_lote_invalido")
+                self.assertEqual(r["raw_response"], raw_invalido)
+            elif m["prompt_id"] == pid_ok:
+                self.assertEqual(r["status"], "ok")
+                self.assertEqual(r["raw_response"], raw_lote2)
+            else:
+                self.assertEqual(r["status"], "item_ausente_ou_sem_id_no_lote")
+                self.assertEqual(r["raw_response"], raw_lote2)
 
     def test_transporte_arquivos_sem_ferramenta_registra_raw_e_trata_falhas(self) -> None:
         subconjunto = self.casos[:3]

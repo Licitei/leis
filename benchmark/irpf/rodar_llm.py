@@ -89,15 +89,46 @@ PADROES_CAMINHO_PROIBIDO_PROMPT = [
 ]
 
 # JSON Schema completo do objeto `caso` aceito por `scripts/formal/irpf/src/ajuste.rs` (`CasoDeclaracao`).
+_ITEM_RENDIMENTO_PJ_SCHEMA: dict[str, Any] = {
+    "type": "object",
+    "additionalProperties": False,
+    "required": ["rendimento"],
+    "properties": {
+        "cnpj": {"type": "string", "description": "CNPJ da fonte pagadora (14 dígitos ou formatado)."},
+        "dependente": {"type": "string", "description": "Nome do dependente beneficiário (usado em `rendimentos_pj_dependentes`)."},
+        "rendimento": {"type": "number", "minimum": 0, "description": "Quadro 3, Linha 1: total de rendimentos tributáveis em reais."},
+        "prev_oficial": {"type": "number", "minimum": 0, "default": 0, "description": "Quadro 3, Linha 2: contribuição previdenciária oficial."},
+        "irrf": {"type": "number", "minimum": 0, "default": 0, "description": "Quadro 3, Linha 5: imposto sobre a renda retido na fonte (IRRF)."},
+        "decimo_terceiro": {"type": "number", "minimum": 0, "default": 0, "description": "Quadro 5, Linha 1: 13º salário (tributação exclusiva; informativo)."},
+        "irrf_13": {"type": "number", "minimum": 0, "default": 0, "description": "Quadro 5, Linha 2: IRRF sobre 13º salário (tributação exclusiva; informativo)."},
+    },
+}
+
+_ITEM_CARNE_LEAO_SCHEMA: dict[str, Any] = {
+    "type": "object",
+    "additionalProperties": False,
+    "required": ["mes"],
+    "properties": {
+        "mes": {"type": "integer", "minimum": 1, "maximum": 12, "description": "Mês de competência (1 a 12)."},
+        "dependente": {"type": "string", "description": "Nome do dependente (usado em `carne_leao_dependentes`)."},
+        "pessoa_fisica": {"type": "number", "minimum": 0, "default": 0, "description": "Trabalho não assalariado recebido de pessoas físicas no mês."},
+        "alugueis": {"type": "number", "minimum": 0, "default": 0, "description": "Aluguéis recebidos de pessoas físicas no mês."},
+        "outros": {"type": "number", "minimum": 0, "default": 0, "description": "Rendimentos recebidos do exterior (ou outros PF) no mês."},
+        "previdencia": {"type": "number", "minimum": 0, "default": 0, "description": "INSS/previdência oficial recolhida pelo contribuinte no mês."},
+        "livro_caixa": {"type": "number", "minimum": 0, "default": 0, "description": "Despesas dedutíveis escrituradas em Livro-Caixa no mês."},
+        "darf_pago": {"type": "number", "minimum": 0, "default": 0, "description": "DARF Carnê-Leão (código 0190) pago na competência."},
+    },
+}
+
 CASO_JSON_SCHEMA: dict[str, Any] = {
     "type": "object",
     "description": (
-        "Objeto estruturado da Declaração de Ajuste Anual IRPF exercício 2026 / ano-calendário 2025. "
+        "Objeto estruturado da Declaração de Ajuste Anual IRPF exercício 2026 / ano-calendário 2025, "
+        "compatível com `CasoDeclaracao` do motor Rust. "
         "Todos os valores monetários são números em reais (ex.: 1234.56). Omita ou deixe vazias "
         "as listas que não se aplicarem ao caso. Rendimentos isentos (poupança, lucros/dividendos, "
         "FGTS) e rendimentos de tributação exclusiva (CDB/RDB, PLR, 13º) NÃO entram nos rendimentos "
-        "tributáveis do ajuste anual (13º e IRRF s/ 13º podem ser informados apenas nos campos "
-        "próprios de `rendimentos_pj`)."
+        "tributáveis do ajuste anual (campos informativos opcionais são aceitos e ignorados no cálculo)."
     ),
     "additionalProperties": False,
     "properties": {
@@ -107,7 +138,7 @@ CASO_JSON_SCHEMA: dict[str, Any] = {
         },
         "nascimento": {
             "type": "string",
-            "description": "Data de nascimento do titular no formato DD/MM/AAAA (opcional).",
+            "description": "Data de nascimento do titular no formato DD/MM/AAAA (informativo opcional, ignorado no cálculo Rust).",
         },
         "dependentes": {
             "type": "array",
@@ -135,74 +166,22 @@ CASO_JSON_SCHEMA: dict[str, Any] = {
         "rendimentos_pj": {
             "type": "array",
             "description": "Rendimentos tributáveis recebidos de Pessoas Jurídicas pelo TITULAR (Quadro 3 do Comprovante IN RFB 2.060/2021).",
-            "items": {
-                "type": "object",
-                "additionalProperties": False,
-                "required": ["rendimento"],
-                "properties": {
-                    "cnpj": {"type": "string", "description": "CNPJ da fonte pagadora (14 dígitos ou formatado)."},
-                    "rendimento": {"type": "number", "minimum": 0, "description": "Quadro 3, Linha 1: total de rendimentos tributáveis em reais."},
-                    "prev_oficial": {"type": "number", "minimum": 0, "default": 0, "description": "Quadro 3, Linha 2: contribuição previdenciária oficial."},
-                    "irrf": {"type": "number", "minimum": 0, "default": 0, "description": "Quadro 3, Linha 5: imposto sobre a renda retido na fonte (IRRF)."},
-                    "decimo_terceiro": {"type": "number", "minimum": 0, "default": 0, "description": "Quadro 5, Linha 1: 13º salário (tributação exclusiva; informativo)."},
-                    "irrf_13": {"type": "number", "minimum": 0, "default": 0, "description": "Quadro 5, Linha 2: IRRF sobre 13º salário (tributação exclusiva; informativo)."},
-                },
-            },
+            "items": _ITEM_RENDIMENTO_PJ_SCHEMA,
         },
         "rendimentos_pj_dependentes": {
             "type": "array",
             "description": "Rendimentos tributáveis recebidos de Pessoas Jurídicas por DEPENDENTES.",
-            "items": {
-                "type": "object",
-                "additionalProperties": False,
-                "required": ["dependente", "rendimento"],
-                "properties": {
-                    "dependente": {"type": "string", "description": "Nome do dependente beneficiário."},
-                    "cnpj": {"type": "string", "description": "CNPJ da fonte pagadora."},
-                    "rendimento": {"type": "number", "minimum": 0, "description": "Quadro 3, Linha 1: rendimentos tributáveis do dependente."},
-                    "prev_oficial": {"type": "number", "minimum": 0, "default": 0, "description": "Quadro 3, Linha 2: previdência oficial do dependente."},
-                    "irrf": {"type": "number", "minimum": 0, "default": 0, "description": "Quadro 3, Linha 5: IRRF retido do dependente."},
-                    "decimo_terceiro": {"type": "number", "minimum": 0, "default": 0, "description": "Quadro 5, Linha 1: 13º salário (informativo)."},
-                    "irrf_13": {"type": "number", "minimum": 0, "default": 0, "description": "Quadro 5, Linha 2: IRRF sobre 13º salário (informativo)."},
-                },
-            },
+            "items": _ITEM_RENDIMENTO_PJ_SCHEMA,
         },
         "carne_leao": {
             "type": "array",
             "description": "Lançamentos mensais de rendimentos de PF, aluguéis PF, exterior, INSS autônomo, livro-caixa e DARF 0190 do TITULAR.",
-            "items": {
-                "type": "object",
-                "additionalProperties": False,
-                "required": ["mes"],
-                "properties": {
-                    "mes": {"type": "integer", "minimum": 1, "maximum": 12, "description": "Mês de competência (1 a 12)."},
-                    "pessoa_fisica": {"type": "number", "minimum": 0, "default": 0, "description": "Trabalho não assalariado recebido de pessoas físicas no mês."},
-                    "alugueis": {"type": "number", "minimum": 0, "default": 0, "description": "Aluguéis recebidos de pessoas físicas no mês."},
-                    "outros": {"type": "number", "minimum": 0, "default": 0, "description": "Rendimentos recebidos do exterior (ou outros PF) no mês."},
-                    "previdencia": {"type": "number", "minimum": 0, "default": 0, "description": "INSS/previdência oficial recolhida pelo contribuinte no mês."},
-                    "livro_caixa": {"type": "number", "minimum": 0, "default": 0, "description": "Despesas dedutíveis escrituradas em Livro-Caixa no mês."},
-                    "darf_pago": {"type": "number", "minimum": 0, "default": 0, "description": "DARF Carnê-Leão (código 0190) pago na competência."},
-                },
-            },
+            "items": _ITEM_CARNE_LEAO_SCHEMA,
         },
         "carne_leao_dependentes": {
             "type": "array",
             "description": "Lançamentos mensais de Carnê-Leão (PF / aluguéis / exterior / DARF 0190) de DEPENDENTES.",
-            "items": {
-                "type": "object",
-                "additionalProperties": False,
-                "required": ["dependente", "mes"],
-                "properties": {
-                    "dependente": {"type": "string", "description": "Nome do dependente."},
-                    "mes": {"type": "integer", "minimum": 1, "maximum": 12, "description": "Mês de competência (1 a 12)."},
-                    "pessoa_fisica": {"type": "number", "minimum": 0, "default": 0},
-                    "alugueis": {"type": "number", "minimum": 0, "default": 0},
-                    "outros": {"type": "number", "minimum": 0, "default": 0},
-                    "previdencia": {"type": "number", "minimum": 0, "default": 0},
-                    "livro_caixa": {"type": "number", "minimum": 0, "default": 0},
-                    "darf_pago": {"type": "number", "minimum": 0, "default": 0},
-                },
-            },
+            "items": _ITEM_CARNE_LEAO_SCHEMA,
         },
         "pagamentos": {
             "type": "array",
@@ -266,7 +245,7 @@ CASO_JSON_SCHEMA: dict[str, Any] = {
             "items": {
                 "type": "object",
                 "additionalProperties": False,
-                "required": ["rendimento", "num_meses"],
+                "required": ["rendimento"],
                 "properties": {
                     "cnpj": {"type": "string", "description": "CNPJ da fonte pagadora do RRA."},
                     "opcao": {
@@ -279,8 +258,35 @@ CASO_JSON_SCHEMA: dict[str, Any] = {
                     "prev_oficial": {"type": "number", "minimum": 0, "default": 0, "description": "Quadro 6, Linha 3: previdência oficial sobre o RRA."},
                     "pensao": {"type": "number", "minimum": 0, "default": 0, "description": "Quadro 6, Linha 4: pensão alimentícia descontada sobre o RRA."},
                     "irrf": {"type": "number", "minimum": 0, "default": 0, "description": "Quadro 6, Linha 5: IRRF retido sobre o RRA."},
-                    "num_meses": {"type": "integer", "minimum": 1, "description": "Quantidade de meses referente ao RRA."},
-                    "mes_recebimento": {"type": "integer", "minimum": 1, "maximum": 12, "description": "Mês do recebimento em 2025 (1 a 12)."},
+                    "num_meses": {"type": "integer", "minimum": 1, "default": 1, "description": "Quantidade de meses referente ao RRA (padrão 1)."},
+                    "mes_recebimento": {"type": "integer", "minimum": 1, "maximum": 12, "description": "Mês do recebimento em 2025 (informativo opcional, ignorado no cálculo Rust)."},
+                },
+            },
+        },
+        "isentos_informativos": {
+            "type": "array",
+            "description": "Rendimentos isentos meramente informativos (poupança, dividendos, FGTS — ignorados no cálculo do ajuste anual).",
+            "items": {
+                "type": "object",
+                "additionalProperties": False,
+                "required": ["tipo", "valor"],
+                "properties": {
+                    "tipo": {"type": "string"},
+                    "valor": {"type": "number", "minimum": 0},
+                },
+            },
+        },
+        "exclusivos_informativos": {
+            "type": "array",
+            "description": "Rendimentos de tributação exclusiva meramente informativos (PLR, CDB — ignorados no cálculo do ajuste anual).",
+            "items": {
+                "type": "object",
+                "additionalProperties": False,
+                "required": ["tipo", "valor"],
+                "properties": {
+                    "tipo": {"type": "string"},
+                    "valor": {"type": "number", "minimum": 0},
+                    "irrf": {"type": "number", "minimum": 0, "default": 0},
                 },
             },
         },
@@ -322,6 +328,23 @@ SYSTEM_PROMPT_EXTRATOR_ARQUIVO = (
     "Sua tarefa é ler os documentos fornecidos e montar SOMENTE o objeto JSON `caso` conforme o "
     "JSON Schema especificado, para posterior execução em calculadora local. "
     "Não calcule o imposto manualmente; responda SOMENTE com JSON válido."
+)
+
+SYSTEM_PROMPT_LOTE = (
+    "Você é um assistente de cálculo do IRPF brasileiro (exercício 2026 / ano-calendário 2025). "
+    "Responda SOMENTE com um array JSON contendo um objeto por dossiê do lote, cada objeto com: "
+    "id (referência exata do dossiê), total_rendimentos_tributaveis, "
+    "completa {total_deducoes, base_calculo, imposto_devido}, "
+    "simplificada {desconto_simplificado, base_calculo, imposto_devido}, "
+    "imposto_pago, saldo (positivo a pagar, negativo a restituir) e melhor_opcao ('simplificada' ou 'completa'). "
+    "Todos os valores numéricos em reais com 2 casas decimais."
+)
+
+SYSTEM_PROMPT_EXTRATOR_LOTE = (
+    "Você é um assistente de extração fiscal do IRPF brasileiro (exercício 2026 / ano-calendário 2025). "
+    "Sua tarefa é ler cada dossiê do lote e responder SOMENTE com um array JSON contendo um objeto "
+    "`caso` por dossiê conforme o JSON Schema especificado, com o campo `\"id\"` igual à referência "
+    "do respectivo dossiê, para posterior execução em calculadora local. Não calcule o imposto manualmente."
 )
 
 
@@ -450,14 +473,26 @@ def gerar_dossie_estruturado_legado(caso: dict[str, Any]) -> str:
     return "\n".join(linhas)
 
 
-def garantir_documentos(docs_dir: Path, *, forcar: bool = False) -> dict[str, Any]:
-    """Garante que os pacotes de documentos realistas existem e batem com `entradas.json`."""
+def garantir_documentos(
+    docs_dir: Path, *, forcar: bool = False, exigir_pdf: bool = True
+) -> dict[str, Any]:
+    """Garante que os pacotes de documentos realistas existem, batem com `entradas.json` e têm `pdf_texto`."""
     manifesto_path = docs_dir / "manifesto.json"
     if not forcar and manifesto_path.is_file():
         try:
             man = json.loads(manifesto_path.read_text(encoding="utf-8"))
-            if man.get("entradas_sha256") == sha256_bytes(ENTRADAS.read_bytes()):
-                return man
+            hash_ok = man.get("entradas_sha256") == sha256_bytes(ENTRADAS.read_bytes())
+            if hash_ok:
+                casos_m = man.get("casos") or []
+                pdf_ok = True
+                if exigir_pdf:
+                    pdf_ok = bool(man.get("extrator_pdf")) and all(
+                        "pdf_texto_rel" in a and (docs_dir / a["pdf_texto_rel"]).is_file()
+                        for c in casos_m
+                        for a in c.get("arquivos", [])
+                    )
+                if pdf_ok:
+                    return man
         except Exception:
             pass
     return gerar_todos_documentos(ENTRADAS, docs_dir, gerar_pdfs=True, extrair_pdfs=True)
@@ -514,6 +549,7 @@ def montar_conteudo_usuario(
     *,
     docs_dir: Path | None = None,
     para_transporte_arquivo_com_tool: bool = False,
+    em_lote: bool = False,
 ) -> tuple[str, str]:
     """Retorna `(prompt_id, conteudo_usuario)` conforme o modo escolhido."""
     prompt_id = id_opaco_caso(caso["id"])
@@ -523,7 +559,9 @@ def montar_conteudo_usuario(
             raise ValueError(f"modo {modo} exige docs_dir")
         fonte = "texto" if modo == "so_informe" else "pdf_texto"
         pacote_txt = carregar_texto_pacote(docs_dir, prompt_id, fonte=fonte)
-        if para_transporte_arquivo_com_tool:
+        if em_lote:
+            instrucao = f"Dossiê `{prompt_id}` (use `\"id\": \"{prompt_id}\"` no objeto correspondente do array JSON):\n\n"
+        elif para_transporte_arquivo_com_tool:
             instrucao = (
                 f"Leia o pacote de documentos do dossiê `{prompt_id}` abaixo e extraia os dados "
                 "estruturados no formato do objeto `caso` (JSON Schema anexo), atribuindo "
@@ -537,7 +575,9 @@ def montar_conteudo_usuario(
         conteudo = instrucao + pacote_txt
     elif modo == "dossie_estruturado":
         dossie = gerar_dossie_estruturado_legado(caso)
-        if para_transporte_arquivo_com_tool:
+        if em_lote:
+            conteudo = f"Dossiê `{prompt_id}` (use `\"id\": \"{prompt_id}\"` no objeto correspondente do array JSON):\n\n" + dossie
+        elif para_transporte_arquivo_com_tool:
             conteudo = (
                 f"Extraia os dados do dossiê `{prompt_id}` abaixo no formato do objeto `caso` "
                 f"(JSON Schema anexo, `\"id\": \"{prompt_id}\"`) e responda SOMENTE com JSON:\n\n"
@@ -551,7 +591,12 @@ def montar_conteudo_usuario(
             )
     else:
         caso_limpo = _sanitizar_caso_estruturado(caso, prompt_id)
-        if para_transporte_arquivo_com_tool:
+        if em_lote:
+            conteudo = (
+                f"Dossiê `{prompt_id}` (use `\"id\": \"{prompt_id}\"` no objeto correspondente do array JSON):\n\n"
+                + json.dumps(caso_limpo, ensure_ascii=False)
+            )
+        elif para_transporte_arquivo_com_tool:
             conteudo = (
                 f"Retorne o objeto `caso` normalizado conforme o JSON Schema anexo para o dossiê "
                 f"`{prompt_id}`:\n\n" + json.dumps(caso_limpo, ensure_ascii=False)
@@ -693,14 +738,26 @@ def exportar_prompts_arquivos(
     respostas_dir = destino / "respostas"
     prompts_dir.mkdir(parents=True, exist_ok=True)
     respostas_dir.mkdir(parents=True, exist_ok=True)
+    # Limpa prompts anteriores no diretório para evitar mistura entre exportações com tamanhos diferentes
+    for antigo in prompts_dir.iterdir():
+        if antigo.is_file() and antigo.suffix.lower() in (".json", ".md"):
+            antigo.unlink()
 
-    system_msg = SYSTEM_PROMPT_EXTRATOR_ARQUIVO if usar_tool else SYSTEM_PROMPT
+    em_lote = tamanho_lote > 1
+    if em_lote:
+        system_msg = SYSTEM_PROMPT_EXTRATOR_LOTE if usar_tool else SYSTEM_PROMPT_LOTE
+    else:
+        system_msg = SYSTEM_PROMPT_EXTRATOR_ARQUIVO if usar_tool else SYSTEM_PROMPT
     schema_texto = json.dumps(CASO_JSON_SCHEMA, ensure_ascii=False, indent=2) if usar_tool else None
 
     itens: list[tuple[dict[str, Any], str, str]] = []
     for c in casos:
         prompt_id, user_txt = montar_conteudo_usuario(
-            c, modo, docs_dir=docs_dir, para_transporte_arquivo_com_tool=usar_tool
+            c,
+            modo,
+            docs_dir=docs_dir,
+            para_transporte_arquivo_com_tool=usar_tool,
+            em_lote=em_lote,
         )
         itens.append((c, prompt_id, user_txt))
 
@@ -824,15 +881,28 @@ def exportar_prompts_arquivos(
     return indice
 
 
-def _carregar_respostas_brutas(dir_base: Path, indice: dict[str, Any]) -> dict[str, tuple[str, Any]]:
-    """Lê arquivos de resposta de `dir_base/respostas/` (ou `dir_base`) e mapeia `prompt_id -> (raw, parsed)`."""
+def _carregar_respostas_brutas(
+    dir_base: Path, indice: dict[str, Any]
+) -> dict[str, tuple[str, Any, str | None]]:
+    """Lê arquivos de resposta de `dir_base/respostas/` (ou `dir_base`).
+
+    Retorna `prompt_id -> (raw_response, parsed_obj_ou_None, motivo_erro_ou_None)`.
+    Em lotes (`lote_XXX.*`), preserva sempre `raw_response` para TODOS os casos do lote
+    mesmo quando o JSON for inválido ou quando faltar o campo `id` de algum item.
+    """
     respostas_dir = dir_base / "respostas" if (dir_base / "respostas").is_dir() else dir_base
     pids_conhecidos = {m["prompt_id"] for m in indice["mapeamento"]}
-    encontrados: dict[str, tuple[str, Any]] = {}
+    pids_por_lote: dict[str, list[str]] = {}
+    for m in indice["mapeamento"]:
+        lid = m.get("lote_id")
+        if isinstance(lid, str):
+            pids_por_lote.setdefault(lid, []).append(m["prompt_id"])
 
-    def registrar_item(pid: str, raw: str, obj: Any) -> None:
+    encontrados: dict[str, tuple[str, Any, str | None]] = {}
+
+    def registrar_item(pid: str, raw: str, obj: Any, erro: str | None = None) -> None:
         if pid in pids_conhecidos:
-            encontrados[pid] = (raw, obj)
+            encontrados[pid] = (raw, obj, erro)
 
     arquivos = sorted(
         p for p in respostas_dir.iterdir()
@@ -855,25 +925,50 @@ def _carregar_respostas_brutas(dir_base: Path, indice: dict[str, Any]) -> dict[s
         parsed = extrair_json_resposta(raw)
         stem = arq.stem
         if stem in pids_conhecidos:
-            registrar_item(stem, raw, parsed)
+            erro_unit = None if isinstance(parsed, dict) else "json_invalido"
+            registrar_item(stem, raw, parsed, erro_unit)
             continue
+
+        lote_pids = pids_por_lote.get(stem)
+        achados_no_arquivo: set[str] = set()
 
         if isinstance(parsed, list):
             for item in parsed:
                 if isinstance(item, dict):
                     pid = item.get("prompt_id") or item.get("id") or (item.get("caso") or {}).get("id")
-                    if isinstance(pid, str):
+                    if isinstance(pid, str) and pid in pids_conhecidos:
                         registrar_item(pid, raw, item)
+                        achados_no_arquivo.add(pid)
+            if lote_pids:
+                for pid in lote_pids:
+                    if pid not in achados_no_arquivo and pid not in encontrados:
+                        registrar_item(pid, raw, None, "item_ausente_ou_sem_id_no_lote")
         elif isinstance(parsed, dict):
-            # Pode ser mapa `{prompt_id: resposta}` ou um único objeto com `id`
             chaves_match = [k for k in parsed if k in pids_conhecidos]
             if chaves_match:
                 for k in chaves_match:
-                    registrar_item(k, raw, parsed[k])
+                    val = parsed[k]
+                    erro_k = None if isinstance(val, dict) else "json_invalido"
+                    registrar_item(k, raw, val, erro_k)
+                    achados_no_arquivo.add(k)
+                if lote_pids:
+                    for pid in lote_pids:
+                        if pid not in achados_no_arquivo and pid not in encontrados:
+                            registrar_item(pid, raw, None, "item_ausente_ou_sem_id_no_lote")
             else:
                 pid = parsed.get("prompt_id") or parsed.get("id") or (parsed.get("caso") or {}).get("id")
-                if isinstance(pid, str):
+                if isinstance(pid, str) and pid in pids_conhecidos:
                     registrar_item(pid, raw, parsed)
+                    achados_no_arquivo.add(pid)
+                if lote_pids:
+                    for pid_l in lote_pids:
+                        if pid_l not in achados_no_arquivo and pid_l not in encontrados:
+                            registrar_item(pid_l, raw, None, "json_lote_invalido")
+        elif lote_pids:
+            # Arquivo de lote existe, mas não contém JSON válido: preserva raw_response para todos os casos do lote
+            for pid_l in lote_pids:
+                if pid_l not in encontrados:
+                    registrar_item(pid_l, raw, None, "json_lote_invalido")
 
     return encontrados
 
@@ -921,7 +1016,7 @@ def importar_e_pontuar_respostas(
             )
             continue
 
-        raw_txt, parsed = par
+        raw_txt, parsed, motivo_erro = par
         reg: dict[str, Any] = {
             "id": cid,
             "prompt_id": pid,
@@ -930,8 +1025,8 @@ def importar_e_pontuar_respostas(
             "raw_response": raw_txt,
             "parsed": parsed,
         }
-        if not isinstance(parsed, dict):
-            reg["status"] = "json_invalido"
+        if motivo_erro is not None or not isinstance(parsed, dict):
+            reg["status"] = motivo_erro or "json_invalido"
             registros_log.append(reg)
             continue
 
@@ -942,11 +1037,17 @@ def importar_e_pontuar_respostas(
             reg["rust_stdout"] = stdout
             reg["rust_stderr"] = stderr
             if ok:
-                res_rust = json.loads(stdout)
-                res_rust["id"] = cid
-                reg["status"] = "ok"
-                reg["resultado_rust"] = res_rust
-                preds[cid] = achatar(res_rust)
+                try:
+                    res_rust = json.loads(stdout)
+                except Exception as exc:
+                    reg["rust_ok"] = False
+                    reg["status"] = "erro_rust"
+                    erros_rust.append({"id": cid, "prompt_id": pid, "stderr": f"stdout não-JSON: {exc}"})
+                else:
+                    res_rust["id"] = cid
+                    reg["status"] = "ok"
+                    reg["resultado_rust"] = res_rust
+                    preds[cid] = achatar(res_rust)
             else:
                 reg["status"] = "erro_rust"
                 erros_rust.append({"id": cid, "prompt_id": pid, "stderr": stderr})
@@ -980,7 +1081,7 @@ def importar_e_pontuar_respostas(
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--validar", action="store_true", help="Valida entradas, schema, documentos e prompts sem chamar API")
-    ap.add_argument("--modo", choices=MODOS_SUPORTADOS, default="so_informe")
+    ap.add_argument("--modo", choices=MODOS_SUPORTADOS, default="sem_ferramenta")
     ap.add_argument(
         "--com-ferramenta",
         action="store_true",
