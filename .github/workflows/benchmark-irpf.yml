@@ -53,5 +53,7 @@ jobs:
         run: |
           python3 benchmark/irpf/gerar_documentos.py --saida "$RUNNER_TEMP/irpf-documentos" --conferir-manifesto-repo
           python3 benchmark/irpf/extrair_referencia.py --dir-documentos "$RUNNER_TEMP/irpf-documentos" --fonte ambos --verificar
-      - name: Testes unitários dos documentos realistas e extrator de referência
-        run: python3 -m unittest discover -s scripts/formal/testes -p 'test_irpf_*.py' -v
+      - name: Testes unitários dos documentos realistas, extrator de referência e harness LLM
+        run: |
+          python3 benchmark/irpf/rodar_llm.py --validar --dir-documentos "$RUNNER_TEMP/irpf-documentos"
+          python3 -m unittest discover -s scripts/formal/testes -p 'test_irpf_*.py' -v
