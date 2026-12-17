@@ -72,10 +72,10 @@
       "cvc5": 5,
       "kani": 28,
       "conferido-na-fonte": 8,
-      "teste": 51,
+      "teste": 53,
       "revisado-por-ia": 0
     },
-    "total_itens": 593
+    "total_itens": 595
   },
   "itens": [
     {
@@ -5322,6 +5322,22 @@
       "nivel": "teste",
       "prova": false,
       "fonte": "scripts/formal/prazos_mcp.py"
+    },
+    {
+      "id": "irpf",
+      "nome": "irpf",
+      "categoria": "ferramenta",
+      "nivel": "teste",
+      "prova": false,
+      "fonte": "scripts/formal/irpf/src/main.rs"
+    },
+    {
+      "id": "conferir_irpf_rust_lean.py",
+      "nome": "conferir_irpf_rust_lean.py",
+      "categoria": "ferramenta",
+      "nivel": "teste",
+      "prova": false,
+      "fonte": "scripts/formal/conferir_irpf_rust_lean.py"
     }
   ]
 }
