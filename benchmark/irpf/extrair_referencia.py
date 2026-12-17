@@ -697,11 +697,18 @@ def extrair_caso_de_documentos(
             raise ValueError(f"Documento não reconhecido no pacote: {nome}")
 
     # Associar reembolsos do plano de saúde aos recibos médicos correspondentes
+    # (distribui até o valor de cada recibo se houver múltiplos recibos do mesmo prestador/paciente)
     for rec in recibos_saude:
         chave = rec.pop("_chave_reembolso")
-        reemb = reembolsos_mapa.pop(chave, 0.0)
-        if reemb > 0:
-            rec["nao_dedutivel"] = reemb
+        disponivel = reembolsos_mapa.get(chave, 0.0)
+        if disponivel > 0:
+            alocado = round(min(rec["valor"], disponivel), 2)
+            rec["nao_dedutivel"] = alocado
+            restante = round(disponivel - alocado, 2)
+            if restante > 0:
+                reembolsos_mapa[chave] = restante
+            else:
+                reembolsos_mapa.pop(chave, None)
         else:
             rec.pop("nao_dedutivel", None)
         if not rec.get("beneficiario"):

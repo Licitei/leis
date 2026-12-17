@@ -204,10 +204,13 @@ class TestIrpfDocumentosRealistas(unittest.TestCase):
             self.assertEqual(res["rra_exclusivo"]["exatos_vs_pgd"], 7, fonte)
 
     def test_mutacao_em_documento_altera_extracao(self) -> None:
+        import subprocess
+        from pontuar import achatar, carregar_gold, comparar
+
         entry = next(c for c in self.manifesto["casos"] if c["caso_id"] == "c06-salario-18000")
         pasta = self.docs_dir / "pacotes" / entry["id_opaco"] / "texto"
         arquivos = ER.carregar_pacote_pasta(pasta)
-        caso_orig = ER.extrair_caso_de_documentos(arquivos)
+        caso_orig = ER.extrair_caso_de_documentos(arquivos, id_caso=entry["caso_id"])
 
         mutados = []
         alterou = False
@@ -217,10 +220,24 @@ class TestIrpfDocumentosRealistas(unittest.TestCase):
                 alterou = True
             mutados.append((nome, txt))
         self.assertTrue(alterou)
-        caso_mut = ER.extrair_caso_de_documentos(mutados)
+        caso_mut = ER.extrair_caso_de_documentos(mutados, id_caso=entry["caso_id"])
 
         self.assertEqual(caso_orig["rendimentos_pj"][0]["rendimento"], 216000.0)
         self.assertEqual(caso_mut["rendimentos_pj"][0]["rendimento"], 226000.0)
+
+        gold = carregar_gold(str(GABARITO))[entry["caso_id"]]
+        for caso_in, esperado_ok in ((caso_orig, True), (caso_mut, False)):
+            proc = subprocess.run(
+                [str(RUST_BIN), "caso", "-", "--arred", "trunc"],
+                input=json.dumps(caso_in, ensure_ascii=False),
+                text=True,
+                capture_output=True,
+                check=True,
+            )
+            pred = achatar(json.loads(proc.stdout))
+            linhas_cmp = comparar(gold, pred)
+            todos_strict = all(v[0] for v in linhas_cmp.values())
+            self.assertEqual(todos_strict, esperado_ok)
 
 
 if __name__ == "__main__":

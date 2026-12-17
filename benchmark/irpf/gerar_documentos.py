@@ -340,7 +340,12 @@ def fmt_cnpj(cnpj: str) -> str:
 def _dividir_centavos_beneficiarios(
     total_cents: int, nomes: list[str]
 ) -> list[tuple[str, int]]:
-    """Divide `total_cents` de forma exata (soma == total_cents) entre titular e dependentes."""
+    """Divide `total_cents` de forma exata (soma == total_cents) entre titular e dependentes.
+
+    Usado exclusivamente para planos de saúde (Anexo II, Quadro 7, item I, da IN RFB nº 2.060/2021,
+    que exige discriminar titular e dependentes separadamente). Como despesas médicas não possuem
+    teto individual por beneficiário no IRPF, a soma dedutível permanece idêntica ao centavo.
+    """
     if len(nomes) == 1:
         return [(nomes[0], total_cents)]
     n_deps = len(nomes) - 1
@@ -1476,7 +1481,9 @@ def gerar_pacote_caso(caso: dict[str, Any], semente: int = SEMENTE_PADRAO) -> tu
                     f"pagamento em {item_rra['mes_recebimento']:02d}/2025."
                 )
                 if item_rra["pensao_cents"] > 0:
-                    alim_rra = next(iter(alims_map.values()))
+                    alim_rra = next(iter(alims_map.values()), None)
+                    if alim_rra is None:
+                        raise AssertionError("RRA com pensão exige ao menos um alimentando")
                     info_comp.extend(
                         [
                             f"Pensão alimentícia sobre RRA (Quadro 6, Linha 4, Proc. {item_rra['processo']}):",
@@ -1526,7 +1533,9 @@ def gerar_pacote_caso(caso: dict[str, Any], semente: int = SEMENTE_PADRAO) -> tu
                 f"pagamento em {item_rra['mes_recebimento']:02d}/2025."
             )
             if item_rra["pensao_cents"] > 0:
-                alim_rra = next(iter(alims_map.values()))
+                alim_rra = next(iter(alims_map.values()), None)
+                if alim_rra is None:
+                    raise AssertionError("RRA com pensão exige ao menos um alimentando")
                 info_comp.extend(
                     [
                         f"Pensão alimentícia sobre RRA (Quadro 6, Linha 4, Proc. {item_rra['processo']}):",

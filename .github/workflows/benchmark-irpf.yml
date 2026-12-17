@@ -1,12 +1,14 @@
 name: Benchmark IRPF (documentos realistas e diferencial Rust)
 on:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
     paths:
       - '.github/workflows/benchmark-irpf.yml'
       - 'benchmark/irpf/**'
       - 'scripts/formal/irpf/**'
       - 'scripts/formal/testes/test_irpf_*.py'
   push:
+    branches: [main]
     paths:
       - '.github/workflows/benchmark-irpf.yml'
       - 'benchmark/irpf/**'
@@ -14,11 +16,16 @@ on:
       - 'scripts/formal/testes/test_irpf_*.py'
   workflow_dispatch:
 
+concurrency:
+  group: benchmark-irpf-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
 jobs:
   irpf-documentos:
+    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
