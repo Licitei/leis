@@ -1,6 +1,6 @@
 # Leis brasileiras em Markdown
 
-A [Lei Complementar nº 214/2025](federal/br-federal-lei-complementar-2025-01-16-214.md), da reforma tributária, mandava o Comitê Gestor do IBS enviar uma metodologia ao Tribunal de Contas da União "até 31 de junho de 2026". Junho só tem 30 dias: a data não existe. O erro está no [texto oficial no Planalto](https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm), e o inciso foi revogado depois pela Lei Complementar nº 227/2026.
+O art. 350, § 3º, I, da [Lei Complementar nº 214/2025](federal/br-federal-lei-complementar-2025-01-16-214.md), da reforma tributária, mandava o Comitê Gestor do IBS enviar uma metodologia ao Tribunal de Contas da União "até 31 de junho de 2026". Junho só tem 30 dias: a data não existe. O erro é da própria lei, não da nossa cópia: a data está assim no [texto oficial no Planalto](https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm), e o inciso foi revogado depois pela [Lei Complementar nº 227/2026](federal/br-federal-lei-complementar-2026-01-13-227.md) (art. 181, V, "l").
 
 Um programa acha erros assim; uma pessoa confere cada um na fonte oficial. Hoje são <!-- n:erros_confirmados.registros -->706<!-- /n --> registros confirmados (<!-- n:erros_confirmados.unicos -->697<!-- /n --> casos únicos), cada um com link para a fonte e o trecho em [ERROS.md](ERROS.md).
 
